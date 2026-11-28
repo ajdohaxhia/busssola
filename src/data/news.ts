@@ -14,6 +14,147 @@ const src = (title: string, organization: string, url: string, usedFor = 'Allert
 })
 
 export const CIVIC_NEWS: NewsItem[] = [
+    // ── Auto-imported 2026-11-28 ──────────────────────────
+    {
+        slug: 'agenzia-delle-entrate-riapre-la-rottamazione-delle-cartelle-anche-se-sei-stato-e',
+        title: 'Agenzia delle Entrate, riapre la rottamazione delle cartelle anche se sei stato escluso per rate saltate: nuova proposta',
+        date: '2026-11-27',
+        summary: 'Agenzia delle Entrate, riapre la rottamazione delle cartelle anche se sei stato escluso per rate saltate: nuova proposta. Fonte: Brocardi.it.',
+        body: [
+            'Agenzia delle Entrate, riapre la rottamazione delle cartelle anche se sei stato escluso per rate saltate: nuova proposta.',
+        ],
+        whatChanged: [
+            'Agenzia delle Entrate, riapre la rottamazione delle cartelle anche se sei stato escluso per rate saltate: nuova proposta',
+        ],
+        whoIsAffected: 'Cittadini italiani interessati dalla novità.',
+        whatToDo: [
+            'Consulta la fonte ufficiale per i dettagli completi',
+        ],
+        sourceIds: [],
+        sources: [
+            src('Agenzia delle Entrate, riapre la rottamazione delle cartelle anche se sei stato escluso per rate saltate: nuova proposta - Brocardi.it', 'Brocardi.it', 'https://news.google.com/rss/articles/CBMivgFBVV95cUxQYTJuSjdhY2VBY0pueFRXWFNwaF8ybnB2ME1xT2RkOFFqY2xCVXFSX0Z4MGdjOHhFOFBhQXFVcFBVcWQ4ZDZSVDhDS3lXd3NORHRGdUNVTkZ6UHRIQnVDb0FwYWhKN25yZ1VXWXdBQ1pzaXVFazhHSnJLOWZ2QTdVelBCTVl5bk50bmQ0RzVZc1hRY0wxSHVraTVzZFUtRkIzUDd4MEM3Sy1QR2paRm84bldmcExRcmRRbXR2c2p3?oc=5', 'Agenzia delle Entrate, riapre la rottamazione delle cartelle anche se sei stato escluso per rate saltate: nuova proposta - Brocardi.it', '2026-11-27'),
+        ],
+        relatedGuides: ['/moduli/modulo-25-fisco-cittadini', '/moduli/modulo-29-partita-iva-forfettario'],
+        relatedTemplates: [],
+        lastReviewedAt: '2026-11-27',
+    },
+    {
+        slug: 'controlli-fiscali-a-32-anni-per-chi-non-ha-mai-dichiarato-redditi-la-proposta-al',
+        title: 'Controlli fiscali a 32 anni per chi non ha mai dichiarato redditi, la proposta all\'Agenzia delle Entrate',
+        date: '2026-11-26',
+        summary: 'Controlli fiscali a 32 anni per chi non ha mai dichiarato redditi, la proposta all\'Agenzia delle Entrate. Fonte: QuiFinanza.',
+        body: [
+            'Controlli fiscali a 32 anni per chi non ha mai dichiarato redditi, la proposta all\'Agenzia delle Entrate.',
+        ],
+        whatChanged: [
+            'Controlli fiscali a 32 anni per chi non ha mai dichiarato redditi, la proposta all\'Agenzia delle Entrate',
+        ],
+        whoIsAffected: 'Cittadini italiani interessati dalla novità.',
+        whatToDo: [
+            'Consulta la fonte ufficiale per i dettagli completi',
+        ],
+        sourceIds: [],
+        sources: [
+            src('Controlli fiscali a 32 anni per chi non ha mai dichiarato redditi, la proposta all\'Agenzia delle Entrate - QuiFinanza', 'QuiFinanza', 'https://news.google.com/rss/articles/CBMilAFBVV95cUxNUlVjQ1hPSU9ONFlkR001S2J3ZFZhcVEydG5iUXB1LWFTdDJuN2hpNzNTTWYxeURxWlpkX3NqazhweDJoMmxOVGZOVTVfMGJrNDRnbk01eklHY0EycjBQNmxtNEttWEFlWlQxektkZm1KSThoYVBzZllJZ2pyRW1TY1gybGhRd3hlb1VJckNRNHdsN1hW0gGaAUFVX3lxTE5rSGgyaXdrYkhGTF9fZEZKeHkxb1V1aUxkaXZGY2F1cVpJdGU0aFNJd1ZjVklBY0F4RHYwamp3Y0FZLWtOdXZGU19Fc0FybUFnRURHLUNVSEgxMVdpUmJfRHhMSjlMQWRPRFNWY294V2UwNjVURkVadDV3UDg5T1l4eUtVenFLSHlXZUNXZV94Q2dtUUlrWGl4YWc?oc=5', 'Controlli fiscali a 32 anni per chi non ha mai dichiarato redditi, la proposta all\'Agenzia delle Entrate - QuiFinanza', '2026-11-26'),
+        ],
+        relatedGuides: ['/moduli/modulo-25-fisco-cittadini', '/moduli/modulo-29-partita-iva-forfettario'],
+        relatedTemplates: [],
+        lastReviewedAt: '2026-11-26',
+    },
+    {
+        slug: 'truffa-dei-falsi-rimborsi-fiscali-lallarme-dellagenzia-delle-entrate-wwwaltrocon',
+        title: 'Truffa dei falsi rimborsi fiscali: l\'allarme dell\'Agenzia delle Entrate',
+        date: '2026-11-27',
+        summary: 'Truffa dei falsi rimborsi fiscali: l\'allarme dell\'Agenzia delle Entrate. Fonte: www.altroconsumo.it.',
+        body: [
+            'Truffa dei falsi rimborsi fiscali: l\'allarme dell\'Agenzia delle Entrate.',
+        ],
+        whatChanged: [
+            'Truffa dei falsi rimborsi fiscali: l\'allarme dell\'Agenzia delle Entrate',
+        ],
+        whoIsAffected: 'Cittadini italiani interessati dalla novità.',
+        whatToDo: [
+            'Consulta la fonte ufficiale per i dettagli completi',
+        ],
+        sourceIds: [],
+        sources: [
+            src('Truffa dei falsi rimborsi fiscali: l\'allarme dell\'Agenzia delle Entrate - www.altroconsumo.it', 'www.altroconsumo.it', 'https://news.google.com/rss/articles/CBMifkFVX3lxTE9IODlHVjhvME1sd2h0TkRQZjdtZUpFLWRIVkw0VWF0SW5KUjYyYktvQk85eEhnWVJQODhjVi12bVp2Q2xBUHFaMkg3SktHdmU2b0NrRnRRYWo5OFk3c1ptN0l4VzVUTi1RSEdKbG5UUnpEYmllQ2lGZU00UUxydw?oc=5', 'Truffa dei falsi rimborsi fiscali: l\'allarme dell\'Agenzia delle Entrate - www.altroconsumo.it', '2026-11-27'),
+        ],
+        relatedGuides: ['/moduli/modulo-25-fisco-cittadini', '/moduli/modulo-29-partita-iva-forfettario'],
+        relatedTemplates: [],
+        lastReviewedAt: '2026-11-27',
+    },
+    {
+        slug: 'ministero-istruzione-e-merito-buono-scuola-nazionale-cdo-opere-educative-foe-202',
+        title: 'MINISTERO ISTRUZIONE E MERITO: Buono Scuola nazionale',
+        date: '2026-11-26',
+        summary: 'MINISTERO ISTRUZIONE E MERITO: Buono Scuola nazionale. Fonte: CdO Opere Educative – FOE.',
+        body: [
+            'MINISTERO ISTRUZIONE E MERITO: Buono Scuola nazionale.',
+        ],
+        whatChanged: [
+            'MINISTERO ISTRUZIONE E MERITO: Buono Scuola nazionale',
+        ],
+        whoIsAffected: 'Cittadini italiani interessati dalla novità.',
+        whatToDo: [
+            'Consulta la fonte ufficiale per i dettagli completi',
+        ],
+        sourceIds: [],
+        sources: [
+            src('MINISTERO ISTRUZIONE E MERITO: Buono Scuola nazionale - CdO Opere Educative – FOE', 'CdO Opere Educative – FOE', 'https://news.google.com/rss/articles/CBMijwFBVV95cUxPb1l5YUg3dVA2WmtHNWpxSTQ5YTc1enNTYy1qZDN4ak1WQnpHMGFRQTNMODJXRmljaXBvWnVXNlp2TVJxcy1oT2FJTWpKaHYycXJoa21GdFNNVGF5eXlMOGh1WmV2YTIwYUpYM1lsTjROTVRMN0E0VDBEVmUxMDZJS2Npd0djd1h6cFZtOS1aaw?oc=5', 'MINISTERO ISTRUZIONE E MERITO: Buono Scuola nazionale - CdO Opere Educative – FOE', '2026-11-26'),
+        ],
+        relatedGuides: ['/moduli/modulo-08-scuola-famiglia'],
+        relatedTemplates: [],
+        lastReviewedAt: '2026-11-26',
+    },
+    {
+        slug: 'la-polizia-di-thanh-hoa-sta-diffondendo-informazioni-sulle-tecniche-di-risposta-',
+        title: 'La polizia di Thanh Hoa sta diffondendo informazioni sulle tecniche di risposta alle emergenze, di soccorso e di assistenza alla popolazione a livello locale.',
+        date: '2026-11-28',
+        summary: 'La polizia di Thanh Hoa sta diffondendo informazioni sulle tecniche di risposta alle emergenze, di soccorso e di assistenza alla popolazione a livello locale.. Fonte: Vietnam.vn.',
+        body: [
+            'La polizia di Thanh Hoa sta diffondendo informazioni sulle tecniche di risposta alle emergenze, di soccorso e di assistenza alla popolazione a livello locale..',
+        ],
+        whatChanged: [
+            'La polizia di Thanh Hoa sta diffondendo informazioni sulle tecniche di risposta alle emergenze, di soccorso e di assistenza alla popolazione a livello locale.',
+        ],
+        whoIsAffected: 'Cittadini italiani interessati dalla novità.',
+        whatToDo: [
+            'Consulta la fonte ufficiale per i dettagli completi',
+        ],
+        sourceIds: [],
+        sources: [
+            src('La polizia di Thanh Hoa sta diffondendo informazioni sulle tecniche di risposta alle emergenze, di soccorso e di assistenza alla popolazione a livello locale. - Vietnam.vn', 'Vietnam.vn', 'https://news.google.com/rss/articles/CBMiqwFBVV95cUxOZzk3QXM3WWR5TUZJRk1QRWhuY09DZDJmRHZiQko5WExRRFRkODlIUkRkcmNQYzFfeFQxS3F0d0VXZzUxMGQyMUItd2pPNXZKaHRkcGdGdFAxVXFNQXpiWjZmQ2RTUk1ubGJvRWliYXlQOTR4dVBrQW5Ca19CUkhzNHVheXdTT3lYYTc5MENnTmtlbVl4RE9LRms0LVEteGtnaFdiVlNuYkM4Z2M?oc=5', 'La polizia di Thanh Hoa sta diffondendo informazioni sulle tecniche di risposta alle emergenze, di soccorso e di assistenza alla popolazione a livello locale. - Vietnam.vn', '2026-11-28'),
+        ],
+        relatedGuides: ['/sos', '/moduli/modulo-03-truffe-phishing'],
+        relatedTemplates: [],
+        lastReviewedAt: '2026-11-28',
+    },
+    {
+        slug: 'alluvioni-e-blackout-torino-investe-200mila-euro-per-la-nuova-sala-della-protezi',
+        title: 'Alluvioni e blackout, Torino investe 200mila euro per la nuova sala della Protezione civile',
+        date: '2026-11-23',
+        summary: 'Alluvioni e blackout, Torino investe 200mila euro per la nuova sala della Protezione civile. Fonte: Torino Cronaca.',
+        body: [
+            'Alluvioni e blackout, Torino investe 200mila euro per la nuova sala della Protezione civile.',
+        ],
+        whatChanged: [
+            'Alluvioni e blackout, Torino investe 200mila euro per la nuova sala della Protezione civile',
+        ],
+        whoIsAffected: 'Cittadini italiani interessati dalla novità.',
+        whatToDo: [
+            'Consulta la fonte ufficiale per i dettagli completi',
+        ],
+        sourceIds: [],
+        sources: [
+            src('Alluvioni e blackout, Torino investe 200mila euro per la nuova sala della Protezione civile - Torino Cronaca', 'Torino Cronaca', 'https://news.google.com/rss/articles/CBMi2wFBVV95cUxPZ1NfVTJwaGNuMDhhZDJVWVRpMTdEZkRZR2xQZ1VsZkFGZDZobURUVG9ucnNFcWd6R3UyZ2tuWk43Ym9kMzYxdFRQdUROVF9VQ3pJZXh6dnVMTjYyRTdOU29fQ01jMlV0MzgyM0tVQlhxbTNybUE0U1ZZWGJ2UzBuMDRkX3QyWUh3Z3o0YXdubzUyVEJCQlNJWTBBeVJEOXlSTjBTYXVSX3liU3FETDAzVzhCb05taHlERnBUSWt1ZkE1b3ZoQjFWQ0JidkRtLUJ4SE5uTmVYZjlLc1U?oc=5', 'Alluvioni e blackout, Torino investe 200mila euro per la nuova sala della Protezione civile - Torino Cronaca', '2026-11-23'),
+        ],
+        relatedGuides: ['/sos', '/moduli/modulo-03-truffe-phishing'],
+        relatedTemplates: [],
+        lastReviewedAt: '2026-11-23',
+    },
+    // ── End auto-import ──────────────────────────────────────────────
+
     {
         slug: 'allerta-phishing-cie-rimborsi-irpef-agenzia-entrate-cert-agid-novembre-2026',
         title: 'Allerta sicurezza CIE e finti rimborsi IRPEF: doppio avviso di Agenzia delle Entrate e CERT-AgID sul phishing interattivo',
