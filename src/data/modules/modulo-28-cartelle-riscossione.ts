@@ -3,7 +3,7 @@ import { published, src, ol } from './civicPublished';
 
 export const modulo_28_cartelle_riscossione: Module = {
     id: 'modulo-28-cartelle-riscossione',
-    lastUpdated: '2026-11-27',
+    lastUpdated: '2026-11-29',
     title: 'Cartelle e riscossione',
     description: 'Come consultare cartelle e avvisi, pagare, rateizzare e chiedere sgravio o autotutela sul sito di Agenzia delle entrate-Riscossione.',
     category: 'soldi',
@@ -255,7 +255,7 @@ export const modulo_28_cartelle_riscossione: Module = {
             mainEntity: 'Agenzia delle entrate-Riscossione',
             summary: 'Al 30 novembre 2026 scadono Quater (14ª), riammessi (6ª) e Quinquies (3ª). Tolleranza fino al 7 dicembre valida per Quater e riammessi; regole più rigide per Quinquies.',
             steps: [
-                'Controlla quale piano stai pagando al 30 novembre 2026: 14ª rata Rottamazione-quater, 6ª rata piani riammessi (L. 15/2025) oppure 3ª rata Rottamazione-quinquies (Bilancio 2026).',
+                'Controlla quale piano stai pagando al 30 novembre 2026: 14ª rata Rottamazione-quater, 6ª rata piani riammessi (L. 15/2025) oppure 3ª rata Rottamazione-quinquies (Bilancio 2026). Per i debiti di Comuni e Regioni aderenti verifica invece la domanda di Rottamazione-quinquies enti locali entro il 15 dicembre 2026.',
                 'Per Quater e piani di riammissione si applicano i 5 giorni di tolleranza (pagamento tempestivo fino a lunedì 7 dicembre 2026); per la Quinquies rispetta la scadenza senza affidarti alla tolleranza ordinaria.',
                 'Recupera il bollettino PagoPA della rata dall’area riservata del sito agenziaentrateriscossione.gov.it o tramite l’area pubblica senza credenziali (allegando un documento).',
                 'Paga tramite sito AdER, App Equiclick, home banking PagoPA/CBILL, tabaccherie o sportelli postali e bancari abilitati.',
@@ -283,6 +283,7 @@ export const modulo_28_cartelle_riscossione: Module = {
                 ol('aderHome', 'Area riservata e recupero bollettini', []),
             ],
             sources: [
+                src('Comunicato stampa AdER 26/11/2026 — Rate del 30 novembre', 'Agenzia delle entrate-Riscossione', 'https://www.agenziaentrateriscossione.gov.it/export/.files/it/comunicati/Comunicato-stampa-Agenzia-delle-entrate-Riscossione_26112026.pdf'),
                 src('Rottamazione-quater — scadenze e tolleranza', 'Agenzia delle entrate-Riscossione', 'https://www.agenziaentrateriscossione.gov.it/it/Per-saperne-di-piu/definizione-agevolata/'),
                 src('FiscoOggi — Scadenza al 30 novembre per quinquies, quater e riammessi', 'Agenzia delle Entrate', 'https://www.fiscooggi.it/portale/-/rottamazioni-scadenza-al-30-novembre-per-quinquies-quater-e-riammessi'),
             ],

@@ -1,20 +1,52 @@
-import { Suspense } from 'react'
+import Link from 'next/link'
 import { Library } from 'lucide-react'
 import { PageHeader } from '@/components/ui/PageHeader'
+import { Breadcrumbs } from '@/components/ui/Breadcrumbs'
+import { JsonLd } from '@/components/seo/JsonLd'
+import { CATEGORY_IDS, CATEGORY_LABELS } from '@/lib/categories'
+import { absoluteUrl, breadcrumbStructuredData } from '@/lib/seo-core'
 import { CatalogClient } from './CatalogClient'
 
 export default function ModulesPage() {
+    const schema = {
+        '@context': 'https://schema.org',
+        '@graph': [
+            {
+                '@type': 'CollectionPage',
+                name: 'Catalogo guide pratiche e procedure ufficiali',
+                description: 'Elenco completo delle guide civiche Busssola per documenti, bonus ISEE, lavoro, fisco 730, casa e sicurezza digitale in Italia.',
+                url: absoluteUrl('/moduli/'),
+                inLanguage: 'it-IT',
+            },
+            breadcrumbStructuredData([
+                { name: 'Home', path: '/' },
+                { name: 'Catalogo guide', path: '/moduli/' },
+            ]),
+        ],
+    }
+
     return (
         <div className="space-y-8 py-8">
+            <JsonLd data={schema} />
+            <Breadcrumbs items={[{ label: 'Catalogo guide', href: '/moduli/' }]} />
             <PageHeader
                 badge="Catalogo"
                 icon={Library}
                 title="Tutte le guide pratiche"
                 description="Procedure italiane, passo dopo passo, con fonti ufficiali. Cerca SPID, ISEE, 730, NASpI o cambio residenza."
             />
-            <Suspense fallback={<p className="text-secondary">Caricamento catalogo…</p>}>
-                <CatalogClient />
-            </Suspense>
+            <nav aria-label="Esplora per categoria" className="flex flex-wrap gap-2">
+                {CATEGORY_IDS.map((catId) => (
+                    <Link
+                        key={catId}
+                        href={`/moduli/categoria/${catId}/`}
+                        className="px-3.5 py-1.5 rounded-full border border-border bg-surface text-xs font-semibold text-secondary hover:border-primary hover:text-primary transition-colors"
+                    >
+                        {CATEGORY_LABELS[catId]}
+                    </Link>
+                ))}
+            </nav>
+            <CatalogClient />
         </div>
     )
 }

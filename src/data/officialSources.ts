@@ -2128,5 +2128,69 @@ export const OFFICIAL_SOURCES: Record<string, OfficialSource> = {
     url: "https://notifichedigitali.it/",
     category: "identita-digitale",
     type: "servizio ufficiale"
+  },
+  inpsMessaggio3923Dicembre2026: {
+    id: 'inpsMessaggio3923Dicembre2026',
+    name: "INPS — Messaggio n. 3923 del 27 novembre 2026: quattordicesima e importo aggiuntivo 154,94 euro su cedolino dicembre",
+    ente: "INPS",
+    url: "https://www.inps.it/it/it/inps-comunica/atti/circolari-messaggi-e-normativa/dettaglio.messaggi.2026.11.messaggio-numero-3923-del-27-11-2026.html",
+    category: "lavoro",
+    type: "servizio ufficiale"
+  },
+  inpsMessaggio214Adi2026: {
+    id: 'inpsMessaggio214Adi2026',
+    name: "INPS — Messaggio n. 214 del 22 gennaio 2026: calendario pagamenti Assegno di Inclusione (ADI)",
+    ente: "INPS",
+    url: "https://www.inps.it/it/it/inps-comunica/atti/circolari-messaggi-e-normativa/dettaglio.messaggi.2026.01.messaggio-numero-214-del-22-01-2026.html",
+    category: "bonus",
+    type: "servizio ufficiale"
+  },
+  inpsMessaggio3661Siisl2026: {
+    id: 'inpsMessaggio3661Siisl2026',
+    name: "INPS — Messaggio n. 3661 del 10 novembre 2026: pubblicazione vacancy SIISL e incentivi contributivi dal 1° dicembre 2026",
+    ente: "INPS",
+    url: "https://www.inps.it/it/it/inps-comunica/atti/circolari-messaggi-e-normativa/dettaglio.messaggi.2026.11.messaggio-numero-3661-del-10-11-2026.html",
+    category: "lavoro",
+    type: "ente istituzionale"
+  },
+  aderComunicato26Nov2026: {
+    id: 'aderComunicato26Nov2026',
+    name: "AdER — Comunicato stampa del 26 novembre 2026: scadenza 30 novembre per quinquies, quater e riammessi",
+    ente: "Agenzia delle Entrate-Riscossione",
+    url: "https://www.agenziaentrateriscossione.gov.it/export/.files/it/comunicati/Comunicato-stampa-Agenzia-delle-entrate-Riscossione_26112026.pdf",
+    category: "soldi",
+    type: "ente istituzionale"
+  },
+  aderComunicatoEntiLocali15Ott2026: {
+    id: 'aderComunicatoEntiLocali15Ott2026',
+    name: "AdER — Rottamazione-quinquies enti territoriali: prospetto debiti e domande entro il 15 dicembre 2026",
+    ente: "Agenzia delle Entrate-Riscossione",
+    url: "https://www.agenziaentrateriscossione.gov.it/export/.files/it/comunicati/Comunicato-Agenzia-delle-entrate-Riscossione_15102026.pdf",
+    category: "soldi",
+    type: "ente istituzionale"
+  },
+  fiscoOggiPrecompilataMensaScuolabus2026: {
+    id: 'fiscoOggiPrecompilataMensaScuolabus2026',
+    name: "FiscoOggi / AdE — Precompilata: dagli enti locali nuovi dati su mensa scolastica e scuolabus",
+    ente: "Agenzia delle Entrate — FiscoOggi",
+    url: "https://www.fiscooggi.it/portale/-/precompilata-dagli-enti-locali-nuovi-dati-su-mensa-e-scuolabus",
+    category: "soldi",
+    type: "ente istituzionale"
+  },
+  areraDelibera385Teleriscaldamento2026: {
+    id: 'areraDelibera385Teleriscaldamento2026',
+    name: "ARERA — Delibera 385/2026/R/tlr: bonus sociale teleriscaldamento in attuazione del D.L. 21/2026",
+    ente: "ARERA",
+    url: "https://www.arera.it/atti-e-provvedimenti/dettaglio/26/385-26",
+    category: "consumatori",
+    type: "ente istituzionale"
+  },
+  areraComunicatoBonusSociali2026: {
+    id: 'areraComunicatoBonusSociali2026',
+    name: "ARERA — Bonus sociali erogati: oltre 4,3 milioni di agevolazioni e crescita disagio fisico",
+    ente: "ARERA",
+    url: "https://www.arera.it/comunicati-stampa/dettaglio/energia-nel-2025-erogati-oltre-43-milioni-di-bonus-sociali-aumentano-quelli-per-disagio-fisico",
+    category: "consumatori",
+    type: "ente istituzionale"
   }
 };

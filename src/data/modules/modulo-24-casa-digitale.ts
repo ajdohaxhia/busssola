@@ -2,7 +2,7 @@ import { Module } from '@/types';
 
 export const modulo_24_casa_digitale: Module = {
     id: 'modulo-24-casa-digitale',
-    lastUpdated: '2026-05-16',
+    lastUpdated: '2026-11-29',
     title: 'Casa Digitale e Smart Home',
     description: 'Guida alla gestione sicura della casa digitale: dispositivi IoT, domotica, router, reti WiFi e sicurezza dei sistemi smart home per proteggere la propria abitazione tecnologica.',
     category: 'casa-digitale',
@@ -24,10 +24,15 @@ export const modulo_24_casa_digitale: Module = {
             qualityGatePassed: true,
             lastReviewedAt: '2026-05-16',
             steps: [
-                'Accedi al pannello del router (es. 192.168.1.1)',
-                'Cambia la password di amministrazione (non admin/admin)',
-                'Usa crittografia WPA3 o WPA2-AES',
-                'Disattiva il WPS e crea una rete Ospiti se necessario'
+                'Accedi al pannello di configurazione del router dal browser (indirizzo stampato sull’etichetta, es. 192.168.1.1)',
+                'Cambia immediatamente la password di amministrazione predefinita (mai lasciare admin/admin o password di fabbrica)',
+                'Imposta la cifratura Wi-Fi su WPA3 (o WPA2-AES) con una passphrase lunga almeno 14 caratteri',
+                'Disattiva il WPS (PIN rapido vulnerabile) e crea una rete Wi-Fi Ospiti separata per visitatori e oggetti smart'
+            ],
+            commonErrors: ['Lasciare attiva la gestione remota da Internet del router o la vecchia cifratura WEP/TKIP'],
+            faqs: [
+                { q: 'Devo cambiare anche il nome della rete Wi-Fi (SSID)?', a: 'È consigliabile scegliere un nome neutro che non riveli cognome, interno di casa o modello esatto del router.' },
+                { q: 'Ogni quanto aggiornare il router di casa?', a: 'Controlla almeno ogni mese nel pannello di gestione o lascia attivi gli aggiornamenti automatici di sicurezza dell’operatore.' }
             ],
             checklist: [
                 'Password admin cambiata',
@@ -59,10 +64,14 @@ export const modulo_24_casa_digitale: Module = {
             qualityGatePassed: true,
             lastReviewedAt: '2026-05-16',
             steps: [
-                'Rivedi le cronologie vocali di Alexa/Google Home',
-                'Disattiva il microfono fisico quando non serve',
-                'Limita le autorizzazioni delle app di gestione IoT',
-                'Verifica dove vengono salvati i dati (Cloud vs Locale)'
+                'Rivedi e cancella periodicamente le cronologie vocali nelle impostazioni di Alexa, Google Home o Siri',
+                'Usa il pulsante fisico di spegnimento del microfono durante riunioni riservate o momenti privati',
+                'Limita le autorizzazioni superflue (posizione continua, rubrica, Bluetooth in background) sulle app IoT',
+                'Verifica in fase d’acquisto dove vengono salvati i filmati e i dati (cloud UE conforme al GDPR vs archiviazione locale)'
+            ],
+            commonErrors: ['Collegare videocamere interne o baby monitor con password semplici senza autenticazione a due fattori'],
+            faqs: [
+                { q: 'Le videocamere smart che inquadrano spazi comuni sono legali?', a: 'Secondo le regole del Garante Privacy, le telecamere private possono riprendere esclusivamente aree di propria pertinenza ed evitare vie pubbliche o spazi condominiali comuni.' }
             ],
             sources: [
                 {
@@ -88,10 +97,14 @@ export const modulo_24_casa_digitale: Module = {
             qualityGatePassed: true,
             lastReviewedAt: '2026-05-16',
             steps: [
-                'Usa l\'autenticazione a due fattori per tutte le app domotiche',
-                'Isola i dispositivi domotici in una VLAN o rete WiFi separata',
-                'Non usare password predefinite per le telecamere IP',
-                'Controlla periodicamente i log degli accessi'
+                'Attiva l\'autenticazione a due fattori (2FA con app o passkey) su ogni app di allarme, videocamera o serratura smart',
+                'Isola i dispositivi domotici sulla rete Wi-Fi Ospiti o in una VLAN separata da PC e smartphone principali',
+                'Sostituisci sempre eventuali password di fabbrica predefinite su NVR, videocamere IP e centraline',
+                'Controlla periodicamente i log degli accessi e revoca gli account di ex inquilini, tecnici o ospiti'
+            ],
+            commonErrors: ['Esporre le porte della videocamera direttamente su Internet con port forwarding manuale invece della VPN o app ufficiale'],
+            faqs: [
+                { q: 'Cosa succede se va via la corrente o salta Internet con una serratura smart?', a: 'Scegli sempre modelli certificati dotati di sblocco meccanico di emergenza con chiave fisica o alimentazione esterna di backup.' }
             ],
             sources: [
                 {
@@ -117,10 +130,14 @@ export const modulo_24_casa_digitale: Module = {
             qualityGatePassed: true,
             lastReviewedAt: '2026-05-16',
             steps: [
-                'Crea un elenco di tutti i dispositivi connessi alla tua rete',
-                'Pianifica un giorno al mese per controllare gli aggiornamenti firmware',
-                'Rimuovi i dispositivi che non usi più o che non ricevono più aggiornamenti (EoL)',
-                'Etichetta i router e i nodi mesh per identificarli facilmente'
+                'Crea un elenco aggiornato di tutti i dispositivi connessi alla tua rete domestica (telefoni, TV, prese, stampanti)',
+                'Pianifica un controllo mensile per installare gli aggiornamenti firmware di router, smart TV e videocamere',
+                'Scollega o sostituisci gli apparati che non ricevono più patch di sicurezza dal produttore (End-of-Life)',
+                'Prima di vendere o regalare un dispositivo smart, esegui sempre il ripristino alle impostazioni di fabbrica rimuovendolo dal tuo account'
+            ],
+            commonErrors: ['Regalare o rivendere un router, smart speaker o telecamera ancora associata al proprio profilo cloud personale'],
+            faqs: [
+                { q: 'Come capisco se un dispositivo sconosciuto è connesso al mio Wi-Fi?', a: 'Controlla la lista "Dispositivi connessi" nel pannello amministrativo del router: se riconosci un MAC address estraneo cambia subito la password Wi-Fi.' }
             ],
             checklist: [
                 'Inventario completato',

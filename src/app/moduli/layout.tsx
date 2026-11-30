@@ -1,11 +1,13 @@
-import { buildSeoMetadata } from '@/lib/seo'
+import { SITE_NAME } from '@/lib/seo'
 
-export const metadata = buildSeoMetadata({
-    title: 'Catalogo guide pratiche e procedure',
+export const metadata = {
+    title: {
+        default: 'Catalogo guide pratiche e procedure',
+        template: `%s | ${SITE_NAME}`,
+    },
     description: 'Guide passo-passo su SPID, CIE, ISEE, 730, NASpI, cambio residenza, bonus, truffe e sicurezza digitale. Procedure pubbliche italiane con fonti ufficiali.',
-    path: '/moduli/',
-    keywords: ['come fare ISEE', '730 2026', 'domanda NASpI', 'cambio residenza', 'come richiedere SPID', 'CIE carta identità'],
-})
+    alternates: { canonical: 'https://busssola.com/moduli/' },
+}
 
 export default function ModuliLayout({ children }: { children: React.ReactNode }) {
     return <>{children}</>

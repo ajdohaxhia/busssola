@@ -12,8 +12,11 @@ async function validateRenderedPage(filePath: string, expectedText: string[]) {
     if (!document.querySelector('h1')) return `[${filePath}] Missing H1`;
     if (!document.querySelector('main')) return `[${filePath}] Missing main content`;
 
+    const bodyText = document.body.textContent ?? '';
     for (const text of expectedText) {
-        if (!html.includes(text)) return `[${filePath}] Missing expected content: ${text}`;
+        if (!html.includes(text) && !bodyText.includes(text)) {
+            return `[${filePath}] Missing expected content: ${text}`;
+        }
     }
     return null;
 }
@@ -23,7 +26,9 @@ async function main() {
     
     // Check key pages
     const checks = [
-        { path: './out/moduli/index.html', expect: ['Catalogo', 'Tutte le guide pratiche'] },
+        { path: './out/moduli/index.html', expect: ['Catalogo', 'Tutte le guide pratiche', 'Fisco e Cittadini'] },
+        { path: './out/tips/index.html', expect: ['Cose utili da sapere', 'Leggi tip'] },
+        { path: './out/moduli/categoria/scuola/index.html', expect: ['Domande frequenti su Scuola', 'Piattaforma Unica'] },
         { path: './out/sos/index.html', expect: ['chiama 112', 'SOS'] },
         { path: './out/faq/index.html', expect: ['Busssola è davvero gratuita?'] }
     ];

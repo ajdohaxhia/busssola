@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Compass, Menu, Search, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { FestiveGarland, FestiveHat } from '@/components/ui/Festive';
 
 const navItems = [
     { href: '/moduli', label: 'Guide' },
@@ -26,8 +27,9 @@ export function Header() {
         <header className="fixed top-0 left-0 right-0 z-50 border-b border-border bg-white/80 backdrop-blur-md">
             <div className="max-w-7xl mx-auto px-4 md:px-6 h-16 md:h-18 flex items-center justify-between">
                 <Link href="/" className="flex items-center gap-2.5" onClick={() => setIsMenuOpen(false)} aria-label="Busssola, pagina iniziale">
-                    <span className="w-9 h-9 flex items-center justify-center bg-foreground text-background rounded-md">
+                    <span className="relative w-9 h-9 flex items-center justify-center bg-foreground text-background rounded-md">
                         <Compass className="w-5 h-5" strokeWidth={2.25} aria-hidden="true" />
+                        <FestiveHat />
                     </span>
                     <span className="flex flex-col leading-none">
                         <span className="font-display text-lg font-semibold tracking-tight text-foreground">Busssola</span>
@@ -118,6 +120,7 @@ export function Header() {
                     </Link>
                 </nav>
             )}
+            <FestiveGarland />
         </header>
     );
 }

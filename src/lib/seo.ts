@@ -3,6 +3,7 @@ import { ALL_MODULES } from '@/data/modules/index'
 import { LEARNING_PATHS } from '@/data/paths'
 import { siteStats } from '@/lib/stats'
 import { CATEGORY_LABELS } from '@/lib/categories'
+import { CATEGORY_SEO_PROFILES } from '@/lib/categorySeo'
 import type { Lesson, Module, LifeHack, CategoryID, CivicTemplate, NewsItem } from '@/types'
 import {
     SITE_URL,
@@ -116,6 +117,46 @@ type SeoMetadataOptions = {
 
 export function stripModulePrefix(title: string) {
     return title.replace(/Modulo \d+[b]?:\s*/i, '')
+}
+
+/**
+ * Formats an SEO title so SERP headlines stay legible (typically <= 62 chars)
+ * while expanding thin titles that would otherwise miss search intent keywords.
+ */
+export function formatSeoTitle(primary: string, suffix?: string, maxBaseLen = 49): string {
+    const clean = primary.replace(/\s+/g, ' ').trim()
+    if (suffix && clean.length + suffix.length + 3 <= maxBaseLen) {
+        return `${clean} — ${suffix}`
+    }
+    if (clean.length <= maxBaseLen + 4) {
+        return clean
+    }
+    const cut = clean.slice(0, maxBaseLen + 2)
+    const lastSpace = cut.lastIndexOf(' ')
+    return `${lastSpace > 24 ? cut.slice(0, lastSpace) : cut}…`
+}
+
+export function formatSeoDescription(text: string, fallbackContext?: string): string {
+    const clean = text.replace(/\s+/g, ' ').trim()
+    if (clean.length >= 110 && clean.length <= 165) return clean
+    if (clean.length < 110 && fallbackContext) {
+        const expanded = `${clean} ${fallbackContext}`.replace(/\s+/g, ' ').trim()
+        return expanded.length <= 165 ? expanded : `${expanded.slice(0, 160).trim()}…`
+    }
+    if (clean.length > 165) {
+        const cut = clean.slice(0, 160)
+        const lastSpace = cut.lastIndexOf(' ')
+        return `${lastSpace > 90 ? cut.slice(0, lastSpace) : cut}…`
+    }
+    return clean
+}
+
+function extractEurAmount(estimatedCosts?: string): string | undefined {
+    if (!estimatedCosts) return undefined
+    const lower = estimatedCosts.toLowerCase()
+    if (lower.includes('gratis') || lower.includes('gratuito')) return '0'
+    const numMatch = estimatedCosts.match(/(\d+(?:[.,]\d{1,2})?)\s*(?:€|eur)/i)
+    return numMatch ? numMatch[1].replace(',', '.') : undefined
 }
 
 function uniqueKeywords(keywords: string[]) {
@@ -360,11 +401,15 @@ export function howToStructuredData(lesson: Lesson, path: string) {
             }))
             : undefined,
         totalTime: lesson.estimatedMinutes ? `PT${lesson.estimatedMinutes}M` : undefined,
-        estimatedCost: {
-            '@type': 'MonetaryAmount',
-            currency: 'EUR',
-            value: lesson.estimatedCosts?.toLowerCase().includes('gratis') ? '0' : 'unknown',
-        },
+        ...(extractEurAmount(lesson.estimatedCosts)
+            ? {
+                estimatedCost: {
+                    '@type': 'MonetaryAmount',
+                    currency: 'EUR',
+                    value: extractEurAmount(lesson.estimatedCosts),
+                },
+            }
+            : {}),
     }
 }
 
@@ -433,17 +478,23 @@ export function lessonStructuredData(module: Module, lesson: Lesson, lessonNumbe
 }
 
 export function moduleMetadata(module: Module): Metadata {
-    const title = stripModulePrefix(module.title)
+    const rawTitle = stripModulePrefix(module.title)
+    const entityHint = module.mainEntity ? `${module.mainEntity}: guida pratica` : 'guida pratica e fonti ufficiali'
+    const title = rawTitle.length < 34 ? formatSeoTitle(rawTitle, entityHint, 54) : formatSeoTitle(rawTitle, undefined, 54)
+    const description = formatSeoDescription(
+        module.description,
+        module.mainEntity ? `Procedure passo dopo passo su ${module.mainEntity} con link ufficiali.` : 'Procedure passo passo e fonti ufficiali.',
+    )
 
     return buildSeoMetadata({
         title,
-        description: module.description,
+        description,
         path: `/moduli/${module.id}/`,
         type: 'article',
         modifiedTime: module.lastUpdated,
         section: module.category ? CATEGORY_LABELS[module.category] : undefined,
         keywords: [
-            title,
+            rawTitle,
             module.subtitle ?? '',
             module.difficulty ?? '',
             ...(module.tags || []),
@@ -454,10 +505,17 @@ export function moduleMetadata(module: Module): Metadata {
 
 export function lessonMetadata(module: Module, lesson: Lesson, lessonNumber: number): Metadata {
     const moduleTitle = stripModulePrefix(module.title)
+    const title = lesson.title.length < 30
+        ? formatSeoTitle(lesson.title, moduleTitle, 54)
+        : formatSeoTitle(lesson.title, undefined, 54)
+    const description = formatSeoDescription(
+        lesson.summary,
+        `Guida pratica su Busssola (${moduleTitle}) con fonti istituzionali verificate.`,
+    )
 
     return buildSeoMetadata({
-        title: `${lesson.title} | ${moduleTitle}`,
-        description: lesson.summary,
+        title,
+        description,
         path: `/moduli/${module.id}/lezione/${lessonNumber}/`,
         type: 'article',
         publishedTime: lesson.lastReviewedAt,
@@ -473,9 +531,17 @@ export function lessonMetadata(module: Module, lesson: Lesson, lessonNumber: num
 }
 
 export function tipMetadata(hack: LifeHack): Metadata {
+    const title = hack.title.length < 36
+        ? formatSeoTitle(hack.title, 'Trucco civico', 54)
+        : formatSeoTitle(hack.title, undefined, 54)
+    const description = formatSeoDescription(
+        hack.summary,
+        'Consiglio pratico verificato su fonti ufficiali italiane.',
+    )
+
     return buildSeoMetadata({
-        title: `${hack.title} | Life Hacks Civici`,
-        description: hack.summary,
+        title,
+        description,
         path: `/tips/${hack.slug}/`,
         type: 'article',
         publishedTime: hack.lastReviewedAt,
@@ -486,12 +552,13 @@ export function tipMetadata(hack: LifeHack): Metadata {
 }
 
 export function clusterMetadata(category: CategoryID): Metadata {
-    const title = CATEGORY_LABELS[category]
+    const profile = CATEGORY_SEO_PROFILES[category]
+    const label = CATEGORY_LABELS[category]
     return buildSeoMetadata({
-        title: `${title} | Guide pratiche e procedure`,
-        description: categoryDescriptions[category] || `Elenco di tutte le guide e procedure per la categoria ${title}.`,
+        title: profile?.seoTitle ?? `${label}: guide pratiche e procedure ufficiali`,
+        description: profile?.seoDescription ?? categoryDescriptions[category] ?? `Elenco di tutte le guide e procedure per la categoria ${label}.`,
         path: `/moduli/categoria/${category}/`,
-        keywords: categoryKeywords[category] ?? [title],
+        keywords: categoryKeywords[category] ?? [label],
     })
 }
 
@@ -567,9 +634,17 @@ export function tipStructuredData(hack: LifeHack) {
 }
 
 export function templateMetadata(tpl: CivicTemplate): Metadata {
+    const title = tpl.title.length < 34
+        ? formatSeoTitle(tpl.title, `${tpl.officialEntity} (kit)`, 54)
+        : formatSeoTitle(tpl.title, undefined, 54)
+    const description = formatSeoDescription(
+        tpl.summary,
+        `Documenti e passi operativi per ${tpl.officialEntity}.`,
+    )
+
     return buildSeoMetadata({
-        title: `${tpl.title} | Modelli`,
-        description: tpl.summary,
+        title,
+        description,
         path: `/modelli/${tpl.slug}/`,
         type: 'article',
         publishedTime: tpl.lastReviewedAt,
@@ -581,8 +656,8 @@ export function templateMetadata(tpl: CivicTemplate): Metadata {
 
 export function newsMetadata(item: NewsItem): Metadata {
     return buildSeoMetadata({
-        title: `${item.title} | Novità`,
-        description: item.summary,
+        title: formatSeoTitle(item.title, undefined, 54),
+        description: formatSeoDescription(item.summary, 'Aggiornamento verificato con fonte ufficiale italiana.'),
         path: `/novita/${item.slug}/`,
         type: 'article',
         publishedTime: item.date,
@@ -735,46 +810,52 @@ export function HUB_METADATA_BUILDER(key: string): SeoMetadataOptions {
             keywords: ['modello 730 documenti', 'kit ISEE DSU', 'checklist NASpI', 'documenti cambio residenza', 'come richiedere SPID'],
         },
         novita: {
-            title: 'Novità civiche e sicurezza 2026: scadenze e allarmi verificati',
-            description: 'Cosa è cambiato nelle procedure pubbliche, bonus e sicurezza digitale in Italia: allarmi Polizia Postale, scadenze fiscali Agenzia delle Entrate, novità INPS, IT-Wallet e bollettini verificati a novembre 2026.',
+            title: 'Novità civiche 2026: scadenze INPS, AdE e truffe',
+            description: 'Cosa è cambiato nelle procedure pubbliche, bonus e sicurezza digitale in Italia: allarmi Polizia Postale, scadenze fiscali, novità INPS e bollettini CERT-AgID.',
             path: '/novita/',
             keywords: ['novità sicurezza 2026', 'secondo acconto imposte 2026', 'rottamazione quater scadenza', 'it-wallet app io', 'truffe online polizia postale', 'allarmi cert-agid', 'novità ISEE 2026', 'accensione riscaldamento zona d'],
         },
         fonti: {
-            title: 'Archivio fonti ufficiali e istituzionali',
+            title: 'Archivio fonti ufficiali .gov.it e istituzionali',
             description: 'Trasparenza totale: l\'elenco di tutti i portali governativi (.gov.it) e manuali tecnici utilizzati per validare le nostre guide.',
             path: '/fonti/',
             keywords: ['fonti ufficiali PA', 'portali governativi Italia', 'trasparenza contenuti civici'],
         },
         scuole: {
-            title: 'Hub per scuole e docenti: educazione civica digitale',
+            title: 'Educazione civica digitale: kit per scuole e docenti',
             description: 'Materiali didattici, piani di lezione da 45 minuti e kit pronti per laboratori su cyberbullismo, truffe e cittadinanza digitale.',
             path: '/scuole/',
             keywords: ['materiali didattici educazione civica', 'lezione cyberbullismo', 'kit docenti sicurezza digitale'],
         },
         scadenze: {
-            title: 'Scadenze Civiche e Fiscali 2026–2027: Calendario Ufficiale',
-            description: 'Tutte le scadenze obbligatorie verificate per cittadini e contribuenti: secondo acconto imposte, rottamazione-quater, saldo IMU, rinnovo ISEE 2027, iscrizioni scolastiche e bonus.',
+            title: 'Scadenze fiscali, ISEE e INPS 2026–2027: calendario',
+            description: 'Tutte le scadenze obbligatorie verificate per cittadini e contribuenti: secondo acconto imposte, rottamazione-quater, saldo IMU, rinnovo ISEE 2027 e bonus.',
             path: '/scadenze/',
             keywords: ['scadenze fiscali 2026', 'scadenze 2027', 'calendario fiscale adempimenti', 'secondo acconto imposte', 'scadenza saldo IMU', 'rinnovo ISEE 2027', 'rottamazione quater rate', 'scadenze INPS'],
         },
         confronti: {
-            title: 'Confronti e Guide Decisionali: SPID vs CIE, Truffe e Strumenti a Confronto',
-            description: 'Tabelle comparative e matrici pratiche per scegliere senza dubbi: SPID vs CIE vs IT-Wallet, canali di truffa a confronto, 730 vs Modello Redditi.',
+            title: 'Confronti civici: SPID vs CIE e matrice truffe',
+            description: 'Tabelle comparative pratiche per scegliere senza dubbi: SPID vs CIE vs IT-Wallet, canali di truffa a confronto, 730 vs Modello Redditi.',
             path: '/confronti/',
             keywords: ['confronti burocrazia', 'spid vs cie differenze', 'it-wallet o spid', 'riconoscere phishing o smishing', 'confronto opzioni civiche'],
         },
         tool: {
-            title: 'Strumenti e Calcolatori Civici Gratuiti: Trova Bonus, Stipendio Netto e Consumi',
-            description: 'Calcolatori pratici ed educativi per cittadini: simulatore stipendio netto, questionario Trova-Bonus, motore di ricerca procedure e calcolo consumi energetici.',
+            title: 'Calcolatori gratis: netto, tredicesima e trova bonus',
+            description: 'Calcolatori pratici ed educativi per cittadini eseguiti nel browser: stipendio netto, tredicesima, Trova-Bonus, cerca procedure e consumi luce.',
             path: '/tool/',
             keywords: ['calcolatori civici', 'calcolo stipendio netto', 'trova bonus', 'trova procedura', 'calcolo consumo elettrico', 'strumenti online gratis'],
         },
         ai: {
-            title: 'Intelligenza Artificiale per Tutti: Guida Critica, Privacy e Confronti',
-            description: 'Guida indipendente agli strumenti di AI: ChatGPT, Gemini, Claude a confronto per studio e lavoro. Privacy, fact-checking e come usare l’IA senza perdere pensiero critico.',
+            title: 'AI gratis, ChatGPT, Gemini e Claude: guida e privacy',
+            description: 'Guida indipendente agli strumenti di intelligenza artificiale: ChatGPT, Gemini e Claude a confronto per studio e lavoro, con regole pratiche sulla privacy.',
             path: '/ai/',
             keywords: ['migliore intelligenza artificiale', 'chatgpt vs gemini', 'ai per studiare', 'ai per lavorare', 'privacy intelligenza artificiale', 'ai gratis'],
+        },
+        guide: {
+            title: 'Guide pratiche su fisco, F24 e cartelle AdER',
+            description: 'Guide operative passo-passo con codici tributo, scadenze, piani di rateizzazione cartelle e verifiche istituzionali.',
+            path: '/guide/',
+            keywords: ['guide pratiche burocrazia', 'modello f24 acconti', 'rateizzazione cartelle AdER', 'guide fiscali italiane'],
         },
     }
     return map[key] || { title: SITE_NAME }

@@ -1,7 +1,6 @@
 'use client'
 
-import { useMemo } from 'react'
-import { useSearchParams } from 'next/navigation'
+import { useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
 import * as Icons from 'lucide-react'
 import { MODULES_MAP } from '@/data/modules-meta'
@@ -10,8 +9,13 @@ import { Card } from '@/components/ui/Card'
 import { GuideSearch } from '@/components/ui/GuideSearch'
 
 export function CatalogClient() {
-    const params = useSearchParams()
-    const q = (params.get('q') || '').trim().toLowerCase()
+    const [q, setQ] = useState('')
+
+    useEffect(() => {
+        if (typeof window === 'undefined') return
+        const initial = (new URLSearchParams(window.location.search).get('q') || '').trim().toLowerCase()
+        if (initial) setQ(initial)
+    }, [])
 
     const modules = useMemo(() => {
         if (!q) return MODULES_MAP

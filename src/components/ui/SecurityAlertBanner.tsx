@@ -20,7 +20,7 @@ export function SecurityAlertBanner({ variant = 'home' }: SecurityAlertBannerPro
                     <div>
                         <div className="flex items-center gap-2 flex-wrap">
                             <span className="text-[10px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-700 dark:text-amber-300">
-                                Allerta attiva · 27 Novembre 2026
+                                Allerta attiva · 29 Novembre 2026
                             </span>
                             <span className="text-xs text-muted">Fonti: CERT-AgID, Agenzia Entrate & Polizia Postale</span>
                         </div>

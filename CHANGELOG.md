@@ -1,5 +1,37 @@
 # Changelog
 
+## [Routine Update & Decorazioni Natalizie - 30 Novembre 2026] - 2026-11-30
+### Added
+- **3 Notizie Civiche Verificate (30 novembre 2026)**:
+  - *Calendario civico di dicembre 2026*: riepilogo unico delle date ufficiali del mese (pensioni e tredicesima 1° dicembre, tolleranza Rottamazione-quater al 7, domande Rottamazione enti locali e ADI al 15, saldo IMU al 16, ricarica ADI al 23, acconto IVA slittato a lunedì 28 dicembre, scadenza ISEE al 31).
+  - *Somma non imponibile su NASpI, DIS-COLL, CIG e disoccupazione agricola (INPS Messaggio n. 3649/2026)*: soglie sul reddito complessivo 2026, pagamento rinviato a dicembre e servizio online di rinuncia (termine da verificare nel servizio INPS).
+  - *Obbligo vacancy SIISL per gli incentivi alle assunzioni dal 1° dicembre 2026 (INPS Messaggio n. 3661/2026)*: ID vacancy da riportare in UniEmens; facoltativo per le assunzioni fino al 30 novembre.
+- **Nuova lezione nel Modulo 10 (Lavoro e disoccupazione)**: «Somma non imponibile su NASpI e CIG: quando conviene rinunciare».
+- **Scadenzario `deadlines.ts`**: aggiunte l'obbligo SIISL (1° dicembre 2026) e l'acconto IVA (28 dicembre 2026).
+- **Fonte primaria** `inpsMessaggio3661Siisl2026` in `officialSources.ts`.
+- **Decorazioni natalizie stagionali (`src/components/ui/Festive.tsx`)**: ghirlanda di lucine sotto l'header, cappellino sul logo, nevicata leggera, auguri e interruttore nel footer, card «Dicembre in una bussola» in home. Attive dal 25 novembre al 7 gennaio, decorative (`aria-hidden`), disattivate con `prefers-reduced-motion` e spegnibili dall'utente. Istruzioni di rimozione in `docs/handoff-decorazioni-natalizie.md`.
+
+### Changed
+- Aggiornati `EDITORIAL_DATE`, `update-stats.ts`, `modules-meta.ts` (Modulo 10: 16 lezioni) e la data redazionale di `/novita/` al 30 novembre 2026.
+
+## [Routine Update & SEO Reinforcement - 29 Novembre 2026] - 2026-11-29
+### Added
+- **4 Notizie Civiche Istituzionali Verificate (28-29 novembre 2026)**:
+  - *INPS dicembre 2026 (Messaggio n. 3923/2026 e Messaggio n. 214/2026)*: pagamento pensioni e tredicesima dal 1° dicembre con lavorazioni completate di quattordicesima e importo aggiuntivo di 154,94 euro; calendario anticipato Assegno di Inclusione (15 dicembre nuove domande/arretrati, 23 dicembre rinnovi natalizi).
+  - *Scadenze fiscali tra 30 novembre e 15 dicembre 2026 (AdER Comunicati 26/11 e 15/10, FiscoOggi)*: riepilogo su secondo acconto F24 / rate rottamazioni al 30 novembre (tolleranza al 7 dicembre per Quater e riammessi) e finestra domande fino al 15 dicembre per la Rottamazione-quinquies degli enti territoriali (IMU, TARI, multe, bollo 2000–2023).
+  - *ARERA bonus sociale teleriscaldamento (Delibera 385/2026/R/tlr) e Servizio a Tutele Graduali*: estensione dello sconto automatico (circa 15%) con DSU/ISEE alle utenze di teleriscaldamento e comunicazioni di dicembre 2026 ai clienti elettrici non vulnerabili verso la chiusura STG del 31 marzo 2027.
+  - *Modello 730 Precompilato 2027 (FiscoOggi 26/11/2026)*: integrazione dei flussi dagli enti locali su rette di mensa scolastica e servizio scuolabus.
+- **Arricchimento hub di categoria (`CATEGORY_SEO_PROFILES`)**: tutte le 20 pagine `/moduli/categoria/[slug]/` ora includono guida introduttiva, enti ufficiali di riferimento, checklist documenti, collegamenti diretti alle schede operative, kit e trucchi correlati, FAQ visibili e markup Schema.org `CollectionPage` + `FAQPage` + `BreadcrumbList`.
+
+### Fixed & Changed
+- **Eliminazione SSR bailout (`BAILOUT_TO_CLIENT_SIDE_RENDERING`) su `/moduli/`, `/tips/` e `/cerca/`**: rimosso `useSearchParams()` bloccante al render statico e i wrapper `<Suspense>` che impedivano il rendering completo in HTML statico (in particolare su `/tips/` e `/moduli/`), esponendo direttamente nel DOM iniziale l'intero catalogo per crawler e utenti.
+- **Correzione Sitemap XML e Dati Strutturati (`sitemap.ts`, `seo.ts`)**: rimosso `/profilo/` (`noindex`) da `sitemap.xml`, differenziate le priorità verso gli hub e landing ad alta domanda (`/bonus-2027/`, `/isee-2027/`, `/pensioni-2027/`, `/guide/*`, `/tool/*`, `/confronti/*`) e corretto il bug Schema.org `MonetaryAmount.value = "unknown"` in `howToStructuredData`.
+- **Ottimizzazione `<title>`, meta description, link interni e qualità editoriale**:
+  - Uniformato il template `%s | Busssola` nei layout di sezione, accorciati i titoli oltre soglia SERP e arricchiti quelli troppo brevi con parole chiave d'intento (`SPID`, `CIE`, `ANPR`, `INPS`, `AdER`).
+  - Rafforzato il linking interno dalla Home (`/`) e dal Footer verso `calcolo-tredicesima`, `isee-2027`, `bonus-2027`, `pensioni-2027`, `guide/rateizzazione-cartelle`, `guide/f24-acconti`, `confronti/*` e `ai`.
+  - Rimossi i 6 stub RSS grezzi del 28 novembre in `src/data/news.ts` (inclusi link `news.google.com/rss/articles/...` e fonti fuori ambito) e riconvertito `.github/workflows/fetch-news.yml` / `scripts/fetch-news.ts --stage` allo staging redazionale in `docs/seo/news-candidates.md` invece dell'auto-pubblicazione diretta su `news.ts`.
+  - Estese le schede sintetiche nei moduli `modulo-10` e `modulo-24`, aggiornati `deadlines.ts`, `modulo-27`, `modulo-28`, `SecurityAlertBanner`, `sourceOfTruth.ts`, `stats.ts` e `validate-seo.ts` al 29 novembre 2026.
+
 ## [Routine Update - Aggiornamento 27 Novembre 2026, Sicurezza CIE/ClickFix & Risorse 1522] - 2026-11-27
 ### Added
 - **5 Notizie Civiche Verificate (25-27 novembre 2026)**:

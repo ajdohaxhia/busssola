@@ -14,7 +14,7 @@ import { buildSeoMetadata } from '@/lib/seo'
 import { absoluteUrl } from '@/lib/seo-core'
 
 export const metadata = buildSeoMetadata({
-    title: 'ISEE 2027 e Rinnovo DSU: Documenti Necessari, Calcolo e Novità BTP',
+    title: 'ISEE 2027 e rinnovo DSU: documenti e novità BTP',
     description: 'Guida passo-passo per fare l’ISEE 2027: documenti patrimoniali 2025, ISEE precompilato INPS, esclusione BTP fino a 50.000€ e scadenze per l’Assegno Unico.',
     path: '/isee-2027/',
     keywords: [
@@ -101,7 +101,7 @@ export default function Isee2027Page() {
             name: 'Busssola',
         },
         datePublished: '2026-11-02',
-        dateModified: '2026-11-27',
+        dateModified: '2026-11-29',
     }
 
     const faqSchema = {

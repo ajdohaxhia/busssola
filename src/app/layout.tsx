@@ -48,7 +48,7 @@ export const metadata: Metadata = {
   }),
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${SITE_NAME} | Dal dubbio alla pratica ufficiale`,
+    default: `${SITE_NAME} — Guide pratiche su SPID, ISEE, 730, NASpI e bonus`,
     template: `%s | ${SITE_NAME}`
   },
   authors: [{ name: CREATOR_NAME, url: `${SITE_URL}/adelajdo-haxhiaj/` }],

@@ -1,20 +1,20 @@
 /**
  * AUTO-GENERATED FILE - DO NOT EDIT MANUALLY
- * Generated on: 2026-11-27T21:09:56.201Z
+ * Generated on: 2026-11-30T17:44:02.462Z
  */
 export const siteStats = {
   "totalModules": 51,
-  "totalLessons": 327,
-  "publishedLessons": 327,
+  "totalLessons": 328,
+  "publishedLessons": 328,
   "totalTips": 109,
   "draftLessons": 0,
   "needsSourcesLessons": 0,
   "needsReviewLessons": 0,
   "learningPaths": 8,
   "categories": 19,
-  "totalSources": 431,
+  "totalSources": 434,
   "uniqueOrganizations": 117,
-  "totalChecklistItems": 1199,
-  "lastUpdatedAt": "2026-11-27",
+  "totalChecklistItems": 1206,
+  "lastUpdatedAt": "2026-11-30",
   "projectStage": "Public Resource Hub 2026"
 };

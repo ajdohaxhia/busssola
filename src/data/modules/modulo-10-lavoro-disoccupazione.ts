@@ -2,7 +2,7 @@ import { Module } from '@/types';
 
 export const modulo_10_lavoro_disoccupazione: Module = {
     id: 'modulo-10-lavoro-disoccupazione',
-    lastUpdated: '2026-08-27',
+    lastUpdated: '2026-11-30',
     title: 'Lavoro e Disoccupazione',
     description: 'Guida ai principali servizi digitali legati al mondo del lavoro, al sostegno al reddito e alla cessazione dei rapporti lavorativi.',
     category: 'lavoro',
@@ -529,9 +529,18 @@ export const modulo_10_lavoro_disoccupazione: Module = {
             mainEntity: 'INPS',
             steps: [
                 'Scegli se lasciare il TFR in azienda o destinarlo a un fondo pensione entro 6 mesi dall\'assunzione',
-                'Verifica ogni anno l\'accantonamento nella busta paga di dicembre',
-                'In caso di necessità (salute, acquisto prima casa) e dopo 8 anni, puoi chiedere un anticipo del 70%',
-                'Ricevi l\'intera somma al termine del rapporto di lavoro'
+                'Verifica ogni anno l\'accantonamento nella busta paga di dicembre o nella Certificazione Unica',
+                'In caso di necessità (spese sanitarie documentate, acquisto prima casa) e dopo almeno 8 anni presso lo stesso datore, puoi chiedere un anticipo fino al 70% del maturato',
+                'Ricevi la liquidazione dell\'intera somma residua al termine del rapporto di lavoro secondo i tempi del CCNL'
+            ],
+            commonErrors: [
+                'Lasciar scadere i 6 mesi dall’assunzione senza compilare il modulo TFR2 (silenzio-assenso al fondo previsto dal contratto)',
+                'Chiedere un anticipo del TFR senza aver maturato 8 anni di anzianità o senza giustificativo previsto dall’art. 2120 c.c.'
+            ],
+            checklist: ['Scelta modulo TFR2 salvata', 'Quota accantonata controllata in busta paga'],
+            faqs: [
+                { q: 'Il TFR spetta anche in caso di dimissioni o licenziamento?', a: 'Sì, il Trattamento di Fine Rapporto matura per ogni mese di lavoro dipendente e viene liquidato qualunque sia la causa di cessazione del rapporto.' },
+                { q: 'Quante volte posso chiedere l’anticipo sul TFR?', a: 'L’anticipo ex art. 2120 c.c. può essere ottenuto una sola volta nel corso dello stesso rapporto di lavoro, salvo condizioni migliorative del CCNL.' }
             ],
             sources: [
                 {
@@ -587,10 +596,18 @@ export const modulo_10_lavoro_disoccupazione: Module = {
             lastReviewedAt: '2026-05-16',
             mainEntity: 'INPS',
             steps: [
-                'Vai dal medico il primo giorno di malattia',
-                'Il medico invia il certificato telematico all\'INPS',
-                'Comunica subito al datore di lavoro il numero di protocollo (PUC)',
-                'Rispetta le fasce di reperibilità per le visite fiscali'
+                'Vai dal medico di base (o pronto soccorso in caso di ricovero) già dal primo giorno di malattia',
+                'Il medico trasmette il certificato telematico all’INPS rilasciandoti il numero di protocollo (PUC)',
+                'Comunica tempestivamente l’assenza e il PUC al datore di lavoro secondo le modalità aziendali o del tuo CCNL',
+                'Rispetta le fasce di reperibilità per le visite fiscali (per privati e pubblici verificate sulle circolari INPS vigenti)'
+            ],
+            commonErrors: [
+                'Farsi visitare giorni dopo chiedendo retroattività oltre i limiti consentiti (max giorno precedente solo per visita domiciliare)',
+                'Sbagliare o dimenticare di comunicare l’indirizzo di reperibilità se ci si trova temporaneamente fuori residenza'
+            ],
+            faqs: [
+                { q: 'Devo spedire il certificato cartaceo all’azienda?', a: 'Di regola no: il certificato è telematico e il datore visualizza l’attestato privo di diagnosi tramite il codice PUC sul portale INPS.' },
+                { q: 'Posso uscire durante la malattia?', a: 'Solo fuori dalle fasce orarie di reperibilità o per visite mediche/terapie documentate o giustificati motivi urgenti.' }
             ],
             officialLinksV2: [
                 {
@@ -690,10 +707,19 @@ export const modulo_10_lavoro_disoccupazione: Module = {
             qualityGatePassed: true,
             lastReviewedAt: '2026-05-16',
             steps: [
-                'Leggi la prima pagina del tuo contratto di assunzione',
-                'Cerca diciture come "si applica il CCNL Commercio" o "Metalmeccanici"',
-                'Se non lo trovi nel contratto, controlla la parte alta della busta paga',
-                'Usa il nome del CCNL per cercare online i minimi tabellari e le ore di ferie previste'
+                'Leggi la prima pagina del tuo contratto di assunzione e individua la sigla o denominazione esatta',
+                'Cerca diciture come "si applica il CCNL Commercio" o "Metalmeccanici" insieme al livello di inquadramento',
+                'Se non lo trovi subito nel contratto, controlla l’intestazione della busta paga e la sezione dedicata a livello e paga base',
+                'Consulta il testo integrale sull’Archivio Contratti del CNEL per verificare minimi tabellari, tredicesima/quattordicesima e ore di ferie previste'
+            ],
+            commonErrors: [
+                'Controllare solo la retribuzione lorda senza verificare livello, scatti di anzianità o mensilità aggiuntive del CCNL',
+                'Confondere un accordo aziendale integrativo con il Contratto Collettivo Nazionale applicato'
+            ],
+            checklist: ['CCNL esatto e livello individuati', 'Tabella retributiva consultata su archivio CNEL'],
+            faqs: [
+                { q: 'Dove trovo gratis il testo ufficiale aggiornato del mio CCNL?', a: 'Nell’Archivio Contratti pubblico del CNEL (cnel.it/Archivio-Contratti) o presso le sedi sindacali e i siti delle associazioni di categoria.' },
+                { q: 'Il datore di lavoro può applicare un contratto diverso rispetto alle mansioni?', a: 'L’inquadramento e il CCNL devono rispettare il settore effettivo e le mansioni svolte; in caso di anomalie puoi chiedere verifica a un sindacato o patronato.' }
             ],
             officialLinksV2: [
                 {
@@ -760,6 +786,59 @@ export const modulo_10_lavoro_disoccupazione: Module = {
                     type: 'official',
                     usedFor: 'Destinatari e domanda',
                     lastCheckedAt: '2026-08-14',
+                },
+            ],
+        },
+        {
+            id: 'somma-non-imponibile-naspi-cig',
+            slug: 'somma-non-imponibile-naspi-cig-rinuncia',
+            title: 'Somma non imponibile su NASpI e CIG: quando conviene rinunciare',
+            category: 'lavoro',
+            audience: ['lavoratori'],
+            level: 'base',
+            estimatedMinutes: 10,
+            mainEntity: 'INPS',
+            summary: 'Dal 2026 somma non imponibile, trattamento integrativo e ulteriore detrazione arrivano anche su NASpI, DIS-COLL, CIG e disoccupazione agricola. Le soglie si misurano sul reddito complessivo dell’anno: ecco come decidere se tenerli o rinunciare.',
+            status: 'published',
+            qualityGatePassed: true,
+            lastReviewedAt: '2026-11-30',
+            whenToDo: 'A fine anno, prima che l’INPS accrediti gli importi maturati (dicembre 2026), se nello stesso anno hai avuto anche altri redditi.',
+            steps: [
+                'Somma tutti i redditi dell’anno: stipendi (dalle buste paga), indennità INPS (dal Fascicolo previdenziale) e altri compensi',
+                'Confronta il totale con le soglie indicate nel Messaggio INPS n. 3649/2026 (a partire da 20.000 euro per la somma non imponibile)',
+                'Se resti sotto la soglia non devi fare nulla: l’accredito è automatico sullo stesso IBAN dell’indennità',
+                'Se prevedi di superarla, usa il servizio online INPS di rinuncia (o un patronato) entro il termine indicato nel servizio',
+                'Conserva la ricevuta e controlla la Certificazione Unica 2027 prima della dichiarazione dei redditi',
+            ],
+            commonErrors: [
+                'Considerare solo l’importo della NASpI e dimenticare gli stipendi percepiti prima o dopo nello stesso anno',
+                'Rinunciare «per prudenza» senza calcolare il reddito: il beneficio si recupera comunque in dichiarazione, ma con mesi di ritardo',
+            ],
+            checklist: ['Reddito complessivo 2026 stimato', 'Scelta fatta (accredito o rinuncia)', 'Ricevuta di rinuncia salvata, se presentata'],
+            faqs: [
+                { q: 'Se rinuncio perdo il beneficio per sempre?', a: 'No. Se a consuntivo i requisiti risultano rispettati, puoi recuperare l’importo nel Modello 730 o Redditi dell’anno successivo.' },
+                { q: 'Cosa succede se non rinuncio e supero la soglia?', a: 'Dovrai restituire quanto ricevuto in sede di dichiarazione dei redditi, sotto forma di conguaglio a debito.' },
+            ],
+            officialLinksV2: [
+                {
+                    sourceId: 'inpsMessaggio3649Arretrati2026',
+                    useWhen: 'Regole, soglie di reddito e procedura di rinuncia',
+                    beforeOpening: ['Stima del reddito complessivo 2026'],
+                },
+                {
+                    sourceId: 'inpsFascicoloPrevidenziale',
+                    useWhen: 'Controllare gli importi già pagati dall’INPS',
+                    beforeOpening: ['SPID, CIE o CNS'],
+                },
+            ],
+            sources: [
+                {
+                    title: 'INPS — Messaggio n. 3649 del 10 novembre 2026',
+                    organization: 'INPS',
+                    url: 'https://www.inps.it/it/it/inps-comunica/atti/circolari-messaggi-e-normativa/dettaglio.messaggi.2026.11.messaggio-numero-3649-del-10-11-2026.html',
+                    type: 'official',
+                    usedFor: 'Misure fiscali su prestazioni non pensionistiche e rinuncia',
+                    lastCheckedAt: '2026-11-30',
                 },
             ],
         }

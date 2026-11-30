@@ -10,7 +10,7 @@ import { siteStats } from '@/config/siteStats'
 
 export const dynamic = 'force-static'
 
-const KEY_HUBS = new Set([
+const HIGH_INTENT_PAGES = new Set([
     '/about/',
     '/moduli/',
     '/percorsi/',
@@ -24,10 +24,33 @@ const KEY_HUBS = new Set([
     '/novita/',
     '/faq/',
     '/scadenze/',
+    '/scadenze/2027/',
     '/confronti/',
+    '/confronti/spid-cie-it-wallet/',
+    '/confronti/truffe-come-riconoscerle/',
+    '/bonus-2027/',
+    '/isee-2027/',
+    '/pensioni-2027/',
     '/guide/',
+    '/guide/f24-acconti/',
+    '/guide/rateizzazione-cartelle/',
     '/tool/',
+    '/tool/trova-bonus/',
+    '/tool/calcolo-stipendio-netto/',
+    '/tool/calcolo-tredicesima/',
+    '/tool/trova-procedura/',
+    '/tool/calcolo-consumo-elettrico/',
     '/ai/',
+])
+
+const LOW_PRIORITY_UTILITY = new Set([
+    '/contact/',
+    '/privacy/',
+    '/termini/',
+    '/accessibilita/',
+    '/trasparenza/',
+    '/metodo-editoriale/',
+    '/aiuto/',
 ])
 
 const staticRoutes = [
@@ -70,7 +93,6 @@ const staticRoutes = [
     '/trasparenza/',
     '/metodo-editoriale/',
     '/aiuto/',
-    '/profilo/',
     '/adelajdo-haxhiaj/',
 ]
 
@@ -147,8 +169,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     const staticEntries = staticRoutes.map((route) =>
         entry(
             route,
-            route === '/' ? 1 : KEY_HUBS.has(route) ? 0.9 : 0.7,
-            route === '/novita/' || route === '/' ? 'weekly' : 'monthly',
+            route === '/' ? 1 : HIGH_INTENT_PAGES.has(route) ? 0.9 : LOW_PRIORITY_UTILITY.has(route) ? 0.4 : 0.6,
+            route === '/novita/' || route === '/' || route === '/scadenze/' ? 'weekly' : 'monthly',
         ),
     )
 

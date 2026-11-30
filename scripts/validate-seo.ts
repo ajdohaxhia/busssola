@@ -12,8 +12,13 @@ function validateSEO(filePath: string) {
 
     const title = attr(html, /<title>(.*?)<\/title>/i)
     if (!title) errors.push('Missing <title>')
-    else if (title === 'Busssola' && !filePath.endsWith('out/index.html') && !filePath.endsWith('./out/index.html')) {
-        errors.push(`Generic title: ${title}`)
+    else {
+        if (title === 'Busssola' && !filePath.endsWith('out/index.html') && !filePath.endsWith('./out/index.html')) {
+            errors.push(`Generic title: ${title}`)
+        }
+        if (title.includes('| Busssola | Busssola')) {
+            errors.push(`Duplicate brand suffix in title: ${title}`)
+        }
     }
 
     if (!attr(html, /<meta name="description" content="(.*?)"/i)) {
@@ -32,6 +37,9 @@ function validateSEO(filePath: string) {
 
     if (!attr(html, /<meta property="og:title" content="(.*?)"/i)) errors.push('Missing og:title')
     if (!attr(html, /<meta property="og:description" content="(.*?)"/i)) errors.push('Missing og:description')
+    if (html.includes('BAILOUT_TO_CLIENT_SIDE_RENDERING')) errors.push('SSR bailout detected (BAILOUT_TO_CLIENT_SIDE_RENDERING)')
+    if (html.includes('<template id="B:0">')) errors.push('Suspended Suspense template detected in static HTML')
+    if (html.includes('"value":"unknown"')) errors.push('Invalid Schema.org MonetaryAmount value "unknown"')
 
     return errors.length > 0 ? errors : null
 }
@@ -42,6 +50,9 @@ function main() {
     const pages = [
         './out/index.html',
         './out/moduli/index.html',
+        './out/moduli/categoria/scuola/index.html',
+        './out/moduli/categoria/bonus/index.html',
+        './out/moduli/categoria/soldi/index.html',
         './out/sos/index.html',
         './out/faq/index.html',
         './out/about/index.html',
@@ -53,9 +64,18 @@ function main() {
         './out/glossario/index.html',
         './out/guide/index.html',
         './out/guide/rateizzazione-cartelle/index.html',
+        './out/guide/f24-acconti/index.html',
+        './out/confronti/index.html',
+        './out/confronti/spid-cie-it-wallet/index.html',
+        './out/confronti/truffe-come-riconoscerle/index.html',
+        './out/bonus-2027/index.html',
+        './out/isee-2027/index.html',
+        './out/pensioni-2027/index.html',
         './out/scadenze/index.html',
+        './out/scadenze/2027/index.html',
         './out/tool/index.html',
         './out/tool/calcolo-tredicesima/index.html',
+        './out/ai/index.html',
     ]
 
     let failed = false
@@ -67,6 +87,16 @@ function main() {
             failed = true
         } else {
             console.log(`  ✅ ${page} SEO looks good`)
+        }
+    }
+
+    if (fs.existsSync('./out/sitemap.xml')) {
+        const sitemap = fs.readFileSync('./out/sitemap.xml', 'utf-8')
+        if (sitemap.includes('/profilo/') || sitemap.includes('/cerca/')) {
+            console.error('  ❌ out/sitemap.xml contains noindex URL (/profilo/ or /cerca/)')
+            failed = true
+        } else {
+            console.log('  ✅ out/sitemap.xml excludes noindex routes')
         }
     }
 

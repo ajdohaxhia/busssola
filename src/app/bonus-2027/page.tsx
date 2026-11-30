@@ -13,7 +13,7 @@ import { buildSeoMetadata } from '@/lib/seo'
 import { absoluteUrl } from '@/lib/seo-core'
 
 export const metadata = buildSeoMetadata({
-    title: 'Guida Completa ai Bonus 2027: Requisiti ISEE, Domande e Scadenze',
+    title: 'Bonus 2027: guida ISEE, Assegno Unico e domande',
     description: 'Tutti i bonus e le agevolazioni confermati per il 2027 in Italia: Assegno Unico, Carta Dedicata a Te, Bonus Asilo Nido, detrazioni edilizie e bonus sociali in bolletta.',
     path: '/bonus-2027/',
     keywords: [
@@ -120,7 +120,7 @@ export default function Bonus2027Page() {
             name: 'Busssola',
         },
         datePublished: '2026-11-01',
-        dateModified: '2026-11-27',
+        dateModified: '2026-11-29',
     }
 
     const faqSchema = {

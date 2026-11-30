@@ -7,7 +7,7 @@ import { absoluteUrl } from '@/lib/seo-core'
 import { StipendioNettoClient } from './StipendioNettoClient'
 
 export const metadata = buildSeoMetadata({
-    title: 'Calcolo Stipendio Netto da RAL: Simulatore Busta Paga Mensile e Annua',
+    title: 'Calcolo stipendio netto da RAL: simulatore IRPEF',
     description: 'Calcola gratis lo stipendio netto mensile e annuo dalla tua RAL. Simulatore trasparente con le aliquote IRPEF a 3 scaglioni, contributi IVS 9,19% e detrazioni TUIR.',
     path: '/tool/calcolo-stipendio-netto/',
     keywords: [

@@ -183,6 +183,47 @@ export default function Home() {
                 </p>
             </section>
 
+            {/* FESTIVE-START: card stagionale di dicembre — rimuovere dopo il 7 gennaio (vedi docs/handoff-decorazioni-natalizie.md) */}
+            <section
+                aria-labelledby="dicembre-in-una-bussola"
+                className="relative overflow-hidden rounded-xl border border-[#B91C1C]/25 bg-[#FEF2F2] p-6 md:p-8"
+            >
+                <svg aria-hidden="true" viewBox="0 0 120 120" className="pointer-events-none absolute -right-6 -top-6 h-36 w-36 text-[#047857]/15">
+                    <path fill="currentColor" d="M60 4 L74 40 L64 40 L84 70 L70 70 L96 108 L24 108 L50 70 L36 70 L56 40 L46 40 Z" />
+                </svg>
+                <div className="relative space-y-4 max-w-3xl">
+                    <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#991B1B]">
+                        <Gift className="h-4 w-4" aria-hidden="true" /> Speciale feste · Dicembre 2026
+                    </p>
+                    <h2 id="dicembre-in-una-bussola" className="font-display text-2xl md:text-3xl font-semibold">
+                        Dicembre in una bussola: pagamenti e scadenze prima delle feste
+                    </h2>
+                    <ul className="grid gap-2 text-sm text-secondary sm:grid-cols-2">
+                        <li><strong className="text-foreground">1 dic</strong> · Pensioni con tredicesima e importo aggiuntivo</li>
+                        <li><strong className="text-foreground">7 dic</strong> · Ultimo giorno di tolleranza rate Rottamazione-quater</li>
+                        <li><strong className="text-foreground">15 dic</strong> · Domande Rottamazione enti locali e prima tranche ADI</li>
+                        <li><strong className="text-foreground">16 dic</strong> · Saldo IMU 2026</li>
+                        <li><strong className="text-foreground">23 dic</strong> · Ricarica ADI anticipata per Natale</li>
+                        <li><strong className="text-foreground">28 dic</strong> · Acconto IVA (il 27 è domenica)</li>
+                    </ul>
+                    <div className="flex flex-wrap gap-3">
+                        <Link
+                            href="/novita/calendario-civico-dicembre-2026-pensioni-adi-imu-rottamazioni"
+                            className="inline-flex items-center gap-2 rounded-md bg-foreground px-4 py-2 text-sm font-semibold text-background hover:bg-primary-hover"
+                        >
+                            Leggi il calendario completo <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                        </Link>
+                        <Link
+                            href="/tool/calcolo-tredicesima/"
+                            className="inline-flex items-center gap-2 rounded-md border border-border bg-surface px-4 py-2 text-sm font-semibold text-foreground hover:border-foreground/40"
+                        >
+                            Calcola la tredicesima
+                        </Link>
+                    </div>
+                </div>
+            </section>
+            {/* FESTIVE-END */}
+
             <SecurityAlertBanner variant="home" />
 
             <section className="space-y-6">
@@ -208,7 +249,18 @@ export default function Home() {
                 <p className="text-secondary max-w-2xl">
                     Calcolatori pratici ed educativi eseguiti al 100% in locale nel tuo browser. Nessun dato personale viene salvato né inviato a server esterni.
                 </p>
-                <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                    <Link href="/tool/calcolo-tredicesima/">
+                        <Card className="p-6 h-full space-y-3 border-primary/30 hover:border-primary">
+                            <span className="w-10 h-10 flex items-center justify-center bg-rose-500/10 text-rose-600 dark:text-rose-400 rounded-lg">
+                                <Gift className="w-5 h-5" />
+                            </span>
+                            <h3 className="font-display font-semibold text-xl">Tredicesima Netta</h3>
+                            <p className="text-sm text-secondary leading-relaxed">
+                                Simula la gratifica natalizia da RAL o mensile con ratei, contributi IVS, IRPEF e Bonus Natale.
+                            </p>
+                        </Card>
+                    </Link>
                     <Link href="/tool/calcolo-stipendio-netto">
                         <Card className="p-6 h-full space-y-3 hover:border-primary">
                             <span className="w-10 h-10 flex items-center justify-center bg-primary/10 text-primary rounded-lg">
@@ -251,6 +303,68 @@ export default function Home() {
                             <p className="text-sm text-secondary leading-relaxed">
                                 Calcola quanto spendi in bolletta per condizionatore, lavatrice e boiler con tariffa ARERA e consigli ENEA.
                             </p>
+                        </Card>
+                    </Link>
+                </div>
+            </section>
+
+            <section className="space-y-6">
+                <SectionHead title="Guide speciali e confronti 2026–2027" href="/guide/" linkLabel="Tutte le guide" />
+                <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <Link href="/isee-2027/">
+                        <Card className="p-5 h-full space-y-2 hover:border-primary">
+                            <p className="text-xs font-medium text-primary">INPS · DSU 2027</p>
+                            <h3 className="font-display font-semibold text-lg">ISEE 2027 e BTP</h3>
+                            <p className="text-sm text-secondary">Documenti 2025, esclusione titoli fino a 50.000€ e rinnovo DSU precompilata.</p>
+                        </Card>
+                    </Link>
+                    <Link href="/bonus-2027/">
+                        <Card className="p-5 h-full space-y-2 hover:border-primary">
+                            <p className="text-xs font-medium text-primary">Agevolazioni</p>
+                            <h3 className="font-display font-semibold text-lg">Guida Bonus 2027</h3>
+                            <p className="text-sm text-secondary">Assegno Unico, Carta Dedicata a Te, bonus asilo nido e bollette per fasce ISEE.</p>
+                        </Card>
+                    </Link>
+                    <Link href="/pensioni-2027/">
+                        <Card className="p-5 h-full space-y-2 hover:border-primary">
+                            <p className="text-xs font-medium text-primary">Previdenza</p>
+                            <h3 className="font-display font-semibold text-lg">Pensioni 2027</h3>
+                            <p className="text-sm text-secondary">Vecchiaia, anticipata, APE Sociale e cedolino di dicembre con tredicesima.</p>
+                        </Card>
+                    </Link>
+                    <Link href="/guide/rateizzazione-cartelle/">
+                        <Card className="p-5 h-full space-y-2 hover:border-primary">
+                            <p className="text-xs font-medium text-primary">Fisco · AdER</p>
+                            <h3 className="font-display font-semibold text-lg">Rateizzazione Cartelle</h3>
+                            <p className="text-sm text-secondary">Fino a 84 e 96 rate senza ISEE fino a 120.000€ e rottamazione enti locali.</p>
+                        </Card>
+                    </Link>
+                    <Link href="/guide/f24-acconti/">
+                        <Card className="p-5 h-full space-y-2 hover:border-primary">
+                            <p className="text-xs font-medium text-primary">Tributi · F24</p>
+                            <h3 className="font-display font-semibold text-lg">Modello F24 Acconti</h3>
+                            <p className="text-sm text-secondary">Codici tributo 4034 e 1791, metodo storico vs previsionale e ravvedimento.</p>
+                        </Card>
+                    </Link>
+                    <Link href="/confronti/spid-cie-it-wallet/">
+                        <Card className="p-5 h-full space-y-2 hover:border-primary">
+                            <p className="text-xs font-medium text-primary">Identità Digitale</p>
+                            <h3 className="font-display font-semibold text-lg">SPID vs CIE vs IT-Wallet</h3>
+                            <p className="text-sm text-secondary">Confronto completo su costi, livelli 1-2-3, chip NFC e patente su App IO.</p>
+                        </Card>
+                    </Link>
+                    <Link href="/confronti/truffe-come-riconoscerle/">
+                        <Card className="p-5 h-full space-y-2 hover:border-primary">
+                            <p className="text-xs font-medium text-primary">Difesa Digitale</p>
+                            <h3 className="font-display font-semibold text-lg">Matrice Truffe & Phishing</h3>
+                            <p className="text-sm text-secondary">Smishing SMS, false telefonate banca, siti clone CIE, ClickFix e finte PEC.</p>
+                        </Card>
+                    </Link>
+                    <Link href="/ai/">
+                        <Card className="p-5 h-full space-y-2 hover:border-primary">
+                            <p className="text-xs font-medium text-primary">Busssola AI</p>
+                            <h3 className="font-display font-semibold text-lg">AI Gratis e Privacy</h3>
+                            <p className="text-sm text-secondary">ChatGPT, Gemini e Claude a confronto per studio e lavoro senza perdere dati.</p>
                         </Card>
                     </Link>
                 </div>

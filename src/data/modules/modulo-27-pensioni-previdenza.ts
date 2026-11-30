@@ -3,7 +3,7 @@ import { published, src, ol } from './civicPublished';
 
 export const modulo_27_pensioni_previdenza: Module = {
     id: 'modulo-27-pensioni-previdenza',
-    lastUpdated: '2026-11-27',
+    lastUpdated: '2026-11-29',
     title: 'Pensioni e previdenza',
     description: 'Domanda di pensione INPS, vecchiaia e anticipata, APE sociale, estratto contributivo, ricostituzione e riscatto laurea: orientamento sulle schede ufficiali.',
     category: 'lavoro',
@@ -337,6 +337,7 @@ export const modulo_27_pensioni_previdenza: Module = {
                 ol('inpsFascicoloPrevidenziale', 'Verifica pagamenti e domanda di ricostituzione', []),
             ],
             sources: [
+                src('Messaggio INPS n. 3923 del 27/11/2026 — Quattordicesima e importo aggiuntivo dicembre 2026', 'INPS', 'https://www.inps.it/it/it/inps-comunica/atti/circolari-messaggi-e-normativa/dettaglio.messaggi.2026.11.messaggio-numero-3923-del-27-11-2026.html'),
                 src('Procedura Cedolino della pensione', 'INPS', 'https://www.inps.it/it/it/inps-comunica/diritti-e-obblighi-in-materia-di-sicurezza-sociale-nell-unione-e/procedure/procedura-cedolino-della-pensione.html'),
                 src('Fascicolo previdenziale del cittadino', 'INPS', 'https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.fascicolo-previdenziale-del-cittadino-50865.fascicolo-previdenziale-del-cittadino.html'),
             ],

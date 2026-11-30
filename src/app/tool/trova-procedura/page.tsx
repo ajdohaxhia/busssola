@@ -7,7 +7,7 @@ import { absoluteUrl } from '@/lib/seo-core'
 import { TrovaProceduraClient } from './TrovaProceduraClient'
 
 export const metadata = buildSeoMetadata({
-    title: 'Trova la Procedura Ufficiale: Guida Rapida a Documenti, Lavoro e PA',
+    title: 'Trova procedura PA: documenti e primo passo .gov.it',
     description: 'Assistente rapido per pratiche pubbliche: seleziona il tuo problema (carta d’identità, passaporto, SPID, NASpI, cambio residenza) e scopri il primo passo e i documenti necessari.',
     path: '/tool/trova-procedura/',
     keywords: [

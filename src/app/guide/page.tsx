@@ -7,7 +7,7 @@ import { buildSeoMetadata } from '@/lib/seo'
 import { absoluteUrl } from '@/lib/seo-core'
 
 export const metadata = buildSeoMetadata({
-    title: 'Guide Civiche e Tributarie Pratiche: Passi, Scadenze e Modelli',
+    title: 'Guide pratiche su fisco, F24 e cartelle AdER',
     description: 'Tutte le guide operative di Busssola: istruzioni chiare, tabelle di confronto, codici tributo, verifiche istituzionali e passi da compiere senza burocrazia.',
     path: '/guide/',
     keywords: [

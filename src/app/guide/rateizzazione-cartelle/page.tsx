@@ -13,7 +13,7 @@ import { JsonLd } from '@/components/seo/JsonLd'
 import { buildSeoMetadata } from '@/lib/seo'
 
 export const metadata = buildSeoMetadata({
-    title: 'Rateizzazione Cartelle Esattoriali: Come Chiedere Fino a 84 e 96 Rate senza Documenti',
+    title: 'Rateizzazione cartelle AdER: fino a 84 e 96 rate',
     description: 'Guida pratica alla rateizzazione delle cartelle Agenzia delle Entrate-Riscossione (AdER): piano fino a 84 rate senza ISEE (fino a 120.000€), decadenza dopo 8 rate, simulatore e domanda online.',
     path: '/guide/rateizzazione-cartelle/',
     keywords: [

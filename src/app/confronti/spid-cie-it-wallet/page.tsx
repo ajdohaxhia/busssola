@@ -14,7 +14,7 @@ import { buildSeoMetadata } from '@/lib/seo'
 import { absoluteUrl } from '@/lib/seo-core'
 
 export const metadata = buildSeoMetadata({
-    title: 'SPID vs CIE vs IT-Wallet: Differenze, Costi e Quale Scegliere',
+    title: 'SPID vs CIE vs IT-Wallet: costi e differenze',
     description: 'Confronto definitivo e indipendente tra SPID, Carta d’Identità Elettronica (CIE 3.0) e IT-Wallet su App IO: costi, livelli di sicurezza 1-2-3, chip NFC, patente digitale e validità.',
     path: '/confronti/spid-cie-it-wallet/',
     keywords: [

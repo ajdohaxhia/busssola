@@ -1,15 +1,14 @@
 #!/usr/bin/env npx tsx
 /**
- * fetch-news.ts — Fetches Italian civic news from Google News RSS,
+ * fetch-news.ts — Fetches Italian civic news leads from Google News RSS,
  * deduplicates against existing slugs in src/data/news.ts,
- * and prepends new stub NewsItems for editorial review.
+ * and either prints candidates, stages them in docs/seo/news-candidates.md (--stage),
+ * or writes stub items when explicitly invoked with --write.
  *
  * Usage:
- *   npx tsx scripts/fetch-news.ts            # dry-run (prints what would be added)
- *   npx tsx scripts/fetch-news.ts --write     # writes to src/data/news.ts
- *   npx tsx scripts/fetch-news.ts --write --commit  # also git commit + push
- *
- * Runs in GitHub Actions via .github/workflows/fetch-news.yml
+ *   npx tsx scripts/fetch-news.ts            # dry-run (prints candidates)
+ *   npx tsx scripts/fetch-news.ts --stage    # writes vetted candidates to docs/seo/news-candidates.md
+ *   npx tsx scripts/fetch-news.ts --write    # writes directly to src/data/news.ts (editorial use only)
  */
 
 import { readFileSync, writeFileSync } from 'node:fs'
@@ -283,11 +282,12 @@ function prependToNewsFile(items: NewNewsItem[]): void {
 
 async function main() {
     const args = process.argv.slice(2)
+    const shouldStage = args.includes('--stage')
     const shouldWrite = args.includes('--write')
     const shouldCommit = args.includes('--commit')
 
     console.log('🧭 Busssola News Fetcher')
-    console.log(`   Mode: ${shouldWrite ? (shouldCommit ? 'WRITE + COMMIT' : 'WRITE') : 'DRY RUN'}`)
+    console.log(`   Mode: ${shouldStage ? 'STAGE (docs/seo/news-candidates.md)' : shouldWrite ? (shouldCommit ? 'WRITE + COMMIT' : 'WRITE') : 'DRY RUN'}`)
     console.log(`   Topics: ${TOPICS.length}`)
     console.log()
 
@@ -328,8 +328,11 @@ async function main() {
         // Skip very short/garbage titles
         if (item.title.length < 15) continue
 
-        // Skip local-only city news (AGENTS.md: divieto di doorway e notizie per singola città)
-        if (/Today$/i.test(rss.source) || /\b(a milano|a roma|a napoli|a torino|a novara|a bologna|a firenze|a palermo|a bari)\b/i.test(item.title)) continue
+        // Skip local-only city news or non-Italian domains (AGENTS.md: divieto doorway e fonti non attinenti)
+        if (
+            /Today$|\.vn$|vietnam/i.test(rss.source) ||
+            /\b(a milano|a roma|a napoli|a torino|a novara|a bologna|a firenze|a palermo|a bari|thanh hoa|vietnam)\b/i.test(item.title)
+        ) continue
 
         seenSlugs.add(item.slug)
         newItems.push(item)
@@ -342,15 +345,33 @@ async function main() {
         return
     }
 
-    console.log(`\n🆕 ${newItems.length} new items to add:\n`)
+    console.log(`\n🆕 ${newItems.length} new items found:\n`)
     for (const item of newItems) {
         console.log(`  • [${item.date}] ${item.title}`)
         console.log(`    slug: ${item.slug}`)
         console.log()
     }
 
+    if (shouldStage) {
+        const candidatesPath = resolve(import.meta.dirname ?? __dirname, '../docs/seo/news-candidates.md')
+        const dateStr = new Date().toISOString().slice(0, 10)
+        const lines = [
+            '# Candidati Notizie Civiche (Staging)',
+            '',
+            `Ultimo controllo RSS: **${dateStr}**. Verificare sempre la fonte primaria \`.gov.it\` prima di inserire in \`src/data/news.ts\`.`,
+            '',
+            ...newItems.map(
+                (it) => `- **${it.date}** — ${it.title} _(guide correlate: ${it.relatedGuides.join(', ')})_`
+            ),
+            '',
+        ]
+        writeFileSync(candidatesPath, lines.join('\n'), 'utf-8')
+        console.log(`✅ Staged ${newItems.length} candidates to ${candidatesPath}`)
+        return
+    }
+
     if (!shouldWrite) {
-        console.log('ℹ️  Dry run — pass --write to modify news.ts')
+        console.log('ℹ️  Dry run — pass --stage or --write')
         return
     }
 

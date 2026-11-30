@@ -7,7 +7,7 @@ import { absoluteUrl } from '@/lib/seo-core'
 import { TredicesimaClient } from './TredicesimaClient'
 
 export const metadata = buildSeoMetadata({
-    title: 'Calcolo Tredicesima Netta: Simulatore Busta Paga di Natale e Ratei',
+    title: 'Calcolo tredicesima netta 2026: simulatore gratis',
     description: 'Calcola subito online la tredicesima netta dalla retribuzione lorda o dalla RAL. Formula ufficiale con contributi IVS, ritenute IRPEF, ratei maturati e Bonus Natale.',
     path: '/tool/calcolo-tredicesima/',
     keywords: [

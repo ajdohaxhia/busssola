@@ -13,7 +13,7 @@ import { buildSeoMetadata } from '@/lib/seo'
 import { absoluteUrl } from '@/lib/seo-core'
 
 export const metadata = buildSeoMetadata({
-    title: 'Guida Pensioni 2027: Requisiti di Uscita, Canali e Rivalutazione',
+    title: 'Pensioni 2027: requisiti, età e rivalutazione',
     description: 'Come andare in pensione nel 2027: requisiti per vecchiaia (67 anni), anticipata ordinaria, Quota 103, Opzione Donna, APE Sociale e aumento per perequazione.',
     path: '/pensioni-2027/',
     keywords: [
@@ -101,7 +101,7 @@ export default function Pensioni2027Page() {
             name: 'Busssola',
         },
         datePublished: '2026-11-03',
-        dateModified: '2026-11-27',
+        dateModified: '2026-11-29',
     }
 
     const faqSchema = {

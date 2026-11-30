@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { Compass, Github, Mail } from 'lucide-react'
 import { Container } from './Container'
 import { siteStats } from '@/config/siteStats'
+import { FestiveFooterNote } from './Festive'
 
 export function Footer() {
     const currentYear = new Date().getFullYear()
@@ -55,6 +56,9 @@ export function Footer() {
                             <Link href="/moduli/categoria/soldi">Fisco, 730 e Cartelle</Link>
                             <Link href="/moduli/categoria/casa">Casa, Utenze e Residenza</Link>
                             <Link href="/moduli/categoria/bonus">ISEE, Bonus e Sostegni</Link>
+                            <Link href="/isee-2027">Guida ISEE 2027</Link>
+                            <Link href="/bonus-2027">Guida Bonus 2027</Link>
+                            <Link href="/pensioni-2027">Guida Pensioni 2027</Link>
                             <Link href="/moduli/categoria/truffe">Truffe e Phishing</Link>
                             <Link href="/glossario">Glossario Civico</Link>
                         </nav>
@@ -82,6 +86,7 @@ export function Footer() {
                         </nav>
                     </div>
                 </div>
+                <FestiveFooterNote />
                 <p className="mt-12 pt-6 border-t border-white/10 text-xs text-white/40">
                     © {currentYear} Busssola · Non è un sito della PA · Non è un servizio di emergenza · {siteStats.officialDomain}
                 </p>

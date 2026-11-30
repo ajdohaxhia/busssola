@@ -120,6 +120,38 @@ body h1, body h2, body h3, body h4, body h5, body h6 {
   color: var(--color-background);
 }
 
+/* --- Decorazioni natalizie stagionali (Festive.tsx) --- */
+@keyframes bsl-twinkle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+@keyframes bsl-fall {
+  0% { transform: translate3d(0, -5vh, 0); }
+  100% { transform: translate3d(var(--bsl-drift, 0px), 105vh, 0); }
+}
+
+.bsl-bulb {
+  animation: bsl-twinkle 2.6s ease-in-out infinite;
+}
+
+.bsl-flake {
+  position: absolute;
+  top: 0;
+  border-radius: 9999px;
+  background: #94A3B8;
+  opacity: 0.35;
+  animation-name: bsl-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bsl-bulb { animation: none; }
+  .bsl-snow { display: none; }
+}
+
 @media print {
   .print\\:hidden { display: none !important; }
   body { background: white; }

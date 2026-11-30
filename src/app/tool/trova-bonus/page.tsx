@@ -7,7 +7,7 @@ import { absoluteUrl } from '@/lib/seo-core'
 import { TrovaBonusClient } from './TrovaBonusClient'
 
 export const metadata = buildSeoMetadata({
-    title: 'Trova le tue Agevolazioni e Bonus 2027: Questionario Guidato Online',
+    title: 'Trova bonus 2027 e agevolazioni ISEE: test gratis',
     description: 'Questionario interattivo e anonimo per scoprire quali bonus, sussidi e agevolazioni spettano alla tua famiglia in base a ISEE, figli e lavoro.',
     path: '/tool/trova-bonus/',
     keywords: [

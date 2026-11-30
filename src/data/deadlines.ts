@@ -17,7 +17,7 @@ export interface CivicDeadline {
     lastReviewedAt: string
 }
 
-const D = '2026-11-27'
+const D = '2026-11-30'
 
 const src = (title: string, organization: string, url: string): Source => ({
     title,
@@ -61,6 +61,7 @@ export const CIVIC_DEADLINES: CivicDeadline[] = [
         newsLink: '/novita/scadenza-30-novembre-2026-rottamazione-quinquies-quater-riammessi-ader',
         sources: [
             src('Prossime scadenze definizione agevolata 2026', 'Agenzia delle Entrate-Riscossione', 'https://www.agenziaentrateriscossione.gov.it/it/prossime-scadenze/#y=2026'),
+            src('Comunicato AdER 26/11/2026 su rate del 30 novembre', 'Agenzia delle Entrate-Riscossione', 'https://www.agenziaentrateriscossione.gov.it/export/.files/it/comunicati/Comunicato-stampa-Agenzia-delle-entrate-Riscossione_26112026.pdf'),
             src('Rottamazioni: scadenza al 30 novembre per quinquies, quater e riammessi', 'Agenzia delle Entrate — FiscoOggi', 'https://www.fiscooggi.it/portale/-/rottamazioni-scadenza-al-30-novembre-per-quinquies-quater-e-riammessi'),
         ],
         lastReviewedAt: D,
@@ -101,6 +102,42 @@ export const CIVIC_DEADLINES: CivicDeadline[] = [
         lastReviewedAt: D,
     },
     {
+        id: 'assegno-inclusione-dicembre-2026',
+        date: '2026-12-15',
+        title: 'Assegno di Inclusione (ADI) dicembre 2026: prime erogazioni (15 dic) e rinnovi natalizi anticipati (23 dic)',
+        category: 'famiglia',
+        entity: 'INPS',
+        summary: 'Secondo il calendario annuale INPS (Messaggio n. 214/2026), il pagamento ADI di dicembre arriva dal 15 dicembre per nuove domande/arretrati e con ricarica anticipata al 23 dicembre per i rinnovi mensili in corso.',
+        whoIsAffected: 'Nuclei familiari con domanda ADI accolta e Patto di Attivazione Digitale (PAD) sottoscritto.',
+        whatToDo: 'Controlla l’esito dell’istruttoria nel Portale Siisl / MyINPS e verifica il saldo sulla Carta ADI a partire dal 15 o dal 23 dicembre.',
+        whatHappensIfNot: 'Eventuali sospensioni dipendono da mancato aggiornamento DSU/ISEE o mancata conferma presenze ai centri per l’impiego.',
+        modelLink: '/modelli/assegno-inclusione',
+        guideLink: '/moduli/modulo-23-bonus-isee',
+        newsLink: '/novita/inps-messaggio-3923-pensioni-dicembre-tredicesima-adi-2026',
+        sources: [
+            src('Messaggio INPS n. 214/2026 — Calendario pagamenti ADI', 'INPS', 'https://www.inps.it/it/it/inps-comunica/atti/circolari-messaggi-e-normativa/dettaglio.messaggi.2026.01.messaggio-numero-214-del-22-01-2026.html'),
+        ],
+        lastReviewedAt: D,
+    },
+    {
+        id: 'rottamazione-quinquies-enti-locali-2026',
+        date: '2026-12-15',
+        title: 'Rottamazione-quinquies enti locali (IMU, TARI, multe, bollo 2000-2023): termine domande online',
+        category: 'fisco',
+        entity: 'Agenzia delle Entrate-Riscossione / Comuni e Regioni',
+        summary: 'Ultimo giorno per presentare telematicamente la domanda di adesione alla Rottamazione-quinquies degli enti territoriali aderenti (D.L. 38/2026 conv. L. 88/2026), con stralcio di sanzioni e interessi sui carichi 2000–2023.',
+        whoIsAffected: 'Contribuenti con cartelle comunali o regionali (IMU, TARI, sanzioni stradali, bollo auto) affidate ad AdER da uno dei circa 1.500 enti che hanno aderito.',
+        whatToDo: 'Verifica l’adesione del tuo Comune sul sito AdER, richiedi il Prospetto informativo online e invia l’istanza telematica entro il 15 dicembre.',
+        whatHappensIfNot: 'Impossibilità di beneficiare dello stralcio di sanzioni e interessi sulle pendenze locali interessate.',
+        modelLink: '/modelli/cartelle-ader',
+        guideLink: '/moduli/modulo-28-cartelle-riscossione',
+        newsLink: '/novita/scadenze-30-novembre-e-rottamazione-enti-locali-15-dicembre-2026',
+        sources: [
+            src('Comunicato AdER — Rottamazione-quinquies enti territoriali', 'Agenzia delle Entrate-Riscossione', 'https://www.agenziaentrateriscossione.gov.it/export/.files/it/comunicati/Comunicato-Agenzia-delle-entrate-Riscossione_15102026.pdf'),
+        ],
+        lastReviewedAt: D,
+    },
+    {
         id: 'carta-dedicata-a-te-primo-acquisto',
         date: '2026-12-16',
         title: 'Carta «Dedicata a te» 500€: termine perentorio primo acquisto nei negozi convenzionati',
@@ -134,6 +171,39 @@ export const CIVIC_DEADLINES: CivicDeadline[] = [
             src('Delibere IMU comunali', 'Dipartimento delle Finanze', 'https://www.finanze.gov.it/it/fiscalita/fiscalita-regionale-e-locale/Imposta-municipale-propria-IMU/Regolamenti-e-aliquote-ricerca/'),
         ],
         lastReviewedAt: D,
+    },
+    {
+        id: 'siisl-vacancy-incentivi-assunzioni-2026',
+        date: '2026-12-01',
+        title: 'Incentivi alle assunzioni: obbligo di pubblicazione della vacancy sul SIISL',
+        category: 'lavoro',
+        entity: 'INPS / Ministero del Lavoro',
+        summary: 'Dal 1° dicembre 2026 gli sgravi contributivi per le nuove assunzioni spettano solo se la posizione è stata pubblicata sul SIISL e l’ID vacancy è indicato in UniEmens (INPS Messaggio n. 3661/2026).',
+        whoIsAffected: 'Datori di lavoro privati e consulenti del lavoro che assumono con incentivi contributivi.',
+        whatToDo: 'Pubblica la posizione sul SIISL prima dell’assunzione e trasmetti l’ID vacancy all’ufficio paghe per la denuncia UniEmens.',
+        whatHappensIfNot: 'L’incentivo non può essere fruito per le assunzioni effettuate dal 1° dicembre 2026, anche se gli altri requisiti sono rispettati.',
+        guideLink: '/moduli/modulo-10-lavoro-disoccupazione',
+        newsLink: '/novita/siisl-obbligo-pubblicazione-vacancy-incentivi-assunzioni-1-dicembre-2026',
+        sources: [
+            src('INPS — Messaggio n. 3661 del 10 novembre 2026: SIISL e incentivi contributivi', 'INPS', 'https://www.inps.it/it/it/inps-comunica/atti/circolari-messaggi-e-normativa/dettaglio.messaggi.2026.11.messaggio-numero-3661-del-10-11-2026.html'),
+        ],
+        lastReviewedAt: '2026-11-30',
+    },
+    {
+        id: 'acconto-iva-2026',
+        date: '2026-12-28',
+        title: 'Acconto IVA 2026 (slitta dal 27 dicembre, domenica)',
+        category: 'fisco',
+        entity: 'Agenzia delle Entrate',
+        summary: 'Versamento con F24 dell’acconto IVA annuale (codici tributo 6013 per i mensili e 6035 per i trimestrali). Poiché il 27 dicembre 2026 cade di domenica, il termine slitta a lunedì 28 dicembre.',
+        whoIsAffected: 'Titolari di partita IVA in regime ordinario (esclusi i forfettari e chi non deve versare l’acconto in base ai metodi previsti).',
+        whatToDo: 'Calcola l’acconto con il metodo storico, previsionale o analitico e invia l’F24 telematico entro lunedì 28 dicembre 2026.',
+        whatHappensIfNot: 'Sanzione per omesso versamento, riducibile con ravvedimento operoso in base ai giorni di ritardo.',
+        guideLink: '/guide/f24-acconti',
+        sources: [
+            src('Agenzia delle Entrate — Scadenzario fiscale dicembre 2026', 'Agenzia delle Entrate', 'https://www1.agenziaentrate.gov.it/servizi/scadenzario/main.php?mesesel=12-2026'),
+        ],
+        lastReviewedAt: '2026-11-30',
     },
     {
         id: 'scadenza-validita-isee-2026',

@@ -20,8 +20,8 @@ import { buildSeoMetadata } from '@/lib/seo'
 import { absoluteUrl } from '@/lib/seo-core'
 
 export const metadata = buildSeoMetadata({
-    title: 'Truffe e Phishing: Matrice di Riconoscimento Canale per Canale',
-    description: 'Come riconoscere subito SMS truffa (smishing), finte telefonate della banca (vishing), email malevole, WhatsApp del "figlio in difficoltà" e finti QR code. I segnali d’allarme e cosa fare.',
+    title: 'Truffe e phishing: come riconoscerli e difendersi',
+    description: 'Come riconoscere subito SMS truffa (smishing), finte telefonate della banca (vishing), email malevole, ClickFix e falsi QR code. I segnali d’allarme e cosa fare.',
     path: '/confronti/truffe-come-riconoscerle/',
     keywords: [
         'come riconoscere sms truffa',
@@ -160,7 +160,7 @@ export default function TruffeRiconoscerlePage() {
             name: 'Busssola',
         },
         datePublished: '2026-10-18',
-        dateModified: '2026-11-27',
+        dateModified: '2026-11-29',
     }
 
     const faqSchema = {

@@ -1,6 +1,14 @@
-import { buildSeoMetadata, HUB_METADATA_BUILDER } from '@/lib/seo'
+import { buildSeoMetadata, HUB_METADATA_BUILDER, SITE_NAME } from '@/lib/seo'
 
-export const metadata = buildSeoMetadata(HUB_METADATA_BUILDER('modelli'))
+const hubMeta = buildSeoMetadata(HUB_METADATA_BUILDER('modelli'))
+
+export const metadata = {
+    ...hubMeta,
+    title: {
+        default: 'Modelli e kit documentali Italia',
+        template: `%s | ${SITE_NAME}`,
+    },
+}
 
 export default function ModelliLayout({ children }: { children: React.ReactNode }) {
     return <>{children}</>

@@ -8,7 +8,7 @@ import { buildSeoMetadata } from '@/lib/seo'
 import { absoluteUrl } from '@/lib/seo-core'
 
 export const metadata = buildSeoMetadata({
-    title: 'Scadenze 2027: Calendario Fiscale, ISEE, IMU e Adempimenti Civici',
+    title: 'Scadenze 2027: ISEE, IMU, Canone RAI e INPS',
     description: 'Guida completa al calendario scadenze 2027 in Italia: date e adempimenti per rinnovo ISEE 2027, rottamazione-quater, canone RAI, iscrizioni scolastiche, CU e acconto IMU.',
     path: '/scadenze/2027/',
     keywords: [

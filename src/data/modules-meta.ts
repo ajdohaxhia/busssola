@@ -225,11 +225,11 @@ export const MODULES_MAP: ModuleMetadata[] = [
     "number": 0,
     "title": "Lavoro e Disoccupazione",
     "description": "Guida ai principali servizi digitali legati al mondo del lavoro, al sostegno al reddito e alla cessazione dei rapporti lavorativi.",
-    "lessonCount": 15,
+    "lessonCount": 16,
     "difficulty": "base",
     "icon": "Briefcase",
     "category": "lavoro",
-    "lastUpdated": "2026-08-27",
+    "lastUpdated": "2026-11-30",
     "featuredType": "none"
   },
   {
@@ -396,7 +396,7 @@ export const MODULES_MAP: ModuleMetadata[] = [
     "difficulty": "intermedia",
     "icon": "Smartphone",
     "category": "casa-digitale",
-    "lastUpdated": "2026-05-16",
+    "lastUpdated": "2026-11-29",
     "featuredType": "none"
   },
   {
@@ -432,7 +432,7 @@ export const MODULES_MAP: ModuleMetadata[] = [
     "difficulty": "intermedia",
     "icon": "Landmark",
     "category": "lavoro",
-    "lastUpdated": "2026-11-27",
+    "lastUpdated": "2026-11-29",
     "featuredType": "none",
     "mainEntity": "INPS"
   },
@@ -445,7 +445,7 @@ export const MODULES_MAP: ModuleMetadata[] = [
     "difficulty": "intermedia",
     "icon": "FileWarning",
     "category": "soldi",
-    "lastUpdated": "2026-11-27",
+    "lastUpdated": "2026-11-29",
     "featuredType": "none",
     "mainEntity": "Agenzia delle entrate-Riscossione"
   },

@@ -11,7 +11,7 @@ import { JsonLd } from '@/components/seo/JsonLd'
 import { buildSeoMetadata } from '@/lib/seo'
 
 export const metadata = buildSeoMetadata({
-    title: 'Modello F24 Acconti Imposte: Codici Tributo, Compilazione e Ravvedimento',
+    title: 'Modello F24 acconti: codici tributo e rate',
     description: 'Guida pratica alla compilazione del Modello F24 per gli acconti IRPEF, forfettari e cedolare secca: codici 4034, 1791, metodo storico vs previsionale e rateizzazione.',
     path: '/guide/f24-acconti/',
     keywords: [

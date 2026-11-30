@@ -3,7 +3,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { KeyboardEvent } from 'react'
 import Link from 'next/link'
-import { useSearchParams } from 'next/navigation'
 import { ArrowRight, Loader2, Search } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import type { SearchIndexPayload, SearchItemType } from '@/types/search'
@@ -44,11 +43,8 @@ const SUGGESTIONS = [
 ]
 
 export function CercaClient() {
-    const searchParams = useSearchParams()
-    const initialQuery = searchParams.get('q') ?? ''
-
-    const [query, setQuery] = useState(initialQuery)
-    const [debounced, setDebounced] = useState(initialQuery)
+    const [query, setQuery] = useState('')
+    const [debounced, setDebounced] = useState('')
     const [items, setItems] = useState<IndexedItem[]>([])
     const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading')
     const [filter, setFilter] = useState<'all' | SearchItemType>('all')
@@ -56,6 +52,15 @@ export function CercaClient() {
 
     const inputRef = useRef<HTMLInputElement>(null)
     const resultRefs = useRef<(HTMLAnchorElement | null)[]>([])
+
+    useEffect(() => {
+        if (typeof window === 'undefined') return
+        const q = new URLSearchParams(window.location.search).get('q') ?? ''
+        if (q) {
+            setQuery(q)
+            setDebounced(q)
+        }
+    }, [])
 
     useEffect(() => {
         let cancelled = false

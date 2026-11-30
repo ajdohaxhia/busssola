@@ -1,4 +1,3 @@
-import { Suspense } from 'react'
 import Link from 'next/link'
 import type { Metadata } from 'next'
 import { Search } from 'lucide-react'
@@ -40,9 +39,7 @@ export default function CercaPage() {
                 />
             </div>
 
-            <Suspense fallback={<p className="text-secondary">Caricamento della ricerca…</p>}>
-                <CercaClient />
-            </Suspense>
+            <CercaClient />
 
             <section className="space-y-4 border-t border-border pt-8" aria-labelledby="aree-tematiche">
                 <h2 id="aree-tematiche" className="text-2xl font-display font-semibold">
