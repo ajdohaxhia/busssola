@@ -22,6 +22,7 @@ import { CATEGORY_SEO_PROFILES } from '@/lib/categorySeo'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { CategoryID } from '@/types'
 import * as Icons from 'lucide-react'
+import { lessonPath } from '@/lib/lessonPath'
 
 export function generateStaticParams() {
     return CATEGORY_IDS.map((id) => ({ slug: id }))
@@ -159,10 +160,10 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
                         Procedure pratiche e schede operative
                     </h2>
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                        {directLessons.map(({ moduleId, moduleTitle, lessonNumber, lesson }) => (
+                        {directLessons.map(({ moduleId, moduleTitle, lesson }) => (
                             <Link
                                 key={`${moduleId}-${lesson.id}`}
-                                href={`/moduli/${moduleId}/lezione/${lessonNumber}/`}
+                                href={lessonPath(moduleId, lesson)}
                                 className="p-5 rounded-2xl border border-border bg-surface hover:border-primary transition-all flex flex-col justify-between gap-3 group"
                             >
                                 <div className="space-y-1.5">

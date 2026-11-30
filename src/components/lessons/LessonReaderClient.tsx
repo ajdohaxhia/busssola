@@ -23,6 +23,7 @@ import { Card } from '@/components/ui/Card'
 import { ALL_MODULES } from '@/data/modules/index'
 import { OFFICIAL_SOURCES } from '@/data/officialSources'
 import { InfoBox, WarningBox, DontDoBox } from '@/components/ui/Boxes'
+import { lessonPath, lessonPathByIndex } from '@/lib/lessonPath'
 
 interface LessonReaderClientProps {
     currentModule: Module;
@@ -84,7 +85,7 @@ export default function LessonReaderClient({ currentModule, lessonIndex }: Lesso
         } else {
             const nextPublished = publishedLessons[publishedIndex]
             const nextFullIndex = currentModule.lessons.findIndex(l => l.id === nextPublished.id)
-            router.push(`/moduli/${currentModule.id}/lezione/${nextFullIndex + 1}`)
+            router.push(lessonPathByIndex(currentModule, nextFullIndex))
         }
     }
 
@@ -309,7 +310,7 @@ export default function LessonReaderClient({ currentModule, lessonIndex }: Lesso
                                     if (!relatedLesson || !relatedModule) return null
                                     
                                     return (
-                                        <Link href={`/moduli/${relatedModule.id}/lezione/${relatedModule.lessons.findIndex(l => l.id === relatedId) + 1}`} key={relatedId}>
+                                        <Link href={lessonPath(relatedModule.id, relatedLesson)} key={relatedId}>
                                             <Card className="p-6 border border-border bg-surface hover:border-primary/40 hover:shadow-xl transition-all h-full group">
                                                 <div className="space-y-1">
                                                     <span className="text-[10px] font-black uppercase text-secondary/40 tracking-widest">{relatedModule.title.replace(/Modulo \d+[b]?:\s*/i, '')}</span>
@@ -373,7 +374,7 @@ export default function LessonReaderClient({ currentModule, lessonIndex }: Lesso
                                 if (publishedIndex > 1) {
                                     const prevPublished = publishedLessons[publishedIndex - 2]
                                     const prevFullIndex = currentModule.lessons.findIndex(l => l.id === prevPublished.id)
-                                    router.push(`/moduli/${currentModule.id}/lezione/${prevFullIndex + 1}`)
+                                    router.push(lessonPathByIndex(currentModule, prevFullIndex))
                                 }
                             }}
                             disabled={publishedIndex === 1}

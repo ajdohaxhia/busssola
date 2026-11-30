@@ -43,7 +43,7 @@ export const CIVIC_PROCEDURES: CivicProcedureItem[] = [
         officialPortalUrl: 'https://www.prenotazionicie.interno.gov.it',
         busssolaGuideUrl: '/moduli/cie-richiesta',
         alternativeProcedures: [
-            { title: 'Come recuperare PIN e PUK della CIE', url: '/moduli/modulo-09-documenti-identita/lezione/4' },
+            { title: 'Come recuperare PIN e PUK della CIE', url: '/moduli/modulo-09-documenti-identita/recuperare-pin-puk-cie/' },
             { title: 'Confronto SPID vs CIE vs IT-Wallet', url: '/confronti/spid-cie-it-wallet' },
         ],
     },
@@ -161,7 +161,7 @@ export const CIVIC_PROCEDURES: CivicProcedureItem[] = [
         whatNeverToDo: 'Non consegnare una semplice lettera cartacea firmata: la legge prevede che le dimissioni ordinarie siano valide esclusivamente se inviate in via telematica.',
         officialPortalName: 'Ministero del Lavoro — Cliclavoro Dimissioni Telematiche',
         officialPortalUrl: 'https://www.cliclavoro.gov.it/Cittadini/Pagine/Dimissioni-Volontarie.aspx',
-        busssolaGuideUrl: '/moduli/modulo-10-lavoro-disoccupazione/lezione/4',
+        busssolaGuideUrl: '/moduli/modulo-10-lavoro-disoccupazione/come-fare-dimissioni-telematiche/',
         alternativeProcedures: [
             { title: 'Verifica giorni di preavviso contrattuale', url: '/moduli/modulo-12-lavoro-diritti' },
         ],

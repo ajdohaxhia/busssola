@@ -10,7 +10,7 @@ import { FestiveSnow } from '@/components/ui/Festive'
 import { cn } from '@/lib/utils'
 
 function isLessonPath(pathname: string | null) {
-    return Boolean(pathname?.match(/^\/moduli\/[^/]+\/lezione\/[^/]+\/?$/))
+    return Boolean(pathname?.match(/^\/moduli\/(?!categoria\/)[^/]+\/(?!lezione\/?$)[^/]+\/?$/))
 }
 export function AppShell({ children }: { children: ReactNode }) {
     const pathname = usePathname()

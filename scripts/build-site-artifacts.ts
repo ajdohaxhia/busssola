@@ -4,6 +4,8 @@
  *
  *  - public/search-index.json  → indice di ricerca full-site (client-side)
  *  - public/feed.xml           → feed RSS delle novità verificate
+ *  - public/_redirects         → redirect 301 dai vecchi URL numerici delle lezioni
+ *                                (/moduli/{id}/lezione/{n}/) ai nuovi URL parlanti
  *
  * Viene eseguito da `prebuild` e `predev` (vedi package.json) e scrive solo
  * dentro `public/`. Nessuna chiamata di rete, nessun dato personale.
@@ -17,12 +19,14 @@ import { CIVIC_NEWS } from '../src/data/news'
 import { LEARNING_PATHS } from '../src/data/paths'
 import { CATEGORY_LABELS } from '../src/lib/categories'
 import { SITE_URL } from '../src/lib/seo-core'
+import { legacyLessonPath, lessonPath } from '../src/lib/lessonPath'
 import type { CategoryID } from '../src/types'
 import type { SearchItem, SearchItemType } from '../src/types/search'
 
 const PUBLIC_DIR = path.join(process.cwd(), 'public')
 const SEARCH_INDEX_PATH = path.join(PUBLIC_DIR, 'search-index.json')
 const FEED_PATH = path.join(PUBLIC_DIR, 'feed.xml')
+const REDIRECTS_PATH = path.join(PUBLIC_DIR, '_redirects')
 
 const TYPE_ORDER: Record<SearchItemType, number> = {
     guida: 0,
@@ -282,11 +286,11 @@ function buildSearchItems(): SearchItem[] {
             keywords: [module.subtitle, module.mainEntity, ...(module.tags ?? [])].filter(Boolean).join(' '),
         })
 
-        module.lessons.forEach((lesson, index) => {
+        module.lessons.forEach((lesson) => {
             items.push({
                 title: lesson.title,
                 summary: truncate(lesson.summary),
-                url: withSlash(`/moduli/${module.id}/lezione/${index + 1}/`),
+                url: lessonPath(module.id, lesson),
                 type: 'lezione',
                 category: categoryLabel(module.category),
                 meta: title,
@@ -411,6 +415,26 @@ function buildFeed() {
     ].join('\n')
 }
 
+/**
+ * Redirect 301 dai vecchi URL numerici delle lezioni ai nuovi URL con slug.
+ * Formato compatibile con Cloudflare Pages e Netlify (max 2.000 regole statiche su Pages).
+ */
+function buildRedirects() {
+    const lines = [
+        '# AUTO-GENERATO da scripts/build-site-artifacts.ts — non modificare a mano.',
+        '# Vecchi URL numerici delle lezioni -> URL parlanti (301 permanente).',
+    ]
+    for (const module of ALL_MODULES) {
+        module.lessons.forEach((lesson, index) => {
+            const from = legacyLessonPath(module.id, index + 1)
+            const to = lessonPath(module.id, lesson)
+            lines.push(`${from} ${to} 301`)
+            lines.push(`${from.slice(0, -1)} ${to} 301`)
+        })
+    }
+    return { content: `${lines.join('\n')}\n`, count: lines.length - 2 }
+}
+
 function main() {
     if (!fs.existsSync(PUBLIC_DIR)) {
         throw new Error(`Directory public/ non trovata: ${PUBLIC_DIR}`)
@@ -425,10 +449,16 @@ function main() {
 
     fs.writeFileSync(SEARCH_INDEX_PATH, `${JSON.stringify(payload)}\n`, 'utf8')
     fs.writeFileSync(FEED_PATH, buildFeed(), 'utf8')
+    const redirects = buildRedirects()
+    if (redirects.count > 2000) {
+        throw new Error(`_redirects: ${redirects.count} regole, oltre il limite di 2.000 di Cloudflare Pages`)
+    }
+    fs.writeFileSync(REDIRECTS_PATH, redirects.content, 'utf8')
 
     const sizeKb = Math.round(Buffer.byteLength(JSON.stringify(payload)) / 1024)
     console.log(`✅ search-index.json: ${items.length} elementi (~${sizeKb} KB)`)
     console.log(`✅ feed.xml: ${Math.min(CIVIC_NEWS.length, 50)} novità`)
+    console.log(`✅ _redirects: ${redirects.count} redirect 301 delle lezioni`)
 }
 
 main()

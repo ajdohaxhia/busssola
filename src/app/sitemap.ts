@@ -7,6 +7,7 @@ import { CIVIC_NEWS } from '@/data/news'
 import { CATEGORY_IDS } from '@/lib/categories'
 import { SITE_URL, withTrailingSlash } from '@/lib/seo-core'
 import { siteStats } from '@/config/siteStats'
+import { lessonPath } from '@/lib/lessonPath'
 
 export const dynamic = 'force-static'
 
@@ -142,9 +143,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
         module.lessons
             .map((lesson, index) => ({ lesson, index }))
             .filter(({ lesson }) => lesson.status === 'published' && lesson.qualityGatePassed)
-            .map(({ index, lesson }) =>
+            .map(({ lesson }) =>
                 entry(
-                    `/moduli/${module.id}/lezione/${index + 1}/`,
+                    lessonPath(module.id, lesson),
                     0.85,
                     'weekly',
                     latest(lesson.lastReviewedAt, module.lastUpdated),

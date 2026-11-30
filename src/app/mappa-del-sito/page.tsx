@@ -12,6 +12,7 @@ import { CIVIC_TEMPLATES } from '@/data/templates'
 import { CIVIC_NEWS } from '@/data/news'
 import { LEARNING_PATHS } from '@/data/paths'
 import { CATEGORY_IDS, CATEGORY_LABELS } from '@/lib/categories'
+import { lessonPath } from '@/lib/lessonPath'
 
 export const metadata: Metadata = buildSeoMetadata({
     title: 'Mappa del sito: tutte le guide, i modelli e le novità',
@@ -153,7 +154,7 @@ export default function MappaDelSitoPage() {
                                         <ul className="mt-1 flex flex-wrap gap-x-4 gap-y-1">
                                             {module.lessons.map((lesson, index) => (
                                                 <li key={`${module.id}-${index}`}>
-                                                    <ItemLink href={`/moduli/${module.id}/lezione/${index + 1}/`}>
+                                                    <ItemLink href={lessonPath(module.id, lesson)}>
                                                         {lesson.title}
                                                     </ItemLink>
                                                 </li>

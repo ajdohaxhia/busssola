@@ -166,7 +166,7 @@ export const SEARCH_INTENT_MAP: SearchIntentRecord[] = [
         confidence: 'high',
         verificationDate: '2026-11-08',
         source: 'Ministero del Lavoro Cliclavoro',
-        existingTargetUrl: '/moduli/modulo-10-lavoro-disoccupazione/lezione/4',
+        existingTargetUrl: '/moduli/modulo-10-lavoro-disoccupazione/come-fare-dimissioni-telematiche/',
         proposedFeature: 'Procedura guidata telematica con preavviso contrattuale',
         estimatedComplexity: 'low',
         contentStatus: 'live',

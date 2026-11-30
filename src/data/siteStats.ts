@@ -1,6 +1,6 @@
 /**
  * AUTO-GENERATED FILE - DO NOT EDIT MANUALLY
- * Generated on: 2026-11-30T17:44:02.462Z
+ * Generated on: 2026-11-30T17:52:43.227Z
  */
 export const siteStats = {
   "totalModules": 51,

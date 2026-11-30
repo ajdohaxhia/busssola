@@ -15,6 +15,7 @@ import { Badge } from '@/components/ui/Badge'
 import { Button } from '@/components/ui/Button'
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs'
 import { SearchBox } from '@/components/ui/SearchBox'
+import { lessonPath } from '@/lib/lessonPath'
 
 const containerVariants = {
     hidden: { opacity: 0 },
@@ -125,7 +126,7 @@ export default function ModuleDetailClient({ currentModule }: ModuleDetailClient
                     <div className="flex flex-wrap items-center gap-4 pt-4">
                         {publishedLessons.length > 0 ? (
                           <Button asChild size="lg" className="rounded-2xl h-16 px-10 text-lg shadow-2xl shadow-primary/30 font-black uppercase tracking-widest active:scale-95 transition-all">
-                              <Link href={`/moduli/${currentModule.id}/lezione/1`}>
+                              <Link href={lessonPath(currentModule.id, publishedLessons[0])}>
                                   <Play className="w-5 h-5 mr-3 fill-current" />
                                   {(moduleProgress.lessonsViewed?.length || 0) > 0 ? 'Riprendi' : 'Inizia Ora'}
                               </Link>
@@ -224,7 +225,7 @@ export default function ModuleDetailClient({ currentModule }: ModuleDetailClient
                             return (
                                 <motion.div variants={itemVariants} key={lesson.id}>
                                     <Link
-                                        href={`/moduli/${currentModule.id}/lezione/${idx + 1}`}
+                                        href={lessonPath(currentModule.id, lesson)}
                                         className="group block overflow-hidden rounded-[2.5rem] bg-surface border-2 border-border hover:border-primary/40 hover:shadow-2xl transition-all p-8 h-full relative"
                                     >
                                         <div className="flex items-start gap-6 text-left">

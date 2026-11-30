@@ -1,61 +1,60 @@
-import { getModuleById, ALL_MODULES } from '@/data/modules/index'
-import { Container } from '@/components/ui/Container'
-import { Button } from '@/components/ui/Button'
 import Link from 'next/link'
-import LessonReaderClient from '@/components/lessons/LessonReaderClient'
-import { Metadata } from 'next'
-import { lessonMetadata, lessonStructuredData } from '@/lib/seo'
-import { JsonLd } from '@/components/seo/JsonLd'
+import type { Metadata } from 'next'
+import { getModuleById, ALL_MODULES } from '@/data/modules/index'
+import { absoluteUrl } from '@/lib/seo-core'
+import { lessonPathByIndex } from '@/lib/lessonPath'
+
+/**
+ * Pagina-ponte per i vecchi URL numerici `/moduli/{id}/lezione/{n}/`.
+ * Il redirect 301 vero è in public/_redirects; questa pagina copre gli host che servono
+ * il file statico prima dei redirect: noindex, canonical e meta refresh verso l'URL parlante.
+ */
+
+type Params = Promise<{ id: string; lessonId: string }>
+
+export const dynamicParams = false
 
 export function generateStaticParams() {
-    const params: { id: string; lessonId: string }[] = []
-    
-    ALL_MODULES.forEach((module) => {
-        module.lessons.forEach((_, index) => {
-            params.push({
-                id: module.id,
-                lessonId: (index + 1).toString(),
-            })
-        })
-    })
-    
-    return params
+    return ALL_MODULES.flatMap((module) =>
+        module.lessons.map((_, index) => ({ id: module.id, lessonId: String(index + 1) })),
+    )
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ id: string; lessonId: string }> }): Promise<Metadata> {
-    const { id, lessonId } = await params
+function target(id: string, lessonId: string) {
     const currentModule = getModuleById(id)
-    const lessonIndex = parseInt(lessonId) - 1
-
-    if (!currentModule || isNaN(lessonIndex) || !currentModule.lessons[lessonIndex]) {
-        return { title: 'Lezione non trovata' }
-    }
-
-    return lessonMetadata(currentModule, currentModule.lessons[lessonIndex], lessonIndex + 1)
+    if (!currentModule) return { path: '/moduli/', title: 'Guide' }
+    const index = Number.parseInt(lessonId, 10) - 1
+    const lesson = currentModule.lessons[index]
+    return lesson
+        ? { path: lessonPathByIndex(currentModule, index), title: lesson.title }
+        : { path: `/moduli/${currentModule.id}/`, title: currentModule.title }
 }
 
-export default async function LessonPage({ params }: { params: Promise<{ id: string; lessonId: string }> }) {
+export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
     const { id, lessonId } = await params
-    const currentModule = getModuleById(id)
-    const lessonIndex = parseInt(lessonId) - 1
-
-    if (!currentModule || isNaN(lessonIndex) || !currentModule.lessons[lessonIndex]) {
-        return (
-            <Container className="py-20 flex flex-col items-center justify-center text-center">
-                <h1 className="text-2xl font-semibold mb-4 text-foreground">Lezione non trovata</h1>
-                <Button asChild variant="outline">
-                    <Link href={`/moduli/${id}`}>Torna al modulo</Link>
-                </Button>
-            </Container>
-        )
+    const { path, title } = target(id, lessonId)
+    return {
+        title: { absolute: `${title} | Busssola` },
+        alternates: { canonical: absoluteUrl(path) },
+        robots: { index: false, follow: true },
     }
+}
 
-    const currentLesson = currentModule.lessons[lessonIndex]
+export default async function LegacyLessonRedirect({ params }: { params: Params }) {
+    const { id, lessonId } = await params
+    const { path, title } = target(id, lessonId)
 
     return (
         <>
-            <JsonLd data={lessonStructuredData(currentModule, currentLesson, lessonIndex + 1) as Record<string, unknown>} />
-            <LessonReaderClient currentModule={currentModule} lessonIndex={lessonIndex} />
+            <meta httpEquiv="refresh" content={`0;url=${path}`} />
+            <div className="py-20 text-center space-y-4">
+                <p className="text-secondary">Questa guida ha un nuovo indirizzo.</p>
+                <p>
+                    <Link href={path} className="font-semibold text-primary underline underline-offset-4">
+                        Vai a «{title}»
+                    </Link>
+                </p>
+            </div>
         </>
     )
 }

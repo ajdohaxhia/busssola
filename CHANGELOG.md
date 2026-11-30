@@ -1,5 +1,15 @@
 # Changelog
 
+## [SEO: URL parlanti per le lezioni e titoli SERP - 30 Novembre 2026] - 2026-11-30
+### Changed
+- **URL parlanti per tutte le 328 lezioni**: da `/moduli/{modulo}/lezione/{n}/` a `/moduli/{modulo}/{slug}/` (es. `/moduli/modulo-10-lavoro-disoccupazione/come-fare-domanda-naspi/`), conformi al pattern `/{categoria}/{slug-argomento}/` di `AGENTS.md`. Helper unico in `src/lib/lessonPath.ts` usato da sitemap, indice di ricerca, dati strutturati, hub di categoria, mappa del sito, schede modulo e lettore lezioni.
+- **Redirect 301** dai vecchi URL numerici: `public/_redirects` (656 regole, con e senza slash finale) generato a ogni build da `scripts/build-site-artifacts.ts`; i vecchi indirizzi restano come pagine-ponte `noindex` con canonical e meta refresh verso il nuovo URL.
+- **Titoli SERP delle lezioni**: formato «domanda + (ente) + guida passo passo | Busssola» (es. «Come fare domanda NASpI (INPS): guida passo passo | Busssola») tramite `lessonSeoTitle()`; prima le lezioni perdevano il brand nel `<title>`.
+
+### Fixed
+- Link alle lezioni nella scheda modulo che, con filtri o lezioni non pubblicate, puntavano all'indice sbagliato.
+- Selettore CSS `.print\\:hidden` con doppio escape che non veniva mai applicato.
+
 ## [Routine Update & Decorazioni Natalizie - 30 Novembre 2026] - 2026-11-30
 ### Added
 - **3 Notizie Civiche Verificate (30 novembre 2026)**:

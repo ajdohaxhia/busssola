@@ -13,17 +13,17 @@ Questo documento mappa le principali query degli utenti agli indirizzi e agli in
 | Pagina | Intent Principale | Query Principali | Schema |
 | :--- | :--- | :--- | :--- |
 | `/moduli/modulo-09-documenti-identita` | Richiedere documenti | spid cie passaporto, identità digitale italia | Course |
-| `/moduli/modulo-09-documenti-identita/lezione/1` | Fare lo SPID | come fare spid, spid gratuito, richiedere spid online | HowTo, Article |
-| `/moduli/modulo-09-documenti-identita/lezione/2` | Recuperare SPID | recuperare credenziali spid, spid perso cosa fare | HowTo, Article |
-| `/moduli/modulo-09-documenti-identita/lezione/3` | Cambio residenza | cambio residenza online, anpr cambio residenza | HowTo, Article |
-| `/moduli/modulo-09-documenti-identita/lezione/4` | PUK CIE smarrito | recuperare puk cie, puk carta identità elettronica | HowTo, Article |
+| `/moduli/modulo-09-documenti-identita/come-richiedere-lo-spid/` | Fare lo SPID | come fare spid, spid gratuito, richiedere spid online | HowTo, Article |
+| `/moduli/modulo-09-documenti-identita/come-recuperare-credenziali-spid/` | Recuperare SPID | recuperare credenziali spid, spid perso cosa fare | HowTo, Article |
+| `/moduli/modulo-09-documenti-identita/cambio-residenza-online-anpr/` | Cambio residenza | cambio residenza online, anpr cambio residenza | HowTo, Article |
+| `/moduli/modulo-09-documenti-identita/recuperare-pin-puk-cie/` | PUK CIE smarrito | recuperare puk cie, puk carta identità elettronica | HowTo, Article |
 
 ## 💼 Lavoro & INPS
 | Pagina | Intent Principale | Query Principali | Schema |
 | :--- | :--- | :--- | :--- |
 | `/moduli/modulo-10-lavoro-disoccupazione` | Gestire il lavoro | disoccupazione naspi, dimissioni online | Course |
-| `/moduli/modulo-10-lavoro-disoccupazione/lezione/1` | Domanda NASpI | come fare domanda naspi, richiesta disoccupazione inps | HowTo, Article |
-| `/moduli/modulo-10-lavoro-disoccupazione/lezione/4` | Dimissioni | dimissioni telematiche, come dare le dimissioni | HowTo, Article |
+| `/moduli/modulo-10-lavoro-disoccupazione/come-fare-domanda-naspi/` | Domanda NASpI | come fare domanda naspi, richiesta disoccupazione inps | HowTo, Article |
+| `/moduli/modulo-10-lavoro-disoccupazione/come-fare-dimissioni-telematiche/` | Dimissioni | dimissioni telematiche, come dare le dimissioni | HowTo, Article |
 
 ## 🚨 Emergenze Digitali (SOS)
 | Pagina | Intent Principale | Query Principali | Schema |

@@ -5,6 +5,7 @@ import { siteStats } from '@/lib/stats'
 import { CATEGORY_LABELS } from '@/lib/categories'
 import { CATEGORY_SEO_PROFILES } from '@/lib/categorySeo'
 import type { Lesson, Module, LifeHack, CategoryID, CivicTemplate, NewsItem } from '@/types'
+import { lessonPath } from '@/lib/lessonPath'
 import {
     SITE_URL,
     SITE_NAME,
@@ -430,7 +431,7 @@ export function faqPageStructuredData(faqs: { q: string; a: string }[]) {
 
 export function lessonStructuredData(module: Module, lesson: Lesson, lessonNumber: number) {
     const moduleTitle = stripModulePrefix(module.title)
-    const path = `/moduli/${module.id}/lezione/${lessonNumber}/`
+    const path = lessonPath(module.id, lesson)
     const reviewed = lesson.lastReviewedAt
 
     const article = {
@@ -503,20 +504,35 @@ export function moduleMetadata(module: Module): Metadata {
     })
 }
 
-export function lessonMetadata(module: Module, lesson: Lesson, lessonNumber: number): Metadata {
+/**
+ * Titolo SERP di una lezione: domanda reale + intento ("guida passo passo") + ente, poi il brand.
+ * Es. «Come fare domanda NASpI (INPS): guida passo passo | Busssola».
+ */
+export function lessonSeoTitle(lesson: Lesson): string {
+    const base = lesson.title.replace(/\s+/g, ' ').trim()
+    const entity = lesson.mainEntity?.trim()
+    const mentionsEntity = entity ? base.toLowerCase().includes(entity.toLowerCase()) : true
+    const candidates = [
+        entity && !mentionsEntity ? `${base} (${entity}): guida passo passo` : '',
+        `${base}: guida passo passo`,
+        entity && !mentionsEntity ? `${base} (${entity})` : '',
+    ].filter(Boolean)
+    const fitted = candidates.find((candidate) => candidate.length <= 54) ?? formatSeoTitle(base, undefined, 54)
+    return fitted.length + ` | ${SITE_NAME}`.length <= 66 ? `${fitted} | ${SITE_NAME}` : fitted
+}
+
+export function lessonMetadata(module: Module, lesson: Lesson): Metadata {
     const moduleTitle = stripModulePrefix(module.title)
-    const title = lesson.title.length < 30
-        ? formatSeoTitle(lesson.title, moduleTitle, 54)
-        : formatSeoTitle(lesson.title, undefined, 54)
+    const title = lessonSeoTitle(lesson)
     const description = formatSeoDescription(
         lesson.summary,
         `Guida pratica su Busssola (${moduleTitle}) con fonti istituzionali verificate.`,
     )
 
-    return buildSeoMetadata({
+    const metadata = buildSeoMetadata({
         title,
         description,
-        path: `/moduli/${module.id}/lezione/${lessonNumber}/`,
+        path: lessonPath(module.id, lesson),
         type: 'article',
         publishedTime: lesson.lastReviewedAt,
         modifiedTime: lesson.lastReviewedAt,
@@ -528,6 +544,9 @@ export function lessonMetadata(module: Module, lesson: Lesson, lessonNumber: num
             ...(lesson.tags || []),
         ],
     })
+
+    // `absolute`: il titolo include già il brand, evitiamo il template del layout padre.
+    return { ...metadata, title: { absolute: title } }
 }
 
 export function tipMetadata(hack: LifeHack): Metadata {
