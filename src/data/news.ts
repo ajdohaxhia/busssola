@@ -4,6 +4,7 @@ const D = '2026-10-16'
 const CHECKED = '2026-11-08'
 const TODAY = '2026-11-29'
 const NOV30 = '2026-11-30'
+const DEC2 = '2026-12-02'
 
 const src = (title: string, organization: string, url: string, usedFor = 'Allerta e sicurezza 2026', checkedAt = D): Source => ({
     title,
@@ -15,6 +16,69 @@ const src = (title: string, organization: string, url: string, usedFor = 'Allert
 })
 
 export const CIVIC_NEWS: NewsItem[] = [
+    {
+        slug: 'tregua-fiscale-dicembre-2026-stop-avvisi-bonari-agenzia-entrate',
+        title: 'Tregua fiscale di dicembre 2026: l’Agenzia delle Entrate sospende avvisi bonari e lettere di compliance, ma le scadenze di pagamento restano',
+        date: '2026-12-02',
+        summary: 'Dal 1° al 31 dicembre 2026 l’Agenzia delle Entrate non invia avvisi bonari, esiti dei controlli automatizzati e formali né lettere di compliance, salvo urgenze (art. 10 D.Lgs. 1/2024). Non si ferma nulla sul fronte dei pagamenti: saldo IMU e F24 al 16 dicembre, acconto IVA al 28.',
+        body: [
+            'Dal 1° dicembre è scattata la seconda «pausa» annuale delle comunicazioni fiscali prevista dall’articolo 10 del D.Lgs. 1/2024 (decreto Adempimenti): come accade ad agosto, per tutto il mese di dicembre l’Agenzia delle Entrate sospende l’invio delle comunicazioni degli esiti dei controlli automatizzati e formali delle dichiarazioni (i cosiddetti avvisi bonari) e delle lettere di compliance, salvo i casi di indifferibilità e urgenza.',
+            'Le istruzioni operative agli uffici sono contenute nella circolare n. 9/E del 2 maggio 2024. La sospensione riguarda l’invio delle comunicazioni: non è un condono, non cancella i debiti e non sposta i termini di versamento. Gli uffici possono comunque chiedere documenti o chiarimenti e, nei casi urgenti, notificare atti.',
+            'Per i contribuenti significa che a dicembre non dovrebbero arrivare nuove lettere di questo tipo, ma che tutte le scadenze restano valide: mercoledì 16 dicembre il saldo IMU 2026 e i versamenti F24 ordinari, lunedì 28 dicembre l’acconto IVA (il 27 cade di domenica). Chi ha ricevuto un avviso bonario prima del 1° dicembre deve rispettare il termine indicato nella comunicazione per pagare con la sanzione ridotta.',
+            'Attenzione anche al rovescio della medaglia: proprio perché a dicembre l’Agenzia non invia questi avvisi, una e-mail o un SMS che in questi giorni annuncia un «avviso bonario» o un «rimborso» con link da cliccare merita doppia diffidenza. Le comunicazioni vere si controllano nell’area riservata del sito dell’Agenzia, nel Cassetto fiscale o nell’app IO.',
+        ],
+        whatChanged: [
+            'Dal 1° al 31 dicembre 2026 sospeso l’invio di avvisi bonari (controlli automatizzati e formali) e lettere di compliance, salvo urgenze (art. 10 D.Lgs. 1/2024; circolare AdE 9/E/2024)',
+            'Restano invariati i termini di pagamento: saldo IMU e F24 al 16 dicembre, acconto IVA al 28 dicembre 2026',
+            'Gli avvisi già ricevuti prima di dicembre mantengono i loro termini per il pagamento agevolato',
+        ],
+        whoIsAffected: 'Contribuenti, titolari di partita IVA e intermediari che attendono esiti di controlli sulle dichiarazioni, e chiunque abbia scadenze fiscali a dicembre.',
+        whatToDo: [
+            'Non rimandare i versamenti di dicembre: la pausa riguarda le lettere dell’Agenzia, non le scadenze',
+            'Se hai già ricevuto un avviso bonario, controlla la data di notifica e paga entro il termine per mantenere la sanzione ridotta',
+            'Verifica eventuali comunicazioni solo nell’area riservata dell’Agenzia o nel Cassetto fiscale, mai tramite link ricevuti via e-mail o SMS',
+        ],
+        sourceIds: ['normattivaDlgs1Adempimenti2024', 'adeCircolari2024'],
+        sources: [
+            src('Normattiva — D.Lgs. 8 gennaio 2024, n. 1 (razionalizzazione e semplificazione degli adempimenti tributari), art. 10', 'Normattiva', 'https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2024-01-08;1', 'Periodi di sospensione delle comunicazioni (agosto e dicembre)', DEC2),
+            src('Agenzia delle Entrate — Circolari 2024 (circolare n. 9/E del 2 maggio 2024 sul decreto Adempimenti)', 'Agenzia delle Entrate', 'https://www.agenziaentrate.gov.it/portale/circolari-2024', 'Istruzioni agli uffici sulla sospensione', DEC2),
+            src('Agenzia delle Entrate — Scadenzario fiscale di dicembre 2026', 'Agenzia delle Entrate', 'https://www1.agenziaentrate.gov.it/servizi/scadenzario/main.php?mesesel=12-2026', 'Scadenze di pagamento invariate', DEC2),
+        ],
+        relatedGuides: ['/scadenze', '/guide/f24-acconti', '/moduli/modulo-25-fisco-cittadini', '/novita/calendario-civico-dicembre-2026-pensioni-adi-imu-rottamazioni'],
+        relatedTemplates: ['saldo-imu-calcolo-f24'],
+        lastReviewedAt: DEC2,
+    },
+    {
+        slug: 'falsi-sms-nexi-carta-bloccata-truffe-acquisti-natale-2026',
+        title: 'Acquisti di Natale e falsi SMS «Nexi»: come riconoscere la truffa della carta bloccata e dove segnalarla',
+        date: '2026-12-02',
+        summary: 'Con lo shopping di dicembre tornano i finti SMS a nome di Nexi su addebiti sospetti o carte «limitate», già segnalati a novembre da Polizia Postale e CERT-AgID. Il messaggio spinge a chiamare un numero falso per farsi dare codici e credenziali: Nexi e le banche non li chiedono mai.',
+        body: [
+            'Nelle settimane degli acquisti natalizi aumentano i pagamenti con carta e, insieme, i tentativi di smishing che li imitano. Una delle campagne più diffuse, segnalata a novembre dalla Polizia Postale e monitorata dal CERT-AgID, usa il nome di Nexi: un SMS avvisa di un pagamento sospetto, di una carta «limitata» o «bloccata» e invita a chiamare con urgenza un numero indicato nel messaggio.',
+            'Il numero non è quello del servizio clienti. Al telefono un finto operatore, a volte affiancato da un finto agente di polizia, chiede codici OTP, PIN, credenziali dell’home banking o di installare app e autorizzare operazioni «per mettere al sicuro i fondi». In realtà sono proprio quelle operazioni a svuotare il conto.',
+            'La regola è semplice: nessun circuito di pagamento o banca chiede password, PIN o codici temporanei via SMS o durante una telefonata ricevuta. Per verificare un addebito si apre l’app ufficiale della carta o della banca, oppure si chiama il numero stampato sul retro della carta, mai quello presente nel messaggio.',
+            'Se hai già comunicato dati o codici, blocca subito la carta dal numero ufficiale, cambia le credenziali, conserva SMS e numeri chiamanti come prova e presenta denuncia o segnalazione sul portale del Commissariato di P.S. online della Polizia Postale.',
+        ],
+        whatChanged: [
+            'Campagna di falsi SMS a nome Nexi su addebiti sospetti e carte «limitate», segnalata da Polizia Postale e CERT-AgID a novembre 2026 e ancora in circolazione',
+            'Variante telefonica con finti operatori e finti agenti che chiedono codici o l’installazione di app',
+            'Periodo a rischio: acquisti online e in negozio delle festività',
+        ],
+        whoIsAffected: 'Titolari di carte di pagamento e conti correnti, in particolare chi fa acquisti online nel periodo natalizio e le persone anziane, spesso bersaglio della variante telefonica.',
+        whatToDo: [
+            'Non chiamare mai i numeri presenti in un SMS di allerta: verifica l’addebito nell’app ufficiale o al numero sul retro della carta',
+            'Non comunicare a nessuno OTP, PIN o password, nemmeno a chi si presenta come operatore o agente di polizia',
+            'Se hai dato dati o codici, blocca la carta, cambia le credenziali e segnala su commissariatodips.it',
+        ],
+        sourceIds: ['commissariatoPs', 'certAgidHome'],
+        sources: [
+            src('Polizia Postale — Commissariato di P.S. online: segnalazioni e denunce', 'Polizia di Stato', 'https://www.commissariatodips.it/', 'Canale ufficiale di segnalazione', DEC2),
+            src('CERT-AgID — Notizie e campagne malevole in Italia', 'AgID', 'https://cert-agid.gov.it/', 'Monitoraggio campagne di smishing', DEC2),
+        ],
+        relatedGuides: ['/confronti/truffe-come-riconoscerle', '/moduli/modulo-03-truffe-phishing', '/moduli/modulo-14-soldi-banche-truffe', '/sos'],
+        relatedTemplates: [],
+        lastReviewedAt: DEC2,
+    },
     {
         slug: 'calendario-civico-dicembre-2026-pensioni-adi-imu-rottamazioni',
         title: 'Calendario civico di dicembre 2026: pensioni e tredicesima, ADI, saldo IMU, rottamazione enti locali e acconto IVA',

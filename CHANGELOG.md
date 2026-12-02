@@ -1,5 +1,16 @@
 # Changelog
 
+## [Aggiornamento routine 2 Dicembre 2026 + trailer IL POSTO VUOTO] - 2026-12-02
+### Added
+- **Trailer di «IL POSTO VUOTO»** in home, subito dopo l'hero: cortometraggio di Adelajdo Haxhiaj sul femminicidio, dal 10 dicembre 2026. Facciata click-to-load (`src/components/home/FilmTrailer.tsx`) con locandina locale in `public/film/`: il player `youtube-nocookie.com` si carica solo al play, quindi nessuna richiesta né cookie YouTube all'apertura della pagina. Box con 112 e 1522, link alla pagina del film e alle guide su stalking e violenza. Dati in `src/data/film.ts`.
+- **SEO del trailer**: JSON-LD `VideoObject` (con `Movie` collegato, regia/produzione/musiche riferite alla persona del creatore) e voce video + immagine nella sitemap della home.
+- Novità: tregua fiscale di dicembre (stop ad avvisi bonari e lettere di compliance, art. 10 D.Lgs. 1/2024) e falsi SMS «Nexi» negli acquisti di Natale.
+- Scadenza: tolleranza rottamazione-quater al 7 dicembre; fonti Normattiva D.Lgs. 1/2024 e circolari AdE 2024.
+
+### Changed
+- CSP (`public/_headers`, `netlify.toml`): aggiunto `frame-src https://www.youtube-nocookie.com` per il player del trailer.
+- Data redazionale portata al 2 dicembre 2026.
+
 ## [SEO: URL parlanti per le lezioni e titoli SERP - 30 Novembre 2026] - 2026-11-30
 ### Changed
 - **URL parlanti per tutte le 328 lezioni**: da `/moduli/{modulo}/lezione/{n}/` a `/moduli/{modulo}/{slug}/` (es. `/moduli/modulo-10-lavoro-disoccupazione/come-fare-domanda-naspi/`), conformi al pattern `/{categoria}/{slug-argomento}/` di `AGENTS.md`. Helper unico in `src/lib/lessonPath.ts` usato da sitemap, indice di ricerca, dati strutturati, hub di categoria, mappa del sito, schede modulo e lettore lezioni.

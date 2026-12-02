@@ -1,6 +1,6 @@
 /**
  * AUTO-GENERATED FILE - DO NOT EDIT MANUALLY
- * Generated on: 2026-11-30T17:52:43.227Z
+ * Generated on: 2026-12-02T17:29:40.327Z
  */
 export const siteStats = {
   "totalModules": 51,
@@ -15,6 +15,6 @@ export const siteStats = {
   "totalSources": 434,
   "uniqueOrganizations": 117,
   "totalChecklistItems": 1206,
-  "lastUpdatedAt": "2026-11-30",
+  "lastUpdatedAt": "2026-12-02",
   "projectStage": "Public Resource Hub 2026"
 };

@@ -8,6 +8,7 @@ import { CATEGORY_IDS } from '@/lib/categories'
 import { SITE_URL, withTrailingSlash } from '@/lib/seo-core'
 import { siteStats } from '@/config/siteStats'
 import { lessonPath } from '@/lib/lessonPath'
+import { IL_POSTO_VUOTO } from '@/data/film'
 
 export const dynamic = 'force-static'
 
@@ -125,6 +126,26 @@ function entry(
     }
 }
 
+/** Trailer embeddato in home: video sitemap (Google Video) + immagine. */
+function homeVideoSitemap() {
+    const { trailer, poster, summary } = IL_POSTO_VUOTO
+    const thumbnail = `${SITE_URL}${poster.src}`
+    return {
+        images: [thumbnail],
+        videos: [
+            {
+                title: trailer.name,
+                thumbnail_loc: thumbnail,
+                description: summary,
+                player_loc: trailer.embedUrl,
+                duration: 61,
+                publication_date: trailer.uploadDate,
+                family_friendly: 'yes' as const,
+            },
+        ],
+    }
+}
+
 export default function sitemap(): MetadataRoute.Sitemap {
     const categories = CATEGORY_IDS.map((cat) =>
         entry(`/moduli/categoria/${cat}/`, 0.85, 'weekly', fallbackDate),
@@ -173,7 +194,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
             route === '/' ? 1 : HIGH_INTENT_PAGES.has(route) ? 0.9 : LOW_PRIORITY_UTILITY.has(route) ? 0.4 : 0.6,
             route === '/novita/' || route === '/' || route === '/scadenze/' ? 'weekly' : 'monthly',
         ),
-    )
+    ).map((item) => (item.url === `${SITE_URL}/` ? { ...item, ...homeVideoSitemap() } : item))
 
     return [
         ...staticEntries,

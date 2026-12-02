@@ -17,7 +17,7 @@ export interface CivicDeadline {
     lastReviewedAt: string
 }
 
-const D = '2026-11-30'
+const D = '2026-12-02'
 
 const src = (title: string, organization: string, url: string): Source => ({
     title,
@@ -82,6 +82,23 @@ export const CIVIC_DEADLINES: CivicDeadline[] = [
             src('Messaggio INPS n. 128 del 14 gennaio 2026 — Proroga APE Sociale', 'INPS', 'https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2026/01/Circolare_15135/Allegati/16522_Messaggio-numero-128-del-14-01-2026.pdf'),
         ],
         lastReviewedAt: D,
+    },
+    {
+        id: 'tolleranza-rottamazione-quater-7-dicembre-2026',
+        date: '2026-12-07',
+        title: 'Rottamazione-quater e riammessi: ultimo giorno di tolleranza per la rata del 30 novembre',
+        category: 'fisco',
+        entity: 'Agenzia delle Entrate-Riscossione',
+        summary: 'Lunedì 7 dicembre 2026 scadono i 5 giorni di tolleranza per pagare la rata del 30 novembre della Rottamazione-quater (14ª) e dei piani riammessi (6ª). La tolleranza non vale per la 3ª rata della Rottamazione-quinquies.',
+        whoIsAffected: 'Contribuenti con piani attivi di Rottamazione-quater o riammessi (L. 15/2025) che non hanno ancora pagato la rata di novembre.',
+        whatToDo: 'Scarica il modulo nell’area riservata o pubblica di agenziaentrateriscossione.gov.it e paga via PagoPA, App Equiclick, banca o Poste entro il 7 dicembre.',
+        whatHappensIfNot: 'Decadenza dalla definizione agevolata con ripristino di sanzioni, interessi e aggio sul debito residuo.',
+        modelLink: '/modelli/cartelle-ader',
+        guideLink: '/moduli/modulo-28-cartelle-riscossione',
+        sources: [
+            src('Agenzia delle Entrate-Riscossione — Comunicato del 26 novembre 2026 sulle rate del 30 novembre', 'Agenzia delle Entrate-Riscossione', 'https://www.agenziaentrateriscossione.gov.it/export/.files/it/comunicati/Comunicato-stampa-Agenzia-delle-entrate-Riscossione_26112026.pdf'),
+        ],
+        lastReviewedAt: '2026-12-02',
     },
     {
         id: 'richiesta-bonus-natale-tredicesima',

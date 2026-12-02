@@ -12,6 +12,10 @@ import { CIVIC_TEMPLATES } from '@/data/templates'
 import { LEARNING_PATHS } from '@/data/paths'
 import { getModuleById } from '@/data/modules/index'
 import { SecurityAlertBanner } from '@/components/ui/SecurityAlertBanner'
+import { FilmTrailer } from '@/components/home/FilmTrailer'
+import { JsonLd } from '@/components/seo/JsonLd'
+import { filmTrailerStructuredData } from '@/data/film'
+import { CREATOR_URL, SITE_URL } from '@/lib/seo-core'
 
 function hrefIfModule(ids: string[], fallback: string) {
     for (const id of ids) {
@@ -182,6 +186,10 @@ export default function Home() {
                     </Link>
                 </p>
             </section>
+
+            {/* Trailer IL POSTO VUOTO: facciata click-to-load, nessuna richiesta a YouTube prima del play */}
+            <JsonLd data={filmTrailerStructuredData(SITE_URL, `${CREATOR_URL}#person`)} />
+            <FilmTrailer />
 
             {/* FESTIVE-START: card stagionale di dicembre — rimuovere dopo il 7 gennaio (vedi docs/handoff-decorazioni-natalizie.md) */}
             <section

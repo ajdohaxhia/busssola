@@ -2153,6 +2153,22 @@ export const OFFICIAL_SOURCES: Record<string, OfficialSource> = {
     category: "lavoro",
     type: "ente istituzionale"
   },
+  normattivaDlgs1Adempimenti2024: {
+    id: 'normattivaDlgs1Adempimenti2024',
+    name: "Normattiva — D.Lgs. 1/2024 (decreto Adempimenti), art. 10: sospensione delle comunicazioni ad agosto e dicembre",
+    ente: "Normattiva",
+    url: "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2024-01-08;1",
+    category: "soldi",
+    type: "ente istituzionale"
+  },
+  adeCircolari2024: {
+    id: 'adeCircolari2024',
+    name: "Agenzia delle Entrate — Circolari 2024 (circolare 9/E del 2 maggio 2024 sul decreto Adempimenti)",
+    ente: "Agenzia delle Entrate",
+    url: "https://www.agenziaentrate.gov.it/portale/circolari-2024",
+    category: "soldi",
+    type: "ente istituzionale"
+  },
   aderComunicato26Nov2026: {
     id: 'aderComunicato26Nov2026',
     name: "AdER — Comunicato stampa del 26 novembre 2026: scadenza 30 novembre per quinquies, quater e riammessi",
