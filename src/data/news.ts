@@ -5,6 +5,7 @@ const CHECKED = '2026-11-08'
 const TODAY = '2026-11-29'
 const NOV30 = '2026-11-30'
 const DEC2 = '2026-12-02'
+const DEC4 = '2026-12-04'
 
 const src = (title: string, organization: string, url: string, usedFor = 'Allerta e sicurezza 2026', checkedAt = D): Source => ({
     title,
@@ -16,6 +17,70 @@ const src = (title: string, organization: string, url: string, usedFor = 'Allert
 })
 
 export const CIVIC_NEWS: NewsItem[] = [
+    {
+        slug: 'false-pec-procura-roma-polizia-postale-richiesta-documenti-hotel-immobiliari',
+        title: 'False PEC a nome della Procura di Roma e della Polizia Postale: chiedono a hotel e agenzie immobiliari i documenti dei clienti entro 12 ore',
+        date: '2026-12-04',
+        summary: 'Il CERT-AgID segnala PEC fraudolente da caselle tipo «polizia@…» e «poliziapostale@…» che si spacciano per la Procura di Roma e chiedono a strutture ricettive e società immobiliari documenti d’identità, contratti e dati di pagamento dei clienti, minacciando conseguenze penali. Non rispondere: verifica ai recapiti ufficiali e segnala alla Polizia Postale.',
+        body: [
+            'Il 3 dicembre 2026 il CERT-AgID ha segnalato una campagna di messaggi di posta elettronica certificata che usano il nome della Procura della Repubblica presso il Tribunale di Roma e della relativa Sezione di Polizia Giudiziaria. Le PEC arrivano da caselle registrate apposta, con indirizzi del tipo «polizia@…» e «poliziapostale@…», e sono rivolte soprattutto ad alberghi e altre strutture ricettive e a società immobiliari.',
+            'Agli alberghi viene chiesto di inviare i dati degli ospiti presenti e di quelli partiti nelle ultime 72 ore: copie dei documenti d’identità, camere occupate, schede trasmesse alla Questura e modalità di pagamento. Alle agenzie immobiliari si chiedono contratti di affitto e compravendita recenti, con dati e documenti delle parti, importi e documentazione fiscale, tutto in un unico archivio ZIP.',
+            'Il tono è intimidatorio: risposta entro 12 ore, richiamo al segreto investigativo e minaccia di conseguenze penali. È proprio questa urgenza il segnale d’allarme. Il fatto che il messaggio arrivi via PEC non lo rende autentico: una casella certificata garantisce chi l’ha registrata e la consegna, non che il mittente sia davvero un ufficio pubblico.',
+            'Le autorità giudiziarie e le forze di polizia acquisiscono documenti con atti formali e canali verificabili. In caso di dubbio si contatta l’ufficio usando i recapiti pubblicati sul suo sito istituzionale, mai quelli presenti nel messaggio.',
+        ],
+        whatChanged: [
+            'Campagna di PEC false a nome della Procura di Roma e della Polizia Postale, segnalata dal CERT-AgID il 3 dicembre 2026',
+            'Bersagli principali: hotel, B&B e strutture ricettive, società e agenzie immobiliari',
+            'Richiesta di documenti d’identità, contratti e dati di pagamento dei clienti entro 12 ore, con minacce penali',
+        ],
+        whoIsAffected: 'Gestori di strutture ricettive, agenzie e società immobiliari, studi professionali e chiunque custodisca documenti di clienti; indirettamente gli ospiti e i clienti i cui dati potrebbero essere sottratti.',
+        whatToDo: [
+            'Non rispondere e non inviare alcun documento richiesto via PEC con scadenze di poche ore',
+            'Verifica l’autenticità chiamando l’ufficio giudiziario o la Questura ai recapiti del sito istituzionale, non a quelli del messaggio',
+            'Conserva la PEC originale con allegati e intestazioni e segnalala alla Polizia Postale su commissariatodips.it',
+            'Se hai già inviato dati, avvia subito la gestione dell’incidente: valuta con il tuo DPO o consulente la notifica di violazione al Garante Privacy entro 72 ore',
+        ],
+        sourceIds: ['certAgidPecProcuraRoma2026', 'commissariatoPs'],
+        sources: [
+            src('CERT-AgID — False richieste di documenti riservati via PEC a nome della Procura di Roma', 'AgID', 'https://cert-agid.gov.it/news/false-richieste-di-documenti-riservati-via-pec-a-nome-della-procura-di-roma/', 'Descrizione della campagna e indicazioni', DEC4),
+            src('Polizia Postale — Commissariato di P.S. online: segnalazioni e denunce', 'Polizia di Stato', 'https://www.commissariatodips.it/', 'Canale ufficiale di segnalazione', DEC4),
+        ],
+        relatedGuides: ['/confronti/truffe-come-riconoscerle', '/moduli/modulo-03-truffe-phishing', '/sos'],
+        relatedTemplates: [],
+        lastReviewedAt: DEC4,
+    },
+    {
+        slug: 'partita-iva-online-artisti-professionisti-nuovo-servizio-agenzia-entrate',
+        title: 'Partita IVA online per artisti e professionisti: attivo il nuovo servizio dell’Agenzia delle Entrate',
+        date: '2026-12-03',
+        summary: 'Chi avvia un’attività artistica o professionale come persona fisica può presentare la dichiarazione di inizio attività e aprire la partita IVA direttamente dall’area riservata del sito dell’Agenzia delle Entrate. Il servizio, regolato dal provvedimento del 5 novembre 2026, si affianca ai canali già esistenti.',
+        body: [
+            'A inizio dicembre 2026 l’Agenzia delle Entrate ha attivato il servizio online «Apertura della partita IVA di persone fisiche che esercitano arti o professioni». Permette ad artisti e liberi professionisti di presentare da soli la dichiarazione di inizio attività, entrando nell’area riservata del sito dell’Agenzia con le proprie credenziali (SPID, CIE o CNS).',
+            'Le regole sono contenute nel provvedimento del Direttore dell’Agenzia del 5 novembre 2026, annunciato il giorno successivo. Sul sito sono disponibili anche una guida operativa e la scheda informativa sull’apertura, variazione e chiusura della partita IVA delle persone fisiche.',
+            'Il nuovo canale non sostituisce quelli esistenti: resta possibile presentare il modello AA9 tramite intermediario abilitato o con le altre modalità previste. Chi deve iscriversi al Registro delle imprese, come chi avvia un’attività commerciale o artigiana, continua invece a passare dalla Comunicazione unica.',
+            'Prima di aprire la partita IVA conviene comunque scegliere con attenzione il codice ATECO e il regime fiscale, ad esempio il forfettario, e verificare l’eventuale iscrizione alla Gestione separata INPS o alla cassa professionale: sono scelte che incidono su tasse e contributi fin dal primo anno.',
+        ],
+        whatChanged: [
+            'Nuovo servizio web per aprire la partita IVA di artisti e professionisti persone fisiche dall’area riservata dell’Agenzia delle Entrate',
+            'Regole fissate dal provvedimento del Direttore dell’Agenzia del 5 novembre 2026',
+            'Il servizio si affianca ai canali già in uso, che restano validi',
+        ],
+        whoIsAffected: 'Persone fisiche che avviano un’attività di lavoro autonomo artistica o professionale (freelance, consulenti, professionisti, artisti) e non devono iscriversi al Registro delle imprese.',
+        whatToDo: [
+            'Scegli prima codice ATECO e regime fiscale, aiutandoti con la guida operativa dell’Agenzia',
+            'Accedi all’area riservata con SPID, CIE o CNS e compila la dichiarazione di inizio attività',
+            'Dopo l’apertura verifica gli obblighi previdenziali (Gestione separata INPS o cassa professionale) e la fatturazione elettronica',
+        ],
+        sourceIds: ['adeApPartitaIvaOnline2026'],
+        sources: [
+            src('Agenzia delle Entrate — Provvedimento del Direttore del 5 novembre 2026 (apertura partita IVA online di artisti e professionisti)', 'Agenzia delle Entrate', 'https://www.agenziaentrate.gov.it/portale/documents/20143/0/AGEDC001_322727_2026_3103.+Provvedimento+del+5+novembre+2026.pdf/cf191a46-ffa7-6a0e-c71f-e36aa323201c?t=1793957088538', 'Regole del nuovo servizio', DEC4),
+            src('Agenzia delle Entrate — Guida operativa: apertura della partita IVA delle persone fisiche', 'Agenzia delle Entrate', 'https://www.agenziaentrate.gov.it/portale/documents/d/guest/apertura_partita_iva_persone_fisiche', 'Istruzioni operative', DEC4),
+            src('Agenzia delle Entrate — Scheda: apertura, variazione e chiusura partita IVA persone fisiche (modello AA9)', 'Agenzia delle Entrate', 'https://www.agenziaentrate.gov.it/portale/schede/istanze/aa9_11-apertura-variazione-chiusura-pf/quando-utilizzare', 'Canali alternativi e modello AA9', DEC4),
+        ],
+        relatedGuides: ['/moduli/modulo-29-partita-iva-forfettario', '/moduli/modulo-25-fisco-cittadini'],
+        relatedTemplates: ['aprire-partita-iva'],
+        lastReviewedAt: DEC4,
+    },
     {
         slug: 'tregua-fiscale-dicembre-2026-stop-avvisi-bonari-agenzia-entrate',
         title: 'Tregua fiscale di dicembre 2026: l’Agenzia delle Entrate sospende avvisi bonari e lettere di compliance, ma le scadenze di pagamento restano',

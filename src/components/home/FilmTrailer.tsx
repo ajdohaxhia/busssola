@@ -17,7 +17,7 @@ export function FilmTrailer() {
     return (
         <section aria-labelledby="trailer-il-posto-vuoto" className="grid items-center gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
             <div className="space-y-4">
-                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">Cortometraggio · Trailer 3</p>
+                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">Cortometraggio · Trailer ufficiale</p>
                 <h2 id="trailer-il-posto-vuoto" className="font-display text-3xl md:text-4xl font-semibold">
                     {title}
                 </h2>

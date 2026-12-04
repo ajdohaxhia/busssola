@@ -1,5 +1,15 @@
 # Changelog
 
+## [Aggiornamento routine 4 Dicembre 2026] - 2026-12-04
+### Added
+- Novità: false PEC a nome della Procura di Roma e della Polizia Postale rivolte a hotel e agenzie immobiliari (CERT-AgID, 3 dicembre).
+- Novità: partita IVA online per artisti e professionisti, nuovo servizio dell'Agenzia delle Entrate (provvedimento del 5 novembre 2026).
+- Fonti ufficiali `certAgidPecProcuraRoma2026` e `adeApPartitaIvaOnline2026`.
+
+### Changed
+- Trailer in home sostituito con il **Trailer Ufficiale** di IL POSTO VUOTO (`TCttRAjvgtY`, caricato il 1° dicembre 2026): player, link YouTube, JSON-LD `VideoObject` e sitemap video aggiornati.
+- Data redazionale portata al 4 dicembre 2026.
+
 ## [Aggiornamento routine 2 Dicembre 2026 + trailer IL POSTO VUOTO] - 2026-12-02
 ### Added
 - **Trailer di «IL POSTO VUOTO»** in home, subito dopo l'hero: cortometraggio di Adelajdo Haxhiaj sul femminicidio, dal 10 dicembre 2026. Facciata click-to-load (`src/components/home/FilmTrailer.tsx`) con locandina locale in `public/film/`: il player `youtube-nocookie.com` si carica solo al play, quindi nessuna richiesta né cookie YouTube all'apertura della pagina. Box con 112 e 1522, link alla pagina del film e alle guide su stalking e violenza. Dati in `src/data/film.ts`.

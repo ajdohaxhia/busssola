@@ -2161,6 +2161,22 @@ export const OFFICIAL_SOURCES: Record<string, OfficialSource> = {
     category: "soldi",
     type: "ente istituzionale"
   },
+  certAgidPecProcuraRoma2026: {
+    id: 'certAgidPecProcuraRoma2026',
+    name: "CERT-AgID — False richieste di documenti riservati via PEC a nome della Procura di Roma (3 dicembre 2026)",
+    ente: "AgID",
+    url: "https://cert-agid.gov.it/news/false-richieste-di-documenti-riservati-via-pec-a-nome-della-procura-di-roma/",
+    category: "sicurezza",
+    type: "ente istituzionale"
+  },
+  adeApPartitaIvaOnline2026: {
+    id: 'adeApPartitaIvaOnline2026',
+    name: "Agenzia delle Entrate — Guida operativa all'apertura della partita IVA online delle persone fisiche",
+    ente: "Agenzia delle Entrate",
+    url: "https://www.agenziaentrate.gov.it/portale/documents/d/guest/apertura_partita_iva_persone_fisiche",
+    category: "soldi",
+    type: "ente istituzionale"
+  },
   adeCircolari2024: {
     id: 'adeCircolari2024',
     name: "Agenzia delle Entrate — Circolari 2024 (circolare 9/E del 2 maggio 2024 sul decreto Adempimenti)",
