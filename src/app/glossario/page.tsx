@@ -239,7 +239,7 @@ export default function GlossaryPage() {
                 )}
             </div>
             
-            <section className="bg-foreground text-background rounded-[3.5rem] p-12 md:p-20 text-center space-y-8 relative overflow-hidden">
+            <section className="bg-ink text-ink-foreground rounded-[3.5rem] p-12 md:p-20 text-center space-y-8 relative overflow-hidden">
                 <div className="absolute top-0 right-0 p-24 opacity-[0.05] pointer-events-none">
                     <Book size={400} />
                 </div>
@@ -250,7 +250,7 @@ export default function GlossaryPage() {
                     </p>
                     <Button 
                         onClick={() => window.print()}
-                        className="bg-white text-foreground font-black uppercase tracking-widest h-16 px-10 rounded-2xl hover:bg-white/90 shadow-2xl transition-all"
+                        className="bg-white text-ink font-black uppercase tracking-widest h-16 px-10 rounded-2xl hover:bg-white/90 shadow-2xl transition-all"
                     >
                         Stampa ora
                     </Button>

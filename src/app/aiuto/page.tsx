@@ -26,7 +26,7 @@ export default function HelpPage() {
                     Come funziona la piattaforma Busssola, la tua privacy, l'uso dei moduli a casa o in classe.
                 </p>
                 <div className="pt-4">
-                    <Link href="/sos" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#fef2f2] text-sos text-sm font-semibold tracking-wide border border-sos-border hover:bg-sos/10 transition-colors">
+                    <Link href="/sos" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-sos-bg text-sos text-sm font-semibold tracking-wide border border-sos-border hover:bg-sos/10 transition-colors">
                         <ShieldAlert size={16} /> Hai bisogno del centro Emergenze? Clicca qui.
                     </Link>
                 </div>

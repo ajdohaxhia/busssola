@@ -8,9 +8,9 @@ const badgeVariants = cva(
         variants: {
             variant: {
                 default:
-                    "border-transparent bg-primary text-white hover:bg-primary-hover",
+                    "border-transparent bg-primary text-primary-foreground hover:bg-primary-hover",
                 secondary:
-                    "border-transparent bg-secondary text-white hover:bg-secondary-hover",
+                    "border-transparent bg-secondary text-background hover:bg-secondary-hover",
                 destructive:
                     "border-transparent bg-sos text-white hover:bg-sos-hover",
                 outline: "text-foreground",

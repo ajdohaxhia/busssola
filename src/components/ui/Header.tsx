@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation';
 import { Compass, Menu, Search, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { FestiveGarland, FestiveHat } from '@/components/ui/Festive';
+import { ThemeToggle } from '@/components/ui/ThemeToggle';
 
 const navItems = [
     { href: '/moduli', label: 'Guide' },
@@ -24,7 +25,7 @@ export function Header() {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
 
     return (
-        <header className="fixed top-0 left-0 right-0 z-50 border-b border-border bg-white/80 backdrop-blur-md">
+        <header className="fixed top-0 left-0 right-0 z-50 border-b border-border bg-background/85 backdrop-blur-md">
             <div className="max-w-7xl mx-auto px-4 md:px-6 h-16 md:h-18 flex items-center justify-between">
                 <Link href="/" className="flex items-center gap-2.5" onClick={() => setIsMenuOpen(false)} aria-label="Busssola, pagina iniziale">
                     <span className="relative w-9 h-9 flex items-center justify-center bg-foreground text-background rounded-md">
@@ -37,7 +38,8 @@ export function Header() {
                     </span>
                 </Link>
 
-                <nav className="hidden lg:flex items-center gap-1">
+                <nav aria-label="Navigazione principale" className="hidden lg:flex items-center gap-1">
+                    <ThemeToggle className="mr-1 h-9 w-9" />
                     <Link
                         href="/cerca"
                         aria-label="Cerca in tutto il sito"
@@ -52,6 +54,7 @@ export function Header() {
                             <Link
                                 key={item.href}
                                 href={item.href}
+                                aria-current={isActive ? 'page' : undefined}
                                 className={cn(
                                     'px-3 py-2 text-sm font-medium transition-colors',
                                     isActive
@@ -75,6 +78,7 @@ export function Header() {
                 </nav>
 
                 <div className="flex lg:hidden items-center gap-2">
+                    <ThemeToggle className="h-10 w-10" />
                     <Link
                         href="/cerca"
                         aria-label="Cerca in tutto il sito"
@@ -92,15 +96,17 @@ export function Header() {
                         type="button"
                         className="h-10 w-10 inline-flex items-center justify-center rounded-md border border-border bg-surface"
                         aria-label={isMenuOpen ? 'Chiudi menu' : 'Apri menu'}
+                        aria-expanded={isMenuOpen}
+                        aria-controls="menu-mobile"
                         onClick={() => setIsMenuOpen((o) => !o)}
                     >
-                        {isMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+                        {isMenuOpen ? <X className="w-5 h-5" aria-hidden="true" /> : <Menu className="w-5 h-5" aria-hidden="true" />}
                     </button>
                 </div>
             </div>
 
             {isMenuOpen && (
-                <nav className="lg:hidden border-t border-border bg-white p-4 grid gap-1">
+                <nav id="menu-mobile" aria-label="Menu" className="lg:hidden border-t border-border bg-surface p-4 grid gap-1">
                     {navItems.map((item) => (
                         <Link
                             key={item.href}

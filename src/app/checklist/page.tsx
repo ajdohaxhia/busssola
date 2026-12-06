@@ -208,7 +208,7 @@ export default function ChecklistPage() {
             </div>
 
             {/* Bottom info */}
-            <section className="bg-foreground text-background rounded-[3rem] p-10 md:p-16 space-y-10 relative overflow-hidden text-left mx-4">
+            <section className="bg-ink text-ink-foreground rounded-[3rem] p-10 md:p-16 space-y-10 relative overflow-hidden text-left mx-4">
                 <div className="absolute top-0 right-0 p-20 opacity-[0.05] pointer-events-none">
                     <ShieldCheck size={400} />
                 </div>

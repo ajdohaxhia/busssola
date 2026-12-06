@@ -64,7 +64,7 @@ export default function AdelajdoHaxhiajPage() {
                 <div className="flex flex-col sm:flex-row gap-3">
                     <Link
                         href="/"
-                        className="inline-flex h-12 items-center justify-center rounded-xl bg-primary px-6 text-sm font-bold text-white shadow-sm transition-colors hover:bg-primary-hover"
+                        className="inline-flex h-12 items-center justify-center rounded-xl bg-primary px-6 text-sm font-bold text-primary-foreground shadow-sm transition-colors hover:bg-primary-hover"
                     >
                         Visita Busssola
                         <ArrowRight className="ml-2 h-4 w-4" />

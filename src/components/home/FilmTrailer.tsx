@@ -93,7 +93,7 @@ export function FilmTrailer() {
                             />
                             <span
                                 aria-hidden="true"
-                                className="absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/95 text-foreground shadow-lg transition group-hover:scale-105 motion-reduce:transition-none"
+                                className="absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/95 text-ink shadow-lg transition group-hover:scale-105 motion-reduce:transition-none"
                             >
                                 <Play className="ml-1 h-7 w-7" fill="currentColor" />
                             </span>

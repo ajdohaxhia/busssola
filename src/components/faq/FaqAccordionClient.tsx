@@ -29,7 +29,7 @@ export function FaqAccordionClient({ faqs }: { faqs: FaqItem[] }) {
                 "shrink-0 w-10 h-10 rounded-xl border-2 flex items-center justify-center transition-all shadow-inner",
                 openIndex === i ? "bg-primary border-primary" : "bg-background border-border group-hover:border-primary/40"
             )}>
-              {openIndex === i ? <Minus size={18} className="text-white" strokeWidth={3} /> : <Plus size={18} className="text-secondary" strokeWidth={3} />}
+              {openIndex === i ? <Minus size={18} className="text-primary-foreground" strokeWidth={3} /> : <Plus size={18} className="text-secondary" strokeWidth={3} />}
             </div>
           </button>
           

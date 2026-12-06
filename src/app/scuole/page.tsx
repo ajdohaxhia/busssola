@@ -117,7 +117,7 @@ export default function ScuolePage() {
                     {TEACHER_TOOLS.map((item, i) => (
                         <Link href={item.link} key={i} className="group">
                             <div className="p-8 bg-background rounded-[2.5rem] border-2 border-border hover:border-primary/40 space-y-6 transition-all group-hover:shadow-2xl group-hover:-translate-y-1 h-full flex flex-col text-left">
-                                <div className="w-14 h-14 bg-primary text-white rounded-2xl flex items-center justify-center transition-all group-hover:scale-110 shadow-lg shadow-primary/20">
+                                <div className="w-14 h-14 bg-primary text-primary-foreground rounded-2xl flex items-center justify-center transition-all group-hover:scale-110 shadow-lg shadow-primary/20">
                                     <item.icon className="w-7 h-7" strokeWidth={2.5} />
                                 </div>
                                 <div className="space-y-2 flex-1">

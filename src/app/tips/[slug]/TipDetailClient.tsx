@@ -104,7 +104,7 @@ export default function TipDetailClient({ hack }: TipDetailClientProps) {
                     {/* Steps Section */}
                     <section className="space-y-10 text-left">
                         <div className="flex items-center gap-4">
-                            <div className="w-12 h-12 bg-emerald-500 text-white rounded-2xl flex items-center justify-center shadow-lg shadow-emerald-200 print:hidden">
+                            <div className="w-12 h-12 bg-emerald-700 text-white rounded-2xl flex items-center justify-center shadow-lg print:hidden">
                                 <CheckCircle2 className="w-6 h-6" />
                             </div>
                             <h2 className="text-3xl font-display font-black text-foreground tracking-tight print:text-xl">Come procedere</h2>
@@ -154,7 +154,7 @@ export default function TipDetailClient({ hack }: TipDetailClientProps) {
                                             key={id}
                                             target="_blank" 
                                             rel="noopener noreferrer"
-                                            className="block p-5 rounded-[1.5rem] bg-white border border-primary/10 hover:border-primary transition-all group shadow-sm print:p-2 print:border-border text-left"
+                                            className="block p-5 rounded-[1.5rem] bg-surface border border-primary/10 hover:border-primary transition-all group shadow-sm print:p-2 print:border-border text-left"
                                         >
                                             <div className="flex justify-between items-center gap-4">
                                                 <div>
@@ -200,7 +200,7 @@ export default function TipDetailClient({ hack }: TipDetailClientProps) {
                                 {hack.relatedGuides?.map(slug => (
                                     <Link href={`/moduli/${slug}`} key={slug} className="flex items-center justify-between p-6 rounded-[2rem] border-2 border-border hover:border-primary/40 hover:shadow-xl transition-all group bg-background">
                                         <div className="flex items-center gap-4 text-left">
-                                            <div className="w-10 h-10 bg-primary/5 rounded-xl flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-all">
+                                            <div className="w-10 h-10 bg-primary/5 rounded-xl flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-all">
                                                 <BookOpen className="w-5 h-5" />
                                             </div>
                                             <span className="text-sm font-black uppercase tracking-widest text-foreground group-hover:text-primary transition-colors">Guida Completa</span>
@@ -211,7 +211,7 @@ export default function TipDetailClient({ hack }: TipDetailClientProps) {
                                 {hack.relatedChecklists?.map(title => (
                                     <Link href="/checklist" key={title} className="flex items-center justify-between p-6 rounded-[2rem] border-2 border-border hover:border-primary/40 hover:shadow-xl transition-all group bg-background">
                                         <div className="flex items-center gap-4 text-left">
-                                            <div className="w-10 h-10 bg-primary/5 rounded-xl flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-all">
+                                            <div className="w-10 h-10 bg-primary/5 rounded-xl flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-all">
                                                 <CheckCircle2 className="w-5 h-5" />
                                             </div>
                                             <span className="text-sm font-black uppercase tracking-widest text-foreground group-hover:text-primary transition-colors">{title}</span>

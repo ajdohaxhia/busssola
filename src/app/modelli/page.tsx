@@ -50,7 +50,7 @@ export default function ModelliPage() {
                         key={c.id}
                         type="button"
                         onClick={() => setCat(c.id)}
-                        className={`px-3 py-1.5 rounded-full text-sm border ${cat === c.id ? 'bg-primary text-white border-primary' : 'border-border text-secondary'}`}
+                        className={`px-3 py-1.5 rounded-full text-sm border ${cat === c.id ? 'bg-primary text-primary-foreground border-primary' : 'border-border text-secondary'}`}
                     >
                         {c.label}
                     </button>

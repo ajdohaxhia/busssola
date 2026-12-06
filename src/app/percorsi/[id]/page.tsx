@@ -100,7 +100,7 @@ export default async function PathDetailPage({ params }: { params: Promise<{ id:
                     {pathModules.map((module, index) => (
                         <Link href={`/moduli/${module.id}`} key={module.id} className="group block">
                             <Card className="p-6 md:p-8 flex flex-col md:flex-row items-center gap-6 border border-border bg-surface hover:border-primary/40 hover:shadow-md transition-all rounded-[1.5rem]">
-                                <div className="flex items-center justify-center w-12 h-12 rounded-full bg-background border-2 border-primary/20 text-primary font-display font-bold text-xl shrink-0 group-hover:bg-primary group-hover:text-white group-hover:border-primary transition-all">
+                                <div className="flex items-center justify-center w-12 h-12 rounded-full bg-background border-2 border-primary/20 text-primary font-display font-bold text-xl shrink-0 group-hover:bg-primary group-hover:text-primary-foreground group-hover:border-primary transition-all">
                                     {index + 1}
                                 </div>
                                 <div className="flex-1 text-center md:text-left space-y-1">

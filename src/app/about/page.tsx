@@ -47,7 +47,7 @@ const values = [
         title: 'Indipendenza e Privacy',
         description: 'Busssola è un progetto indipendente e civico. Non richiede registrazioni, non raccoglie dati personali e non ha scopi di lucro.',
         color: 'text-sos',
-        bg: 'bg-[#fef2f2]',
+        bg: 'bg-sos-bg',
     },
 ]
 

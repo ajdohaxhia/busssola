@@ -127,7 +127,7 @@ export function TipsCatalogClient() {
                                     className={cn(
                                         'px-4 py-2 rounded-xl text-[10px] font-bold uppercase tracking-widest transition-all border-2',
                                         selectedBadge === badge
-                                            ? 'bg-primary text-white border-primary shadow-lg'
+                                            ? 'bg-primary text-primary-foreground border-primary shadow-lg'
                                             : 'bg-background text-secondary border-border hover:border-foreground/30',
                                     )}
                                 >

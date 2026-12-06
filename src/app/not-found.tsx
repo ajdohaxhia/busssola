@@ -34,7 +34,7 @@ export default function NotFound() {
             <div className="flex flex-wrap justify-center gap-4 pt-4">
                 <Link 
                     href="/" 
-                    className="inline-flex items-center gap-2 bg-primary text-white px-6 py-3 rounded-xl font-bold shadow-lg shadow-primary/20 hover:bg-primary-hover transition-all"
+                    className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-6 py-3 rounded-xl font-bold shadow-lg shadow-primary/20 hover:bg-primary-hover transition-all"
                 >
                     <Home size={18} /> Home
                 </Link>

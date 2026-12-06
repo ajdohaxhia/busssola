@@ -189,7 +189,7 @@ export default function FontiPage() {
                                     href={org.url} 
                                     target="_blank" 
                                     rel="noopener noreferrer"
-                                    className="inline-flex items-center gap-2 bg-foreground text-background font-black px-5 py-2.5 rounded-xl text-[10px] uppercase tracking-widest hover:bg-primary hover:text-white transition-all shadow-lg active:scale-95"
+                                    className="inline-flex items-center gap-2 bg-foreground text-background font-black px-5 py-2.5 rounded-xl text-[10px] uppercase tracking-widest hover:bg-primary hover:text-primary-foreground transition-all shadow-lg active:scale-95"
                                 >
                                     Sito Ufficiale <ExternalLink className="w-3 h-3" />
                                 </a>
@@ -203,7 +203,7 @@ export default function FontiPage() {
             </div>
 
             {/* Quality Gate Section */}
-            <section className="bg-foreground text-background border-2 border-white/5 rounded-[4rem] p-12 md:p-20 relative overflow-hidden shadow-2xl mx-4">
+            <section className="bg-ink text-ink-foreground border-2 border-white/5 rounded-[4rem] p-12 md:p-20 relative overflow-hidden shadow-2xl mx-4">
                 <div className="absolute top-0 right-0 p-24 opacity-[0.05] pointer-events-none">
                     <ShieldCheck size={500} />
                 </div>

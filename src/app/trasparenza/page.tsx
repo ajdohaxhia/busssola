@@ -31,7 +31,7 @@ export default function TrasparenzaPage() {
 
                 <section className="grid grid-cols-1 md:grid-cols-2 gap-8">
                     <div className="p-8 rounded-2xl bg-emerald-50 border border-emerald-100 space-y-4">
-                        <div className="w-12 h-12 rounded-xl bg-emerald-500 text-white flex items-center justify-center">
+                        <div className="w-12 h-12 rounded-xl bg-emerald-700 text-white flex items-center justify-center">
                             <Lock size={24} />
                         </div>
                         <h3 className="text-xl font-bold text-emerald-900">Nessun Vendor Lock-in</h3>
@@ -40,7 +40,7 @@ export default function TrasparenzaPage() {
                         </p>
                     </div>
                     <div className="p-8 rounded-2xl bg-blue-50 border border-blue-100 space-y-4">
-                        <div className="w-12 h-12 rounded-xl bg-blue-500 text-white flex items-center justify-center">
+                        <div className="w-12 h-12 rounded-xl bg-blue-700 text-white flex items-center justify-center">
                             <Code size={24} />
                         </div>
                         <h3 className="text-xl font-bold text-blue-900">Codice e Contenuti</h3>

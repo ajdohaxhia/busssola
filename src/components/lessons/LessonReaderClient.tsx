@@ -188,7 +188,7 @@ export default function LessonReaderClient({ currentModule, lessonIndex }: Lesso
                     {/* Steps Section */}
                     <section className="space-y-10 text-left">
                         <div className="flex items-center gap-4">
-                            <div className="w-12 h-12 bg-primary text-white rounded-2xl flex items-center justify-center shadow-lg shadow-primary/20 print:hidden">
+                            <div className="w-12 h-12 bg-primary text-primary-foreground rounded-2xl flex items-center justify-center shadow-lg shadow-primary/20 print:hidden">
                                 <CheckCircle2 className="w-6 h-6" />
                             </div>
                             <h2 className="text-3xl font-display font-black text-foreground tracking-tight print:text-xl">Come fare, passo dopo passo</h2>
@@ -197,7 +197,7 @@ export default function LessonReaderClient({ currentModule, lessonIndex }: Lesso
                         <div className="space-y-6 text-left">
                             {(currentLesson.steps || currentLesson.doNow || []).map((step, i) => (
                                 <div key={i} className="flex gap-6 p-8 rounded-[2rem] bg-surface border border-border hover:border-primary/20 transition-all shadow-sm print:shadow-none print:p-0 print:border-none">
-                                    <div className="flex-shrink-0 w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center text-lg font-black print:bg-secondary print:w-6 print:h-6 print:text-xs">
+                                    <div className="flex-shrink-0 w-10 h-10 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-lg font-black print:bg-secondary print:w-6 print:h-6 print:text-xs">
                                         {i + 1}
                                     </div>
                                     <p className="text-lg md:text-xl text-foreground font-semibold leading-relaxed pt-1 print:text-base">
@@ -332,7 +332,7 @@ export default function LessonReaderClient({ currentModule, lessonIndex }: Lesso
                     )}
 
                     {/* Checklist Finale */}
-                    <section className="bg-foreground text-background p-10 md:p-16 rounded-[3.5rem] shadow-2xl relative overflow-hidden print:bg-transparent print:text-foreground print:p-0 print:border-t print:border-border text-left">
+                    <section className="bg-ink text-ink-foreground p-10 md:p-16 rounded-[3.5rem] shadow-2xl relative overflow-hidden print:bg-transparent print:text-foreground print:p-0 print:border-t print:border-border text-left">
                         <div className="absolute top-0 right-0 p-12 opacity-5 pointer-events-none print:hidden">
                             <CheckCircle2 size={300} />
                         </div>

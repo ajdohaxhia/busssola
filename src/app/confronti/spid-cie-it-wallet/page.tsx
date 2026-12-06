@@ -153,7 +153,7 @@ export default function SpidCieWalletPage() {
                 </div>
                 <Link
                     href="/moduli/modulo-09-documenti-identita"
-                    className="px-4 py-2 text-xs font-semibold rounded-lg bg-emerald-600 text-white hover:bg-emerald-700 transition-colors whitespace-nowrap shadow-sm"
+                    className="px-4 py-2 text-xs font-semibold rounded-lg bg-emerald-700 text-white hover:opacity-90 transition-colors whitespace-nowrap shadow-sm"
                 >
                     Guida attivazione CIE
                 </Link>

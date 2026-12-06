@@ -194,13 +194,13 @@ export default function Home() {
             {/* FESTIVE-START: card stagionale di dicembre — rimuovere dopo il 7 gennaio (vedi docs/handoff-decorazioni-natalizie.md) */}
             <section
                 aria-labelledby="dicembre-in-una-bussola"
-                className="relative overflow-hidden rounded-xl border border-[#B91C1C]/25 bg-[#FEF2F2] p-6 md:p-8"
+                className="relative overflow-hidden rounded-xl border border-sos/25 bg-sos-bg p-6 md:p-8"
             >
-                <svg aria-hidden="true" viewBox="0 0 120 120" className="pointer-events-none absolute -right-6 -top-6 h-36 w-36 text-[#047857]/15">
+                <svg aria-hidden="true" viewBox="0 0 120 120" className="pointer-events-none absolute -right-6 -top-6 h-36 w-36 text-success/15">
                     <path fill="currentColor" d="M60 4 L74 40 L64 40 L84 70 L70 70 L96 108 L24 108 L50 70 L36 70 L56 40 L46 40 Z" />
                 </svg>
                 <div className="relative space-y-4 max-w-3xl">
-                    <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#991B1B]">
+                    <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-sos">
                         <Gift className="h-4 w-4" aria-hidden="true" /> Speciale feste · Dicembre 2026
                     </p>
                     <h2 id="dicembre-in-una-bussola" className="font-display text-2xl md:text-3xl font-semibold">

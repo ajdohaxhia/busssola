@@ -135,7 +135,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
                         <Link href={`/moduli/${module.id}/`} key={module.id} className="group">
                             <Card className="h-full p-8 flex flex-col gap-6 transition-all border-2 border-border hover:shadow-2xl hover:border-primary/30 rounded-[2.5rem] bg-surface">
                                 <div className="flex justify-between items-start">
-                                    <div className="w-14 h-14 rounded-2xl bg-primary/5 text-primary flex items-center justify-center border-2 border-primary/10 group-hover:bg-primary group-hover:text-white transition-all">
+                                    <div className="w-14 h-14 rounded-2xl bg-primary/5 text-primary flex items-center justify-center border-2 border-primary/10 group-hover:bg-primary group-hover:text-primary-foreground transition-all">
                                         <Icons.BookOpen className="w-7 h-7" aria-hidden="true" />
                                     </div>
                                     <Badge variant="muted" className="capitalize text-[10px] font-black uppercase tracking-widest">{module.difficulty}</Badge>

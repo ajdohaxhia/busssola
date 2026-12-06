@@ -1,3 +1,4 @@
+import { themeInitScript } from '@/lib/theme'
 import type { Metadata, Viewport } from 'next'
 import { Inter, Fraunces } from 'next/font/google'
 import './globals.css'
@@ -67,7 +68,11 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#FAFAFA',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#FAFAFA' },
+    { media: '(prefers-color-scheme: dark)', color: '#0B0B0C' },
+  ],
+  colorScheme: 'light dark',
   width: 'device-width',
   initialScale: 1,
 }
@@ -78,8 +83,10 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="it" className={cn(inter.variable, fraunces.variable, "scroll-smooth")}>
+    <html lang="it" className={cn(inter.variable, fraunces.variable, "scroll-smooth")} suppressHydrationWarning>
       <head>
+        {/* Applica il tema prima del rendering, senza flash */}
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="mobile-web-app-capable" content="yes" />
         <meta name="author" content={CREATOR_NAME} />

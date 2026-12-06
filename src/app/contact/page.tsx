@@ -57,7 +57,7 @@ export default function ContactPage() {
                             title: 'Emergenze',
                             value: 'Consulta la sezione SOS',
                             color: 'text-sos',
-                            bg: 'bg-[#fef2f2]',
+                            bg: 'bg-sos-bg',
                         },
                     ].map((info, i) => (
                         <motion.div

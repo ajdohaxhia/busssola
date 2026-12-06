@@ -7,7 +7,7 @@ import Link from 'next/link';
 
 export function Hero() {
     return (
-        <section className="relative overflow-hidden rounded-[2.5rem] bg-foreground text-background py-16 md:py-24 px-8 md:px-16 text-left">
+        <section className="relative overflow-hidden rounded-[2.5rem] bg-ink text-ink-foreground py-16 md:py-24 px-8 md:px-16 text-left">
             <div className="absolute top-0 right-0 p-24 opacity-[0.05] pointer-events-none">
                 <Compass size={400} />
             </div>
@@ -32,7 +32,7 @@ export function Hero() {
                             Ho un'urgenza
                         </Link>
                     </Button>
-                    <Button asChild size="lg" className="rounded-2xl h-16 px-10 text-lg font-bold bg-white text-foreground hover:bg-white/90 shadow-xl active:scale-95 transition-all">
+                    <Button asChild size="lg" className="rounded-2xl h-16 px-10 text-lg font-bold bg-white text-ink hover:bg-white/90 shadow-xl active:scale-95 transition-all">
                         <Link href="/moduli">
                             Cerca una guida
                         </Link>

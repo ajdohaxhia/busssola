@@ -107,7 +107,7 @@ export default async function TeacherPlanPage({ params }: { params: Promise<{ sl
                 <ol className="m-0 list-none space-y-3 p-0">
                     {plan.phases.map((phase, i) => (
                         <li key={phase.name} className="flex gap-4 rounded-2xl border border-border bg-surface p-4">
-                            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-bold text-white print:bg-transparent print:text-foreground print:border print:border-border">{i + 1}</span>
+                            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-bold text-primary-foreground print:bg-transparent print:text-foreground print:border print:border-border">{i + 1}</span>
                             <div className="space-y-1">
                                 <p className="m-0 font-semibold text-foreground">{phase.name} <span className="font-normal text-muted">· {phase.minutes} min</span></p>
                                 <p className="m-0 text-secondary leading-relaxed">{phase.description}</p>

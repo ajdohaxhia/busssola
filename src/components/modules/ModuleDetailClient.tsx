@@ -229,7 +229,7 @@ export default function ModuleDetailClient({ currentModule }: ModuleDetailClient
                                         className="group block overflow-hidden rounded-[2.5rem] bg-surface border-2 border-border hover:border-primary/40 hover:shadow-2xl transition-all p-8 h-full relative"
                                     >
                                         <div className="flex items-start gap-6 text-left">
-                                            <div className="w-12 h-12 shrink-0 rounded-2xl bg-surface-muted border-2 border-border flex items-center justify-center text-lg font-black text-secondary/40 group-hover:bg-primary group-hover:text-white group-hover:border-primary transition-all shadow-inner">
+                                            <div className="w-12 h-12 shrink-0 rounded-2xl bg-surface-muted border-2 border-border flex items-center justify-center text-lg font-black text-secondary/40 group-hover:bg-primary group-hover:text-primary-foreground group-hover:border-primary transition-all shadow-inner">
                                                 {idx + 1}
                                             </div>
                                             <div className="w-full space-y-4">

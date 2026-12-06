@@ -8,7 +8,7 @@ export function Footer() {
     const currentYear = new Date().getFullYear()
 
     return (
-        <footer className="bg-foreground text-background py-16 print:hidden border-t-2 border-accent">
+        <footer className="bg-ink text-ink-foreground py-16 print:hidden border-t-2 border-accent">
             <Container size="lg">
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10">
                     <div className="space-y-4 lg:col-span-1">

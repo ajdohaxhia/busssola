@@ -105,7 +105,7 @@ export default function PercorsiPage() {
                 })}
             </div>
 
-            <section className="bg-foreground text-background rounded-[4rem] p-12 md:p-20 relative overflow-hidden text-center space-y-10">
+            <section className="bg-ink text-ink-foreground rounded-[4rem] p-12 md:p-20 relative overflow-hidden text-center space-y-10">
                 <div className="absolute top-0 right-0 p-24 opacity-[0.05] pointer-events-none">
                     <ShieldCheck size={400} />
                 </div>
@@ -114,7 +114,7 @@ export default function PercorsiPage() {
                     <p className="text-white/60 text-xl font-medium">
                         Se cerchi un argomento specifico, puoi sfogliare l'elenco di tutte le guide disponibili nel nostro catalogo completo.
                     </p>
-                    <Button asChild size="lg" className="bg-white text-foreground hover:bg-white/90 rounded-2xl h-16 px-10 font-black uppercase tracking-widest active:scale-95 transition-all">
+                    <Button asChild size="lg" className="bg-white text-ink hover:bg-white/90 rounded-2xl h-16 px-10 font-black uppercase tracking-widest active:scale-95 transition-all">
                         <Link href="/moduli">Vai al Catalogo</Link>
                     </Button>
                 </div>

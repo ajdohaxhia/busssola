@@ -21,14 +21,14 @@ export default function AccessibilitaPage() {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div className="p-6 rounded-2xl border border-border bg-surface space-y-3">
-                        <Type className="text-primary w-6 h-6" />
+                        <Type className="text-primary w-6 h-6" aria-hidden="true" />
                         <h3 className="font-bold text-foreground">Leggibilità</h3>
-                        <p className="text-sm">Utilizziamo caratteri ad alta leggibilità, contrasti di colore conformi alle linee guida WCAG 2.1 e una gerarchia visiva chiara.</p>
+                        <p className="text-sm">Utilizziamo caratteri ad alta leggibilità, contrasti di colore conformi alle linee guida WCAG 2.2 livello AA (almeno 4,5:1 per il testo) sia nel tema chiaro sia in quello scuro, e una gerarchia visiva chiara.</p>
                     </div>
                     <div className="p-6 rounded-2xl border border-border bg-surface space-y-3">
-                        <Keyboard className="text-primary w-6 h-6" />
+                        <Keyboard className="text-primary w-6 h-6" aria-hidden="true" />
                         <h3 className="font-bold text-foreground">Navigazione da tastiera</h3>
-                        <p className="text-sm">L'intero sito è navigabile tramite tastiera, con stati di focus chiaramente visibili per aiutare chi non usa il mouse.</p>
+                        <p className="text-sm">L'intero sito è navigabile tramite tastiera, con un link per saltare al contenuto e un bordo di focus spesso e ad alto contrasto per aiutare chi non usa il mouse.</p>
                     </div>
                 </div>
 
@@ -36,16 +36,20 @@ export default function AccessibilitaPage() {
                     <h2 className="text-2xl font-bold text-foreground">Caratteristiche tecniche</h2>
                     <ul className="space-y-4">
                         <li className="flex items-start gap-3">
-                            <CheckCircle2 className="w-5 h-5 text-primary shrink-0 mt-0.5" />
+                            <CheckCircle2 className="w-5 h-5 text-primary shrink-0 mt-0.5" aria-hidden="true" />
                             <span><strong>HTML Semantico:</strong> Utilizziamo tag corretti per permettere agli screen reader di interpretare la struttura della pagina.</span>
                         </li>
                         <li className="flex items-start gap-3">
-                            <CheckCircle2 className="w-5 h-5 text-primary shrink-0 mt-0.5" />
+                            <CheckCircle2 className="w-5 h-5 text-primary shrink-0 mt-0.5" aria-hidden="true" />
                             <span><strong>Target di tocco:</strong> I pulsanti e i link hanno dimensioni adeguate per essere facilmente cliccabili anche su schermi touch piccoli.</span>
                         </li>
                         <li className="flex items-start gap-3">
-                            <CheckCircle2 className="w-5 h-5 text-primary shrink-0 mt-0.5" />
-                            <span><strong>Riduzione del movimento:</strong> Molte delle nostre animazioni rispettano le impostazioni di sistema dell'utente.</span>
+                            <CheckCircle2 className="w-5 h-5 text-primary shrink-0 mt-0.5" aria-hidden="true" />
+                            <span><strong>Riduzione del movimento:</strong> Se nel sistema è attiva l’opzione «riduci movimento», animazioni e transizioni vengono disattivate in tutto il sito.</span>
+                        </li>
+                        <li className="flex items-start gap-3">
+                            <CheckCircle2 className="w-5 h-5 text-primary shrink-0 mt-0.5" aria-hidden="true" />
+                            <span><strong>Tema chiaro e scuro:</strong> Il sito segue il tema del tuo dispositivo. Puoi cambiarlo con il pulsante sole/luna in alto: la scelta viene ricordata su questo browser, senza account.</span>
                         </li>
                     </ul>
                 </section>
