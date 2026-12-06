@@ -3,7 +3,7 @@ export const SITE_NAME = 'Busssola'
 export const CREATOR_NAME = 'Adelajdo Haxhiaj'
 export const CREATOR_PATH = '/adelajdo-haxhiaj'
 export const DEFAULT_OG_IMAGE = '/og-image.png'
-export const CONTACT_EMAIL = 'info@busssola.com'
+export const CONTACT_EMAIL = 'info@adelajdo.com'
 
 export function withTrailingSlash(path: string) {
     if (!path) return '/'

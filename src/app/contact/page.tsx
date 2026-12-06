@@ -34,7 +34,7 @@ export default function ContactPage() {
                         {
                             icon: Mail,
                             title: 'Email',
-                            value: 'info@busssola.com',
+                            value: 'info@adelajdo.com',
                             color: 'text-primary',
                             bg: 'bg-primary/10',
                         },
@@ -98,34 +98,34 @@ export default function ContactPage() {
 
                             <div className="pt-4 space-y-4">
                                 <a 
-                                    href="mailto:scuole@busssola.com?subject=Richiesta%20Materiali%20Scuole"
+                                    href="mailto:info@adelajdo.com?subject=Richiesta%20Materiali%20Scuole"
                                     className="flex items-center justify-between p-5 rounded-2xl border border-border hover:border-primary/50 hover:bg-primary/5 transition-all group"
                                 >
                                     <div>
                                         <div className="font-semibold text-foreground group-hover:text-primary transition-colors">Educatori e Scuole</div>
-                                        <div className="text-sm text-secondary">scuole@busssola.com</div>
+                                        <div className="text-sm text-secondary">info@adelajdo.com</div>
                                     </div>
                                     <Send className="w-5 h-5 text-secondary group-hover:text-primary transition-colors" />
                                 </a>
 
                                 <a 
-                                    href="mailto:privacy@busssola.com?subject=Richiesta%20Trasparenza"
+                                    href="mailto:info@adelajdo.com?subject=Richiesta%20Trasparenza"
                                     className="flex items-center justify-between p-5 rounded-2xl border border-border hover:border-emerald-500/50 hover:bg-emerald-50 transition-all group"
                                 >
                                     <div>
                                         <div className="font-semibold text-foreground group-hover:text-emerald-600 transition-colors">Privacy e Dati</div>
-                                        <div className="text-sm text-secondary">privacy@busssola.com</div>
+                                        <div className="text-sm text-secondary">info@adelajdo.com</div>
                                     </div>
                                     <Send className="w-5 h-5 text-secondary group-hover:text-emerald-600 transition-colors" />
                                 </a>
 
                                 <a 
-                                    href="mailto:info@busssola.com?subject=Informazioni%20Generali"
+                                    href="mailto:info@adelajdo.com?subject=Informazioni%20Generali"
                                     className="flex items-center justify-between p-5 rounded-2xl border border-border hover:border-purple-500/50 hover:bg-purple-50 transition-all group"
                                 >
                                     <div>
                                         <div className="font-semibold text-foreground group-hover:text-purple-600 transition-colors">Informazioni Generali</div>
-                                        <div className="text-sm text-secondary">info@busssola.com</div>
+                                        <div className="text-sm text-secondary">info@adelajdo.com</div>
                                     </div>
                                     <Send className="w-5 h-5 text-secondary group-hover:text-purple-600 transition-colors" />
                                 </a>

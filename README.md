@@ -210,7 +210,7 @@ npm run typecheck && npm run lint && npm test && npm run build && npm run valida
 
 - **WCAG 2.2 livello AA**: landmark semantici, link "salta al contenuto", navigazione completa da tastiera con focus visibile, contrasto minimo 4.5:1, rispetto di `prefers-reduced-motion`.
 - **Zero telemetria**: nessun cookie di sessione, nessun log dei calcoli, CSP che limita script e connessioni a `'self'`.
-- Segnalazioni di accessibilità: [`accessibilita@busssola.com`](mailto:accessibilita@busssola.com).
+- Segnalazioni di accessibilità: [`info@adelajdo.com`](mailto:info@adelajdo.com).
 
 ## 🤝 Contribuire
 
@@ -222,7 +222,7 @@ Prima di iniziare leggi [`CONTRIBUTING.md`](./CONTRIBUTING.md) e [`AGENTS.md`](.
 
 ## 👤 Chi lo fa
 
-Busssola è creato e curato da **Adelajdo Haxhiaj** (Milano) — [profilo](https://busssola.com/adelajdo-haxhiaj/) · [`info@busssola.com`](mailto:info@busssola.com).
+Busssola è creato e curato da **Adelajdo Haxhiaj** (Milano) — [profilo](https://busssola.com/adelajdo-haxhiaj/) · [`info@adelajdo.com`](mailto:info@adelajdo.com).
 Nessuno sponsor, nessuna affiliazione commerciale o politica. Standard editoriali pubblici su [`/metodo-editoriale/`](https://busssola.com/metodo-editoriale/) e [`/trasparenza/`](https://busssola.com/trasparenza/).
 
 ## 📄 Licenza e avvertenze

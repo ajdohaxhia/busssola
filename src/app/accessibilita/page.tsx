@@ -53,7 +53,7 @@ export default function AccessibilitaPage() {
                 <section className="bg-surface-muted p-8 rounded-2xl space-y-4">
                     <h3 className="text-lg font-bold text-foreground">Segnala un problema</h3>
                     <p className="text-sm leading-relaxed">
-                        Se riscontri difficoltà nell'accesso ad alcuni contenuti o hai suggerimenti per migliorare l'accessibilità di Busssola, scrivici a <a href="mailto:accessibilita@busssola.com" className="font-bold underline">accessibilita@busssola.com</a>. La tua esperienza ci aiuta a migliorare.
+                        Se riscontri difficoltà nell'accesso ad alcuni contenuti o hai suggerimenti per migliorare l'accessibilità di Busssola, scrivici a <a href="mailto:info@adelajdo.com" className="font-bold underline">info@adelajdo.com</a>. La tua esperienza ci aiuta a migliorare.
                     </p>
                 </section>
             </div>

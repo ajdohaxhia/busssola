@@ -53,7 +53,7 @@ export default function PrivacyPage() {
                 <div className="bg-primary/5 border border-primary/10 p-8 rounded-2xl space-y-4">
                     <p className="text-xs text-muted-foreground uppercase tracking-widest font-bold">Ultimo aggiornamento: {siteStats.lastUpdatedAt}</p>
                     <h3 className="text-lg font-bold text-primary">Domande sulla privacy?</h3>
-                    <p className="text-sm">Busssola è un progetto informativo. Per comunicazioni relative ai dati: <a href="mailto:privacy@busssola.com" className="font-semibold underline">privacy@busssola.com</a>.</p>
+                    <p className="text-sm">Busssola è un progetto informativo. Per comunicazioni relative ai dati: <a href="mailto:info@adelajdo.com" className="font-semibold underline">info@adelajdo.com</a>.</p>
                 </div>
 
                 <p className="text-xs text-muted-foreground italic">
