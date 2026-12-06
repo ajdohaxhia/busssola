@@ -94,7 +94,7 @@ export const modulo_05_grooming_minori: Module = {
             id: 'gaming-grooming-safety',
             slug: 'grooming-nel-gaming-e-chat-vocali',
             title: 'Pericolo Gaming: Più che un gioco',
-            mainEntity: 'AgID',
+            mainEntity: 'Polizia Postale',
             category: 'famiglia',
             audience: ['parents', 'minors'],
             level: 'base',

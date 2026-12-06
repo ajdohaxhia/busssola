@@ -1,5 +1,18 @@
 # Changelog
 
+## [Controllo qualità: moduli, lezioni, docenti e genitori] - 2026-12-06
+### Added
+- **Audit di completezza** `npm run audit:quality` (`scripts/audit-quality.ts`): controlla per tutte le 328 lezioni passi, errori comuni, FAQ, checklist, fonti, link interni, enti di riferimento e materiali per docenti e genitori.
+- **Piani di lezione completi per docenti** (`/scuole/piani/{slug}/`, 10 piani): obiettivi, competenze (educazione civica L. 92/2019 e DigComp 2.2), materiali, fasi con i tempi, attività, domande, verifica, inclusione BES/DSA, cosa fare se uno studente si confida, messaggio per le famiglie e lezioni collegate. Dati strutturati `LearningResource`, stampabili.
+- **Guida per genitori** (`/scuole/genitori/`): priorità, impostazioni, frasi per il dialogo e segnali di allarme per 6–10, 11–13 e 14–17 anni; «Se succede» per cyberbullismo, ricatti, adescamento e spese impreviste; pratiche scolastiche e contatti utili. FAQPage e breadcrumb.
+- Nella pagina lezione compaiono finalmente sezioni già presenti nei dati ma mai mostrate: **In breve** (sintesi, quando, dove, tempi, costi, ente), **Cosa ti serve**, **Segnali da riconoscere**, **Prove da conservare** e **A chi chiedere aiuto** (`src/components/lessons/LessonSections.tsx`).
+- `src/data/modules/lessonCompletions.ts`: FAQ per 245 lezioni (costruite dai campi verificati di ciascuna lezione), errori comuni scritti dalla redazione per 57 lezioni, checklist per 47 lezioni e passi per «Tipi di ISEE». Si applicano solo dove la lezione è ancora incompleta.
+
+### Fixed
+- Ente di riferimento sbagliato in 28 lezioni (AgID usato come segnaposto per sextortion, sanità, università, anziani…): compariva anche nel titolo Google, es. «Scelta e revoca medico (AgID)». ANPAL (soppressa) sostituita con Ministero del Lavoro.
+- Link rotto `/novita/carta-dedicata-a-te-novembre-2026` in `/bonus-2027` e nel tool Trova bonus.
+- Hub `/scuole`: le schede ora aprono il piano completo; «Scheda genitori» porta alla nuova guida.
+
 ## [Aggiornamento routine 4 Dicembre 2026] - 2026-12-04
 ### Added
 - Novità: false PEC a nome della Procura di Roma e della Polizia Postale rivolte a hotel e agenzie immobiliari (CERT-AgID, 3 dicembre).

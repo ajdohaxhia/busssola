@@ -1,5 +1,3 @@
-'use client'
-
 import { GraduationCap, Users, Presentation, CheckCircle2, FileText, Printer, ArrowRight, ShieldAlert, Clock } from 'lucide-react'
 import { Container } from '@/components/ui/Container'
 import { Card } from '@/components/ui/Card'
@@ -7,96 +5,14 @@ import { Badge } from '@/components/ui/Badge'
 import { Button } from '@/components/ui/Button'
 import Link from 'next/link'
 import { PageHeader } from '@/components/ui/PageHeader'
-
-const LESSON_PLANS = [
-    {
-        title: "Phishing & Truffe",
-        duration: "45 min",
-        target: "Scuola Secondaria",
-        objectives: ["Riconoscere SMS e email false", "Capire come funzionano i link truffa", "Cosa fare se si inseriscono i dati"],
-        moduleLink: "/moduli/modulo-03-truffe-phishing",
-        type: "Lezione Teorica"
-    },
-    {
-        title: "Cyberbullismo",
-        duration: "45 min",
-        target: "Scuola Secondaria",
-        objectives: ["Differenza tra scherzo e reato", "Tutele legali e segnalazioni", "Ruolo degli spettatori attivi"],
-        moduleLink: "/moduli/modulo-06-stalking-doxxing",
-        type: "Discussione Guidata"
-    },
-    {
-        title: "Privacy Smartphone",
-        duration: "60 min",
-        target: "Laboratorio Pratico",
-        objectives: ["Controllare permessi app", "Blindare account Google/Apple", "Attivare 2FA in classe"],
-        moduleLink: "/moduli/modulo-07-privacy-smartphone",
-        type: "Laboratorio"
-    },
-    {
-        title: "Password e 2FA",
-        duration: "45 min",
-        target: "Tutti i gradi",
-        objectives: ["Creare password robuste", "Usare Password Manager", "Importanza delle Passkey"],
-        moduleLink: "/moduli/modulo-02-account-security",
-        type: "Laboratorio"
-    },
-    {
-        title: "Social e Relazioni",
-        duration: "45 min",
-        target: "Secondaria II Grado",
-        objectives: ["Rischi del grooming", "Sextortion e tutele", "Sharenting e consenso"],
-        moduleLink: "/moduli/modulo-16-famiglia-minori",
-        type: "Lezione Teorica"
-    },
-    {
-        title: "Cittadinanza Digitale",
-        duration: "60 min",
-        target: "Secondaria I Grado",
-        objectives: ["Diritti e doveri online", "Uso critico delle fonti", "Burocrazia digitale (SPID/CIE)"],
-        moduleLink: "/moduli/modulo-09-documenti-identita",
-        type: "Percorso Civico"
-    },
-    {
-        title: "Truffe Marketplace",
-        duration: "45 min",
-        target: "Secondaria II Grado",
-        objectives: ["Riconoscere truffe Vinted/Marketplace", "Pagamenti sicuri online", "Gestire il pacco smarrito"],
-        moduleLink: "/moduli/modulo-18-consumatori",
-        type: "Discussione"
-    },
-    {
-        title: "AI e Deepfake",
-        duration: "60 min",
-        target: "Secondaria II Grado",
-        objectives: ["Riconoscere immagini generate", "Rischi dei Deepfake intimi", "Uso etico dell'AI generativa"],
-        moduleLink: "/moduli/modulo-15-sicurezza-avanzata",
-        type: "Laboratorio Critico"
-    },
-    {
-        title: "Fonti e Fact-checking",
-        duration: "45 min",
-        target: "Secondaria I Grado",
-        objectives: ["Verificare una notizia online", "Riconoscere siti governativi ufficiali", "Evitare le echo-chambers"],
-        moduleLink: "/fonti",
-        type: "Discussione Guidata"
-    },
-    {
-        title: "Documenti SPID/CIE",
-        duration: "45 min",
-        target: "Classi terminali",
-        objectives: ["Cos'è l'identità digitale", "App IO e servizi pubblici", "Vantaggi della digitalizzazione"],
-        moduleLink: "/moduli/modulo-11-documenti-identita-avanzata",
-        type: "Laboratorio Civico"
-    }
-]
+import { TEACHER_PLANS } from '@/data/education'
 
 const TEACHER_TOOLS = [
     { 
-        title: "Checklist Docente: Prime 24h", 
-        desc: "Protocollo operativo per gestire una segnalazione di bullismo o sextortion.", 
+        title: "Cyberbullismo: prime 24 ore", 
+        desc: "Cosa fare quando arriva una segnalazione di bullismo, cyberbullismo o ricatto: prove, rimozione, coinvolgimento della scuola.", 
         icon: FileText,
-        link: "/checklist" 
+        link: "/moduli/modulo-16-famiglia-minori/" 
     },
     { 
         title: "Patto Digitale di Famiglia", 
@@ -105,10 +21,11 @@ const TEACHER_TOOLS = [
         link: "/moduli/modulo-08-scuola-famiglia" 
     },
     { 
-        title: "Scheda Genitori: Cyber-rischi", 
-        desc: "Sintesi dei segnali di allarme per genitori non esperti di tecnologia.", 
+ 
+        title: "Guida per genitori", 
+        desc: "Cosa fare per età (6–10, 11–13, 14–17 anni), segnali di allarme e cosa fare subito se succede qualcosa.", 
         icon: ShieldAlert,
-        link: "/moduli/modulo-05-grooming-minori" 
+        link: "/scuole/genitori/" 
     },
     { 
         title: "Modalità 'Proietta in classe'", 
@@ -149,36 +66,34 @@ export default function ScuolePage() {
                     <div className="space-y-3 text-left">
                         <h2 className="text-3xl font-display font-black text-foreground tracking-tight uppercase tracking-tighter">Materiali pronti</h2>
                         <p className="text-lg text-secondary font-medium max-w-xl">
-                            Piani di lezione completi. Clicca per aprire il modulo o stampa la versione offline.
+                            Dieci piani di lezione completi: obiettivi, fasi con i tempi, attività, domande, verifica, inclusione, cosa fare se uno studente si confida e messaggio per le famiglie. Ogni piano è stampabile.
                         </p>
                     </div>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    {LESSON_PLANS.map((lesson, i) => (
-                        <Card key={i} className="p-8 border-2 border-border bg-surface flex flex-col hover:shadow-2xl transition-all rounded-[3rem] group">
+                    {TEACHER_PLANS.map((plan) => (
+                        <Card key={plan.slug} className="p-8 border-2 border-border bg-surface flex flex-col hover:shadow-2xl transition-all rounded-[3rem] group">
                             <div className="space-y-6 flex-1 text-left">
-                                <div className="flex justify-between items-start">
-                                    <Badge variant="secondary" className="bg-primary/5 text-primary border-primary/10 uppercase tracking-widest text-[9px] font-black">{lesson.type}</Badge>
-                                    <span className="text-[10px] font-black text-secondary/40 uppercase flex items-center gap-1 tracking-widest">
-                                        <Clock className="w-3 h-3" /> {lesson.duration}
+                                <div className="flex justify-between items-start gap-3">
+                                    <Badge variant="secondary" className="bg-primary/5 text-primary border-primary/10 uppercase tracking-widest text-[10px] font-black">{plan.type}</Badge>
+                                    <span className="text-xs font-bold text-secondary flex items-center gap-1 shrink-0">
+                                        <Clock className="w-3 h-3" aria-hidden="true" /> {plan.duration} min
                                     </span>
                                 </div>
-                                <h3 className="text-2xl font-display font-black text-foreground leading-tight group-hover:text-primary transition-colors tracking-tight">{lesson.title}</h3>
+                                <h3 className="text-2xl font-display font-black text-foreground leading-tight group-hover:text-primary transition-colors tracking-tight">{plan.title}</h3>
+                                <p className="text-xs font-semibold uppercase tracking-widest text-muted">{plan.target}</p>
                                 <ul className="space-y-4 pt-2 m-0 p-0 list-none">
-                                    {lesson.objectives.map((obj, j) => (
+                                    {plan.objectives.map((obj, j) => (
                                         <li key={j} className="flex gap-3 text-sm text-secondary leading-relaxed font-medium">
-                                            <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" /> {obj}
+                                            <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" aria-hidden="true" /> {obj}
                                         </li>
                                     ))}
                                 </ul>
                             </div>
-                            <div className="pt-10 flex gap-2">
-                                <Button asChild variant="outline" className="rounded-xl flex-1 font-black uppercase tracking-widest h-12 border-border group-hover:border-primary/30">
-                                    <Link href={lesson.moduleLink}>Apri</Link>
-                                </Button>
-                                <Button variant="ghost" size="icon" className="w-12 h-12 rounded-xl border border-border group-hover:bg-primary/5" onClick={() => window.print()}>
-                                    <Printer className="w-5 h-5 text-secondary" />
+                            <div className="pt-10">
+                                <Button asChild variant="outline" className="w-full rounded-xl font-black uppercase tracking-widest h-12 border-border group-hover:border-primary/30">
+                                    <Link href={`/scuole/piani/${plan.slug}/`}>Apri il piano completo <span className="sr-only">: {plan.title}</span></Link>
                                 </Button>
                             </div>
                         </Card>

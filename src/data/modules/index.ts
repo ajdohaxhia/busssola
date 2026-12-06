@@ -49,8 +49,10 @@ import { cie_richiesta } from './documenti/cie-richiesta';
 import { telefono_rubato } from './emergenze/telefono-rubato';
 import { busta_paga } from './soldi/busta-paga';
 import { phishing_bancario } from './truffe/phishing-bancario';
+import { LESSON_COMPLETIONS } from './lessonCompletions';
+import type { Lesson, Module } from '@/types';
 
-export const ALL_MODULES = [
+const MODULE_SOURCES = [
     modulo_01_primo_soccorso,
     modulo_01b_primo_soccorso,
     modulo_02_account_security,
@@ -103,6 +105,28 @@ export const ALL_MODULES = [
     busta_paga,
     phishing_bancario,
 ];
+
+const filled = (v: unknown[] | undefined, min: number) => (v?.length ?? 0) >= min
+
+/** Aggiunge i completamenti editoriali solo dove la lezione è ancora incompleta. */
+function applyLessonCompletions<L extends Lesson>(lesson: L): L {
+    const c = LESSON_COMPLETIONS[lesson.id]
+    if (!c) return lesson
+    const next = { ...lesson }
+    if (c.faqs && !filled(lesson.faqs, 2)) next.faqs = c.faqs
+    if (c.checklist && !filled(lesson.checklist, 3)) next.checklist = c.checklist
+    if (c.commonErrors && !filled([...(lesson.commonErrors ?? []), ...(lesson.dontDo ?? [])], 2)) next.commonErrors = c.commonErrors
+    if (c.doNow && !filled(lesson.doNow, 3) && !filled(lesson.steps, 3)) {
+        next.doNow = c.doNow
+        next.steps = c.steps ?? c.doNow
+    }
+    return next
+}
+
+export const ALL_MODULES = MODULE_SOURCES.map((module) => ({
+    ...module,
+    lessons: module.lessons.map(applyLessonCompletions),
+})) as typeof MODULE_SOURCES & Module[]
 
 export function getModuleById(id: string) {
     return ALL_MODULES.find(m => m.id === id);

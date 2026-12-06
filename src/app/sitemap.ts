@@ -9,6 +9,7 @@ import { SITE_URL, withTrailingSlash } from '@/lib/seo-core'
 import { siteStats } from '@/config/siteStats'
 import { lessonPath } from '@/lib/lessonPath'
 import { IL_POSTO_VUOTO } from '@/data/film'
+import { EDUCATION_REVIEWED_AT, TEACHER_PLANS } from '@/data/education'
 
 export const dynamic = 'force-static'
 
@@ -22,6 +23,7 @@ const HIGH_INTENT_PAGES = new Set([
     '/glossario/',
     '/fonti/',
     '/scuole/',
+    '/scuole/genitori/',
     '/modelli/',
     '/novita/',
     '/faq/',
@@ -196,8 +198,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
         ),
     ).map((item) => (item.url === `${SITE_URL}/` ? { ...item, ...homeVideoSitemap() } : item))
 
+    const teacherPlans = TEACHER_PLANS.map((plan) =>
+        entry(`/scuole/piani/${plan.slug}/`, 0.75, 'monthly', latest(EDUCATION_REVIEWED_AT)),
+    )
+
     return [
         ...staticEntries,
+        ...teacherPlans,
         ...categories,
         ...paths,
         ...modules,

@@ -82,7 +82,7 @@ export const modulo_08b_scuola_famiglia: Module = {
             id: 'family-digital-agreement',
             slug: 'patto-digitale-famiglia-regole-condivise',
             title: 'Patto digitale di famiglia',
-            mainEntity: 'AgID',
+            mainEntity: 'Generazioni Connesse',
             category: 'famiglia',
             audience: ['parents', 'minors'],
             level: 'base',

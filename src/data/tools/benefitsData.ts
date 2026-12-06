@@ -51,7 +51,7 @@ export const BENEFITS_CATALOG: BenefitCriterion[] = [
         missingCheck: 'Nessuna domanda necessaria: l’INPS stila la graduatoria e il Comune pubblica gli elenchi dei beneficiari.',
         officialEntity: 'MASAF / INPS / Comuni',
         officialUrl: 'https://www.masaf.gov.it/focus-carta-dedicata-a-te-scadenze-utilizzo',
-        guideUrl: '/novita/carta-dedicata-a-te-novembre-2026',
+        guideUrl: '/novita/carta-dedicata-a-te-scadenza-primo-acquisto-dicembre-2026',
         legalStatus: 'temporary',
         applicabilityYear: '2026-2027',
     },

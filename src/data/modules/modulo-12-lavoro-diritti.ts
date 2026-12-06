@@ -149,7 +149,7 @@ export const modulo_12_lavoro_diritti: Module = {
             id: 'documenti-colloquio-preparazione',
             slug: 'come-preparare-documenti-colloquio',
             title: 'Come preparare documenti per un colloquio',
-            mainEntity: 'ANPAL',
+            mainEntity: 'Ministero del Lavoro',
             category: 'lavoro',
             audience: ['lavoratori'],
             level: 'base',

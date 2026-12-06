@@ -593,7 +593,7 @@ export const modulo_18_consumatori: Module = {
             status: 'published',
             qualityGatePassed: true,
             lastReviewedAt: '2026-05-16',
-            mainEntity: 'Esperto Consumi',
+            mainEntity: 'AgCM',
             synthesis: 'La prova d\'acquisto è l\'unico modo per far valere i propri diritti; ecco come conservarla.',
             steps: [
                 'Fai una foto allo scontrino appena emesso (la carta termica sbiadisce col calore)',

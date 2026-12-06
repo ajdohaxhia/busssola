@@ -18,7 +18,7 @@ export const modulo_99_kit_checklist: Module = {
             audience: ['cittadini'],
             level: 'base',
             estimatedMinutes: 5,
-            mainEntity: 'Busssola',
+            mainEntity: 'Ministero dell’Interno',
             summary: 'Tutto quello che dovresti avere sempre pronto in digitale e cartaceo.',
             status: 'published',
             qualityGatePassed: true,

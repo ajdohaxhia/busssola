@@ -767,7 +767,7 @@ export const modulo_08_scuola_famiglia: Module = {
             id: 'bullismo-protocollo-scuola',
             slug: 'bullismo-protocollo-e-azioni-della-scuola',
             title: 'Bullismo: protocollo scuola',
-            mainEntity: 'Ministero dell\'Istruzione',
+            mainEntity: 'Ministero dell\'Istruzione e del Merito',
             category: 'scuola',
             audience: ['parents', 'teachers'],
             level: 'base',

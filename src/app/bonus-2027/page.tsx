@@ -45,7 +45,7 @@ const BONUS_CATALOG = [
         amount: '500€ una tantum erogati su carta prepagata PostePay',
         channel: 'Assegnazione automatica da INPS e Comuni (nessuna domanda da compilare)',
         summary: 'Carta elettronica prepagata per l’acquisto di beni alimentari di prima necessità, carburanti o abbonamenti al trasporto pubblico locale.',
-        detailsLink: '/novita/carta-dedicata-a-te-novembre-2026',
+        detailsLink: '/novita/carta-dedicata-a-te-scadenza-primo-acquisto-dicembre-2026',
     },
     {
         name: 'Bonus Asilo Nido e Supporto Domiciliare',

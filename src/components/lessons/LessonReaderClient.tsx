@@ -24,6 +24,7 @@ import { ALL_MODULES } from '@/data/modules/index'
 import { OFFICIAL_SOURCES } from '@/data/officialSources'
 import { InfoBox, WarningBox, DontDoBox } from '@/components/ui/Boxes'
 import { lessonPath, lessonPathByIndex } from '@/lib/lessonPath'
+import { LessonQuickAnswer, LessonWhatYouNeed, LessonHelp } from '@/components/lessons/LessonSections'
 
 interface LessonReaderClientProps {
     currentModule: Module;
@@ -166,6 +167,8 @@ export default function LessonReaderClient({ currentModule, lessonIndex }: Lesso
                         )}
                     </div>
 
+                    <LessonQuickAnswer lesson={currentLesson} />
+
                     {/* Prerequisites */}
                     {currentLesson.prerequisites && currentLesson.prerequisites.length > 0 && (
                         <InfoBox title="Prima di iniziare" className="bg-surface border-2 border-primary/10 text-left">
@@ -179,6 +182,8 @@ export default function LessonReaderClient({ currentModule, lessonIndex }: Lesso
                             </ul>
                         </InfoBox>
                     )}
+
+                    <LessonWhatYouNeed lesson={currentLesson} />
 
                     {/* Steps Section */}
                     <section className="space-y-10 text-left">
@@ -263,6 +268,8 @@ export default function LessonReaderClient({ currentModule, lessonIndex }: Lesso
                             </DontDoBox>
                         )}
                     </div>
+
+                    <LessonHelp lesson={currentLesson} />
 
                     {/* Related Glossary */}
                     {currentLesson.relatedGlossaryTerms && currentLesson.relatedGlossaryTerms.length > 0 && (

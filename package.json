@@ -7,6 +7,7 @@
     "validate:content": "tsx scripts/validate-content.ts",
     "validate:rendered-pages": "tsx scripts/validate-rendered-pages.ts",
     "validate:seo": "tsx scripts/validate-seo.ts",
+    "audit:quality": "tsx scripts/audit-quality.ts",
     "update-stats": "tsx src/scripts/update-stats.ts",
     "build:artifacts": "tsx scripts/build-site-artifacts.ts",
     "test": "node --import tsx --test scripts/search.test.ts",

@@ -380,7 +380,7 @@ export const modulo_10_lavoro_disoccupazione: Module = {
             id: 'did-procedura-online',
             slug: 'come-fare-did-online',
             title: 'Come fare DID (Dichiarazione Immediata Disponibilità)',
-            mainEntity: 'ANPAL',
+            mainEntity: 'Ministero del Lavoro',
             category: 'lavoro',
             audience: ['lavoratori'],
             level: 'base',

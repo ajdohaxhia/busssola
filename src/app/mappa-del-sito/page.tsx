@@ -70,6 +70,7 @@ const HUBS = [
     { href: '/glossario/', label: 'Glossario civico' },
     { href: '/faq/', label: 'Domande frequenti' },
     { href: '/scuole/', label: 'Materiali per scuole e docenti' },
+    { href: '/scuole/genitori/', label: 'Guida per genitori' },
     { href: '/fonti/', label: 'Archivio delle fonti ufficiali' },
     { href: '/metodo-editoriale/', label: 'Metodo editoriale' },
     { href: '/about/', label: 'Che cos’è Busssola' },
