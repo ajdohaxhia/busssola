@@ -2161,6 +2161,14 @@ export const OFFICIAL_SOURCES: Record<string, OfficialSource> = {
     category: "soldi",
     type: "ente istituzionale"
   },
+  certAgidSintesiNov28Dic4: {
+    id: 'certAgidSintesiNov28Dic4',
+    name: "CERT-AgID — Sintesi delle campagne malevole, settimana 28 novembre – 4 dicembre 2026",
+    ente: "AgID",
+    url: "https://cert-agid.gov.it/news/sintesi-riepilogativa-delle-campagne-malevole-nella-settimana-del-28-novembre-4-dicembre/",
+    category: "sicurezza",
+    type: "ente istituzionale"
+  },
   certAgidPecProcuraRoma2026: {
     id: 'certAgidPecProcuraRoma2026',
     name: "CERT-AgID — False richieste di documenti riservati via PEC a nome della Procura di Roma (3 dicembre 2026)",

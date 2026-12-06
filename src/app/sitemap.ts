@@ -140,7 +140,7 @@ function homeVideoSitemap() {
                 thumbnail_loc: thumbnail,
                 description: summary,
                 player_loc: trailer.embedUrl,
-                duration: 61,
+                duration: 69,
                 publication_date: trailer.uploadDate,
                 family_friendly: 'yes' as const,
             },

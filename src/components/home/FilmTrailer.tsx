@@ -12,18 +12,19 @@ import { IL_POSTO_VUOTO } from '@/data/film'
  */
 export function FilmTrailer() {
     const [playing, setPlaying] = useState(false)
-    const { title, trailer, poster, summary, releaseLabel, filmPageUrl, helpline } = IL_POSTO_VUOTO
+    const { title, trailer, premiere, poster, summary, releaseLabel, runtimeShort, filmPageUrl, helpline } = IL_POSTO_VUOTO
 
     return (
         <section aria-labelledby="trailer-il-posto-vuoto" className="grid items-center gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
             <div className="space-y-4">
-                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">Cortometraggio · Trailer ufficiale</p>
+                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">Cortometraggio no profit · {runtimeShort}</p>
                 <h2 id="trailer-il-posto-vuoto" className="font-display text-3xl md:text-4xl font-semibold">
                     {title}
                 </h2>
                 <p className="text-secondary leading-relaxed">
                     {summary} Il film è di Adelajdo Haxhiaj, il creatore di Busssola, che ne firma produzione, regia e colonna sonora:{' '}
-                    <strong className="text-foreground">{releaseLabel}</strong>.
+                    <strong className="text-foreground">{releaseLabel}</strong>. È un progetto no profit, realizzato senza scopo di lucro
+                    per sensibilizzare sulla violenza contro le donne.
                 </p>
                 <p className="rounded-lg border border-sos-border bg-sos-bg px-4 py-3 text-sm text-foreground">
                     <Phone className="mr-1.5 inline h-4 w-4 text-sos" aria-hidden="true" />
@@ -34,10 +35,19 @@ export function FilmTrailer() {
                 </p>
                 <div className="flex flex-wrap gap-3 text-sm">
                     <a
+                        href={premiere.watchUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 rounded-md bg-foreground px-4 py-2 font-semibold text-background hover:bg-primary-hover"
+                    >
+                        <Play className="h-4 w-4" fill="currentColor" aria-hidden="true" /> Premiere su YouTube
+                        <span className="sr-only">(10 dicembre, si apre in una nuova scheda)</span>
+                    </a>
+                    <a
                         href={filmPageUrl}
                         target="_blank"
                         rel="noopener"
-                        className="inline-flex items-center gap-1.5 rounded-md bg-foreground px-4 py-2 font-semibold text-background hover:bg-primary-hover"
+                        className="inline-flex items-center gap-1.5 rounded-md border border-border bg-surface px-4 py-2 font-semibold text-foreground hover:border-foreground/40"
                     >
                         Scopri il film <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                         <span className="sr-only">(si apre in una nuova scheda)</span>

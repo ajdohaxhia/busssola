@@ -1,5 +1,17 @@
 # Changelog
 
+## [Aggiornamento routine 6 Dicembre 2026 + Trailer 2] - 2026-12-06
+### Added
+- Novità: false multe a nome di pagoPA e SEND e finte app della banca via SMS (sintesi CERT-AgID 28 novembre – 4 dicembre).
+- Novità: falso badge blu di Meta e finte violazioni di copyright per rubare pagine Facebook e Instagram.
+- Fonte ufficiale `certAgidSintesiNov28Dic4`.
+
+### Changed
+- Trailer in home sostituito con **IL POSTO VUOTO | Trailer 2** (`xHB74G65ZaQ`, 1:09, caricato il 3 dicembre 2026): player, JSON-LD e sitemap video aggiornati.
+- Scheda del film: indicata la durata del cortometraggio (10 minuti e 55 secondi, `duration` PT10M55S nel `Movie`) e che è un progetto no profit.
+- Pulsante «Premiere su YouTube» in home verso la premiere del cortometraggio (`-lAiVWQUvL8`, 10 dicembre 2026) e `WatchAction` nel JSON-LD del film.
+- Data redazionale portata al 6 dicembre 2026.
+
 ## [Controllo qualità: moduli, lezioni, docenti e genitori] - 2026-12-06
 ### Added
 - **Audit di completezza** `npm run audit:quality` (`scripts/audit-quality.ts`): controlla per tutte le 328 lezioni passi, errori comuni, FAQ, checklist, fonti, link interni, enti di riferimento e materiali per docenti e genitori.

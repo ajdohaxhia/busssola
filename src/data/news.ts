@@ -6,6 +6,7 @@ const TODAY = '2026-11-29'
 const NOV30 = '2026-11-30'
 const DEC2 = '2026-12-02'
 const DEC4 = '2026-12-04'
+const DEC6 = '2026-12-06'
 
 const src = (title: string, organization: string, url: string, usedFor = 'Allerta e sicurezza 2026', checkedAt = D): Source => ({
     title,
@@ -17,6 +18,67 @@ const src = (title: string, organization: string, url: string, usedFor = 'Allert
 })
 
 export const CIVIC_NEWS: NewsItem[] = [
+    {
+        slug: 'false-multe-pagopa-send-sms-finte-app-banca-dicembre-2026',
+        title: 'False multe a nome di pagoPA e SEND e finte app della banca via SMS: le truffe più diffuse di inizio dicembre',
+        date: '2026-12-05',
+        summary: 'Nella settimana dal 28 novembre al 4 dicembre il CERT-AgID ha contato 21 campagne di phishing su presunte multe da pagare, a nome di pagoPA via email e di SEND via SMS, e tre campagne che installano malware sullo smartphone tramite finte app di banche e operatori telefonici. Le notifiche vere si controllano solo su App IO o sul sito di SEND.',
+        body: [
+            'Nella sintesi settimanale pubblicata il 5 dicembre 2026, il CERT-AgID riporta 131 campagne malevole in Italia tra il 28 novembre e il 4 dicembre. Il tema «multe» è stato il secondo più usato: 21 campagne di phishing su sanzioni da saldare, 12 a nome di pagoPA diffuse via email e 9 a nome di SEND, il Servizio Notifiche Digitali, diffuse tramite SMS.',
+            'Il meccanismo è sempre lo stesso: un messaggio annuncia una multa o un avviso «in scadenza» e porta a una pagina che imita il servizio pubblico, dove vengono chiesti i dati della carta di pagamento. SEND non chiede mai di pagare tramite un link in un SMS: l’avviso di una notifica arriva su App IO, via PEC o con un messaggio di cortesia, e il contenuto si legge solo accedendo al sito ufficiale notifichedigitali.it con SPID o CIE.',
+            'Nella stessa settimana tre campagne hanno diffuso via SMS malware per smartphone: BTMob nascosto in una finta app di una banca italiana, UltraMob presentato come app di assistenza di operatori telefonici e FlyingEagle a tema bancario. Installando queste app da un link, invece che dallo store ufficiale, si concede a chi attacca il controllo del telefono, compresi SMS e codici di accesso.',
+            'Le app della banca e dell’operatore si scaricano solo da Google Play o App Store, cercandole per nome. Se hai installato un’app da un link ricevuto via SMS, scollega il telefono da internet, chiama la banca al numero ufficiale e fatti aiutare a rimuoverla.',
+        ],
+        whatChanged: [
+            '21 campagne di phishing su false multe in una settimana: 12 a nome di pagoPA via email, 9 a nome di SEND via SMS (CERT-AgID, 28 novembre – 4 dicembre 2026)',
+            'Tre campagne di malware per smartphone via SMS: finte app di banche (BTMob), di assistenza degli operatori (UltraMob) e a tema bancario (FlyingEagle)',
+            'Continuano le campagne «rinnovo» su domini e abbonamenti e i falsi premi a nome di catene di supermercati',
+        ],
+        whoIsAffected: 'Chiunque riceva SMS o email su multe, notifiche o problemi con la banca, in particolare chi usa lo smartphone per pagare e accedere al conto.',
+        whatToDo: [
+            'Non pagare multe o avvisi da link ricevuti via SMS o email: controlla su App IO o accedendo direttamente a notifichedigitali.it',
+            'Scarica le app di banca e operatore solo dagli store ufficiali, mai da un link',
+            'Se hai inserito i dati della carta o installato un’app sospetta, blocca la carta, chiama la banca al numero ufficiale e segnala su commissariatodips.it',
+        ],
+        sourceIds: ['certAgidSintesiNov28Dic4', 'sendNotificheDigitali', 'commissariatoPs'],
+        sources: [
+            src('CERT-AgID — Sintesi riepilogativa delle campagne malevole nella settimana del 28 novembre – 4 dicembre', 'AgID', 'https://cert-agid.gov.it/news/sintesi-riepilogativa-delle-campagne-malevole-nella-settimana-del-28-novembre-4-dicembre/', 'Numeri e descrizione delle campagne', DEC6),
+            src('SEND — Servizio Notifiche Digitali', 'PagoPA S.p.A.', 'https://notifichedigitali.it/', 'Come si ricevono e leggono le notifiche vere', DEC6),
+            src('Polizia Postale — Commissariato di P.S. online', 'Polizia di Stato', 'https://www.commissariatodips.it/', 'Segnalazioni e denunce', DEC6),
+        ],
+        relatedGuides: ['/moduli/modulo-03-truffe-phishing', '/moduli/modulo-14-soldi-banche-truffe', '/confronti/truffe-come-riconoscerle', '/sos'],
+        relatedTemplates: [],
+        lastReviewedAt: DEC6,
+    },
+    {
+        slug: 'falso-badge-blu-meta-violazione-copyright-phishing-pagine-dicembre-2026',
+        title: 'Falso badge blu di Meta e finte violazioni di copyright: il phishing che ruba le pagine Facebook e Instagram',
+        date: '2026-12-05',
+        summary: 'Il CERT-AgID segnala 7 campagne a nome di Meta che promettono il badge di verifica gratuito o minacciano la limitazione della pagina per presunte violazioni del diritto d’autore. In quattro casi le credenziali rubate finivano su un bot Telegram. Il rischio è perdere il controllo di pagine e profili, anche di attività commerciali.',
+        body: [
+            'Tra il 28 novembre e il 4 dicembre 2026 il CERT-AgID ha individuato 7 campagne di phishing a nome di Meta. I messaggi seguono due copioni: la promessa di ottenere gratis il badge blu di verifica, oppure l’avviso che la pagina verrà limitata o chiusa per una presunta violazione del copyright, con un link per «fare ricorso».',
+            'Il link porta a una pagina che imita Facebook o Instagram e chiede password, codici di verifica e a volte un documento d’identità. In quattro campagne i dati raccolti venivano inviati automaticamente a un bot Telegram: chi li riceve può entrare subito nell’account, cambiare email e password e usare la pagina per altre truffe o pubblicità fraudolente.',
+            'Gli avvisi veri di Meta su violazioni o verifica si trovano dentro l’app, nella sezione dedicata allo stato dell’account o nel Centro notifiche, non arrivano tramite link esterni. Il servizio di verifica a pagamento si attiva solo dalle impostazioni dell’app ufficiale.',
+        ],
+        whatChanged: [
+            '7 campagne di phishing a nome di Meta in una settimana (CERT-AgID, 28 novembre – 4 dicembre 2026)',
+            'Esche: badge blu di verifica «gratis» o minaccia di limitazioni per violazione del copyright',
+            'Credenziali inviate in automatico a bot Telegram in quattro casi',
+        ],
+        whoIsAffected: 'Chi gestisce pagine o profili Facebook e Instagram, in particolare attività commerciali, associazioni, creator ed enti.',
+        whatToDo: [
+            'Non cliccare link che annunciano verifiche o violazioni: controlla lo stato dell’account direttamente nell’app',
+            'Attiva l’autenticazione a due fattori su Facebook e Instagram e sull’email collegata',
+            'Se hai inserito i dati, cambia subito la password da un dispositivo sicuro, chiudi le sessioni attive e usa la procedura di recupero ufficiale di Meta',
+        ],
+        sourceIds: ['certAgidSintesiNov28Dic4'],
+        sources: [
+            src('CERT-AgID — Sintesi riepilogativa delle campagne malevole nella settimana del 28 novembre – 4 dicembre', 'AgID', 'https://cert-agid.gov.it/news/sintesi-riepilogativa-delle-campagne-malevole-nella-settimana-del-28-novembre-4-dicembre/', 'Campagne a nome di Meta', DEC6),
+        ],
+        relatedGuides: ['/moduli/modulo-15-sicurezza-avanzata', '/moduli/modulo-02-account-security', '/moduli/modulo-01-primo-soccorso'],
+        relatedTemplates: [],
+        lastReviewedAt: DEC6,
+    },
     {
         slug: 'false-pec-procura-roma-polizia-postale-richiesta-documenti-hotel-immobiliari',
         title: 'False PEC a nome della Procura di Roma e della Polizia Postale: chiedono a hotel e agenzie immobiliari i documenti dei clienti entro 12 ore',
