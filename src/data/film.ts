@@ -8,9 +8,9 @@ export const IL_POSTO_VUOTO = {
     releaseDate: '2026-12-10',
     releaseLabel: 'dal 10 dicembre 2026, ore 19:38',
     /** Durata del cortometraggio (non del trailer). */
-    runtime: 'PT10M55S',
-    runtimeLabel: '10 minuti e 55 secondi',
-    runtimeShort: '10 min 55 s',
+    runtime: 'PT12M28S',
+    runtimeLabel: '12 minuti e 28 secondi',
+    runtimeShort: '12 min 28 s',
     nonProfit: 'Progetto no profit: realizzato senza scopo di lucro, per sensibilizzare sulla violenza contro le donne.',
     filmPageUrl: 'https://adelajdo.com/il-posto-vuoto',
     summary:
@@ -34,9 +34,9 @@ export const IL_POSTO_VUOTO = {
     },
     /** Premiere su YouTube del cortometraggio completo (conto alla rovescia dalle 19:36, film alle 19:38). */
     premiere: {
-        youtubeId: '-lAiVWQUvL8',
+        youtubeId: 'zzhBDNrwxpM',
         name: 'IL POSTO VUOTO | Cortometraggio contro il femminicidio',
-        watchUrl: 'https://www.youtube.com/watch?v=-lAiVWQUvL8',
+        watchUrl: 'https://www.youtube.com/watch?v=zzhBDNrwxpM',
         scheduledStart: '2026-12-10T19:36:00+01:00',
     },
     channel: { name: 'ademusic', url: 'https://www.youtube.com/@ademusicVEVO' },
