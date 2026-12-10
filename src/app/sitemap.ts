@@ -128,20 +128,20 @@ function entry(
     }
 }
 
-/** Trailer embeddato in home: video sitemap (Google Video) + immagine. */
+/** Cortometraggio embeddato in home: video sitemap (Google Video) + immagine. */
 function homeVideoSitemap() {
-    const { trailer, poster, summary } = IL_POSTO_VUOTO
+    const { video, poster, summary } = IL_POSTO_VUOTO
     const thumbnail = `${SITE_URL}${poster.src}`
     return {
         images: [thumbnail],
         videos: [
             {
-                title: trailer.name,
+                title: video.name,
                 thumbnail_loc: thumbnail,
                 description: summary,
-                player_loc: trailer.embedUrl,
-                duration: 69,
-                publication_date: trailer.uploadDate,
+                player_loc: video.embedUrl,
+                duration: video.durationSeconds,
+                publication_date: video.uploadDate,
                 family_friendly: 'yes' as const,
             },
         ],

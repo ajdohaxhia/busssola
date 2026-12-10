@@ -1,5 +1,14 @@
 # Changelog
 
+## [Aggiornamento routine 10 Dicembre 2026 + cortometraggio completo] - 2026-12-10
+### Added
+- Novità: Carta «Dedicata a te» (primo acquisto entro il 16 dicembre), date ADI e Assegno unico di dicembre (INPS, 3 dicembre 2026).
+
+### Changed
+- Home: il player mostra ora il cortometraggio completo IL POSTO VUOTO (`zzhBDNrwxpM`, 12:28), uscito il 10 dicembre. Il pulsante della premiere diventa «Guarda il cortometraggio»; il trailer resta come link.
+- JSON-LD e sitemap video descrivono il film completo, con il trailer 2 come `trailer`.
+- Data redazionale portata al 10 dicembre 2026.
+
 ## [Aggiornamento routine 6 Dicembre 2026 + Trailer 2] - 2026-12-06
 ### Added
 - Novità: false multe a nome di pagoPA e SEND e finte app della banca via SMS (sintesi CERT-AgID 28 novembre – 4 dicembre).

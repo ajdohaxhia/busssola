@@ -6,13 +6,13 @@ import { ArrowUpRight, Phone, Play } from 'lucide-react'
 import { IL_POSTO_VUOTO } from '@/data/film'
 
 /**
- * Trailer «click-to-load»: finché non si preme play si vede solo la locandina locale,
+ * Cortometraggio completo «click-to-load»: finché non si preme play si vede solo la locandina locale,
  * quindi nessuna richiesta (né cookie) verso YouTube al caricamento della pagina.
  * Al click parte il player youtube-nocookie.com. Stesso schema usato su adelajdo.com.
  */
 export function FilmTrailer() {
     const [playing, setPlaying] = useState(false)
-    const { title, trailer, premiere, poster, summary, releaseLabel, runtimeShort, filmPageUrl, helpline } = IL_POSTO_VUOTO
+    const { title, trailer, video, poster, summary, releaseLabel, runtimeShort, filmPageUrl, helpline } = IL_POSTO_VUOTO
 
     return (
         <section aria-labelledby="trailer-il-posto-vuoto" className="grid items-center gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
@@ -34,15 +34,13 @@ export function FilmTrailer() {
                     <a href={helpline.url} target="_blank" rel="noopener noreferrer" className="font-semibold underline">1522.eu</a>.
                 </p>
                 <div className="flex flex-wrap gap-3 text-sm">
-                    <a
-                        href={premiere.watchUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
+                    <button
+                        type="button"
+                        onClick={() => setPlaying(true)}
                         className="inline-flex items-center gap-1.5 rounded-md bg-foreground px-4 py-2 font-semibold text-background hover:bg-primary-hover"
                     >
-                        <Play className="h-4 w-4" fill="currentColor" aria-hidden="true" /> Premiere su YouTube
-                        <span className="sr-only">(10 dicembre, si apre in una nuova scheda)</span>
-                    </a>
+                        <Play className="h-4 w-4" fill="currentColor" aria-hidden="true" /> Guarda il cortometraggio
+                    </button>
                     <a
                         href={filmPageUrl}
                         target="_blank"
@@ -65,8 +63,8 @@ export function FilmTrailer() {
                 <div className="relative aspect-video overflow-hidden rounded-xl border border-border bg-foreground">
                     {playing ? (
                         <iframe
-                            src={`${trailer.playerUrl}?autoplay=1&rel=0&modestbranding=1&playsinline=1`}
-                            title={`${title} — ${trailer.name}`}
+                            src={`${video.playerUrl}?autoplay=1&rel=0&modestbranding=1&playsinline=1`}
+                            title={`${title} — cortometraggio completo`}
                             className="absolute inset-0 h-full w-full"
                             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                             referrerPolicy="strict-origin-when-cross-origin"
@@ -77,7 +75,7 @@ export function FilmTrailer() {
                             type="button"
                             onClick={() => setPlaying(true)}
                             className="group absolute inset-0 h-full w-full focus-visible:outline focus-visible:outline-4 focus-visible:-outline-offset-4 focus-visible:outline-accent-light"
-                            aria-label={`Guarda il trailer di ${title} (${trailer.durationLabel})`}
+                            aria-label={`Guarda il cortometraggio ${title} (${video.durationLabel})`}
                         >
                             {/* eslint-disable-next-line @next/next/no-img-element */}
                             <img
@@ -98,17 +96,23 @@ export function FilmTrailer() {
                                 <Play className="ml-1 h-7 w-7" fill="currentColor" />
                             </span>
                             <span aria-hidden="true" className="absolute bottom-3 left-3 rounded bg-black/70 px-2 py-1 text-xs font-semibold text-white">
-                                Trailer · {trailer.durationLabel}
+                                Cortometraggio · {video.durationLabel}
                             </span>
                         </button>
                     )}
                 </div>
                 <figcaption className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
                     <span>Il player di YouTube si carica solo quando premi play.</span>
-                    <a href={trailer.watchUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-semibold text-foreground hover:underline">
-                        Guarda su YouTube <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span className="sr-only">(si apre in una nuova scheda)</span>
-                    </a>
+                    <span className="inline-flex flex-wrap items-center gap-3">
+                        <a href={trailer.watchUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-foreground hover:underline">
+                            Trailer ({trailer.durationLabel})
+                            <span className="sr-only"> (si apre in una nuova scheda)</span>
+                        </a>
+                        <a href={video.watchUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-semibold text-foreground hover:underline">
+                            Guarda su YouTube <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                            <span className="sr-only">(si apre in una nuova scheda)</span>
+                        </a>
+                    </span>
                 </figcaption>
             </figure>
         </section>

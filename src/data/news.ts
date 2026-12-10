@@ -7,6 +7,7 @@ const NOV30 = '2026-11-30'
 const DEC2 = '2026-12-02'
 const DEC4 = '2026-12-04'
 const DEC6 = '2026-12-06'
+const DEC10 = '2026-12-10'
 
 const src = (title: string, organization: string, url: string, usedFor = 'Allerta e sicurezza 2026', checkedAt = D): Source => ({
     title,
@@ -18,6 +19,37 @@ const src = (title: string, organization: string, url: string, usedFor = 'Allert
 })
 
 export const CIVIC_NEWS: NewsItem[] = [
+    {
+        slug: 'carta-dedicata-a-te-primo-acquisto-16-dicembre-adi-assegno-unico-date-2026',
+        title: 'Carta «Dedicata a te»: primo acquisto entro il 16 dicembre o si perde il contributo. Le date di ADI e Assegno unico',
+        date: DEC10,
+        summary: 'Chi ha la Carta «Dedicata a te» da 500 euro deve fare almeno un acquisto entro mercoledì 16 dicembre 2026, altrimenti perde l’intero importo. L’INPS ha pubblicato anche il calendario di fine anno: ADI dal 15 dicembre (prime erogazioni) e il 23 dicembre (ricarica), Assegno unico il 16 e 17 dicembre.',
+        body: [
+            'Il 3 dicembre 2026 l’INPS ha pubblicato il calendario di fine anno per famiglie e beneficiari di sostegni al reddito. La scadenza più urgente riguarda la Carta «Dedicata a te» da 500 euro: mercoledì 16 dicembre è l’ultimo giorno per fare almeno il primo acquisto. Chi non usa la carta entro quella data perde il contributo 2026 e tutta la somma caricata.',
+            'La carta si usa solo per beni alimentari di prima necessità, escluse le bevande alcoliche, nei negozi aderenti. Se non l’hai ancora ritirata, vai in un ufficio postale con la comunicazione del Comune, un documento d’identità e il codice fiscale.',
+            'Per l’Assegno di Inclusione ci sono due finestre: dal 15 dicembre arrivano le prime erogazioni per chi ha completato l’istruttoria, con eventuali arretrati; la ricarica ordinaria per chi già percepisce l’ADI è anticipata al 23 dicembre.',
+            'Per l’Assegno unico e universale i pagamenti delle domande già in corso, senza variazioni rispetto ai mesi precedenti, arrivano il 16 e 17 dicembre. Nell’ultima settimana di dicembre sono pagate le nuove domande, le prestazioni con variazioni di nucleo o ISEE e i conguagli.',
+        ],
+        whatChanged: [
+            'Carta «Dedicata a te»: primo acquisto obbligatorio entro mercoledì 16 dicembre 2026, pena la perdita dei 500 euro',
+            'ADI: prime erogazioni dal 15 dicembre, ricarica ordinaria anticipata al 23 dicembre',
+            'Assegno unico: 16 e 17 dicembre per le domande senza variazioni; ultima settimana di dicembre per nuove domande, variazioni e conguagli',
+        ],
+        whoIsAffected: 'Titolari della Carta «Dedicata a te», famiglie che ricevono l’Assegno di Inclusione o l’Assegno unico e universale.',
+        whatToDo: [
+            'Fai almeno un acquisto di beni alimentari con la Carta «Dedicata a te» entro il 16 dicembre',
+            'Se non hai ancora la carta, ritirala in un ufficio postale con la lettera del Comune, documento e codice fiscale',
+            'Controlla stato della domanda, date e importi nel Portale della Famiglia e della Genitorialità INPS con SPID, CIE o CNS',
+            'Diffida di SMS o email che chiedono dati per «sbloccare» la carta o i pagamenti: l’INPS non li chiede via link',
+        ],
+        sourceIds: ['masafDedicataATe', 'inpsAdi', 'inpsAuuScheda'],
+        sources: [
+            src('INPS — Date e scadenze per ADI, AUU e Carta «Dedicata a te» a dicembre 2026', 'INPS', 'https://www.inps.it/it/it/inps-comunica/notizie/dettaglio-news-page.news.2026.12.date-e-scadenze-per-adi-auu-e-carta-dedicata-a-te-a-dicembre-2026.html', 'Calendario e scadenze ufficiali', DEC10),
+        ],
+        relatedGuides: ['/scadenze', '/moduli/modulo-03-truffe-phishing'],
+        relatedTemplates: [],
+        lastReviewedAt: DEC10,
+    },
     {
         slug: 'false-multe-pagopa-send-sms-finte-app-banca-dicembre-2026',
         title: 'False multe a nome di pagoPA e SEND e finte app della banca via SMS: le truffe più diffuse di inizio dicembre',
