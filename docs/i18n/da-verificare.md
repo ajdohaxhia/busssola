@@ -761,3 +761,8 @@ Tutti gli URL esterni presenti in `src/data/deadlines.ts` (21 URL) sono stati ve
 ### 7. `modulo-04b-sextortion-ricatti` (1/2 lezioni pubblicate; 1 trattenuta `publishedEn: false`)
 
 1. **`catfishing-indicators` (`Catfishing: Riconoscere le "Esche"`) — Gravità Alta**: l'unico URL fonte presente (`https://www.commissariatodips.it/approfondimenti/identita-digitale/index.html`) restituisce **HTTP 404 Not Found**.
+
+### 8. `modulo-06-stalking-doxxing` (3/4 lezioni pubblicate; 1 trattenuta `publishedEn: false`)
+
+1. **`ex-partner-shared-accounts` (`Ex partner e account condivisi`) — Gravità Media**: l'unico URL fonte presente (`https://ssd.eff.org/module/privacy-strategies-survivors-domestic-violence`) restituisce **HTTP 404 Not Found**.
+- *Nota non bloccante (Bassa)*: **`risorse-1522-rete-antiviolenza-sostegni`** — tutte le fonti ufficiali (`1522.eu`, `pariopportunita.gov.it`, `giustizia.it`) e i riferimenti normativi (`art. 24 D.Lgs. 80/2015`, `art. 76 co. 4-ter D.P.R. 115/2002`) sono verificati **HTTP 200**. Nel riquadro *"For newcomers to Italy"* è stato precisato l'aggiornamento 2026 dell'importo INPS del **Reddito di Libertà** a **530 €/mese** (Circolare INPS n. 44/2026).

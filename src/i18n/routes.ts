@@ -161,7 +161,7 @@ export const MODULE_EN_SLUGS: Record<string, { slug: string; publishedEn: boolea
     'modulo-04b-sextortion-ricatti': { slug: 'sextortion-advanced-protocols', publishedEn: true },
     'modulo-05-grooming-minori': { slug: 'grooming-and-child-safety', publishedEn: false },
     'modulo-05b-grooming-minori': { slug: 'grooming-gaming-and-education', publishedEn: false },
-    'modulo-06-stalking-doxxing': { slug: 'cyberstalking-and-doxxing', publishedEn: false },
+    'modulo-06-stalking-doxxing': { slug: 'cyberstalking-and-doxxing', publishedEn: true },
     'modulo-06b-stalking-doxxing': { slug: 'cyberstalking-legal-protection-and-spyware', publishedEn: false },
     'modulo-07-privacy-smartphone': { slug: 'smartphone-privacy', publishedEn: false },
     'modulo-07b-privacy-smartphone': { slug: 'smartphone-privacy-advanced', publishedEn: false },
@@ -1135,6 +1135,27 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
     'modulo-04b-sextortion-ricatti/preserving-digital-evidence': {
         itPath: '/moduli/modulo-04b-sextortion-ricatti/come-salvare-prove-digitali-valore-legale/',
         enPath: '/en/guides/sextortion-advanced-protocols/saving-legal-digital-evidence/',
+        publishedEn: true,
+    },
+    // --- FASE 4: Modulo 06 (Cyberstalking e Doxxing) ---
+    'modulo-06-stalking-doxxing/cyberstalking-logic': {
+        itPath: '/moduli/modulo-06-stalking-doxxing/cyberstalking-assedio-digitale/',
+        enPath: '/en/guides/cyberstalking-and-doxxing/cyberstalking-digital-harassment/',
+        publishedEn: true,
+    },
+    'modulo-06-stalking-doxxing/stalking-safety-plan': {
+        itPath: '/moduli/modulo-06-stalking-doxxing/piano-sicurezza-digitale-personale-stalking/',
+        enPath: '/en/guides/cyberstalking-and-doxxing/personal-digital-safety-plan/',
+        publishedEn: true,
+    },
+    'modulo-06-stalking-doxxing/ex-partner-shared-accounts': {
+        itPath: '/moduli/modulo-06-stalking-doxxing/ex-partner-account-condivisi-sicurezza/',
+        enPath: '/en/guides/cyberstalking-and-doxxing/ex-partner-shared-accounts/',
+        publishedEn: false,
+    },
+    'modulo-06-stalking-doxxing/risorse-1522-rete-antiviolenza-sostegni': {
+        itPath: '/moduli/modulo-06-stalking-doxxing/1522-centri-antiviolenza-reddito-liberta-tutele/',
+        enPath: '/en/guides/cyberstalking-and-doxxing/1522-helpline-centres-reddito-di-liberta/',
         publishedEn: true,
     },
 }
