@@ -19,6 +19,7 @@ import { CREATOR_URL, SITE_URL } from '@/lib/seo-core'
 import { LocalizedLink } from '@/components/ui/LocalizedLink'
 import type { Locale } from '@/i18n/locales'
 import { EN_HOME_COPY } from '@/data/en/pages/home'
+import { DECEMBER_HIGHLIGHT_BOX } from '@/data/editorial/datedHighlights'
 import type { StaticRouteKey } from '@/i18n/routes'
 
 function hrefIfModule(ids: string[], fallback: string) {
@@ -260,42 +261,33 @@ export function HomePageView({ locale = 'it' }: { locale?: Locale }) {
                 </svg>
                 <div className="relative space-y-4 max-w-3xl">
                     <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-sos">
-                        <Gift className="h-4 w-4" aria-hidden="true" /> {isEn ? en.festiveBadge : 'Speciale feste · Dicembre 2026'}
+                        <Gift className="h-4 w-4" aria-hidden="true" /> {DECEMBER_HIGHLIGHT_BOX.badge[locale]}
                     </p>
                     <h2 id="dicembre-in-una-bussola" className="font-display text-2xl md:text-3xl font-semibold">
-                        {isEn ? en.festiveTitle : 'Dicembre in una bussola: pagamenti e scadenze prima delle feste'}
+                        {DECEMBER_HIGHLIGHT_BOX.title[locale]}
                     </h2>
-                    {isEn ? (
-                        <ul className="grid gap-2 text-sm text-secondary sm:grid-cols-2">
-                            {en.festiveBullets.map((b) => (
-                                <li key={`${b.date}-${b.text}`}><strong className="text-foreground">{b.date}</strong> · {b.text}</li>
-                            ))}
-                        </ul>
-                    ) : (
-                        <ul className="grid gap-2 text-sm text-secondary sm:grid-cols-2">
-                            <li><strong className="text-foreground">15 dic</strong> · Domande Rottamazione enti locali e prima tranche ADI</li>
-                            <li><strong className="text-foreground">16 dic</strong> · Saldo IMU 2026</li>
-                            <li><strong className="text-foreground">16 dic</strong> · Primo acquisto con la Carta «Dedicata a te»</li>
-                            <li><strong className="text-foreground">16-17 dic</strong> · Assegno unico, domande senza variazioni</li>
-                            <li><strong className="text-foreground">23 dic</strong> · Ricarica ADI anticipata per Natale</li>
-                            <li><strong className="text-foreground">28 dic</strong> · Acconto IVA (il 27 è domenica)</li>
-                        </ul>
-                    )}
+                    <ul className="grid gap-2 text-sm text-secondary sm:grid-cols-2">
+                        {DECEMBER_HIGHLIGHT_BOX.items.map((item) => (
+                            <li key={`${item.isoDate}-${item.text.it}`}>
+                                <strong className="text-foreground">{item.dateLabel[locale]}</strong> · {item.text[locale]}
+                            </li>
+                        ))}
+                    </ul>
                     <div className="flex flex-wrap gap-3">
                         <LocalizedLink
-                            href="/novita/calendario-civico-dicembre-2026-pensioni-adi-imu-rottamazioni"
+                            href={DECEMBER_HIGHLIGHT_BOX.calendarLink.href}
                             locale={locale}
                             badgeClassName="ml-1 inline-flex items-center rounded border border-background/30 px-1 py-0 text-[9px] font-semibold uppercase text-background/80"
                             className="inline-flex items-center gap-2 rounded-md bg-foreground px-4 py-2 text-sm font-semibold text-background hover:bg-primary-hover"
                         >
-                            {isEn ? en.festiveCalendarCta : 'Leggi il calendario completo'} <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                            {DECEMBER_HIGHLIGHT_BOX.calendarLink.label[locale]} <ArrowRight className="h-4 w-4" aria-hidden="true" />
                         </LocalizedLink>
                         <LocalizedLink
-                            routeKey="toolThirteenthMonth"
+                            routeKey={DECEMBER_HIGHLIGHT_BOX.thirteenthLink.routeKey}
                             locale={locale}
                             className="inline-flex items-center gap-2 rounded-md border border-border bg-surface px-4 py-2 text-sm font-semibold text-foreground hover:border-foreground/40"
                         >
-                            {isEn ? en.festiveTredicesimaCta : 'Calcola la tredicesima'}
+                            {DECEMBER_HIGHLIGHT_BOX.thirteenthLink.label[locale]}
                         </LocalizedLink>
                     </div>
                 </div>

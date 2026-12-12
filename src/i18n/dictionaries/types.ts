@@ -78,25 +78,6 @@ export interface Dictionary {
         call112: string
         callout: string
     }
-    securityAlert: {
-        regionAriaLabel: string
-        activeBadge: string
-        sourcesNote: string
-        title: string
-        matrixCta: string
-        defenceGuideCta: string
-        alerts: {
-            itPath: string
-            tag: string
-            headline: string
-            summary: string
-            cta: string
-        }[]
-        verifiedFooterNote: string
-        reportKitCta: string
-        homeSosCta: string
-        sosNewsCta: string
-    }
     search: {
         inputPlaceholder: string
         inputAriaLabel: string
