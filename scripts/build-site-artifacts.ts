@@ -828,6 +828,116 @@ function buildEnglishSearchItems(): SearchItem[] {
                               'apk',
                           ]
                         : []),
+                    ...(moduleId === 'modulo-23-bonus-isee'
+                        ? [
+                              'isee',
+                              'dsu',
+                              'dsu precompilata',
+                              'isee universitario',
+                              'isee corrente',
+                              'assegno unico',
+                              'auu',
+                              'child allowance',
+                              'bonus sociali',
+                              'social utility bonuses',
+                              'family income indicator',
+                              'inps',
+                          ]
+                        : []),
+                    ...(moduleId === 'modulo-25-fisco-cittadini'
+                        ? [
+                              'modello 730',
+                              '730 precompilato',
+                              'tax return',
+                              'redditi pf',
+                              'certificazione unica',
+                              'cu',
+                              'cassetto fiscale',
+                              'tax drawer',
+                              'tax refund',
+                              'rimborsi',
+                              'canone rai',
+                              'canone tv',
+                              'tv licence exemption',
+                              'ravvedimento operoso',
+                              'controlli bancari',
+                              'tax audit',
+                              'agenzia delle entrate',
+                          ]
+                        : []),
+                    ...(moduleId === 'modulo-27-pensioni-previdenza'
+                        ? [
+                              'pensione',
+                              'pension',
+                              'old age pension',
+                              'early retirement',
+                              'pensione vecchiaia',
+                              'pensione anticipata',
+                              'ape sociale',
+                              'estratto contributivo',
+                              'contribution record',
+                              'ricostituzione',
+                              'pension recalculation',
+                              'riscatto laurea',
+                              'degree buyback',
+                              'fascicolo previdenziale',
+                              'cedolino pensione',
+                              'tredicesima',
+                              'notifiche send',
+                              'inps',
+                          ]
+                        : []),
+                    ...(moduleId === 'modulo-28-cartelle-riscossione'
+                        ? [
+                              'cartelle',
+                              'cartella esattoriale',
+                              'tax bill',
+                              'tax collection',
+                              'ader',
+                              'equiclick',
+                              'sgravio',
+                              'autotutela',
+                              'rottamazione quinquies',
+                              'rottamazione quater',
+                              'definizione agevolata',
+                              'pagopa',
+                          ]
+                        : []),
+                    ...(moduleId === 'modulo-29-partita-iva-forfettario'
+                        ? [
+                              'partita iva',
+                              'vat number',
+                              'aa9/12',
+                              'comunica',
+                              'comunicazione unica',
+                              'regime forfetario',
+                              'forfettario',
+                              'flat tax',
+                              'f24',
+                              'gestione separata',
+                              'fatturazione elettronica',
+                              'e-invoicing',
+                              'rf21',
+                              'sdi',
+                          ]
+                        : []),
+                    ...(moduleId === 'modulo-30-catasto-imu-successioni'
+                        ? [
+                              'visura catastale',
+                              'catasto',
+                              'cadastre',
+                              'land registry',
+                              'planimetria',
+                              'rendita catastale',
+                              'imu',
+                              'property tax',
+                              'successione',
+                              'inheritance declaration',
+                              'voltura catastale',
+                              'voltura web',
+                              'foglio particella subalterno',
+                          ]
+                        : []),
                 ]
                     .filter(Boolean)
                     .join(' '),
@@ -855,7 +965,7 @@ function buildEnglishSearchItems(): SearchItem[] {
                 baseTpl.whenToUse,
                 ...enTpl.documents,
                 enTpl.courtesyOfficeNote,
-                'codice fiscale tax code tessera sanitaria health card id card carta d identita cie permesso di soggiorno residence permit cambio residenza registered residence passaporto passport cittadinanza citizenship pagopa pec fse contratto affitto rental contract voltura utilities naspi-com dimissioni telematiche resignation',
+                'codice fiscale tax code tessera sanitaria health card id card carta d identita cie permesso di soggiorno residence permit cambio residenza registered residence passaporto passport cittadinanza citizenship pagopa pec fse contratto affitto rental contract voltura utilities naspi-com dimissioni telematiche resignation isee dsu assegno unico auu child allowance bonus sociali social bonuses modello 730 redditi pf certificazione unica cu delega inps pensione ape sociale estratto contributivo cartelle ader partita iva aa9/12 visura catastale successione imu saldo f24',
             ]
                 .filter(Boolean)
                 .join(' '),

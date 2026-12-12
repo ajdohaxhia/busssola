@@ -1,5 +1,5 @@
 import {
-    ArrowRight, Banknote, Briefcase, Calculator, Calendar, FileText,
+    ArrowRight, Banknote, Briefcase, Calculator, Calendar, Compass, FileText,
     Gift, GraduationCap, Heart, Home as HomeIcon, Newspaper, Scale,
     Search, Stethoscope, Users, Zap,
 } from 'lucide-react'
@@ -19,6 +19,7 @@ import { CREATOR_URL, SITE_URL } from '@/lib/seo-core'
 import { LocalizedLink } from '@/components/ui/LocalizedLink'
 import type { Locale } from '@/i18n/locales'
 import { EN_HOME_COPY } from '@/data/en/pages/home'
+import { EN_LEARNING_PATHS } from '@/data/en/pages/pathsAndSchools'
 import { getEnglishTemplateTranslation } from '@/data/en/templates'
 import { DECEMBER_HIGHLIGHT_BOX } from '@/data/editorial/datedHighlights'
 import { resolvePathForLocale, type StaticRouteKey } from '@/i18n/routes'
@@ -126,7 +127,18 @@ const IT_AREAS = [
     { title: 'Modelli', icon: FileText, href: '/modelli' },
 ]
 
-const AREA_ICONS = [Calendar, Scale, FileText, Banknote, Briefcase, HomeIcon, Stethoscope, GraduationCap, Users, FileText] as const
+const EN_AREA_ICON_BY_HREF: Record<string, typeof FileText> = {
+    '/confronti': Scale,
+    '/modelli/730-precompilato': Banknote,
+    '/modelli': FileText,
+    '/scuole': GraduationCap,
+    '/percorsi': Compass,
+    '/moduli/categoria/documenti': FileText,
+    '/moduli/categoria/lavoro': Briefcase,
+    '/moduli/categoria/casa': HomeIcon,
+    '/moduli/categoria/sanita': Stethoscope,
+    '/scadenze': Calendar,
+}
 
 function SectionHead({
     title,
@@ -198,6 +210,19 @@ export function HomePageView({ locale = 'it' }: { locale?: Locale }) {
     const homePaths = HOME_PATH_IDS
         .map((id) => LEARNING_PATHS.find((p) => p.id === id))
         .filter((p): p is NonNullable<typeof p> => Boolean(p))
+        .map((p) => {
+            if (!isEn) return p
+            const enP = EN_LEARNING_PATHS[p.id]
+            return enP
+                ? {
+                      ...p,
+                      title: enP.title,
+                      description: enP.description,
+                      estimatedDuration: enP.estimatedDuration,
+                      level: enP.level,
+                  }
+                : p
+        })
 
     const starters = isEn
         ? [...en.starters].sort(
@@ -301,7 +326,11 @@ export function HomePageView({ locale = 'it' }: { locale?: Locale }) {
                             { ...en.tools[2], icon: Gift, iconCls: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400', cardCls: '' },
                             { ...en.tools[3], icon: Search, iconCls: 'bg-blue-500/10 text-blue-600 dark:text-blue-400', cardCls: '' },
                             { ...en.tools[4], icon: Zap, iconCls: 'bg-amber-500/10 text-amber-600 dark:text-amber-400', cardCls: '' },
-                        ]
+                        ].sort(
+                            (a, b) =>
+                                Number(resolvePathForLocale(a.href, 'en').isItalianFallback) -
+                                Number(resolvePathForLocale(b.href, 'en').isItalianFallback),
+                        )
                         : [
                             { title: 'Tredicesima Netta', text: 'Simula la gratifica natalizia da RAL o mensile con ratei, contributi IVS, IRPEF e Bonus Natale.', href: '/tool/calcolo-tredicesima/', icon: Gift, iconCls: 'bg-rose-500/10 text-rose-600 dark:text-rose-400', cardCls: 'border-primary/30' },
                             { title: 'Stipendio Netto', text: 'Da RAL a netto mensile e annuo con le 3 aliquote IRPEF, contributi IVS e detrazioni TUIR.', href: '/tool/calcolo-stipendio-netto', icon: Calculator, iconCls: 'bg-primary/10 text-primary', cardCls: '' },
@@ -335,7 +364,11 @@ export function HomePageView({ locale = 'it' }: { locale?: Locale }) {
                 />
                 <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
                     {(isEn
-                        ? en.specialCards
+                        ? [...en.specialCards].sort(
+                              (a, b) =>
+                                  Number(resolvePathForLocale(a.href, 'en').isItalianFallback) -
+                                  Number(resolvePathForLocale(b.href, 'en').isItalianFallback),
+                          )
                         : [
                             { tag: 'INPS · DSU 2027', title: 'ISEE 2027 e BTP', text: 'Documenti 2025, esclusione titoli fino a 50.000€ e rinnovo DSU precompilata.', href: '/isee-2027/' },
                             { tag: 'Agevolazioni', title: 'Guida Bonus 2027', text: 'Assegno Unico, Carta Dedicata a Te, bonus asilo nido e bollette per fasce ISEE.', href: '/bonus-2027/' },
@@ -523,7 +556,7 @@ export function HomePageView({ locale = 'it' }: { locale?: Locale }) {
                 <h2 className="text-3xl font-display font-semibold">{isEn ? en.areasTitle : 'Esplora per area'}</h2>
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
                     {(isEn ? en.areas : IT_AREAS).map((area, idx) => {
-                        const Icon = AREA_ICONS[idx]
+                        const Icon = isEn ? EN_AREA_ICON_BY_HREF[area.href] ?? FileText : IT_AREAS[idx].icon
                         return (
                             <LocalizedLink key={area.title} href={area.href} locale={locale} hideItalianBadge>
                                 <Card className="p-5 flex items-center justify-between gap-2 hover:border-primary">

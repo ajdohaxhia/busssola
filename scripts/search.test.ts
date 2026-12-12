@@ -355,3 +355,95 @@ test('la ricerca inglese Fase 2C trova truffe, phishing, vishing, bonifico, payp
         '/en/help/',
     )
 })
+
+test('la ricerca inglese Fase 3 trova fisco, bonus ISEE, pensioni, cartelle AdeR, P.IVA, catasto/IMU e strumenti', () => {
+    const fase3Items = (
+        [
+            {
+                title: 'ISEE / DSU Mini 2026 Preparation Kit',
+                summary: 'What to prepare for the precompiled DSU household financial declaration.',
+                url: '/en/templates/isee-dsu-mini/',
+                type: 'modello',
+                category: 'Templates',
+                keywords: 'isee dsu precompilata assegno unico inps',
+            },
+            {
+                title: 'Precompiled 730 (2026): Calendar and Submission',
+                summary: 'Italian income tax return Modello 730/2026 viewed from 30 April.',
+                url: '/en/guides/taxes-and-citizens/precompiled-730-tax-return-calendar/',
+                type: 'lezione',
+                category: 'Taxes & Citizens',
+                keywords: 'modello 730 precompilato tax return agenzia delle entrate',
+            },
+            {
+                title: 'How to Apply for an INPS Pension',
+                summary: 'Online claim on INPS with SPID or CIE after checking your contribution record.',
+                url: '/en/guides/pensions-and-social-security/how-to-apply-for-inps-pension/',
+                type: 'lezione',
+                category: 'Pensions & Social Security',
+                keywords: 'pensione domanda pensione inps estratto contributivo',
+            },
+            {
+                title: 'How to Check AdeR Tax Bills Online',
+                summary: 'Debt statement inside Situazione debitoria on Agenzia delle entrate-Riscossione.',
+                url: '/en/guides/tax-bills-and-collections/check-tax-bills-ader/',
+                type: 'lezione',
+                category: 'Tax Bills & Debt Collection (AdeR)',
+                keywords: 'cartelle esattoriali cartella ader equiclick',
+            },
+            {
+                title: 'How to Open a Partita IVA',
+                summary: 'Freelancers file Form AA9/12 within 30 days; businesses file ComUnica.',
+                url: '/en/guides/self-employment-and-vat/how-to-open-partita-iva/',
+                type: 'lezione',
+                category: 'Self-Employment, Partita IVA & Flat-Tax Regime',
+                keywords: 'partita iva vat number aa9 12 comunica regime forfetario',
+            },
+            {
+                title: 'How to Get a Visura Catastale Online',
+                summary: 'Free cadastral records and floor plans for owners on Agenzia delle Entrate.',
+                url: '/en/guides/property-cadastre-imu-and-inheritance/visura-catastale-online/',
+                type: 'lezione',
+                category: 'Property Cadastre (Catasto), IMU & Inheritance',
+                keywords: 'visura catastale catasto land registry cadastre',
+            },
+            {
+                title: 'Electricity Cost Calculator',
+                summary: 'Estimate running costs in euro with ARERA domestic tariffs.',
+                url: '/en/tools/electricity-cost-calculator/',
+                type: 'guida',
+                category: 'Tools',
+                keywords: 'calcolo consumo elettrico kwh calculator arera',
+            },
+        ] satisfies SearchItem[]
+    ).map(indexItem)
+
+    assert.equal(
+        searchItems(fase3Items, 'isee', 'all', 10, 'en')[0]?.url,
+        '/en/templates/isee-dsu-mini/',
+    )
+    assert.equal(
+        searchItems(fase3Items, 'tax return', 'all', 10, 'en')[0]?.url,
+        '/en/guides/taxes-and-citizens/precompiled-730-tax-return-calendar/',
+    )
+    assert.equal(
+        searchItems(fase3Items, 'pensione', 'all', 10, 'en')[0]?.url,
+        '/en/guides/pensions-and-social-security/how-to-apply-for-inps-pension/',
+    )
+    assert.equal(
+        searchItems(fase3Items, 'cartelle', 'all', 10, 'en')[0]?.url,
+        '/en/guides/tax-bills-and-collections/check-tax-bills-ader/',
+    )
+    assert.equal(
+        searchItems(fase3Items, 'partita iva', 'all', 10, 'en')[0]?.url,
+        '/en/guides/self-employment-and-vat/how-to-open-partita-iva/',
+    )
+    assert.equal(
+        searchItems(fase3Items, 'land registry', 'all', 10, 'en')[0]?.url,
+        '/en/guides/property-cadastre-imu-and-inheritance/visura-catastale-online/',
+    )
+    assert.equal(
+        searchItems(fase3Items, 'kwh calculator', 'all', 10, 'en')[0]?.url,
+        '/en/tools/electricity-cost-calculator/',
+    )
+})

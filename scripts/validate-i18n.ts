@@ -219,15 +219,45 @@ const INTENTIONAL_HEADING_DIFFS: Record<string, IntentionalHeadingDiff> = {
         h3Delta: 0,
         reason: 'Separates 3 IT-only held-back lessons (+1 h2).',
     },
+    '/en/guides/benefits-and-isee/': {
+        h2Delta: 2,
+        h3Delta: 3,
+        reason: 'Separates 4 IT-only held-back lessons (+1 h2) and adds 3 Related Document Kits (+1 h2, +3 h3).',
+    },
+    '/en/guides/taxes-and-citizens/': {
+        h2Delta: 2,
+        h3Delta: 4,
+        reason: 'Separates 2 IT-only held-back lessons (+1 h2) and adds 4 Related Document Kits (+1 h2, +4 h3).',
+    },
+    '/en/guides/pensions-and-social-security/': {
+        h2Delta: 1,
+        h3Delta: 4,
+        reason: 'Adds Related Document Kits section (+1 h2, +4 h3).',
+    },
+    '/en/guides/tax-bills-and-collections/': {
+        h2Delta: 2,
+        h3Delta: 1,
+        reason: 'Separates 1 IT-only held-back lesson (+1 h2) and adds 1 Related Document Kit (+1 h2, +1 h3).',
+    },
+    '/en/guides/self-employment-and-vat/': {
+        h2Delta: 2,
+        h3Delta: 1,
+        reason: 'Separates 1 IT-only held-back lesson (+1 h2) and adds 1 Related Document Kit (+1 h2, +1 h3).',
+    },
+    '/en/guides/property-cadastre-imu-and-inheritance/': {
+        h2Delta: 1,
+        h3Delta: 3,
+        reason: 'Adds Related Document Kits section (+1 h2, +3 h3).',
+    },
     '/en/templates/': {
         h2Delta: Object.keys(EN_TEMPLATES_MAP).length - CIVIC_TEMPLATES.length,
         h3Delta: 0,
         reason: 'Catalogue displays only translated English kits rather than all untranslated Italian kit cards.',
     },
     '/en/comparisons/': {
-        h2Delta: 2 - 5,
+        h2Delta: 4 - 5,
         h3Delta: 0,
-        reason: 'Displays only the 2 translated comparisons (SPID vs CIE vs IT-Wallet and Scams & Phishing Matrix) rather than all 5 Italian comparisons.',
+        reason: 'Displays 4 translated comparisons rather than all 5 Italian comparisons (fondo-pensione-vs-etf held pending 2026 €5,300 ceiling update).',
     },
     '/en/checklists/': {
         h2Delta: 0,
@@ -721,7 +751,11 @@ function main() {
                     }
                     if (
                         (rel === 'en/guides/understanding-your-payslip/core-payslip-lines/index.html' ||
-                            (rel.startsWith('en/guides/money-banking-and-scams/') && rel.split('/').length >= 5)) &&
+                            ((rel.startsWith('en/guides/money-banking-and-scams/') ||
+                                rel.startsWith('en/guides/taxes-and-citizens/') ||
+                                rel.startsWith('en/guides/tax-bills-and-collections/') ||
+                                rel.startsWith('en/guides/self-employment-and-vat/')) &&
+                                rel.split('/').length >= 5)) &&
                         !visibleText.includes('Consolidated Law on Finance (TUF)')
                     ) {
                         fail(`Missing mandatory Personal Finance disclaimer in out/${rel}`)
