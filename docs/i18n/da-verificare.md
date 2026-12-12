@@ -845,3 +845,14 @@ Tutti gli URL esterni presenti in `src/data/deadlines.ts` (21 URL) sono stati ve
 - Link ufficiali verificati **HTTP 200**: `saluteAnimaliIR`, `fseSalute`; `emergenza112` usa lo schema `tel:112` e non richiede una verifica HTTP.
 - *Nota non bloccante (Bassa)*: 3 lezioni su 4 hanno una checklist base di 2 voci, quindi il generatore aggiunge i primi tre `steps`. Le traduzioni EN hanno 5 voci come l'italiano.
 - Nessuna lezione trattenuta: non serve una heading delta per `/en/guides/pets-and-registration/`.
+
+### 21. `modulo-21-anziani-caregiver` (6/11 lezioni pubblicate; 5 trattenute `publishedEn: false`)
+
+1. **`delega-digitale` — Gravità Media/Alta**: l'unica fonte (`inps.it/.../dettaglio-approfondimento.schede-informative.55214.delega-dell-identit-digitale.html`) restituisce **HTTP 404**.
+2. **`invalidita-civile-base` — Gravità Media/Alta**: l'unica fonte (`inps.it/.../dettaglio-approfondimento.schede-informative.50022.invalidit-civile.html`) restituisce **HTTP 404** (anche il vecchio URL `.../invalidita-civile.html` resta 404).
+3. **`accompagnamento-orientamento` — Gravità Media/Alta**: l'unica fonte (`inps.it/.../dettaglio-approfondimento.schede-informative.50021.indennit-di-accompagnamento.html`) restituisce **HTTP 404**.
+4. **`legge-104-orientamento` — Gravità Media/Alta**: l'unica fonte (`inps.it/.../dettaglio-approfondimento.schede-informative.49964.permessi-legge-104.html`) restituisce **HTTP 404**.
+5. **`truffe-anziani-protezione` — Gravità Media/Alta**: l'unica fonte (`poliziadistato.it/articolo/16574f9d2a632a6111116632`) restituisce **HTTP 404**.
+- *Le 6 lezioni pubblicate sono tradotte*. Fonti verificate **HTTP 200**: `spid.gov.it`, `pensionati.cisl.it`, `giustizia.it`, `fascicolosanitario.gov.it`, `salute.gov.it`, `lavoro.gov.it`, scheda INPS «Fascicolo previdenziale del cittadino» (`dettaglio-scheda...50865`).
+- *Nota non bloccante (Bassa)*: le 5 lezioni trattenute usano URL INPS con schema `dettaglio-approfondimento`. Le schede `dettaglio-scheda` restano valide. Se INPS pubblica le nuove schede `dettaglio-scheda`, si possono tradurre senza modificare i testi italiani.
+- *Nota non bloccante (Bassa)*: poiché il modulo ha lezioni trattenute, la pagina hub EN ha una heading delta `+1 h2` (`/en/guides/older-adults-and-caregivers/`).

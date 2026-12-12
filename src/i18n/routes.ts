@@ -179,7 +179,7 @@ export const MODULE_EN_SLUGS: Record<string, { slug: string; publishedEn: boolea
     'modulo-18-consumatori': { slug: 'consumer-rights', publishedEn: false },
     'modulo-19-mobilita': { slug: 'mobility-and-vehicles', publishedEn: false },
     'modulo-20-sanita-territoriale': { slug: 'healthcare-and-ssn', publishedEn: true },
-    'modulo-21-anziani-caregiver': { slug: 'older-adults-and-caregivers', publishedEn: false },
+    'modulo-21-anziani-caregiver': { slug: 'older-adults-and-caregivers', publishedEn: true },
     'modulo-22-universita-giovani': { slug: 'university-and-students', publishedEn: false },
     'modulo-23-bonus-isee': { slug: 'benefits-and-isee', publishedEn: true },
     'modulo-24-casa-digitale': { slug: 'smart-home-security', publishedEn: true },
@@ -1231,6 +1231,62 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
     'modulo-36-animali-affezione/passaggio-proprieta-animale': {
         itPath: '/moduli/modulo-36-animali-affezione/passaggio-di-proprieta-animale-da-compagnia/',
         enPath: '/en/guides/pets-and-registration/pet-ownership-transfer/',
+        publishedEn: true,
+    },
+    // --- FASE 4: Modulo 21 (Anziani e caregiver) ---
+    'modulo-21-anziani-caregiver/spid-cie-anziani': {
+        itPath: '/moduli/modulo-21-anziani-caregiver/spid-cie-per-genitore-anziano/',
+        enPath: '/en/guides/older-adults-and-caregivers/spid-and-cie-for-an-older-parent/',
+        publishedEn: true,
+    },
+    'modulo-21-anziani-caregiver/delega-digitale': {
+        itPath: '/moduli/modulo-21-anziani-caregiver/delega-digitale-inps-sanita/',
+        enPath: '/en/guides/older-adults-and-caregivers/digital-delegation/',
+        publishedEn: false,
+    },
+    'modulo-21-anziani-caregiver/invalidita-civile-base': {
+        itPath: '/moduli/modulo-21-anziani-caregiver/invalidita-civile-domanda-base/',
+        enPath: '/en/guides/older-adults-and-caregivers/civil-disability-claim/',
+        publishedEn: false,
+    },
+    'modulo-21-anziani-caregiver/accompagnamento-orientamento': {
+        itPath: '/moduli/modulo-21-anziani-caregiver/indennita-di-accompagnamento-guida/',
+        enPath: '/en/guides/older-adults-and-caregivers/attendance-allowance/',
+        publishedEn: false,
+    },
+    'modulo-21-anziani-caregiver/legge-104-orientamento': {
+        itPath: '/moduli/modulo-21-anziani-caregiver/legge-104-permessi-e-agevolazioni/',
+        enPath: '/en/guides/older-adults-and-caregivers/law-104-permits/',
+        publishedEn: false,
+    },
+    'modulo-21-anziani-caregiver/amministratore-sostegno-orientamento': {
+        itPath: '/moduli/modulo-21-anziani-caregiver/amministratore-di-sostegno-come-funziona/',
+        enPath: '/en/guides/older-adults-and-caregivers/legal-support-administrator/',
+        publishedEn: true,
+    },
+    'modulo-21-anziani-caregiver/truffe-anziani-protezione': {
+        itPath: '/moduli/modulo-21-anziani-caregiver/truffe-agli-anziani-prevenzione/',
+        enPath: '/en/guides/older-adults-and-caregivers/scams-against-older-adults/',
+        publishedEn: false,
+    },
+    'modulo-21-anziani-caregiver/farmaci-fascicolo-sanitario': {
+        itPath: '/moduli/modulo-21-anziani-caregiver/fascicolo-sanitario-e-farmaci-anziani/',
+        enPath: '/en/guides/older-adults-and-caregivers/medicines-and-health-record/',
+        publishedEn: true,
+    },
+    'modulo-21-anziani-caregiver/organizzare-documenti-familiare': {
+        itPath: '/moduli/modulo-21-anziani-caregiver/come-organizzare-documenti-familiare-fragile/',
+        enPath: '/en/guides/older-adults-and-caregivers/organising-relative-documents/',
+        publishedEn: true,
+    },
+    'modulo-21-anziani-caregiver/servizi-sociali-comunali-anziani': {
+        itPath: '/moduli/modulo-21-anziani-caregiver/numeri-utili-e-servizi-sociali-anziani/',
+        enPath: '/en/guides/older-adults-and-caregivers/town-social-services/',
+        publishedEn: true,
+    },
+    'modulo-21-anziani-caregiver/cedolino-pensione-inps-anziani': {
+        itPath: '/moduli/modulo-21-anziani-caregiver/come-leggere-il-cedolino-pensione-inps/',
+        enPath: '/en/guides/older-adults-and-caregivers/reading-the-inps-pension-slip/',
         publishedEn: true,
     },
     // --- FASE 4: Moduli trattenuti integralmente (Blocco 4A) ---
