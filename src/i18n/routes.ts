@@ -158,7 +158,7 @@ export const MODULE_EN_SLUGS: Record<string, { slug: string; publishedEn: boolea
     'modulo-03-truffe-phishing': { slug: 'scams-and-phishing', publishedEn: true },
     'modulo-03b-truffe-phishing': { slug: 'specific-scam-cases', publishedEn: true },
     'modulo-04-sextortion-ricatti': { slug: 'sextortion-and-blackmail', publishedEn: true },
-    'modulo-04b-sextortion-ricatti': { slug: 'sextortion-advanced-protocols', publishedEn: false },
+    'modulo-04b-sextortion-ricatti': { slug: 'sextortion-advanced-protocols', publishedEn: true },
     'modulo-05-grooming-minori': { slug: 'grooming-and-child-safety', publishedEn: false },
     'modulo-05b-grooming-minori': { slug: 'grooming-gaming-and-education', publishedEn: false },
     'modulo-06-stalking-doxxing': { slug: 'cyberstalking-and-doxxing', publishedEn: false },
@@ -1125,6 +1125,17 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
         itPath: '/moduli/modulo-04-sextortion-ricatti/perche-non-pagare-mai-ricatto-sextortion/',
         enPath: '/en/guides/sextortion-and-blackmail/why-never-pay-blackmail/',
         publishedEn: false,
+    },
+    // --- FASE 4: Modulo 04b (Sextortion Avanzata) ---
+    'modulo-04b-sextortion-ricatti/catfishing-indicators': {
+        itPath: '/moduli/modulo-04b-sextortion-ricatti/catfishing-come-riconoscere-profili-falsi/',
+        enPath: '/en/guides/sextortion-advanced-protocols/spotting-catfish-profiles/',
+        publishedEn: false,
+    },
+    'modulo-04b-sextortion-ricatti/preserving-digital-evidence': {
+        itPath: '/moduli/modulo-04b-sextortion-ricatti/come-salvare-prove-digitali-valore-legale/',
+        enPath: '/en/guides/sextortion-advanced-protocols/saving-legal-digital-evidence/',
+        publishedEn: true,
     },
 }
 export const TEMPLATE_ROUTES: Record<string, DynamicSlugMapping> = {

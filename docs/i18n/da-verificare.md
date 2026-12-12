@@ -757,3 +757,7 @@ Tutti gli URL esterni presenti in `src/data/deadlines.ts` (21 URL) sono stati ve
 
 1. **`sextortion-what-is` — Gravità Media/Alta**: l'URL primario Polizia di Stato (`https://www.poliziadistato.it/articolo/116259074a38f3d640989052`) restituisce **HTTP 404 Not Found** (`garanteprivacy.it/revengeporn` è stato inoltre sostituito da `/temi/revengeporn`).
 2. **`paying-blackmail-risks` — Gravità Alta**: l'unico URL fonte presente (`https://www.commissariatodips.it/consigli/per-i-genitori/adescamento-online/sextortion/index.html`) restituisce **HTTP 404 Not Found**.
+
+### 7. `modulo-04b-sextortion-ricatti` (1/2 lezioni pubblicate; 1 trattenuta `publishedEn: false`)
+
+1. **`catfishing-indicators` (`Catfishing: Riconoscere le "Esche"`) — Gravità Alta**: l'unico URL fonte presente (`https://www.commissariatodips.it/approfondimenti/identita-digitale/index.html`) restituisce **HTTP 404 Not Found**.
