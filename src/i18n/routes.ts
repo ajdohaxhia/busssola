@@ -178,7 +178,7 @@ export const MODULE_EN_SLUGS: Record<string, { slug: string; publishedEn: boolea
     'modulo-17-immigrazione': { slug: 'immigration-and-permits', publishedEn: true },
     'modulo-18-consumatori': { slug: 'consumer-rights', publishedEn: false },
     'modulo-19-mobilita': { slug: 'mobility-and-vehicles', publishedEn: false },
-    'modulo-20-sanita-territoriale': { slug: 'healthcare-and-ssn', publishedEn: false },
+    'modulo-20-sanita-territoriale': { slug: 'healthcare-and-ssn', publishedEn: true },
     'modulo-21-anziani-caregiver': { slug: 'older-adults-and-caregivers', publishedEn: false },
     'modulo-22-universita-giovani': { slug: 'university-and-students', publishedEn: false },
     'modulo-23-bonus-isee': { slug: 'benefits-and-isee', publishedEn: false },
@@ -474,6 +474,71 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
         itPath: '/moduli/modulo-13-casa-residenza/accensione-riscaldamento-condominio-zone-climatiche/',
         enPath: '/en/guides/housing-and-residence/condominium-heating-climate-zones/',
         publishedEn: false,
+    },
+    'modulo-20-sanita-territoriale/scelta-revoca-medico': {
+        itPath: '/moduli/modulo-20-sanita-territoriale/scelta-e-revoca-medico-di-base/',
+        enPath: '/en/guides/healthcare-and-ssn/choosing-or-changing-your-gp/',
+        publishedEn: true,
+    },
+    'modulo-20-sanita-territoriale/fascicolo-sanitario-elettronico': {
+        itPath: '/moduli/modulo-20-sanita-territoriale/fascicolo-sanitario-elettronico-guida/',
+        enPath: '/en/guides/healthcare-and-ssn/electronic-health-record-fse/',
+        publishedEn: true,
+    },
+    'modulo-20-sanita-territoriale/ricetta-elettronica': {
+        itPath: '/moduli/modulo-20-sanita-territoriale/ricetta-elettronica-come-funziona/',
+        enPath: '/en/guides/healthcare-and-ssn/electronic-prescriptions/',
+        publishedEn: true,
+    },
+    'modulo-20-sanita-territoriale/esenzioni-ticket': {
+        itPath: '/moduli/modulo-20-sanita-territoriale/esenzioni-ticket-sanitario-guida/',
+        enPath: '/en/guides/healthcare-and-ssn/healthcare-fee-exemptions/',
+        publishedEn: true,
+    },
+    'modulo-20-sanita-territoriale/prenotare-visite-cup': {
+        itPath: '/moduli/modulo-20-sanita-territoriale/come-prenotare-visite-cup/',
+        enPath: '/en/guides/healthcare-and-ssn/booking-ssn-visits-cup/',
+        publishedEn: true,
+    },
+    'modulo-20-sanita-territoriale/guardia-medica': {
+        itPath: '/moduli/modulo-20-sanita-territoriale/guardia-medica-continuita-assistenziale/',
+        enPath: '/en/guides/healthcare-and-ssn/guardia-medica-out-of-hours/',
+        publishedEn: true,
+    },
+    'modulo-20-sanita-territoriale/consultorio-servizi': {
+        itPath: '/moduli/modulo-20-sanita-territoriale/consultorio-familiare-cosa-offre/',
+        enPath: '/en/guides/healthcare-and-ssn/consultorio-familiare-clinics/',
+        publishedEn: true,
+    },
+    'modulo-20-sanita-territoriale/cps-csm-orientamento': {
+        itPath: '/moduli/modulo-20-sanita-territoriale/cps-csm-salute-mentale-orientamento/',
+        enPath: '/en/guides/healthcare-and-ssn/public-mental-health-centres-cps-csm/',
+        publishedEn: true,
+    },
+    'modulo-20-sanita-territoriale/numero-116117': {
+        itPath: '/moduli/modulo-20-sanita-territoriale/numero-116117-quando-chiamare/',
+        enPath: '/en/guides/healthcare-and-ssn/medical-helpline-116117/',
+        publishedEn: true,
+    },
+    'modulo-20-sanita-territoriale/tessera-sanitaria-smarrita': {
+        itPath: '/moduli/modulo-20-sanita-territoriale/tessera-sanitaria-smarrita-cosa-fare/',
+        enPath: '/en/guides/healthcare-and-ssn/lost-or-stolen-tessera-sanitaria/',
+        publishedEn: true,
+    },
+    'modulo-20-sanita-territoriale/invalidita-civile-orientamento': {
+        itPath: '/moduli/modulo-20-sanita-territoriale/invalidita-civile-orientamento-sanitario/',
+        enPath: '/en/guides/healthcare-and-ssn/civil-disability-overview/',
+        publishedEn: false,
+    },
+    'modulo-20-sanita-territoriale/scelta-pediatra-ssn': {
+        itPath: '/moduli/modulo-20-sanita-territoriale/come-scegliere-o-cambiare-il-pediatra/',
+        enPath: '/en/guides/healthcare-and-ssn/choosing-an-ssn-paediatrician/',
+        publishedEn: true,
+    },
+    'modulo-20-sanita-territoriale/vaccinazione-autunno-fse': {
+        itPath: '/moduli/modulo-20-sanita-territoriale/vaccinazione-autunno-fse-prenotazione/',
+        enPath: '/en/guides/healthcare-and-ssn/autumn-flu-covid-vaccination/',
+        publishedEn: true,
     },
 }
 export const TEMPLATE_ROUTES: Record<string, DynamicSlugMapping> = {
