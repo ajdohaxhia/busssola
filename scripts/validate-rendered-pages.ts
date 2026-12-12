@@ -42,6 +42,15 @@ async function main() {
         { path: './out/en/guides/identity-documents/online-change-of-residence-anpr/index.html', expect: ['How to apply for a change of residence online', 'For newcomers to Italy', 'courtesy translation'] },
         { path: './out/en/guides/identity-documents/how-to-pay-pagopa-notice/index.html', expect: ['How to pay a pagoPA notice', 'For newcomers to Italy', 'courtesy translation'] },
         { path: './out/en/templates/spid/index.html', expect: ['SPID Application Kit', 'For newcomers to Italy', 'courtesy translation'] },
+        { path: './out/en/guides/electronic-id-card-cie/index.html', expect: ['Electronic Identity Card (CIE)', 'How to request or renew a CIE'] },
+        { path: './out/en/guides/change-of-residence/index.html', expect: ['Change of Residence', 'How to change your registered residence'] },
+        { path: './out/en/guides/identity-documents-advanced/index.html', expect: ['Passports, Tax Code', 'Available only in Italian for now', 'Italian Passport Kit'] },
+        { path: './out/en/guides/immigration-and-permits/index.html', expect: ['Immigration, Residence Permits', 'Available only in Italian for now', 'Residence Permit (Permesso di soggiorno) Kit'] },
+        { path: './out/en/templates/index.html', expect: ['Document Preparation Kits', 'Residence Permit (Permesso di soggiorno) Kit', 'courtesy translation'] },
+        { path: './out/en/templates/passport/index.html', expect: ['Italian Passport Kit', 'For newcomers to Italy'] },
+        { path: './out/en/templates/residence-permit/index.html', expect: ['Residence Permit (Permesso di soggiorno) Kit', 'For newcomers to Italy'] },
+        { path: './out/en/comparisons/index.html', expect: ['Clear Comparisons for Stress-Free Decisions', 'SPID vs CIE vs IT-Wallet'] },
+        { path: './out/en/comparisons/spid-cie-it-wallet/index.html', expect: ['SPID vs CIE vs IT-Wallet', 'For newcomers to Italy', 'Three recommended steps'] },
     ];
 
     let failed = false;

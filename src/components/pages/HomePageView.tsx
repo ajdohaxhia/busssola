@@ -19,6 +19,7 @@ import { CREATOR_URL, SITE_URL } from '@/lib/seo-core'
 import { LocalizedLink } from '@/components/ui/LocalizedLink'
 import type { Locale } from '@/i18n/locales'
 import { EN_HOME_COPY } from '@/data/en/pages/home'
+import { getEnglishTemplateTranslation } from '@/data/en/templates'
 import { DECEMBER_HIGHLIGHT_BOX } from '@/data/editorial/datedHighlights'
 import { resolvePathForLocale, type StaticRouteKey } from '@/i18n/routes'
 
@@ -176,6 +177,24 @@ export function HomePageView({ locale = 'it' }: { locale?: Locale }) {
     const featuredTemplates = FEATURED_TEMPLATE_SLUGS
         .map((slug) => CIVIC_TEMPLATES.find((t) => t.slug === slug))
         .filter((t): t is NonNullable<typeof t> => Boolean(t))
+        .map((t) => {
+            if (!isEn) return t
+            const enTpl = getEnglishTemplateTranslation(t.slug)
+            if (!enTpl) return t
+            return {
+                ...t,
+                title: enTpl.title,
+                shortTitle: enTpl.shortTitle,
+                summary: enTpl.summary,
+                officialEntity: enTpl.officialEntity,
+            }
+        })
+        .sort((a, b) =>
+            isEn
+                ? Number(resolvePathForLocale(`/modelli/${a.slug}/`, 'en').isItalianFallback) -
+                  Number(resolvePathForLocale(`/modelli/${b.slug}/`, 'en').isItalianFallback)
+                : 0,
+        )
     const homePaths = HOME_PATH_IDS
         .map((id) => LEARNING_PATHS.find((p) => p.id === id))
         .filter((p): p is NonNullable<typeof p> => Boolean(p))

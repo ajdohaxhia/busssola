@@ -158,13 +158,43 @@ const INTENTIONAL_HEADING_DIFFS: Record<string, IntentionalHeadingDiff> = {
     },
     '/en/guides/': {
         h2Delta: 3 - ALL_MODULES.length,
-        h3Delta: 2,
-        reason: 'Catalogue displays only translated modules and linked EN kits rather than all untranslated IT module h2 cards.',
+        h3Delta: 14,
+        reason: 'Catalogue displays 5 translated EN modules and 9 linked EN templates rather than all untranslated IT module h2 cards.',
     },
     '/en/guides/identity-documents/': {
         h2Delta: 2,
+        h3Delta: 3,
+        reason: 'Separates 3 IT-only held-back lessons (+1 h2) and adds 3 Related Document Kits (+1 h2, +3 h3).',
+    },
+    '/en/guides/electronic-id-card-cie/': {
+        h2Delta: 1,
         h3Delta: 1,
-        reason: 'Separates 3 IT-only held-back lessons (+1 h2, 3 h3 cards preserved) and adds Related Document Kits (+1 h2, +1 h3).',
+        reason: 'Adds Related Document Kits section (+1 h2, +1 h3 for cie kit).',
+    },
+    '/en/guides/change-of-residence/': {
+        h2Delta: 1,
+        h3Delta: 1,
+        reason: 'Adds Related Document Kits section (+1 h2, +1 h3 for cambio-residenza kit).',
+    },
+    '/en/guides/identity-documents-advanced/': {
+        h2Delta: 2,
+        h3Delta: 3,
+        reason: 'Separates 5 IT-only held-back lessons (+1 h2) and adds 3 Related Document Kits (+1 h2, +3 h3).',
+    },
+    '/en/guides/immigration-and-permits/': {
+        h2Delta: 2,
+        h3Delta: 3,
+        reason: 'Separates 2 IT-only held-back lessons (+1 h2) and adds 3 Related Document Kits (+1 h2, +3 h3).',
+    },
+    '/en/templates/': {
+        h2Delta: Object.keys(EN_TEMPLATES_MAP).length - CIVIC_TEMPLATES.length,
+        h3Delta: 0,
+        reason: 'Catalogue displays only translated English kits rather than all untranslated Italian kit cards.',
+    },
+    '/en/comparisons/': {
+        h2Delta: 1 - 5,
+        h3Delta: 0,
+        reason: 'Displays only the 1 translated comparison (SPID vs CIE vs IT-Wallet) rather than all 5 Italian comparisons.',
     },
 }
 
@@ -235,6 +265,39 @@ function checkLessonAndTemplateParity() {
             if (!baseLesson) {
                 fail(`Translated EN lesson references missing IT lesson: ${moduleId}/${lessonId}`)
                 continue
+            }
+
+            const requiredTranslatedFields = [
+                'subtitle',
+                'synthesis',
+                'scenario',
+                'question',
+                'whenToDo',
+                'whereToDo',
+                'estimatedCosts',
+                'timeToComplete',
+                'practicalDisclaimer',
+                'prerequisites',
+                'whatToPrepare',
+                'whatYouNeed',
+                'steps',
+                'doNow',
+                'commonErrors',
+                'dontDo',
+                'ifYouHaveProblems',
+                'askHelpWhen',
+                'whoCanHelp',
+                'checklist',
+                'faqs',
+            ] as const
+
+            for (const field of requiredTranslatedFields) {
+                const itVal = (baseLesson as unknown as Record<string, unknown>)[field]
+                const hasIt = Array.isArray(itVal) ? itVal.length > 0 : Boolean(itVal)
+                const enVal = (enLesson as unknown as Record<string, unknown>)[field]
+                if (hasIt && !enVal) {
+                    fail(`Untranslated fallback field in ${moduleId}/${lessonId}: missing "${field}" in EN overlay`)
+                }
             }
 
             const countChecks: [string, number, number][] = [

@@ -41,8 +41,13 @@ export const EN_IT_SYNONYMS: readonly string[][] = [
     ['tax code', 'tax identification code', 'fiscal code', 'codice fiscale'],
     ['id card', 'identity card', 'electronic id card', 'carta identita', 'carta d identita', 'cie'],
     ['health card', 'health insurance card', 'medical card', 'tessera sanitaria'],
+    ['ehic', 'european health insurance card', 'tessera sanitaria europea', 'team'],
     ['registered residence', 'change of residence', 'change of address', 'cambio residenza', 'cambio di residenza', 'anpr', 'residenza'],
     ['digital identity', 'spid', 'identita digitale'],
+    ['italian citizenship', 'citizenship', 'cittadinanza'],
+    ['certified email', 'pec', 'posta elettronica certificata'],
+    ['digital signature', 'firma digitale'],
+    ['passport', 'passaporto'],
     ['unemployment', 'unemployment benefit', 'naspi', 'disoccupazione'],
 ]
 

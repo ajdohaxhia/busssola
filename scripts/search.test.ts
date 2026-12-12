@@ -163,3 +163,51 @@ test('la ricerca inglese trova termini italiani e sinonimi inglesi', () => {
         '/en/guides/immigration/residence-permit/',
     )
 })
+
+test('la ricerca inglese gestisce nuovi sinonimi EHIC, PEC, firma digitale e cittadinanza', () => {
+    const extendedItems = (
+        [
+            {
+                title: 'European Health Insurance Card (EHIC / TEAM)',
+                summary: 'Urgent public healthcare across the EU and Switzerland.',
+                url: '/en/guides/identity-documents-advanced/european-health-insurance-card/',
+                type: 'lezione',
+                category: 'Documents',
+                keywords: 'tessera sanitaria europea team ehic asl',
+            },
+            {
+                title: 'Italian citizenship: overview',
+                summary: 'Main legal routes by residence or marriage.',
+                url: '/en/guides/immigration-and-permits/italian-citizenship-overview/',
+                type: 'lezione',
+                category: 'Immigration',
+                keywords: 'cittadinanza b1 prefettura',
+            },
+            {
+                title: 'PEC Certified Email Kit',
+                summary: 'Certified email with legal force equivalent to registered post.',
+                url: '/en/templates/pec/',
+                type: 'modello',
+                category: 'Templates',
+                keywords: 'posta elettronica certificata agid inad',
+            },
+        ] satisfies SearchItem[]
+    ).map(indexItem)
+
+    assert.equal(
+        searchItems(extendedItems, 'tessera sanitaria', 'all', 10, 'en')[0]?.url,
+        '/en/guides/identity-documents-advanced/european-health-insurance-card/',
+    )
+    assert.equal(
+        searchItems(extendedItems, 'citizenship', 'all', 10, 'en')[0]?.url,
+        '/en/guides/immigration-and-permits/italian-citizenship-overview/',
+    )
+    assert.equal(
+        searchItems(extendedItems, 'cittadinanza', 'all', 10, 'en')[0]?.url,
+        '/en/guides/immigration-and-permits/italian-citizenship-overview/',
+    )
+    assert.equal(
+        searchItems(extendedItems, 'certified email', 'all', 10, 'en')[0]?.url,
+        '/en/templates/pec/',
+    )
+})

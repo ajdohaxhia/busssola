@@ -21,6 +21,7 @@ import { CIVIC_NEWS } from '../src/data/news'
 import { LEARNING_PATHS } from '../src/data/paths'
 import { SOS_CASES_EN } from '../src/data/en/sos-cases'
 import { EN_TRUST_PAGES } from '../src/data/en/pages/trust'
+import { EN_COMPARISONS_HUB, EN_SPID_CIE_WALLET } from '../src/data/en/pages/comparisons'
 import { getEnglishModuleTranslation } from '../src/data/en/modules'
 import { getEnglishTemplateTranslation } from '../src/data/en/templates'
 import { CATEGORY_LABELS } from '../src/lib/categories'
@@ -399,6 +400,32 @@ function buildEnglishSearchItems(): SearchItem[] {
             keywords: 'guides catalogue english spid cie anpr pagopa documents identity cambio residenza tax code codice fiscale id card health card residence permit',
         },
         {
+            title: 'Document Preparation Kits (Templates in English)',
+            summary:
+                'Preparation checklists and document kits in English for SPID, CIE, passport, change of residence, pagoPA, PEC, FSE health record, Permesso di soggiorno and citizenship.',
+            url: STATIC_ROUTES.templates.en,
+            type: 'modello',
+            category: 'Templates',
+            keywords: 'templates document kits checklists spid cie passaporto passport cambio residenza registered residence pagopa pec fse health card permesso di soggiorno residence permit cittadinanza citizenship',
+        },
+        {
+            title: EN_COMPARISONS_HUB.title,
+            summary: truncate(EN_COMPARISONS_HUB.description),
+            url: STATIC_ROUTES.comparisons.en,
+            type: 'sezione',
+            category: 'Comparisons',
+            keywords: 'comparisons decision tables spid vs cie vs it-wallet',
+        },
+        {
+            title: EN_SPID_CIE_WALLET.title,
+            summary: truncate(EN_SPID_CIE_WALLET.seoDescription),
+            url: STATIC_ROUTES.comparisonSpidCieWallet.en,
+            type: 'guida',
+            category: 'Comparisons',
+            meta: 'AgID / CIE / App IO',
+            keywords: 'spid vs cie vs it-wallet comparison costs security levels nfc cieid carta identita id card digital identity identita digitale',
+        },
+        {
             title: 'SOS Centre: 112, 1522 & digital emergency protocols',
             summary:
                 'Call 112 in immediate danger in Italy. Free 24/7 anti-violence helpline 1522 (with English) and step-by-step protocols for scams, hijacked accounts, SIM swap and stalking.',
@@ -475,7 +502,7 @@ function buildEnglishSearchItems(): SearchItem[] {
                 baseModule.description,
                 enModule.mainEntity,
                 ...(baseModule.tags ?? []),
-                'spid cie anpr pagopa it-wallet codice fiscale tax code tessera sanitaria health card id card cambio residenza registered residence',
+                'spid cie anpr pagopa it-wallet codice fiscale tax code tessera sanitaria health card id card carta d identita cambio residenza registered residence permesso di soggiorno residence permit passaporto passport pec cittadinanza citizenship',
             ]
                 .filter(Boolean)
                 .join(' '),
@@ -502,11 +529,29 @@ function buildEnglishSearchItems(): SearchItem[] {
                     ...(enLesson.whatToPrepare ?? []),
                     ...(enLesson.prerequisites ?? []),
                     ...(baseLesson.tags ?? []),
-                    ...(baseLesson.id === 'anpr-residenza'
-                        ? ['cambio residenza', 'registered residence', 'change of address', 'permesso di soggiorno', 'residence permit', 'dati catastali']
+                    ...(baseLesson.id === 'anpr-residenza' || baseLesson.id === 'cambio-residenza-online' || baseLesson.id === 'cambio-residenza-procedura' || baseLesson.id === 'residenza-stranieri'
+                        ? ['cambio residenza', 'cambio di residenza', 'registered residence', 'change of address', 'residenza', 'permesso di soggiorno', 'residence permit', 'dati catastali']
                         : []),
-                    ...(baseLesson.id === 'spid-recovery'
+                    ...(baseLesson.id === 'spid-recovery' || baseLesson.id === 'spid-recupero-credenziali'
                         ? ['spid', 'codice fiscale', 'tax code', 'identity provider', 'digital identity']
+                        : []),
+                    ...(baseLesson.id === 'cie-richiesta-rinnovo'
+                        ? ['cie', 'carta identita', 'carta d identita', 'id card', 'identity card', 'electronic id card', 'codice fiscale', 'tax code', 'tessera sanitaria', 'health card']
+                        : []),
+                    ...(baseLesson.id === 'codice-fiscale-richiesta' || baseLesson.id === 'codice-fiscale-stranieri' || baseLesson.id === 'codice-fiscale-stranieri-immigrazione'
+                        ? ['codice fiscale', 'tax code', 'fiscal code', 'modello aa4/8', 'agenzia delle entrate', 'tessera sanitaria', 'health card']
+                        : []),
+                    ...(baseLesson.id === 'tessera-sanitaria-europea' || baseLesson.id === 'tessera-sanitaria-ssn'
+                        ? ['tessera sanitaria', 'health card', 'health insurance card', 'team', 'ehic', 'ssn', 'medico di base', 'asl', 'permesso di soggiorno', 'residence permit']
+                        : []),
+                    ...(baseLesson.id === 'permesso-soggiorno-base' || baseLesson.id === 'kit-postale-guida' || baseLesson.id === 'permesso-ue-lungo-periodo' || baseLesson.id === 'conversione-permesso'
+                        ? ['permesso di soggiorno', 'residence permit', 'stay permit', 'kit postale', 'questura', 'sportello amico', 'decreto flussi']
+                        : []),
+                    ...(baseLesson.id === 'cittadinanza-base' || baseLesson.id === 'titoli-soggiorno-sito-interno'
+                        ? ['cittadinanza', 'italian citizenship', 'permesso di soggiorno', 'residence permit', 'b1', 'titoli di soggiorno']
+                        : []),
+                    ...(baseLesson.id === 'pec-guida-pratica' || baseLesson.id === 'firma-digitale-guida'
+                        ? ['pec', 'certified email', 'posta elettronica certificata', 'inad', 'firma digitale', 'digital signature', 'cades', 'pades']
                         : []),
                     ...(baseLesson.id === 'pagopa-payment'
                         ? ['pagopa', 'avviso', 'iuv', 'codice fiscale', 'tax code', 'fine', 'bill payment']
@@ -535,9 +580,10 @@ function buildEnglishSearchItems(): SearchItem[] {
                 baseTpl.title,
                 baseTpl.shortTitle,
                 baseTpl.summary,
+                baseTpl.whenToUse,
                 ...enTpl.documents,
                 enTpl.courtesyOfficeNote,
-                'spid kit identity card id card carta d identita cie tessera sanitaria health card codice fiscale tax code permesso di soggiorno residence permit',
+                'codice fiscale tax code tessera sanitaria health card id card carta d identita cie permesso di soggiorno residence permit cambio residenza registered residence passaporto passport cittadinanza citizenship pagopa pec fse',
             ]
                 .filter(Boolean)
                 .join(' '),
