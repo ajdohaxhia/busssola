@@ -201,7 +201,7 @@ export const MODULE_EN_SLUGS: Record<string, { slug: string; publishedEn: boolea
     'cie-richiesta': { slug: 'electronic-id-card-cie', publishedEn: true },
     'telefono-rubato': { slug: 'stolen-or-lost-phone', publishedEn: false },
     'busta-paga': { slug: 'understanding-your-payslip', publishedEn: true },
-    'phishing-bancario': { slug: 'bank-phishing-defence', publishedEn: false },
+    'phishing-bancario': { slug: 'bank-phishing-defence', publishedEn: true },
 }
 
 export const LEARNING_PATH_EN_SLUGS: Record<string, { slug: string; publishedEn: boolean }> = {
@@ -708,6 +708,11 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
     'modulo-03b-truffe-phishing/marketplace-buyer-protection': {
         itPath: '/moduli/modulo-03b-truffe-phishing/truffa-marketplace-acquisto-non-ricevuto/',
         enPath: '/en/guides/specific-scam-cases/marketplace-buyer-scam-item-not-received/',
+        publishedEn: true,
+    },
+    'phishing-bancario/phishing-bancario-riconoscere': {
+        itPath: '/moduli/phishing-bancario/riconoscere-phishing-bancario/',
+        enPath: '/en/guides/bank-phishing-defence/recognise-bank-phishing/',
         publishedEn: true,
     },
 }

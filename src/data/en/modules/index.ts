@@ -9,6 +9,7 @@ import { EN_MODULO_20 } from './modulo-20-sanita-territoriale'
 import { EN_MODULO_10 } from './modulo-10-lavoro-disoccupazione'
 import { EN_MODULO_03 } from './modulo-03-truffe-phishing'
 import { EN_MODULO_03B } from './modulo-03b-truffe-phishing'
+import { EN_PHISHING_BANCARIO } from './phishing-bancario'
 import { EN_MODULO_12 } from './modulo-12-lavoro-diritti'
 import { EN_BUSTA_PAGA } from './busta-paga'
 
@@ -25,6 +26,7 @@ export const EN_MODULES_MAP: Record<string, EnglishModuleTranslation> = {
     'busta-paga': EN_BUSTA_PAGA,
     'modulo-03-truffe-phishing': EN_MODULO_03,
     'modulo-03b-truffe-phishing': EN_MODULO_03B,
+    'phishing-bancario': EN_PHISHING_BANCARIO,
 }
 
 export function getEnglishModuleTranslation(moduleId: string): EnglishModuleTranslation | undefined {
