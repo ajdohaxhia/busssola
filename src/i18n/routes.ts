@@ -1,0 +1,420 @@
+import type { CategoryID } from '@/types'
+import { SITE_URL, withTrailingSlash } from '@/lib/seo-core'
+import type { Locale } from './locales'
+
+export type StaticRouteKey =
+    | 'home'
+    | 'about'
+    | 'contact'
+    | 'sos'
+    | 'privacy'
+    | 'terms'
+    | 'accessibility'
+    | 'editorialMethod'
+    | 'transparency'
+    | 'help'
+    | 'profile'
+    | 'creator'
+    | 'sitemap'
+    | 'search'
+    | 'notFound404'
+    | 'guides'
+    | 'templates'
+    | 'comparisons'
+    | 'comparisonSpidCieWallet'
+    | 'comparisonScams'
+    | 'tools'
+    | 'toolProcedureFinder'
+    | 'toolBenefitsFinder'
+    | 'toolNetSalary'
+    | 'toolThirteenthMonth'
+    | 'toolElectricity'
+    | 'deadlines'
+    | 'deadlinesAnnual'
+    | 'benefitsGuide'
+    | 'iseeGuide'
+    | 'pensionsGuide'
+    | 'taxGuides'
+    | 'taxGuideF24'
+    | 'taxGuideInstalments'
+    | 'schools'
+    | 'schoolsParents'
+    | 'paths'
+    | 'glossary'
+    | 'faq'
+    | 'sources'
+    | 'checklists'
+    | 'ai'
+    | 'tips'
+    | 'news'
+
+export interface StaticRouteEntry {
+    key: StaticRouteKey
+    it: string
+    en: string
+    publishedEn: boolean
+    noIndex?: boolean
+    /** Fase target nel piano multilingua. */
+    phase: 1 | 2 | 3 | 4 | 5
+}
+
+/**
+ * Unica mappa tipizzata delle rotte it <-> en.
+ * Le rotte EN vengono attivate impostando `publishedEn: true` solo quando
+ * la pagina inglese è tradotta integralmente.
+ */
+export const STATIC_ROUTES: Record<StaticRouteKey, StaticRouteEntry> = {
+    home: { key: 'home', it: '/', en: '/en/', publishedEn: true, phase: 1 },
+    about: { key: 'about', it: '/about/', en: '/en/about/', publishedEn: true, phase: 1 },
+    contact: { key: 'contact', it: '/contact/', en: '/en/contact/', publishedEn: true, phase: 1 },
+    sos: { key: 'sos', it: '/sos/', en: '/en/sos/', publishedEn: true, phase: 1 },
+    privacy: { key: 'privacy', it: '/privacy/', en: '/en/privacy/', publishedEn: true, phase: 1 },
+    terms: { key: 'terms', it: '/termini/', en: '/en/terms/', publishedEn: true, phase: 1 },
+    accessibility: { key: 'accessibility', it: '/accessibilita/', en: '/en/accessibility/', publishedEn: true, phase: 1 },
+    editorialMethod: { key: 'editorialMethod', it: '/metodo-editoriale/', en: '/en/editorial-method/', publishedEn: true, phase: 1 },
+    search: { key: 'search', it: '/cerca/', en: '/en/search/', publishedEn: true, noIndex: true, phase: 1 },
+    notFound404: { key: 'notFound404', it: '/404/', en: '/en/404/', publishedEn: true, noIndex: true, phase: 1 },
+
+    transparency: { key: 'transparency', it: '/trasparenza/', en: '/en/transparency/', publishedEn: false, phase: 2 },
+    help: { key: 'help', it: '/aiuto/', en: '/en/help/', publishedEn: false, phase: 2 },
+    profile: { key: 'profile', it: '/profilo/', en: '/en/profile/', publishedEn: false, noIndex: true, phase: 3 },
+    creator: { key: 'creator', it: '/adelajdo-haxhiaj/', en: '/en/adelajdo-haxhiaj/', publishedEn: false, phase: 3 },
+    sitemap: { key: 'sitemap', it: '/mappa-del-sito/', en: '/en/sitemap/', publishedEn: false, phase: 3 },
+
+    guides: { key: 'guides', it: '/moduli/', en: '/en/guides/', publishedEn: false, phase: 2 },
+    templates: { key: 'templates', it: '/modelli/', en: '/en/templates/', publishedEn: false, phase: 2 },
+    comparisons: { key: 'comparisons', it: '/confronti/', en: '/en/comparisons/', publishedEn: false, phase: 2 },
+    comparisonSpidCieWallet: {
+        key: 'comparisonSpidCieWallet',
+        it: '/confronti/spid-cie-it-wallet/',
+        en: '/en/comparisons/spid-cie-it-wallet/',
+        publishedEn: false,
+        phase: 2,
+    },
+    comparisonScams: {
+        key: 'comparisonScams',
+        it: '/confronti/truffe-come-riconoscerle/',
+        en: '/en/comparisons/how-to-spot-scams/',
+        publishedEn: false,
+        phase: 2,
+    },
+
+    tools: { key: 'tools', it: '/tool/', en: '/en/tools/', publishedEn: false, phase: 3 },
+    toolProcedureFinder: { key: 'toolProcedureFinder', it: '/tool/trova-procedura/', en: '/en/tools/procedure-finder/', publishedEn: false, phase: 3 },
+    toolBenefitsFinder: { key: 'toolBenefitsFinder', it: '/tool/trova-bonus/', en: '/en/tools/benefits-finder/', publishedEn: false, phase: 3 },
+    toolNetSalary: { key: 'toolNetSalary', it: '/tool/calcolo-stipendio-netto/', en: '/en/tools/net-salary-calculator/', publishedEn: false, phase: 3 },
+    toolThirteenthMonth: { key: 'toolThirteenthMonth', it: '/tool/calcolo-tredicesima/', en: '/en/tools/thirteenth-month-pay-calculator/', publishedEn: false, phase: 3 },
+    toolElectricity: { key: 'toolElectricity', it: '/tool/calcolo-consumo-elettrico/', en: '/en/tools/electricity-cost-calculator/', publishedEn: false, phase: 3 },
+
+    deadlines: { key: 'deadlines', it: '/scadenze/', en: '/en/deadlines/', publishedEn: false, phase: 3 },
+    deadlinesAnnual: { key: 'deadlinesAnnual', it: '/scadenze/2027/', en: '/en/deadlines/annual-calendar/', publishedEn: false, phase: 3 },
+    benefitsGuide: { key: 'benefitsGuide', it: '/bonus-2027/', en: '/en/benefits-guide/', publishedEn: false, phase: 3 },
+    iseeGuide: { key: 'iseeGuide', it: '/isee-2027/', en: '/en/isee-guide/', publishedEn: false, phase: 3 },
+    pensionsGuide: { key: 'pensionsGuide', it: '/pensioni-2027/', en: '/en/pensions-guide/', publishedEn: false, phase: 3 },
+    taxGuides: { key: 'taxGuides', it: '/guide/', en: '/en/tax-guides/', publishedEn: false, phase: 3 },
+    taxGuideF24: { key: 'taxGuideF24', it: '/guide/f24-acconti/', en: '/en/tax-guides/f24-tax-payments/', publishedEn: false, phase: 3 },
+    taxGuideInstalments: { key: 'taxGuideInstalments', it: '/guide/rateizzazione-cartelle/', en: '/en/tax-guides/tax-bill-instalments/', publishedEn: false, phase: 3 },
+
+    schools: { key: 'schools', it: '/scuole/', en: '/en/schools/', publishedEn: false, phase: 3 },
+    schoolsParents: { key: 'schoolsParents', it: '/scuole/genitori/', en: '/en/schools/parents/', publishedEn: false, phase: 3 },
+    paths: { key: 'paths', it: '/percorsi/', en: '/en/paths/', publishedEn: false, phase: 3 },
+    glossary: { key: 'glossary', it: '/glossario/', en: '/en/glossary/', publishedEn: false, phase: 3 },
+    faq: { key: 'faq', it: '/faq/', en: '/en/faq/', publishedEn: false, phase: 3 },
+    sources: { key: 'sources', it: '/fonti/', en: '/en/sources/', publishedEn: false, phase: 3 },
+    checklists: { key: 'checklists', it: '/checklist/', en: '/en/checklists/', publishedEn: false, phase: 3 },
+    ai: { key: 'ai', it: '/ai/', en: '/en/ai/', publishedEn: false, phase: 3 },
+    tips: { key: 'tips', it: '/tips/', en: '/en/tips/', publishedEn: false, phase: 4 },
+    news: { key: 'news', it: '/novita/', en: '/en/news/', publishedEn: false, phase: 5 },
+}
+
+export const CATEGORY_EN_SLUGS: Record<CategoryID, { slug: string; publishedEn: boolean }> = {
+    documenti: { slug: 'documents', publishedEn: false },
+    lavoro: { slug: 'work', publishedEn: false },
+    casa: { slug: 'housing', publishedEn: false },
+    soldi: { slug: 'money', publishedEn: false },
+    bonus: { slug: 'benefits-and-isee', publishedEn: false },
+    sanita: { slug: 'healthcare', publishedEn: false },
+    famiglia: { slug: 'family', publishedEn: false },
+    scuola: { slug: 'schools', publishedEn: false },
+    sicurezza: { slug: 'security', publishedEn: false },
+    truffe: { slug: 'scams', publishedEn: false },
+    privacy: { slug: 'privacy', publishedEn: false },
+    emergenze: { slug: 'emergencies', publishedEn: false },
+    immigrazione: { slug: 'immigration', publishedEn: false },
+    consumatori: { slug: 'consumers', publishedEn: false },
+    mobilita: { slug: 'mobility', publishedEn: false },
+    universita: { slug: 'university', publishedEn: false },
+    anziani: { slug: 'older-adults', publishedEn: false },
+    disabilita: { slug: 'disability', publishedEn: false },
+    'casa-digitale': { slug: 'smart-home', publishedEn: false },
+    giustizia: { slug: 'justice', publishedEn: false },
+}
+
+export const MODULE_EN_SLUGS: Record<string, { slug: string; publishedEn: boolean }> = {
+    'modulo-01-primo-soccorso': { slug: 'digital-first-aid', publishedEn: false },
+    'modulo-01b-primo-soccorso': { slug: 'digital-first-aid-cases', publishedEn: false },
+    'modulo-02-account-security': { slug: 'account-security', publishedEn: false },
+    'modulo-02b-account-security': { slug: 'privacy-and-security-checkup', publishedEn: false },
+    'modulo-03-truffe-phishing': { slug: 'scams-and-phishing', publishedEn: false },
+    'modulo-03b-truffe-phishing': { slug: 'specific-scam-cases', publishedEn: false },
+    'modulo-04-sextortion-ricatti': { slug: 'sextortion-and-blackmail', publishedEn: false },
+    'modulo-04b-sextortion-ricatti': { slug: 'sextortion-advanced-protocols', publishedEn: false },
+    'modulo-05-grooming-minori': { slug: 'grooming-and-child-safety', publishedEn: false },
+    'modulo-05b-grooming-minori': { slug: 'grooming-gaming-and-education', publishedEn: false },
+    'modulo-06-stalking-doxxing': { slug: 'cyberstalking-and-doxxing', publishedEn: false },
+    'modulo-06b-stalking-doxxing': { slug: 'cyberstalking-legal-protection-and-spyware', publishedEn: false },
+    'modulo-07-privacy-smartphone': { slug: 'smartphone-privacy', publishedEn: false },
+    'modulo-07b-privacy-smartphone': { slug: 'smartphone-privacy-advanced', publishedEn: false },
+    'modulo-08-scuola-famiglia': { slug: 'school-and-digital-family', publishedEn: false },
+    'modulo-08b-scuola-famiglia': { slug: 'school-and-family-deep-dive', publishedEn: false },
+    'modulo-09-documenti-identita': { slug: 'identity-documents', publishedEn: false },
+    'modulo-10-lavoro-disoccupazione': { slug: 'work-and-unemployment', publishedEn: false },
+    'modulo-11-documenti-identita-avanzata': { slug: 'identity-documents-advanced', publishedEn: false },
+    'modulo-12-lavoro-diritti': { slug: 'workers-rights', publishedEn: false },
+    'modulo-13-casa-residenza': { slug: 'housing-and-residency', publishedEn: false },
+    'modulo-14-soldi-banche-truffe': { slug: 'money-banking-and-scams', publishedEn: false },
+    'modulo-15-sicurezza-avanzata': { slug: 'advanced-digital-security', publishedEn: false },
+    'modulo-16-famiglia-minori': { slug: 'family-and-minors', publishedEn: false },
+    'modulo-17-immigrazione': { slug: 'immigration-and-permits', publishedEn: false },
+    'modulo-18-consumatori': { slug: 'consumer-rights', publishedEn: false },
+    'modulo-19-mobilita': { slug: 'mobility-and-vehicles', publishedEn: false },
+    'modulo-20-sanita-territoriale': { slug: 'healthcare-and-ssn', publishedEn: false },
+    'modulo-21-anziani-caregiver': { slug: 'older-adults-and-caregivers', publishedEn: false },
+    'modulo-22-universita-giovani': { slug: 'university-and-students', publishedEn: false },
+    'modulo-23-bonus-isee': { slug: 'benefits-and-isee', publishedEn: false },
+    'modulo-24-casa-digitale': { slug: 'smart-home-security', publishedEn: false },
+    'modulo-25-fisco-cittadini': { slug: 'taxes-and-citizens', publishedEn: false },
+    'modulo-26-poste-pagamenti': { slug: 'post-office-payments-and-certificates', publishedEn: false },
+    'modulo-27-pensioni-previdenza': { slug: 'pensions-and-social-security', publishedEn: false },
+    'modulo-28-cartelle-riscossione': { slug: 'tax-bills-and-collections', publishedEn: false },
+    'modulo-29-partita-iva-forfettario': { slug: 'self-employment-and-vat', publishedEn: false },
+    'modulo-30-catasto-imu-successioni': { slug: 'property-cadastre-imu-and-inheritance', publishedEn: false },
+    'modulo-31-disabilita-legge-104': { slug: 'disability-and-law-104', publishedEn: false },
+    'modulo-32-famiglia-avanzata': { slug: 'family-leave-living-wills-and-separation', publishedEn: false },
+    'modulo-33-concorsi-pa': { slug: 'public-sector-competitions', publishedEn: false },
+    'modulo-34-aire-esteri': { slug: 'aire-and-italians-abroad', publishedEn: false },
+    'modulo-35-giustizia-cittadino': { slug: 'civil-justice-for-citizens', publishedEn: false },
+    'modulo-36-animali-affezione': { slug: 'pets-and-registration', publishedEn: false },
+    'modulo-37-impresa-camerale': { slug: 'sole-traders-and-chamber-of-commerce', publishedEn: false },
+    'modulo-99-kit-checklist': { slug: 'document-kits-and-checklists', publishedEn: false },
+    'cambio-residenza': { slug: 'change-of-residency', publishedEn: false },
+    'cie-richiesta': { slug: 'electronic-id-card-cie', publishedEn: false },
+    'telefono-rubato': { slug: 'stolen-or-lost-phone', publishedEn: false },
+    'busta-paga': { slug: 'understanding-your-payslip', publishedEn: false },
+    'phishing-bancario': { slug: 'bank-phishing-defence', publishedEn: false },
+}
+
+export const LEARNING_PATH_EN_SLUGS: Record<string, { slug: string; publishedEn: boolean }> = {
+    'inizia-da-qui': { slug: 'start-here', publishedEn: false },
+    'proteggi-account': { slug: 'protect-your-accounts', publishedEn: false },
+    'sos-digitale': { slug: 'digital-sos', publishedEn: false },
+    'relazioni-social': { slug: 'online-relationships-and-safety', publishedEn: false },
+    'genitori-famiglie': { slug: 'parents-and-schools', publishedEn: false },
+    'truffe-soldi': { slug: 'scams-and-money', publishedEn: false },
+    'documenti-essenziali': { slug: 'essential-documents', publishedEn: false },
+    'lavoro-e-diritti': { slug: 'work-and-rights', publishedEn: false },
+}
+
+export const TEACHER_PLAN_EN_SLUGS: Record<string, { slug: string; publishedEn: boolean }> = {
+    'phishing-e-truffe-online': { slug: 'phishing-and-online-scams', publishedEn: false },
+    cyberbullismo: { slug: 'cyberbullying-spot-and-respond', publishedEn: false },
+    'privacy-smartphone': { slug: 'smartphone-privacy', publishedEn: false },
+    'password-e-autenticazione-a-due-fattori': { slug: 'passwords-2fa-and-passkeys', publishedEn: false },
+    'relazioni-online-grooming-e-sextortion': { slug: 'online-relationships-grooming-and-sextortion', publishedEn: false },
+    'cittadinanza-digitale-spid-cie': { slug: 'digital-citizenship-spid-cie-and-app-io', publishedEn: false },
+    'truffe-nei-marketplace': { slug: 'buying-and-selling-safely-online', publishedEn: false },
+    'intelligenza-artificiale-e-deepfake': { slug: 'artificial-intelligence-and-deepfakes', publishedEn: false },
+    'fonti-e-fact-checking': { slug: 'reliable-sources-and-fact-checking', publishedEn: false },
+    'sharenting-e-foto-dei-minori': { slug: 'sharenting-and-child-photos-online', publishedEn: false },
+}
+
+export interface DynamicSlugMapping {
+    itPath: string
+    enPath: string
+    publishedEn: boolean
+    noIndex?: boolean
+}
+
+/**
+ * Registri dinamici popolati nelle Fasi 2-5 mano a mano che lezioni, modelli,
+ * trucchi e novità vengono tradotti per intero.
+ */
+export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {}
+export const TEMPLATE_ROUTES: Record<string, DynamicSlugMapping> = {}
+export const TIP_ROUTES: Record<string, DynamicSlugMapping> = {}
+export const NEWS_ROUTES: Record<string, DynamicSlugMapping> = {}
+
+export interface RoutePair {
+    it: string
+    en: string
+    publishedEn: boolean
+    noIndex?: boolean
+}
+
+function allPairs(): RoutePair[] {
+    const pairs: RoutePair[] = Object.values(STATIC_ROUTES).map((r) => ({
+        it: r.it,
+        en: r.en,
+        publishedEn: r.publishedEn,
+        noIndex: r.noIndex,
+    }))
+
+    for (const [cat, cfg] of Object.entries(CATEGORY_EN_SLUGS)) {
+        pairs.push({
+            it: `/moduli/categoria/${cat}/`,
+            en: `/en/guides/category/${cfg.slug}/`,
+            publishedEn: cfg.publishedEn,
+        })
+    }
+    for (const [id, cfg] of Object.entries(MODULE_EN_SLUGS)) {
+        pairs.push({
+            it: `/moduli/${id}/`,
+            en: `/en/guides/${cfg.slug}/`,
+            publishedEn: cfg.publishedEn,
+        })
+    }
+    for (const [id, cfg] of Object.entries(LEARNING_PATH_EN_SLUGS)) {
+        pairs.push({
+            it: `/percorsi/${id}/`,
+            en: `/en/paths/${cfg.slug}/`,
+            publishedEn: cfg.publishedEn,
+        })
+    }
+    for (const [slug, cfg] of Object.entries(TEACHER_PLAN_EN_SLUGS)) {
+        pairs.push({
+            it: `/scuole/piani/${slug}/`,
+            en: `/en/schools/lesson-plans/${cfg.slug}/`,
+            publishedEn: cfg.publishedEn,
+        })
+    }
+    for (const dynamicMap of [LESSON_ROUTES, TEMPLATE_ROUTES, TIP_ROUTES, NEWS_ROUTES]) {
+        for (const entry of Object.values(dynamicMap)) {
+            pairs.push({
+                it: withTrailingSlash(entry.it),
+                en: withTrailingSlash(entry.en),
+                publishedEn: entry.publishedEn,
+                noIndex: entry.noIndex,
+            })
+        }
+    }
+
+    return pairs
+}
+
+const PAIRS = allPairs()
+const BY_IT = new Map(PAIRS.map((p) => [p.it, p]))
+const BY_EN = new Map(PAIRS.filter((p) => p.publishedEn).map((p) => [p.en, p]))
+
+export function normalizePathname(pathname: string): string {
+    if (!pathname) return '/'
+    const [pathOnly, hash] = pathname.split('#')
+    const [rawPath, query] = pathOnly.split('?')
+    const normalized = withTrailingSlash(rawPath.startsWith('/') ? rawPath : `/${rawPath}`)
+    return `${normalized}${query ? `?${query}` : ''}${hash ? `#${hash}` : ''}`
+}
+
+function stripSuffix(pathname: string): string {
+    return withTrailingSlash(pathname.split('#')[0].split('?')[0] || '/')
+}
+
+export function getLocaleFromPathname(pathname: string | null | undefined): Locale {
+    if (!pathname) return 'it'
+    return pathname === '/en' || pathname.startsWith('/en/') ? 'en' : 'it'
+}
+
+export function isLessonPathForLocale(pathname: string | null | undefined): boolean {
+    if (!pathname) return false
+    return (
+        /^\/moduli\/(?!categoria\/)[^/]+\/(?!lezione\/?$)[^/]+\/?$/.test(pathname) ||
+        /^\/en\/guides\/(?!category\/)[^/]+\/[^/]+\/?$/.test(pathname)
+    )
+}
+
+export function resolveStaticRoute(
+    key: StaticRouteKey,
+    locale: Locale,
+): { href: string; isItalianFallback: boolean } {
+    const entry = STATIC_ROUTES[key]
+    if (locale === 'it') return { href: entry.it, isItalianFallback: false }
+    if (entry.publishedEn) return { href: entry.en, isItalianFallback: false }
+    return { href: entry.it, isItalianFallback: true }
+}
+
+/**
+ * Converte un path italiano noto verso il locale corrente.
+ * Se in inglese la pagina non è ancora pubblicata, restituisce l'URL italiano
+ * con `isItalianFallback: true` così `<LocalizedLink>` può segnalarlo esplicitamente.
+ */
+export function resolvePathForLocale(
+    itPathOrHash: string,
+    locale: Locale,
+): { href: string; isItalianFallback: boolean } {
+    if (!itPathOrHash.startsWith('/')) {
+        return { href: itPathOrHash, isItalianFallback: false }
+    }
+    const [pathAndQuery, hash] = itPathOrHash.split('#')
+    const [rawPath, query] = pathAndQuery.split('?')
+    const normalizedPath = withTrailingSlash(rawPath)
+    const suffix = `${query ? `?${query}` : ''}${hash ? `#${hash}` : ''}`
+
+    if (locale === 'it') {
+        return { href: `${normalizedPath}${suffix}`, isItalianFallback: false }
+    }
+
+    const pair = BY_IT.get(normalizedPath)
+    if (pair?.publishedEn) {
+        return { href: `${pair.en}${suffix}`, isItalianFallback: false }
+    }
+
+    return { href: `${normalizedPath}${suffix}`, isItalianFallback: true }
+}
+
+export function getAlternateLanguagesForPath(
+    pathname: string,
+): { it: string; en: string; 'x-default': string } | undefined {
+    const clean = stripSuffix(pathname)
+    const pair = clean === '/en/' || clean.startsWith('/en/') ? BY_EN.get(clean) : BY_IT.get(clean)
+    if (!pair || !pair.publishedEn || pair.noIndex) return undefined
+
+    const itUrl = `${SITE_URL}${pair.it}`
+    const enUrl = `${SITE_URL}${pair.en}`
+    return {
+        it: itUrl,
+        en: enUrl,
+        'x-default': itUrl,
+    }
+}
+
+export function getLanguageSwitchTarget(
+    pathname: string | null | undefined,
+    targetLocale: Locale,
+): { href: string; translated: boolean; isFallbackHome: boolean } {
+    const clean = stripSuffix(pathname || '/')
+    const currentLocale = getLocaleFromPathname(clean)
+
+    if (currentLocale === targetLocale) {
+        return { href: clean, translated: true, isFallbackHome: false }
+    }
+
+    if (targetLocale === 'en') {
+        const pair = BY_IT.get(clean)
+        if (pair?.publishedEn) {
+            return { href: pair.en, translated: true, isFallbackHome: false }
+        }
+        return { href: STATIC_ROUTES.home.en, translated: false, isFallbackHome: true }
+    }
+
+    const pair = BY_EN.get(clean)
+    if (pair) {
+        return { href: pair.it, translated: true, isFallbackHome: false }
+    }
+    return { href: STATIC_ROUTES.home.it, translated: false, isFallbackHome: true }
+}
+
+export function getPublishedEnStaticRoutes(): StaticRouteEntry[] {
+    return Object.values(STATIC_ROUTES).filter((route) => route.publishedEn)
+}
+
+export function getAllRoutePairs(): RoutePair[] {
+    return PAIRS
+}
