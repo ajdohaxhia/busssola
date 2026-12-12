@@ -175,7 +175,7 @@ export const MODULE_EN_SLUGS: Record<string, { slug: string; publishedEn: boolea
     'modulo-14-soldi-banche-truffe': { slug: 'money-banking-and-scams', publishedEn: false },
     'modulo-15-sicurezza-avanzata': { slug: 'advanced-digital-security', publishedEn: false },
     'modulo-16-famiglia-minori': { slug: 'family-and-minors', publishedEn: false },
-    'modulo-17-immigrazione': { slug: 'immigration-and-permits', publishedEn: false },
+    'modulo-17-immigrazione': { slug: 'immigration-and-permits', publishedEn: true },
     'modulo-18-consumatori': { slug: 'consumer-rights', publishedEn: false },
     'modulo-19-mobilita': { slug: 'mobility-and-vehicles', publishedEn: false },
     'modulo-20-sanita-territoriale': { slug: 'healthcare-and-ssn', publishedEn: false },
@@ -349,6 +349,61 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
         itPath: '/moduli/modulo-11-documenti-identita-avanzata/it-wallet-documenti-digitali-app-io/',
         enPath: '/en/guides/identity-documents-advanced/it-wallet-digital-documents-app-io/',
         publishedEn: false,
+    },
+    'modulo-17-immigrazione/permesso-soggiorno-base': {
+        itPath: '/moduli/modulo-17-immigrazione/permesso-di-soggiorno-orientamento-base/',
+        enPath: '/en/guides/immigration-and-permits/residence-permit-basics/',
+        publishedEn: true,
+    },
+    'modulo-17-immigrazione/rinnovo-permesso-documenti': {
+        itPath: '/moduli/modulo-17-immigrazione/rinnovo-permesso-documenti-comuni/',
+        enPath: '/en/guides/immigration-and-permits/renewing-your-residence-permit/',
+        publishedEn: false,
+    },
+    'modulo-17-immigrazione/kit-postale-guida': {
+        itPath: '/moduli/modulo-17-immigrazione/kit-postale-permesso-soggiorno/',
+        enPath: '/en/guides/immigration-and-permits/postal-kit-residence-permit/',
+        publishedEn: true,
+    },
+    'modulo-17-immigrazione/codice-fiscale-stranieri-immigrazione': {
+        itPath: '/moduli/modulo-17-immigrazione/codice-fiscale-per-stranieri/',
+        enPath: '/en/guides/immigration-and-permits/tax-code-for-foreign-nationals/',
+        publishedEn: true,
+    },
+    'modulo-17-immigrazione/residenza-stranieri': {
+        itPath: '/moduli/modulo-17-immigrazione/residenza-per-cittadini-stranieri/',
+        enPath: '/en/guides/immigration-and-permits/registered-residence-for-foreign-citizens/',
+        publishedEn: true,
+    },
+    'modulo-17-immigrazione/tessera-sanitaria-ssn': {
+        itPath: '/moduli/modulo-17-immigrazione/tessera-sanitaria-iscrizione-ssn-stranieri/',
+        enPath: '/en/guides/immigration-and-permits/health-card-ssn-registration/',
+        publishedEn: true,
+    },
+    'modulo-17-immigrazione/ricongiungimento-familiare': {
+        itPath: '/moduli/modulo-17-immigrazione/ricongiungimento-familiare-orientamento/',
+        enPath: '/en/guides/immigration-and-permits/family-reunification-overview/',
+        publishedEn: false,
+    },
+    'modulo-17-immigrazione/permesso-ue-lungo-periodo': {
+        itPath: '/moduli/modulo-17-immigrazione/permesso-soggiorno-ue-lungo-periodo-ex-carta/',
+        enPath: '/en/guides/immigration-and-permits/eu-long-term-residence-permit/',
+        publishedEn: true,
+    },
+    'modulo-17-immigrazione/conversione-permesso': {
+        itPath: '/moduli/modulo-17-immigrazione/conversione-permesso-soggiorno-orientamento/',
+        enPath: '/en/guides/immigration-and-permits/converting-your-residence-permit/',
+        publishedEn: true,
+    },
+    'modulo-17-immigrazione/cittadinanza-base': {
+        itPath: '/moduli/modulo-17-immigrazione/cittadinanza-italiana-orientamento-base/',
+        enPath: '/en/guides/immigration-and-permits/italian-citizenship-overview/',
+        publishedEn: true,
+    },
+    'modulo-17-immigrazione/titoli-soggiorno-sito-interno': {
+        itPath: '/moduli/modulo-17-immigrazione/titoli-di-soggiorno-dove-verificarli-interno/',
+        enPath: '/en/guides/immigration-and-permits/checking-official-residence-permits-info/',
+        publishedEn: true,
     },
 }
 export const TEMPLATE_ROUTES: Record<string, DynamicSlugMapping> = {
