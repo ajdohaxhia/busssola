@@ -10,7 +10,7 @@ import { siteStats } from '@/config/siteStats'
 import { lessonPath } from '@/lib/lessonPath'
 import { IL_POSTO_VUOTO } from '@/data/film'
 import { EDUCATION_REVIEWED_AT, TEACHER_PLANS } from '@/data/education'
-import { getAlternateLanguagesForPath, getPublishedEnStaticRoutes } from '@/i18n/routes'
+import { getAllRoutePairs, getAlternateLanguagesForPath, getPublishedEnStaticRoutes, STATIC_ROUTES } from '@/i18n/routes'
 
 export const dynamic = 'force-static'
 
@@ -222,6 +222,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
         )
         .map((item) => (item.url === `${SITE_URL}/en/` ? { ...item, ...homeVideoSitemap() } : item))
 
+    const staticEnPaths = new Set(Object.values(STATIC_ROUTES).map((r) => r.en))
+    const englishDynamicEntries = getAllRoutePairs()
+        .filter((pair) => pair.publishedEn && !pair.noIndex && !staticEnPaths.has(pair.en))
+        .map((pair) => entry(pair.en, 0.85, 'weekly', fallbackDate))
+
     const teacherPlans = TEACHER_PLANS.map((plan) =>
         entry(`/scuole/piani/${plan.slug}/`, 0.75, 'monthly', latest(EDUCATION_REVIEWED_AT)),
     )
@@ -229,6 +234,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     return [
         ...staticEntries,
         ...englishStaticEntries,
+        ...englishDynamicEntries,
         ...teacherPlans,
         ...categories,
         ...paths,

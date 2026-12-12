@@ -10,7 +10,16 @@ export const EN_HOME_COPY = {
     emergencyPrefix: 'Facing a digital emergency or physical danger?',
     emergencyCta: 'Open the SOS Centre',
     englishNowHeading: 'Available in English right now',
+    englishFeaturedGuides: [
+        { kind: 'Catalogue', label: 'All English Guides', href: '/moduli/' },
+        { kind: 'Guide Module', label: 'Documents & Identity (SPID, ANPR, pagoPA)', href: '/moduli/modulo-09-documenti-identita/' },
+        { kind: 'Step-by-step', label: 'Recover SPID credentials', href: '/moduli/modulo-09-documenti-identita/come-recuperare-credenziali-spid/' },
+        { kind: 'Step-by-step', label: 'Online change of residence (ANPR)', href: '/moduli/modulo-09-documenti-identita/cambio-residenza-online-anpr/' },
+        { kind: 'Step-by-step', label: 'Pay a pagoPA notice safely', href: '/moduli/modulo-09-documenti-identita/come-pagare-avviso-pagopa/' },
+        { kind: 'Document Kit', label: 'SPID Application Kit', href: '/modelli/spid/' },
+    ],
     englishNowLinks: [
+        { routeKey: 'guides' as const, label: 'Guides Catalogue' },
         { routeKey: 'sos' as const, label: 'SOS Centre (112, 1522 & urgent protocols)' },
         { routeKey: 'about' as const, label: 'About Busssola' },
         { routeKey: 'editorialMethod' as const, label: 'Editorial Method' },

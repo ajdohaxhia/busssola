@@ -110,3 +110,56 @@ test('la ricerca inglese usa stopword inglesi e trova risultati pertinenti', () 
     const results = searchItems(enItems, 'how to report a scam in emergency', 'all', 40, 'en')
     assert.equal(results[0]?.url, '/en/sos/')
 })
+
+test('la ricerca inglese trova termini italiani e sinonimi inglesi', () => {
+    const bilingualItems = (
+        [
+            {
+                title: 'Online change of residence via ANPR',
+                summary: 'Transfer your registered residence to another Comune online using SPID or CIE.',
+                url: '/en/guides/identity-documents/online-change-of-residence-anpr/',
+                type: 'lezione',
+                category: 'Documents & Identity',
+                keywords: 'cambio residenza anpr dati catastali permesso di soggiorno',
+            },
+            {
+                title: 'SPID Application Kit',
+                summary: 'What you need to obtain SPID: identity document, Tessera Sanitaria and Codice Fiscale.',
+                url: '/en/templates/spid/',
+                type: 'modello',
+                category: 'Templates',
+                keywords: 'kit richiesta spid agid cie tessera sanitaria codice fiscale',
+            },
+            {
+                title: 'Residence permits in Italy',
+                summary: 'How to apply for or renew your permesso di soggiorno at the Questura.',
+                url: '/en/guides/immigration/residence-permit/',
+                type: 'lezione',
+                category: 'Immigration',
+                keywords: 'permesso di soggiorno questura kit postale',
+            },
+        ] satisfies SearchItem[]
+    ).map(indexItem)
+
+    assert.equal(
+        searchItems(bilingualItems, 'cambio residenza', 'all', 10, 'en')[0]?.url,
+        '/en/guides/identity-documents/online-change-of-residence-anpr/',
+    )
+    assert.equal(
+        searchItems(bilingualItems, 'registered residence', 'all', 10, 'en')[0]?.url,
+        '/en/guides/identity-documents/online-change-of-residence-anpr/',
+    )
+    assert.ok(
+        searchItems(bilingualItems, 'tax code', 'all', 10, 'en').some((i) => i.url === '/en/templates/spid/'),
+    )
+    assert.ok(
+        searchItems(bilingualItems, 'health card', 'all', 10, 'en').some((i) => i.url === '/en/templates/spid/'),
+    )
+    assert.ok(
+        searchItems(bilingualItems, 'ID card', 'all', 10, 'en').some((i) => i.url === '/en/templates/spid/'),
+    )
+    assert.equal(
+        searchItems(bilingualItems, 'residence permit', 'all', 10, 'en')[0]?.url,
+        '/en/guides/immigration/residence-permit/',
+    )
+})

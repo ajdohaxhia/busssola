@@ -20,7 +20,7 @@ import { LocalizedLink } from '@/components/ui/LocalizedLink'
 import type { Locale } from '@/i18n/locales'
 import { EN_HOME_COPY } from '@/data/en/pages/home'
 import { DECEMBER_HIGHLIGHT_BOX } from '@/data/editorial/datedHighlights'
-import type { StaticRouteKey } from '@/i18n/routes'
+import { resolvePathForLocale, type StaticRouteKey } from '@/i18n/routes'
 
 function hrefIfModule(ids: string[], fallback: string) {
     for (const id of ids) {
@@ -158,6 +158,16 @@ function SectionHead({
     )
 }
 
+function ItalianBadge({ href, locale }: { href: string; locale: Locale }) {
+    if (locale !== 'en') return null
+    if (!resolvePathForLocale(href, locale).isItalianFallback) return null
+    return (
+        <span className="rounded border border-border bg-surface-muted px-1.5 py-0.5 text-[10px] font-semibold uppercase text-muted">
+            IT
+        </span>
+    )
+}
+
 export function HomePageView({ locale = 'it' }: { locale?: Locale }) {
     const isEn = locale === 'en'
     const en = EN_HOME_COPY
@@ -170,87 +180,17 @@ export function HomePageView({ locale = 'it' }: { locale?: Locale }) {
         .map((id) => LEARNING_PATHS.find((p) => p.id === id))
         .filter((p): p is NonNullable<typeof p> => Boolean(p))
 
-    const starters = isEn ? en.starters : IT_STARTERS
+    const starters = isEn
+        ? [...en.starters].sort(
+              (a, b) =>
+                  Number(resolvePathForLocale(a.href, 'en').isItalianFallback) -
+                  Number(resolvePathForLocale(b.href, 'en').isItalianFallback),
+          )
+        : IT_STARTERS
     const firstSteps = isEn ? en.firstSteps : IT_FIRST_STEPS
 
-    return (
-        <div className="space-y-20 pb-24 pt-8">
-            {isEn && <EnFallbackNotice />}
-
-            <section className="max-w-3xl mx-auto text-center space-y-6 px-2">
-                <p className="text-sm font-medium text-primary">{isEn ? en.eyebrow : 'Guida civica · Italia 2026'}</p>
-                <h1 className="text-5xl md:text-7xl font-display font-semibold tracking-tight leading-[1.05]">
-                    {isEn ? en.headline : 'Dal dubbio alla pratica ufficiale.'}
-                </h1>
-                <p className="text-lg md:text-xl text-secondary leading-relaxed">
-                    {isEn ? (
-                        <>
-                            {siteStats.guidesCount} guides, {siteStats.templatesCount} document kits and {siteStats.newsCount} civic updates{' '}
-                            {en.subtitleSuffix}
-                        </>
-                    ) : (
-                        <>
-                            {siteStats.guidesCount} guide, {siteStats.templatesCount} kit documentali e {siteStats.newsCount} novità
-                            verificate su INPS, Agenzia delle Entrate e Ministeri. Gratuito, senza login.
-                        </>
-                    )}
-                </p>
-                <GuideSearch />
-                <p className="text-sm text-muted">
-                    {isEn ? en.searchHintBefore : 'La ricerca copre guide, procedure, modelli e novità.'}{' '}
-                    <LocalizedLink routeKey="sitemap" locale={locale} className="font-semibold text-primary hover:underline">
-                        {isEn ? en.searchHintLink : 'Sfoglia la mappa completa del sito'}
-                    </LocalizedLink>
-                    {isEn ? en.searchHintAfter : '.'}
-                </p>
-                <div className="flex flex-wrap justify-center gap-2 pt-2">
-                    {starters.map((item) => (
-                        <LocalizedLink
-                            key={item.label}
-                            href={item.href}
-                            locale={locale}
-                            className="px-4 py-2 rounded-full border border-border bg-surface text-sm hover:border-primary"
-                        >
-                            {item.label}
-                        </LocalizedLink>
-                    ))}
-                </div>
-                <p className="text-sm text-muted">
-                    {isEn ? en.emergencyPrefix : 'Hai un’urgenza digitale o sei in pericolo?'}{' '}
-                    <LocalizedLink routeKey="sos" locale={locale} className="font-semibold text-primary hover:underline">
-                        {isEn ? en.emergencyCta : "Ho un'urgenza"}
-                    </LocalizedLink>
-                </p>
-                {isEn && (
-                    <p className="text-xs text-muted border border-border bg-surface rounded-xl px-4 py-2.5 inline-block">
-                        {en.courtesyNotice}
-                    </p>
-                )}
-            </section>
-
-            {isEn && (
-                <section className="rounded-2xl border border-primary/25 bg-primary/5 p-6 md:p-8 space-y-4">
-                    <h2 className="text-xl font-display font-semibold">{en.englishNowHeading}</h2>
-                    <div className="flex flex-wrap gap-2.5">
-                        {en.englishNowLinks.map((item) => (
-                            <LocalizedLink
-                                key={item.routeKey}
-                                routeKey={item.routeKey}
-                                locale="en"
-                                className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-surface px-3.5 py-2 text-sm font-medium text-foreground hover:border-primary"
-                            >
-                                {item.label}
-                                <ArrowRight className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
-                            </LocalizedLink>
-                        ))}
-                    </div>
-                </section>
-            )}
-
-            {/* Film completo IL POSTO VUOTO: facciata click-to-load, nessuna richiesta a YouTube prima del play */}
-            <JsonLd data={filmStructuredData(SITE_URL, `${CREATOR_URL}#person`, locale)} />
-            <FilmPlayer />
-
+    const decemberAndBodySections = (
+        <>
             {/* FESTIVE-START: card stagionale di dicembre */}
             <section
                 aria-labelledby="dicembre-in-una-bussola"
@@ -312,11 +252,7 @@ export function HomePageView({ locale = 'it' }: { locale?: Locale }) {
                             <Card className="p-6 h-full space-y-3 hover:border-primary">
                                 <div className="flex items-center justify-between gap-2">
                                     <p className="font-display text-2xl text-primary">{step.n}</p>
-                                    {isEn && (
-                                        <span className="rounded border border-border bg-surface-muted px-1.5 py-0.5 text-[10px] font-semibold uppercase text-muted">
-                                            IT
-                                        </span>
-                                    )}
+                                    <ItalianBadge href={step.href} locale={locale} />
                                 </div>
                                 <h3 className="font-display font-semibold text-xl">{step.title}</h3>
                                 <p className="text-sm text-secondary leading-relaxed">{step.text}</p>
@@ -361,11 +297,7 @@ export function HomePageView({ locale = 'it' }: { locale?: Locale }) {
                                     <span className={`w-10 h-10 flex items-center justify-center rounded-lg ${tool.iconCls}`}>
                                         <tool.icon className="w-5 h-5" />
                                     </span>
-                                    {isEn && (
-                                        <span className="rounded border border-border bg-surface-muted px-1.5 py-0.5 text-[10px] font-semibold uppercase text-muted">
-                                            IT
-                                        </span>
-                                    )}
+                                    <ItalianBadge href={tool.href} locale={locale} />
                                 </div>
                                 <h3 className="font-display font-semibold text-xl">{tool.title}</h3>
                                 <p className="text-sm text-secondary leading-relaxed">{tool.text}</p>
@@ -400,11 +332,7 @@ export function HomePageView({ locale = 'it' }: { locale?: Locale }) {
                             <Card className="p-5 h-full space-y-2 hover:border-primary">
                                 <div className="flex items-center justify-between gap-2">
                                     <p className="text-xs font-medium text-primary">{card.tag}</p>
-                                    {isEn && (
-                                        <span className="rounded border border-border bg-surface-muted px-1 py-0.5 text-[9px] font-semibold uppercase text-muted">
-                                            IT
-                                        </span>
-                                    )}
+                                    <ItalianBadge href={card.href} locale={locale} />
                                 </div>
                                 <h3 className="font-display font-semibold text-lg">{card.title}</h3>
                                 <p className="text-sm text-secondary">{card.text}</p>
@@ -427,11 +355,7 @@ export function HomePageView({ locale = 'it' }: { locale?: Locale }) {
                             <Card className="p-5 h-full space-y-2 hover:border-primary">
                                 <div className="flex items-center justify-between gap-2">
                                     <p className="text-xs font-medium text-primary">{item.entity}</p>
-                                    {isEn && (
-                                        <span className="rounded border border-border bg-surface-muted px-1 py-0.5 text-[9px] font-semibold uppercase text-muted">
-                                            IT
-                                        </span>
-                                    )}
+                                    <ItalianBadge href={item.href} locale={locale} />
                                 </div>
                                 <h3 className="font-display font-semibold text-lg">{item.label}</h3>
                                 <p className="text-sm text-secondary leading-relaxed">{item.blurb}</p>
@@ -454,22 +378,21 @@ export function HomePageView({ locale = 'it' }: { locale?: Locale }) {
                         : 'Liste di documenti e passi. Non sono PDF ufficiali di INPS o dell’Agenzia delle Entrate: servono a preparare la pratica.'}
                 </p>
                 <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                    {featuredTemplates.map((t) => (
-                        <LocalizedLink key={t.slug} href={`/modelli/${t.slug}`} locale={locale} hideItalianBadge>
-                            <Card className="p-6 h-full space-y-2 hover:border-primary">
-                                <div className="flex items-center justify-between gap-2">
-                                    <p className="text-xs font-medium text-primary">{t.shortTitle} · {t.officialEntity}</p>
-                                    {isEn && (
-                                        <span className="rounded border border-border bg-surface-muted px-1 py-0.5 text-[9px] font-semibold uppercase text-muted">
-                                            IT
-                                        </span>
-                                    )}
-                                </div>
-                                <h3 className="font-display font-semibold text-lg">{t.title}</h3>
-                                <p className="text-sm text-secondary line-clamp-2">{t.summary}</p>
-                            </Card>
-                        </LocalizedLink>
-                    ))}
+                    {featuredTemplates.map((t) => {
+                        const href = `/modelli/${t.slug}`
+                        return (
+                            <LocalizedLink key={t.slug} href={href} locale={locale} hideItalianBadge>
+                                <Card className="p-6 h-full space-y-2 hover:border-primary">
+                                    <div className="flex items-center justify-between gap-2">
+                                        <p className="text-xs font-medium text-primary">{t.shortTitle} · {t.officialEntity}</p>
+                                        <ItalianBadge href={href} locale={locale} />
+                                    </div>
+                                    <h3 className="font-display font-semibold text-lg">{t.title}</h3>
+                                    <p className="text-sm text-secondary line-clamp-2">{t.summary}</p>
+                                </Card>
+                            </LocalizedLink>
+                        )
+                    })}
                 </div>
             </section>
 
@@ -481,40 +404,39 @@ export function HomePageView({ locale = 'it' }: { locale?: Locale }) {
                     locale={locale}
                 />
                 <div className="grid md:grid-cols-3 gap-4">
-                    {latestNews.map((n) => (
-                        <LocalizedLink key={n.slug} href={`/novita/${n.slug}`} locale={locale} hideItalianBadge>
-                            <Card className="p-6 h-full flex flex-col justify-between space-y-3 hover:border-primary transition-all">
-                                <div className="space-y-2">
-                                    <div className="flex items-center justify-between gap-2">
-                                        <p className="text-xs text-muted flex items-center gap-1.5">
-                                            <Newspaper className="w-3.5 h-3.5 text-primary" />{n.date}
-                                        </p>
-                                        <div className="flex items-center gap-1.5">
-                                            {n.sources[0] && (
-                                                <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full">
-                                                    {n.sources[0].organization}
-                                                </span>
-                                            )}
-                                            {isEn && (
-                                                <span className="rounded border border-border bg-surface-muted px-1 py-0.5 text-[9px] font-semibold uppercase text-muted">
-                                                    IT
-                                                </span>
-                                            )}
+                    {latestNews.map((n) => {
+                        const href = `/novita/${n.slug}`
+                        return (
+                            <LocalizedLink key={n.slug} href={href} locale={locale} hideItalianBadge>
+                                <Card className="p-6 h-full flex flex-col justify-between space-y-3 hover:border-primary transition-all">
+                                    <div className="space-y-2">
+                                        <div className="flex items-center justify-between gap-2">
+                                            <p className="text-xs text-muted flex items-center gap-1.5">
+                                                <Newspaper className="w-3.5 h-3.5 text-primary" />{n.date}
+                                            </p>
+                                            <div className="flex items-center gap-1.5">
+                                                {n.sources[0] && (
+                                                    <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full">
+                                                        {n.sources[0].organization}
+                                                    </span>
+                                                )}
+                                                <ItalianBadge href={href} locale={locale} />
+                                            </div>
                                         </div>
+                                        <h3 className="font-display font-semibold text-lg leading-snug">{n.title}</h3>
+                                        <p className="text-sm text-secondary line-clamp-3">{n.summary}</p>
                                     </div>
-                                    <h3 className="font-display font-semibold text-lg leading-snug">{n.title}</h3>
-                                    <p className="text-sm text-secondary line-clamp-3">{n.summary}</p>
-                                </div>
-                                <div className="pt-3 border-t border-border/40 text-xs flex items-center justify-between text-primary font-medium">
-                                    <span className="inline-flex items-center gap-1.5">
-                                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-                                        {isEn ? en.newsVerifiedPrefix : 'Fonte verificata:'} {n.sources[0]?.organization || (isEn ? 'Official' : 'Ufficiale')}
-                                    </span>
-                                    <span>↗</span>
-                                </div>
-                            </Card>
-                        </LocalizedLink>
-                    ))}
+                                    <div className="pt-3 border-t border-border/40 text-xs flex items-center justify-between text-primary font-medium">
+                                        <span className="inline-flex items-center gap-1.5">
+                                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                                            {isEn ? en.newsVerifiedPrefix : 'Fonte verificata:'} {n.sources[0]?.organization || (isEn ? 'Official' : 'Ufficiale')}
+                                        </span>
+                                        <span>↗</span>
+                                    </div>
+                                </Card>
+                            </LocalizedLink>
+                        )
+                    })}
                 </div>
                 <p className="text-sm text-muted">
                     {isEn ? en.newsFeedBefore : 'Ogni notizia indica ente, fonte primaria e data di verifica.'}{' '}
@@ -533,22 +455,21 @@ export function HomePageView({ locale = 'it' }: { locale?: Locale }) {
                     locale={locale}
                 />
                 <div className="grid sm:grid-cols-2 gap-4">
-                    {homePaths.map((path) => (
-                        <LocalizedLink key={path.id} href={`/percorsi/${path.id}`} locale={locale} hideItalianBadge>
-                            <Card className="p-6 h-full space-y-2 hover:border-primary">
-                                <div className="flex items-center justify-between gap-2">
-                                    <p className="text-xs font-medium text-primary">{path.estimatedDuration} · {path.level}</p>
-                                    {isEn && (
-                                        <span className="rounded border border-border bg-surface-muted px-1 py-0.5 text-[9px] font-semibold uppercase text-muted">
-                                            IT
-                                        </span>
-                                    )}
-                                </div>
-                                <h3 className="font-display font-semibold text-xl">{path.title}</h3>
-                                <p className="text-sm text-secondary leading-relaxed">{path.description}</p>
-                            </Card>
-                        </LocalizedLink>
-                    ))}
+                    {homePaths.map((path) => {
+                        const href = `/percorsi/${path.id}`
+                        return (
+                            <LocalizedLink key={path.id} href={href} locale={locale} hideItalianBadge>
+                                <Card className="p-6 h-full space-y-2 hover:border-primary">
+                                    <div className="flex items-center justify-between gap-2">
+                                        <p className="text-xs font-medium text-primary">{path.estimatedDuration} · {path.level}</p>
+                                        <ItalianBadge href={href} locale={locale} />
+                                    </div>
+                                    <h3 className="font-display font-semibold text-xl">{path.title}</h3>
+                                    <p className="text-sm text-secondary leading-relaxed">{path.description}</p>
+                                </Card>
+                            </LocalizedLink>
+                        )
+                    })}
                 </div>
             </section>
 
@@ -591,11 +512,7 @@ export function HomePageView({ locale = 'it' }: { locale?: Locale }) {
                                         <Icon className="w-5 h-5 text-primary" />
                                         <span className="font-medium text-sm">{area.title}</span>
                                     </span>
-                                    {isEn && (
-                                        <span className="rounded border border-border bg-surface-muted px-1 py-0.5 text-[9px] font-semibold uppercase text-muted">
-                                            IT
-                                        </span>
-                                    )}
+                                    <ItalianBadge href={area.href} locale={locale} />
                                 </Card>
                             </LocalizedLink>
                         )
@@ -609,11 +526,7 @@ export function HomePageView({ locale = 'it' }: { locale?: Locale }) {
                         <div className="space-y-2 max-w-2xl">
                             <p className="text-sm font-medium text-primary">
                                 {isEn ? en.schoolsKicker : 'Scuole'}
-                                {isEn && (
-                                    <span className="ml-2 rounded border border-border bg-surface-muted px-1 py-0.5 text-[9px] font-semibold uppercase text-muted">
-                                        IT
-                                    </span>
-                                )}
+                                <ItalianBadge href="/scuole" locale={locale} />
                             </p>
                             <h2 className="text-2xl font-display font-semibold">
                                 {isEn ? en.schoolsTitle : 'Lezioni pronte per la cittadinanza digitale'}
@@ -630,6 +543,120 @@ export function HomePageView({ locale = 'it' }: { locale?: Locale }) {
                     </Card>
                 </LocalizedLink>
             </section>
+        </>
+    )
+
+    return (
+        <div className="space-y-20 pb-24 pt-8">
+            {isEn && <EnFallbackNotice />}
+
+            <section className="max-w-3xl mx-auto text-center space-y-6 px-2">
+                <p className="text-sm font-medium text-primary">{isEn ? en.eyebrow : 'Guida civica · Italia 2026'}</p>
+                <h1 className="text-5xl md:text-7xl font-display font-semibold tracking-tight leading-[1.05]">
+                    {isEn ? en.headline : 'Dal dubbio alla pratica ufficiale.'}
+                </h1>
+                <p className="text-lg md:text-xl text-secondary leading-relaxed">
+                    {isEn ? (
+                        <>
+                            {siteStats.guidesCount} guides, {siteStats.templatesCount} document kits and {siteStats.newsCount} civic updates{' '}
+                            {en.subtitleSuffix}
+                        </>
+                    ) : (
+                        <>
+                            {siteStats.guidesCount} guide, {siteStats.templatesCount} kit documentali e {siteStats.newsCount} novità
+                            verificate su INPS, Agenzia delle Entrate e Ministeri. Gratuito, senza login.
+                        </>
+                    )}
+                </p>
+                <GuideSearch />
+                <p className="text-sm text-muted">
+                    {isEn ? en.searchHintBefore : 'La ricerca copre guide, procedure, modelli e novità.'}{' '}
+                    <LocalizedLink routeKey="sitemap" locale={locale} className="font-semibold text-primary hover:underline">
+                        {isEn ? en.searchHintLink : 'Sfoglia la mappa completa del sito'}
+                    </LocalizedLink>
+                    {isEn ? en.searchHintAfter : '.'}
+                </p>
+                <div className="flex flex-wrap justify-center gap-2 pt-2">
+                    {starters.map((item) => (
+                        <LocalizedLink
+                            key={item.label}
+                            href={item.href}
+                            locale={locale}
+                            className="px-4 py-2 rounded-full border border-border bg-surface text-sm hover:border-primary"
+                        >
+                            {item.label}
+                        </LocalizedLink>
+                    ))}
+                </div>
+                <p className="text-sm text-muted">
+                    {isEn ? en.emergencyPrefix : 'Hai un’urgenza digitale o sei in pericolo?'}{' '}
+                    <LocalizedLink routeKey="sos" locale={locale} className="font-semibold text-primary hover:underline">
+                        {isEn ? en.emergencyCta : "Ho un'urgenza"}
+                    </LocalizedLink>
+                </p>
+                {isEn && (
+                    <p className="text-xs text-muted border border-border bg-surface rounded-xl px-4 py-2.5 inline-block">
+                        {en.courtesyNotice}
+                    </p>
+                )}
+            </section>
+
+            {isEn && (
+                <section className="rounded-2xl border border-primary/25 bg-primary/5 p-6 md:p-8 space-y-5">
+                    <h2 className="text-2xl font-display font-semibold">{en.englishNowHeading}</h2>
+                    <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                        {en.englishFeaturedGuides.map((guide) => (
+                            <LocalizedLink
+                                key={guide.href}
+                                href={guide.href}
+                                locale="en"
+                                className="rounded-xl border border-border bg-surface p-4 hover:border-primary transition-all flex items-center justify-between gap-2"
+                            >
+                                <div>
+                                    <span className="text-xs font-semibold text-primary uppercase tracking-wider block">
+                                        {guide.kind}
+                                    </span>
+                                    <span className="text-sm font-semibold text-foreground">{guide.label}</span>
+                                </div>
+                                <ArrowRight className="h-4 w-4 text-primary shrink-0" aria-hidden="true" />
+                            </LocalizedLink>
+                        ))}
+                    </div>
+                    <div className="flex flex-wrap gap-2.5 pt-2 border-t border-primary/15">
+                        {en.englishNowLinks.map((item) => (
+                            <LocalizedLink
+                                key={item.routeKey}
+                                routeKey={item.routeKey}
+                                locale="en"
+                                className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-surface px-3.5 py-2 text-sm font-medium text-foreground hover:border-primary"
+                            >
+                                {item.label}
+                                <ArrowRight className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
+                            </LocalizedLink>
+                        ))}
+                    </div>
+                </section>
+            )}
+
+            {/* Film completo IL POSTO VUOTO: facciata click-to-load, nessuna richiesta a YouTube prima del play */}
+            <JsonLd data={filmStructuredData(SITE_URL, `${CREATOR_URL}#person`, locale)} />
+            <FilmPlayer />
+
+            {isEn ? (
+                <section aria-labelledby="more-in-italian-heading" className="space-y-16 pt-8 border-t-2 border-border">
+                    <div className="space-y-2 max-w-3xl">
+                        <h2 id="more-in-italian-heading" className="text-3xl font-display font-semibold">
+                            More in Italian
+                        </h2>
+                        <p className="text-sm text-secondary">
+                            The tools, calendars, security alerts and guides below currently open the Italian edition (marked IT) while their English translations are being prepared.
+                        </p>
+                    </div>
+                    {decemberAndBodySections}
+                </section>
+            ) : (
+                decemberAndBodySections
+            )}
 
             <section className="rounded-3xl border border-border bg-surface p-8 md:p-10 space-y-4">
                 <h2 className="text-2xl font-display font-semibold">

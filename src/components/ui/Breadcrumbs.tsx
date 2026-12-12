@@ -5,7 +5,8 @@ import Link from 'next/link'
 import { ChevronRight, Home } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { useLocale } from '@/i18n/LocaleContext'
-import { resolveStaticRoute } from '@/i18n/routes'
+import { resolvePathForLocale, resolveStaticRoute } from '@/i18n/routes'
+import { LocalizedLink } from '@/components/ui/LocalizedLink'
 
 interface BreadcrumbItem {
     label: string
@@ -31,21 +32,29 @@ export function Breadcrumbs({ items, className }: BreadcrumbsProps) {
                     </Link>
                     <meta itemProp="position" content="1" />
                 </li>
-                {items.map((item, index) => (
-                    <li key={item.href} itemProp="itemListElement" itemScope itemType="https://schema.org/ListItem" className="flex items-center gap-2">
-                        <ChevronRight className="w-3 h-3 text-secondary/30" aria-hidden="true" />
-                        {index === items.length - 1 ? (
-                            <span className="text-foreground truncate max-w-[200px] sm:max-w-md" aria-current="page" itemProp="name">
-                                {item.label}
-                            </span>
-                        ) : (
-                            <Link href={item.href} itemProp="item" className="hover:text-primary transition-colors">
-                                <span itemProp="name">{item.label}</span>
-                            </Link>
-                        )}
-                        <meta itemProp="position" content={String(index + 2)} />
-                    </li>
-                ))}
+                {items.map((item, index) => {
+                    const isCurrent = index === items.length - 1
+                    const resolved = !isCurrent ? resolvePathForLocale(item.href, locale) : null
+                    return (
+                        <li key={`${item.href}-${index}`} itemProp="itemListElement" itemScope itemType="https://schema.org/ListItem" className="flex items-center gap-2">
+                            <ChevronRight className="w-3 h-3 text-secondary/30" aria-hidden="true" />
+                            {isCurrent ? (
+                                <span className="text-foreground truncate max-w-[200px] sm:max-w-md" aria-current="page" itemProp="name">
+                                    {item.label}
+                                </span>
+                            ) : resolved?.isItalianFallback ? (
+                                <LocalizedLink href={item.href} locale={locale} itemProp="item" className="hover:text-primary transition-colors">
+                                    <span itemProp="name">{item.label}</span>
+                                </LocalizedLink>
+                            ) : (
+                                <Link href={resolved?.href ?? item.href} itemProp="item" className="hover:text-primary transition-colors">
+                                    <span itemProp="name">{item.label}</span>
+                                </Link>
+                            )}
+                            <meta itemProp="position" content={String(index + 2)} />
+                        </li>
+                    )
+                })}
             </ol>
         </nav>
     )

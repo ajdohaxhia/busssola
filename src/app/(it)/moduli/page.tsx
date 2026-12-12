@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Library } from 'lucide-react'
 import { PageHeader } from '@/components/ui/PageHeader'
@@ -5,7 +6,18 @@ import { Breadcrumbs } from '@/components/ui/Breadcrumbs'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { CATEGORY_IDS, CATEGORY_LABELS } from '@/lib/categories'
 import { absoluteUrl, breadcrumbStructuredData } from '@/lib/seo-core'
+import { buildSeoMetadata } from '@/lib/seo'
 import { CatalogClient } from './CatalogClient'
+
+export const metadata: Metadata = {
+    ...buildSeoMetadata({
+        title: 'Catalogo guide pratiche e procedure',
+        description:
+            'Guide passo-passo su SPID, CIE, ISEE, 730, NASpI, cambio residenza, bonus, truffe e sicurezza digitale. Procedure pubbliche italiane con fonti ufficiali.',
+        path: '/moduli/',
+    }),
+    title: 'Catalogo guide pratiche e procedure',
+}
 
 export default function ModulesPage() {
     const schema = {

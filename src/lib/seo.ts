@@ -7,7 +7,7 @@ import { CATEGORY_SEO_PROFILES } from '@/lib/categorySeo'
 import type { Lesson, Module, LifeHack, CategoryID, CivicTemplate, NewsItem } from '@/types'
 import { lessonPath } from '@/lib/lessonPath'
 import { LOCALE_CONFIG, type Locale } from '@/i18n/locales'
-import { getAlternateLanguagesForPath, STATIC_ROUTES } from '@/i18n/routes'
+import { getAlternateLanguagesForPath, resolvePathForLocale, STATIC_ROUTES } from '@/i18n/routes'
 import {
     SITE_URL,
     SITE_NAME,
@@ -171,9 +171,13 @@ export function formatSeoDescription(text: string, fallbackContext?: string): st
 
 function extractEurAmount(estimatedCosts?: string): string | undefined {
     if (!estimatedCosts) return undefined
-    const lower = estimatedCosts.toLowerCase()
-    if (lower.includes('gratis') || lower.includes('gratuito')) return '0'
-    const numMatch = estimatedCosts.match(/(\d+(?:[.,]\d{1,2})?)\s*(?:€|eur)/i)
+    const lower = estimatedCosts.toLowerCase().trim()
+    if (lower.includes('gratis') || lower.includes('gratuito') || lower === 'free' || lower.startsWith('free ')) {
+        return '0'
+    }
+    const numMatch =
+        estimatedCosts.match(/(\d+(?:[.,]\d{1,2})?)\s*(?:€|eur)/i) ||
+        estimatedCosts.match(/(?:€|eur)\s*(\d+(?:[.,]\d{1,2})?)/i)
     return numMatch ? numMatch[1].replace(',', '.') : undefined
 }
 
@@ -426,45 +430,53 @@ export function profilePageStructuredData() {
     }
 }
 
-export function moduleStructuredData(module: Module) {
+export function moduleStructuredData(
+    module: Module,
+    locale: Locale = 'it',
+    publishedLessonTitles?: string[],
+) {
     const title = stripModulePrefix(module.title)
+    const modulePath = resolvePathForLocale(`/moduli/${module.id}/`, locale).href
+    const isEn = locale === 'en'
 
     return {
         '@context': 'https://schema.org',
         '@type': 'Course',
-        '@id': `${absoluteUrl(`/moduli/${module.id}/`)}#course`,
+        '@id': `${absoluteUrl(modulePath)}#course`,
         name: title,
         description: module.description,
-        url: absoluteUrl(`/moduli/${module.id}/`),
-        inLanguage: 'it-IT',
+        url: absoluteUrl(modulePath),
+        inLanguage: LOCALE_CONFIG[locale].bcp47,
         isAccessibleForFree: true,
         provider: { '@id': `${SITE_URL}/#organization` },
         creator: { '@id': `${CREATOR_URL}#person` },
         author: { '@id': `${CREATOR_URL}#person` },
         educationalLevel: module.difficulty ?? 'base',
         dateModified: module.lastUpdated,
-        teaches: module.lessons.map((lesson) => lesson.title),
+        teaches: publishedLessonTitles ?? module.lessons.map((lesson) => lesson.title),
         hasCourseInstance: {
             '@type': 'CourseInstance',
             courseMode: 'online',
             courseWorkload: `PT${module.lessons.reduce((total, lesson) => total + (lesson.estimatedMinutes || 0), 0)}M`,
         },
+        ...(isEn ? { isPartOf: { '@id': `${SITE_URL}/en/#website` } } : {}),
     }
 }
 
-export function howToStructuredData(lesson: Lesson, path: string) {
+export function howToStructuredData(lesson: Lesson, path: string, locale: Locale = 'it') {
     if (!lesson.steps || lesson.steps.length === 0) return null
+    const stepPrefix = locale === 'en' ? 'Step' : 'Passaggio'
 
     return {
         '@type': 'HowTo',
         name: lesson.title,
         description: lesson.summary,
         url: absoluteUrl(path),
-        inLanguage: 'it-IT',
+        inLanguage: LOCALE_CONFIG[locale].bcp47,
         isAccessibleForFree: true,
         step: lesson.steps.map((step, index) => {
             const match = step.match(/^([^:.—]{3,50})[:.—]/)
-            const stepName = match ? match[1].trim() : `Passaggio ${index + 1}`
+            const stepName = match ? match[1].trim() : `${stepPrefix} ${index + 1}`
             return {
                 '@type': 'HowToStep',
                 position: index + 1,
@@ -498,10 +510,11 @@ export function howToStructuredData(lesson: Lesson, path: string) {
     }
 }
 
-export function faqPageStructuredData(faqs: { q: string; a: string }[]) {
+export function faqPageStructuredData(faqs: { q: string; a: string }[], locale: Locale = 'it') {
     return {
         '@context': 'https://schema.org',
         '@type': 'FAQPage',
+        inLanguage: LOCALE_CONFIG[locale].bcp47,
         mainEntity: faqs.map((faq) => ({
             '@type': 'Question',
             name: faq.q,
@@ -513,9 +526,12 @@ export function faqPageStructuredData(faqs: { q: string; a: string }[]) {
     }
 }
 
-export function lessonStructuredData(module: Module, lesson: Lesson, lessonNumber: number) {
+export function lessonStructuredData(module: Module, lesson: Lesson, lessonNumber: number, locale: Locale = 'it') {
     const moduleTitle = stripModulePrefix(module.title)
-    const path = lessonPath(module.id, lesson)
+    const path = resolvePathForLocale(lessonPath(module.id, lesson), locale).href
+    const modulePath = resolvePathForLocale(`/moduli/${module.id}/`, locale).href
+    const guidesHref = locale === 'en' ? STATIC_ROUTES.guides.en : '/moduli/'
+    const guidesLabel = locale === 'en' ? 'Guides' : 'Guide'
     const reviewed = lesson.lastReviewedAt
 
     const article = {
@@ -525,7 +541,7 @@ export function lessonStructuredData(module: Module, lesson: Lesson, lessonNumbe
         description: lesson.summary,
         url: absoluteUrl(path),
         image: absoluteUrl(DEFAULT_OG_IMAGE),
-        inLanguage: 'it-IT',
+        inLanguage: LOCALE_CONFIG[locale].bcp47,
         isAccessibleForFree: true,
         author: { '@id': `${CREATOR_URL}#person` },
         creator: { '@id': `${CREATOR_URL}#person` },
@@ -534,25 +550,26 @@ export function lessonStructuredData(module: Module, lesson: Lesson, lessonNumbe
         dateModified: reviewed,
         articleSection: moduleTitle,
         position: lessonNumber,
-        isPartOf: { '@id': `${absoluteUrl(`/moduli/${module.id}/`)}#course` },
+        isPartOf: { '@id': `${absoluteUrl(modulePath)}#course` },
     }
 
     const graph: Record<string, unknown>[] = [article]
 
-    const howTo = howToStructuredData(lesson, path)
+    const howTo = howToStructuredData(lesson, path, locale)
     if (howTo) graph.push(howTo)
 
     if (lesson.faqs && lesson.faqs.length > 0) {
-        const faq = faqPageStructuredData(lesson.faqs)
+        const faq = faqPageStructuredData(lesson.faqs, locale)
         graph.push({
             '@type': faq['@type'],
+            inLanguage: faq.inLanguage,
             mainEntity: faq.mainEntity,
         })
     }
 
     graph.push(breadcrumbStructuredData([
-        { name: 'Guide', path: '/moduli/' },
-        { name: moduleTitle, path: `/moduli/${module.id}/` },
+        { name: guidesLabel, path: guidesHref },
+        { name: moduleTitle, path: modulePath },
         { name: lesson.title, path },
     ]))
 
@@ -562,22 +579,43 @@ export function lessonStructuredData(module: Module, lesson: Lesson, lessonNumbe
     }
 }
 
-export function moduleMetadata(module: Module): Metadata {
+export function moduleMetadata(
+    module: Module,
+    locale: Locale = 'it',
+    enSeo?: { seoTitle?: string; seoDescription?: string },
+): Metadata {
     const rawTitle = stripModulePrefix(module.title)
-    const entityHint = module.mainEntity ? `${module.mainEntity}: guida pratica` : 'guida pratica e fonti ufficiali'
-    const title = rawTitle.length < 34 ? formatSeoTitle(rawTitle, entityHint, 54) : formatSeoTitle(rawTitle, undefined, 54)
+    const isEn = locale === 'en'
+    const modulePath = resolvePathForLocale(`/moduli/${module.id}/`, locale).href
+    const entityHint = module.mainEntity
+        ? `${module.mainEntity}: ${isEn ? 'practical guide' : 'guida pratica'}`
+        : isEn
+          ? 'practical guide and official sources'
+          : 'guida pratica e fonti ufficiali'
+    const title = isEn && enSeo?.seoTitle
+        ? enSeo.seoTitle
+        : rawTitle.length < 34
+          ? formatSeoTitle(rawTitle, entityHint, 54)
+          : formatSeoTitle(rawTitle, undefined, 54)
     const description = formatSeoDescription(
-        module.description,
-        module.mainEntity ? `Procedure passo dopo passo su ${module.mainEntity} con link ufficiali.` : 'Procedure passo passo e fonti ufficiali.',
+        isEn && enSeo?.seoDescription ? enSeo.seoDescription : module.description,
+        isEn
+            ? module.mainEntity
+                ? `Step-by-step Italian procedures for ${module.mainEntity} with official links.`
+                : 'Step-by-step Italian procedures and official sources.'
+            : module.mainEntity
+              ? `Procedure passo dopo passo su ${module.mainEntity} con link ufficiali.`
+              : 'Procedure passo passo e fonti ufficiali.',
     )
 
     return buildSeoMetadata({
         title,
         description,
-        path: `/moduli/${module.id}/`,
+        path: modulePath,
+        locale,
         type: 'article',
         modifiedTime: module.lastUpdated,
-        section: module.category ? CATEGORY_LABELS[module.category] : undefined,
+        section: isEn ? 'Guides' : module.category ? CATEGORY_LABELS[module.category] : undefined,
         keywords: [
             rawTitle,
             module.subtitle ?? '',
@@ -592,31 +630,47 @@ export function moduleMetadata(module: Module): Metadata {
  * Titolo SERP di una lezione: domanda reale + intento ("guida passo passo") + ente, poi il brand.
  * Es. «Come fare domanda NASpI (INPS): guida passo passo | Busssola».
  */
-export function lessonSeoTitle(lesson: Lesson): string {
+export function lessonSeoTitle(lesson: Lesson, locale: Locale = 'it'): string {
     const base = lesson.title.replace(/\s+/g, ' ').trim()
     const entity = lesson.mainEntity?.trim()
     const mentionsEntity = entity ? base.toLowerCase().includes(entity.toLowerCase()) : true
+    const stepSuffix = locale === 'en' ? 'step-by-step guide' : 'guida passo passo'
     const candidates = [
-        entity && !mentionsEntity ? `${base} (${entity}): guida passo passo` : '',
-        `${base}: guida passo passo`,
+        entity && !mentionsEntity ? `${base} (${entity}): ${stepSuffix}` : '',
+        `${base}: ${stepSuffix}`,
         entity && !mentionsEntity ? `${base} (${entity})` : '',
     ].filter(Boolean)
     const fitted = candidates.find((candidate) => candidate.length <= 54) ?? formatSeoTitle(base, undefined, 54)
     return fitted.length + ` | ${SITE_NAME}`.length <= 66 ? `${fitted} | ${SITE_NAME}` : fitted
 }
 
-export function lessonMetadata(module: Module, lesson: Lesson): Metadata {
+export function lessonMetadata(
+    module: Module,
+    lesson: Lesson,
+    locale: Locale = 'it',
+    enSeo?: { seoTitle?: string; seoDescription?: string },
+): Metadata {
     const moduleTitle = stripModulePrefix(module.title)
-    const title = lessonSeoTitle(lesson)
+    const isEn = locale === 'en'
+    const path = resolvePathForLocale(lessonPath(module.id, lesson), locale).href
+    const baseTitle = isEn && enSeo?.seoTitle ? enSeo.seoTitle : lessonSeoTitle(lesson, locale)
+    const title = baseTitle.toLowerCase().includes(SITE_NAME.toLowerCase())
+        ? baseTitle
+        : baseTitle.length + ` | ${SITE_NAME}`.length <= 66
+          ? `${baseTitle} | ${SITE_NAME}`
+          : baseTitle
     const description = formatSeoDescription(
-        lesson.summary,
-        `Guida pratica su Busssola (${moduleTitle}) con fonti istituzionali verificate.`,
+        isEn && enSeo?.seoDescription ? enSeo.seoDescription : lesson.summary,
+        isEn
+            ? `Practical courtesy guide on Busssola (${moduleTitle}) with verified Italian official sources.`
+            : `Guida pratica su Busssola (${moduleTitle}) con fonti istituzionali verificate.`,
     )
 
     const metadata = buildSeoMetadata({
         title,
         description,
-        path: lessonPath(module.id, lesson),
+        path,
+        locale,
         type: 'article',
         publishedTime: lesson.lastReviewedAt,
         modifiedTime: lesson.lastReviewedAt,
@@ -736,23 +790,28 @@ export function tipStructuredData(hack: LifeHack) {
     }
 }
 
-export function templateMetadata(tpl: CivicTemplate): Metadata {
+export function templateMetadata(tpl: CivicTemplate, locale: Locale = 'it'): Metadata {
+    const isEn = locale === 'en'
+    const path = resolvePathForLocale(`/modelli/${tpl.slug}/`, locale).href
     const title = tpl.title.length < 34
         ? formatSeoTitle(tpl.title, `${tpl.officialEntity} (kit)`, 54)
         : formatSeoTitle(tpl.title, undefined, 54)
     const description = formatSeoDescription(
         tpl.summary,
-        `Documenti e passi operativi per ${tpl.officialEntity}.`,
+        isEn
+            ? `Document checklist and preparation steps for ${tpl.officialEntity}.`
+            : `Documenti e passi operativi per ${tpl.officialEntity}.`,
     )
 
     return buildSeoMetadata({
         title,
         description,
-        path: `/modelli/${tpl.slug}/`,
+        path,
+        locale,
         type: 'article',
         publishedTime: tpl.lastReviewedAt,
         modifiedTime: tpl.lastReviewedAt,
-        section: CATEGORY_LABELS[tpl.category] ?? tpl.category,
+        section: isEn ? 'Templates & Kits' : CATEGORY_LABELS[tpl.category] ?? tpl.category,
         keywords: [tpl.title, tpl.shortTitle, tpl.officialEntity, tpl.category],
     })
 }
@@ -770,8 +829,12 @@ export function newsMetadata(item: NewsItem): Metadata {
     })
 }
 
-export function templateStructuredData(tpl: CivicTemplate) {
-    const path = `/modelli/${tpl.slug}/`
+export function templateStructuredData(tpl: CivicTemplate, locale: Locale = 'it') {
+    const isEn = locale === 'en'
+    const path = resolvePathForLocale(`/modelli/${tpl.slug}/`, locale).href
+    const stepPrefix = isEn ? 'Step' : 'Passaggio'
+    const templatesHub = resolvePathForLocale('/modelli/', locale).href
+    const templatesLabel = isEn ? 'Templates' : 'Modelli'
     const article = {
         '@type': 'Article',
         '@id': `${absoluteUrl(path)}#article`,
@@ -779,13 +842,13 @@ export function templateStructuredData(tpl: CivicTemplate) {
         description: tpl.summary,
         url: absoluteUrl(path),
         image: absoluteUrl(DEFAULT_OG_IMAGE),
-        inLanguage: 'it-IT',
+        inLanguage: LOCALE_CONFIG[locale].bcp47,
         isAccessibleForFree: true,
         author: { '@id': `${CREATOR_URL}#person` },
         publisher: { '@id': `${SITE_URL}/#organization` },
         datePublished: tpl.lastReviewedAt,
         dateModified: tpl.lastReviewedAt,
-        articleSection: CATEGORY_LABELS[tpl.category] ?? tpl.category,
+        articleSection: isEn ? 'Templates & Kits' : CATEGORY_LABELS[tpl.category] ?? tpl.category,
     }
 
     const graph: Record<string, unknown>[] = [article]
@@ -796,7 +859,7 @@ export function templateStructuredData(tpl: CivicTemplate) {
             name: tpl.title,
             description: tpl.summary,
             url: absoluteUrl(path),
-            inLanguage: 'it-IT',
+            inLanguage: LOCALE_CONFIG[locale].bcp47,
             isAccessibleForFree: true,
             totalTime: `PT${tpl.estimatedMinutes}M`,
             supply: tpl.documents && tpl.documents.length > 0
@@ -807,7 +870,7 @@ export function templateStructuredData(tpl: CivicTemplate) {
                 : undefined,
             step: tpl.steps.map((step, index) => {
                 const match = step.match(/^([^:.—]{3,50})[:.—]/)
-                const stepName = match ? match[1].trim() : `Passaggio ${index + 1}`
+                const stepName = match ? match[1].trim() : `${stepPrefix} ${index + 1}`
                 return {
                     '@type': 'HowToStep',
                     position: index + 1,
@@ -820,7 +883,7 @@ export function templateStructuredData(tpl: CivicTemplate) {
     }
 
     graph.push(breadcrumbStructuredData([
-        { name: 'Modelli', path: '/modelli/' },
+        { name: templatesLabel, path: templatesHub },
         { name: tpl.shortTitle, path },
     ]))
 
@@ -877,6 +940,14 @@ export function newsStructuredData(item: NewsItem) {
 export function HUB_METADATA_BUILDER(key: string, locale: Locale = 'it'): SeoMetadataOptions {
     if (locale === 'en') {
         const enMap: Record<string, SeoMetadataOptions> = {
+            moduli: {
+                title: 'Practical Guides Catalogue — Italy in English',
+                description:
+                    'Step-by-step courtesy translations of Busssola’s Italian civic guides with verified official sources: SPID, ANPR residence, pagoPA and public paperwork.',
+                path: STATIC_ROUTES.guides.en,
+                locale: 'en',
+                keywords: ['Italy civic guides in English', 'SPID guide', 'ANPR change of residence', 'pagoPA guide'],
+            },
             sos: {
                 title: 'SOS Centre: call 112 in danger, then follow digital protocols',
                 description: 'If you are in physical danger in Italy, call 112 immediately. Busssola is not an emergency service. Practical protocols for stalking, sextortion, hijacked accounts and scams.',

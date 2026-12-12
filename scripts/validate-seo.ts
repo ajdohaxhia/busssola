@@ -84,6 +84,12 @@ function main() {
         './out/en/terms/index.html',
         './out/en/accessibility/index.html',
         './out/en/editorial-method/index.html',
+        './out/en/guides/index.html',
+        './out/en/guides/identity-documents/index.html',
+        './out/en/guides/identity-documents/recover-spid-credentials/index.html',
+        './out/en/guides/identity-documents/online-change-of-residence-anpr/index.html',
+        './out/en/guides/identity-documents/how-to-pay-pagopa-notice/index.html',
+        './out/en/templates/spid/index.html',
         './out/en/404/index.html',
         './out/en/404.html',
     ]

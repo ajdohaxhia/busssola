@@ -19,17 +19,41 @@ export const OFFICIAL_GLOSSARY: Record<string, GlossaryEntry> = {
         firstOccurrenceEn: 'SPID (Italy’s Public Digital Identity System)',
         shortEn: 'SPID',
     },
+    agid: {
+        id: 'agid',
+        italianTerm: 'AgID',
+        firstOccurrenceEn: 'AgID (Agency for Digital Italy)',
+        shortEn: 'AgID',
+    },
+    identityProvider: {
+        id: 'identityProvider',
+        italianTerm: 'Identity Provider (IdP)',
+        firstOccurrenceEn: 'Identity Provider (accredited private or public SPID issuer)',
+        shortEn: 'Identity Provider',
+    },
     cie: {
         id: 'cie',
         italianTerm: 'CIE',
         firstOccurrenceEn: 'CIE (Electronic Identity Card)',
         shortEn: 'CIE',
     },
+    cieId: {
+        id: 'cieId',
+        italianTerm: 'CieID',
+        firstOccurrenceEn: 'CieID (official Ministry of the Interior app for using and managing the CIE)',
+        shortEn: 'CieID',
+    },
     itWallet: {
         id: 'itWallet',
         italianTerm: 'IT-Wallet / App IO',
         firstOccurrenceEn: 'IT-Wallet on the IO app (Italy’s official digital public services wallet)',
         shortEn: 'IT-Wallet',
+    },
+    appIo: {
+        id: 'appIo',
+        italianTerm: 'App IO',
+        firstOccurrenceEn: 'App IO (Italy’s official public services mobile app)',
+        shortEn: 'App IO',
     },
     codiceFiscale: {
         id: 'codiceFiscale',
@@ -85,6 +109,12 @@ export const OFFICIAL_GLOSSARY: Record<string, GlossaryEntry> = {
         firstOccurrenceEn: 'Anagrafe (municipal registry office)',
         shortEn: 'Anagrafe',
     },
+    catasto: {
+        id: 'catasto',
+        italianTerm: 'Dati catastali',
+        firstOccurrenceEn: 'dati catastali (official land and property registry details: foglio, particella and subalterno)',
+        shortEn: 'cadastral details',
+    },
     questura: {
         id: 'questura',
         italianTerm: 'Questura',
@@ -114,6 +144,12 @@ export const OFFICIAL_GLOSSARY: Record<string, GlossaryEntry> = {
         italianTerm: 'pagoPA',
         firstOccurrenceEn: 'pagoPA (Italy’s official public administration payment system)',
         shortEn: 'pagoPA',
+    },
+    codiceAvviso: {
+        id: 'codiceAvviso',
+        italianTerm: 'Codice Avviso / IUV',
+        firstOccurrenceEn: 'Codice Avviso (18-digit payment notice code containing the Unique Payment Identifier, IUV)',
+        shortEn: 'Notice code / IUV',
     },
     inps: {
         id: 'inps',

@@ -36,6 +36,16 @@ const EN_STOPWORDS = new Set([
     'his', 'him', 'its', 'does', 'did', 'doing', 'get', 'got', 'make',
 ])
 
+export const EN_IT_SYNONYMS: readonly string[][] = [
+    ['residence permit', 'stay permit', 'permesso di soggiorno'],
+    ['tax code', 'tax identification code', 'fiscal code', 'codice fiscale'],
+    ['id card', 'identity card', 'electronic id card', 'carta identita', 'carta d identita', 'cie'],
+    ['health card', 'health insurance card', 'medical card', 'tessera sanitaria'],
+    ['registered residence', 'change of residence', 'change of address', 'cambio residenza', 'cambio di residenza', 'anpr', 'residenza'],
+    ['digital identity', 'spid', 'identita digitale'],
+    ['unemployment', 'unemployment benefit', 'naspi', 'disoccupazione'],
+]
+
 export type IndexedItem = SearchItem & {
     _title: string
     _summary: string
@@ -51,19 +61,23 @@ export function normalize(value: string) {
         .trim()
 }
 
+function normalizeForMatch(value: string) {
+    return normalize(value).replace(/['’\-]/g, ' ').replace(/\s+/g, ' ').trim()
+}
+
 export function indexItem(item: SearchItem): IndexedItem {
     return {
         ...item,
-        _title: normalize(item.title),
-        _summary: normalize(item.summary),
-        _keywords: normalize(`${item.keywords ?? ''} ${item.meta ?? ''}`),
-        _category: normalize(item.category ?? ''),
+        _title: normalizeForMatch(item.title),
+        _summary: normalizeForMatch(item.summary),
+        _keywords: normalizeForMatch(`${item.keywords ?? ''} ${item.meta ?? ''}`),
+        _category: normalizeForMatch(item.category ?? ''),
     }
 }
 
 export function tokenize(query: string, locale: Locale = 'it') {
     const stopwords = locale === 'en' ? EN_STOPWORDS : IT_STOPWORDS
-    const rawTokens = normalize(query).split(/\s+/).filter(Boolean)
+    const rawTokens = normalizeForMatch(query).split(/\s+/).filter(Boolean)
     const meaningful = rawTokens.filter((token) => token.length >= 3 && !stopwords.has(token))
     return meaningful.length > 0 ? meaningful : rawTokens
 }
@@ -75,8 +89,16 @@ export function searchItems(
     limit = 40,
     locale: Locale = 'it',
 ): IndexedItem[] {
+    const normalizedQuery = normalizeForMatch(query)
     const tokens = tokenize(query, locale)
     if (tokens.length === 0) return []
+
+    const matchedSynonymGroups =
+        locale === 'en'
+            ? EN_IT_SYNONYMS.filter((group) =>
+                  group.some((alias) => normalizedQuery.includes(alias)),
+              )
+            : []
 
     const scored: { item: IndexedItem; score: number; matched: number }[] = []
 
@@ -100,6 +122,16 @@ export function searchItems(
             if (tokenScore > 0) {
                 matched += 1
                 score += tokenScore
+            }
+        }
+
+        if (matchedSynonymGroups.length > 0) {
+            const haystack = `${item._title} ${item._keywords} ${item._category} ${item._summary}`
+            for (const group of matchedSynonymGroups) {
+                if (group.some((alias) => haystack.includes(alias))) {
+                    matched += 1
+                    score += item._title && group.some((a) => item._title.includes(a)) ? 75 : 48
+                }
             }
         }
 

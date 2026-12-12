@@ -36,6 +36,12 @@ async function main() {
         { path: './out/en/about/index.html', expect: ['Simplify, not replace'] },
         { path: './out/en/terms/index.html', expect: ['2. Limitation of Liability', 'Mandatory domain disclaimers'] },
         { path: './out/en/editorial-method/index.html', expect: ['Updates', 'Note on English translations'] },
+        { path: './out/en/guides/index.html', expect: ['Practical Guides to Italy in English', 'Documents &amp; Identity'] },
+        { path: './out/en/guides/identity-documents/index.html', expect: ['Documents &amp; Identity', 'Available only in Italian for now', 'SPID Application Kit'] },
+        { path: './out/en/guides/identity-documents/recover-spid-credentials/index.html', expect: ['How to recover your SPID credentials', 'For newcomers to Italy', 'courtesy translation'] },
+        { path: './out/en/guides/identity-documents/online-change-of-residence-anpr/index.html', expect: ['How to apply for a change of residence online', 'For newcomers to Italy', 'courtesy translation'] },
+        { path: './out/en/guides/identity-documents/how-to-pay-pagopa-notice/index.html', expect: ['How to pay a pagoPA notice', 'For newcomers to Italy', 'courtesy translation'] },
+        { path: './out/en/templates/spid/index.html', expect: ['SPID Application Kit', 'For newcomers to Italy', 'courtesy translation'] },
     ];
 
     let failed = false;

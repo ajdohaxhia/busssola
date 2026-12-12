@@ -1,0 +1,197 @@
+import type { CivicTemplate, Lesson, Module, OfficialLinkV2, Source } from '@/types'
+
+export interface EnglishOfficialLinkOverlay {
+    label?: string
+    ente?: string
+    useWhen: string
+    beforeOpening: string[]
+    warning?: string
+}
+
+export interface EnglishSourceOverlay {
+    title: string
+    organization: string
+    usedFor: string
+}
+
+export interface EnglishLessonTranslation {
+    id: string
+    title: string
+    seoTitle?: string
+    seoDescription?: string
+    audience: string[]
+    mainEntity?: string
+    summary: string
+    synthesis?: string
+    scenario?: string
+    question?: string
+    whenToDo?: string
+    whereToDo?: string
+    estimatedCosts?: string
+    timeToComplete?: string
+    practicalDisclaimer?: string
+    prerequisites?: string[]
+    whatToPrepare?: string[]
+    whatYouNeed?: string[]
+    steps?: string[]
+    doNow?: string[]
+    officialLinksV2?: EnglishOfficialLinkOverlay[]
+    commonErrors?: string[]
+    dontDo?: string[]
+    ifYouHaveProblems?: string[]
+    askHelpWhen?: string[]
+    whoCanHelp?: string[]
+    checklist?: string[]
+    faqs?: { q: string; a: string }[]
+    sources: EnglishSourceOverlay[]
+    newcomersNote?: string
+}
+
+export interface ItalianOnlyLessonSummary {
+    id: string
+    title: string
+    summary: string
+    reason: string
+}
+
+export interface EnglishModuleTranslation {
+    id: string
+    title: string
+    subtitle?: string
+    description: string
+    seoTitle: string
+    seoDescription: string
+    mainEntity?: string
+    topProcedures?: string[]
+    lessons: Record<string, EnglishLessonTranslation>
+    italianOnlyLessons?: Record<string, ItalianOnlyLessonSummary>
+    relatedTemplateSlugs?: string[]
+}
+
+export interface EnglishTemplateTranslation {
+    slug: string
+    title: string
+    shortTitle: string
+    summary: string
+    whenToUse: string
+    officialEntity: string
+    disclaimer: string
+    documents: string[]
+    steps: string[]
+    dontForget: string[]
+    sources: { title: string; organization: string }[]
+    courtesyOfficeNote?: string
+}
+
+export const EN_OFFICIAL_SOURCE_LABELS: Record<string, { name: string; ente: string }> = {
+    spidHome: { name: 'SPID — Public Digital Identity System (in Italian)', ente: 'AgID' },
+    spidHelpdesk: { name: 'SPID HelpDesk (in Italian)', ente: 'AgID' },
+    spidAssistenzaIdp: { name: 'SPID Identity Provider Support (in Italian)', ente: 'AgID' },
+    anprResidenza: { name: 'ANPR — Change of residence (in Italian)', ente: 'Ministry of the Interior / ANPR' },
+    cieRecuperoPuk: { name: 'CIE — PUK recovery', ente: 'Ministry of the Interior' },
+    pagopaComePagare: { name: 'How to pay with pagoPA (in Italian)', ente: 'pagoPA S.p.A.' },
+    pagopaPhishing: { name: 'Avoiding pagoPA phishing scams (in Italian)', ente: 'pagoPA S.p.A.' },
+    appIo: { name: 'IO App (in Italian)', ente: 'pagoPA S.p.A.' },
+}
+
+export type LocalizedLesson = Lesson & {
+    seoTitle?: string
+    seoDescription?: string
+    newcomersNote?: string
+}
+
+export function mergeModuleWithEnglish(base: Module, overlay: EnglishModuleTranslation): Module {
+    return {
+        ...base,
+        title: overlay.title,
+        subtitle: overlay.subtitle ?? base.subtitle,
+        description: overlay.description,
+        mainEntity: overlay.mainEntity ?? base.mainEntity,
+        topProcedures: overlay.topProcedures ?? base.topProcedures,
+    }
+}
+
+export function mergeLessonWithEnglish(base: Lesson, overlay: EnglishLessonTranslation): LocalizedLesson {
+    const officialLinksV2: OfficialLinkV2[] | undefined =
+        base.officialLinksV2 && overlay.officialLinksV2
+            ? base.officialLinksV2.map((ol, i) => {
+                const ov = overlay.officialLinksV2?.[i]
+                if (!ov) return ol
+                return {
+                    ...ol,
+                    ...(ov.label ? { label: ov.label } : {}),
+                    ...(ov.ente ? { ente: ov.ente } : {}),
+                    useWhen: ov.useWhen,
+                    beforeOpening: ov.beforeOpening,
+                    ...(ov.warning !== undefined ? { warning: ov.warning } : {}),
+                }
+            })
+            : base.officialLinksV2
+
+    const sources: Source[] = base.sources.map((src, i) => {
+        const ov = overlay.sources[i]
+        if (!ov) return src
+        return {
+            ...src,
+            title: ov.title,
+            organization: ov.organization,
+            usedFor: ov.usedFor,
+        }
+    })
+
+    return {
+        ...base,
+        title: overlay.title,
+        seoTitle: overlay.seoTitle,
+        seoDescription: overlay.seoDescription,
+        audience: overlay.audience as Lesson['audience'],
+        mainEntity: overlay.mainEntity ?? base.mainEntity,
+        summary: overlay.summary,
+        synthesis: overlay.synthesis ?? base.synthesis,
+        scenario: overlay.scenario ?? base.scenario,
+        question: overlay.question ?? base.question,
+        whenToDo: overlay.whenToDo ?? base.whenToDo,
+        whereToDo: overlay.whereToDo ?? base.whereToDo,
+        estimatedCosts: overlay.estimatedCosts ?? base.estimatedCosts,
+        timeToComplete: overlay.timeToComplete ?? base.timeToComplete,
+        practicalDisclaimer: overlay.practicalDisclaimer ?? base.practicalDisclaimer,
+        prerequisites: overlay.prerequisites ?? base.prerequisites,
+        whatToPrepare: overlay.whatToPrepare ?? base.whatToPrepare,
+        whatYouNeed: overlay.whatYouNeed ?? base.whatYouNeed,
+        steps: overlay.steps ?? base.steps,
+        doNow: overlay.doNow ?? base.doNow,
+        officialLinksV2,
+        commonErrors: overlay.commonErrors ?? base.commonErrors,
+        dontDo: overlay.dontDo ?? base.dontDo,
+        ifYouHaveProblems: overlay.ifYouHaveProblems ?? base.ifYouHaveProblems,
+        askHelpWhen: overlay.askHelpWhen ?? base.askHelpWhen,
+        whoCanHelp: overlay.whoCanHelp ?? base.whoCanHelp,
+        checklist: overlay.checklist ?? base.checklist,
+        faqs: overlay.faqs ?? base.faqs,
+        sources,
+        newcomersNote: overlay.newcomersNote,
+    }
+}
+
+export function mergeTemplateWithEnglish(
+    base: CivicTemplate,
+    overlay: EnglishTemplateTranslation,
+): CivicTemplate & { courtesyOfficeNote?: string } {
+    return {
+        ...base,
+        title: overlay.title,
+        shortTitle: overlay.shortTitle,
+        summary: overlay.summary,
+        whenToUse: overlay.whenToUse,
+        officialEntity: overlay.officialEntity,
+        disclaimer: overlay.disclaimer,
+        documents: overlay.documents,
+        steps: overlay.steps,
+        dontForget: overlay.dontForget,
+        sources: base.sources.map((src, i) => {
+            const ov = overlay.sources[i]
+            return ov ? { ...src, title: ov.title, organization: ov.organization } : src
+        }),
+        courtesyOfficeNote: overlay.courtesyOfficeNote,
+    }
+}

@@ -123,7 +123,7 @@ export const enDictionary: Dictionary = {
         callout: 'If you are in physical danger or threatened in person, close this guide and call 112.',
     },
     search: {
-        inputPlaceholder: 'about, contact, SOS, privacy, accessibility…',
+        inputPlaceholder: 'SPID, tax code, registered residence, pagoPA, SOS…',
         inputAriaLabel: 'Search English pages on Busssola',
         submitLabel: 'Search',
         helpText: 'Search runs locally in your browser: no query is sent to any server. Type at least one word, then use ↑ ↓ arrow keys to browse results.',
@@ -141,7 +141,7 @@ export const enDictionary: Dictionary = {
         resultPlural: 'results',
         forQuery: 'for',
         emptyPrompt: 'Try a simpler keyword or explore the sections available in English.',
-        suggestions: ['SOS', '112', '1522', '114', 'about', 'privacy', 'terms', 'accessibility', 'editorial method', 'contact'],
+        suggestions: ['SPID', 'cambio residenza', 'registered residence', 'tax code', 'pagoPA', 'ID card', 'health card', 'SOS', '112', '1522'],
         typeLabels: {
             guida: 'Guide',
             lezione: 'Procedure',

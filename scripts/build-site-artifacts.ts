@@ -21,10 +21,19 @@ import { CIVIC_NEWS } from '../src/data/news'
 import { LEARNING_PATHS } from '../src/data/paths'
 import { SOS_CASES_EN } from '../src/data/en/sos-cases'
 import { EN_TRUST_PAGES } from '../src/data/en/pages/trust'
+import { getEnglishModuleTranslation } from '../src/data/en/modules'
+import { getEnglishTemplateTranslation } from '../src/data/en/templates'
 import { CATEGORY_LABELS } from '../src/lib/categories'
 import { SITE_URL } from '../src/lib/seo-core'
 import { legacyLessonPath, lessonPath } from '../src/lib/lessonPath'
-import { STATIC_ROUTES } from '../src/i18n/routes'
+import {
+    getPublishedEnModuleIds,
+    getPublishedEnTemplateSlugs,
+    LESSON_ROUTES,
+    MODULE_EN_SLUGS,
+    STATIC_ROUTES,
+    TEMPLATE_ROUTES,
+} from '../src/i18n/routes'
 import type { CategoryID } from '../src/types'
 import type { SearchItem, SearchItemType } from '../src/types/search'
 
@@ -381,6 +390,15 @@ function buildEnglishSearchItems(): SearchItem[] {
             keywords: 'home english italy bureaucracy spid cie isee naspi 112 1522',
         },
         {
+            title: 'Guides Catalogue (Italy in English)',
+            summary:
+                'Translated step-by-step civic guides to Italian public services, documents and procedures with verified official links.',
+            url: STATIC_ROUTES.guides.en,
+            type: 'sezione',
+            category: 'Guides',
+            keywords: 'guides catalogue english spid cie anpr pagopa documents identity cambio residenza tax code codice fiscale id card health card residence permit',
+        },
+        {
             title: 'SOS Centre: 112, 1522 & digital emergency protocols',
             summary:
                 'Call 112 in immediate danger in Italy. Free 24/7 anti-violence helpline 1522 (with English) and step-by-step protocols for scams, hijacked accounts, SIM swap and stalking.',
@@ -438,6 +456,93 @@ function buildEnglishSearchItems(): SearchItem[] {
             keywords: 'accessibility wcag 2.2 aa dark mode keyboard navigation',
         },
     ]
+
+    for (const moduleId of getPublishedEnModuleIds()) {
+        const baseModule = ALL_MODULES.find((m) => m.id === moduleId)
+        const enModule = getEnglishModuleTranslation(moduleId)
+        const cfg = MODULE_EN_SLUGS[moduleId]
+        if (!baseModule || !enModule || !cfg?.publishedEn) continue
+
+        items.push({
+            title: enModule.title,
+            summary: truncate(enModule.description),
+            url: `/en/guides/${cfg.slug}/`,
+            type: 'guida',
+            category: 'Guides',
+            meta: enModule.mainEntity ?? baseModule.mainEntity,
+            keywords: [
+                stripModulePrefix(baseModule.title),
+                baseModule.description,
+                enModule.mainEntity,
+                ...(baseModule.tags ?? []),
+                'spid cie anpr pagopa it-wallet codice fiscale tax code tessera sanitaria health card id card cambio residenza registered residence',
+            ]
+                .filter(Boolean)
+                .join(' '),
+        })
+
+        for (const baseLesson of baseModule.lessons) {
+            const lessonRoute = LESSON_ROUTES[`${moduleId}/${baseLesson.id}`]
+            const enLesson = enModule.lessons[baseLesson.id]
+            if (!lessonRoute?.publishedEn || !enLesson) continue
+
+            items.push({
+                title: enLesson.title,
+                summary: truncate(enLesson.summary),
+                url: lessonRoute.enPath,
+                type: 'lezione',
+                category: enModule.title,
+                meta: enModule.title,
+                keywords: [
+                    baseLesson.title,
+                    baseLesson.summary,
+                    baseLesson.mainEntity,
+                    enLesson.mainEntity,
+                    enLesson.newcomersNote,
+                    ...(enLesson.whatToPrepare ?? []),
+                    ...(enLesson.prerequisites ?? []),
+                    ...(baseLesson.tags ?? []),
+                    ...(baseLesson.id === 'anpr-residenza'
+                        ? ['cambio residenza', 'registered residence', 'change of address', 'permesso di soggiorno', 'residence permit', 'dati catastali']
+                        : []),
+                    ...(baseLesson.id === 'spid-recovery'
+                        ? ['spid', 'codice fiscale', 'tax code', 'identity provider', 'digital identity']
+                        : []),
+                    ...(baseLesson.id === 'pagopa-payment'
+                        ? ['pagopa', 'avviso', 'iuv', 'codice fiscale', 'tax code', 'fine', 'bill payment']
+                        : []),
+                ]
+                    .filter(Boolean)
+                    .join(' '),
+            })
+        }
+    }
+
+    for (const slug of getPublishedEnTemplateSlugs()) {
+        const baseTpl = CIVIC_TEMPLATES.find((t) => t.slug === slug)
+        const enTpl = getEnglishTemplateTranslation(slug)
+        const route = TEMPLATE_ROUTES[slug]
+        if (!baseTpl || !enTpl || !route?.publishedEn) continue
+
+        items.push({
+            title: enTpl.title,
+            summary: truncate(enTpl.summary),
+            url: route.enPath,
+            type: 'modello',
+            category: 'Templates',
+            meta: enTpl.officialEntity,
+            keywords: [
+                baseTpl.title,
+                baseTpl.shortTitle,
+                baseTpl.summary,
+                ...enTpl.documents,
+                enTpl.courtesyOfficeNote,
+                'spid kit identity card id card carta d identita cie tessera sanitaria health card codice fiscale tax code permesso di soggiorno residence permit',
+            ]
+                .filter(Boolean)
+                .join(' '),
+        })
+    }
 
     for (const sosCase of SOS_CASES_EN) {
         items.push({

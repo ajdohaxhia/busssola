@@ -1,8 +1,8 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { usePathname } from 'next/navigation'
-import { Compass, Menu, Search, X } from 'lucide-react'
+import { ChevronDown, Compass, Menu, Search, X } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { FestiveGarland, FestiveHat } from '@/components/ui/Festive'
 import { ThemeToggle } from '@/components/ui/ThemeToggle'
@@ -16,9 +16,42 @@ export function Header() {
     const locale = useLocale()
     const dict = useDictionary()
     const [isMenuOpen, setIsMenuOpen] = useState(false)
+    const [isMoreItOpen, setIsMoreItOpen] = useState(false)
+    const moreItRef = useRef<HTMLDivElement>(null)
 
+    const isEn = locale === 'en'
     const sosResolved = resolveStaticRoute('sos', locale)
     const isSosActive = pathname === sosResolved.href || pathname === sosResolved.href.replace(/\/$/, '')
+
+    const translatedNavItems = isEn
+        ? dict.header.navItems.filter((item) => !resolveStaticRoute(item.routeKey, locale).isItalianFallback)
+        : dict.header.navItems
+    const italianOnlyNavItems = isEn
+        ? dict.header.navItems.filter((item) => resolveStaticRoute(item.routeKey, locale).isItalianFallback)
+        : []
+
+    useEffect(() => {
+        setIsMoreItOpen(false)
+        setIsMenuOpen(false)
+    }, [pathname])
+
+    useEffect(() => {
+        if (!isMoreItOpen) return
+        const onKeyDown = (e: KeyboardEvent) => {
+            if (e.key === 'Escape') setIsMoreItOpen(false)
+        }
+        const onPointerDown = (e: MouseEvent) => {
+            if (moreItRef.current && !moreItRef.current.contains(e.target as Node)) {
+                setIsMoreItOpen(false)
+            }
+        }
+        window.addEventListener('keydown', onKeyDown)
+        window.addEventListener('mousedown', onPointerDown)
+        return () => {
+            window.removeEventListener('keydown', onKeyDown)
+            window.removeEventListener('mousedown', onPointerDown)
+        }
+    }, [isMoreItOpen])
 
     return (
         <header className="fixed top-0 left-0 right-0 z-50 border-b border-border bg-background/85 backdrop-blur-md">
@@ -54,10 +87,13 @@ export function Header() {
                     >
                         <Search className="w-4 h-4" aria-hidden="true" />
                     </LocalizedLink>
-                    {dict.header.navItems.map((item) => {
+                    {translatedNavItems.map((item) => {
                         const target = resolveStaticRoute(item.routeKey, locale)
                         const trimmedHref = target.href.replace(/\/$/, '')
-                        const isActive = pathname === target.href || pathname === trimmedHref || (trimmedHref.length > 1 && pathname?.startsWith(`${trimmedHref}/`))
+                        const isActive =
+                            pathname === target.href ||
+                            pathname === trimmedHref ||
+                            (trimmedHref.length > 1 && pathname?.startsWith(`${trimmedHref}/`))
                         return (
                             <LocalizedLink
                                 key={item.routeKey}
@@ -84,6 +120,42 @@ export function Header() {
                     >
                         {dict.header.sosLabel}
                     </LocalizedLink>
+
+                    {isEn && italianOnlyNavItems.length > 0 && (
+                        <div ref={moreItRef} className="relative ml-2 pl-2 border-l border-border">
+                            <button
+                                type="button"
+                                aria-expanded={isMoreItOpen}
+                                aria-controls="more-in-italian-menu"
+                                onClick={() => setIsMoreItOpen((v) => !v)}
+                                className="inline-flex items-center gap-1 rounded-md border border-border bg-surface px-2.5 py-1.5 text-xs font-medium text-secondary hover:text-foreground hover:border-foreground/30 transition-colors whitespace-nowrap"
+                            >
+                                More in Italian
+                                <ChevronDown className={cn('w-3.5 h-3.5 transition-transform', isMoreItOpen && 'rotate-180')} aria-hidden="true" />
+                            </button>
+                            {isMoreItOpen && (
+                                <div
+                                    id="more-in-italian-menu"
+                                    className="absolute right-0 mt-2 w-60 rounded-xl border border-border bg-surface p-2 shadow-lg z-50 grid gap-0.5"
+                                >
+                                    <p className="px-3 py-1.5 text-[10px] font-semibold uppercase tracking-wider text-muted">
+                                        More in Italian
+                                    </p>
+                                    {italianOnlyNavItems.map((item) => (
+                                        <LocalizedLink
+                                            key={item.routeKey}
+                                            routeKey={item.routeKey}
+                                            onClick={() => setIsMoreItOpen(false)}
+                                            badgeClassName="ml-auto inline-flex items-center rounded border border-border px-1 py-0 text-[9px] font-semibold uppercase text-muted"
+                                            className="flex items-center justify-between px-3 py-2 rounded-lg text-sm text-secondary hover:bg-surface-muted hover:text-foreground"
+                                        >
+                                            {item.label}
+                                        </LocalizedLink>
+                                    ))}
+                                </div>
+                            )}
+                        </div>
+                    )}
                 </nav>
 
                 <div className="flex lg:hidden items-center gap-2">
@@ -125,7 +197,7 @@ export function Header() {
                         onSelect={() => setIsMenuOpen(false)}
                         className="mb-2"
                     />
-                    {dict.header.navItems.map((item) => (
+                    {translatedNavItems.map((item) => (
                         <LocalizedLink
                             key={item.routeKey}
                             routeKey={item.routeKey}
@@ -138,10 +210,28 @@ export function Header() {
                     <LocalizedLink
                         routeKey="sos"
                         onClick={() => setIsMenuOpen(false)}
-                        className="mt-2 px-4 py-3 rounded-md text-sm font-semibold text-sos border border-sos/30 text-center"
+                        className="mt-1 px-4 py-3 rounded-md text-sm font-semibold text-sos border border-sos/30 text-center"
                     >
                         {dict.header.sosMobileCta}
                     </LocalizedLink>
+
+                    {isEn && italianOnlyNavItems.length > 0 && (
+                        <div className="mt-3 pt-3 border-t border-border grid gap-1">
+                            <p className="px-4 py-1 text-[11px] font-semibold uppercase tracking-wider text-muted">
+                                More in Italian
+                            </p>
+                            {italianOnlyNavItems.map((item) => (
+                                <LocalizedLink
+                                    key={item.routeKey}
+                                    routeKey={item.routeKey}
+                                    onClick={() => setIsMenuOpen(false)}
+                                    className="px-4 py-2.5 rounded-md text-sm font-medium text-secondary hover:bg-surface-muted flex items-center justify-between"
+                                >
+                                    {item.label}
+                                </LocalizedLink>
+                            ))}
+                        </div>
+                    )}
                 </nav>
             )}
             <FestiveGarland />

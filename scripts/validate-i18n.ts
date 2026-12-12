@@ -16,6 +16,11 @@ import { JSDOM } from 'jsdom'
 import { itDictionary } from '../src/i18n/dictionaries/it'
 import { enDictionary } from '../src/i18n/dictionaries/en'
 import { getAllRoutePairs, getPublishedEnStaticRoutes } from '../src/i18n/routes'
+import { ALL_MODULES } from '../src/data/modules/index'
+import { CIVIC_TEMPLATES } from '../src/data/templates'
+import { EN_MODULES_MAP } from '../src/data/en/modules'
+import { EN_TEMPLATES_MAP } from '../src/data/en/templates'
+import { EN_TRUST_PAGES } from '../src/data/en/pages/trust'
 import { SITE_URL } from '../src/lib/seo-core'
 
 const OUT_DIR = path.join(process.cwd(), 'out')
@@ -137,9 +142,9 @@ interface IntentionalHeadingDiff {
  */
 const INTENTIONAL_HEADING_DIFFS: Record<string, IntentionalHeadingDiff> = {
     '/en/': {
-        h2Delta: 1,
+        h2Delta: 2,
         h3Delta: 0,
-        reason: 'Includes one extra "Available in English right now" index box at the top while interior sections are translated in stages.',
+        reason: 'Includes "Available in English right now" index box (+1 h2) and separated "More in Italian" section (+1 h2).',
     },
     '/en/terms/': {
         h2Delta: 2,
@@ -151,6 +156,206 @@ const INTENTIONAL_HEADING_DIFFS: Record<string, IntentionalHeadingDiff> = {
         h3Delta: 0,
         reason: 'Includes one separated "Note on English translations" section at the bottom.',
     },
+    '/en/guides/': {
+        h2Delta: 3 - ALL_MODULES.length,
+        h3Delta: 2,
+        reason: 'Catalogue displays only translated modules and linked EN kits rather than all untranslated IT module h2 cards.',
+    },
+    '/en/guides/identity-documents/': {
+        h2Delta: 2,
+        h3Delta: 1,
+        reason: 'Separates 3 IT-only held-back lessons (+1 h2, 3 h3 cards preserved) and adds Related Document Kits (+1 h2, +1 h3).',
+    },
+}
+
+function normalizeNumericToken(raw: string): string {
+    // Normalizza separatori italiani (es. 1.000,50) e inglesi (es. 1,000.50)
+    if (/^\d{1,3}(?:\.\d{3})+(?:,\d+)?$/.test(raw)) {
+        return raw.replace(/\./g, '').replace(',', '.')
+    }
+    if (/^\d{1,3}(?:,\d{3})+(?:\.\d+)?$/.test(raw)) {
+        return raw.replace(/,/g, '')
+    }
+    if (/^\d+,\d+$/.test(raw)) {
+        return raw.replace(',', '.')
+    }
+    return raw
+}
+
+function sortedCounts(values: string[]): string {
+    return [...values].sort().join(' | ')
+}
+
+function extractFactTokens(text: string) {
+    const urls = [...text.matchAll(/https?:\/\/[^\s"'<>]+|mailto:[^\s"'<>]+|tel:[^\s"'<>]+/gi)].map((m) =>
+        m[0].replace(/[.,;)]+$/, ''),
+    )
+    const strippedUrls = text.replace(/https?:\/\/[^\s"'<>]+|mailto:[^\s"'<>]+|tel:[^\s"'<>]+/gi, ' ')
+    const dates = [...strippedUrls.matchAll(/\b\d{4}-\d{2}-\d{2}\b|\b\d{1,2}[/-]\d{1,2}[/-]\d{2,4}\b/g)].map((m) => m[0])
+    const phones = [
+        ...strippedUrls.matchAll(
+            /\b(?:112|113|114|115|117|118|1522|199\s*\d{3}\s*\d{3}|800\s*\d{3,}|0\d{1,3}[\s.-]\d{5,8})\b/g,
+        ),
+    ].map((m) => m[0].replace(/\D/g, ''))
+    const laws = [
+        ...strippedUrls.matchAll(
+            /\b(?:art(?:icolo|\.)\s*\d+(?:\s*(?:bis|ter|quater))?|d\.?\s*lgs\.?\s*n?\.?\s*\d+(?:\/\d+)?|l\.?\s*n?\.?\s*\d+(?:\/\d+)?|d\.?\s*p\.?\s*r\.?\s*\d+(?:\/\d+)?)\b/gi,
+        ),
+    ].map((m) => m[0].replace(/\s+/g, ' ').toLowerCase())
+
+    // Estrai numeri e importi (escludendo URL)
+    const numbers = [...strippedUrls.matchAll(/\b\d+(?:[.,]\d+)*\b/g)].map((m) => normalizeNumericToken(m[0]))
+    const euroCount = (strippedUrls.match(/€|\beur\b/gi) ?? []).length
+
+    return {
+        urls: sortedCounts(urls),
+        dates: sortedCounts(dates),
+        phones: sortedCounts(phones),
+        laws: sortedCounts(laws),
+        numbers: sortedCounts(numbers),
+        euroCount,
+    }
+}
+
+function checkLessonAndTemplateParity() {
+    let lessonsChecked = 0
+    let templatesChecked = 0
+
+    for (const [moduleId, enMod] of Object.entries(EN_MODULES_MAP)) {
+        const baseMod = ALL_MODULES.find((m) => m.id === moduleId)
+        if (!baseMod) {
+            fail(`Translated EN module references missing IT module: ${moduleId}`)
+            continue
+        }
+
+        for (const [lessonId, enLesson] of Object.entries(enMod.lessons)) {
+            const baseLesson = baseMod.lessons.find((l) => l.id === lessonId)
+            if (!baseLesson) {
+                fail(`Translated EN lesson references missing IT lesson: ${moduleId}/${lessonId}`)
+                continue
+            }
+
+            const countChecks: [string, number, number][] = [
+                ['steps/doNow', (baseLesson.steps || baseLesson.doNow || []).length, (enLesson.steps || enLesson.doNow || []).length],
+                ['faqs', (baseLesson.faqs ?? []).length, (enLesson.faqs ?? []).length],
+                ['checklist', (baseLesson.checklist ?? []).length, (enLesson.checklist ?? []).length],
+                ['commonErrors', (baseLesson.commonErrors ?? []).length, (enLesson.commonErrors ?? []).length],
+                ['dontDo', (baseLesson.dontDo ?? []).length, (enLesson.dontDo ?? []).length],
+                ['prerequisites', (baseLesson.prerequisites ?? []).length, (enLesson.prerequisites ?? []).length],
+                ['whatToPrepare', (baseLesson.whatToPrepare ?? []).length, (enLesson.whatToPrepare ?? []).length],
+                ['ifYouHaveProblems', (baseLesson.ifYouHaveProblems ?? []).length, (enLesson.ifYouHaveProblems ?? []).length],
+                ['officialLinksV2', (baseLesson.officialLinksV2 ?? []).length, (enLesson.officialLinksV2 ?? []).length],
+                ['sources', baseLesson.sources.length, enLesson.sources.length],
+            ]
+
+            for (const [field, itLen, enLen] of countChecks) {
+                if (itLen !== enLen) {
+                    fail(`Parity mismatch in ${moduleId}/${lessonId} (${field}): IT=${itLen}, EN=${enLen}`)
+                }
+            }
+
+            const itText = [
+                baseLesson.title,
+                baseLesson.summary,
+                baseLesson.synthesis,
+                baseLesson.whenToDo,
+                baseLesson.whereToDo,
+                baseLesson.estimatedCosts,
+                baseLesson.timeToComplete,
+                ...(baseLesson.prerequisites ?? []),
+                ...(baseLesson.whatToPrepare ?? []),
+                ...(baseLesson.steps ?? baseLesson.doNow ?? []),
+                ...(baseLesson.commonErrors ?? []),
+                ...(baseLesson.dontDo ?? []),
+                ...(baseLesson.ifYouHaveProblems ?? []),
+                ...(baseLesson.checklist ?? []),
+                ...(baseLesson.faqs ?? []).flatMap((f) => [f.q, f.a]),
+                ...(baseLesson.sources ?? []).flatMap((s) => [s.title, s.usedFor, s.url, s.lastCheckedAt]),
+                ...(baseLesson.officialLinksV2 ?? []).flatMap((o) => [o.useWhen, ...o.beforeOpening, o.warning ?? '', o.url ?? '']),
+            ]
+                .filter(Boolean)
+                .join('\n')
+
+            const enText = [
+                enLesson.title,
+                enLesson.summary,
+                enLesson.synthesis,
+                enLesson.whenToDo,
+                enLesson.whereToDo,
+                enLesson.estimatedCosts,
+                enLesson.timeToComplete,
+                ...(enLesson.prerequisites ?? []),
+                ...(enLesson.whatToPrepare ?? []),
+                ...(enLesson.steps ?? enLesson.doNow ?? []),
+                ...(enLesson.commonErrors ?? []),
+                ...(enLesson.dontDo ?? []),
+                ...(enLesson.ifYouHaveProblems ?? []),
+                ...(enLesson.checklist ?? []),
+                ...(enLesson.faqs ?? []).flatMap((f) => [f.q, f.a]),
+                ...baseLesson.sources.map((s, idx) => `${enLesson.sources[idx]?.title ?? ''} ${enLesson.sources[idx]?.usedFor ?? ''} ${s.url} ${s.lastCheckedAt}`),
+                ...(enLesson.officialLinksV2 ?? []).flatMap((o, idx) => [
+                    o.useWhen,
+                    ...o.beforeOpening,
+                    o.warning ?? '',
+                    baseLesson.officialLinksV2?.[idx]?.url ?? '',
+                ]),
+            ]
+                .filter(Boolean)
+                .join('\n')
+
+            const itTokens = extractFactTokens(itText)
+            const enTokens = extractFactTokens(enText)
+
+            if (itTokens.numbers !== enTokens.numbers) {
+                fail(`Numbers mismatch in ${moduleId}/${lessonId}: IT=[${itTokens.numbers}] vs EN=[${enTokens.numbers}]`)
+            }
+            if (itTokens.euroCount !== enTokens.euroCount) {
+                fail(`Euro currency symbol mismatch in ${moduleId}/${lessonId}: IT=${itTokens.euroCount} vs EN=${enTokens.euroCount}`)
+            }
+            if (itTokens.dates !== enTokens.dates) {
+                fail(`Date mismatch in ${moduleId}/${lessonId}: IT=[${itTokens.dates}] vs EN=[${enTokens.dates}]`)
+            }
+            if (itTokens.laws !== enTokens.laws) {
+                fail(`Law article mismatch in ${moduleId}/${lessonId}: IT=[${itTokens.laws}] vs EN=[${enTokens.laws}]`)
+            }
+            if (itTokens.phones !== enTokens.phones) {
+                fail(`Phone number mismatch in ${moduleId}/${lessonId}: IT=[${itTokens.phones}] vs EN=[${enTokens.phones}]`)
+            }
+            if (itTokens.urls !== enTokens.urls) {
+                fail(`URL mismatch in ${moduleId}/${lessonId}: IT=[${itTokens.urls}] vs EN=[${enTokens.urls}]`)
+            }
+            lessonsChecked++
+        }
+    }
+
+    for (const [slug, enTpl] of Object.entries(EN_TEMPLATES_MAP)) {
+        const baseTpl = CIVIC_TEMPLATES.find((t) => t.slug === slug)
+        if (!baseTpl) {
+            fail(`Translated EN template references missing IT template: ${slug}`)
+            continue
+        }
+        const tplChecks: [string, number, number][] = [
+            ['documents', baseTpl.documents.length, enTpl.documents.length],
+            ['steps', baseTpl.steps.length, enTpl.steps.length],
+            ['dontForget', baseTpl.dontForget.length, enTpl.dontForget.length],
+            ['sources', baseTpl.sources.length, enTpl.sources.length],
+        ]
+        for (const [field, itLen, enLen] of tplChecks) {
+            if (itLen !== enLen) {
+                fail(`Template parity mismatch in ${slug} (${field}): IT=${itLen}, EN=${enLen}`)
+            }
+        }
+        const itText = [baseTpl.title, baseTpl.summary, baseTpl.whenToUse, ...baseTpl.documents, ...baseTpl.steps, ...baseTpl.dontForget, ...baseTpl.sources.map((s) => `${s.url} ${s.lastCheckedAt}`)].join('\n')
+        const enText = [enTpl.title, enTpl.summary, enTpl.whenToUse, ...enTpl.documents, ...enTpl.steps, ...enTpl.dontForget, ...baseTpl.sources.map((s) => `${s.url} ${s.lastCheckedAt}`)].join('\n')
+        const itTokens = extractFactTokens(itText)
+        const enTokens = extractFactTokens(enText)
+        if (itTokens.numbers !== enTokens.numbers || itTokens.urls !== enTokens.urls || itTokens.dates !== enTokens.dates || itTokens.phones !== enTokens.phones) {
+            fail(`Fact parity mismatch in EN template ${slug}`)
+        }
+        templatesChecked++
+    }
+
+    console.log(`  ✅ Content parity verified: ${lessonsChecked} EN lessons, ${templatesChecked} EN templates`)
 }
 
 function countHeadings(htmlFilePath: string): { h2: number; h3: number } {
@@ -186,8 +391,12 @@ function main() {
         process.exit(1)
     }
 
-    // 1. Dictionary parity & placeholder check
+    // 1. Dictionary parity & placeholder check & 199 helpline check
     checkDictionaryParity(itDictionary, enDictionary)
+    if (/freephone/i.test(JSON.stringify(EN_TRUST_PAGES))) {
+        fail('EN trust pages must never describe 199 284 284 as freephone')
+    }
+    checkLessonAndTemplateParity()
 
     // 2. Baseline Italian URLs preservation
     if (!fs.existsSync(BASELINE_FILE)) {
@@ -277,7 +486,7 @@ function main() {
                 : rel.endsWith('/index.html')
                   ? `/${rel.slice(0, -'/index.html'.length)}/`
                   : `/${rel}`
-        if (canonical && canonical.startsWith(SITE_URL)) {
+        if (!isLegacyNumericLesson && !noIndex && canonical && canonical.startsWith(SITE_URL)) {
             urlPath = canonical.slice(SITE_URL.length) || '/'
         }
         pagesByUrl.set(urlPath, { file: rel, urlPath, isEn, noIndex, alternates })
@@ -335,6 +544,21 @@ function main() {
                 const visibleText = doc.body?.textContent ?? ''
                 if (/\bTODO\b|\bTBD\b|\[inserire|\bundefined\b/.test(visibleText)) {
                     fail(`Placeholder or undefined text found in visible content of out/${rel}`)
+                }
+                if (/\bfreephone\b/i.test(visibleText)) {
+                    fail(`Inaccurate "freephone" claim found on EN page out/${rel}`)
+                }
+                if (rel.startsWith('en/guides/') && !rel.endsWith('en/guides/index.html') && rel.split('/').length >= 4) {
+                    const hasHowToOrCourse = jsonLdNodes.some((node) => {
+                        const t = node.textContent ?? ''
+                        return (t.includes('"@type":"Course"') || t.includes('"@type":"HowTo"') || t.includes('"@type":"Article"')) && t.includes('"inLanguage":"en-GB"')
+                    })
+                    if (!hasHowToOrCourse) {
+                        fail(`Missing en-GB Course/Article/HowTo JSON-LD in out/${rel}`)
+                    }
+                    if (!visibleText.toLowerCase().includes('courtesy translation')) {
+                        fail(`Missing courtesy translation notice in out/${rel}`)
+                    }
                 }
             } finally {
                 dom.window.close()
