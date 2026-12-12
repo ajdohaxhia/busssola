@@ -155,7 +155,7 @@ export const MODULE_EN_SLUGS: Record<string, { slug: string; publishedEn: boolea
     'modulo-01b-primo-soccorso': { slug: 'digital-first-aid-cases', publishedEn: false },
     'modulo-02-account-security': { slug: 'account-security', publishedEn: false },
     'modulo-02b-account-security': { slug: 'privacy-and-security-checkup', publishedEn: false },
-    'modulo-03-truffe-phishing': { slug: 'scams-and-phishing', publishedEn: false },
+    'modulo-03-truffe-phishing': { slug: 'scams-and-phishing', publishedEn: true },
     'modulo-03b-truffe-phishing': { slug: 'specific-scam-cases', publishedEn: false },
     'modulo-04-sextortion-ricatti': { slug: 'sextortion-and-blackmail', publishedEn: false },
     'modulo-04b-sextortion-ricatti': { slug: 'sextortion-advanced-protocols', publishedEn: false },
@@ -663,6 +663,36 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
     'busta-paga/busta-paga-basi': {
         itPath: '/moduli/busta-paga/leggere-busta-paga/',
         enPath: '/en/guides/understanding-your-payslip/core-payslip-lines/',
+        publishedEn: true,
+    },
+    'modulo-03-truffe-phishing/phishing-basics': {
+        itPath: '/moduli/modulo-03-truffe-phishing/riconoscere-phishing-basi/',
+        enPath: '/en/guides/scams-and-phishing/how-to-spot-phishing/',
+        publishedEn: true,
+    },
+    'modulo-03-truffe-phishing/phishing-pagopa': {
+        itPath: '/moduli/modulo-03-truffe-phishing/phishing-pagopa-riconoscere-avvisi-falsi/',
+        enPath: '/en/guides/scams-and-phishing/how-to-spot-fake-pagopa-notices/',
+        publishedEn: true,
+    },
+    'modulo-03-truffe-phishing/falsi-rilevatori-truffe-ia': {
+        itPath: '/moduli/modulo-03-truffe-phishing/perche-non-fidarsi-falsi-rilevatori-truffe-ia/',
+        enPath: '/en/guides/scams-and-phishing/why-not-to-trust-fake-ai-scam-checkers/',
+        publishedEn: true,
+    },
+    'modulo-03-truffe-phishing/quishing-qr-code-truffe': {
+        itPath: '/moduli/modulo-03-truffe-phishing/quishing-qr-code-truffe-parcometri-multe/',
+        enPath: '/en/guides/scams-and-phishing/quishing-fake-qr-codes-parking-and-fines/',
+        publishedEn: true,
+    },
+    'modulo-03-truffe-phishing/malware-apk-falso-app-io-pec-truffa': {
+        itPath: '/moduli/modulo-03-truffe-phishing/difendersi-da-file-apk-falsa-app-io-e-false-pec-fiscali/',
+        enPath: '/en/guides/scams-and-phishing/fake-io-app-apk-and-fake-tax-pec-emails/',
+        publishedEn: true,
+    },
+    'modulo-03-truffe-phishing/phishing-cie-clickfix-infocamere': {
+        itPath: '/moduli/modulo-03-truffe-phishing/difendersi-da-finto-login-cie-clickfix-cloudflare-e-phishing-infocamere/',
+        enPath: '/en/guides/scams-and-phishing/fake-cie-login-clickfix-and-infocamere-phishing/',
         publishedEn: true,
     },
 }
