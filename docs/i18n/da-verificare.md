@@ -275,3 +275,180 @@ Questo file raccoglie le discrepanze riscontrate verificando le guide e i modell
 - **Modelli confermati in Fase 2A (`9` pubblicati con `spid` dal pilota)**:
   `spid`, `cie`, `passaporto`, `cambio-residenza`, `pagopa`, `pec`, `fse-scelta-medico`, `permesso-soggiorno`, `cittadinanza` (`it-wallet` e `denuncia-furto` restano `publishedEn: false`).
 - **Confronto confermato**: `/confronti/spid-cie-it-wallet/` → `/en/comparisons/spid-cie-it-wallet/` (`publishedEn: true`).
+
+
+---
+
+## Fase 2B — Casa, salute, lavoro (52 lezioni + 8 modelli collegati)
+
+### A. Discrepanze di gravità **Alta** (`publishedEn: false` finché l'italiano non viene aggiornato)
+
+#### 1. `modulo-13-casa-residenza` / `riscaldamento-zone-climatiche` (`accensione-riscaldamento-condominio-zone-climatiche`)
+- **URL IT**: `/moduli/modulo-13-casa-residenza/accensione-riscaldamento-condominio-zone-climatiche/`
+- **URL EN pianificato**: `/en/guides/housing-and-residence/condominium-heating-climate-zones/` (`publishedEn: false`)
+- **Frase italiana attuale**:
+  - `synthesis` e `commonErrors[0]`: `"In Zona D l’accensione è consentita dall’8 novembre al 7 aprile per massimo 11 ore al giorno a 19°C (+2°C di tolleranza)."`, `"Accendere o chiedere l’accensione del riscaldamento prima dell’8 novembre o per più di 11 ore al giorno in Zona D"`
+  - `officialLinksV2[0]` (`maseRiscaldamentoZonaD2026`) e `officialLinksV2[1]` (`eneaEfficienzaEnergetica`) + `sources[0]`.
+- **Cosa dice la fonte ufficiale**:
+  1. Le date `8 novembre – 7 aprile`, le `11 ore` e i `19°C` corrispondevano al decreto straordinario invernale **D.M. 383/2022** (stagione 2022–2023). La disciplina ordinaria del **D.P.R. 74/2013** prevede per la **Zona D** il periodo **1° novembre – 15 aprile** (12 ore/giorno, 20°C + 2°C). Inoltre, per la stagione termica **2026/2027**, Roma Capitale (Ordinanza sindacale n. 145 del 29 ottobre 2026) ha fissato l'accensione dal **15 novembre 2026 all'8 aprile 2027** (11 ore, 19°C + 2°C). Presentare `8 novembre – 7 aprile` come regola vigente espone gli utenti a indicazioni datate.
+  2. Sia `https://www.mase.gov.it/notizie/riscaldamento-al-via-la-stagione-termica-zona-d-e-le-altre-fasce-climatiche` sia `https://www.efficienzaenergetica.enea.it/informazioni-per/cittadini/guida-riscaldamento-invernale.html` restituiscono **HTTP 404 Not Found**.
+- **URL fonti ufficiali controllate**:
+  - https://www.mase.gov.it/notizie/riscaldamento-al-via-la-stagione-termica-zona-d-e-le-altre-fasce-climatiche (**HTTP 404**)
+  - https://www.efficienzaenergetica.enea.it/informazioni-per/cittadini/guida-riscaldamento-invernale.html (**HTTP 404**)
+  - Roma Capitale Ordinanza n. 145/2026 / D.P.R. 74/2013 (`comune.roma.it`)
+- **Data del controllo**: `2026-12-12`
+- **Gravità**: **Alta** (date/limiti del 2022–2023 presentati come vigenti nel 2026 + entrambe le fonti ufficiali e CTA in 404).
+
+---
+
+#### 2. `modulo-20-sanita-territoriale` / `invalidita-civile-orientamento` (`invalidita-civile-orientamento-sanitario`)
+- **URL IT**: `/moduli/modulo-20-sanita-territoriale/invalidita-civile-orientamento-sanitario/`
+- **URL EN pianificato**: `/en/guides/healthcare-and-ssn/civil-disability-overview/` (`publishedEn: false`)
+- **Frase italiana attuale**:
+  - `steps[1]` e `commonErrors[1]`: `"Presenta la domanda online sul sito INPS (o tramite patronato) entro 90 giorni dal rilascio del certificato"`, `"Far scadere i 90 giorni tra il certificato medico e l'invio della domanda INPS"`
+  - `steps[2]`: `"Attendi la convocazione della Commissione Medica Integrata (ASL-INPS)"`.
+- **Cosa dice la fonte ufficiale**:
+  - In attuazione del **D.Lgs. 62/2024** e del **Messaggio INPS n. 4115 del 9 dicembre 2026**, la riforma della valutazione di base della disabilità (già attiva in circa **60 province sperimentali** tra cui Roma, Milano, Torino, Bologna, Firenze, Napoli/Salerno, Genova, Palermo, Catania, Brescia, Trieste) entra in vigore **su tutto il territorio nazionale dal 1° gennaio 2027**: la doppia procedura sparisce (**basta il nuovo certificato medico introduttivo telematico**, senza più domanda amministrativa entro 90 giorni) e la valutazione fa capo esclusivamente all'INPS.
+  - Inoltre, nelle province non ancora sperimentali, i vecchi certificati introduttivi **non abbinati entro il 31 dicembre 2026 scadono definitivamente anche se i 90 giorni non sono trascorsi**.
+- **URL fonti ufficiali controllate**:
+  - https://www.inps.it/ (Messaggio INPS n. 4115 del 9 dicembre 2026, D.Lgs. 62/2024)
+- **Data del controllo**: `2026-12-12`
+- **Gravità**: **Alta** (procedura superata dal 1° gennaio 2027 e già disapplicata in ~60 province, con decadenza straordinaria al 31 dicembre 2026 — rischio concreto di perdita di diritti e domande respinte).
+
+---
+
+#### 3. `modulo-10-lavoro-disoccupazione` / `naspi-domanda` (`come-fare-domanda-naspi`) e modello collegato `naspi`
+- **URL IT**: `/moduli/modulo-10-lavoro-disoccupazione/come-fare-domanda-naspi/` e `/modelli/naspi/`
+- **URL EN pianificati**: `/en/guides/work-and-unemployment/how-to-apply-for-naspi/` e `/en/templates/naspi/` (`publishedEn: false`)
+- **Frase italiana attuale**:
+  - `prerequisites` e `steps` (lezione + kit): citano soltanto `"Perdita involontaria del lavoro"` e `"13 settimane di contributi negli ultimi 4 anni"`, senza menzionare il nuovo requisito introdotto dalla **Legge di Bilancio 2025 (L. 207/2024, art. 1, comma 171)**.
+- **Cosa dice la fonte ufficiale**:
+  - Secondo la **Circolare INPS n. 98 del 5 giugno 2025**, per le cessazioni involontarie dal 1° gennaio 2025 precedute nei **12 mesi precedenti** da dimissioni volontarie o risoluzione consensuale da un contratto a tempo indeterminato (salvo giusta causa, periodo protetto maternità/paternità o trasferimento >50 km), l'accesso alla NASpI richiede almeno **13 settimane di contribuzione maturate tra quelle dimissioni e il nuovo licenziamento/scadenza**.
+  - Inoltre l'invio di `did` e l'attivazione su piattaforma **SIISL** (`siisl.lavoro.gov.it`, Messaggio INPS n. 4011/2024) seguono oggi l'iscrizione d'ufficio e il Patto di Attivazione Digitale entro 15 giorni dall'inizio prestazione.
+- **URL fonti ufficiali controllate**:
+  - https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.50593.naspi-indennit-mensile-di-disoccupazione.html (HTTP 200)
+  - https://lavoro.gov.it/temi-e-priorita/ammortizzatori-sociali/focus-on/indennita-disoccupazione/naspi/pagine/naspi (HTTP 200)
+  - Circolare INPS n. 98/2025 (L. 207/2024)
+- **Data del controllo**: `2026-12-12`
+- **Gravità**: **Alta** (mancata segnalazione del requisito restrittivo delle 13 settimane successive a dimissioni volontarie nei 12 mesi precedenti — rischio di dimissioni e successiva perdita del diritto alla NASpI).
+
+---
+
+#### 4. `modulo-10-lavoro-disoccupazione` / `did-procedura-online` (`come-fare-did-online`) e modello collegato `did-cpi`
+- **URL IT**: `/moduli/modulo-10-lavoro-disoccupazione/come-fare-did-online/` e `/modelli/did-cpi/`
+- **URL EN pianificati**: `/en/guides/work-and-unemployment/online-availability-declaration-did/` e `/en/templates/did-cpi/` (`publishedEn: false`)
+- **Frase italiana attuale**:
+  - `did-procedura-online`: indirizza direttamente a `"https://myanpal.anpal.gov.it/"` (`steps[0]`, `officialLinksV2[0]`, `sources[0]` `anpal.gov.it/`).
+  - Modello `did-cpi`: `"Entro 15 giorni recati al CPI"`.
+- **Cosa dice la fonte ufficiale**:
+  - L'**ANPAL è stata soppressa dal 1° marzo 2024**: sia `https://myanpal.anpal.gov.it/` sia `https://www.anpal.gov.it/` restituiscono **HTTP 502 Bad Gateway**.
+  - Per i percettori di NASpI/DIS-COLL la DID e l'attivazione transitano ora dalla piattaforma **SIISL** (`https://siisl.lavoro.gov.it/`, HTTP 200) tramite il Patto di Attivazione Digitale (PAD) obbligatorio entro 15 giorni dall'inizio della fruizione, e i servizi ordinari sui portali regionali dei Centri per l'Impiego.
+- **URL fonti ufficiali controllate**:
+  - https://myanpal.anpal.gov.it/ (**HTTP 502**)
+  - https://www.anpal.gov.it/ (**HTTP 502**)
+  - https://siisl.lavoro.gov.it/ (**HTTP 200**)
+- **Data del controllo**: `2026-12-12`
+- **Gravità**: **Alta** (portale primario indicato nella guida irraggiungibile HTTP 502 e omissione dell'adempimento obbligatorio online su SIISL entro 15 giorni).
+
+---
+
+#### 5. `modulo-10-lavoro-disoccupazione` / `cpi-iscrizione-guida` (`come-iscriversi-centro-impiego`)
+- **URL IT**: `/moduli/modulo-10-lavoro-disoccupazione/come-iscriversi-centro-impiego/`
+- **URL EN pianificato**: `/en/guides/work-and-unemployment/registering-at-the-job-centre/` (`publishedEn: false`)
+- **Frase italiana attuale**:
+  - `officialLinksV2[0]`: punta a `https://www.anpal.gov.it/centri-per-l-impiego`.
+- **Cosa dice la fonte ufficiale**:
+  - `https://www.anpal.gov.it/centri-per-l-impiego` restituisce **HTTP 502 Bad Gateway** (ANPAL soppressa). Il pulsante d'azione ufficiale della guida porta l'utente a un errore di rete.
+- **Data del controllo**: `2026-12-12`
+- **Gravità**: **Alta** (CTA ufficiale primaria `officialLinksV2[0]` non funzionante in HTTP 502).
+
+---
+
+#### 6. `modulo-10-lavoro-disoccupazione` / `tfr-orientamento` (`tfr-trattamento-fine-rapporto-come-funziona`) e `modulo-12-lavoro-diritti` / `tfr-controllo-guida` (`come-controllare-tfr`)
+- **URL IT**: `/moduli/modulo-10-lavoro-disoccupazione/tfr-trattamento-fine-rapporto-come-funziona/` e `/moduli/modulo-12-lavoro-diritti/come-controllare-tfr/`
+- **URL EN pianificati**: `/en/guides/work-and-unemployment/severance-pay-tfr-basics/` e `/en/guides/workers-rights/how-to-check-your-tfr/` (`publishedEn: false`)
+- **Frase italiana attuale**:
+  - `tfr-orientamento`: `"Entro 6 mesi dall'assunzione"`, `"Lasciar scadere i 6 mesi dall'assunzione senza compilare il modulo TFR2 (silenzio-assenso al fondo previsto dal contratto)"`.
+  - `tfr-controllo-guida`: `officialLinksV2[0].url` (`https://www.inps.it/it/it/dettaglio-scheda.schede-servizi-e-strumenti.servizi.tfr-trattamento-di-fine-rapporto.html`).
+- **Cosa dice la fonte ufficiale**:
+  1. La **Legge di Bilancio 2026 (Legge n. 199/2025, art. 1, commi 204-205)** ha ridotto da **6 mesi a 60 giorni** il termine per la scelta esplicita sul conferimento del TFR per i nuovi assunti nel settore privato a decorrere dal **1° luglio 2026**, introducendo inoltre l'**adesione automatica** (con versamento sia del TFR sia dei contributi previsti dal CCNL). Indicare 6 mesi come regola universale induce il neoassunto a superare il nuovo termine dei 60 giorni.
+  2. In `tfr-controllo-guida`, il link ufficiale `officialLinksV2[0]` restituisce **HTTP 404 Not Found**.
+- **URL fonte controllata**: `https://www.inps.it/it/it/dettaglio-scheda.schede-servizi-e-strumenti.servizi.tfr-trattamento-di-fine-rapporto.html` (**HTTP 404**) + L. 199/2025 commi 204-205.
+- **Data del controllo**: `2026-12-12`
+- **Gravità**: **Alta** (nuovo termine legale di decadenza di 60 giorni dal 1° luglio 2026 non segnalato + link CTA INPS in 404).
+
+---
+
+#### 7. `modulo-10-lavoro-disoccupazione` / `malattia-certificato-telematico` e `modulo-12-lavoro-diritti` / `malattia-certificato-medico-guida`
+- **URL IT**: `/moduli/modulo-10-lavoro-disoccupazione/malattia-lavoro-certificato-medico-inps/` e `/moduli/modulo-12-lavoro-diritti/guida-malattia-lavoro/`
+- **URL EN pianificati**: `/en/guides/work-and-unemployment/sick-leave-and-electronic-certificate/` e `/en/guides/workers-rights/sick-leave-and-medical-certificate/` (`publishedEn: false`)
+- **Frase italiana attuale**:
+  - Entrambe usano `officialLinksV2[0]` = `inpsCertificatiMalattia` (`https://www.inps.it/it/it/dettaglio-scheda.schede-servizi-e-strumenti.servizi.certificati-di-malattia-telematici-consultazione-per-i-lavoratori.html`).
+  - `malattia-certificato-medico-guida` `commonErrors[1]`: cita `"(10-12 e 17-19 per i privati)"` (oggi unificate `10-12` e `17-19` anche per i dipendenti pubblici).
+- **Cosa dice la fonte ufficiale**:
+  - Il link `inpsCertificatiMalattia` (`officialSources.ts`) restituisce **HTTP 404 Not Found** in seguito alla migrazione del portale INPS: l'unico pulsante CTA di entrambe le guide è rotto.
+- **Data del controllo**: `2026-12-12`
+- **Gravità**: **Alta** (CTA ufficiale primaria di entrambe le guide in HTTP 404).
+
+---
+
+#### 8. `modulo-10-lavoro-disoccupazione` / `dis-coll-domanda` (`come-fare-domanda-dis-coll`)
+- **URL IT**: `/moduli/modulo-10-lavoro-disoccupazione/come-fare-domanda-dis-coll/`
+- **URL EN pianificato**: `/en/guides/work-and-unemployment/how-to-apply-for-dis-coll/` (`publishedEn: false`)
+- **Frase italiana attuale**:
+  - `summary` e `steps[0]`: `"Requisiti, termini e domanda sono sulla scheda INPS"`, `"Apri la scheda INPS della DIS-COLL"` (`inpsDisColl` sia in `officialLinksV2[0]` sia in `sources[0]`).
+- **Cosa dice la fonte ufficiale**:
+  - L'URL `inpsDisColl` (`https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.dis-coll-indennit-mensile-di-disoccupazione.html`) restituisce **HTTP 404 Not Found**! Poiché la lezione demanda esplicitamente requisiti, scadenza (68 giorni) e procedura a quella scheda, il link rotto blocca l'accesso all'informazione critica.
+- **Data del controllo**: `2026-12-12`
+- **Gravità**: **Alta** (scheda INPS primaria richiamata come unica fonte di requisiti e scadenza in HTTP 404).
+
+---
+
+#### 9. `modulo-12-lavoro-diritti` / `scelta-caf-patronato-sindacato` e `stage-tirocinio-diritti-guida`
+- **URL IT**: `/moduli/modulo-12-lavoro-diritti/come-capire-serve-caf-patronato-sindacato/` e `/moduli/modulo-12-lavoro-diritti/diritti-stage-tirocinio/`
+- **URL EN pianificati**: `/en/guides/workers-rights/caf-patronato-or-trade-union/` e `/en/guides/workers-rights/internship-minimum-rights/` (`publishedEn: false`)
+- **Frase italiana attuale**:
+  - Rispettivamente `officialLinksV2[0]` = `inpsElencoPatronati` (`.../elenco-dei-patronati.html`) e `lavoroTirocini` (`.../politiche-attive-del-lavoro/Pagine/Tirocini.aspx`).
+- **Cosa dice la fonte ufficiale**:
+  - Entrambi i link CTA primari restituiscono **HTTP 404 Not Found** sui portali INPS e Ministero del Lavoro.
+- **Data del controllo**: `2026-12-12`
+- **Gravità**: **Alta** (unico link ufficiale CTA in HTTP 404 in entrambe le guide).
+
+---
+
+#### 10. Modelli `cedolare-secca` e `patente-crediti-cantieri`
+- **URL IT**: `/modelli/cedolare-secca/` e `/modelli/patente-crediti-cantieri/`
+- **URL EN pianificati**: `/en/templates/cedolare-secca-flat-tax/` e `/en/templates/construction-site-credit-licence/` (`publishedEn: false`)
+- **Frase italiana attuale**:
+  - `cedolare-secca`: sia `officialLinks[0]` (`cedolareSeccaAde`) sia `sources[0]` puntano a `.../infogen-cedolare-secca-affitti-agevolazioni`.
+  - `patente-crediti-cantieri`: `officialLinks[0]` (`inlPatenteCrediti`) e `sources[0]` puntano a `https://www.ispettorato.gov.it/focus-patente-a-crediti/`.
+- **Cosa dice la fonte ufficiale**:
+  - Entrambi gli URL informativi dedicati restituiscono **HTTP 404 Not Found** (`servizi.ispettorato.gov.it/` per il rilascio patente è invece HTTP 200).
+- **Data del controllo**: `2026-12-12`
+- **Gravità**: **Alta** (schede ufficiali primarie e pulsante informativo in HTTP 404).
+
+---
+
+### B. Note informative non bloccanti su lezioni e modelli Fase 2B pubblicati in inglese (`publishedEn: true`, gravità Media / Bassa)
+
+1. **`modulo-13` / `contratto-affitto-controllo`, `registrazione-locazione`, `voltura-luce-gas`, `bonus-sociali-energia`, `residenza-senza-dimora` (Media)**: i vecchi campi `officialLinks[0]` (non resi in pagina; tutte le `sources` visibili sono invece **HTTP 200**) puntano a URL archiviati 404 su `agenziaentrate.gov.it`, `arera.it/it/consumatori/` e `interno.gov.it`. Tutte le regole e tempistiche (`4+4`, `3+2`, `30 giorni`, RLI Web, POD/PDR, via fittizia, bonus automatici ISEE) sono confermate. Nel riquadro *"For newcomers to Italy"* di `bonus-sociali-energia` aggiunte le soglie ISEE 2026 ARERA (9.796 € ordinario / 20.000 € con almeno 4 figli a carico).
+2. **`modulo-13` / `subentro-utenze` (Media)**: `steps[1]` cita `"mercato libero o tutelato"`; dal 2024 il mercato tutelato gas (gennaio) e luce (luglio) è cessato per i clienti domestici ordinari, restando riservato ai soli **clienti vulnerabili** (mentre per l'energia elettrica esiste il Servizio a Tutele Graduali transitorio). Precisato nel riquadro contestuale EN citando ARERA senza modificare l'italiano (`officialLinks[0]` `arera.it/it/consumatori/subentro.htm` 404; `sources[0]` 200).
+3. **`modulo-13` / `orientamento-sfratto` (Bassa)**: il *Fondo morosità incolpevole* (D.L. 102/2013) è stato rifinanziato con la Legge di Bilancio 2025 (10 M€ 2025 e 20 M€ 2026) ma la disponibilità effettiva dipende dai bandi regionali/comunali e dalle rimodulazioni 2026; precisato al lettore straniero.
+4. **`modulo-13` / `bonus-affitto-comunali` (Bassa)**: `comuni-italiani.it/` risponde HTTP 428 ai client automatici (protezione bot); `mit.gov.it/` è HTTP 200. Contenuto confermato.
+5. **`modulo-13` / `isee-documenti-necessari` (Bassa)**: procedura e regola dei due anni prima confermate (`servizi2.inps.it` HTTP 200). Segnalata nel riquadro contestuale EN l'esclusione fino a 50.000 € di BTP/buoni postali/libretti introdotta dal 2025.
+6. **`modulo-13` / `imu-e-visura-dopo-trasloco` (Confermato)**: dismissione definitiva di Voltura 2.0 il `12 gennaio 2026` e passaggio a **Voltura catastale Web** confermati dal Provvedimento Agenzia delle Entrate del 27 marzo 2025; tutti i link **HTTP 200**.
+7. **`modulo-10` / `dimissioni-telematiche-guida` e modello `dimissioni-telematiche` (Media)**: la guida italiana è confermata (`servizi.lavoro.gov.it/` HTTP 200); utile integrare in futura revisione IT la nuova disciplina delle **dimissioni per fatti concludenti** introdotta dall'art. 19 Legge 203/2024 (oltre 15 giorni di assenza ingiustificata o termine del CCNL). Precisato in `"For newcomers to Italy"`.
+8. **`modulo-10` / `patto-servizio-personalizzato` (Bassa)**: obblighi di presentazione, sospensione/decadenza sanzionatoria e integrazione con piattaforma SIISL confermati (`inps.it/` HTTP 200).
+9. **`modulo-12` / `documenti-colloquio-preparazione` (Media)**: `officialLinksV2[0]` (`europa.eu/europass/it`) è **HTTP 200**, ma `sources[0].url` (`anpal.gov.it/`) restituisce **HTTP 502** (ente soppresso nel 2024). Procedura di preparazione al colloquio confermata.
+10. **Modello `volture-utenze` (Media)**: titolo `"Kit volture luce, gas, acqua"` ma `officialLinks[0]`/`sources[0]` rinviano a `areraBonusCome` (HTTP 200), che riguarda i bonus sociali automatici più che la procedura di voltura. Passi e documenti (POD/PDR, autolettura) confermati.
+
+---
+
+### C. Riepilogo copertura EN Fase 2B
+
+- **`modulo-13-casa-residenza`**: **13 / 14** lezioni pubblicate in EN (`riscaldamento-zone-climatiche` esclusa per gravità Alta).
+- **`modulo-20-sanita-territoriale`**: **12 / 13** lezioni pubblicate in EN (`invalidita-civile-orientamento` esclusa per gravità Alta; tutte e 12 le pubblicate con fonti **HTTP 200** confermate).
+- **`modulo-10-lavoro-disoccupazione`**: **10 / 16** lezioni pubblicate in EN (`naspi-domanda`, `did-procedura-online`, `cpi-iscrizione-guida`, `tfr-orientamento`, `malattia-certificato-telematico`, `dis-coll-domanda` escluse per gravità Alta).
+- **`modulo-12-lavoro-diritti`**: **4 / 8** lezioni pubblicate in EN (`tfr-controllo-guida`, `scelta-caf-patronato-sindacato`, `malattia-certificato-medico-guida`, `stage-tirocinio-diritti-guida` escluse per gravità Alta).
+- **`busta-paga`**: **1 / 1** lezione pubblicata in EN (`busta-paga-basi`).
+- **Modelli collegati Fase 2B**: **4 / 8** pubblicati in EN (`contratto-affitto`, `volture-utenze`, `naspi-com`, `dimissioni-telematiche`; esclusi `naspi`, `did-cpi`, `cedolare-secca`, `patente-crediti-cantieri`; `cambio-residenza` e `fse-scelta-medico` già pubblicati in Fase 2A).

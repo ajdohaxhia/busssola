@@ -464,6 +464,16 @@ export default function LessonReaderClient({
                     <Card className="p-8 border border-border bg-surface text-secondary/70 text-[10px] font-bold uppercase tracking-widest text-center space-y-2">
                         {isEn ? (
                             <>
+                                {currentLesson.category === 'sanita' && (
+                                    <p>
+                                        Purely educational and informational content. It does not constitute a medical diagnosis or psychotherapeutic treatment. In the event of acute psychological distress or emergencies, contact 112, Telefono Amico (02 2327 2327) or the national helpline 199 284 284.
+                                    </p>
+                                )}
+                                {currentLesson.category === 'soldi' && (
+                                    <p>
+                                        Busssola’s content is formulated for educational and informational purposes and does not in any way constitute personalised financial advice pursuant to Italy’s Consolidated Law on Finance (TUF). Before making investment decisions, assess your risk profile or consult an independent adviser registered with OCF.
+                                    </p>
+                                )}
                                 <p>
                                     Busssola is an independent civic guide and does not replace official Italian Public Administration counters or professional legal assistance. This is a courtesy translation; the official Italian sources prevail.
                                 </p>
