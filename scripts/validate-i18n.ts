@@ -203,8 +203,10 @@ function extractFactTokens(text: string) {
         ),
     ].map((m) => m[0].replace(/\s+/g, ' ').toLowerCase())
 
-    // Estrai numeri e importi (escludendo URL)
-    const numbers = [...strippedUrls.matchAll(/\b\d+(?:[.,]\d+)*\b/g)].map((m) => normalizeNumericToken(m[0]))
+    // Estrai numeri e importi (escludendo URL, gestendo suffissi IT come "45gg")
+    const numbers = [...strippedUrls.matchAll(/\b\d+(?:[.,]\d+)*(?=(?:gg|min|h)?\b)/g)].map((m) =>
+        normalizeNumericToken(m[0]),
+    )
     const euroCount = (strippedUrls.match(/€|\beur\b/gi) ?? []).length
 
     return {

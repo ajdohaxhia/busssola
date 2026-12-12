@@ -169,7 +169,7 @@ export const MODULE_EN_SLUGS: Record<string, { slug: string; publishedEn: boolea
     'modulo-08b-scuola-famiglia': { slug: 'school-and-family-deep-dive', publishedEn: false },
     'modulo-09-documenti-identita': { slug: 'identity-documents', publishedEn: true },
     'modulo-10-lavoro-disoccupazione': { slug: 'work-and-unemployment', publishedEn: false },
-    'modulo-11-documenti-identita-avanzata': { slug: 'identity-documents-advanced', publishedEn: false },
+    'modulo-11-documenti-identita-avanzata': { slug: 'identity-documents-advanced', publishedEn: true },
     'modulo-12-lavoro-diritti': { slug: 'workers-rights', publishedEn: false },
     'modulo-13-casa-residenza': { slug: 'housing-and-residence', publishedEn: false },
     'modulo-14-soldi-banche-truffe': { slug: 'money-banking-and-scams', publishedEn: false },
@@ -279,6 +279,76 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
         itPath: '/moduli/cambio-residenza/come-fare-cambio-residenza/',
         enPath: '/en/guides/change-of-residence/how-to-change-residence/',
         publishedEn: true,
+    },
+    'modulo-11-documenti-identita-avanzata/passaporto-richiesta': {
+        itPath: '/moduli/modulo-11-documenti-identita-avanzata/richiesta-rinnovo-passaporto/',
+        enPath: '/en/guides/identity-documents-advanced/request-renew-passport/',
+        publishedEn: false,
+    },
+    'modulo-11-documenti-identita-avanzata/cambio-residenza-online': {
+        itPath: '/moduli/modulo-11-documenti-identita-avanzata/cambio-residenza-online-avanzata/',
+        enPath: '/en/guides/identity-documents-advanced/online-change-of-residence/',
+        publishedEn: true,
+    },
+    'modulo-11-documenti-identita-avanzata/certificati-anagrafici-online': {
+        itPath: '/moduli/modulo-11-documenti-identita-avanzata/certificati-anagrafici-online-gratuiti/',
+        enPath: '/en/guides/identity-documents-advanced/online-registry-certificates/',
+        publishedEn: true,
+    },
+    'modulo-11-documenti-identita-avanzata/codice-fiscale-richiesta': {
+        itPath: '/moduli/modulo-11-documenti-identita-avanzata/richiesta-duplicato-codice-fiscale/',
+        enPath: '/en/guides/identity-documents-advanced/tax-code-request-duplicate/',
+        publishedEn: true,
+    },
+    'modulo-11-documenti-identita-avanzata/tessera-sanitaria-europea': {
+        itPath: '/moduli/modulo-11-documenti-identita-avanzata/tessera-sanitaria-europea-team/',
+        enPath: '/en/guides/identity-documents-advanced/european-health-insurance-card/',
+        publishedEn: true,
+    },
+    'modulo-11-documenti-identita-avanzata/cie-pin-puk-smarriti': {
+        itPath: '/moduli/modulo-11-documenti-identita-avanzata/recupero-pin-puk-cie-smarriti/',
+        enPath: '/en/guides/identity-documents-advanced/lost-cie-pin-puk/',
+        publishedEn: false,
+    },
+    'modulo-11-documenti-identita-avanzata/spid-recupero-credenziali': {
+        itPath: '/moduli/modulo-11-documenti-identita-avanzata/recupero-credenziali-spid/',
+        enPath: '/en/guides/identity-documents-advanced/recover-spid-credentials/',
+        publishedEn: true,
+    },
+    'modulo-11-documenti-identita-avanzata/pec-guida-pratica': {
+        itPath: '/moduli/modulo-11-documenti-identita-avanzata/pec-posta-elettronica-certificata-quando-serve/',
+        enPath: '/en/guides/identity-documents-advanced/pec-certified-email-guide/',
+        publishedEn: true,
+    },
+    'modulo-11-documenti-identita-avanzata/firma-digitale-guida': {
+        itPath: '/moduli/modulo-11-documenti-identita-avanzata/firma-digitale-cos-e-quando-usarla/',
+        enPath: '/en/guides/identity-documents-advanced/qualified-digital-signature-guide/',
+        publishedEn: true,
+    },
+    'modulo-11-documenti-identita-avanzata/passaporto-minori': {
+        itPath: '/moduli/modulo-11-documenti-identita-avanzata/passaporto-per-minori-come-richiederlo/',
+        enPath: '/en/guides/identity-documents-advanced/passports-for-minors/',
+        publishedEn: false,
+    },
+    'modulo-11-documenti-identita-avanzata/documento-smarrito-rubato': {
+        itPath: '/moduli/modulo-11-documenti-identita-avanzata/cosa-fare-documento-identita-smarrito-rubato/',
+        enPath: '/en/guides/identity-documents-advanced/lost-or-stolen-id-document/',
+        publishedEn: true,
+    },
+    'modulo-11-documenti-identita-avanzata/codice-fiscale-stranieri': {
+        itPath: '/moduli/modulo-11-documenti-identita-avanzata/richiesta-codice-fiscale-per-stranieri/',
+        enPath: '/en/guides/identity-documents-advanced/tax-code-for-foreign-citizens/',
+        publishedEn: true,
+    },
+    'modulo-11-documenti-identita-avanzata/spid-scelta-provider': {
+        itPath: '/moduli/modulo-11-documenti-identita-avanzata/come-scegliere-provider-spid/',
+        enPath: '/en/guides/identity-documents-advanced/choosing-a-spid-provider/',
+        publishedEn: false,
+    },
+    'modulo-11-documenti-identita-avanzata/it-wallet-documenti-digitali-app-io': {
+        itPath: '/moduli/modulo-11-documenti-identita-avanzata/it-wallet-documenti-digitali-app-io/',
+        enPath: '/en/guides/identity-documents-advanced/it-wallet-digital-documents-app-io/',
+        publishedEn: false,
     },
 }
 export const TEMPLATE_ROUTES: Record<string, DynamicSlugMapping> = {
