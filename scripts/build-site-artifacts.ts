@@ -528,7 +528,7 @@ function buildEnglishFeed() {
         '  <channel>',
         '    <title>Busssola — Verified Italian civic updates (English)</title>',
         `    <link>${channelLink}</link>`,
-        '    <description>English updates on Italian public procedures, deadlines, benefits and digital safety. Full news archive translation arrives in Phase 5.</description>',
+        '    <description>English updates on Italian public procedures, deadlines, benefits and digital safety.</description>',
         '    <language>en-GB</language>',
         `    <lastBuildDate>${toRfc822(lastBuild)}</lastBuildDate>`,
         `    <atom:link href="${SITE_URL}/en/feed.xml" rel="self" type="application/rss+xml" />`,

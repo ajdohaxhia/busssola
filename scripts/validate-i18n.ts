@@ -8,13 +8,14 @@
  *    (`data-it-only="true"` + `hreflang="it"`, salvo il selettore lingua `data-language-switch`).
  * 6. Ogni `hreflang` (`it`, `en`, `x-default`) nell'HTML e nella sitemap è reciproco e punta a pagine esistenti non-noindex.
  * 7. Nessuna chiave mancante tra dizionari IT/EN e nessun testo segnaposto nelle pagine EN pubblicate.
+ * 8. Nessun titolo `<title>` duplicato col brand su `/en/` e parità di sezioni (`h2`/`h3`) tra IT e EN (salvo differenze intenzionali documentate).
  */
 import fs from 'node:fs'
 import path from 'node:path'
 import { JSDOM } from 'jsdom'
 import { itDictionary } from '../src/i18n/dictionaries/it'
 import { enDictionary } from '../src/i18n/dictionaries/en'
-import { getPublishedEnStaticRoutes } from '../src/i18n/routes'
+import { getAllRoutePairs, getPublishedEnStaticRoutes } from '../src/i18n/routes'
 import { SITE_URL } from '../src/lib/seo-core'
 
 const OUT_DIR = path.join(process.cwd(), 'out')
@@ -122,6 +123,51 @@ function isStaticAssetPath(cleanPath: string): boolean {
         cleanPath.startsWith('/film/') ||
         /\.(png|jpg|jpeg|webp|svg|ico|xml|json|txt|pdf)$/i.test(cleanPath)
     )
+}
+
+interface IntentionalHeadingDiff {
+    h2Delta: number
+    h3Delta: number
+    reason: string
+}
+
+/**
+ * Differenze intenzionali ed esplicite nel numero di heading (`en - it`) per le pagine tradotte.
+ * Ogni altra differenza tra `h2` o `h3` tra versione italiana e versione inglese fa fallire la validazione.
+ */
+const INTENTIONAL_HEADING_DIFFS: Record<string, IntentionalHeadingDiff> = {
+    '/en/': {
+        h2Delta: 1,
+        h3Delta: 0,
+        reason: 'Includes one extra "Available in English right now" index box at the top while interior sections are translated in stages.',
+    },
+    '/en/terms/': {
+        h2Delta: 2,
+        h3Delta: 0,
+        reason: 'Includes two separated sections after the translated Italian text: "Official sources prevail" and "Mandatory domain disclaimers" required by AGENTS.md.',
+    },
+    '/en/editorial-method/': {
+        h2Delta: 1,
+        h3Delta: 0,
+        reason: 'Includes one separated "Note on English translations" section at the bottom.',
+    },
+}
+
+function countHeadings(htmlFilePath: string): { h2: number; h3: number } {
+    const html = fs.readFileSync(htmlFilePath, 'utf8')
+    const dom = new JSDOM(html)
+    try {
+        const doc = dom.window.document
+        for (const el of Array.from(doc.body?.querySelectorAll('script, style, template') ?? [])) {
+            el.remove()
+        }
+        return {
+            h2: doc.body?.querySelectorAll('h2').length ?? 0,
+            h3: doc.body?.querySelectorAll('h3').length ?? 0,
+        }
+    } finally {
+        dom.window.close()
+    }
 }
 
 interface PageMeta {
@@ -268,6 +314,12 @@ function main() {
             const dom = new JSDOM(html)
             try {
                 const doc = dom.window.document
+                const pageTitle = doc.title.trim()
+                if (!pageTitle) {
+                    fail(`Missing <title> in out/${rel}`)
+                } else if ((pageTitle.match(/busssola/gi) ?? []).length > 1) {
+                    fail(`Duplicate brand name in <title> of out/${rel}: "${pageTitle}"`)
+                }
                 const jsonLdNodes = Array.from(doc.querySelectorAll('script[type="application/ld+json"]'))
                 const hasEnWebsite = jsonLdNodes.some((node) => {
                     const text = node.textContent ?? ''
@@ -359,7 +411,37 @@ function main() {
         console.log(`  ✅ Sitemap verified (${urlBlocks.length} URLs)`)
     }
 
-    console.log(`  ✅ Checked ${htmlFiles.length} HTML files, ${hreflangPairsChecked} bilingual hreflang pages`)
+    // 7. Heading count parity across all published IT <-> EN route pairs
+    const publishedPairs = getAllRoutePairs().filter((p) => p.publishedEn)
+    let headingPairsChecked = 0
+    for (const pair of publishedPairs) {
+        const itFile = resolveOutFile(pair.it)
+        const enFile = resolveOutFile(pair.en)
+        if (!itFile || !enFile) {
+            fail(`Cannot compare headings for ${pair.it} <-> ${pair.en}: missing rendered HTML`)
+            continue
+        }
+        const itCounts = countHeadings(itFile)
+        const enCounts = countHeadings(enFile)
+        const actualH2Delta = enCounts.h2 - itCounts.h2
+        const actualH3Delta = enCounts.h3 - itCounts.h3
+        const allowed = INTENTIONAL_HEADING_DIFFS[pair.en] ?? { h2Delta: 0, h3Delta: 0, reason: '' }
+
+        if (actualH2Delta !== allowed.h2Delta || actualH3Delta !== allowed.h3Delta) {
+            fail(
+                `Heading count mismatch for ${pair.it} <-> ${pair.en}: IT(h2=${itCounts.h2}, h3=${itCounts.h3}) vs EN(h2=${enCounts.h2}, h3=${enCounts.h3}); expected delta (h2=${allowed.h2Delta}, h3=${allowed.h3Delta})`,
+            )
+        } else if (allowed.h2Delta !== 0 || allowed.h3Delta !== 0) {
+            console.log(
+                `  ℹ️ Intentional heading diff ${pair.it} <-> ${pair.en} (h2=${actualH2Delta >= 0 ? `+${actualH2Delta}` : actualH2Delta}, h3=${actualH3Delta >= 0 ? `+${actualH3Delta}` : actualH3Delta}): ${allowed.reason}`,
+            )
+        }
+        headingPairsChecked++
+    }
+
+    console.log(
+        `  ✅ Checked ${htmlFiles.length} HTML files, ${hreflangPairsChecked} bilingual hreflang pages, ${headingPairsChecked} heading-parity pairs`,
+    )
 
     if (errors.length > 0) {
         console.error(`\n🚨 i18n VALIDATION FAILED: ${errors.length} errors found.`)

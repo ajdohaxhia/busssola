@@ -33,7 +33,9 @@ async function main() {
         { path: './out/faq/index.html', expect: ['Busssola è davvero gratuita?'] },
         { path: './out/en/index.html', expect: ['From uncertainty to official procedure', 'Available in English right now'] },
         { path: './out/en/sos/index.html', expect: ['Call 112', 'SOS Centre'] },
-        { path: './out/en/about/index.html', expect: ['Simplify, never replace'] },
+        { path: './out/en/about/index.html', expect: ['Simplify, not replace'] },
+        { path: './out/en/terms/index.html', expect: ['2. Limitation of Liability', 'Mandatory domain disclaimers'] },
+        { path: './out/en/editorial-method/index.html', expect: ['Updates', 'Note on English translations'] },
     ];
 
     let failed = false;

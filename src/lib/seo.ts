@@ -204,9 +204,13 @@ export function buildSeoMetadata({
             ? `${SITE_NAME}: free civic guides to Italian documents, rights and digital safety, created by ${CREATOR_NAME}`
             : `${SITE_NAME}: guide civiche gratuite per procedure italiane, create da ${CREATOR_NAME}`
     const languages = noIndex ? undefined : getAlternateLanguagesForPath(path)
+    const resolvedTitle =
+        activeLocale === 'en' && title.toLowerCase().includes(SITE_NAME.toLowerCase())
+            ? { absolute: title }
+            : title
 
     return {
-        title,
+        title: resolvedTitle,
         description: resolvedDescription,
         applicationName: SITE_NAME,
         authors: [{ name: CREATOR_NAME, url: CREATOR_URL }],

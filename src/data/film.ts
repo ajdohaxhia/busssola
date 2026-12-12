@@ -56,7 +56,7 @@ export function filmStructuredData(siteUrl: string, creatorId: string, locale: L
         '@id': `${siteUrl}${isEn ? '/en' : ''}/#film-il-posto-vuoto`,
         name: f.video.name,
         description: isEn
-            ? `${f.title}, a non-profit short film by Adelajdo Haxhiaj on femicide and violence against women (${f.runtimeLabelEn}), free to watch (in Italian). ${f.summaryEn}`
+            ? `${f.title}, a non-profit short film by Adelajdo Haxhiaj on femicide and violence against women (${f.runtimeLabelEn}), free to watch (the film is in Italian). ${f.summaryEn}`
             : `${f.title}, cortometraggio no profit di Adelajdo Haxhiaj sul femminicidio e sulla violenza contro le donne (durata ${f.runtimeLabel}), da guardare gratis. ${f.summary}`,
         thumbnailUrl: [`${siteUrl}${f.poster.src}`, `https://i.ytimg.com/vi/${f.video.youtubeId}/maxresdefault.jpg`],
         uploadDate: f.video.uploadDate,

@@ -199,7 +199,7 @@ export const SOS_CASES_EN: SosCase[] = [
         title: 'Sextortion and image-based blackmail',
         summary: 'Someone threatens to leak intimate photos or videos unless you pay. Never pay. If there is a physical threat, call 112.',
         first10Min: [
-            'If they threaten physical violence or know where you live: call 112.',
+            'If they threaten physical violence or know where you are: call 112.',
             'Stop all communication immediately. Do not pay.',
             'Screenshot chats, profile details and payment demands.',
         ],
