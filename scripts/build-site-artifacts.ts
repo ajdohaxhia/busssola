@@ -21,7 +21,7 @@ import { CIVIC_NEWS } from '../src/data/news'
 import { LEARNING_PATHS } from '../src/data/paths'
 import { SOS_CASES_EN } from '../src/data/en/sos-cases'
 import { EN_TRUST_PAGES } from '../src/data/en/pages/trust'
-import { EN_COMPARISONS_HUB, EN_SPID_CIE_WALLET } from '../src/data/en/pages/comparisons'
+import { EN_COMPARISONS_HUB, EN_SCAMS_COMPARISON, EN_SPID_CIE_WALLET } from '../src/data/en/pages/comparisons'
 import { getEnglishModuleTranslation } from '../src/data/en/modules'
 import { getEnglishTemplateTranslation } from '../src/data/en/templates'
 import { CATEGORY_LABELS } from '../src/lib/categories'
@@ -414,7 +414,7 @@ function buildEnglishSearchItems(): SearchItem[] {
             url: STATIC_ROUTES.comparisons.en,
             type: 'sezione',
             category: 'Comparisons',
-            keywords: 'comparisons decision tables spid vs cie vs it-wallet',
+            keywords: 'comparisons decision tables spid vs cie vs it-wallet scams phishing smishing vishing quishing',
         },
         {
             title: EN_SPID_CIE_WALLET.title,
@@ -424,6 +424,15 @@ function buildEnglishSearchItems(): SearchItem[] {
             category: 'Comparisons',
             meta: 'AgID / CIE / App IO',
             keywords: 'spid vs cie vs it-wallet comparison costs security levels nfc cieid carta identita id card digital identity identita digitale',
+        },
+        {
+            title: EN_SCAMS_COMPARISON.title,
+            summary: truncate(EN_SCAMS_COMPARISON.seoDescription),
+            url: STATIC_ROUTES.comparisonScams.en,
+            type: 'guida',
+            category: 'Comparisons',
+            meta: 'Polizia Postale / CERT-AgID',
+            keywords: 'scams phishing smishing vishing quishing clickfix mirax cie infocamere pec truffe come riconoscerle spoofing',
         },
         {
             title: 'SOS Centre: 112, 1522 & digital emergency protocols',
@@ -481,6 +490,22 @@ function buildEnglishSearchItems(): SearchItem[] {
             type: 'sezione',
             category: 'Support',
             keywords: 'accessibility wcag 2.2 aa dark mode keyboard navigation',
+        },
+        {
+            title: EN_TRUST_PAGES.help.title,
+            summary: truncate(EN_TRUST_PAGES.help.subtitle),
+            url: STATIC_ROUTES.help.en,
+            type: 'sezione',
+            category: 'Support',
+            keywords: 'help centre support faq aiuto centro aiuto local storage offline schools sos',
+        },
+        {
+            title: EN_TRUST_PAGES.transparency.title,
+            summary: truncate(EN_TRUST_PAGES.transparency.subtitle),
+            url: STATIC_ROUTES.transparency.en,
+            type: 'sezione',
+            category: 'Project',
+            keywords: 'transparency trasparenza independent funding no ads vendor lock-in open source',
         },
     ]
 
@@ -634,6 +659,41 @@ function buildEnglishSearchItems(): SearchItem[] {
                               'employment contract',
                               'contratto di lavoro',
                               'somma non imponibile',
+                          ]
+                        : []),
+                    ...(moduleId === 'modulo-03-truffe-phishing' ||
+                    moduleId === 'modulo-03b-truffe-phishing' ||
+                    moduleId === 'phishing-bancario' ||
+                    moduleId === 'modulo-14-soldi-banche-truffe'
+                        ? [
+                              'phishing',
+                              'smishing',
+                              'vishing',
+                              'quishing',
+                              'truffa',
+                              'truffe',
+                              'scam',
+                              'scams',
+                              'fake courier',
+                              'finto corriere',
+                              'bonifico truffa',
+                              'recall',
+                              'richiamo bonifico',
+                              'finta chiamata banca',
+                              'spoofing',
+                              'paypal',
+                              'marketplace',
+                              'vinted',
+                              'ebay',
+                              'subito',
+                              'consob',
+                              'trading',
+                              'polizia postale',
+                              'cert-agid',
+                              'certfin',
+                              'clickfix',
+                              'mirax',
+                              'apk',
                           ]
                         : []),
                 ]

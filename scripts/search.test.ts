@@ -275,3 +275,83 @@ test('la ricerca inglese Fase 2B trova casa, sanita, busta paga, dimissioni e na
         '/en/templates/online-resignation/',
     )
 })
+
+test('la ricerca inglese Fase 2C trova truffe, phishing, vishing, bonifico, paypal e aiuto', () => {
+    const fase2cItems = (
+        [
+            {
+                title: 'How to React to a Scam Bank Transfer (First 10 min)',
+                summary: 'Revoke or start a SEPA recall and call your bank’s fraud service.',
+                url: '/en/guides/money-banking-and-scams/react-to-a-scam-bank-transfer/',
+                type: 'lezione',
+                category: 'Money, Banking and Scams',
+                keywords: 'bonifico truffa recall richiamo bonifico cro trn polizia postale',
+            },
+            {
+                title: 'Fake Courier: SMS Texts and Held Parcels',
+                summary: 'Spot smishing parcel texts claiming 1.99€ customs or delivery charges.',
+                url: '/en/guides/specific-scam-cases/fake-courier-held-parcel-smishing/',
+                type: 'lezione',
+                category: 'Specific Scam Cases',
+                keywords: 'finto corriere smishing pacco poste sda dhl truffa',
+            },
+            {
+                title: 'How to Dispute a PayPal Payment',
+                summary: 'Open a Resolution Centre dispute within 180 days and escalate to a claim.',
+                url: '/en/guides/money-banking-and-scams/dispute-a-paypal-payment/',
+                type: 'lezione',
+                category: 'Money, Banking and Scams',
+                keywords: 'contestare pagamento paypal beni e servizi buyer protection',
+            },
+            {
+                title: 'How to Tell If a Call From Your Bank Is Fake',
+                summary: 'Recognise vishing calls using caller-ID spoofing.',
+                url: '/en/guides/money-banking-and-scams/spot-a-fake-bank-call/',
+                type: 'lezione',
+                category: 'Money, Banking and Scams',
+                keywords: 'vishing finta chiamata banca spoofing otp certfin',
+            },
+            {
+                title: 'Quishing: Spotting Fake QR Codes on Parking Meters and Fines',
+                summary: 'Detect tampered QR stickers on street parking meters and chargers.',
+                url: '/en/guides/scams-and-phishing/quishing-fake-qr-codes-parking-and-fines/',
+                type: 'lezione',
+                category: 'Scams and Phishing',
+                keywords: 'quishing qr code parcometri strisce blu truffa',
+            },
+            {
+                title: 'Help Centre',
+                summary: 'How Busssola works, local storage privacy and schools use.',
+                url: '/en/help/',
+                type: 'sezione',
+                category: 'Support',
+                keywords: 'help centre aiuto centro aiuto support',
+            },
+        ] satisfies SearchItem[]
+    ).map(indexItem)
+
+    assert.equal(
+        searchItems(fase2cItems, 'bonifico truffa', 'all', 10, 'en')[0]?.url,
+        '/en/guides/money-banking-and-scams/react-to-a-scam-bank-transfer/',
+    )
+    assert.equal(
+        searchItems(fase2cItems, 'fake courier', 'all', 10, 'en')[0]?.url,
+        '/en/guides/specific-scam-cases/fake-courier-held-parcel-smishing/',
+    )
+    assert.equal(
+        searchItems(fase2cItems, 'paypal dispute', 'all', 10, 'en')[0]?.url,
+        '/en/guides/money-banking-and-scams/dispute-a-paypal-payment/',
+    )
+    assert.equal(
+        searchItems(fase2cItems, 'finta chiamata banca', 'all', 10, 'en')[0]?.url,
+        '/en/guides/money-banking-and-scams/spot-a-fake-bank-call/',
+    )
+    assert.equal(
+        searchItems(fase2cItems, 'quishing', 'all', 10, 'en')[0]?.url,
+        '/en/guides/scams-and-phishing/quishing-fake-qr-codes-parking-and-fines/',
+    )
+    assert.equal(
+        searchItems(fase2cItems, 'aiuto', 'all', 10, 'en')[0]?.url,
+        '/en/help/',
+    )
+})

@@ -63,6 +63,15 @@ export const EN_IT_SYNONYMS: readonly string[][] = [
     ['undeclared work', 'off the books', 'lavoro nero'],
     ['collective agreement', 'ccnl', 'cnel'],
     ['maternity leave', 'paternity leave', 'congedo maternita', 'maternita paternita'],
+    ['phishing', 'smishing', 'vishing', 'quishing', 'truffa', 'truffe', 'scam', 'scams', 'fraud'],
+    ['fake courier', 'finto corriere', 'parcel scam', 'truffa pacco'],
+    ['bank fraud', 'scam transfer', 'bonifico truffa', 'recall', 'richiamo bonifico'],
+    ['bank call', 'fake bank call', 'finta chiamata banca', 'spoofing'],
+    ['paypal dispute', 'contestare paypal', 'buyer protection', 'protezione acquisti'],
+    ['online trading', 'investment scam', 'truffa trading', 'consob'],
+    ['cybercrime police', 'polizia postale', 'commissariato ps'],
+    ['help centre', 'help', 'aiuto', 'centro aiuto'],
+    ['transparency', 'trasparenza'],
 ]
 
 export type IndexedItem = SearchItem & {

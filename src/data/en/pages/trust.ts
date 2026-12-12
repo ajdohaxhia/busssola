@@ -306,10 +306,14 @@ export const EN_TRUST_PAGES = {
         breadcrumbLabel: 'Search',
         exploreTitle: 'Or explore available English guides (and the Italian archive)',
         exploreDescription:
-            'English guides currently include Documents & Identity (/en/guides/), the SPID Application Kit, SOS emergency protocols, search and core information pages. Items marked (IT) link to the Italian pages.',
+            'English guides currently cover Documents & Identity, Housing & Utilities, Local Healthcare, Work & Workers’ Rights, Scams & Banking Defence, Document Kits, Comparisons, SOS emergency protocols, Help and Transparency. Items marked IT link to pages in Italian.',
         exploreLinks: [
             { routeKey: 'guides' as const, label: 'English Guides Catalogue' },
+            { routeKey: 'templates' as const, label: 'Document Preparation Kits' },
+            { routeKey: 'comparisons' as const, label: 'Civic Comparisons' },
             { routeKey: 'sos' as const, label: 'SOS Centre (112, 1522 & digital emergencies)' },
+            { routeKey: 'help' as const, label: 'Help Centre' },
+            { routeKey: 'transparency' as const, label: 'Transparency' },
             { routeKey: 'about' as const, label: 'About Busssola' },
             { routeKey: 'editorialMethod' as const, label: 'Editorial Method' },
             { routeKey: 'privacy' as const, label: 'Privacy Policy' },

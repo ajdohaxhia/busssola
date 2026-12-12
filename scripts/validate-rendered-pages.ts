@@ -49,8 +49,11 @@ async function main() {
         { path: './out/en/templates/index.html', expect: ['Document Preparation Kits', 'Residence Permit (Permesso di soggiorno) Kit', 'courtesy translation'] },
         { path: './out/en/templates/passport/index.html', expect: ['Italian Passport Kit', 'For newcomers to Italy'] },
         { path: './out/en/templates/residence-permit/index.html', expect: ['Residence Permit (Permesso di soggiorno) Kit', 'For newcomers to Italy'] },
-        { path: './out/en/comparisons/index.html', expect: ['Clear Comparisons for Stress-Free Decisions', 'SPID vs CIE vs IT-Wallet'] },
+        { path: './out/en/comparisons/index.html', expect: ['Clear Comparisons for Stress-Free Decisions', 'SPID vs CIE vs IT-Wallet', 'Scams &amp; Phishing'] },
         { path: './out/en/comparisons/spid-cie-it-wallet/index.html', expect: ['SPID vs CIE vs IT-Wallet', 'For newcomers to Italy', 'Three recommended steps'] },
+        { path: './out/en/comparisons/how-to-spot-scams/index.html', expect: ['Online Scams: How to Spot Them Immediately', 'For newcomers to Italy', 'toll-free'] },
+        { path: './out/en/help/index.html', expect: ['Help Centre', 'Local Storage', 'Go to Contact'] },
+        { path: './out/en/transparency/index.html', expect: ['Transparency', 'Who funds the project?', 'courtesy translation'] },
         { path: './out/en/guides/housing-and-residence/index.html', expect: ['Housing, Rentals', 'Available only in Italian for now', 'Rental Contract Registration Kit'] },
         { path: './out/en/guides/housing-and-residence/how-to-check-a-tenancy-contract/index.html', expect: ['How to check a tenancy contract', 'For newcomers to Italy', 'courtesy translation'] },
         { path: './out/en/guides/healthcare-and-ssn/index.html', expect: ['Local Healthcare', 'Available only in Italian for now', 'FSE Electronic Health Record'] },
@@ -60,6 +63,13 @@ async function main() {
         { path: './out/en/guides/understanding-your-payslip/core-payslip-lines/index.html', expect: ['Core lines on your monthly payslip', 'Consolidated Law on Finance (TUF)', 'courtesy translation'] },
         { path: './out/en/templates/rental-contract-registration/index.html', expect: ['Rental Contract Registration Kit', 'For newcomers to Italy', 'courtesy translation'] },
         { path: './out/en/templates/online-resignation/index.html', expect: ['Online Resignation Kit', 'For newcomers to Italy', 'courtesy translation'] },
+        { path: './out/en/guides/scams-and-phishing/index.html', expect: ['Scams and Phishing', 'How to Recognise Phishing'] },
+        { path: './out/en/guides/scams-and-phishing/how-to-spot-fake-pagopa-notices/index.html', expect: ['How to Tell If a pagoPA Notice Is Genuine', '18-digit', 'courtesy translation'] },
+        { path: './out/en/guides/specific-scam-cases/index.html', expect: ['Specific Scam Cases', 'Fake Courier'] },
+        { path: './out/en/guides/specific-scam-cases/vinted-fake-support-sms-scam/index.html', expect: ['Vinted: The “Fake Support” Scam', 'Signs to watch for', 'Evidence to keep', 'courtesy translation'] },
+        { path: './out/en/guides/bank-phishing-defence/recognise-bank-phishing/index.html', expect: ['How to Tell a Genuine Bank Notice from a Scam', 'toll-free', 'courtesy translation'] },
+        { path: './out/en/guides/money-banking-and-scams/index.html', expect: ['Money, Banking and Scams', 'Available only in Italian for now', 'How to React to a Scam Bank Transfer'] },
+        { path: './out/en/guides/money-banking-and-scams/dispute-a-paypal-payment/index.html', expect: ['How to Dispute a PayPal Payment', 'Consolidated Law on Finance (TUF)', 'courtesy translation'] },
     ];
 
     let failed = false;

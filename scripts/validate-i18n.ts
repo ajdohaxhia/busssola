@@ -211,15 +211,20 @@ const INTENTIONAL_HEADING_DIFFS: Record<string, IntentionalHeadingDiff> = {
         h3Delta: 0,
         reason: 'Separates 4 IT-only held-back lessons (+1 h2).',
     },
+    '/en/guides/money-banking-and-scams/': {
+        h2Delta: 1,
+        h3Delta: 0,
+        reason: 'Separates 3 IT-only held-back lessons (+1 h2).',
+    },
     '/en/templates/': {
         h2Delta: Object.keys(EN_TEMPLATES_MAP).length - CIVIC_TEMPLATES.length,
         h3Delta: 0,
         reason: 'Catalogue displays only translated English kits rather than all untranslated Italian kit cards.',
     },
     '/en/comparisons/': {
-        h2Delta: 1 - 5,
+        h2Delta: 2 - 5,
         h3Delta: 0,
-        reason: 'Displays only the 1 translated comparison (SPID vs CIE vs IT-Wallet) rather than all 5 Italian comparisons.',
+        reason: 'Displays only the 2 translated comparisons (SPID vs CIE vs IT-Wallet and Scams & Phishing Matrix) rather than all 5 Italian comparisons.',
     },
 }
 
@@ -671,7 +676,11 @@ function main() {
                     if (rel.startsWith('en/guides/healthcare-and-ssn/') && rel.split('/').length >= 5 && !visibleText.includes('199 284 284')) {
                         fail(`Missing mandatory SSN Health disclaimer in out/${rel}`)
                     }
-                    if (rel === 'en/guides/understanding-your-payslip/core-payslip-lines/index.html' && !visibleText.includes('Consolidated Law on Finance (TUF)')) {
+                    if (
+                        (rel === 'en/guides/understanding-your-payslip/core-payslip-lines/index.html' ||
+                            (rel.startsWith('en/guides/money-banking-and-scams/') && rel.split('/').length >= 5)) &&
+                        !visibleText.includes('Consolidated Law on Finance (TUF)')
+                    ) {
                         fail(`Missing mandatory Personal Finance disclaimer in out/${rel}`)
                     }
                 }

@@ -857,6 +857,16 @@ export const TEMPLATE_ROUTES: Record<string, DynamicSlugMapping> = {
         enPath: '/en/templates/construction-site-credit-licence/',
         publishedEn: false,
     },
+    'disconoscimento-operazioni-bancarie-frode': {
+        itPath: '/modelli/disconoscimento-operazioni-bancarie-frode/',
+        enPath: '/en/templates/bank-fraud-chargeback/',
+        publishedEn: false,
+    },
+    'segnalazione-truffa-polizia-postale': {
+        itPath: '/modelli/segnalazione-truffa-polizia-postale/',
+        enPath: '/en/templates/online-scam-police-report/',
+        publishedEn: false,
+    },
 }
 export const TIP_ROUTES: Record<string, DynamicSlugMapping> = {}
 export const NEWS_ROUTES: Record<string, DynamicSlugMapping> = {}

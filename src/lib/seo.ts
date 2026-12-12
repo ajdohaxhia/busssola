@@ -943,10 +943,10 @@ export function HUB_METADATA_BUILDER(key: string, locale: Locale = 'it'): SeoMet
             moduli: {
                 title: 'Practical Guides Catalogue — Italy in English',
                 description:
-                    'Step-by-step courtesy translations of Busssola’s Italian civic guides with verified official sources: SPID, CIE, ANPR residence, tax code, residence permits and pagoPA.',
+                    'Step-by-step courtesy translations of Busssola’s civic guides with verified official sources: SPID, CIE, ANPR residence, housing, SSN healthcare, work, scams and banking defence.',
                 path: STATIC_ROUTES.guides.en,
                 locale: 'en',
-                keywords: ['Italy civic guides in English', 'SPID guide', 'CIE guide', 'ANPR change of residence', 'Permesso di soggiorno guide'],
+                keywords: ['Italy civic guides in English', 'SPID guide', 'CIE guide', 'Permesso di soggiorno guide', 'phishing scams banking Italy'],
             },
             modelli: {
                 title: 'Document Preparation Kits (Templates) in English',
