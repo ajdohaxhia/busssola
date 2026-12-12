@@ -14,12 +14,36 @@ export function PrivacyPageView({ locale = 'it' }: { locale?: Locale }) {
                     <p className="text-xl text-secondary leading-relaxed">{en.subtitle}</p>
                 </header>
                 <article className="prose prose-slate max-w-none space-y-8 text-secondary leading-relaxed">
-                    {en.sections.map((s) => (
-                        <section key={s.heading} className="space-y-4">
-                            <h2 className="text-2xl font-bold text-foreground">{s.heading}</h2>
-                            <p>{s.body}</p>
-                        </section>
-                    ))}
+                    <section className="space-y-4">
+                        <h2 className="text-2xl font-bold text-foreground">{en.approachHeading}</h2>
+                        <p>{en.approachBody}</p>
+                    </section>
+
+                    <section className="space-y-4">
+                        <h2 className="text-2xl font-bold text-foreground">{en.collectHeading}</h2>
+                        <p>
+                            <strong>{en.collectNoProfilingStrong}</strong> {en.collectNoProfilingBody}
+                        </p>
+                        <p>{en.collectLogsBody}</p>
+                    </section>
+
+                    <section className="space-y-4">
+                        <h2 className="text-2xl font-bold text-foreground">{en.progressHeading}</h2>
+                        <p>
+                            {en.progressBeforeStrong} <strong>{en.progressStrong}</strong> {en.progressAfterStrong}
+                        </p>
+                    </section>
+
+                    <section className="space-y-4">
+                        <h2 className="text-2xl font-bold text-foreground">{en.externalHeading}</h2>
+                        <p>{en.externalBody}</p>
+                    </section>
+
+                    <section className="space-y-4">
+                        <h2 className="text-2xl font-bold text-foreground">{en.rightsHeading}</h2>
+                        <p>{en.rightsBody}</p>
+                    </section>
+
                     <div className="bg-primary/5 border border-primary/10 p-8 rounded-2xl space-y-4">
                         <p className="text-xs text-muted-foreground uppercase tracking-widest font-bold">
                             {en.lastUpdatedLabel} {siteStats.lastUpdatedAt}
@@ -31,6 +55,7 @@ export function PrivacyPageView({ locale = 'it' }: { locale?: Locale }) {
                         </p>
                     </div>
                     <p className="text-xs text-muted-foreground italic">{en.note}</p>
+                    <p className="text-xs text-muted-foreground">{en.courtesyNote}</p>
                 </article>
             </Container>
         )
@@ -114,6 +139,10 @@ export function TermsPageView({ locale = 'it' }: { locale?: Locale }) {
                             <p className={s.isSos ? 'font-semibold' : undefined}>{s.body}</p>
                         </section>
                     ))}
+                    <section className="space-y-4 border-t border-border pt-8">
+                        <h2 className="text-2xl font-bold text-foreground">{en.officialPrevailHeading}</h2>
+                        <p>{en.officialPrevailBody}</p>
+                    </section>
                     <section className="space-y-4 border-t border-border pt-8">
                         <h2 className="text-2xl font-bold text-foreground">{en.disclaimersTitle}</h2>
                         <ul className="space-y-4">
@@ -214,8 +243,7 @@ export function AccessibilityPageView({ locale = 'it' }: { locale?: Locale }) {
                         <h3 className="text-lg font-bold text-foreground">{en.reportTitle}</h3>
                         <p className="text-sm leading-relaxed">
                             {en.reportBodyBefore}{' '}
-                            <a href="mailto:info@adelajdo.com" className="font-bold underline">info@adelajdo.com</a>{' '}
-                            {en.reportBodyAfter}
+                            <a href="mailto:info@adelajdo.com" className="font-bold underline">info@adelajdo.com</a>{en.reportBodyAfter}
                         </p>
                     </section>
                 </div>
@@ -316,6 +344,7 @@ export function EditorialMethodPageView({ locale = 'it' }: { locale?: Locale }) 
                 <article className="prose prose-slate max-w-none space-y-8 text-secondary leading-relaxed">
                     <section className="space-y-4">
                         <h2 className="text-2xl font-bold text-foreground">{en.processHeading}</h2>
+                        <p>{en.processIntro}</p>
                         <ol className="list-decimal pl-5 space-y-2">
                             {en.steps.map((s) => (
                                 <li key={s.title}>
@@ -325,6 +354,10 @@ export function EditorialMethodPageView({ locale = 'it' }: { locale?: Locale }) 
                         </ol>
                     </section>
                     <section className="space-y-4">
+                        <h2 className="text-2xl font-bold text-foreground">{en.updatesHeading}</h2>
+                        <p>{en.updatesBody}</p>
+                    </section>
+                    <section className="space-y-4 border-t border-border pt-8">
                         <h2 className="text-2xl font-bold text-foreground">{en.translationHeading}</h2>
                         <p>{en.translationBody}</p>
                     </section>

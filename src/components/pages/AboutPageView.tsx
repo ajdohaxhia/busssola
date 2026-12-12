@@ -106,11 +106,6 @@ export function AboutPageView({ locale = 'it' }: { locale?: Locale }) {
                         Adelajdo Haxhiaj
                     </LocalizedLink>.
                 </p>
-                {isEn && (
-                    <p className="text-xs text-muted max-w-xl mx-auto">
-                        {en.englishRolloutNote}
-                    </p>
-                )}
             </motion.div>
 
             {/* Mission Statement */}
