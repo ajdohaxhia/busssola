@@ -1,4 +1,5 @@
 import type { EnglishModuleTranslation } from '../types'
+import { EN_MODULO_01 } from './modulo-01-primo-soccorso'
 import { EN_MODULO_09 } from './modulo-09-documenti-identita'
 import { EN_CIE_RICHIESTA } from './cie-richiesta'
 import { EN_CAMBIO_RESIDENZA } from './cambio-residenza'
@@ -21,6 +22,7 @@ import { EN_MODULO_29 } from './modulo-29-partita-iva-forfettario'
 import { EN_MODULO_30 } from './modulo-30-catasto-imu-successioni'
 
 export const EN_MODULES_MAP: Record<string, EnglishModuleTranslation> = {
+    'modulo-01-primo-soccorso': EN_MODULO_01,
     'modulo-09-documenti-identita': EN_MODULO_09,
     'cie-richiesta': EN_CIE_RICHIESTA,
     'cambio-residenza': EN_CAMBIO_RESIDENZA,

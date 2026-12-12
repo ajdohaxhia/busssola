@@ -151,7 +151,7 @@ export const CATEGORY_EN_SLUGS: Record<CategoryID, { slug: string; publishedEn: 
 }
 
 export const MODULE_EN_SLUGS: Record<string, { slug: string; publishedEn: boolean }> = {
-    'modulo-01-primo-soccorso': { slug: 'digital-first-aid', publishedEn: false },
+    'modulo-01-primo-soccorso': { slug: 'digital-first-aid', publishedEn: true },
     'modulo-01b-primo-soccorso': { slug: 'digital-first-aid-cases', publishedEn: false },
     'modulo-02-account-security': { slug: 'account-security', publishedEn: false },
     'modulo-02b-account-security': { slug: 'privacy-and-security-checkup', publishedEn: false },
@@ -1040,6 +1040,38 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
         itPath: '/moduli/modulo-30-catasto-imu-successioni/dati-catastali-per-contratti-e-imu/',
         enPath: '/en/guides/property-cadastre-imu-and-inheritance/cadastral-data-for-contracts-imu-isee/',
         publishedEn: true,
+    },
+    // --- FASE 4: Modulo 01 (Primo Soccorso Digitale) ---
+    'modulo-01-primo-soccorso/account-hacked-10min': {
+        itPath: '/moduli/modulo-01-primo-soccorso/cosa-fare-primi-10-minuti-account-rubato/',
+        enPath: '/en/guides/digital-first-aid/stolen-account-first-10-minutes/',
+        publishedEn: true,
+    },
+    'modulo-01-primo-soccorso/otp-shared-sos': {
+        itPath: '/moduli/modulo-01-primo-soccorso/cosa-fare-se-hai-dato-codici-otp/',
+        enPath: '/en/guides/digital-first-aid/shared-otp-codes-what-to-do/',
+        publishedEn: true,
+    },
+    // --- FASE 4: Moduli trattenuti integralmente ---
+    'modulo-01b-primo-soccorso/doxxing-sos': {
+        itPath: '/moduli/modulo-01b-primo-soccorso/doxxing-rimuovere-indirizzo-telefono-online/',
+        enPath: '/en/guides/digital-first-aid-cases/doxxing-remove-address-phone/',
+        publishedEn: false,
+    },
+    'modulo-01b-primo-soccorso/sim-swap-sos': {
+        itPath: '/moduli/modulo-01b-primo-soccorso/sim-swapping-cosa-fare-emergenza/',
+        enPath: '/en/guides/digital-first-aid-cases/sim-swapping-emergency/',
+        publishedEn: false,
+    },
+    'modulo-01b-primo-soccorso/email-hacked-sos': {
+        itPath: '/moduli/modulo-01b-primo-soccorso/email-compromessa-cosa-fare-subito/',
+        enPath: '/en/guides/digital-first-aid-cases/compromised-email-first-30-minutes/',
+        publishedEn: false,
+    },
+    'telefono-rubato/telefono-rubato-primi-passi': {
+        itPath: '/moduli/telefono-rubato/telefono-rubato-cosa-fare/',
+        enPath: '/en/guides/stolen-or-lost-phone/first-10-minutes-stolen-phone/',
+        publishedEn: false,
     },
 }
 export const TEMPLATE_ROUTES: Record<string, DynamicSlugMapping> = {

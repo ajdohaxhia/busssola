@@ -726,3 +726,21 @@ Tutti gli URL esterni presenti in `src/data/deadlines.ts` (21 URL) sono stati ve
   5. **`bonus-natale-100-euro` — Gravità Alta**: presenta per la dichiarazione dei redditi / NoiPA 2026 una misura straordinaria introdotta per la sola tredicesima 2024 (D.L. 167/2024, non prorogata) e il link procedurale NoiPA (`https://noipa.mef.gov.it/cl/servizi/indennita-bonus-natale`) restituisce **HTTP 404 Not Found**.
 - **Confronto `/confronti/` — Card `fondo-pensione-vs-etf` trattenuta da `/en/comparisons/` (Gravità Alta)**:
   - La pagina italiana `/confronti/` (`src/app/(it)/confronti/page.tsx`) indica per i fondi pensione la *"deducibilità IRPEF fino a 5.164,57€/anno"*, ma la **Legge di Bilancio 2026 (L. 199/2025)** ha elevato il limite annuo ordinario di deducibilità fiscale a **5.300 €/anno** dal 1° gennaio 2026 (2.650 € / 7.950 € per prima occupazione post-2007). Le altre due card fiscali (`modello-730-vs-redditi` e `forfettario-vs-ordinario`) sono state aggiunte a `/en/comparisons/`.
+
+---
+
+## Fase 4 — Blocco 4A: Emergenze, Sicurezza digitale, Account, Privacy Smartphone e Casa Digitale
+
+### 1. `modulo-01-primo-soccorso` (2/2 lezioni pubblicate `publishedEn: true`)
+
+- Nessun problema rilevato (`commissariatodips.it`, `acn.gov.it`, `psSegnalaOnline` verificati HTTP 200).
+
+### 2. `modulo-01b-primo-soccorso` (0/3 lezioni pubblicate — modulo trattenuto `publishedEn: false`)
+
+1. **`doxxing-sos` — Gravità Media/Alta**: la fonte istituzionale italiana per l'esercizio dei diritti GDPR (`https://www.garanteprivacy.it/diritti`) restituisce **HTTP 404 Not Found**.
+2. **`sim-swap-sos` — Gravità Alta**: l'unico URL fonte presente (`https://www.commissariatodips.it/notizie/articolo/sim-swap-la-truffa-dello-scambio-della-sim/index.html`) restituisce **HTTP 404 Not Found**.
+3. **`email-hacked-sos` — Gravità Alta**: l'unico URL fonte presente (`https://support.google.com/accounts/answer/6294827`) restituisce **HTTP 404 Not Found**.
+
+### 3. `telefono-rubato` (0/1 lezioni pubblicate — modulo trattenuto `publishedEn: false`)
+
+1. **`telefono-rubato-primi-passi` — Gravità Alta**: il pulsante ufficiale CTA primario (`officialLinksV2[0]`: `psDenunceWeb` -> `https://denunceviaweb.poliziadistato.it/`) restituisce **HTTP 502 Bad Gateway** (sostituito da `https://denunceonline.poliziadistato.it/`).
