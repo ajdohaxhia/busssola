@@ -4,15 +4,21 @@ import { FormEvent, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { Search } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
+import { useDictionary, useLocale } from '@/i18n/LocaleContext'
+import { resolveStaticRoute } from '@/i18n/routes'
 
 export function GuideSearch({ initialQuery = '', variant = 'hero' }: { initialQuery?: string; variant?: 'hero' | 'bar' }) {
     const router = useRouter()
+    const locale = useLocale()
+    const dict = useDictionary()
     const [q, setQ] = useState(initialQuery)
+
+    const searchBase = resolveStaticRoute('search', locale).href
 
     const onSubmit = (e: FormEvent) => {
         e.preventDefault()
         const query = q.trim()
-        router.push(query ? `/cerca/?q=${encodeURIComponent(query)}` : '/cerca/')
+        router.push(query ? `${searchBase}?q=${encodeURIComponent(query)}` : searchBase)
     }
 
     return (
@@ -22,15 +28,16 @@ export function GuideSearch({ initialQuery = '', variant = 'hero' }: { initialQu
                 type="search"
                 value={q}
                 onChange={(e) => setQ(e.target.value)}
-                placeholder="SPID, 730, ISEE, NASpI, passaporto…"
-                className={variant === 'hero'
-                    ? 'w-full h-16 pl-14 pr-32 rounded-2xl border border-border bg-surface text-base'
-                    : 'w-full h-12 pl-12 pr-24 rounded-xl border border-border bg-surface'
+                placeholder={dict.search.inputPlaceholder}
+                className={
+                    variant === 'hero'
+                        ? 'w-full h-16 pl-14 pr-32 rounded-2xl border border-border bg-surface text-base'
+                        : 'w-full h-12 pl-12 pr-24 rounded-xl border border-border bg-surface'
                 }
-                aria-label="Cerca guide, modelli, novità e strumenti"
+                aria-label={dict.search.inputAriaLabel}
             />
             <Button type="submit" className="absolute right-2 top-1/2 -translate-y-1/2 rounded-xl">
-                Cerca
+                {dict.search.submitLabel}
             </Button>
         </form>
     )

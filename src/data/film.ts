@@ -1,3 +1,5 @@
+import type { Locale } from '@/i18n/locales'
+
 /**
  * IL POSTO VUOTO — cortometraggio di Adelajdo Haxhiaj, creatore di Busssola.
  * Dati presi dalla pagina YouTube del film (titolo, data di caricamento, durata).
@@ -7,20 +9,26 @@ export const IL_POSTO_VUOTO = {
     title: 'IL POSTO VUOTO',
     releaseDate: '2026-12-10',
     releaseLabel: 'uscito il 10 dicembre 2026 e visibile gratis',
+    releaseLabelEn: 'released on 10 December 2026 and free to watch',
     /** Durata del cortometraggio. */
     runtime: 'PT12M28S',
     runtimeLabel: '12 minuti e 28 secondi',
+    runtimeLabelEn: '12 minutes and 28 seconds',
     runtimeShort: '12 min 28 s',
     nonProfit: 'Progetto no profit: realizzato senza scopo di lucro, per sensibilizzare sulla violenza contro le donne.',
+    nonProfitEn: 'Non-profit project created to raise awareness about violence against women.',
     filmPageUrl: 'https://adelajdo.com/il-posto-vuoto',
     summary:
         'Un cortometraggio sul femminicidio e sulla violenza contro le donne. Sono le 18:32: Nina esce di casa e promette di tornare per cena.',
+    summaryEn:
+        'A short film about femicide and violence against women. It is 6:32 pm: Nina leaves home and promises to be back for dinner.',
     poster: {
         src: '/film/il-posto-vuoto-film.webp',
         small: '/film/il-posto-vuoto-film-640.webp',
         width: 1280,
         height: 720,
         alt: 'Locandina di IL POSTO VUOTO: una ragazza di notte in strada sotto un lampione, con le scritte 19:38 e film completo',
+        altEn: 'Poster of IL POSTO VUOTO: a young woman outdoors at night under a streetlamp, with the text 19:38 and full film',
     },
     /** Il cortometraggio completo su YouTube (uscito con la premiere del 10 dicembre 2026). */
     video: {
@@ -39,14 +47,17 @@ export const IL_POSTO_VUOTO = {
 } as const
 
 /** Dati strutturati schema.org VideoObject per il cortometraggio completo (home page). */
-export function filmStructuredData(siteUrl: string, creatorId: string) {
+export function filmStructuredData(siteUrl: string, creatorId: string, locale: Locale = 'it') {
     const f = IL_POSTO_VUOTO
+    const isEn = locale === 'en'
     return {
         '@context': 'https://schema.org',
         '@type': 'VideoObject',
-        '@id': `${siteUrl}/#film-il-posto-vuoto`,
+        '@id': `${siteUrl}${isEn ? '/en' : ''}/#film-il-posto-vuoto`,
         name: f.video.name,
-        description: `${f.title}, cortometraggio no profit di Adelajdo Haxhiaj sul femminicidio e sulla violenza contro le donne (durata ${f.runtimeLabel}), da guardare gratis. ${f.summary}`,
+        description: isEn
+            ? `${f.title}, a non-profit short film by Adelajdo Haxhiaj on femicide and violence against women (${f.runtimeLabelEn}), free to watch (in Italian). ${f.summaryEn}`
+            : `${f.title}, cortometraggio no profit di Adelajdo Haxhiaj sul femminicidio e sulla violenza contro le donne (durata ${f.runtimeLabel}), da guardare gratis. ${f.summary}`,
         thumbnailUrl: [`${siteUrl}${f.poster.src}`, `https://i.ytimg.com/vi/${f.video.youtubeId}/maxresdefault.jpg`],
         uploadDate: f.video.uploadDate,
         duration: f.video.duration,
@@ -58,14 +69,14 @@ export function filmStructuredData(siteUrl: string, creatorId: string) {
         creator: { '@id': creatorId },
         author: { '@id': creatorId },
         publisher: { '@type': 'Organization', name: f.channel.name, url: f.channel.url },
-        isPartOf: { '@id': `${siteUrl}/#website` },
+        isPartOf: { '@id': `${siteUrl}${isEn ? '/en' : ''}/#website` },
         about: {
             '@type': 'Movie',
             name: f.title,
             url: f.filmPageUrl,
             datePublished: f.releaseDate,
             duration: f.runtime,
-            description: `${f.summary} ${f.nonProfit}`,
+            description: isEn ? `${f.summaryEn} ${f.nonProfitEn}` : `${f.summary} ${f.nonProfit}`,
             inLanguage: 'it-IT',
             image: `${siteUrl}${f.poster.src}`,
             director: { '@id': creatorId },

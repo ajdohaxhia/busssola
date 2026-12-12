@@ -6,6 +6,8 @@ import { CATEGORY_LABELS } from '@/lib/categories'
 import { CATEGORY_SEO_PROFILES } from '@/lib/categorySeo'
 import type { Lesson, Module, LifeHack, CategoryID, CivicTemplate, NewsItem } from '@/types'
 import { lessonPath } from '@/lib/lessonPath'
+import { LOCALE_CONFIG, type Locale } from '@/i18n/locales'
+import { getAlternateLanguagesForPath, STATIC_ROUTES } from '@/i18n/routes'
 import {
     SITE_URL,
     SITE_NAME,
@@ -35,6 +37,8 @@ export const TOTAL_LESSONS = siteStats.totalLessons
 
 export const SITE_DESCRIPTION = `Busssola è l'hub pubblico di risorse civiche gratuite per orientarsi tra documenti, diritti e procedure in Italia: ${siteStats.totalLessons} guide pratiche su SPID, CIE, ISEE, 730, secondo acconto, rottamazione cartelle, NASpI, bonus, sicurezza digitale e tutele del cittadino.`
 
+export const SITE_DESCRIPTION_EN = `Busssola is an independent, free civic resource helping people navigate Italian documents, rights, public services and digital safety, created by ${CREATOR_NAME}.`
+
 const baseKeywords = [
     'Busssola',
     'busssola.com',
@@ -55,6 +59,18 @@ const baseKeywords = [
     'accensione riscaldamento regole',
     CREATOR_NAME,
     'Adelajdo Haxhiaj Busssola',
+]
+
+const baseKeywordsEn = [
+    'Busssola',
+    'busssola.com',
+    'Italy civic guide',
+    'Italian bureaucracy in English',
+    'living in Italy guide',
+    'Italian public services',
+    'SPID CIE Italy',
+    'Italian digital safety',
+    CREATOR_NAME,
 ]
 
 const categoryDescriptions: Record<CategoryID, string> = {
@@ -107,6 +123,7 @@ type SeoMetadataOptions = {
     title: string
     description?: string
     path?: string
+    locale?: Locale
     keywords?: string[]
     image?: string
     type?: 'website' | 'article'
@@ -166,8 +183,9 @@ function uniqueKeywords(keywords: string[]) {
 
 export function buildSeoMetadata({
     title,
-    description = SITE_DESCRIPTION,
+    description,
     path = '/',
+    locale,
     keywords = [],
     image = DEFAULT_OG_IMAGE,
     type = 'website',
@@ -176,22 +194,34 @@ export function buildSeoMetadata({
     modifiedTime,
     section,
 }: SeoMetadataOptions): Metadata {
+    const activeLocale: Locale = locale ?? (path === '/en' || path.startsWith('/en/') ? 'en' : 'it')
+    const localeCfg = LOCALE_CONFIG[activeLocale]
+    const resolvedDescription = description ?? (activeLocale === 'en' ? SITE_DESCRIPTION_EN : SITE_DESCRIPTION)
     const url = absoluteUrl(path)
     const imageUrl = absoluteUrl(image)
-    const ogImageAlt = `${SITE_NAME}: guide civiche gratuite per procedure italiane, create da ${CREATOR_NAME}`
+    const ogImageAlt =
+        activeLocale === 'en'
+            ? `${SITE_NAME}: free civic guides to Italian documents, rights and digital safety, created by ${CREATOR_NAME}`
+            : `${SITE_NAME}: guide civiche gratuite per procedure italiane, create da ${CREATOR_NAME}`
+    const languages = noIndex ? undefined : getAlternateLanguagesForPath(path)
 
     return {
         title,
-        description,
+        description: resolvedDescription,
         applicationName: SITE_NAME,
         authors: [{ name: CREATOR_NAME, url: CREATOR_URL }],
         creator: CREATOR_NAME,
         publisher: SITE_NAME,
         category: 'education',
-        keywords: uniqueKeywords([...baseKeywords, ...keywords]),
-        alternates: {
-            canonical: url,
-        },
+        keywords: uniqueKeywords([...(activeLocale === 'en' ? baseKeywordsEn : baseKeywords), ...keywords]),
+        alternates: languages
+            ? {
+                canonical: url,
+                languages,
+            }
+            : {
+                canonical: url,
+            },
         robots: noIndex
             ? { index: false, follow: true }
             : {
@@ -207,10 +237,10 @@ export function buildSeoMetadata({
             },
         openGraph: {
             type,
-            locale: 'it_IT',
+            locale: localeCfg.ogLocale,
             url,
             title,
-            description,
+            description: resolvedDescription,
             siteName: SITE_NAME,
             images: [
                 {
@@ -232,7 +262,7 @@ export function buildSeoMetadata({
         twitter: {
             card: 'summary_large_image',
             title,
-            description,
+            description: resolvedDescription,
             images: [imageUrl],
         },
     }
@@ -315,14 +345,64 @@ export const websiteStructuredData = {
     },
 }
 
-export const siteStructuredData = {
-    '@context': 'https://schema.org',
-    '@graph': [
-        creatorPerson,
-        organizationStructuredData,
-        websiteStructuredData,
-    ],
+export function getSiteStructuredData(locale: Locale = 'it') {
+    const isEn = locale === 'en'
+    const person = isEn
+        ? {
+            ...creatorPerson,
+            jobTitle: `Creator of ${SITE_NAME}`,
+            description: `${CREATOR_NAME} is the creator of ${SITE_NAME}, a free civic platform helping people navigate rights, public paperwork and digital safety in Italy.`,
+        }
+        : creatorPerson
+
+    const organization = isEn
+        ? {
+            ...organizationStructuredData,
+            description: SITE_DESCRIPTION_EN,
+            publishingPrinciples: absoluteUrl(STATIC_ROUTES.editorialMethod.en),
+            contactPoint: [
+                {
+                    '@type': 'ContactPoint',
+                    contactType: 'Civic Support and Inquiries',
+                    email: CONTACT_EMAIL,
+                    availableLanguage: ['Italian', 'English'],
+                    url: absoluteUrl(STATIC_ROUTES.contact.en),
+                },
+            ],
+        }
+        : organizationStructuredData
+
+    const website = isEn
+        ? {
+            '@type': 'WebSite',
+            '@id': `${SITE_URL}/en/#website`,
+            name: SITE_NAME,
+            alternateName: ['Busssola.com', 'Busssola Civic Guide'],
+            url: `${SITE_URL}/en/`,
+            inLanguage: 'en-GB',
+            description: SITE_DESCRIPTION_EN,
+            publisher: { '@id': `${SITE_URL}/#organization` },
+            creator: { '@id': `${CREATOR_URL}#person` },
+            author: { '@id': `${CREATOR_URL}#person` },
+            isAccessibleForFree: true,
+            potentialAction: {
+                '@type': 'SearchAction',
+                target: {
+                    '@type': 'EntryPoint',
+                    urlTemplate: `${SITE_URL}/en/search/?q={search_term_string}`,
+                },
+                'query-input': 'required name=search_term_string',
+            },
+        }
+        : websiteStructuredData
+
+    return {
+        '@context': 'https://schema.org',
+        '@graph': [person, organization, website],
+    }
 }
+
+export const siteStructuredData = getSiteStructuredData('it')
 
 export function profilePageStructuredData() {
     return {
@@ -790,7 +870,19 @@ export function newsStructuredData(item: NewsItem) {
     }
 }
 
-export function HUB_METADATA_BUILDER(key: string): SeoMetadataOptions {
+export function HUB_METADATA_BUILDER(key: string, locale: Locale = 'it'): SeoMetadataOptions {
+    if (locale === 'en') {
+        const enMap: Record<string, SeoMetadataOptions> = {
+            sos: {
+                title: 'SOS Centre: call 112 in danger, then follow digital protocols',
+                description: 'If you are in physical danger in Italy, call 112 immediately. Busssola is not an emergency service. Practical protocols for stalking, sextortion, hijacked accounts and scams.',
+                path: STATIC_ROUTES.sos.en,
+                locale: 'en',
+                keywords: ['call 112 Italy', '1522 helpline English', 'digital SOS Italy', 'scam emergency', 'hijacked account Italy'],
+            },
+        }
+        if (enMap[key]) return enMap[key]
+    }
     const map: Record<string, SeoMetadataOptions> = {
         moduli: {
             title: 'Catalogo guide pratiche e procedure ufficiali',

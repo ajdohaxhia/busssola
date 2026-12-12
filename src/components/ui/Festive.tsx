@@ -1,8 +1,9 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import Link from 'next/link'
 import { Snowflake, Sparkles } from 'lucide-react'
+import { LocalizedLink } from './LocalizedLink'
+import { useDictionary } from '@/i18n/LocaleContext'
 
 /**
  * Decorazioni natalizie stagionali.
@@ -147,16 +148,21 @@ export function FestiveSnow() {
 /** Auguri nel footer + interruttore per spegnere/riaccendere le decorazioni. */
 export function FestiveFooterNote() {
     const { inSeason, enabled } = useFestive()
+    const dict = useDictionary()
     if (!inSeason) return null
 
     return (
         <div className="mt-10 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-white/10 bg-white/5 px-4 py-3 text-sm">
             <p className="flex items-center gap-2 text-white/80">
                 <Sparkles className="h-4 w-4 text-[#E8C547]" aria-hidden="true" />
-                Buone feste da Busssola: anche a dicembre, la tua bussola per pratiche e scadenze.{' '}
-                <Link href="/novita/calendario-civico-dicembre-2026-pensioni-adi-imu-rottamazioni" className="font-semibold text-white underline underline-offset-4 hover:text-accent-light">
-                    Calendario di dicembre
-                </Link>
+                {dict.festive.footerPrefix}{' '}
+                <LocalizedLink
+                    href="/novita/calendario-civico-dicembre-2026-pensioni-adi-imu-rottamazioni"
+                    badgeClassName="ml-1 inline-flex items-center rounded border border-white/20 px-1 py-0 text-[9px] font-semibold uppercase text-white/70"
+                    className="font-semibold text-white underline underline-offset-4 hover:text-accent-light"
+                >
+                    {dict.festive.decemberLinkLabel}
+                </LocalizedLink>
             </p>
             <button
                 type="button"
@@ -165,7 +171,7 @@ export function FestiveFooterNote() {
                 className="inline-flex items-center gap-2 rounded-md border border-white/20 px-3 py-1.5 text-xs font-semibold text-white/90 hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-light"
             >
                 <Snowflake className="h-3.5 w-3.5" aria-hidden="true" />
-                {enabled ? 'Nascondi decorazioni natalizie' : 'Mostra decorazioni natalizie'}
+                {enabled ? dict.festive.hideLabel : dict.festive.showLabel}
             </button>
         </div>
     )

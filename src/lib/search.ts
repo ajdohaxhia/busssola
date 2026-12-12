@@ -1,7 +1,8 @@
 import type { SearchItem, SearchItemType } from '@/types/search'
+import type { Locale } from '@/i18n/locales'
 
 /**
- * Logica di ricerca pura, condivisa tra l'interfaccia /cerca e i test.
+ * Logica di ricerca pura, condivisa tra l'interfaccia /cerca (/en/search) e i test.
  * Nessuna dipendenza da React o dal browser: può essere eseguita in Node.
  */
 
@@ -16,13 +17,23 @@ export const TYPE_BOOST: Record<SearchItemType, number> = {
     sezione: 1,
 }
 
-const STOPWORDS = new Set([
+const IT_STOPWORDS = new Set([
     'come', 'cosa', 'quando', 'dove', 'perche', 'quale', 'quali', 'quanto', 'quanta', 'quanti', 'quante',
     'posso', 'devo', 'voglio', 'fare', 'sono', 'essere', 'avere', 'ho', 'hai', 'ha', 'abbiamo', 'avete',
     'hanno', 'per', 'con', 'senza', 'della', 'dello', 'delle', 'degli', 'alla', 'allo', 'alle', 'agli',
     'nel', 'nella', 'che', 'chi', 'non', 'piu', 'anche', 'questo', 'questa', 'questi', 'queste', 'quello',
     'quella', 'mi', 'ti', 'si', 'il', 'lo', 'la', 'i', 'gli', 'le', 'un', 'una', 'uno', 'di', 'da', 'in',
     'su', 'e', 'o', 'ma', 'se', 'al', 'del', 'dei', 'dal', 'dalla', 'sul', 'sulla',
+])
+
+const EN_STOPWORDS = new Set([
+    'how', 'what', 'when', 'where', 'why', 'which', 'who', 'whom', 'whose',
+    'can', 'could', 'should', 'would', 'will', 'must', 'have', 'has', 'had',
+    'are', 'was', 'were', 'been', 'being', 'for', 'with', 'without', 'from',
+    'into', 'onto', 'upon', 'about', 'above', 'below', 'under', 'over',
+    'and', 'but', 'not', 'the', 'this', 'that', 'these', 'those', 'there',
+    'here', 'you', 'your', 'our', 'their', 'they', 'them', 'she', 'her',
+    'his', 'him', 'its', 'does', 'did', 'doing', 'get', 'got', 'make',
 ])
 
 export type IndexedItem = SearchItem & {
@@ -50,9 +61,10 @@ export function indexItem(item: SearchItem): IndexedItem {
     }
 }
 
-export function tokenize(query: string) {
+export function tokenize(query: string, locale: Locale = 'it') {
+    const stopwords = locale === 'en' ? EN_STOPWORDS : IT_STOPWORDS
     const rawTokens = normalize(query).split(/\s+/).filter(Boolean)
-    const meaningful = rawTokens.filter((token) => token.length >= 3 && !STOPWORDS.has(token))
+    const meaningful = rawTokens.filter((token) => token.length >= 3 && !stopwords.has(token))
     return meaningful.length > 0 ? meaningful : rawTokens
 }
 
@@ -60,9 +72,10 @@ export function searchItems(
     items: IndexedItem[],
     query: string,
     filter: 'all' | SearchItemType = 'all',
-    limit = 40
+    limit = 40,
+    locale: Locale = 'it',
 ): IndexedItem[] {
-    const tokens = tokenize(query)
+    const tokens = tokenize(query, locale)
     if (tokens.length === 0) return []
 
     const scored: { item: IndexedItem; score: number; matched: number }[] = []
@@ -100,7 +113,7 @@ export function searchItems(
         (a, b) =>
             b.matched - a.matched ||
             b.score - a.score ||
-            a.item.title.localeCompare(b.item.title, 'it')
+            a.item.title.localeCompare(b.item.title, locale),
     )
 
     return scored.slice(0, limit).map((entry) => entry.item)

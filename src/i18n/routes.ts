@@ -290,8 +290,8 @@ function allPairs(): RoutePair[] {
     for (const dynamicMap of [LESSON_ROUTES, TEMPLATE_ROUTES, TIP_ROUTES, NEWS_ROUTES]) {
         for (const entry of Object.values(dynamicMap)) {
             pairs.push({
-                it: withTrailingSlash(entry.it),
-                en: withTrailingSlash(entry.en),
+                it: withTrailingSlash(entry.itPath),
+                en: withTrailingSlash(entry.enPath),
                 publishedEn: entry.publishedEn,
                 noIndex: entry.noIndex,
             })

@@ -8,28 +8,21 @@ import { Footer } from '@/components/ui/Footer'
 import { SOSButton } from '@/components/ui/SOSButton'
 import { FestiveSnow } from '@/components/ui/Festive'
 import { cn } from '@/lib/utils'
+import { isLessonPathForLocale } from '@/i18n/routes'
 
-function isLessonPath(pathname: string | null) {
-    return Boolean(pathname?.match(/^\/moduli\/(?!categoria\/)[^/]+\/(?!lezione\/?$)[^/]+\/?$/))
-}
 export function AppShell({ children }: { children: ReactNode }) {
     const pathname = usePathname()
-    const lessonMode = isLessonPath(pathname)
+    const lessonMode = isLessonPathForLocale(pathname)
 
     return (
         <div className="flex flex-col min-h-screen">
             {!lessonMode && <Header />}
             <Toaster position="top-center" richColors />
-            <main className={cn(
-                "flex-1 relative flex flex-col",
-                !lessonMode && "pt-20"
-            )}>
+            <main className={cn('flex-1 relative flex flex-col', !lessonMode && 'pt-20')}>
                 <div
                     className={cn(
                         'flex-1 flex flex-col',
-                        lessonMode
-                            ? 'w-full'
-                            : 'mx-auto w-full max-w-7xl px-4 pb-20 md:px-6 lg:px-8'
+                        lessonMode ? 'w-full' : 'mx-auto w-full max-w-7xl px-4 pb-20 md:px-6 lg:px-8',
                     )}
                 >
                     {children}
@@ -41,4 +34,3 @@ export function AppShell({ children }: { children: ReactNode }) {
         </div>
     )
 }
-

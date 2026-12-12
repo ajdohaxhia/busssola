@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import { Moon, Sun } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { THEME_STORAGE_KEY } from '@/lib/theme'
+import { useDictionary } from '@/i18n/LocaleContext'
 
 function applyTheme(dark: boolean) {
     document.documentElement.classList.toggle('dark', dark)
@@ -14,6 +15,7 @@ function applyTheme(dark: boolean) {
 /** Pulsante tema chiaro/scuro: la scelta viene salvata e ha la precedenza sul sistema. */
 export function ThemeToggle({ className }: { className?: string }) {
     const [dark, setDark] = useState<boolean | null>(null)
+    const dict = useDictionary()
 
     useEffect(() => {
         setDark(document.documentElement.classList.contains('dark'))
@@ -38,7 +40,7 @@ export function ThemeToggle({ className }: { className?: string }) {
         }
     }
 
-    const label = dark ? 'Attiva il tema chiaro' : 'Attiva il tema scuro'
+    const label = dark ? dict.theme.activateLight : dict.theme.activateDark
     return (
         <button
             type="button"
@@ -47,7 +49,7 @@ export function ThemeToggle({ className }: { className?: string }) {
             title={label}
             className={cn(
                 'inline-flex items-center justify-center rounded-md border border-border bg-surface text-secondary transition-colors hover:border-foreground/30 hover:text-foreground',
-                className
+                className,
             )}
         >
             {/* Prima dell'idratazione mostriamo entrambe le icone via CSS, così non c'è salto */}

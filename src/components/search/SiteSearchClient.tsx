@@ -8,41 +8,13 @@ import { cn } from '@/lib/utils'
 import type { SearchIndexPayload, SearchItemType } from '@/types/search'
 import { indexItem, searchItems } from '@/lib/search'
 import type { IndexedItem } from '@/lib/search'
+import { useDictionary, useLocale } from '@/i18n/LocaleContext'
+import { resolveStaticRoute } from '@/i18n/routes'
+import { LocalizedLink } from '@/components/ui/LocalizedLink'
 
-const TYPE_LABELS: Record<SearchItemType, string> = {
-    guida: 'Guida',
-    lezione: 'Procedura',
-    trucco: 'Trucco',
-    modello: 'Modello',
-    novita: 'Novità',
-    percorso: 'Percorso',
-    strumento: 'Strumento',
-    sezione: 'Sezione',
-}
-
-const FILTERS: { value: 'all' | SearchItemType; label: string }[] = [
-    { value: 'all', label: 'Tutto' },
-    { value: 'guida', label: 'Guide' },
-    { value: 'modello', label: 'Modelli' },
-    { value: 'trucco', label: 'Trucchi' },
-    { value: 'novita', label: 'Novità' },
-    { value: 'strumento', label: 'Strumenti' },
-]
-
-const SUGGESTIONS = [
-    'SPID',
-    'ISEE',
-    '730',
-    'NASpI',
-    'passaporto',
-    'cambio residenza',
-    'bonus',
-    'pensione',
-    'permesso di soggiorno',
-    'phishing',
-]
-
-export function CercaClient() {
+export function SiteSearchClient() {
+    const locale = useLocale()
+    const dict = useDictionary().search
     const [query, setQuery] = useState('')
     const [debounced, setDebounced] = useState('')
     const [items, setItems] = useState<IndexedItem[]>([])
@@ -52,6 +24,9 @@ export function CercaClient() {
 
     const inputRef = useRef<HTMLInputElement>(null)
     const resultRefs = useRef<(HTMLAnchorElement | null)[]>([])
+
+    const indexPath = locale === 'en' ? '/en/search-index.json' : '/search-index.json'
+    const searchBase = resolveStaticRoute('search', locale).href
 
     useEffect(() => {
         if (typeof window === 'undefined') return
@@ -66,7 +41,7 @@ export function CercaClient() {
         let cancelled = false
         setStatus('loading')
 
-        fetch('/search-index.json', { cache: 'force-cache' })
+        fetch(indexPath, { cache: 'force-cache' })
             .then((response) => {
                 if (!response.ok) throw new Error(`HTTP ${response.status}`)
                 return response.json() as Promise<SearchIndexPayload>
@@ -83,7 +58,7 @@ export function CercaClient() {
         return () => {
             cancelled = true
         }
-    }, [])
+    }, [indexPath])
 
     useEffect(() => {
         const timer = setTimeout(() => setDebounced(query), 150)
@@ -93,9 +68,9 @@ export function CercaClient() {
     useEffect(() => {
         if (typeof window === 'undefined') return
         const trimmed = debounced.trim()
-        const url = trimmed ? `/cerca/?q=${encodeURIComponent(trimmed)}` : '/cerca/'
+        const url = trimmed ? `${searchBase}?q=${encodeURIComponent(trimmed)}` : searchBase
         window.history.replaceState(null, '', url)
-    }, [debounced])
+    }, [debounced, searchBase])
 
     const counts = useMemo(() => {
         const map = new Map<string, number>()
@@ -105,7 +80,10 @@ export function CercaClient() {
         return map
     }, [items])
 
-    const results = useMemo(() => searchItems(items, debounced, filter), [items, debounced, filter])
+    const results = useMemo(
+        () => searchItems(items, debounced, filter, 40, locale),
+        [items, debounced, filter, locale],
+    )
 
     useEffect(() => {
         setActive(-1)
@@ -165,8 +143,8 @@ export function CercaClient() {
                     value={query}
                     onChange={(event) => setQuery(event.target.value)}
                     onKeyDown={handleInputKeyDown}
-                    placeholder="Cerca SPID, ISEE, NASpI, passaporto, bolletta, phishing…"
-                    aria-label="Cerca in tutto il sito"
+                    placeholder={dict.inputPlaceholder}
+                    aria-label={dict.inputAriaLabel}
                     aria-describedby="search-help"
                     className="h-16 w-full rounded-2xl border border-border bg-surface pl-14 pr-14 text-base shadow-sm focus:border-primary focus:outline-none focus:ring-4 focus:ring-primary/10"
                     autoComplete="off"
@@ -182,12 +160,11 @@ export function CercaClient() {
             </div>
 
             <p id="search-help" className="text-sm text-muted">
-                La ricerca avviene nel tuo browser: nessuna query viene inviata a un server. Digita almeno una parola,
-                poi usa le frecce ↑ ↓ per scorrere i risultati.
+                {dict.helpText}
             </p>
 
-            <div className="flex flex-wrap gap-2" role="group" aria-label="Filtra per tipo di contenuto">
-                {FILTERS.map((option) => {
+            <div className="flex flex-wrap gap-2" role="group" aria-label={dict.filterGroupAriaLabel}>
+                {dict.filters.map((option) => {
                     const isSelected = filter === option.value
                     const count = option.value === 'all' ? items.length : counts.get(option.value) ?? 0
                     return (
@@ -200,7 +177,7 @@ export function CercaClient() {
                                 'rounded-full border px-3 py-1.5 text-sm font-medium transition-colors',
                                 isSelected
                                     ? 'border-foreground bg-foreground text-background'
-                                    : 'border-border bg-surface text-secondary hover:border-foreground/40 hover:text-foreground'
+                                    : 'border-border bg-surface text-secondary hover:border-foreground/40 hover:text-foreground',
                             )}
                         >
                             {option.label}
@@ -211,14 +188,14 @@ export function CercaClient() {
             </div>
 
             <p className="text-sm text-secondary" aria-live="polite" aria-atomic="true">
-                {status === 'loading' && 'Caricamento indice…'}
-                {status === 'error' && 'Impossibile caricare l’indice di ricerca.'}
+                {status === 'loading' && dict.loadingLabel}
+                {status === 'error' && dict.errorLabel}
                 {status === 'ready' && trimmedQuery.length > 0 && (
                     <>
                         {results.length === 0
-                            ? 'Nessun risultato'
-                            : `${results.length}${results.length === 40 ? '+' : ''} risultat${results.length === 1 ? 'o' : 'i'}`}
-                        {' per '}
+                            ? dict.noResults
+                            : `${results.length}${results.length === 40 ? '+' : ''} ${results.length === 1 ? dict.resultSingular : dict.resultPlural}`}
+                        {` ${dict.forQuery} `}
                         <strong className="font-semibold text-foreground">“{trimmedQuery}”</strong>
                     </>
                 )}
@@ -227,24 +204,24 @@ export function CercaClient() {
             {status === 'error' && (
                 <div className="rounded-2xl border border-border bg-surface p-6 text-sm text-secondary">
                     <p>
-                        L’indice non è disponibile in questo momento. Puoi comunque consultare il{' '}
-                        <Link href="/moduli" className="font-semibold text-primary underline">
-                            catalogo delle guide
-                        </Link>{' '}
-                        o la{' '}
-                        <Link href="/mappa-del-sito" className="font-semibold text-primary underline">
-                            mappa del sito
-                        </Link>
-                        .
+                        {dict.errorFallbackBefore}
+                        <LocalizedLink routeKey="guides" className="font-semibold text-primary underline">
+                            {dict.errorCatalogLink}
+                        </LocalizedLink>
+                        {dict.errorFallbackMiddle}
+                        <LocalizedLink routeKey="sitemap" className="font-semibold text-primary underline">
+                            {dict.errorSitemapLink}
+                        </LocalizedLink>
+                        {dict.errorFallbackAfter}
                     </p>
                 </div>
             )}
 
             {trimmedQuery.length === 0 && status === 'ready' && (
                 <div className="space-y-4 rounded-2xl border border-border bg-surface p-6">
-                    <p className="text-sm font-semibold text-foreground">Ricerche frequenti</p>
+                    <p className="text-sm font-semibold text-foreground">{dict.frequentTitle}</p>
                     <div className="flex flex-wrap gap-2">
-                        {SUGGESTIONS.map((suggestion) => (
+                        {dict.suggestions.map((suggestion) => (
                             <button
                                 key={suggestion}
                                 type="button"
@@ -275,11 +252,11 @@ export function CercaClient() {
                                 className={cn(
                                     'group flex items-start gap-4 rounded-2xl border bg-surface px-5 py-4 transition-colors',
                                     'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background',
-                                    active === index ? 'border-primary' : 'border-border hover:border-primary/60'
+                                    active === index ? 'border-primary' : 'border-border hover:border-primary/60',
                                 )}
                             >
                                 <span className="mt-0.5 w-24 shrink-0 text-[10px] font-semibold uppercase tracking-widest text-primary">
-                                    {TYPE_LABELS[item.type]}
+                                    {dict.typeLabels[item.type]}
                                 </span>
                                 <span className="min-w-0 flex-1">
                                     <span className="block font-semibold leading-snug text-foreground group-hover:underline">
@@ -306,11 +283,9 @@ export function CercaClient() {
 
             {status === 'ready' && trimmedQuery.length > 0 && results.length === 0 && (
                 <div className="space-y-4 rounded-2xl border border-border bg-surface p-6">
-                    <p className="text-sm text-secondary">
-                        Prova con un termine più semplice oppure esplora le aree tematiche.
-                    </p>
+                    <p className="text-sm text-secondary">{dict.emptyPrompt}</p>
                     <div className="flex flex-wrap gap-2">
-                        {SUGGESTIONS.slice(0, 6).map((suggestion) => (
+                        {dict.suggestions.slice(0, 6).map((suggestion) => (
                             <button
                                 key={suggestion}
                                 type="button"
