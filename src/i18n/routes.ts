@@ -197,7 +197,7 @@ export const MODULE_EN_SLUGS: Record<string, { slug: string; publishedEn: boolea
     'modulo-36-animali-affezione': { slug: 'pets-and-registration', publishedEn: false },
     'modulo-37-impresa-camerale': { slug: 'sole-traders-and-chamber-of-commerce', publishedEn: false },
     'modulo-99-kit-checklist': { slug: 'document-kits-and-checklists', publishedEn: false },
-    'cambio-residenza': { slug: 'change-of-residence', publishedEn: false },
+    'cambio-residenza': { slug: 'change-of-residence', publishedEn: true },
     'cie-richiesta': { slug: 'electronic-id-card-cie', publishedEn: true },
     'telefono-rubato': { slug: 'stolen-or-lost-phone', publishedEn: false },
     'busta-paga': { slug: 'understanding-your-payslip', publishedEn: false },
@@ -273,6 +273,11 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
     'cie-richiesta/cie-richiesta-rinnovo': {
         itPath: '/moduli/cie-richiesta/richiesta-rinnovo-cie/',
         enPath: '/en/guides/electronic-id-card-cie/request-renew-cie/',
+        publishedEn: true,
+    },
+    'cambio-residenza/cambio-residenza-procedura': {
+        itPath: '/moduli/cambio-residenza/come-fare-cambio-residenza/',
+        enPath: '/en/guides/change-of-residence/how-to-change-residence/',
         publishedEn: true,
     },
 }
