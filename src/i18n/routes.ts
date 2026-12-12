@@ -154,7 +154,7 @@ export const MODULE_EN_SLUGS: Record<string, { slug: string; publishedEn: boolea
     'modulo-01-primo-soccorso': { slug: 'digital-first-aid', publishedEn: true },
     'modulo-01b-primo-soccorso': { slug: 'digital-first-aid-cases', publishedEn: false },
     'modulo-02-account-security': { slug: 'account-security', publishedEn: true },
-    'modulo-02b-account-security': { slug: 'privacy-and-security-checkup', publishedEn: false },
+    'modulo-02b-account-security': { slug: 'privacy-and-security-checkup', publishedEn: true },
     'modulo-03-truffe-phishing': { slug: 'scams-and-phishing', publishedEn: true },
     'modulo-03b-truffe-phishing': { slug: 'specific-scam-cases', publishedEn: true },
     'modulo-04-sextortion-ricatti': { slug: 'sextortion-and-blackmail', publishedEn: false },
@@ -1087,6 +1087,22 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
     'modulo-02-account-security/passkey-guide': {
         itPath: '/moduli/modulo-02-account-security/come-usare-le-passkey-guida-pratica/',
         enPath: '/en/guides/account-security/how-to-use-passkeys/',
+        publishedEn: true,
+    },
+    // --- FASE 4: Modulo 02b (Checkup Privacy & Sicurezza) ---
+    'modulo-02b-account-security/google-privacy-audit': {
+        itPath: '/moduli/modulo-02b-account-security/google-privacy-checkup-guida-completa/',
+        enPath: '/en/guides/privacy-and-security-checkup/google-privacy-checkup/',
+        publishedEn: true,
+    },
+    'modulo-02b-account-security/data-breach-response': {
+        itPath: '/moduli/modulo-02b-account-security/data-breach-violazione-dati-cosa-fare/',
+        enPath: '/en/guides/privacy-and-security-checkup/data-breach-response/',
+        publishedEn: false,
+    },
+    'modulo-02b-account-security/digital-inheritance-setup': {
+        itPath: '/moduli/modulo-02b-account-security/eredita-digitale-contatto-erede-dati/',
+        enPath: '/en/guides/privacy-and-security-checkup/digital-inheritance-legacy-contact/',
         publishedEn: true,
     },
 }
