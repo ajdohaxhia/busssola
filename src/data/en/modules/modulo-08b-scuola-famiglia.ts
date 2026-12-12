@@ -22,65 +22,65 @@ export const EN_MODULO_08B: EnglishModuleTranslation = {
     lessons: {
         'sharenting-risks': {
             id: 'sharenting-risks',
-            title: 'Sharenting: The Risks of Pride',
-            seoTitle: 'Sharenting: Why Posting Your Child’s Photos Is Risky',
+            title: 'Sharenting: A Digital Identity Without Consent',
+            seoTitle: 'Sharenting: The Digital Identity You Build for Your Child',
             seoDescription:
-                'How a child’s digital identity is built without consent, which photos expose location and school, and the checks to run before posting.',
+                'What sharenting means, why photos of children feed abuse circuits and fake profiles, and how to audit the photos you already published.',
             audience: ['parents', 'teachers'],
             summary:
-                'Why posting photos of your children on social media can expose them to dangers you did not consider.',
+                'Why a public feed built on your child’s photos becomes a permanent record they never agreed to.',
             scenario:
-                'You are proud of your child’s achievements and regularly post photos of their daily life, school and sport on social profiles open to everyone.',
+                'Your profile has been public since your child was born and holds years of photos: bath time, the first day of school, the swimming pool. Your child is now older and asks you to remove one of them.',
             question: 'What is wrong with sharing the joy of my children?',
             whatIsHappening:
-                'Sharenting (share + parenting) builds a digital identity for a child without consent. These photos can be stolen to create fake profiles, feed “non-conventional” child sexual abuse material circuits or expose the child to future bullying. Once they are online, you lose control of the image.',
+                'Sharenting (share + parenting) builds a digital identity for a child without consent. The photos can be stolen to create fake profiles, feed “non-conventional” child sexual abuse material circuits or expose the child to future bullying. They also stay searchable for years, and the child can later ask for their removal under data protection law.',
             warningSigns: [
-                'You get comments from unknown accounts that seem too interested in the details of the photos.',
-                'The photos include details of the school, the park or the house (unintentional location data).',
-                'The social profile you post on is “Public” and anyone can download the images.',
+                'Unknown accounts follow you and comment on details that only a local would notice.',
+                'Pages you do not know have shared your child’s photos.',
+                'Your child asks you to delete a photo or says they feel exposed by it.',
             ],
             doNow: [
-                'Set your social profiles to “Private” and allow only close friends to see them.',
-                'Avoid posting photos where the child’s face is clearly visible (use emoji or shots from behind).',
-                'Never post photos of the child in intimate situations (bath, beach, skimpy clothing).',
-                'Ask the other parent for permission before posting (it is a legal requirement in Italy).',
+                'List every place where your child’s photos appear, family group chats included.',
+                'Delete the posts where the child is recognisable in an intimate setting.',
+                'Change the audience of past posts to “Friends” only.',
+                'Explain to the child what you publish about them and why.',
             ],
             steps: [
-                'Set your social profiles to “Private” and allow only close friends to see them.',
-                'Avoid posting photos where the child’s face is clearly visible (use emoji or shots from behind).',
-                'Never post photos of the child in intimate situations (bath, beach, skimpy clothing).',
-                'Ask the other parent for permission before posting (it is a legal requirement in Italy).',
+                'Audit your past posts and remove bath, swimwear, health and school details.',
+                'Check which pages or accounts have shared your child’s photos and ask for removal.',
+                'Remove the location tag and the metadata before you publish anything new.',
+                'Ask the child, as soon as they are old enough, before publishing any photo.',
             ],
             dontDo: [
-                'Do not post photos with the school uniform or identifiable sports club logos.',
-                'Do not tag the location of the house or the school.',
-                'Do not ignore the child’s right to privacy: they have digital dignity too.',
+                'Do not publish a photo your child has asked you to take down: their refusal comes first.',
+                'Do not tag the house, the school or the sports club in the caption.',
+                'Do not treat the profile as a family album: it is a public archive.',
             ],
             preserveEvidence: [
-                'If you find a photo of your child on a profile you do not know, take a screenshot and report it to the platform immediately.',
+                'If an unknown profile reuses a photo of your child, take a screenshot of the profile and of the post before reporting it.',
             ],
             askHelpWhen: [
-                'If you discover your child’s photos are circulating on external sites or forums.',
-                'If you receive threats or extortion attempts linked to those photos.',
+                'If your child’s photos appear on sites, forums or profiles you do not know.',
+                'If someone uses those photos to threaten or pressure your family.',
             ],
             whoCanHelp: [
-                'Garante Privacy (report removal of children’s photos)',
+                'Garante Privacy (removal of children’s photos)',
                 'Polizia Postale',
                 'Child protection organisations (Save the Children)',
             ],
-            checklist: ['Private profile', 'Face hidden', 'No school locations', 'Other parent’s consent'],
+            checklist: ['Past posts audited', 'Intimate images removed', 'Audience limited to friends', 'Child consulted'],
             faqs: [
                 {
-                    q: '“Sharenting: The Risks of Pride”: what is the commonest mistake to avoid?',
-                    a: 'Do not post photos with the school uniform or identifiable sports club logos.',
+                    q: '“Sharenting: A Digital Identity Without Consent”: what is the commonest mistake to avoid?',
+                    a: 'Do not publish a photo your child has asked you to take down: their refusal comes first.',
                 },
                 {
-                    q: '“Sharenting: The Risks of Pride”: who can I ask for help?',
-                    a: 'You can turn to: the Garante Privacy (report removal of children’s photos); the Polizia Postale; child protection organisations (Save the Children) — especially if you discover your child’s photos are circulating on external sites or forums.',
+                    q: '“Sharenting: A Digital Identity Without Consent”: who can I ask for help?',
+                    a: 'You can turn to: the Garante Privacy (removal of children’s photos); the Polizia Postale; child protection organisations (Save the Children) — especially if your child’s photos appear on sites, forums or profiles you do not know.',
                 },
                 {
-                    q: '“Sharenting: The Risks of Pride”: what is the first step?',
-                    a: 'Set your social profiles to “Private” and allow only close friends to see them.',
+                    q: '“Sharenting: A Digital Identity Without Consent”: what is the first step?',
+                    a: 'List every place where your child’s photos appear, family group chats included.',
                 },
             ],
             sources: [
