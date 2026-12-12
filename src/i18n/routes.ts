@@ -81,7 +81,7 @@ export const STATIC_ROUTES: Record<StaticRouteKey, StaticRouteEntry> = {
     creator: { key: 'creator', it: '/adelajdo-haxhiaj/', en: '/en/adelajdo-haxhiaj/', publishedEn: false, phase: 3 },
     sitemap: { key: 'sitemap', it: '/mappa-del-sito/', en: '/en/sitemap/', publishedEn: false, phase: 3 },
 
-    guides: { key: 'guides', it: '/moduli/', en: '/en/guides/', publishedEn: false, phase: 2 },
+    guides: { key: 'guides', it: '/moduli/', en: '/en/guides/', publishedEn: true, phase: 2 },
     templates: { key: 'templates', it: '/modelli/', en: '/en/templates/', publishedEn: false, phase: 2 },
     comparisons: { key: 'comparisons', it: '/confronti/', en: '/en/comparisons/', publishedEn: false, phase: 2 },
     comparisonSpidCieWallet: {
@@ -167,7 +167,7 @@ export const MODULE_EN_SLUGS: Record<string, { slug: string; publishedEn: boolea
     'modulo-07b-privacy-smartphone': { slug: 'smartphone-privacy-advanced', publishedEn: false },
     'modulo-08-scuola-famiglia': { slug: 'school-and-digital-family', publishedEn: false },
     'modulo-08b-scuola-famiglia': { slug: 'school-and-family-deep-dive', publishedEn: false },
-    'modulo-09-documenti-identita': { slug: 'identity-documents', publishedEn: false },
+    'modulo-09-documenti-identita': { slug: 'identity-documents', publishedEn: true },
     'modulo-10-lavoro-disoccupazione': { slug: 'work-and-unemployment', publishedEn: false },
     'modulo-11-documenti-identita-avanzata': { slug: 'identity-documents-advanced', publishedEn: false },
     'modulo-12-lavoro-diritti': { slug: 'workers-rights', publishedEn: false },
@@ -239,8 +239,50 @@ export interface DynamicSlugMapping {
  * Registri dinamici popolati nelle Fasi 2-5 mano a mano che lezioni, modelli,
  * trucchi e novità vengono tradotti per intero.
  */
-export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {}
-export const TEMPLATE_ROUTES: Record<string, DynamicSlugMapping> = {}
+export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
+    'modulo-09-documenti-identita/spid-request': {
+        itPath: '/moduli/modulo-09-documenti-identita/come-richiedere-lo-spid/',
+        enPath: '/en/guides/identity-documents/how-to-get-spid/',
+        publishedEn: false,
+    },
+    'modulo-09-documenti-identita/spid-recovery': {
+        itPath: '/moduli/modulo-09-documenti-identita/come-recuperare-credenziali-spid/',
+        enPath: '/en/guides/identity-documents/recover-spid-credentials/',
+        publishedEn: true,
+    },
+    'modulo-09-documenti-identita/anpr-residenza': {
+        itPath: '/moduli/modulo-09-documenti-identita/cambio-residenza-online-anpr/',
+        enPath: '/en/guides/identity-documents/online-change-of-residence-anpr/',
+        publishedEn: true,
+    },
+    'modulo-09-documenti-identita/cie-puk-recovery': {
+        itPath: '/moduli/modulo-09-documenti-identita/recuperare-pin-puk-cie/',
+        enPath: '/en/guides/identity-documents/recover-cie-pin-puk/',
+        publishedEn: false,
+    },
+    'modulo-09-documenti-identita/pagopa-payment': {
+        itPath: '/moduli/modulo-09-documenti-identita/come-pagare-avviso-pagopa/',
+        enPath: '/en/guides/identity-documents/how-to-pay-pagopa-notice/',
+        publishedEn: true,
+    },
+    'modulo-09-documenti-identita/it-wallet-documenti-digitali': {
+        itPath: '/moduli/modulo-09-documenti-identita/come-usare-it-wallet-app-io/',
+        enPath: '/en/guides/identity-documents/how-to-use-it-wallet-app-io/',
+        publishedEn: false,
+    },
+}
+export const TEMPLATE_ROUTES: Record<string, DynamicSlugMapping> = {
+    spid: {
+        itPath: '/modelli/spid/',
+        enPath: '/en/templates/spid/',
+        publishedEn: true,
+    },
+    'it-wallet': {
+        itPath: '/modelli/it-wallet/',
+        enPath: '/en/templates/it-wallet/',
+        publishedEn: false,
+    },
+}
 export const TIP_ROUTES: Record<string, DynamicSlugMapping> = {}
 export const NEWS_ROUTES: Record<string, DynamicSlugMapping> = {}
 
@@ -417,4 +459,32 @@ export function getPublishedEnStaticRoutes(): StaticRouteEntry[] {
 
 export function getAllRoutePairs(): RoutePair[] {
     return PAIRS
+}
+
+export function getPublishedModuleEnSlug(moduleId: string): string | undefined {
+    const cfg = MODULE_EN_SLUGS[moduleId]
+    return cfg?.publishedEn ? cfg.slug : undefined
+}
+
+export function getModuleIdByEnSlug(enSlug: string): string | undefined {
+    return Object.entries(MODULE_EN_SLUGS).find(([, cfg]) => cfg.publishedEn && cfg.slug === enSlug)?.[0]
+}
+
+export function getPublishedEnModuleIds(): string[] {
+    return Object.entries(MODULE_EN_SLUGS)
+        .filter(([, cfg]) => cfg.publishedEn)
+        .map(([id]) => id)
+}
+
+export function getLessonEnSlug(moduleId: string, lessonId: string): string | undefined {
+    const entry = LESSON_ROUTES[`${moduleId}/${lessonId}`]
+    if (!entry?.publishedEn) return undefined
+    const segments = entry.enPath.replace(/\/$/, '').split('/')
+    return segments[segments.length - 1]
+}
+
+export function getPublishedEnTemplateSlugs(): string[] {
+    return Object.entries(TEMPLATE_ROUTES)
+        .filter(([, entry]) => entry.publishedEn)
+        .map(([slug]) => slug)
 }
