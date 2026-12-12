@@ -88,10 +88,19 @@ export const EN_OFFICIAL_SOURCE_LABELS: Record<string, { name: string; ente: str
     spidHelpdesk: { name: 'SPID HelpDesk (in Italian)', ente: 'AgID' },
     spidAssistenzaIdp: { name: 'SPID Identity Provider Support (in Italian)', ente: 'AgID' },
     anprResidenza: { name: 'ANPR — Change of residence (in Italian)', ente: 'Ministry of the Interior / ANPR' },
-    cieRecuperoPuk: { name: 'CIE — PUK recovery', ente: 'Ministry of the Interior' },
+    cieHome: { name: 'CIE Portal — Electronic Identity Card (in Italian)', ente: 'Ministry of the Interior' },
+    cieRecuperoPuk: { name: 'CIE — PUK recovery (in Italian)', ente: 'Ministry of the Interior' },
     pagopaComePagare: { name: 'How to pay with pagoPA (in Italian)', ente: 'pagoPA S.p.A.' },
     pagopaPhishing: { name: 'Avoiding pagoPA phishing scams (in Italian)', ente: 'pagoPA S.p.A.' },
     appIo: { name: 'IO App (in Italian)', ente: 'pagoPA S.p.A.' },
+    passaportoPolizia: { name: 'Passport — Polizia di Stato (in Italian)', ente: 'Polizia di Stato' },
+    pecAgid: { name: 'PEC — Certified Email (in Italian)', ente: 'AgID' },
+    fseSalute: { name: 'Electronic Health Record — FSE (in Italian)', ente: 'Ministry of Health' },
+    permessoSoggiorno: { name: 'Residence permits — Titoli di soggiorno (in Italian)', ente: 'Ministry of the Interior' },
+    cittadinanzaInterno: { name: 'Citizenship — Cittadinanza (in Italian)', ente: 'Ministry of the Interior' },
+    emergenza112: { name: '112 Emergency Number', ente: 'Italian State' },
+    commissariatoPs: { name: 'Commissariato di PS Online (in Italian)', ente: 'Polizia di Stato' },
+    psDenunceWeb: { name: 'Polizia di Stato — Online Reports (in Italian)', ente: 'Polizia di Stato' },
 }
 
 export type LocalizedLesson = Lesson & {

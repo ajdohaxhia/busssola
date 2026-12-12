@@ -241,4 +241,58 @@ export const OFFICIAL_GLOSSARY: Record<string, GlossaryEntry> = {
         firstOccurrenceEn: 'AIRE (Register of Italians Resident Abroad)',
         shortEn: 'AIRE',
     },
+    inad: {
+        id: 'inad',
+        italianTerm: 'INAD',
+        firstOccurrenceEn: 'INAD (Italy’s National Index of Digital Domiciles for citizens)',
+        shortEn: 'INAD',
+    },
+    firmaDigitale: {
+        id: 'firmaDigitale',
+        italianTerm: 'Firma Digitale (FEQ)',
+        firstOccurrenceEn: 'Firma Digitale (Qualified Electronic Signature with the legal value of a handwritten signature)',
+        shortEn: 'digital signature',
+    },
+    team: {
+        id: 'team',
+        italianTerm: 'TEAM',
+        firstOccurrenceEn: 'TEAM (European Health Insurance Card — EHIC, printed on the reverse of the Tessera Sanitaria)',
+        shortEn: 'EHIC (TEAM)',
+    },
+    asl: {
+        id: 'asl',
+        italianTerm: 'ASL',
+        firstOccurrenceEn: 'ASL (local public health authority)',
+        shortEn: 'ASL',
+    },
+    sui: {
+        id: 'sui',
+        italianTerm: 'Sportello Unico per l’Immigrazione (SUI)',
+        firstOccurrenceEn: 'Sportello Unico per l’Immigrazione (unified immigration desk at the Prefettura)',
+        shortEn: 'Sportello Unico',
+    },
+    nullaOsta: {
+        id: 'nullaOsta',
+        italianTerm: 'Nulla Osta',
+        firstOccurrenceEn: 'Nulla Osta (official administrative clearance issued by Italian authorities)',
+        shortEn: 'Nulla Osta',
+    },
+    marcaDaBollo: {
+        id: 'marcaDaBollo',
+        italianTerm: 'Marca da bollo',
+        firstOccurrenceEn: 'Marca da bollo (official statutory revenue stamp purchased from an authorised tobacconist)',
+        shortEn: 'revenue stamp (marca da bollo)',
+    },
+    poliziaLocale: {
+        id: 'poliziaLocale',
+        italianTerm: 'Polizia Locale / Vigili Urbani',
+        firstOccurrenceEn: 'Polizia Locale (municipal police officers who verify registered residence addresses)',
+        shortEn: 'Polizia Locale',
+    },
+    decretoFlussi: {
+        id: 'decretoFlussi',
+        italianTerm: 'Decreto Flussi',
+        firstOccurrenceEn: 'Decreto Flussi (Italy’s annual entry and work quota decree)',
+        shortEn: 'Decreto Flussi',
+    },
 }

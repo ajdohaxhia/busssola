@@ -198,7 +198,7 @@ export const MODULE_EN_SLUGS: Record<string, { slug: string; publishedEn: boolea
     'modulo-37-impresa-camerale': { slug: 'sole-traders-and-chamber-of-commerce', publishedEn: false },
     'modulo-99-kit-checklist': { slug: 'document-kits-and-checklists', publishedEn: false },
     'cambio-residenza': { slug: 'change-of-residence', publishedEn: false },
-    'cie-richiesta': { slug: 'electronic-id-card-cie', publishedEn: false },
+    'cie-richiesta': { slug: 'electronic-id-card-cie', publishedEn: true },
     'telefono-rubato': { slug: 'stolen-or-lost-phone', publishedEn: false },
     'busta-paga': { slug: 'understanding-your-payslip', publishedEn: false },
     'phishing-bancario': { slug: 'bank-phishing-defence', publishedEn: false },
@@ -269,6 +269,11 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
         itPath: '/moduli/modulo-09-documenti-identita/come-usare-it-wallet-app-io/',
         enPath: '/en/guides/identity-documents/how-to-use-it-wallet-app-io/',
         publishedEn: false,
+    },
+    'cie-richiesta/cie-richiesta-rinnovo': {
+        itPath: '/moduli/cie-richiesta/richiesta-rinnovo-cie/',
+        enPath: '/en/guides/electronic-id-card-cie/request-renew-cie/',
+        publishedEn: true,
     },
 }
 export const TEMPLATE_ROUTES: Record<string, DynamicSlugMapping> = {

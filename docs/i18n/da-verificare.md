@@ -118,3 +118,160 @@ Questo file raccoglie le discrepanze riscontrate verificando le guide e i modell
 ### Verifica modello confermato e pubblicato nel pilota
 
 - **`spid` (`Kit richiesta SPID`)**: `/modelli/spid/` → `/en/templates/spid/` (`publishedEn: true`). Verifica su `https://www.spid.gov.it/`: non contiene stime errate di gratuità assoluta e rimanda al confronto ufficiale dei provider su `spid.gov.it`. **Confermato**.
+
+---
+
+## Fase 2A (resto): `cie-richiesta`, `cambio-residenza`, `modulo-11`, `modulo-17`, modelli collegati e confronto SPID/CIE/IT-Wallet
+
+### A. Moduli e lezioni con problemi di gravità **Alta** (`publishedEn: false` — restano segnalate in italiano)
+
+#### 1. `modulo-11-documenti-identita-avanzata` / `richiesta-rinnovo-passaporto` (`passaporto-richiesta`)
+- **URL IT**: `/moduli/modulo-11-documenti-identita-avanzata/richiesta-rinnovo-passaporto/`
+- **URL EN pianificato**: `/en/guides/identity-documents-advanced/request-renew-passport/` (`publishedEn: false`)
+- **Frase italiana attuale**:
+  - `steps[2]`: `"Paga il bollettino postale di 42,50€"`
+  - `whatToPrepare[3]` / `checklist[1]` / `commonErrors[2]`: `"Ricevuta del bollettino postale"`, `"Bollettino postale pagato"`, `"Sbagliare l'intestazione del bollettino postale"`
+  - `sources[0].url`: `"https://www.poliziadistato.it/articolo/il-rilascio-del-passaporto"`
+  - `officialLinks[0]`: `"https://www.passaportonline.poliziadistato.it/"`
+- **Cosa dice la fonte ufficiale**:
+  1. Dal **1° dicembre 2025** la Polizia di Stato ha abolito il vecchio bollettino postale cartaceo per il rilascio del passaporto ordinario: il contributo per il libretto è stato adeguato da 42,50 € a **42,70 €** e va versato esclusivamente tramite **pagoPA** (canali fisici/digitali di Poste Italiane o PSP aderenti, oppure avviso pagoPA generato direttamente su Agenda Passaporto).
+  2. L'URL `https://www.poliziadistato.it/articolo/il-rilascio-del-passaporto` restituisce **HTTP 404** (la scheda attiva è `https://www.poliziadistato.it/articolo/passaporto`). Inoltre `https://www.passaportonline.poliziadistato.it/` (con `www.`) restituisce **HTTP 502**, mentre `https://passaportonline.poliziadistato.it/` (senza `www.`) risponde **HTTP 200**.
+- **URL fonti ufficiali controllate**:
+  - https://www.poliziadistato.it/articolo/passaporto (HTTP 200)
+  - https://passaportonline.poliziadistato.it/ (HTTP 200)
+  - https://www.poliziadistato.it/articolo/il-rilascio-del-passaporto (**HTTP 404**)
+- **Data del controllo**: `2026-12-12`
+- **Gravità**: **Alta** (importo errato 42,50 € anziché 42,70 € e canale di pagamento abolito — rischio di versamento errato o mancato rilascio allo sportello in Questura).
+
+#### 2. `modulo-11-documenti-identita-avanzata` / `passaporto-per-minori-come-richiederlo` (`passaporto-minori`)
+- **URL IT**: `/moduli/modulo-11-documenti-identita-avanzata/passaporto-per-minori-come-richiederlo/`
+- **URL EN pianificato**: `/en/guides/identity-documents-advanced/passports-for-minors/` (`publishedEn: false`)
+- **Frase italiana attuale**:
+  - `checklist[1]`: `"Bollettino da 42,50€ pagato a nome del minore"`
+  - `dontDo[1]`: `"Non dimenticare l'originale del documento dell'altro genitore se non è presente"`
+- **Cosa dice la fonte ufficiale**:
+  1. Stessa criticità del passaporto ordinario: l'importo del libretto è **42,70 €** pagabili tramite **pagoPA** (con nome, cognome e codice fiscale del minore), non più tramite bollettino postale da 42,50 €.
+  2. Se l'altro genitore non è presente allo sportello, la Polizia di Stato richiede il modulo di **atto di assenso firmato in originale** accompagnato da **fotocopia fronte/retro del documento d'identità firmata** dall'altro genitore (non il documento originale dell'assente).
+- **URL fonte ufficiale controllata**:
+  - https://www.poliziadistato.it/articolo/191 (HTTP 200)
+  - https://www.poliziadistato.it/articolo/passaporto (HTTP 200)
+- **Data del controllo**: `2026-12-12`
+- **Gravità**: **Alta** (importo/canale di pagamento obsoleti + indicazione errata sul documento dell'altro genitore che può far saltare l'appuntamento in Questura).
+
+#### 3. `modulo-11-documenti-identita-avanzata` / `recupero-pin-puk-cie-smarriti` (`cie-pin-puk-smarriti`)
+- **URL IT**: `/moduli/modulo-11-documenti-identita-avanzata/recupero-pin-puk-cie-smarriti/`
+- **URL EN pianificato**: `/en/guides/identity-documents-advanced/lost-cie-pin-puk/` (`publishedEn: false`)
+- **Frase italiana attuale**:
+  - `steps[2]`: `"Se non hai nulla, usa la funzione di recupero su App CieID (se avevi attivato il recupero)"`
+  - `sources[0].url`: `"https://www.cartaidentita.interno.gov.it/info-utili/pin-e-puk/"`
+- **Cosa dice la fonte ufficiale**:
+  1. L'app **CieID** permette il recupero del **PUK** (non direttamente del PIN) tramite NFC + numero di serie della carta se al momento della richiesta in Comune/Consolato sono stati associati email o cellulare (non è una funzione opzionale attivata prima dall'utente); inoltre per sicurezza il PUK viene reso disponibile solo **dopo 48 ore** dalla richiesta.
+  2. L'URL `https://www.cartaidentita.interno.gov.it/info-utili/pin-e-puk/` restituisce **HTTP 404** (la pagina corretta è `https://www.cartaidentita.interno.gov.it/info-utili/recupero-puk/`).
+- **URL fonti ufficiali controllate**:
+  - https://www.cartaidentita.interno.gov.it/info-utili/recupero-puk/ (HTTP 200)
+  - https://www.cartaidentita.interno.gov.it/info-utili/pin-e-puk/ (**HTTP 404**)
+- **Data del controllo**: `2026-12-12`
+- **Gravità**: **Alta** (omette l'attesa di 48 ore e descrive in modo impreciso il recupero via app CieID — rischio perdita scadenze urgenti + URL primario 404).
+
+#### 4. `modulo-11-documenti-identita-avanzata` / `come-scegliere-provider-spid` (`spid-scelta-provider`)
+- **URL IT**: `/moduli/modulo-11-documenti-identita-avanzata/come-scegliere-provider-spid/`
+- **URL EN pianificato**: `/en/guides/identity-documents-advanced/choosing-a-spid-provider/` (`publishedEn: false`)
+- **Frase italiana attuale**:
+  - `steps[1]`: `"Verifica quali offrono il riconoscimento gratuito (es. di persona alle Poste o con CIE/CNS)"`
+- **Cosa dice la fonte ufficiale**:
+  - L'identificazione di persona presso gli uffici di **Poste Italiane** non è gratuita per l'utente ordinario: PosteID prevede **12,00 € una tantum** allo sportello postale e un **canone annuale di 6,00 €/anno** dal secondo anno (fatte salve esenzioni specifiche: over 75, minorenni, AIRE, uso professionale). Indicare Poste tra gli esempi di riconoscimento gratuito espone a costi non previsti.
+- **URL fonti ufficiali controllate**:
+  - https://www.spid.gov.it/cos-e-spid/come-scegliere-tra-gli-idp/ (HTTP 200)
+  - https://posteid.poste.it/rinnovo_prelogin.shtml
+- **Data del controllo**: `2026-12-12`
+- **Gravità**: **Alta** (esempio di "riconoscimento gratuito" che nella realtà comporta costi di attivazione 12 € e canone annuo 6 €).
+
+#### 5. `modulo-11-documenti-identita-avanzata` / `it-wallet-documenti-digitali-app-io` (`it-wallet-documenti-digitali-app-io`)
+- **URL IT**: `/moduli/modulo-11-documenti-identita-avanzata/it-wallet-documenti-digitali-app-io/`
+- **URL EN pianificato**: `/en/guides/identity-documents-advanced/it-wallet-digital-documents-app-io/` (`publishedEn: false`)
+- **Frase italiana attuale**:
+  - `steps[1]` / `whatToPrepare[0]`: `"Accedi all'App IO utilizzando le tue credenziali SPID (livello 2) o CIE..."`, `"Identità digitale SPID o carta d'identità elettronica CIE con PIN/PUK"`
+  - `sources[0].url`: `"https://innovazione.gov.it/notizie/articoli/it-wallet-il-portafoglio-digitale-degli-italiani/"`
+- **Cosa dice la fonte ufficiale**:
+  - Stesse criticità rilevate nel pilota (`modulo-09`): per attivare IT-Wallet su App IO servono **CIE fisica + smartphone NFC** anche accedendo tramite SPID (`wallet.gov.it/come-iniziare/`); inoltre l'URL `innovazione.gov.it` è **HTTP 404**.
+- **URL fonti ufficiali controllate**:
+  - https://wallet.gov.it/come-iniziare/ (HTTP 200)
+  - https://innovazione.gov.it/notizie/articoli/it-wallet-il-portafoglio-digitale-degli-italiani/ (**HTTP 404**)
+- **Data del controllo**: `2026-12-12`
+- **Gravità**: **Alta**.
+
+#### 6. `modulo-17-immigrazione` / `rinnovo-permesso-documenti-comuni` (`rinnovo-permesso-documenti`)
+- **URL IT**: `/moduli/modulo-17-immigrazione/rinnovo-permesso-documenti-comuni/`
+- **URL EN pianificato**: `/en/guides/immigration-and-permits/renewing-your-residence-permit/` (`publishedEn: false`)
+- **Frase italiana attuale**:
+  - `synthesis`: `"La domanda va presentata tra 60 e 90 giorni prima della scadenza, a seconda della durata del permesso attuale."`
+  - `whenToDo` e FAQ 1: `"Almeno 60 giorni prima della scadenza del permesso attuale."`
+  - `sources[0].url`: `"https://www.poliziadistato.it/articolo/rinnovo-del-permesso-di-soggiorno"`
+- **Cosa dice la fonte ufficiale**:
+  1. Il **D.Lgs. 16 aprile 2026, n. 83** (G.U. n. 115 del 20 maggio 2026, recepimento della Direttiva UE 2024/1233) ha modificato l'art. 5 del Testo Unico Immigrazione (D.Lgs. 286/1998) portando il termine ordinario di presentazione della domanda di rinnovo ad **almeno 90 giorni prima della scadenza** (superando la precedente regola dei 60 giorni).
+  2. L'URL `https://www.poliziadistato.it/articolo/rinnovo-del-permesso-di-soggiorno` restituisce **HTTP 404**.
+- **URL fonti ufficiali controllate**:
+  - https://www.integrazionemigranti.gov.it/ (HTTP 200)
+  - https://www.poliziadistato.it/articolo/rinnovo-del-permesso-di-soggiorno (**HTTP 404**)
+- **Data del controllo**: `2026-12-12`
+- **Gravità**: **Alta** (scadenza legale di rinnovo modificata dal D.Lgs. 83/2026 — rischio di ritardo rispetto al nuovo termine dei 90 giorni e link primario 404).
+
+#### 7. `modulo-17-immigrazione` / `ricongiungimento-familiare-orientamento` (`ricongiungimento-familiare`)
+- **URL IT**: `/moduli/modulo-17-immigrazione/ricongiungimento-familiare-orientamento/`
+- **URL EN pianificato**: `/en/guides/immigration-and-permits/family-reunification-overview/` (`publishedEn: false`)
+- **Frase italiana attuale**:
+  - `steps` e `checklist`: indicano solo requisito di reddito, idoneità alloggiativa e domanda telematica al SUI senza alcun requisito minimo di anzianità di soggiorno regolare in Italia.
+- **Cosa dice la fonte ufficiale**:
+  - Il **D.L. 11 ottobre 2024, n. 145** convertito dalla **Legge 9 dicembre 2024, n. 187** (art. 28, comma 1-bis D.Lgs. 286/1998) richiede ora un periodo di **soggiorno legale ininterrotto di almeno 2 anni** in Italia per chiedere il ricongiungimento familiare di coniuge, genitori a carico e figli maggiorenni totalmente invalidi (fatti salvi figli minori e titolari di protezione internazionale). Chi è appena arrivato in Italia e prepara traduzioni, legalizzazioni e certificato di idoneità alloggiativa prima dei 2 anni va incontro a rigetto e costi persi.
+- **URL fonti ufficiali controllate**:
+  - https://www.interno.gov.it/ (HTTP 200)
+  - https://www.integrazionemigranti.gov.it/ (HTTP 200)
+- **Data del controllo**: `2026-12-12`
+- **Gravità**: **Alta** (mancata indicazione del nuovo requisito legale dei 2 anni di soggiorno pregresso — rischio rigetto domanda e costi sostenuti inutilmente).
+
+#### 8. Modello `denuncia-furto` (`Kit denuncia furto o smarrimento`)
+- **URL IT**: `/modelli/denuncia-furto/`
+- **URL EN pianificato**: `/en/templates/theft-or-loss-report/` (`publishedEn: false`)
+- **Frase italiana attuale**:
+  - `officialLinks[2]` (`psDenunceWeb` in `src/data/officialSources.ts`): punta a `"https://denunceviaweb.poliziadistato.it/"`.
+- **Cosa dice la fonte ufficiale**:
+  - Il dominio `https://denunceviaweb.poliziadistato.it/` restituisce **HTTP 502 Bad Gateway**. Il portale telematico attivo della Polizia di Stato per segnalazioni di smarrimento e pre-denunce è `https://denunceonline.poliziadistato.it/` (HTTP 200), mentre il servizio omologo dell'Arma dei Carabinieri è `https://denunciaviaweb.carabinieri.it/` (HTTP 200).
+- **URL fonti ufficiali controllate**:
+  - https://denunceonline.poliziadistato.it/ (HTTP 200)
+  - https://denunciaviaweb.carabinieri.it/ (HTTP 200)
+  - https://denunceviaweb.poliziadistato.it/ (**HTTP 502**)
+- **Data del controllo**: `2026-12-12`
+- **Gravità**: **Alta** (in caso di furto o smarrimento documenti, uno dei tre pulsanti ufficiali cliccabili nella scheda rimanda a un portale in errore 502).
+
+---
+
+### B. Note informative non bloccanti su lezioni, modelli e confronti pubblicati in inglese (`publishedEn: true`, gravità Media / Bassa)
+
+1. **`modulo-11` / `cambio-residenza-online` (Bassa)**: gli URL `www.anagrafenazionale.interno.gov.it/` e `/servizi-al-cittadino/` fanno redirect 301 verso `www.anagrafenazionale.interno.it` (HTTP 200), mentre `sources[1].url` (`/guida-ai-servizi-anagrafici-online/`) restituisce **HTTP 403**. Procedura e termini (20 giorni) confermati.
+2. **`modulo-11` / `certificati-anagrafici-online` (Bassa)**: `sources[0].url` usa il vecchio sottodominio `.interno.gov.it/area-cittadino/` (redirect 301 verso `.interno.it/area-cittadino/`, HTTP 200). Contenuto confermato.
+3. **`modulo-11` / `codice-fiscale-richiesta` (Media)**: `sources[0].url` (`.../portale/web/guest/schede/istanze/richiesta-ts-o-cf/duplicato-ts-cf-online`) restituisce **HTTP 404** in seguito alla riorganizzazione del portale dell'Agenzia delle Entrate (`VerificaCF` è HTTP 200). Procedura telematica nell'area riservata confermata.
+4. **`modulo-11` / `spid-recupero-credenziali` (Bassa)**: il campo `officialLinks[0]` (`spid.gov.it/assistenza/`) non viene reso in pagina ma restituisce **HTTP 404** (il link live è `https://www.spid.gov.it/ottieni-assistenza-dagli-identity-provider/`). Entrambe le `sources` (`spid.gov.it/domande-frequenti/` e `spid.gov.it/`) sono HTTP 200.
+5. **`modulo-11` / `firma-digitale-guida` (Media)**: `officialLinks[0]` (`.../firma-elettronica-qualificata`) è HTTP 200, ma `sources[0]` (`/firme-elettroniche`) e `sources[1]` (`/prestatori-servizi-fiduciari-attivi-italia`) restituiscono **HTTP 404** (l'URL corretto dei prestatori è `.../firma-elettronica-qualificata/prestatori-di-servizi-fiduciari-attivi-in-italia`). Inoltre `steps[3]` cita `"FirmoConCIE"` (oggi affiancato/sostituito dall'app ufficiale `"CieSign"`).
+6. **`modulo-11` / `documento-smarrito-rubato` (Media)**: `steps[2]` indica `"3 foto"` per la Carta d'Identità (valido per la vecchia cartacea, superata ad agosto 2026: la **CIE richiede 1 sola fototessera** secondo `cie-richiesta`); `steps[3]` può essere reso più preciso indicando che entro 48 ore le forze dell'ordine rilasciano il **permesso provvisorio di guida** (valido 90 giorni, portando 2 foto tessera e documento valido). Precisato nel riquadro contestuale EN senza alterare i passi IT.
+7. **`modulo-11` / `codice-fiscale-stranieri` (Media)**: `sources[0].url` (`.../richiesta-ts-o-cf/cf-per-cittadini-stranieri`) restituisce **HTTP 404**. Procedura `Modello AA4/8`, SUI, Agenzia delle Entrate e Consolati confermata.
+8. **`modulo-17` / `permesso-soggiorno-base` (Media)**: `sources[0].url` (`poliziadistato.it/articolo/rilascio-del-permesso-di-soggiorno`) restituisce **HTTP 404** (`portaleimmigrazione.it` HTTP 200). Termine degli 8 giorni lavorativi, Sportello Amico e marca da bollo 16 € confermati.
+9. **`modulo-17` / `kit-postale-guida` (Media)**: `sources[0].url` (`poste.it/prodotti/permesso-di-soggiorno.html`) restituisce **HTTP 404** (`cinformi.it` HTTP 200). Compilazione, penna nera, busta aperta e ~30 € di spedizione assicurata oltre ai contributi sono confermati (da dettagliare in una futura revisione IT anche stampa card 30,46 € + contributo 40/50/100 €).
+10. **`modulo-17` / `codice-fiscale-stranieri-immigrazione` (Media)**: `sources[0].url` (`.../richiesta-ts_cf/cf-cittadini-stranieri`) restituisce **HTTP 404**; `esteri.it/` restituisce HTTP 502 a client automatici per protezione WAF. Procedura confermata.
+11. **`modulo-17` / `tessera-sanitaria-ssn` (Media)**: la guida IT indica correttamente iscrizione obbligatoria (lavoratori ecc.) o volontaria, ma non menziona il **contributo annuo minimo di 2.000 €** per l'iscrizione volontaria introdotto dalla Legge di Bilancio 2024 (**700 €/anno** per studenti). Contesto segnalato nel riquadro *"For newcomers to Italy"* citando il Ministero della Salute.
+12. **`modulo-17` / `permesso-ue-lungo-periodo` (Bassa)**: requisiti (5 anni regolari, reddito, test A2) confermati; segnalare in futura revisione IT che il supporto fisico ha validità decennale (5 anni per minori) pur restando a tempo indeterminato lo status.
+13. **`modulo-17` / `conversione-permesso` (Media)**: la guida IT rinvia correttamente alla verifica `"quote (Decreto Flussi) o fuori quota"`; segnalare esplicitamente nella futura revisione IT che le conversioni da **studio/tirocinio a lavoro** sono ormai **fuori quota** tutto l'anno.
+14. **`modulo-17` / `cittadinanza-base` (Media)**: `sources[0].url` (`interno.gov.it/it/temi/cittadinanza`) restituisce **HTTP 404** (link attivo `/it/temi/cittadinanza-e-altri-diritti-civili/cittadinanza`, HTTP 200). Anni (10/4/2), lingua B1 e certificati esteri legalizzati sono confermati dalla Legge 91/1992 vigente; aggiungere in futura revisione il contributo da 250 € (+ 16 € marca da bollo) tramite pagoPA e i termini di definizione (24–36 mesi).
+15. **Modello `cittadinanza` (Media)**: segnala correttamente le tre vie generali e rinvia alla scheda `cittadinanzaInterno` (HTTP 200); in futura revisione IT richiamare i limiti introdotti dalla **Legge 74/2025** per lo *iure sanguinis* e il contributo da 600 € per richiedente maggiorenne.
+16. **Confronto `spid-cie-it-wallet` (Bassa)**: la tabella, i costi CIE (~22,21 €), il requisito CIE su App IO e i link ufficiali (`cartaidentita.interno.gov.it`, `spid.gov.it`) sono confermati. Solo il passo 3 cita `"uno SPID gratuito (ad esempio con PosteID o SielteID)"`, mentre PosteID prevede oggi un canone di 6 €/anno dal secondo anno (salvo esenzioni).
+
+---
+
+### C. Moduli, lezioni, modelli e confronti confermati senza discrepanze bloccanti (`publishedEn: true`)
+
+- **Moduli completi confermati**: `cie-richiesta` (1/1 lezione), `cambio-residenza` (1/1 lezione) — entrambi confermati su `cartaidentita.interno.gov.it` e `anagrafenazionale.interno.it` (note minori Bassa già incluse).
+- **Moduli parziali con lezioni confermate pubblicate in EN**:
+  - `modulo-11-documenti-identita-avanzata`: 9/14 lezioni pubblicate (`cambio-residenza-online`, `certificati-anagrafici-online`, `codice-fiscale-richiesta`, `tessera-sanitaria-europea`, `spid-recupero-credenziali`, `pec-guida-pratica`, `firma-digitale-guida`, `documento-smarrito-rubato`, `codice-fiscale-stranieri`).
+  - `modulo-17-immigrazione`: 9/11 lezioni pubblicate (`permesso-soggiorno-base`, `kit-postale-guida`, `codice-fiscale-stranieri-immigrazione`, `residenza-stranieri`, `tessera-sanitaria-ssn`, `permesso-ue-lungo-periodo`, `conversione-permesso`, `cittadinanza-base`, `titoli-soggiorno-sito-interno`).
+- **Modelli confermati in Fase 2A (`9` pubblicati con `spid` dal pilota)**:
+  `spid`, `cie`, `passaporto`, `cambio-residenza`, `pagopa`, `pec`, `fse-scelta-medico`, `permesso-soggiorno`, `cittadinanza` (`it-wallet` e `denuncia-furto` restano `publishedEn: false`).
+- **Confronto confermato**: `/confronti/spid-cie-it-wallet/` → `/en/comparisons/spid-cie-it-wallet/` (`publishedEn: true`).
