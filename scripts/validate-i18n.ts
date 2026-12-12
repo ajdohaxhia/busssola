@@ -214,6 +214,41 @@ const INTENTIONAL_HEADING_DIFFS: Record<string, IntentionalHeadingDiff> = {
         h3Delta: 0,
         reason: 'Separates 4 IT-only held-back lessons (+1 h2).',
     },
+    '/en/guides/account-security/': {
+        h2Delta: 1,
+        h3Delta: 0,
+        reason: 'Separates 1 IT-only held-back lesson (+1 h2).',
+    },
+    '/en/guides/privacy-and-security-checkup/': {
+        h2Delta: 1,
+        h3Delta: 0,
+        reason: 'Separates 1 IT-only held-back lesson (+1 h2).',
+    },
+    '/en/guides/sextortion-and-blackmail/': {
+        h2Delta: 1,
+        h3Delta: 0,
+        reason: 'Separates 2 IT-only held-back lessons (+1 h2).',
+    },
+    '/en/guides/sextortion-advanced-protocols/': {
+        h2Delta: 1,
+        h3Delta: 0,
+        reason: 'Separates 1 IT-only held-back lesson (+1 h2).',
+    },
+    '/en/guides/cyberstalking-and-doxxing/': {
+        h2Delta: 1,
+        h3Delta: 0,
+        reason: 'Separates 1 IT-only held-back lesson (+1 h2).',
+    },
+    '/en/guides/cyberstalking-legal-protection-and-spyware/': {
+        h2Delta: 1,
+        h3Delta: 0,
+        reason: 'Separates 1 IT-only held-back lesson (+1 h2).',
+    },
+    '/en/guides/smartphone-privacy/': {
+        h2Delta: 1,
+        h3Delta: 0,
+        reason: 'Separates 1 IT-only held-back lesson (+1 h2).',
+    },
     '/en/guides/money-banking-and-scams/': {
         h2Delta: 1,
         h3Delta: 0,
