@@ -199,6 +199,7 @@ export const EN_OFFICIAL_SOURCE_LABELS: Record<string, { name: string; ente: str
     mefFederalismoFiscaleImu2026: { name: 'MEF Fiscal Federalism Portal — Municipal IMU Rates (in Italian)', ente: 'Department of Finance / MEF' },
     pagopaHome: { name: 'pagoPA Official Portal (in Italian)', ente: 'pagoPA S.p.A.' },
     registroImpreseVisura: { name: 'Chamber of Commerce Official Company Extract (in Italian)', ente: 'InfoCamere / Business Register' },
+    adeConsultazioneImmobili: { name: 'Personal Property Cadastral Consultation, Maps & Floor Plans (in Italian)', ente: 'Agenzia delle Entrate' },
     sendNotificheDigitali: { name: 'SEND — Public Digital Notification Service (in Italian)', ente: 'PagoPA S.p.A.' },
 }
 

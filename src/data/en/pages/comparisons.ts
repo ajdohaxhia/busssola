@@ -4,7 +4,7 @@ export const EN_COMPARISONS_HUB = {
     description:
         'Side-by-side comparisons of Italian digital identities and public-service tools: plain tables, concrete pros and cons, no obscure jargon and a practical verdict on what to choose.',
     courtesyNotice:
-        'This is a courtesy translation. Official Italian sources prevail. Currently the digital-identity and scam-detection comparisons below are published in English; remaining Italian comparisons remain accessible on the Italian page (IT).',
+        'This is a courtesy translation. Official Italian sources prevail. Four comparisons covering digital identities, scams, tax returns and Partita IVA regimes are currently published in English; the pension-fund comparison awaits source figure updates on the Italian page (IT).',
     verdictPrefix: 'Practical verdict: ',
     updatedLabel: 'Analysis checked against official sources',
     readCta: 'Read full comparison',
@@ -30,6 +30,28 @@ export const EN_COMPARISONS_HUB = {
             verdict:
                 'No bank, public body or police force will ever ask you by phone or SMS to move funds to a “safe account” or read out single-use OTP codes.',
             href: '/confronti/truffe-come-riconoscerle/',
+        },
+        {
+            slug: 'modello-730-vs-redditi',
+            title: 'Modello 730 vs Modello Redditi Persone Fisiche (Individual Tax Return)',
+            category: 'Taxes & Revenue',
+            tag: 'Tax Filing',
+            summary:
+                'Practical comparison between Modello 730 (ordinary or without withholding agent) and Modello Redditi PF: who qualifies, refund payout timelines (July payslip vs bank transfer after 18 months) and special schedules for foreign investments or cryptoassets.',
+            verdict:
+                'Always choose Modello 730 if you are an employee or pensioner: you receive tax refunds directly via your pay packet or pension within weeks.',
+            href: '/moduli/modulo-25-fisco-cittadini',
+        },
+        {
+            slug: 'forfettario-vs-ordinario',
+            title: 'Partita IVA: Regime Forfetario vs Simplified Ordinary Tax Regime',
+            category: 'Work & Partita IVA',
+            tag: 'Tax Guide',
+            summary:
+                'What changes for self-employed workers in Italy: flat substitute tax at 5% (first 5 years) or 15% up to €85,000 turnover, VAT and cross-border reporting exemptions, compared against simplified ordinary accounting with itemised business-expense deductions.',
+            verdict:
+                'Regime Forfetario is almost always stronger for freelancers with low documented overheads (consultants, developers, creatives). If real business costs exceed your ATECO profitability allowance, check the ordinary regime with an accountant.',
+            href: '/moduli/modulo-29-partita-iva-forfettario',
         },
     ],
     methodologyHeading: 'How we build our comparisons',

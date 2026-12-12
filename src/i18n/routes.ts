@@ -1148,6 +1148,112 @@ export const TEMPLATE_ROUTES: Record<string, DynamicSlugMapping> = {
         enPath: '/en/templates/online-scam-police-report/',
         publishedEn: false,
     },
+    // --- FASE 3: Templates (Bonus, ISEE, Fisco, Pensioni, Catasto & IMU) ---
+    'isee-dsu-mini': {
+        itPath: '/modelli/isee-dsu-mini/',
+        enPath: '/en/templates/isee-dsu-mini/',
+        publishedEn: true,
+    },
+    'assegno-unico': {
+        itPath: '/modelli/assegno-unico/',
+        enPath: '/en/templates/assegno-unico/',
+        publishedEn: true,
+    },
+    'bonus-sociali': {
+        itPath: '/modelli/bonus-sociali/',
+        enPath: '/en/templates/social-utility-bonuses/',
+        publishedEn: true,
+    },
+    '730-precompilato': {
+        itPath: '/modelli/730-precompilato/',
+        enPath: '/en/templates/precompiled-730/',
+        publishedEn: true,
+    },
+    '730-1-otto-cinque-due': {
+        itPath: '/modelli/730-1-otto-cinque-due/',
+        enPath: '/en/templates/modello-730-1-tax-allocations/',
+        publishedEn: true,
+    },
+    'redditi-pf': {
+        itPath: '/modelli/redditi-pf/',
+        enPath: '/en/templates/modello-redditi-pf/',
+        publishedEn: true,
+    },
+    'certificazione-unica': {
+        itPath: '/modelli/certificazione-unica/',
+        enPath: '/en/templates/certificazione-unica-cu/',
+        publishedEn: true,
+    },
+    'delega-inps': {
+        itPath: '/modelli/delega-inps/',
+        enPath: '/en/templates/inps-digital-delegation/',
+        publishedEn: true,
+    },
+    'domanda-pensione-inps': {
+        itPath: '/modelli/domanda-pensione-inps/',
+        enPath: '/en/templates/inps-pension-application/',
+        publishedEn: true,
+    },
+    'ape-sociale-2026': {
+        itPath: '/modelli/ape-sociale-2026/',
+        enPath: '/en/templates/ape-sociale/',
+        publishedEn: true,
+    },
+    'estratto-contributivo': {
+        itPath: '/modelli/estratto-contributivo/',
+        enPath: '/en/templates/inps-contribution-statement/',
+        publishedEn: true,
+    },
+    'cartelle-ader': {
+        itPath: '/modelli/cartelle-ader/',
+        enPath: '/en/templates/ader-tax-bills/',
+        publishedEn: true,
+    },
+    'aprire-partita-iva': {
+        itPath: '/modelli/aprire-partita-iva/',
+        enPath: '/en/templates/opening-partita-iva/',
+        publishedEn: true,
+    },
+    'visura-catastale': {
+        itPath: '/modelli/visura-catastale/',
+        enPath: '/en/templates/visura-catastale/',
+        publishedEn: true,
+    },
+    'successione-telematica': {
+        itPath: '/modelli/successione-telematica/',
+        enPath: '/en/templates/inheritance-declaration/',
+        publishedEn: true,
+    },
+    'saldo-imu-calcolo-f24': {
+        itPath: '/modelli/saldo-imu-calcolo-f24/',
+        enPath: '/en/templates/imu-balance-f24-calculation/',
+        publishedEn: true,
+    },
+    'assegno-inclusione': {
+        itPath: '/modelli/assegno-inclusione/',
+        enPath: '/en/templates/assegno-inclusione/',
+        publishedEn: false,
+    },
+    'carta-dedicata-a-te': {
+        itPath: '/modelli/carta-dedicata-a-te/',
+        enPath: '/en/templates/carta-dedicata-a-te/',
+        publishedEn: false,
+    },
+    'rateizzazione-ader': {
+        itPath: '/modelli/rateizzazione-ader/',
+        enPath: '/en/templates/ader-tax-bill-instalments/',
+        publishedEn: false,
+    },
+    'esenzione-canone-rai-non-detenzione': {
+        itPath: '/modelli/esenzione-canone-rai-non-detenzione/',
+        enPath: '/en/templates/tv-licence-exemption-declaration/',
+        publishedEn: false,
+    },
+    'bonus-natale-100-euro': {
+        itPath: '/modelli/bonus-natale-100-euro/',
+        enPath: '/en/templates/christmas-bonus-allowance/',
+        publishedEn: false,
+    },
 }
 export const TIP_ROUTES: Record<string, DynamicSlugMapping> = {}
 export const NEWS_ROUTES: Record<string, DynamicSlugMapping> = {}

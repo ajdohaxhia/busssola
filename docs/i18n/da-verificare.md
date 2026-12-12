@@ -714,3 +714,15 @@ Tutti gli URL esterni presenti in `src/data/deadlines.ts` (21 URL) sono stati ve
 ### 6. `modulo-30-catasto-imu-successioni` (5/5 lezioni pubblicate `publishedEn: true`)
 
 - Nessun problema bloccante: tutte e 5 le lezioni (`visura-catastale-online`, `imu-orientamento`, `successione-telematica-ade`, `voltura-catastale-web-2026`, `dati-catastali-per-atti`) e le rispettive fonti ufficiali AdE / MEF / INPS hanno superato il controllo con risposta HTTP 200 (incluso il ritiro di Voltura 2.0 dal 12 gennaio 2026 con passaggio a *Voltura catastale Web*).
+
+### 7. Modelli Fase 3 (16 modelli pubblicati `publishedEn: true`; 5 trattenuti `publishedEn: false`) e Confronti
+
+- **16 modelli tradotti e pubblicati**: `isee-dsu-mini`, `assegno-unico`, `bonus-sociali`, `730-precompilato`, `730-1-otto-cinque-due`, `redditi-pf`, `certificazione-unica`, `delega-inps`, `domanda-pensione-inps`, `ape-sociale-2026`, `estratto-contributivo`, `cartelle-ader`, `aprire-partita-iva`, `visura-catastale`, `successione-telematica`, `saldo-imu-calcolo-f24` (verificate tutte le fonti HTTP 200 e i moltiplicatori IMU 1,05 / 160 / 140 / 80 / 65 / 55 + codici tributo F24 `3918`/`3912`/`3916`).
+- **5 modelli trattenuti (`publishedEn: false`)**:
+  1. **`assegno-inclusione` — Gravità Alta**: il link primario `inpsAdiScheda` restituisce **HTTP 404 Not Found**.
+  2. **`carta-dedicata-a-te` — Gravità Alta**: il link INPS DSU citato (`.../come-compilare-dsu-e-richiedere-isee-50125...`) restituisce **HTTP 404 Not Found**.
+  3. **`rateizzazione-ader` — Gravità Alta**: collegato alla lezione trattenuta `modulo-28/rateizzare-cartelle-ader` (indicazione generica sui modelli oltre 120.000 €, in attesa dell'allineamento D.Lgs. 110/2024 ai modelli RDF/RDG).
+  4. **`esenzione-canone-rai-non-detenzione` — Gravità Alta**: la fonte secondaria ufficiale RAI (`https://www.canone.rai.it/Ordinari/Esonero.aspx`) restituisce **HTTP 404 Not Found**.
+  5. **`bonus-natale-100-euro` — Gravità Alta**: presenta per la dichiarazione dei redditi / NoiPA 2026 una misura straordinaria introdotta per la sola tredicesima 2024 (D.L. 167/2024, non prorogata) e il link procedurale NoiPA (`https://noipa.mef.gov.it/cl/servizi/indennita-bonus-natale`) restituisce **HTTP 404 Not Found**.
+- **Confronto `/confronti/` — Card `fondo-pensione-vs-etf` trattenuta da `/en/comparisons/` (Gravità Alta)**:
+  - La pagina italiana `/confronti/` (`src/app/(it)/confronti/page.tsx`) indica per i fondi pensione la *"deducibilità IRPEF fino a 5.164,57€/anno"*, ma la **Legge di Bilancio 2026 (L. 199/2025)** ha elevato il limite annuo ordinario di deducibilità fiscale a **5.300 €/anno** dal 1° gennaio 2026 (2.650 € / 7.950 € per prima occupazione post-2007). Le altre due card fiscali (`modello-730-vs-redditi` e `forfettario-vs-ordinario`) sono state aggiunte a `/en/comparisons/`.
