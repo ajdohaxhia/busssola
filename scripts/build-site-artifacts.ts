@@ -19,10 +19,12 @@ import { LIFE_HACKS } from '../src/data/life-hacks'
 import { CIVIC_TEMPLATES } from '../src/data/templates'
 import { CIVIC_NEWS } from '../src/data/news'
 import { LEARNING_PATHS } from '../src/data/paths'
+import { TEACHER_PLANS } from '../src/data/education'
 import { SOS_CASES_EN } from '../src/data/en/sos-cases'
 import { EN_TRUST_PAGES } from '../src/data/en/pages/trust'
 import { EN_AI_PAGE, EN_CHECKLISTS_PAGE, EN_CREATOR_PAGE, EN_FAQ_PAGE, EN_GLOSSARY_PAGE, EN_SITEMAP_PAGE, EN_SOURCES_PAGE } from '../src/data/en/pages/reference'
 import { EN_ELECTRICITY_CALCULATOR, EN_TOOLS_HUB } from '../src/data/en/pages/tools'
+import { EN_LEARNING_PATHS, EN_PARENTS_GUIDE, EN_PATHS_HUB, EN_SCHOOLS_HUB, EN_TEACHER_PLANS } from '../src/data/en/pages/pathsAndSchools'
 import { EN_COMPARISONS_HUB, EN_SCAMS_COMPARISON, EN_SPID_CIE_WALLET } from '../src/data/en/pages/comparisons'
 import { getEnglishModuleTranslation } from '../src/data/en/modules'
 import { getEnglishTemplateTranslation } from '../src/data/en/templates'
@@ -32,9 +34,11 @@ import { legacyLessonPath, lessonPath } from '../src/lib/lessonPath'
 import {
     getPublishedEnModuleIds,
     getPublishedEnTemplateSlugs,
+    LEARNING_PATH_EN_SLUGS,
     LESSON_ROUTES,
     MODULE_EN_SLUGS,
     STATIC_ROUTES,
+    TEACHER_PLAN_EN_SLUGS,
     TEMPLATE_ROUTES,
 } from '../src/i18n/routes'
 import type { CategoryID } from '../src/types'
@@ -581,7 +585,61 @@ function buildEnglishSearchItems(): SearchItem[] {
             category: 'Tools',
             keywords: 'electricity cost kwh calculator consumo elettrico arera enea bolletta',
         },
+        {
+            title: EN_PATHS_HUB.seoTitle,
+            summary: truncate(EN_PATHS_HUB.description),
+            url: STATIC_ROUTES.paths.en,
+            type: 'sezione',
+            category: 'Pathways',
+            keywords: 'guided pathways percorsi guidati step by step italy',
+        },
+        {
+            title: EN_SCHOOLS_HUB.seoTitle,
+            summary: truncate(EN_SCHOOLS_HUB.seoDescription),
+            url: STATIC_ROUTES.schools.en,
+            type: 'sezione',
+            category: 'Schools',
+            keywords: 'schools teachers scuole educazione civica lesson plans cyberbullying parents',
+        },
+        {
+            title: EN_PARENTS_GUIDE.title,
+            summary: truncate(EN_PARENTS_GUIDE.seoDescription),
+            url: STATIC_ROUTES.schoolsParents.en,
+            type: 'guida',
+            category: 'Schools',
+            keywords: 'parent guide figli smartphone parental control cyberbullying 114 112 genitori scuole',
+        },
     ]
+
+    for (const lp of LEARNING_PATHS) {
+        const enLp = EN_LEARNING_PATHS[lp.id]
+        const cfg = LEARNING_PATH_EN_SLUGS[lp.id]
+        if (!enLp || !cfg?.publishedEn) continue
+        items.push({
+            title: enLp.title,
+            summary: truncate(enLp.description),
+            url: `${STATIC_ROUTES.paths.en}${cfg.slug}/`,
+            type: 'percorso',
+            category: 'Pathways',
+            meta: enLp.audience,
+            keywords: [lp.title, lp.description, enLp.audience, enLp.typeLabel, enLp.level].join(' '),
+        })
+    }
+
+    for (const plan of TEACHER_PLANS) {
+        const enPlan = EN_TEACHER_PLANS[plan.slug]
+        const cfg = TEACHER_PLAN_EN_SLUGS[plan.slug]
+        if (!enPlan || !cfg?.publishedEn) continue
+        items.push({
+            title: `${enPlan.title} (Lesson Plan)`,
+            summary: truncate(enPlan.summary),
+            url: `${STATIC_ROUTES.schools.en}lesson-plans/${cfg.slug}/`,
+            type: 'guida',
+            category: 'Schools',
+            meta: enPlan.target,
+            keywords: [plan.title, plan.slug, 'lesson plan', 'piano di lezione', 'scuole', enPlan.type, enPlan.target].join(' '),
+        })
+    }
 
     for (const moduleId of getPublishedEnModuleIds()) {
         const baseModule = ALL_MODULES.find((m) => m.id === moduleId)

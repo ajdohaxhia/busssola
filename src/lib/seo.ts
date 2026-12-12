@@ -7,7 +7,8 @@ import { CATEGORY_SEO_PROFILES } from '@/lib/categorySeo'
 import type { Lesson, Module, LifeHack, CategoryID, CivicTemplate, NewsItem } from '@/types'
 import { lessonPath } from '@/lib/lessonPath'
 import { LOCALE_CONFIG, type Locale } from '@/i18n/locales'
-import { getAlternateLanguagesForPath, resolvePathForLocale, STATIC_ROUTES } from '@/i18n/routes'
+import { getAlternateLanguagesForPath, LEARNING_PATH_EN_SLUGS, resolvePathForLocale, STATIC_ROUTES } from '@/i18n/routes'
+import { EN_LEARNING_PATHS, EN_PATHS_HUB, EN_SCHOOLS_HUB } from '@/data/en/pages/pathsAndSchools'
 import {
     SITE_URL,
     SITE_NAME,
@@ -723,9 +724,22 @@ export function clusterMetadata(category: CategoryID): Metadata {
     })
 }
 
-export function learningPathMetadata(pathId: string): Metadata | undefined {
+export function learningPathMetadata(pathId: string, locale: Locale = 'it'): Metadata | undefined {
     const path = LEARNING_PATHS.find((item) => item.id === pathId)
     if (!path) return undefined
+
+    if (locale === 'en') {
+        const enPath = EN_LEARNING_PATHS[path.id]
+        const cfg = LEARNING_PATH_EN_SLUGS[path.id]
+        if (!enPath || !cfg?.publishedEn) return undefined
+        return buildSeoMetadata({
+            title: enPath.seoTitle,
+            description: enPath.seoDescription,
+            path: `${STATIC_ROUTES.paths.en}${cfg.slug}/`,
+            locale: 'en',
+            keywords: [enPath.title, enPath.audience, enPath.typeLabel, enPath.level, path.title],
+        })
+    }
 
     return buildSeoMetadata({
         title: `${path.title} | Percorso guidato`,
@@ -1009,6 +1023,20 @@ export function HUB_METADATA_BUILDER(key: string, locale: Locale = 'it'): SeoMet
                 path: STATIC_ROUTES.tools.en,
                 locale: 'en',
                 keywords: ['Italy calculators', 'electricity cost calculator kWh', 'Italian civic tools'],
+            },
+            percorsi: {
+                title: EN_PATHS_HUB.seoTitle,
+                description: EN_PATHS_HUB.seoDescription,
+                path: STATIC_ROUTES.paths.en,
+                locale: 'en',
+                keywords: ['Italy guided pathways', 'SPID CIE pathway', 'work and rights Italy', 'online safety Italy'],
+            },
+            scuole: {
+                title: EN_SCHOOLS_HUB.seoTitle,
+                description: EN_SCHOOLS_HUB.seoDescription,
+                path: STATIC_ROUTES.schools.en,
+                locale: 'en',
+                keywords: ['digital civic education Italy', 'cyberbullying lesson plans', 'teachers parents online safety Italy'],
             },
         }
         if (enMap[key]) return enMap[key]

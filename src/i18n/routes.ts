@@ -115,9 +115,9 @@ export const STATIC_ROUTES: Record<StaticRouteKey, StaticRouteEntry> = {
     taxGuideF24: { key: 'taxGuideF24', it: '/guide/f24-acconti/', en: '/en/tax-guides/f24-tax-payments/', publishedEn: false, phase: 3 },
     taxGuideInstalments: { key: 'taxGuideInstalments', it: '/guide/rateizzazione-cartelle/', en: '/en/tax-guides/tax-bill-instalments/', publishedEn: false, phase: 3 },
 
-    schools: { key: 'schools', it: '/scuole/', en: '/en/schools/', publishedEn: false, phase: 3 },
-    schoolsParents: { key: 'schoolsParents', it: '/scuole/genitori/', en: '/en/schools/parents/', publishedEn: false, phase: 3 },
-    paths: { key: 'paths', it: '/percorsi/', en: '/en/paths/', publishedEn: false, phase: 3 },
+    schools: { key: 'schools', it: '/scuole/', en: '/en/schools/', publishedEn: true, phase: 3 },
+    schoolsParents: { key: 'schoolsParents', it: '/scuole/genitori/', en: '/en/schools/parents/', publishedEn: true, phase: 3 },
+    paths: { key: 'paths', it: '/percorsi/', en: '/en/paths/', publishedEn: true, phase: 3 },
     glossary: { key: 'glossary', it: '/glossario/', en: '/en/glossary/', publishedEn: true, phase: 3 },
     faq: { key: 'faq', it: '/faq/', en: '/en/faq/', publishedEn: true, phase: 3 },
     sources: { key: 'sources', it: '/fonti/', en: '/en/sources/', publishedEn: true, phase: 3 },
@@ -205,27 +205,27 @@ export const MODULE_EN_SLUGS: Record<string, { slug: string; publishedEn: boolea
 }
 
 export const LEARNING_PATH_EN_SLUGS: Record<string, { slug: string; publishedEn: boolean }> = {
-    'inizia-da-qui': { slug: 'start-here', publishedEn: false },
-    'proteggi-account': { slug: 'protect-your-accounts', publishedEn: false },
-    'sos-digitale': { slug: 'digital-sos', publishedEn: false },
-    'relazioni-social': { slug: 'online-relationships-and-safety', publishedEn: false },
-    'genitori-famiglie': { slug: 'parents-and-schools', publishedEn: false },
-    'truffe-soldi': { slug: 'scams-and-money', publishedEn: false },
-    'documenti-essenziali': { slug: 'essential-documents', publishedEn: false },
-    'lavoro-e-diritti': { slug: 'work-and-rights', publishedEn: false },
+    'inizia-da-qui': { slug: 'start-here', publishedEn: true },
+    'proteggi-account': { slug: 'protect-your-accounts', publishedEn: true },
+    'sos-digitale': { slug: 'digital-sos', publishedEn: true },
+    'relazioni-social': { slug: 'online-relationships-and-safety', publishedEn: true },
+    'genitori-famiglie': { slug: 'parents-and-schools', publishedEn: true },
+    'truffe-soldi': { slug: 'scams-and-money', publishedEn: true },
+    'documenti-essenziali': { slug: 'essential-documents', publishedEn: true },
+    'lavoro-e-diritti': { slug: 'work-and-rights', publishedEn: true },
 }
 
 export const TEACHER_PLAN_EN_SLUGS: Record<string, { slug: string; publishedEn: boolean }> = {
-    'phishing-e-truffe-online': { slug: 'phishing-and-online-scams', publishedEn: false },
-    cyberbullismo: { slug: 'cyberbullying-spot-and-respond', publishedEn: false },
-    'privacy-smartphone': { slug: 'smartphone-privacy', publishedEn: false },
-    'password-e-autenticazione-a-due-fattori': { slug: 'passwords-2fa-and-passkeys', publishedEn: false },
-    'relazioni-online-grooming-e-sextortion': { slug: 'online-relationships-grooming-and-sextortion', publishedEn: false },
-    'cittadinanza-digitale-spid-cie': { slug: 'digital-citizenship-spid-cie-and-app-io', publishedEn: false },
-    'truffe-nei-marketplace': { slug: 'buying-and-selling-safely-online', publishedEn: false },
-    'intelligenza-artificiale-e-deepfake': { slug: 'artificial-intelligence-and-deepfakes', publishedEn: false },
-    'fonti-e-fact-checking': { slug: 'reliable-sources-and-fact-checking', publishedEn: false },
-    'sharenting-e-foto-dei-minori': { slug: 'sharenting-and-child-photos-online', publishedEn: false },
+    'phishing-e-truffe-online': { slug: 'phishing-and-online-scams', publishedEn: true },
+    cyberbullismo: { slug: 'cyberbullying-spot-and-respond', publishedEn: true },
+    'privacy-smartphone': { slug: 'smartphone-privacy', publishedEn: true },
+    'password-e-autenticazione-a-due-fattori': { slug: 'passwords-2fa-and-passkeys', publishedEn: true },
+    'relazioni-online-grooming-e-sextortion': { slug: 'online-relationships-grooming-and-sextortion', publishedEn: true },
+    'cittadinanza-digitale-spid-cie': { slug: 'digital-citizenship-spid-cie-and-app-io', publishedEn: true },
+    'truffe-nei-marketplace': { slug: 'buying-and-selling-safely-online', publishedEn: true },
+    'intelligenza-artificiale-e-deepfake': { slug: 'artificial-intelligence-and-deepfakes', publishedEn: true },
+    'fonti-e-fact-checking': { slug: 'reliable-sources-and-fact-checking', publishedEn: true },
+    'sharenting-e-foto-dei-minori': { slug: 'sharenting-and-child-photos-online', publishedEn: true },
 }
 
 export interface DynamicSlugMapping {
@@ -1087,4 +1087,34 @@ export function getTemplateItSlugByEnSlug(enSlug: string): string | undefined {
         const segments = entry.enPath.replace(/\/$/, '').split('/')
         return segments[segments.length - 1] === enSlug
     })?.[0]
+}
+
+export function getPublishedEnPathIds(): string[] {
+    return Object.entries(LEARNING_PATH_EN_SLUGS)
+        .filter(([, cfg]) => cfg.publishedEn)
+        .map(([id]) => id)
+}
+
+export function getPathEnSlug(pathId: string): string | undefined {
+    const cfg = LEARNING_PATH_EN_SLUGS[pathId]
+    return cfg?.publishedEn ? cfg.slug : undefined
+}
+
+export function getPathIdByEnSlug(enSlug: string): string | undefined {
+    return Object.entries(LEARNING_PATH_EN_SLUGS).find(([, cfg]) => cfg.publishedEn && cfg.slug === enSlug)?.[0]
+}
+
+export function getPublishedEnTeacherPlanSlugs(): string[] {
+    return Object.entries(TEACHER_PLAN_EN_SLUGS)
+        .filter(([, cfg]) => cfg.publishedEn)
+        .map(([slug]) => slug)
+}
+
+export function getTeacherPlanEnSlug(itSlug: string): string | undefined {
+    const cfg = TEACHER_PLAN_EN_SLUGS[itSlug]
+    return cfg?.publishedEn ? cfg.slug : undefined
+}
+
+export function getTeacherPlanSlugByEnSlug(enSlug: string): string | undefined {
+    return Object.entries(TEACHER_PLAN_EN_SLUGS).find(([, cfg]) => cfg.publishedEn && cfg.slug === enSlug)?.[0]
 }
