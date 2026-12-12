@@ -170,7 +170,7 @@ export const MODULE_EN_SLUGS: Record<string, { slug: string; publishedEn: boolea
     'modulo-09-documenti-identita': { slug: 'identity-documents', publishedEn: true },
     'modulo-10-lavoro-disoccupazione': { slug: 'work-and-unemployment', publishedEn: true },
     'modulo-11-documenti-identita-avanzata': { slug: 'identity-documents-advanced', publishedEn: true },
-    'modulo-12-lavoro-diritti': { slug: 'workers-rights', publishedEn: false },
+    'modulo-12-lavoro-diritti': { slug: 'workers-rights', publishedEn: true },
     'modulo-13-casa-residenza': { slug: 'housing-and-residence', publishedEn: true },
     'modulo-14-soldi-banche-truffe': { slug: 'money-banking-and-scams', publishedEn: false },
     'modulo-15-sicurezza-avanzata': { slug: 'advanced-digital-security', publishedEn: false },
@@ -618,6 +618,46 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
     'modulo-10-lavoro-disoccupazione/somma-non-imponibile-naspi-cig': {
         itPath: '/moduli/modulo-10-lavoro-disoccupazione/somma-non-imponibile-naspi-cig-rinuncia/',
         enPath: '/en/guides/work-and-unemployment/tax-free-allowance-naspi-cig-opt-out/',
+        publishedEn: true,
+    },
+    'modulo-12-lavoro-diritti/busta-paga-lettura-guida': {
+        itPath: '/moduli/modulo-12-lavoro-diritti/come-leggere-busta-paga/',
+        enPath: '/en/guides/workers-rights/how-to-read-a-basic-payslip/',
+        publishedEn: true,
+    },
+    'modulo-12-lavoro-diritti/tfr-controllo-guida': {
+        itPath: '/moduli/modulo-12-lavoro-diritti/come-controllare-tfr/',
+        enPath: '/en/guides/workers-rights/how-to-check-your-tfr/',
+        publishedEn: false,
+    },
+    'modulo-12-lavoro-diritti/documenti-colloquio-preparazione': {
+        itPath: '/moduli/modulo-12-lavoro-diritti/come-preparare-documenti-colloquio/',
+        enPath: '/en/guides/workers-rights/job-interview-documents/',
+        publishedEn: true,
+    },
+    'modulo-12-lavoro-diritti/scelta-caf-patronato-sindacato': {
+        itPath: '/moduli/modulo-12-lavoro-diritti/come-capire-serve-caf-patronato-sindacato/',
+        enPath: '/en/guides/workers-rights/caf-patronato-or-trade-union/',
+        publishedEn: false,
+    },
+    'modulo-12-lavoro-diritti/contratto-lavoro-controllo-guida': {
+        itPath: '/moduli/modulo-12-lavoro-diritti/cosa-controllare-contratto-lavoro/',
+        enPath: '/en/guides/workers-rights/employment-contract-checks/',
+        publishedEn: true,
+    },
+    'modulo-12-lavoro-diritti/malattia-certificato-medico-guida': {
+        itPath: '/moduli/modulo-12-lavoro-diritti/guida-malattia-lavoro/',
+        enPath: '/en/guides/workers-rights/sick-leave-and-medical-certificate/',
+        publishedEn: false,
+    },
+    'modulo-12-lavoro-diritti/stage-tirocinio-diritti-guida': {
+        itPath: '/moduli/modulo-12-lavoro-diritti/diritti-stage-tirocinio/',
+        enPath: '/en/guides/workers-rights/internship-minimum-rights/',
+        publishedEn: false,
+    },
+    'modulo-12-lavoro-diritti/lavoro-nero-orientamento-guida': {
+        itPath: '/moduli/modulo-12-lavoro-diritti/aiuto-lavoro-nero/',
+        enPath: '/en/guides/workers-rights/undeclared-work-guidance/',
         publishedEn: true,
     },
 }

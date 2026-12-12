@@ -7,6 +7,7 @@ import { EN_MODULO_17 } from './modulo-17-immigrazione'
 import { EN_MODULO_13 } from './modulo-13-casa-residenza'
 import { EN_MODULO_20 } from './modulo-20-sanita-territoriale'
 import { EN_MODULO_10 } from './modulo-10-lavoro-disoccupazione'
+import { EN_MODULO_12 } from './modulo-12-lavoro-diritti'
 
 export const EN_MODULES_MAP: Record<string, EnglishModuleTranslation> = {
     'modulo-09-documenti-identita': EN_MODULO_09,
@@ -17,6 +18,7 @@ export const EN_MODULES_MAP: Record<string, EnglishModuleTranslation> = {
     'modulo-13-casa-residenza': EN_MODULO_13,
     'modulo-20-sanita-territoriale': EN_MODULO_20,
     'modulo-10-lavoro-disoccupazione': EN_MODULO_10,
+    'modulo-12-lavoro-diritti': EN_MODULO_12,
 }
 
 export function getEnglishModuleTranslation(moduleId: string): EnglishModuleTranslation | undefined {
