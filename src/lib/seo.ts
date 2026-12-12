@@ -957,12 +957,12 @@ export function HUB_METADATA_BUILDER(key: string, locale: Locale = 'it'): SeoMet
                 keywords: ['Italian document kits', 'SPID application kit', 'CIE renewal checklist', 'residence permit kit Italy', 'pagoPA guide'],
             },
             confronti: {
-                title: 'Civic Comparisons: SPID vs CIE vs IT-Wallet',
+                title: 'Civic Comparisons: SPID vs CIE & How to Spot Scams',
                 description:
-                    'Independent, side-by-side comparison tables for choosing Italian digital identities and public-service tools using verified official sources.',
+                    'Independent, side-by-side comparison tables for choosing Italian digital identities and spotting online scams channel by channel using verified official sources.',
                 path: STATIC_ROUTES.comparisons.en,
                 locale: 'en',
-                keywords: ['SPID vs CIE vs IT-Wallet', 'Italian digital identity comparison', 'CIE levels 1 2 3'],
+                keywords: ['SPID vs CIE vs IT-Wallet', 'Italian digital identity comparison', 'how to spot scams Italy', 'smishing vishing quishing'],
             },
             sos: {
                 title: 'SOS Centre: call 112 in danger, then follow digital protocols',

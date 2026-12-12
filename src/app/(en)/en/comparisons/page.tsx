@@ -5,7 +5,7 @@ import { Breadcrumbs } from '@/components/ui/Breadcrumbs'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { LocalizedLink } from '@/components/ui/LocalizedLink'
 import { EN_COMPARISONS_HUB } from '@/data/en/pages/comparisons'
-import { STATIC_ROUTES } from '@/i18n/routes'
+import { resolvePathForLocale, STATIC_ROUTES } from '@/i18n/routes'
 import { absoluteUrl, breadcrumbStructuredData, buildSeoMetadata, HUB_METADATA_BUILDER } from '@/lib/seo'
 
 export const metadata: Metadata = buildSeoMetadata(HUB_METADATA_BUILDER('confronti', 'en'))
@@ -24,7 +24,7 @@ export default function EnglishComparisonsHubPage() {
                     '@type': 'Article',
                     name: c.title,
                     description: c.summary,
-                    url: absoluteUrl(STATIC_ROUTES.comparisonSpidCieWallet.en),
+                    url: absoluteUrl(resolvePathForLocale(c.href, 'en').href),
                 })),
             },
             breadcrumbStructuredData([

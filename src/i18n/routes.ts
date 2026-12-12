@@ -75,8 +75,8 @@ export const STATIC_ROUTES: Record<StaticRouteKey, StaticRouteEntry> = {
     search: { key: 'search', it: '/cerca/', en: '/en/search/', publishedEn: true, noIndex: true, phase: 1 },
     notFound404: { key: 'notFound404', it: '/404/', en: '/en/404/', publishedEn: true, noIndex: true, phase: 1 },
 
-    transparency: { key: 'transparency', it: '/trasparenza/', en: '/en/transparency/', publishedEn: false, phase: 2 },
-    help: { key: 'help', it: '/aiuto/', en: '/en/help/', publishedEn: false, phase: 2 },
+    transparency: { key: 'transparency', it: '/trasparenza/', en: '/en/transparency/', publishedEn: true, phase: 2 },
+    help: { key: 'help', it: '/aiuto/', en: '/en/help/', publishedEn: true, phase: 2 },
     profile: { key: 'profile', it: '/profilo/', en: '/en/profile/', publishedEn: false, noIndex: true, phase: 3 },
     creator: { key: 'creator', it: '/adelajdo-haxhiaj/', en: '/en/adelajdo-haxhiaj/', publishedEn: false, phase: 3 },
     sitemap: { key: 'sitemap', it: '/mappa-del-sito/', en: '/en/sitemap/', publishedEn: false, phase: 3 },
@@ -95,7 +95,7 @@ export const STATIC_ROUTES: Record<StaticRouteKey, StaticRouteEntry> = {
         key: 'comparisonScams',
         it: '/confronti/truffe-come-riconoscerle/',
         en: '/en/comparisons/how-to-spot-scams/',
-        publishedEn: false,
+        publishedEn: true,
         phase: 2,
     },
 

@@ -4,7 +4,7 @@ export const EN_COMPARISONS_HUB = {
     description:
         'Side-by-side comparisons of Italian digital identities and public-service tools: plain tables, concrete pros and cons, no obscure jargon and a practical verdict on what to choose.',
     courtesyNotice:
-        'This is a courtesy translation. Official Italian sources prevail. Currently only the digital-identity comparison below is published in English; remaining Italian comparisons remain accessible on the Italian page (IT).',
+        'This is a courtesy translation. Official Italian sources prevail. Currently the digital-identity and scam-detection comparisons below are published in English; remaining Italian comparisons remain accessible on the Italian page (IT).',
     verdictPrefix: 'Practical verdict: ',
     updatedLabel: 'Analysis checked against official sources',
     readCta: 'Read full comparison',
@@ -19,6 +19,17 @@ export const EN_COMPARISONS_HUB = {
             verdict:
                 'If you hold a CIE and an NFC smartphone, activate CieID at Levels 2 and 3 right away: it is State-issued, free to use digitally and valid long term. Keep a free SPID as a backup if your phone lacks NFC.',
             href: '/confronti/spid-cie-it-wallet/',
+        },
+        {
+            slug: 'truffe-come-riconoscerle',
+            title: 'Scams & Phishing: Channel-by-Channel Detection Matrix',
+            category: 'Safety & Scams',
+            tag: 'Active Alert',
+            summary:
+                'Comparative matrix to spot fraud attempts straight away: fake bank and courier SMS messages (smishing), emails with malicious attachments (phishing), calls from bogus security officers (vishing) and tampered QR codes (quishing).',
+            verdict:
+                'No bank, public body or police force will ever ask you by phone or SMS to move funds to a “safe account” or read out single-use OTP codes.',
+            href: '/confronti/truffe-come-riconoscerle/',
         },
     ],
     methodologyHeading: 'How we build our comparisons',
@@ -143,4 +154,189 @@ export const EN_SPID_CIE_WALLET = {
     sourcesLabel: 'Verified sources: AgID (Agency for Digital Italy), Official CIE Portal (Ministry of the Interior) and Department for Digital Transformation.',
     sourceCieLabel: 'CIE Portal (in Italian) ↗',
     sourceSpidLabel: 'SPID Portal (in Italian) ↗',
+}
+
+export const EN_SCAMS_COMPARISON = {
+    seoTitle: 'Scams & phishing: how to spot them and protect yourself',
+    seoDescription:
+        'How to recognise scam SMS texts (smishing), fake bank security calls (vishing), malicious emails, ClickFix prompts and fake QR codes right away, plus what to do.',
+    keywords: [
+        'how to recognise scam SMS Italy',
+        'fake bank security call Italy',
+        'parcel customs fee SMS scam',
+        'INPS Agenzia delle Entrate phishing',
+        'WhatsApp hi mum lost phone scam',
+        'what to do after clicking scam link',
+        'SMS sender spoofing Italy',
+    ],
+    breadcrumbAll: 'All comparisons',
+    breadcrumbCurrent: 'Scams & Phishing Matrix',
+    badge: 'Fraud Alert & Prevention',
+    title: 'Online Scams: How to Spot Them Immediately, Channel by Channel',
+    description:
+        'Digital self-defence matrix: how to detect spoofed bank SMS texts, calls from fake fraud-prevention officers, lure emails, deceptive WhatsApp messages and fake QR codes right away.',
+    courtesyNotice:
+        'This is a courtesy translation. The official Italian sources prevail. Legal disclaimer: Busssola is an independent civic guide and does not replace official Italian Public Administration desks or professional legal advice.',
+    newcomersNote:
+        'For newcomers to Italy: Italian banks never ask you to transfer funds to a “technical safe account” or read out OTP (single-use verification code) strings by phone, even if the caller ID matches your bank’s real branch number. If money has been stolen, block your card immediately, keep screenshots of every message and report the incident to the Polizia Postale (Italy’s Cybercrime Police) via Commissariato di PS Online.',
+    sosTitle: 'Have you just clicked a link or shared a code?',
+    sosBody:
+        'Do not waste time: call your bank’s card-blocking number (printed on the back of your card), change your passwords from the official website and check our digital first-aid protocol right away.',
+    sosCta: 'Open SOS Emergency Centre',
+    matrixTitle: 'Channel matrix: how it works, red flags and what NEVER to do',
+    howItWorksLabel: 'How the trap works:',
+    redFlagsLabel: 'Immediate warning signs (Red Flags):',
+    goldenRuleLabel: 'Golden rule: ',
+    channels: [
+        {
+            id: 'smishing',
+            name: 'SMS (Smishing) and Sender ID Spoofing',
+            icon: 'MessageSquare' as const,
+            color: 'text-amber-500',
+            howItWorks:
+                'The scam text appears inside the exact same SMS thread as genuine messages from your real bank, Poste Italiane or a courier. It claims access to your account is blocked or a parcel is held pending customs charges.',
+            redFlags: [
+                'A shortened link or suspicious domain (e.g. bit.ly, banca-sicura24.com, poste-aggiornamento.it)',
+                'Dramatic urgency: “You have 15 minutes to unlock your account before it is deleted”',
+                'A request to enter passwords, PINs or your card number on a web page',
+            ],
+            whatNeverToDo: 'Never click the link. Your bank will never ask you to click an SMS link to reactivate your login credentials.',
+        },
+        {
+            id: 'vishing',
+            name: 'Fake Bank Calls (Vishing / Caller ID Spoofing)',
+            icon: 'PhoneCall' as const,
+            color: 'text-red-500',
+            howItWorks:
+                'You receive a call from someone claiming to be from “anti-fraud security”. Your phone screen displays your bank’s genuine phone number (via caller-ID spoofing). They claim an unauthorised international bank transfer is underway.',
+            redFlags: [
+                'They ask you to read aloud or type an OTP code received on your phone',
+                'They instruct you to move your savings urgently to a “safe technical account” or “guarantee fund”',
+                'They tell you not to visit a branch and not to hang up because “branch staff may be involved”',
+            ],
+            whatNeverToDo: 'Hang up immediately. Transitory “safe accounts” DO NOT exist. A bank never needs you to transfer funds to stop an attack.',
+        },
+        {
+            id: 'phishing',
+            name: 'Fake Tax Refund or Court Notice Emails (Phishing)',
+            icon: 'Mail' as const,
+            color: 'text-blue-500',
+            howItWorks:
+                'Emails carrying forged logos of INPS, Agenzia delle Entrate or Polizia di Stato. They claim you are owed a tax refund or are under investigation, urging you to open an attached receipt.',
+            redFlags: [
+                'The sender’s true email address (visible when expanding header details) does not end in .gov.it or the official domain',
+                'Attachments with dangerous extensions (.zip, .exe, .rar or fake PDFs with a double extension like fattura.pdf.exe)',
+                'Absence of your codice fiscale (Italian tax code) or specific name inside the email body (generic “Dear taxpayer”)',
+            ],
+            whatNeverToDo: 'Never download or open the attachment. Delete the email and mark it as phishing in your email client.',
+        },
+        {
+            id: 'whatsapp',
+            name: 'WhatsApp “Child Who Lost Their Phone” Scam',
+            icon: 'MessageSquare' as const,
+            color: 'text-emerald-500',
+            howItWorks:
+                'A message arrives from an unknown number: “Hi Mum/Dad, I dropped my phone in the toilet, this is my temporary number. I urgently need 750€ to pay an overdue bill before my account is blocked”.',
+            redFlags: [
+                'Immediate money demand via instant bank transfer, PostePay top-up or prepaid card',
+                'Repeated excuses avoiding a voice or video call (“my microphone is broken”)',
+                'Affectionate yet insistent tone meant to trigger parental panic',
+            ],
+            whatNeverToDo: 'Do not send a single cent. Call your child’s regular phone number or another family member immediately.',
+        },
+        {
+            id: 'quishing',
+            name: 'Fake QR Codes (Quishing)',
+            icon: 'QrCode' as const,
+            color: 'text-purple-500',
+            howItWorks:
+                'Counterfeit stickers pasted over real QR codes on EV charging stations, parking meters or café and restaurant menus. Scanning the code redirects you to a fraudulent payment portal.',
+            redFlags: [
+                'A sticker visibly layered on top, peeling slightly or misaligned with the original sign',
+                'The web address preview shown by your phone camera before opening does not match the official operator',
+                'A sudden prompt to install an external app or configuration profile',
+            ],
+            whatNeverToDo: 'Never enter payment details if the destination link does not belong to the official service provider.',
+        },
+        {
+            id: 'cie-pec',
+            name: 'Interactive CIE / SPID Phishing, InfoCamere & Fake Tax PECs',
+            icon: 'KeyRound' as const,
+            color: 'text-orange-500',
+            howItWorks:
+                'Sites on compromised domains mimic a CIE Level 2 login with Ministry of the Interior and Agenzia delle Entrate logos asking for your CIE number, tax code and password (harvested live via Telegram), or bogus InfoCamere portals disabling SPID/CIE and fake PEC messages about IRAP tax refunds.',
+            redFlags: [
+                'The address bar URL for CIE login is not `entrata.cie.interno.gov.it` or the genuine Chamber of Commerce domain',
+                'SPID, CIE and CNS buttons on a portal are disabled/decorative, leaving only username and password active',
+                'Tax PEC messages sent from lookalike domains instead of `@pec.agenziariscossione.gov.it` or official `agenziaentrate.gov.it` addresses',
+            ],
+            whatNeverToDo: 'Never enter your CIE number, password or business credentials after reaching a page from a link or an unexpected PEC.',
+        },
+        {
+            id: 'clickfix',
+            name: '“ClickFix” Technique (Fake CAPTCHAs) & Fake IO App APKs (Mirax)',
+            icon: 'Terminal' as const,
+            color: 'text-rose-500',
+            howItWorks:
+                'Compromised sites (including school portals) display a bogus Cloudflare check popup (“To better prove you are not a robot”) asking you to press Windows+X, open PowerShell and paste a command (`CTRL+V`), or fake tax portals offer an Android `.apk` disguised as an App IO update.',
+            redFlags: [
+                'A “Not a robot” / CAPTCHA check asks you to open PowerShell, Terminal or Run (Win+R) and paste commands',
+                'A website offers direct download of an `.apk` package to update App IO, banking apps or Poste outside official app stores',
+                'A follow-up request to grant Android “Accessibility” permissions to a newly sideloaded browser app',
+            ],
+            whatNeverToDo: 'A genuine CAPTCHA never asks you to run terminal commands; App IO and banking apps update only via Google Play Store and the Apple App Store.',
+        },
+    ],
+    goldenRulesTitle: 'The 4 foolproof principles of defence',
+    goldenRules: [
+        {
+            title: '1. Nobody asks for your OTP aloud',
+            body: 'An OTP (One-Time Password) exists strictly to confirm an action YOU are carrying out. Anyone asking for it by phone or text message is a scammer, without exception.',
+        },
+        {
+            title: '2. Transitory safe accounts do not exist',
+            body: 'If a supposed anti-fraud officer tells you to move money to another IBAN to protect it, they are trying to get you to empty your account voluntarily so automated blocks cannot stop it.',
+        },
+        {
+            title: '3. Hang up and call back yourself',
+            body: 'Never trust the phone number shown on your handset display: it can be spoofed. Always hang up and dial your branch or official customer-service number manually.',
+        },
+        {
+            title: '4. Never log in via links sent to you',
+            body: 'If you receive an alert mentioning INPS, Agenzia delle Entrate, Poste or your bank, open the official app or type the web address yourself (e.g. www.inps.it). Never click links inside text messages.',
+        },
+    ],
+    faqsTitle: 'Frequently Asked Questions on Scams and Refunds',
+    faqs: [
+        {
+            question: 'How can a scam text appear inside the same SMS thread as real messages from my bank?',
+            answer:
+                'Traditional SMS protocols (SS7) allow the “Sender ID” field to be set to an alphanumeric string without cryptographic verification. Scammers use overseas messaging platforms to send texts displaying your bank’s exact name (for instance “Intesa”, “UniCredit”, “PosteInfo”). Your smartphone groups all messages carrying that sender label into the same legitimate thread.',
+        },
+        {
+            question: 'What should I do in the first 10 minutes if I entered my card details on a scam site?',
+            answer:
+                '1) Block your payment card immediately by calling your bank’s 24/7 toll-free card-blocking number or directly inside your banking app. 2) If you shared online-banking login details, change your password right away from a clean device. 3) Take screenshots of the scam website, the message and any suspicious transaction. 4) File a formal police report with the Polizia Postale or the Carabinieri.',
+        },
+        {
+            question: 'If a fake bank officer tricked me into authorising a transfer, must the bank refund me?',
+            answer:
+                'Decisions by the Arbitro Bancario Finanziario (ABF — Italy’s out-of-court banking ombudsman) and courts hold banks responsible where they fail to deploy strong systems against phone spoofing and anomalous transfers. Unless the bank proves gross negligence by the customer, the victim may be entitled to a full or partial refund.',
+        },
+        {
+            question: 'I saw a Cloudflare check asking to open PowerShell (ClickFix) or an .apk App IO update: what are they?',
+            answer:
+                'These attacks were flagged by CERT-AgID and Agenzia delle Entrate in November 2026: “ClickFix” uses a fake CAPTCHA to make you run malicious commands on a PC installing trojans (such as Olympic RAT), while fake tax portals serve infected Android .apk files (such as Mirax) disguised as App IO updates. Close the page immediately and do not run or install anything.',
+        },
+        {
+            question: 'How can I verify whether a CIE login screen or an Agenzia delle Entrate PEC is genuine?',
+            answer:
+                'CIE Level 2 login takes place exclusively on `entrata.cie.interno.gov.it` (paired with the official CieID app), while Agenzia delle Entrate operates on `agenziaentrate.gov.it` and never asks for card numbers or CVV codes to issue refunds. Official PEC messages from the tax-collection agency (Agenzia delle Entrate-Riscossione) come only from `@pec.agenziariscossione.gov.it`.',
+        },
+    ],
+    supportLabel: 'For reports and formal complaints: Commissariato di P.S. Online (Polizia Postale) and CERT-AgID.',
+    supportPoliziaLabel: 'Polizia Postale Online (in Italian) ↗',
+    supportCertAgidLabel: 'CERT-AgID (in Italian) ↗',
+    supportAdeLabel: 'AdE Phishing Hub (in Italian) ↗',
+    supportModuleCta: 'Full scams & phishing guide ↗',
 }

@@ -1,5 +1,6 @@
-import { BookOpen, CheckCircle2, Heart, Keyboard, Type } from 'lucide-react'
+import { BookOpen, CheckCircle2, ChevronRight, Code, Heart, HelpCircle, Keyboard, Lock, MessagesSquare, ShieldAlert, Type } from 'lucide-react'
 import { Container } from '@/components/ui/Container'
+import { LocalizedLink } from '@/components/ui/LocalizedLink'
 import { siteStats } from '@/config/siteStats'
 import type { Locale } from '@/i18n/locales'
 import { EN_TRUST_PAGES } from '@/data/en/pages/trust'
@@ -414,6 +415,220 @@ export function EditorialMethodPageView({ locale = 'it' }: { locale?: Locale }) 
                     </p>
                 </section>
             </article>
+        </Container>
+    )
+}
+
+export function HelpPageView({ locale = 'it' }: { locale?: Locale }) {
+    const isEn = locale === 'en'
+    const en = EN_TRUST_PAGES.help
+
+    const faqs = isEn
+        ? en.faqs
+        : [
+              { q: 'Cosa significa che i miei dati sono al sicuro?', a: "Busssola è progettata senza database utente. Usa il tuo dispositivo (Local Storage) per ricordarsi dove sei arrivato. Se cambi telefono o cancelli la cronologia, perdi i progressi, ma mantieni l'anonimato assoluto al 100%." },
+              { q: 'Busssola funziona offline?', a: 'No. La versione pubblica è un sito statico veloce e leggero, ma richiede connessione per aprire pagine non già caricate dal browser. Abbiamo rimosso la vecchia modalità PWA per privilegiare affidabilità, semplicità e sicurezza.' },
+              { q: 'Siete affiliati con la Polizia Postale o enti statali?', a: 'No, siamo un progetto educativo indipendente. Forniamo solo i link corretti per permetterti di effettuare denunce o segnalazioni quando necessario.' },
+              { q: 'Posso usare questi materiali a scuola?', a: 'Sì. Tutti i nostri moduli sono gratuiti e pensati per essere proiettati su LIM o usati in laboratori scolastici. Guarda la pagina Scuole per maggiori dettagli.' },
+              { q: 'Cosa succede cliccando il bottone rosso SOS?', a: 'Vieni portato a una pagina sicura dove, senza registrazioni o telefonate automatiche immediate, ricevi le istruzioni esatte su cosa (non) fare per arginare un problema prima di chiamare i soccorsi.' },
+          ]
+
+    return (
+        <Container size="md" className="py-16 md:py-24 space-y-16 min-h-screen">
+            <header className="space-y-6 text-center pb-12 border-b border-border">
+                <div className="inline-flex items-center justify-center w-20 h-20 rounded-2xl bg-primary/10 text-primary mb-4 p-5">
+                    <HelpCircle size={40} className="w-full h-full" />
+                </div>
+                <h1 className="text-4xl md:text-5xl font-display font-semibold tracking-tight text-foreground leading-[1.1]">
+                    {isEn ? en.title : 'Centro Aiuto'}
+                </h1>
+                <p className="text-xl text-secondary max-w-2xl mx-auto font-medium">
+                    {isEn ? en.subtitle : "Come funziona la piattaforma Busssola, la tua privacy, l'uso dei moduli a casa o in classe."}
+                </p>
+                <div className="pt-4">
+                    <LocalizedLink
+                        routeKey="sos"
+                        locale={locale}
+                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-sos-bg text-sos text-sm font-semibold tracking-wide border border-sos-border hover:bg-sos/10 transition-colors"
+                    >
+                        <ShieldAlert size={16} />{' '}
+                        {isEn ? en.sosCta : 'Hai bisogno del centro Emergenze? Clicca qui.'}
+                    </LocalizedLink>
+                </div>
+            </header>
+
+            <section className="space-y-6 max-w-3xl mx-auto">
+                {faqs.map((f, i) => (
+                    <div key={i} className="bg-surface p-8 rounded-3xl border border-border hover:border-primary/30 transition-all duration-300 shadow-sm focus-within:ring-2 focus-within:ring-primary/20">
+                        <h3 className="font-semibold text-lg md:text-xl mb-4 flex items-start gap-4 tracking-tight text-foreground leading-snug">
+                            <span className="text-primary font-bold bg-primary/10 w-8 h-8 rounded-xl flex items-center justify-center shrink-0 mt-0.5">?</span>
+                            {f.q}
+                        </h3>
+                        <p className="text-secondary leading-relaxed pl-12 font-medium">
+                            {f.a}
+                        </p>
+                    </div>
+                ))}
+            </section>
+
+            <section className="max-w-3xl mx-auto pt-12">
+                <LocalizedLink
+                    routeKey="contact"
+                    locale={locale}
+                    className="block p-8 md:p-10 rounded-[2.5rem] bg-foreground text-background text-center relative overflow-hidden group hover:scale-[1.02] transition-transform"
+                >
+                    <div className="absolute inset-0 bg-primary/10 transition-opacity group-hover:bg-primary/20" />
+                    <div className="relative z-10 space-y-4">
+                        <div className="w-16 h-16 bg-background rounded-full text-foreground flex items-center justify-center mx-auto mb-6 shadow-sm">
+                            <MessagesSquare size={28} />
+                        </div>
+                        <h2 className="text-2xl md:text-3xl font-display font-semibold tracking-tight">
+                            {isEn ? en.contactTitle : 'Non trovi quello che cerchi?'}
+                        </h2>
+                        <p className="text-background/80 text-lg leading-relaxed max-w-xl mx-auto">
+                            {isEn ? en.contactBody : 'Usa la pagina contatti per inviare una domanda diretta al nostro team. Ti risponderemo il prima possibile.'}
+                        </p>
+                        <div className="pt-2 font-semibold flex items-center justify-center gap-2 group-hover:text-primary transition-colors">
+                            {isEn ? en.contactCta : 'Vai ai Contatti'} <ChevronRight size={18} />
+                        </div>
+                    </div>
+                </LocalizedLink>
+            </section>
+
+            {isEn && <p className="text-xs text-muted text-center">{en.courtesyNote}</p>}
+        </Container>
+    )
+}
+
+export function TransparencyPageView({ locale = 'it' }: { locale?: Locale }) {
+    if (locale === 'en') {
+        const en = EN_TRUST_PAGES.transparency
+        return (
+            <Container size="md" className="py-16 space-y-12">
+                <header className="space-y-4">
+                    <h1 className="text-4xl md:text-5xl font-display font-bold text-foreground tracking-tight">{en.title}</h1>
+                    <p className="text-xl text-secondary leading-relaxed">{en.subtitle}</p>
+                </header>
+
+                <div className="space-y-12 text-secondary leading-relaxed">
+                    <section className="space-y-6">
+                        <h2 className="text-2xl font-bold text-foreground">{en.fundingHeading}</h2>
+                        <p>{en.fundingBody}</p>
+                    </section>
+
+                    <section className="space-y-6">
+                        <h2 className="text-2xl font-bold text-foreground">{en.paHeading}</h2>
+                        <div className="bg-amber-50 border border-amber-100 p-6 rounded-2xl space-y-3">
+                            <p className="text-amber-900 font-semibold">{en.paAlertStrong}</p>
+                            <p className="text-amber-800 text-sm leading-relaxed">
+                                {en.paAlertBodyBefore}
+                                <strong>{en.paAlertBodyStrong}</strong>
+                                {en.paAlertBodyAfter}
+                            </p>
+                        </div>
+                    </section>
+
+                    <section className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div className="p-8 rounded-2xl bg-emerald-50 border border-emerald-100 space-y-4">
+                            <div className="w-12 h-12 rounded-xl bg-emerald-700 text-white flex items-center justify-center">
+                                <Lock size={24} />
+                            </div>
+                            <h3 className="text-xl font-bold text-emerald-900">{en.cards.noLockInTitle}</h3>
+                            <p className="text-emerald-800/80 text-sm">{en.cards.noLockInBody}</p>
+                        </div>
+                        <div className="p-8 rounded-2xl bg-blue-50 border border-blue-100 space-y-4">
+                            <div className="w-12 h-12 rounded-xl bg-blue-700 text-white flex items-center justify-center">
+                                <Code size={24} />
+                            </div>
+                            <h3 className="text-xl font-bold text-blue-900">{en.cards.codeTitle}</h3>
+                            <p className="text-blue-800/80 text-sm">{en.cards.codeBody}</p>
+                        </div>
+                    </section>
+
+                    <section className="space-y-6">
+                        <h2 className="text-2xl font-bold text-foreground">{en.commitmentHeading}</h2>
+                        <ul className="space-y-4">
+                            {en.commitments.map((c) => (
+                                <li key={c.title} className="flex items-start gap-3">
+                                    <CheckCircle2 className="w-6 h-6 text-primary shrink-0" />
+                                    <span><strong>{c.title}</strong> {c.text}</span>
+                                </li>
+                            ))}
+                        </ul>
+                    </section>
+                </div>
+
+                <p className="text-xs text-muted border-t border-border pt-6">{en.courtesyNote}</p>
+            </Container>
+        )
+    }
+
+    return (
+        <Container size="md" className="py-16 space-y-12">
+            <header className="space-y-4">
+                <h1 className="text-4xl md:text-5xl font-display font-bold text-foreground tracking-tight">Trasparenza</h1>
+                <p className="text-xl text-secondary leading-relaxed">
+                    Busssola è un progetto indipendente. Ecco come stiamo al mondo.
+                </p>
+            </header>
+
+            <div className="space-y-12 text-secondary leading-relaxed">
+                <section className="space-y-6">
+                    <h2 className="text-2xl font-bold text-foreground">Chi finanzia il progetto?</h2>
+                    <p>
+                        Busssola è un&apos;iniziativa civica indipendente a scopo educativo. Non riceviamo finanziamenti da aziende, non ospitiamo pubblicità e non vendiamo i dati degli utenti (semplicemente perché non li raccogliamo). Il progetto è sostenuto dal lavoro volontario del suo creatore e dei contributori su GitHub.
+                    </p>
+                </section>
+
+                <section className="space-y-6">
+                    <h2 className="text-2xl font-bold text-foreground">Relazione con la Pubblica Amministrazione</h2>
+                    <div className="bg-amber-50 border border-amber-100 p-6 rounded-2xl space-y-3">
+                        <p className="text-amber-900 font-semibold">Busssola NON è un ente pubblico, un ufficio governativo o un&apos;agenzia ufficiale.</p>
+                        <p className="text-amber-800 text-sm leading-relaxed">
+                            Le informazioni e le guide presenti sul sito hanno esclusivamente scopo informativo e di orientamento civico. Sebbene ci impegniamo al massimo per mantenere i contenuti aggiornati e precisi basandoci su fonti ufficiali (AgID, INPS, Comuni, Ministeri), <strong>solo le fonti istituzionali hanno valore legale</strong>. Ti invitiamo sempre a verificare ogni procedura sui siti ufficiali degli enti competenti prima di procedere.
+                        </p>
+                    </div>
+                </section>
+
+                <section className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div className="p-8 rounded-2xl bg-emerald-50 border border-emerald-100 space-y-4">
+                        <div className="w-12 h-12 rounded-xl bg-emerald-700 text-white flex items-center justify-center">
+                            <Lock size={24} />
+                        </div>
+                        <h3 className="text-xl font-bold text-emerald-900">Nessun Vendor Lock-in</h3>
+                        <p className="text-emerald-800/80 text-sm">
+                            Non ti consiglieremo mai un prodotto specifico (un antivirus, una VPN) perché veniamo pagati dall&apos;azienda produttrice. Se citiamo uno strumento, è perché lo riteniamo tecnicamente valido.
+                        </p>
+                    </div>
+                    <div className="p-8 rounded-2xl bg-blue-50 border border-blue-100 space-y-4">
+                        <div className="w-12 h-12 rounded-xl bg-blue-700 text-white flex items-center justify-center">
+                            <Code size={24} />
+                        </div>
+                        <h3 className="text-xl font-bold text-blue-900">Codice e Contenuti</h3>
+                        <p className="text-blue-800/80 text-sm">
+                            Busssola è costruita con tecnologie moderne (Next.js, Tailwind) puntando alla massima velocità e sostenibilità digitale (basso consumo di dati).
+                        </p>
+                    </div>
+                </section>
+
+                <section className="space-y-6">
+                    <h2 className="text-2xl font-bold text-foreground">Il nostro impegno</h2>
+                    <ul className="space-y-4">
+                        <li className="flex items-start gap-3">
+                            <CheckCircle2 className="w-6 h-6 text-primary shrink-0" />
+                            <span><strong>Indipendenza:</strong> Nessun legame con partiti o aziende di sorveglianza.</span>
+                        </li>
+                        <li className="flex items-start gap-3">
+                            <CheckCircle2 className="w-6 h-6 text-primary shrink-0" />
+                            <span><strong>Gratuità:</strong> I contenuti fondamentali resteranno accessibili a tutti.</span>
+                        </li>
+                        <li className="flex items-start gap-3">
+                            <CheckCircle2 className="w-6 h-6 text-primary shrink-0" />
+                            <span><strong>Etica dei Dati:</strong> Zero profilazione. Mai.</span>
+                        </li>
+                    </ul>
+                </section>
+            </div>
         </Container>
     )
 }

@@ -239,6 +239,65 @@ export const EN_TRUST_PAGES = {
         translationBody:
             'English pages are courtesy translations of the Italian original. Official Italian sources always prevail, dates and links come from a single shared source of truth, and links to pages currently available only in Italian are marked IT.',
     },
+    help: {
+        title: 'Help Centre',
+        subtitle: 'How the Busssola platform works, your privacy, and using the modules at home or in class.',
+        sosCta: 'Need the Emergencies Centre? Click here.',
+        faqs: [
+            {
+                q: 'What does it mean that my data is safe?',
+                a: 'Busssola is designed without a user database. It uses your device (Local Storage) to remember where you got to. If you change phones or clear your history, you lose your progress, but you keep 100% absolute anonymity.',
+            },
+            {
+                q: 'Does Busssola work offline?',
+                a: 'No. The public version is a fast, lightweight static site, but it requires an internet connection to open pages not already loaded by your browser. We removed the old PWA mode to prioritise reliability, simplicity and security.',
+            },
+            {
+                q: 'Are you affiliated with the Polizia Postale or state bodies?',
+                a: 'No, we are an independent educational project. We only provide the correct links so you can file complaints or reports when necessary.',
+            },
+            {
+                q: 'Can I use these materials at school?',
+                a: 'Yes. All our modules are free and designed to be projected on interactive whiteboards or used in school workshops. See the Schools page (in Italian) for further details.',
+            },
+            {
+                q: 'What happens when I click the red SOS button?',
+                a: 'You are taken to a safe page where, without registration or immediate automatic calls, you receive exact instructions on what to do (and what not to do) to contain a problem before calling emergency services.',
+            },
+        ],
+        contactTitle: 'Can’t find what you are looking for?',
+        contactBody: 'Use the contact page to send a direct question to our team. We will reply as soon as possible.',
+        contactCta: 'Go to Contact',
+        courtesyNote: 'This is a courtesy translation. The official Italian sources prevail.',
+    },
+    transparency: {
+        title: 'Transparency',
+        subtitle: 'Busssola is an independent project. Here is how we operate in the world.',
+        fundingHeading: 'Who funds the project?',
+        fundingBody:
+            'Busssola is an independent civic initiative for educational purposes. We do not receive corporate funding, carry advertising or sell user data (simply because we do not collect it). The project is sustained by the voluntary work of its creator and GitHub contributors.',
+        paHeading: 'Relationship with Public Administration',
+        paAlertStrong: 'Busssola is NOT a public body, a government office or an official agency.',
+        paAlertBodyBefore:
+            'The information and guides on this site are strictly for informational and civic orientation purposes. Although we do our utmost to keep content up to date and accurate based on official sources (AgID, INPS, Municipalities, Ministries), ',
+        paAlertBodyStrong: 'only institutional sources have legal force',
+        paAlertBodyAfter: '. We always invite you to verify every procedure on the official websites of the relevant authorities before proceeding.',
+        cards: {
+            noLockInTitle: 'No Vendor Lock-in',
+            noLockInBody:
+                'We will never recommend a specific product (such as an antivirus or VPN) because we are paid by the company that makes it. If we mention a tool, it is because we consider it technically sound.',
+            codeTitle: 'Code and Content',
+            codeBody:
+                'Busssola is built with modern technologies (Next.js, Tailwind) aiming for maximum speed and digital sustainability (low data consumption).',
+        },
+        commitmentHeading: 'Our commitment',
+        commitments: [
+            { title: 'Independence:', text: 'No ties to political parties or surveillance companies.' },
+            { title: 'Free access:', text: 'Core content will remain accessible to everyone.' },
+            { title: 'Data ethics:', text: 'Zero profiling. Never.' },
+        ],
+        courtesyNote: 'This is a courtesy translation. The official Italian sources prevail.',
+    },
     searchPage: {
         badge: 'Search',
         title: 'Search Busssola in English',
