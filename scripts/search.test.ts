@@ -83,3 +83,30 @@ test('la ricerca senza accenti trova il termine accentato', () => {
     const results = searchItems(INDEXED, 'identita')
     assert.ok(results.some((item) => item.url === '/modelli/spid/'))
 })
+
+test('la ricerca inglese usa stopword inglesi e trova risultati pertinenti', () => {
+    const enItems = (
+        [
+            {
+                title: 'SOS Centre: 112, 1522 & digital emergency protocols',
+                summary: 'Call 112 in immediate danger in Italy. Help for hijacked accounts and scams.',
+                url: '/en/sos/',
+                type: 'sezione',
+                category: 'Emergency',
+                keywords: '112 1522 scam hijacked',
+            },
+            {
+                title: 'About Busssola',
+                summary: 'Independent civic guide to Italian paperwork in English.',
+                url: '/en/about/',
+                type: 'sezione',
+                category: 'Project',
+                keywords: 'about project italy',
+            },
+        ] satisfies SearchItem[]
+    ).map(indexItem)
+
+    assert.deepEqual(tokenize('how can I get help for scams', 'en'), ['help', 'scams'])
+    const results = searchItems(enItems, 'how to report a scam in emergency', 'all', 40, 'en')
+    assert.equal(results[0]?.url, '/en/sos/')
+})

@@ -30,7 +30,10 @@ async function main() {
         { path: './out/tips/index.html', expect: ['Cose utili da sapere', 'Leggi tip'] },
         { path: './out/moduli/categoria/scuola/index.html', expect: ['Domande frequenti su Scuola', 'Piattaforma Unica'] },
         { path: './out/sos/index.html', expect: ['chiama 112', 'SOS'] },
-        { path: './out/faq/index.html', expect: ['Busssola è davvero gratuita?'] }
+        { path: './out/faq/index.html', expect: ['Busssola è davvero gratuita?'] },
+        { path: './out/en/index.html', expect: ['From uncertainty to official procedure', 'Available in English right now'] },
+        { path: './out/en/sos/index.html', expect: ['Call 112', 'SOS Centre'] },
+        { path: './out/en/about/index.html', expect: ['Simplify, never replace'] },
     ];
 
     let failed = false;

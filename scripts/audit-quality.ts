@@ -25,10 +25,12 @@ const staticRoutes = new Set<string>(['/'])
 function walk(dir: string, route: string) {
     for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
         if (!e.isDirectory()) continue
-        if (e.name.startsWith('[') || e.name.startsWith('(') || e.name.startsWith('_')) continue
-        const r = `${route}/${e.name}`
-        if (fs.existsSync(path.join(dir, e.name, 'page.tsx'))) staticRoutes.add(r)
-        walk(path.join(dir, e.name), r)
+        if (e.name.startsWith('[') || e.name.startsWith('_')) continue
+        const nextRoute = e.name.startsWith('(') ? route : `${route}/${e.name}`
+        if (fs.existsSync(path.join(dir, e.name, 'page.tsx'))) {
+            staticRoutes.add(nextRoute || '/')
+        }
+        walk(path.join(dir, e.name), nextRoute)
     }
 }
 walk(appDir, '')
@@ -41,12 +43,12 @@ for (const p of LEARNING_PATHS) dynamic.add(`/percorsi/${p.id}`)
 for (const t of CIVIC_TEMPLATES) dynamic.add(`/modelli/${t.slug}`)
 for (const n of CIVIC_NEWS) dynamic.add(`/novita/${n.slug}`)
 for (const h of LIFE_HACKS) dynamic.add(`/tips/${h.slug}`)
-const catDir = path.join(appDir, 'moduli/categoria')
+const catDir = path.join(appDir, '(it)/moduli/categoria')
 const knownPrefixes = ['/moduli/categoria/', '/guide/', '/confronti/', '/tool/', '/glossario']
 export function routeExists(href: string) {
     const clean = href.split('#')[0].split('?')[0].replace(/\/$/, '') || '/'
     if (staticRoutes.has(clean) || dynamic.has(clean)) return true
-    return knownPrefixes.some((p) => clean.startsWith(p) && fs.existsSync(appDir + clean.replace(/\/$/, '')))
+    return knownPrefixes.some((p) => clean.startsWith(p) && fs.existsSync(path.join(appDir, '(it)', clean.replace(/^\//, ''))))
         || (clean.startsWith('/moduli/categoria/') && fs.existsSync(catDir))
 }
 

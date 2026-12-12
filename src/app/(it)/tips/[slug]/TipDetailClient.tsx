@@ -198,7 +198,7 @@ export default function TipDetailClient({ hack }: TipDetailClientProps) {
                             <h3 className="text-xl font-display font-black text-foreground uppercase tracking-widest text-secondary/40">Approfondimenti</h3>
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 {hack.relatedGuides?.map(slug => (
-                                    <Link href={`/moduli/${slug}`} key={slug} className="flex items-center justify-between p-6 rounded-[2rem] border-2 border-border hover:border-primary/40 hover:shadow-xl transition-all group bg-background">
+                                    <Link href={slug.startsWith('/') ? slug : `/moduli/${slug}`} key={slug} className="flex items-center justify-between p-6 rounded-[2rem] border-2 border-border hover:border-primary/40 hover:shadow-xl transition-all group bg-background">
                                         <div className="flex items-center gap-4 text-left">
                                             <div className="w-10 h-10 bg-primary/5 rounded-xl flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-all">
                                                 <BookOpen className="w-5 h-5" />

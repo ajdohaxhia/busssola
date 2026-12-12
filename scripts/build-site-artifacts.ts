@@ -2,10 +2,12 @@
  * Genera gli artefatti statici che non possono essere prodotti a runtime
  * con `output: "export"`:
  *
- *  - public/search-index.json  → indice di ricerca full-site (client-side)
- *  - public/feed.xml           → feed RSS delle novità verificate
- *  - public/_redirects         → redirect 301 dai vecchi URL numerici delle lezioni
- *                                (/moduli/{id}/lezione/{n}/) ai nuovi URL parlanti
+ *  - public/search-index.json     → indice di ricerca full-site (IT)
+ *  - public/en/search-index.json  → indice di ricerca pagine inglesi (EN)
+ *  - public/feed.xml              → feed RSS delle novità verificate (IT)
+ *  - public/en/feed.xml           → feed RSS delle novità inglesi (EN)
+ *  - public/_redirects            → redirect 301 dai vecchi URL numerici delle lezioni IT
+ *                                   (/moduli/{id}/lezione/{n}/) ai nuovi URL parlanti
  *
  * Viene eseguito da `prebuild` e `predev` (vedi package.json) e scrive solo
  * dentro `public/`. Nessuna chiamata di rete, nessun dato personale.
@@ -17,15 +19,21 @@ import { LIFE_HACKS } from '../src/data/life-hacks'
 import { CIVIC_TEMPLATES } from '../src/data/templates'
 import { CIVIC_NEWS } from '../src/data/news'
 import { LEARNING_PATHS } from '../src/data/paths'
+import { SOS_CASES_EN } from '../src/data/en/sos-cases'
+import { EN_TRUST_PAGES } from '../src/data/en/pages/trust'
 import { CATEGORY_LABELS } from '../src/lib/categories'
 import { SITE_URL } from '../src/lib/seo-core'
 import { legacyLessonPath, lessonPath } from '../src/lib/lessonPath'
+import { STATIC_ROUTES } from '../src/i18n/routes'
 import type { CategoryID } from '../src/types'
 import type { SearchItem, SearchItemType } from '../src/types/search'
 
 const PUBLIC_DIR = path.join(process.cwd(), 'public')
+const PUBLIC_EN_DIR = path.join(PUBLIC_DIR, 'en')
 const SEARCH_INDEX_PATH = path.join(PUBLIC_DIR, 'search-index.json')
+const EN_SEARCH_INDEX_PATH = path.join(PUBLIC_EN_DIR, 'search-index.json')
 const FEED_PATH = path.join(PUBLIC_DIR, 'feed.xml')
+const EN_FEED_PATH = path.join(PUBLIC_EN_DIR, 'feed.xml')
 const REDIRECTS_PATH = path.join(PUBLIC_DIR, '_redirects')
 
 const TYPE_ORDER: Record<SearchItemType, number> = {
@@ -263,7 +271,7 @@ function truncate(value: string, max = 220) {
 }
 
 function stripModulePrefix(title: string) {
-    return title.replace(/^Modulo \d+[b]?:\s*/i, '').trim()
+    return title.replace(/Modulo \d+[b]?:\s*/i, '').trim()
 }
 
 function categoryLabel(category?: CategoryID | string) {
@@ -361,6 +369,99 @@ function buildSearchItems(): SearchItem[] {
         })
 }
 
+function buildEnglishSearchItems(): SearchItem[] {
+    const items: SearchItem[] = [
+        {
+            title: 'Busssola English Homepage',
+            summary:
+                'Free civic guide to Italian bureaucracy, documents, public services and digital safety in plain British English.',
+            url: STATIC_ROUTES.home.en,
+            type: 'sezione',
+            category: 'Overview',
+            keywords: 'home english italy bureaucracy spid cie isee naspi 112 1522',
+        },
+        {
+            title: 'SOS Centre: 112, 1522 & digital emergency protocols',
+            summary:
+                'Call 112 in immediate danger in Italy. Free 24/7 anti-violence helpline 1522 (with English) and step-by-step protocols for scams, hijacked accounts, SIM swap and stalking.',
+            url: STATIC_ROUTES.sos.en,
+            type: 'sezione',
+            category: 'Emergency',
+            keywords: 'sos 112 1522 114 police cybercrime emergency scam hijacked spid cie',
+        },
+        {
+            title: EN_TRUST_PAGES.about.title,
+            summary: truncate(EN_TRUST_PAGES.about.subtitle),
+            url: STATIC_ROUTES.about.en,
+            type: 'sezione',
+            category: 'Project',
+            keywords: 'about busssola adelajdo haxhiaj independent civic project',
+        },
+        {
+            title: EN_TRUST_PAGES.contact.title,
+            summary: truncate(EN_TRUST_PAGES.contact.subtitle),
+            url: STATIC_ROUTES.contact.en,
+            type: 'sezione',
+            category: 'Support',
+            keywords: 'contact email schools privacy translation feedback',
+        },
+        {
+            title: EN_TRUST_PAGES.editorialMethod.title,
+            summary: truncate(EN_TRUST_PAGES.editorialMethod.subtitle),
+            url: STATIC_ROUTES.editorialMethod.en,
+            type: 'sezione',
+            category: 'Project',
+            keywords: 'editorial method verified sources plain english courtesy translation',
+        },
+        {
+            title: EN_TRUST_PAGES.privacy.title,
+            summary: truncate(EN_TRUST_PAGES.privacy.subtitle),
+            url: STATIC_ROUTES.privacy.en,
+            type: 'sezione',
+            category: 'Support',
+            keywords: 'privacy policy localstorage cookies no tracking cloudflare',
+        },
+        {
+            title: EN_TRUST_PAGES.terms.title,
+            summary: truncate(EN_TRUST_PAGES.terms.subtitle),
+            url: STATIC_ROUTES.terms.en,
+            type: 'sezione',
+            category: 'Support',
+            keywords: 'terms of use disclaimers official sources prevail',
+        },
+        {
+            title: EN_TRUST_PAGES.accessibility.title,
+            summary: truncate(EN_TRUST_PAGES.accessibility.subtitle),
+            url: STATIC_ROUTES.accessibility.en,
+            type: 'sezione',
+            category: 'Support',
+            keywords: 'accessibility wcag 2.2 aa dark mode keyboard navigation',
+        },
+    ]
+
+    for (const sosCase of SOS_CASES_EN) {
+        items.push({
+            title: sosCase.title,
+            summary: truncate(sosCase.summary),
+            url: `${STATIC_ROUTES.sos.en}#${sosCase.id}`,
+            type: 'guida',
+            category: 'SOS Centre',
+            meta: sosCase.kind === 'physical' ? 'Call 112' : 'SOS Protocol',
+            keywords: [
+                ...sosCase.whoToContact,
+                sosCase.whenToCall112,
+                ...sosCase.first10Min.slice(0, 2),
+            ].join(' '),
+        })
+    }
+
+    return items.sort((a, b) => {
+        const byType = TYPE_ORDER[a.type] - TYPE_ORDER[b.type]
+        if (byType !== 0) return byType
+        return a.title.localeCompare(b.title, 'en')
+    })
+}
+
 function escapeXml(value: string) {
     return value
         .replace(/&/g, '&amp;')
@@ -415,6 +516,28 @@ function buildFeed() {
     ].join('\n')
 }
 
+function buildEnglishFeed() {
+    const channelLink = STATIC_ROUTES.news.publishedEn
+        ? `${SITE_URL}${STATIC_ROUTES.news.en}`
+        : `${SITE_URL}${STATIC_ROUTES.home.en}`
+    const lastBuild = '2026-12-12'
+
+    return [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">',
+        '  <channel>',
+        '    <title>Busssola — Verified Italian civic updates (English)</title>',
+        `    <link>${channelLink}</link>`,
+        '    <description>English updates on Italian public procedures, deadlines, benefits and digital safety. Full news archive translation arrives in Phase 5.</description>',
+        '    <language>en-GB</language>',
+        `    <lastBuildDate>${toRfc822(lastBuild)}</lastBuildDate>`,
+        `    <atom:link href="${SITE_URL}/en/feed.xml" rel="self" type="application/rss+xml" />`,
+        '  </channel>',
+        '</rss>',
+        '',
+    ].join('\n')
+}
+
 /**
  * Redirect 301 dai vecchi URL numerici delle lezioni ai nuovi URL con slug.
  * Formato compatibile con Cloudflare Pages e Netlify (max 2.000 regole statiche su Pages).
@@ -439,6 +562,7 @@ function main() {
     if (!fs.existsSync(PUBLIC_DIR)) {
         throw new Error(`Directory public/ non trovata: ${PUBLIC_DIR}`)
     }
+    fs.mkdirSync(PUBLIC_EN_DIR, { recursive: true })
 
     const items = buildSearchItems()
     const payload = {
@@ -447,8 +571,17 @@ function main() {
         items,
     }
 
+    const enItems = buildEnglishSearchItems()
+    const enPayload = {
+        generatedAt: new Date().toISOString(),
+        count: enItems.length,
+        items: enItems,
+    }
+
     fs.writeFileSync(SEARCH_INDEX_PATH, `${JSON.stringify(payload)}\n`, 'utf8')
+    fs.writeFileSync(EN_SEARCH_INDEX_PATH, `${JSON.stringify(enPayload)}\n`, 'utf8')
     fs.writeFileSync(FEED_PATH, buildFeed(), 'utf8')
+    fs.writeFileSync(EN_FEED_PATH, buildEnglishFeed(), 'utf8')
     const redirects = buildRedirects()
     if (redirects.count > 2000) {
         throw new Error(`_redirects: ${redirects.count} regole, oltre il limite di 2.000 di Cloudflare Pages`)
@@ -456,8 +589,11 @@ function main() {
     fs.writeFileSync(REDIRECTS_PATH, redirects.content, 'utf8')
 
     const sizeKb = Math.round(Buffer.byteLength(JSON.stringify(payload)) / 1024)
+    const enSizeKb = Math.round(Buffer.byteLength(JSON.stringify(enPayload)) / 1024)
     console.log(`✅ search-index.json: ${items.length} elementi (~${sizeKb} KB)`)
+    console.log(`✅ en/search-index.json: ${enItems.length} items (~${enSizeKb} KB)`)
     console.log(`✅ feed.xml: ${Math.min(CIVIC_NEWS.length, 50)} novità`)
+    console.log(`✅ en/feed.xml: ready (en-GB)`)
     console.log(`✅ _redirects: ${redirects.count} redirect 301 delle lezioni`)
 }
 

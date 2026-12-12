@@ -10,6 +10,7 @@ import { siteStats } from '@/config/siteStats'
 import { lessonPath } from '@/lib/lessonPath'
 import { IL_POSTO_VUOTO } from '@/data/film'
 import { EDUCATION_REVIEWED_AT, TEACHER_PLANS } from '@/data/education'
+import { getAlternateLanguagesForPath, getPublishedEnStaticRoutes } from '@/i18n/routes'
 
 export const dynamic = 'force-static'
 
@@ -45,6 +46,8 @@ const HIGH_INTENT_PAGES = new Set([
     '/tool/trova-procedura/',
     '/tool/calcolo-consumo-elettrico/',
     '/ai/',
+    '/en/about/',
+    '/en/sos/',
 ])
 
 const LOW_PRIORITY_UTILITY = new Set([
@@ -55,6 +58,11 @@ const LOW_PRIORITY_UTILITY = new Set([
     '/trasparenza/',
     '/metodo-editoriale/',
     '/aiuto/',
+    '/en/contact/',
+    '/en/privacy/',
+    '/en/terms/',
+    '/en/accessibility/',
+    '/en/editorial-method/',
 ])
 
 const staticRoutes = [
@@ -120,11 +128,14 @@ function entry(
     changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency'],
     lastModified: Date = fallbackDate,
 ) {
+    const normalizedPath = withTrailingSlash(path)
+    const languages = getAlternateLanguagesForPath(normalizedPath)
     return {
-        url: `${SITE_URL}${withTrailingSlash(path)}`,
+        url: `${SITE_URL}${normalizedPath}`,
         lastModified,
         changeFrequency,
         priority,
+        ...(languages ? { alternates: { languages } } : {}),
     }
 }
 
@@ -190,13 +201,26 @@ export default function sitemap(): MetadataRoute.Sitemap {
         entry(`/novita/${item.slug}/`, 0.85, 'weekly', latest(item.date, item.lastReviewedAt)),
     )
 
-    const staticEntries = staticRoutes.map((route) =>
-        entry(
-            route,
-            route === '/' ? 1 : HIGH_INTENT_PAGES.has(route) ? 0.9 : LOW_PRIORITY_UTILITY.has(route) ? 0.4 : 0.6,
-            route === '/novita/' || route === '/' || route === '/scadenze/' ? 'weekly' : 'monthly',
-        ),
-    ).map((item) => (item.url === `${SITE_URL}/` ? { ...item, ...homeVideoSitemap() } : item))
+    const staticEntries = staticRoutes
+        .map((route) =>
+            entry(
+                route,
+                route === '/' ? 1 : HIGH_INTENT_PAGES.has(route) ? 0.9 : LOW_PRIORITY_UTILITY.has(route) ? 0.4 : 0.6,
+                route === '/novita/' || route === '/' || route === '/scadenze/' ? 'weekly' : 'monthly',
+            ),
+        )
+        .map((item) => (item.url === `${SITE_URL}/` ? { ...item, ...homeVideoSitemap() } : item))
+
+    const englishStaticEntries = getPublishedEnStaticRoutes()
+        .filter((r) => !r.noIndex)
+        .map((route) =>
+            entry(
+                route.en,
+                route.en === '/en/' ? 1 : HIGH_INTENT_PAGES.has(route.en) ? 0.9 : LOW_PRIORITY_UTILITY.has(route.en) ? 0.4 : 0.6,
+                route.en === '/en/' ? 'weekly' : 'monthly',
+            ),
+        )
+        .map((item) => (item.url === `${SITE_URL}/en/` ? { ...item, ...homeVideoSitemap() } : item))
 
     const teacherPlans = TEACHER_PLANS.map((plan) =>
         entry(`/scuole/piani/${plan.slug}/`, 0.75, 'monthly', latest(EDUCATION_REVIEWED_AT)),
@@ -204,6 +228,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
     return [
         ...staticEntries,
+        ...englishStaticEntries,
         ...teacherPlans,
         ...categories,
         ...paths,

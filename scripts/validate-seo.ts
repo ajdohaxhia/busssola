@@ -76,6 +76,16 @@ function main() {
         './out/tool/index.html',
         './out/tool/calcolo-tredicesima/index.html',
         './out/ai/index.html',
+        './out/en/index.html',
+        './out/en/about/index.html',
+        './out/en/contact/index.html',
+        './out/en/sos/index.html',
+        './out/en/privacy/index.html',
+        './out/en/terms/index.html',
+        './out/en/accessibility/index.html',
+        './out/en/editorial-method/index.html',
+        './out/en/404/index.html',
+        './out/en/404.html',
     ]
 
     let failed = false
@@ -92,8 +102,13 @@ function main() {
 
     if (fs.existsSync('./out/sitemap.xml')) {
         const sitemap = fs.readFileSync('./out/sitemap.xml', 'utf-8')
-        if (sitemap.includes('/profilo/') || sitemap.includes('/cerca/')) {
-            console.error('  ❌ out/sitemap.xml contains noindex URL (/profilo/ or /cerca/)')
+        if (
+            sitemap.includes('/profilo/') ||
+            sitemap.includes('/cerca/') ||
+            sitemap.includes('/en/search/') ||
+            sitemap.includes('/en/404/')
+        ) {
+            console.error('  ❌ out/sitemap.xml contains noindex URL (/profilo/, /cerca/, /en/search/ or /en/404/)')
             failed = true
         } else {
             console.log('  ✅ out/sitemap.xml excludes noindex routes')
