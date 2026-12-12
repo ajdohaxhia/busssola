@@ -200,7 +200,7 @@ export const MODULE_EN_SLUGS: Record<string, { slug: string; publishedEn: boolea
     'cambio-residenza': { slug: 'change-of-residence', publishedEn: true },
     'cie-richiesta': { slug: 'electronic-id-card-cie', publishedEn: true },
     'telefono-rubato': { slug: 'stolen-or-lost-phone', publishedEn: false },
-    'busta-paga': { slug: 'understanding-your-payslip', publishedEn: false },
+    'busta-paga': { slug: 'understanding-your-payslip', publishedEn: true },
     'phishing-bancario': { slug: 'bank-phishing-defence', publishedEn: false },
 }
 
@@ -658,6 +658,11 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
     'modulo-12-lavoro-diritti/lavoro-nero-orientamento-guida': {
         itPath: '/moduli/modulo-12-lavoro-diritti/aiuto-lavoro-nero/',
         enPath: '/en/guides/workers-rights/undeclared-work-guidance/',
+        publishedEn: true,
+    },
+    'busta-paga/busta-paga-basi': {
+        itPath: '/moduli/busta-paga/leggere-busta-paga/',
+        enPath: '/en/guides/understanding-your-payslip/core-payslip-lines/',
         publishedEn: true,
     },
 }
