@@ -790,3 +790,31 @@ Tutti gli URL esterni presenti in `src/data/deadlines.ts` (21 URL) sono stati ve
 3. **`verifica-mail-falsa` (`Verifica mail falsa`) — Gravità Media/Alta**: la fonte `https://www.poliziadistato.it/articolo/phishing--come-difendersi` restituisce **HTTP 404 Not Found**. Trattenuta in attesa di un URL Polizia di Stato attivo sul phishing.
 - *Le altre 16 lezioni sono state tradotte senza modificare i fatti italiani*. Fonti verificate **HTTP 200**: `acn.gov.it`, `garanteprivacy.it`, `fidoalliance.org/passkeys/`, `safety.google/`, `stopstalkerware.org/`, `commissariatodips.it/`, `1522.eu/`. I link `support.apple.com` e `safety.google/authentication/passkey/` rispondono a volte con rate limit (429) ai controlli automatici, ma le pagine sono attive.
 - *Nota non bloccante (Bassa)*: nelle lezioni `dns-sicuro-vpn` e `browser-privacy-settings` i fornitori citati (Cloudflare `1.1.1.1`, Google `8.8.8.8`, Quad9) sono esempi tecnici, non raccomandazioni commerciali; i valori sono rimasti identici all'italiano.
+
+---
+
+## Fase 4 — Blocco 4B: Famiglia, Minori, Scuola, Anziani e Disabilità
+
+### 14. `modulo-05-grooming-minori` (0/2 lezioni pubblicate — modulo trattenuto `publishedEn: false`)
+
+1. **`grooming-phases` — Gravità Media/Alta**: entrambe le fonti restituiscono **HTTP 404**: `https://www.savethechildren.it/blog-notizie/adescamento-online-cos-e-e-come-proteggere-i-bambini` e `https://www.commissariatodips.it/consigli/per-i-genitori/adescamento-online/index.html`.
+2. **`gaming-grooming-safety` — Gravità Media/Alta**: l'unica fonte (`https://www.savethechildren.it/blog-11/grooming-adescamento-online-minori-cosa-e-come-prevenirlo`) restituisce **HTTP 404**.
+- Nota: le home `savethechildren.it` e `commissariatodips.it` rispondono 200, ma le pagine specifiche sono state rimosse; servono nuovi URL prima di tradurre.
+
+### 15. `modulo-05b-grooming-minori` (0/2 lezioni pubblicate — modulo trattenuto `publishedEn: false`)
+
+1. **`grooming-indicators-kids` — Gravità Media/Alta**: l'unica fonte (`https://www.savethechildren.it/blog-11/cos-e-il-grooming-e-come-proteggere-i-bambini`) restituisce **HTTP 404**.
+2. **`child-fear-silent-crisis` — Gravità Media/Alta**: l'unica fonte (`https://azzurro.it/cyberbullismo-e-pericoli-online/`) restituisce **HTTP 404** (la home `azzurro.it` risponde 200).
+
+### 16. `modulo-08-scuola-famiglia` (10/13 lezioni pubblicate; 3 trattenute `publishedEn: false`)
+
+1. **`parental-control-setup` — Gravità Media/Alta**: l'unica fonte (`https://www.commissariatodips.it/consigli/per-i-genitori/index.html`) restituisce **HTTP 404**.
+2. **`grooming-scuola` — Gravità Media/Alta**: l'unica fonte (`https://www.commissariatodips.it/consigli/per-i-genitori/adescamento-online-grooming/index.html`) restituisce **HTTP 404**.
+3. **`bullismo-protocollo-scuola` — Gravità Media/Alta**: l'unica fonte (`https://www.miur.gov.it/bullismo-e-cyberbullismo`) restituisce **HTTP 404**.
+- *Le altre 10 lezioni sono tradotte*. Fonti verificate **HTTP 200**: `generazioniconnesse.it` (home e `/site/it/sexting/`), `unica.istruzione.gov.it/it/orientamento/iscrizioni`, `istruzione.it/pagoinrete/`, `miur.gov.it/libri-di-testo`, `anci.it`, `garanteprivacy.it/cyberbullismo`, `garanteprivacy.it/temi/minori`, `garanteprivacy.it/home/modulistica-e-servizi-online`, `aiditalia.org`.
+- *Nota non bloccante (Bassa)*: i moduli 08 e 08b riprendono in parte temi già presenti in `modulo-16` e `modulo-05`; le fonti Garante Privacy restano valide, mentre le pagine Polizia Postale e Save the Children citate nei moduli 05/05b sono state rimosse dal sito.
+
+### 17. `modulo-08b-scuola-famiglia` (1/2 lezioni pubblicate; 1 trattenuta `publishedEn: false`)
+
+1. **`family-digital-agreement` (`Patto digitale di famiglia`) — Gravità Media**: l'unica fonte (`https://www.savethechildren.it/blog-11/regole-uso-smartphone-minori-modello-patto-digitale`) restituisce **HTTP 404**. Trattenuta in attesa di un modello ufficiale attivo (la lezione `digital-pact-family` del modulo 08 resta pubblicata con la fonte `generazioniconnesse.it`, HTTP 200).
+- **`sharenting-risks`** pubblicata: fonte `https://www.garanteprivacy.it/web/guest/home/docweb/-/docweb-display/docweb/9933519` verificata **HTTP 200**.

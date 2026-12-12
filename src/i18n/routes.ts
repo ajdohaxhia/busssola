@@ -165,8 +165,8 @@ export const MODULE_EN_SLUGS: Record<string, { slug: string; publishedEn: boolea
     'modulo-06b-stalking-doxxing': { slug: 'cyberstalking-legal-protection-and-spyware', publishedEn: true },
     'modulo-07-privacy-smartphone': { slug: 'smartphone-privacy', publishedEn: true },
     'modulo-07b-privacy-smartphone': { slug: 'smartphone-privacy-advanced', publishedEn: true },
-    'modulo-08-scuola-famiglia': { slug: 'school-and-digital-family', publishedEn: false },
-    'modulo-08b-scuola-famiglia': { slug: 'school-and-family-deep-dive', publishedEn: false },
+    'modulo-08-scuola-famiglia': { slug: 'school-and-digital-family', publishedEn: true },
+    'modulo-08b-scuola-famiglia': { slug: 'school-and-family-deep-dive', publishedEn: true },
     'modulo-09-documenti-identita': { slug: 'identity-documents', publishedEn: true },
     'modulo-10-lavoro-disoccupazione': { slug: 'work-and-unemployment', publishedEn: true },
     'modulo-11-documenti-identita-avanzata': { slug: 'identity-documents-advanced', publishedEn: true },
@@ -1052,7 +1052,105 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
         enPath: '/en/guides/digital-first-aid/shared-otp-codes-what-to-do/',
         publishedEn: true,
     },
-    // --- FASE 4: Moduli trattenuti integralmente ---
+    // --- FASE 4: Moduli trattenuti integralmente (Blocco 4B) ---
+    'modulo-05-grooming-minori/grooming-phases': {
+        itPath: '/moduli/modulo-05-grooming-minori/fasi-adescamento-online-grooming/',
+        enPath: '/en/guides/grooming-and-minor-protection/phases-of-online-grooming/',
+        publishedEn: false,
+    },
+    'modulo-05-grooming-minori/gaming-grooming-safety': {
+        itPath: '/moduli/modulo-05-grooming-minori/grooming-nel-gaming-e-chat-vocali/',
+        enPath: '/en/guides/grooming-and-minor-protection/gaming-and-voice-chat-risks/',
+        publishedEn: false,
+    },
+    'modulo-05b-grooming-minori/grooming-indicators-kids': {
+        itPath: '/moduli/modulo-05b-grooming-minori/grooming-regola-segreto-brutto-bambini/',
+        enPath: '/en/guides/grooming-gaming-and-education/the-bad-secret-rule/',
+        publishedEn: false,
+    },
+    'modulo-05b-grooming-minori/child-fear-silent-crisis': {
+        itPath: '/moduli/modulo-05b-grooming-minori/cosa-fare-se-minore-ha-paura-e-tace/',
+        enPath: '/en/guides/grooming-gaming-and-education/when-a-child-fears-and-stays-silent/',
+        publishedEn: false,
+    },
+    // --- FASE 4: Modulo 08 (Scuola e famiglia digitale) ---
+    'modulo-08-scuola-famiglia/digital-pact-family': {
+        itPath: '/moduli/modulo-08-scuola-famiglia/come-creare-un-patto-digitale-famiglia/',
+        enPath: '/en/guides/school-and-digital-family/family-digital-pact/',
+        publishedEn: true,
+    },
+    'modulo-08-scuola-famiglia/parental-control-setup': {
+        itPath: '/moduli/modulo-08-scuola-famiglia/come-impostare-parental-control-realistico/',
+        enPath: '/en/guides/school-and-digital-family/parental-control-setup/',
+        publishedEn: false,
+    },
+    'modulo-08-scuola-famiglia/iscrizione-scuola-online': {
+        itPath: '/moduli/modulo-08-scuola-famiglia/iscrizione-scuola-online-guida/',
+        enPath: '/en/guides/school-and-digital-family/online-school-enrolment/',
+        publishedEn: true,
+    },
+    'modulo-08-scuola-famiglia/pagopa-scuola': {
+        itPath: '/moduli/modulo-08-scuola-famiglia/pagopa-scuola-pagamenti-elettronici/',
+        enPath: '/en/guides/school-and-digital-family/pagopa-for-schools/',
+        publishedEn: true,
+    },
+    'modulo-08-scuola-famiglia/libri-cedole-scuola': {
+        itPath: '/moduli/modulo-08-scuola-famiglia/libri-di-testo-cedole-e-rimborsi/',
+        enPath: '/en/guides/school-and-digital-family/textbooks-and-book-vouchers/',
+        publishedEn: true,
+    },
+    'modulo-08-scuola-famiglia/mensa-trasporto-scolastico': {
+        itPath: '/moduli/modulo-08-scuola-famiglia/mensa-e-trasporto-scolastico-iscrizione/',
+        enPath: '/en/guides/school-and-digital-family/school-canteen-and-transport/',
+        publishedEn: true,
+    },
+    'modulo-08-scuola-famiglia/cyberbullismo-cosa-fare': {
+        itPath: '/moduli/modulo-08-scuola-famiglia/cyberbullismo-come-intervenire/',
+        enPath: '/en/guides/school-and-digital-family/cyberbullying-what-to-do/',
+        publishedEn: true,
+    },
+    'modulo-08-scuola-famiglia/sexting-minori-orientamento': {
+        itPath: '/moduli/modulo-08-scuola-famiglia/sexting-tra-minori-rischi-e-prevenzione/',
+        enPath: '/en/guides/school-and-digital-family/sexting-between-minors/',
+        publishedEn: true,
+    },
+    'modulo-08-scuola-famiglia/grooming-scuola': {
+        itPath: '/moduli/modulo-08-scuola-famiglia/grooming-adescamento-online-minori/',
+        enPath: '/en/guides/school-and-digital-family/grooming-at-school/',
+        publishedEn: false,
+    },
+    'modulo-08-scuola-famiglia/privacy-foto-minori': {
+        itPath: '/moduli/modulo-08-scuola-famiglia/privacy-e-condivisione-foto-minori-online/',
+        enPath: '/en/guides/school-and-digital-family/children-photo-privacy/',
+        publishedEn: true,
+    },
+    'modulo-08-scuola-famiglia/segnalazione-contenuti-online': {
+        itPath: '/moduli/modulo-08-scuola-famiglia/come-segnalare-contenuti-inappropriati-online/',
+        enPath: '/en/guides/school-and-digital-family/reporting-online-content/',
+        publishedEn: true,
+    },
+    'modulo-08-scuola-famiglia/bullismo-protocollo-scuola': {
+        itPath: '/moduli/modulo-08-scuola-famiglia/bullismo-protocollo-e-azioni-della-scuola/',
+        enPath: '/en/guides/school-and-digital-family/bullying-school-protocol/',
+        publishedEn: false,
+    },
+    'modulo-08-scuola-famiglia/dsa-bes-orientamento': {
+        itPath: '/moduli/modulo-08-scuola-famiglia/dsa-bes-orientamento-base-per-famiglie/',
+        enPath: '/en/guides/school-and-digital-family/dsa-and-bes-basics/',
+        publishedEn: true,
+    },
+    // --- FASE 4: Modulo 08b (Scuola e famiglia, approfondimento) ---
+    'modulo-08b-scuola-famiglia/sharenting-risks': {
+        itPath: '/moduli/modulo-08b-scuola-famiglia/sharenting-rischi-pubblicare-foto-figli-online/',
+        enPath: '/en/guides/school-and-family-deep-dive/sharenting-risks/',
+        publishedEn: true,
+    },
+    'modulo-08b-scuola-famiglia/family-digital-agreement': {
+        itPath: '/moduli/modulo-08b-scuola-famiglia/patto-digitale-famiglia-regole-condivise/',
+        enPath: '/en/guides/school-and-family-deep-dive/family-digital-agreement/',
+        publishedEn: false,
+    },
+    // --- FASE 4: Moduli trattenuti integralmente (Blocco 4A) ---
     'modulo-01b-primo-soccorso/doxxing-sos': {
         itPath: '/moduli/modulo-01b-primo-soccorso/doxxing-rimuovere-indirizzo-telefono-online/',
         enPath: '/en/guides/digital-first-aid-cases/doxxing-remove-address-phone/',
