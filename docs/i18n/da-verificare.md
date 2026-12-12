@@ -539,3 +539,49 @@ Questo file raccoglie le discrepanze riscontrate verificando le guide e i modell
 - **`modulo-14-soldi-banche-truffe`**: **6 / 9** lezioni pubblicate in EN (`bloccare-carta-clonata`, `disconoscere-operazione-bancaria` e `salvare-prove-truffa-online` escluse per gravità Alta).
 - **Modelli collegati Fase 2C**: **0 / 2** pubblicati (`disconoscimento-operazioni-bancarie-frode` e `segnalazione-truffa-polizia-postale` esclusi per gravità Alta).
 - **Confronto truffe e pagine di fiducia Fase 2C**: `/en/comparisons/how-to-spot-scams/`, `/en/help/` e `/en/transparency/` pubblicati (`publishedEn: true`).
+
+---
+
+## Fase 3 — Blocchi 3A & 3B: Pagine di riferimento e Strumenti / Calcolatori
+
+### A. Strumenti trattenuti in italiano per discrepanze di gravità **Alta** (`publishedEn: false`)
+
+#### 1. `/tool/calcolo-stipendio-netto/` → `/en/tools/net-salary-calculator/`
+- **Frase/codice italiano attuale**:
+  - `StipendioNettoClient.tsx`: applica la vecchia aliquota IRPEF del **35%** sullo scaglione 28.001–50.000 € (`grossIrpef`) e riporta `"Scaglioni 23% / 35% / 43%"` nel testo, nella tabella e nei metadati.
+- **Cosa dice la fonte ufficiale**:
+  - La **Legge di Bilancio 2026 (Legge n. 199/2025)** ha ridotto la seconda aliquota IRPEF (28.001–50.000 €) dal **35% al 33%** a decorrere dal 1° gennaio 2026 (con riduzione massima fino a 440 €/anno e neutralizzazione oltre i 200.000 €). Simulare lo stipendio netto con il 35% sovrastima l'IRPEF fino a 440 €/anno.
+- **URL fonti controllate**: `https://www.agenziaentrate.gov.it/`, Legge n. 199/2025.
+- **Data del controllo**: `2026-12-12`
+- **Gravità**: **Alta** (formula fiscale IRPEF 2026 non aggiornata).
+
+#### 2. `/tool/calcolo-tredicesima/` → `/en/tools/thirteenth-month-pay-calculator/`
+- **Frase/codice italiano attuale**:
+  - `TredicesimaClient.tsx`: applica **35%** per lo scaglione medio (`incomeBracket === 'mid'`), calcola e promuove il toggle `"Bonus Natale fino a 100€ (D.L. 113 e 167/2024)"` anche in pagina 2026, e tutte e 3 le schede di fonti ufficiali in `page.tsx` (`50150.cedolino-della-pensione.html`, `noipa.mef.gov.it/cl/servizi/stipendi`, `mef.gov.it/focus/Bonus-Natale-lavoratori-dipendenti/`) restituiscono **HTTP 404**.
+- **Cosa dice la fonte ufficiale**:
+  - Il secondo scaglione IRPEF dal 2026 è sceso al **33%** (L. 199/2025). Inoltre il **Bonus Natale 100 €** del D.L. 113/2024 è stato una misura una tantum valida **solo per l'anno d'imposta 2024** e non è stato prorogato nel 2025 né nel 2026.
+- **Data del controllo**: `2026-12-12`
+- **Gravità**: **Alta** (aliquota IRPEF superata + calcolo di bonus scaduto dal 2024 + 3 fonti primarie INPS/NoiPA/MEF in HTTP 404).
+
+#### 3. `/tool/trova-bonus/` → `/en/tools/benefits-finder/`
+- **Frase/codice italiano attuale** (`src/data/tools/benefitsData.ts`):
+  - **ADI**: imposta `maxIsee: 9360` (`"ISEE inferiore a 9.360€"`).
+  - **SFL**: imposta `maxIsee: 6000` e `"350€ al mese"`.
+  - **Bonus Sociale Bollette**: imposta `maxIsee: 9530`.
+  - **6 link ufficiali rotti**: `inps.it` `50616` (AUU), `50091` (Asilo Nido), `50974` (ADI), `50973` (SFL), `50027` (Permessi 104) e `agenziaentrate.gov.it/.../detrazioni-canoni-locazione` restituiscono **HTTP 404**; `masaf.gov.it/focus-carta-dedicata-a-te-scadenze-utilizzo` restituisce **HTTP 502**.
+- **Cosa dice la fonte ufficiale**:
+  - Dal 2025–2026 la soglia ISEE massima per **ADI** e **SFL** è stata elevata a **10.140 €**, l'indennità mensile **SFL** è salita da `350 €` a **500 €/mese** e la soglia ordinaria ARERA del Bonus Sociale 2026 è **9.796 €**. Applicare i filtri 9.360/6.000/9.530 € esclude nuclei realmente aventi diritto.
+- **Data del controllo**: `2026-12-12`
+- **Gravità**: **Alta** (soglie ISEE/importi di ammissibilità superati + 7 portali ufficiali in errore 404/502).
+
+#### 4. `/tool/trova-procedura/` → `/en/tools/procedure-finder/`
+- **Frase/codice italiano attuale** (`src/data/tools/proceduresData.ts`):
+  - I pulsanti CTA verso i portali ufficiali `spid.gov.it/tariffario-spid/`, `inps.it/.../50585.naspi-...html` e `cliclavoro.gov.it/Cittadini/Pagine/Dimissioni-Volontarie.aspx` restituiscono **HTTP 404 Not Found**.
+  - La scheda `naspi-disoccupazione-inps` punta a `/modelli/naspi/` e omette il requisito delle **13 settimane di contribuzione successive a dimissioni volontarie nei 12 mesi precedenti** (L. 207/2024).
+- **Data del controllo**: `2026-12-12`
+- **Gravità**: **Alta** (3 CTA governativi in HTTP 404 + omissione requisito di legge NASpI).
+
+### B. Note non bloccanti Blocchi 3A & 3B (`publishedEn: true`, gravità Media / Bassa)
+
+1. **`/en/glossary/` (`DID`) (Bassa)**: la voce `DID` cita ancora `"sul portale ANPAL o tramite i Centri per l'Impiego"`, mentre l'ANPAL è stata soppressa dal 1° marzo 2024 in favore di SIISL e dei portali CPI regionali (già segnalato in Fase 2B). Voce tradotta fedelmente.
+2. **`/en/tools/electricity-cost-calculator/` (Bassa)**: lo slider mostra `"0,50 € (Mercato tutelato di picco)"`; dal luglio 2024 la maggior tutela elettrica è riservata ai clienti vulnerabili (`Servizio a Tutele Graduali` transitorio per gli altri domestici non ancora sul mercato libero). Stime kWh e consigli ENEA confermati; tutti gli altri link verificati HTTP 200.

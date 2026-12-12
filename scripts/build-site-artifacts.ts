@@ -22,6 +22,7 @@ import { LEARNING_PATHS } from '../src/data/paths'
 import { SOS_CASES_EN } from '../src/data/en/sos-cases'
 import { EN_TRUST_PAGES } from '../src/data/en/pages/trust'
 import { EN_AI_PAGE, EN_CHECKLISTS_PAGE, EN_CREATOR_PAGE, EN_FAQ_PAGE, EN_GLOSSARY_PAGE, EN_SITEMAP_PAGE, EN_SOURCES_PAGE } from '../src/data/en/pages/reference'
+import { EN_ELECTRICITY_CALCULATOR, EN_TOOLS_HUB } from '../src/data/en/pages/tools'
 import { EN_COMPARISONS_HUB, EN_SCAMS_COMPARISON, EN_SPID_CIE_WALLET } from '../src/data/en/pages/comparisons'
 import { getEnglishModuleTranslation } from '../src/data/en/modules'
 import { getEnglishTemplateTranslation } from '../src/data/en/templates'
@@ -563,6 +564,22 @@ function buildEnglishSearchItems(): SearchItem[] {
             type: 'sezione',
             category: 'Overview',
             keywords: 'sitemap mappa del sito index all english guides',
+        },
+        {
+            title: EN_TOOLS_HUB.title,
+            summary: truncate(EN_TOOLS_HUB.seoDescription),
+            url: STATIC_ROUTES.tools.en,
+            type: 'sezione',
+            category: 'Tools',
+            keywords: 'calculators tools kwh electricity simulator strumeniti calcolatori',
+        },
+        {
+            title: EN_ELECTRICITY_CALCULATOR.title,
+            summary: truncate(EN_ELECTRICITY_CALCULATOR.seoDescription),
+            url: STATIC_ROUTES.toolElectricity.en,
+            type: 'guida',
+            category: 'Tools',
+            keywords: 'electricity cost kwh calculator consumo elettrico arera enea bolletta',
         },
     ]
 

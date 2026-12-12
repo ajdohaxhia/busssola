@@ -1003,6 +1003,13 @@ export function HUB_METADATA_BUILDER(key: string, locale: Locale = 'it'): SeoMet
                 locale: 'en',
                 keywords: ['ChatGPT vs Gemini vs Claude', 'AI privacy settings', 'AI for studying and CVs', 'Ollama local models'],
             },
+            tool: {
+                title: 'Free Calculators & Civic Tools in English',
+                description: 'Browser-only privacy-first calculators for daily life in Italy: electricity kWh cost estimator aligned with ENEA & ARERA benchmarks plus Italian tax and bonus tools.',
+                path: STATIC_ROUTES.tools.en,
+                locale: 'en',
+                keywords: ['Italy calculators', 'electricity cost calculator kWh', 'Italian civic tools'],
+            },
         }
         if (enMap[key]) return enMap[key]
     }

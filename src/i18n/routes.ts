@@ -99,12 +99,12 @@ export const STATIC_ROUTES: Record<StaticRouteKey, StaticRouteEntry> = {
         phase: 2,
     },
 
-    tools: { key: 'tools', it: '/tool/', en: '/en/tools/', publishedEn: false, phase: 3 },
+    tools: { key: 'tools', it: '/tool/', en: '/en/tools/', publishedEn: true, phase: 3 },
     toolProcedureFinder: { key: 'toolProcedureFinder', it: '/tool/trova-procedura/', en: '/en/tools/procedure-finder/', publishedEn: false, phase: 3 },
     toolBenefitsFinder: { key: 'toolBenefitsFinder', it: '/tool/trova-bonus/', en: '/en/tools/benefits-finder/', publishedEn: false, phase: 3 },
     toolNetSalary: { key: 'toolNetSalary', it: '/tool/calcolo-stipendio-netto/', en: '/en/tools/net-salary-calculator/', publishedEn: false, phase: 3 },
     toolThirteenthMonth: { key: 'toolThirteenthMonth', it: '/tool/calcolo-tredicesima/', en: '/en/tools/thirteenth-month-pay-calculator/', publishedEn: false, phase: 3 },
-    toolElectricity: { key: 'toolElectricity', it: '/tool/calcolo-consumo-elettrico/', en: '/en/tools/electricity-cost-calculator/', publishedEn: false, phase: 3 },
+    toolElectricity: { key: 'toolElectricity', it: '/tool/calcolo-consumo-elettrico/', en: '/en/tools/electricity-cost-calculator/', publishedEn: true, phase: 3 },
 
     deadlines: { key: 'deadlines', it: '/scadenze/', en: '/en/deadlines/', publishedEn: false, phase: 3 },
     deadlinesAnnual: { key: 'deadlinesAnnual', it: '/scadenze/2027/', en: '/en/deadlines/annual-calendar/', publishedEn: false, phase: 3 },

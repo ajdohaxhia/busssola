@@ -264,6 +264,11 @@ const INTENTIONAL_HEADING_DIFFS: Record<string, IntentionalHeadingDiff> = {
         })(),
         reason: 'English sitemap lists currently translated English guides, kits and hubs plus a single "More in Italian" link.',
     },
+    '/en/tools/': {
+        h2Delta: -3,
+        h3Delta: 5,
+        reason: 'Separates "Available in English" (1 calculator h3) and "Available only in Italian for now" (4 held-back tool h3 cards) rather than 5 flat h2 cards.',
+    },
 }
 
 function normalizeNumericToken(raw: string): string {
