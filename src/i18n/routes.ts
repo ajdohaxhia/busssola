@@ -162,9 +162,9 @@ export const MODULE_EN_SLUGS: Record<string, { slug: string; publishedEn: boolea
     'modulo-05-grooming-minori': { slug: 'grooming-and-child-safety', publishedEn: false },
     'modulo-05b-grooming-minori': { slug: 'grooming-gaming-and-education', publishedEn: false },
     'modulo-06-stalking-doxxing': { slug: 'cyberstalking-and-doxxing', publishedEn: true },
-    'modulo-06b-stalking-doxxing': { slug: 'cyberstalking-legal-protection-and-spyware', publishedEn: false },
-    'modulo-07-privacy-smartphone': { slug: 'smartphone-privacy', publishedEn: false },
-    'modulo-07b-privacy-smartphone': { slug: 'smartphone-privacy-advanced', publishedEn: false },
+    'modulo-06b-stalking-doxxing': { slug: 'cyberstalking-legal-protection-and-spyware', publishedEn: true },
+    'modulo-07-privacy-smartphone': { slug: 'smartphone-privacy', publishedEn: true },
+    'modulo-07b-privacy-smartphone': { slug: 'smartphone-privacy-advanced', publishedEn: true },
     'modulo-08-scuola-famiglia': { slug: 'school-and-digital-family', publishedEn: false },
     'modulo-08b-scuola-famiglia': { slug: 'school-and-family-deep-dive', publishedEn: false },
     'modulo-09-documenti-identita': { slug: 'identity-documents', publishedEn: true },
@@ -182,7 +182,7 @@ export const MODULE_EN_SLUGS: Record<string, { slug: string; publishedEn: boolea
     'modulo-21-anziani-caregiver': { slug: 'older-adults-and-caregivers', publishedEn: false },
     'modulo-22-universita-giovani': { slug: 'university-and-students', publishedEn: false },
     'modulo-23-bonus-isee': { slug: 'benefits-and-isee', publishedEn: true },
-    'modulo-24-casa-digitale': { slug: 'smart-home-security', publishedEn: false },
+    'modulo-24-casa-digitale': { slug: 'smart-home-security', publishedEn: true },
     'modulo-25-fisco-cittadini': { slug: 'taxes-and-citizens', publishedEn: true },
     'modulo-26-poste-pagamenti': { slug: 'post-office-payments-and-certificates', publishedEn: false },
     'modulo-27-pensioni-previdenza': { slug: 'pensions-and-social-security', publishedEn: true },
@@ -1156,6 +1156,70 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
     'modulo-06-stalking-doxxing/risorse-1522-rete-antiviolenza-sostegni': {
         itPath: '/moduli/modulo-06-stalking-doxxing/1522-centri-antiviolenza-reddito-liberta-tutele/',
         enPath: '/en/guides/cyberstalking-and-doxxing/1522-helpline-centres-reddito-di-liberta/',
+        publishedEn: true,
+    },
+    // --- FASE 4: Modulo 06b (Cyberstalking, tutele legali e spyware) ---
+    'modulo-06b-stalking-doxxing/cyberstalking-legal-steps': {
+        itPath: '/moduli/modulo-06b-stalking-doxxing/ammonimento-del-questore-come-funziona-stalking/',
+        enPath: '/en/guides/cyberstalking-legal-protection-and-spyware/questore-warning-against-stalking/',
+        publishedEn: true,
+    },
+    'modulo-06b-stalking-doxxing/unwanted-tracker-detection': {
+        itPath: '/moduli/modulo-06b-stalking-doxxing/rilevamento-tracker-sconosciuti-airtag-stalking/',
+        enPath: '/en/guides/cyberstalking-legal-protection-and-spyware/unknown-trackers-airtag/',
+        publishedEn: false,
+    },
+    'modulo-06b-stalking-doxxing/spyware-check-guide': {
+        itPath: '/moduli/modulo-06b-stalking-doxxing/come-capire-se-hai-virus-spia-spyware-smartphone/',
+        enPath: '/en/guides/cyberstalking-legal-protection-and-spyware/check-for-spyware/',
+        publishedEn: true,
+    },
+    // --- FASE 4: Modulo 07 (Privacy e smartphone) ---
+    'modulo-07-privacy-smartphone/app-permissions-audit': {
+        itPath: '/moduli/modulo-07-privacy-smartphone/permessi-app-privacy-smartphone/',
+        enPath: '/en/guides/smartphone-privacy/app-permissions-audit/',
+        publishedEn: false,
+    },
+    'modulo-07-privacy-smartphone/public-private-choice': {
+        itPath: '/moduli/modulo-07-privacy-smartphone/profilo-pubblico-privato-differenze-sicurezza/',
+        enPath: '/en/guides/smartphone-privacy/public-vs-private-profile/',
+        publishedEn: true,
+    },
+    // --- FASE 4: Modulo 07b (Privacy smartphone avanzata) ---
+    'modulo-07b-privacy-smartphone/app-permission-audit': {
+        itPath: '/moduli/modulo-07b-privacy-smartphone/audit-permessi-app-microfono-fotocamera/',
+        enPath: '/en/guides/smartphone-privacy-advanced/permission-audit-microphone-camera/',
+        publishedEn: true,
+    },
+    'modulo-07b-privacy-smartphone/iphone-lost-protocol': {
+        itPath: '/moduli/modulo-07b-privacy-smartphone/iphone-rubato-modalita-smarrito-procedura/',
+        enPath: '/en/guides/smartphone-privacy-advanced/lost-iphone-emergency-protocol/',
+        publishedEn: true,
+    },
+    'modulo-07b-privacy-smartphone/android-lost-protocol': {
+        itPath: '/moduli/modulo-07b-privacy-smartphone/android-perso-trova-mio-dispositivo-guida/',
+        enPath: '/en/guides/smartphone-privacy-advanced/lost-android-lock-locate/',
+        publishedEn: true,
+    },
+    // --- FASE 4: Modulo 24 (Casa digitale e smart home) ---
+    'modulo-24-casa-digitale/wifi-sicuro': {
+        itPath: '/moduli/modulo-24-casa-digitale/wifi-casa-sicuro/',
+        enPath: '/en/guides/smart-home-security/home-wifi-security/',
+        publishedEn: true,
+    },
+    'modulo-24-casa-digitale/dispositivi-iot-privacy': {
+        itPath: '/moduli/modulo-24-casa-digitale/iot-e-privacy-casa/',
+        enPath: '/en/guides/smart-home-security/iot-privacy/',
+        publishedEn: true,
+    },
+    'modulo-24-casa-digitale/sicurezza-domotica': {
+        itPath: '/moduli/modulo-24-casa-digitale/sicurezza-sistemi-domotica/',
+        enPath: '/en/guides/smart-home-security/smart-lock-alarm-security/',
+        publishedEn: true,
+    },
+    'modulo-24-casa-digitale/gestione-tecnologica-abitazione': {
+        itPath: '/moduli/modulo-24-casa-digitale/gestione-tecnologica-abitazione-manutenzione/',
+        enPath: '/en/guides/smart-home-security/home-tech-maintenance/',
         publishedEn: true,
     },
 }

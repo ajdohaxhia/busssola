@@ -766,3 +766,19 @@ Tutti gli URL esterni presenti in `src/data/deadlines.ts` (21 URL) sono stati ve
 
 1. **`ex-partner-shared-accounts` (`Ex partner e account condivisi`) — Gravità Media**: l'unico URL fonte presente (`https://ssd.eff.org/module/privacy-strategies-survivors-domestic-violence`) restituisce **HTTP 404 Not Found**.
 - *Nota non bloccante (Bassa)*: **`risorse-1522-rete-antiviolenza-sostegni`** — tutte le fonti ufficiali (`1522.eu`, `pariopportunita.gov.it`, `giustizia.it`) e i riferimenti normativi (`art. 24 D.Lgs. 80/2015`, `art. 76 co. 4-ter D.P.R. 115/2002`) sono verificati **HTTP 200**. Nel riquadro *"For newcomers to Italy"* è stato precisato l'aggiornamento 2026 dell'importo INPS del **Reddito di Libertà** a **530 €/mese** (Circolare INPS n. 44/2026).
+
+### 9. `modulo-06b-stalking-doxxing` (2/3 lezioni pubblicate; 1 trattenuta `publishedEn: false`)
+
+1. **`unwanted-tracker-detection` (`AirTag e tracker sconosciuti`) — Gravità Media**: la fonte Android (`https://support.google.com/android/answer/13659628`) restituisce **HTTP 404 Not Found**; resta valida la fonte Apple (`support.apple.com/it-it/102146`), che risponde **HTTP 429** ai controlli automatici (rate limit anti-bot, pagina esistente). Lezioni `cyberstalking-legal-steps` e `spyware-check-guide` pubblicate: fonti `interno.gov.it` e `stopstalkerware.org` verificate HTTP 200.
+
+### 10. `modulo-07-privacy-smartphone` (1/2 lezioni pubblicate; 1 trattenuta `publishedEn: false`)
+
+1. **`app-permissions-audit` (`Permessi App: chi sta spiando?`) — Gravità Media/Alta**: l'unica fonte (`https://www.gpdp.it/temi/smartphone-e-tablet`, alias di `https://www.garanteprivacy.it/temi/smartphone-e-tablet`) restituisce **HTTP 404 Not Found / timeout**. Lezione `public-private-choice` pubblicata con fonte `help.instagram.com/116024195217477` verificata HTTP 200.
+
+### 11. `modulo-07b-privacy-smartphone` (3/3 lezioni pubblicate `publishedEn: true`)
+
+- Nessun problema bloccante: `support.google.com/android/answer/9431959`, `support.google.com/android/answer/6160491`, `support.apple.com/it-it/102431` (quest'ultima con **HTTP 429** anti-bot, pagina esistente), `acn.gov.it` e `garanteprivacy.it` verificati. Contenuti (permessi, Lost Mode, Find My Device) tradotti senza modificare i fatti italiani.
+
+### 12. `modulo-24-casa-digitale` (4/4 lezioni pubblicate `publishedEn: true`)
+
+- Nessun problema bloccante: `acn.gov.it` e `garanteprivacy.it` rispondono **HTTP 200**. I valori tecnici citati (WPA3/WPA2-AES, passphrase da 14 caratteri, indirizzo di esempio `192.168.1.1`, rete ospiti/VLAN, revoca account) sono linee guida generali e non richiedono aggiornamenti normativi.
