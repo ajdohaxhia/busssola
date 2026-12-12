@@ -48,6 +48,10 @@ const HIGH_INTENT_PAGES = new Set([
     '/ai/',
     '/en/about/',
     '/en/sos/',
+    '/en/guides/',
+    '/en/templates/',
+    '/en/comparisons/',
+    '/en/comparisons/spid-cie-it-wallet/',
 ])
 
 const LOW_PRIORITY_UTILITY = new Set([

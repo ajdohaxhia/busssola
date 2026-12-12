@@ -16,6 +16,7 @@ export const EN_MODULO_17: EnglishModuleTranslation = {
         'Registering for Italy’s health service (Tessera Sanitaria / SSN)',
         'EU long-term residence permit & Italian citizenship overview',
     ],
+    relatedTemplateSlugs: ['permesso-soggiorno', 'cittadinanza', 'fse-scelta-medico'],
     italianOnlyLessons: {
         'rinnovo-permesso-documenti': {
             id: 'rinnovo-permesso-documenti',

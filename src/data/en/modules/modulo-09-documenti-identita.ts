@@ -15,7 +15,7 @@ export const EN_MODULO_09: EnglishModuleTranslation = {
         'Online change of residence via ANPR',
         'Paying a pagoPA notice',
     ],
-    relatedTemplateSlugs: ['spid'],
+    relatedTemplateSlugs: ['spid', 'pagopa', 'cambio-residenza'],
     italianOnlyLessons: {
         'spid-request': {
             id: 'spid-request',

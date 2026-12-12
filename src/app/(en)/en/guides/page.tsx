@@ -149,11 +149,16 @@ export default function EnglishGuidesCatalogPage() {
             <section className="rounded-2xl border border-border bg-surface p-6 space-y-3">
                 <h2 className="text-xl font-display font-semibold">Full Italian Catalogue</h2>
                 <p className="text-sm text-secondary">
-                    More Italian guides (covering CIE, residence permits, healthcare, taxes, work, benefits and scams) are currently published in Italian and are being translated progressively after source checks.
+                    More Italian guides (covering healthcare, housing contracts, work, taxes, benefits and scams) are currently published in Italian and are being translated progressively after official source checks.
                 </p>
-                <LocalizedLink href="/moduli/" locale="en" className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline">
-                    Browse full Italian catalogue <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                </LocalizedLink>
+                <a
+                    href={STATIC_ROUTES.guides.it}
+                    data-it-only="true"
+                    hrefLang="it"
+                    className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline"
+                >
+                    Browse full Italian catalogue (IT) <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                </a>
             </section>
         </div>
     )

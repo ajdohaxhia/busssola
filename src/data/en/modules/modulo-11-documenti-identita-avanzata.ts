@@ -16,6 +16,7 @@ export const EN_MODULO_11: EnglishModuleTranslation = {
         'Use your European Health Insurance Card (EHIC / TEAM) abroad',
         'Activate PEC certified email and register on INAD',
     ],
+    relatedTemplateSlugs: ['passaporto', 'pec', 'cambio-residenza'],
     italianOnlyLessons: {
         'passaporto-richiesta': {
             id: 'passaporto-richiesta',

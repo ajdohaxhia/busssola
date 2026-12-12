@@ -82,13 +82,13 @@ export const STATIC_ROUTES: Record<StaticRouteKey, StaticRouteEntry> = {
     sitemap: { key: 'sitemap', it: '/mappa-del-sito/', en: '/en/sitemap/', publishedEn: false, phase: 3 },
 
     guides: { key: 'guides', it: '/moduli/', en: '/en/guides/', publishedEn: true, phase: 2 },
-    templates: { key: 'templates', it: '/modelli/', en: '/en/templates/', publishedEn: false, phase: 2 },
-    comparisons: { key: 'comparisons', it: '/confronti/', en: '/en/comparisons/', publishedEn: false, phase: 2 },
+    templates: { key: 'templates', it: '/modelli/', en: '/en/templates/', publishedEn: true, phase: 2 },
+    comparisons: { key: 'comparisons', it: '/confronti/', en: '/en/comparisons/', publishedEn: true, phase: 2 },
     comparisonSpidCieWallet: {
         key: 'comparisonSpidCieWallet',
         it: '/confronti/spid-cie-it-wallet/',
         en: '/en/comparisons/spid-cie-it-wallet/',
-        publishedEn: false,
+        publishedEn: true,
         phase: 2,
     },
     comparisonScams: {
@@ -417,6 +417,51 @@ export const TEMPLATE_ROUTES: Record<string, DynamicSlugMapping> = {
         enPath: '/en/templates/it-wallet/',
         publishedEn: false,
     },
+    cie: {
+        itPath: '/modelli/cie/',
+        enPath: '/en/templates/cie/',
+        publishedEn: true,
+    },
+    passaporto: {
+        itPath: '/modelli/passaporto/',
+        enPath: '/en/templates/passport/',
+        publishedEn: true,
+    },
+    'cambio-residenza': {
+        itPath: '/modelli/cambio-residenza/',
+        enPath: '/en/templates/change-of-residence/',
+        publishedEn: true,
+    },
+    pagopa: {
+        itPath: '/modelli/pagopa/',
+        enPath: '/en/templates/pagopa/',
+        publishedEn: true,
+    },
+    pec: {
+        itPath: '/modelli/pec/',
+        enPath: '/en/templates/pec/',
+        publishedEn: true,
+    },
+    'fse-scelta-medico': {
+        itPath: '/modelli/fse-scelta-medico/',
+        enPath: '/en/templates/fse-family-doctor/',
+        publishedEn: true,
+    },
+    'permesso-soggiorno': {
+        itPath: '/modelli/permesso-soggiorno/',
+        enPath: '/en/templates/residence-permit/',
+        publishedEn: true,
+    },
+    cittadinanza: {
+        itPath: '/modelli/cittadinanza/',
+        enPath: '/en/templates/citizenship/',
+        publishedEn: true,
+    },
+    'denuncia-furto': {
+        itPath: '/modelli/denuncia-furto/',
+        enPath: '/en/templates/theft-or-loss-report/',
+        publishedEn: false,
+    },
 }
 export const TIP_ROUTES: Record<string, DynamicSlugMapping> = {}
 export const NEWS_ROUTES: Record<string, DynamicSlugMapping> = {}
@@ -622,4 +667,19 @@ export function getPublishedEnTemplateSlugs(): string[] {
     return Object.entries(TEMPLATE_ROUTES)
         .filter(([, entry]) => entry.publishedEn)
         .map(([slug]) => slug)
+}
+
+export function getTemplateEnSlug(itSlug: string): string | undefined {
+    const entry = TEMPLATE_ROUTES[itSlug]
+    if (!entry?.publishedEn) return undefined
+    const segments = entry.enPath.replace(/\/$/, '').split('/')
+    return segments[segments.length - 1]
+}
+
+export function getTemplateItSlugByEnSlug(enSlug: string): string | undefined {
+    return Object.entries(TEMPLATE_ROUTES).find(([, entry]) => {
+        if (!entry.publishedEn) return false
+        const segments = entry.enPath.replace(/\/$/, '').split('/')
+        return segments[segments.length - 1] === enSlug
+    })?.[0]
 }

@@ -10,6 +10,7 @@ export const EN_CIE_RICHIESTA: EnglishModuleTranslation = {
         'Step-by-step guide to applying for or renewing Italy’s CIE (Carta d’Identità Elettronica): documents, ICAO photo, fees (~€22), 180-day window and delivery in 6 working days.',
     mainEntity: 'Ministry of the Interior',
     topProcedures: ['How to request or renew a CIE'],
+    relatedTemplateSlugs: ['cie'],
     lessons: {
         'cie-richiesta-rinnovo': {
             id: 'cie-richiesta-rinnovo',

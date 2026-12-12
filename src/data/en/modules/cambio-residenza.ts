@@ -10,6 +10,7 @@ export const EN_CAMBIO_RESIDENZA: EnglishModuleTranslation = {
         'Step-by-step guide to declaring a change of residence in Italy via ANPR (National Resident Population Register): required property details, SPID/CIE access, free filing and 45-day check.',
     mainEntity: 'ANPR (National Resident Population Register)',
     topProcedures: ['How to change your registered residence'],
+    relatedTemplateSlugs: ['cambio-residenza'],
     lessons: {
         'cambio-residenza-procedura': {
             id: 'cambio-residenza-procedura',

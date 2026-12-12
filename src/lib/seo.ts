@@ -943,10 +943,26 @@ export function HUB_METADATA_BUILDER(key: string, locale: Locale = 'it'): SeoMet
             moduli: {
                 title: 'Practical Guides Catalogue — Italy in English',
                 description:
-                    'Step-by-step courtesy translations of Busssola’s Italian civic guides with verified official sources: SPID, ANPR residence, pagoPA and public paperwork.',
+                    'Step-by-step courtesy translations of Busssola’s Italian civic guides with verified official sources: SPID, CIE, ANPR residence, tax code, residence permits and pagoPA.',
                 path: STATIC_ROUTES.guides.en,
                 locale: 'en',
-                keywords: ['Italy civic guides in English', 'SPID guide', 'ANPR change of residence', 'pagoPA guide'],
+                keywords: ['Italy civic guides in English', 'SPID guide', 'CIE guide', 'ANPR change of residence', 'Permesso di soggiorno guide'],
+            },
+            modelli: {
+                title: 'Document Preparation Kits (Templates) in English',
+                description:
+                    'Verified English preparation checklists and step-by-step kits for Italian procedures: SPID, CIE, passport, change of residence, pagoPA, PEC, residence permit and citizenship.',
+                path: STATIC_ROUTES.templates.en,
+                locale: 'en',
+                keywords: ['Italian document kits', 'SPID application kit', 'CIE renewal checklist', 'residence permit kit Italy', 'pagoPA guide'],
+            },
+            confronti: {
+                title: 'Civic Comparisons: SPID vs CIE vs IT-Wallet',
+                description:
+                    'Independent, side-by-side comparison tables for choosing Italian digital identities and public-service tools using verified official sources.',
+                path: STATIC_ROUTES.comparisons.en,
+                locale: 'en',
+                keywords: ['SPID vs CIE vs IT-Wallet', 'Italian digital identity comparison', 'CIE levels 1 2 3'],
             },
             sos: {
                 title: 'SOS Centre: call 112 in danger, then follow digital protocols',

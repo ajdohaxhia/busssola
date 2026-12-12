@@ -3,7 +3,11 @@ import { notFound } from 'next/navigation'
 import { CIVIC_TEMPLATES } from '@/data/templates'
 import { getEnglishTemplateTranslation } from '@/data/en/templates'
 import { mergeTemplateWithEnglish } from '@/data/en/types'
-import { getPublishedEnTemplateSlugs } from '@/i18n/routes'
+import {
+    getPublishedEnTemplateSlugs,
+    getTemplateEnSlug,
+    getTemplateItSlugByEnSlug,
+} from '@/i18n/routes'
 import { templateMetadata, templateStructuredData } from '@/lib/seo'
 import { JsonLd } from '@/components/seo/JsonLd'
 import TemplateDetailClient from '@/app/(it)/modelli/[slug]/TemplateDetailClient'
@@ -13,13 +17,17 @@ type Params = Promise<{ slug: string }>
 export const dynamicParams = false
 
 export function generateStaticParams() {
-    return getPublishedEnTemplateSlugs().map((slug) => ({ slug }))
+    return getPublishedEnTemplateSlugs()
+        .map((itSlug) => getTemplateEnSlug(itSlug))
+        .filter((slug): slug is string => Boolean(slug))
+        .map((slug) => ({ slug }))
 }
 
-function resolveTemplate(slug: string) {
-    if (!getPublishedEnTemplateSlugs().includes(slug)) return null
-    const base = CIVIC_TEMPLATES.find((t) => t.slug === slug)
-    const en = getEnglishTemplateTranslation(slug)
+function resolveTemplate(enSlug: string) {
+    const itSlug = getTemplateItSlugByEnSlug(enSlug)
+    if (!itSlug) return null
+    const base = CIVIC_TEMPLATES.find((t) => t.slug === itSlug)
+    const en = getEnglishTemplateTranslation(itSlug)
     if (!base || !en) return null
     return mergeTemplateWithEnglish(base, en)
 }
