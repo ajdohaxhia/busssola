@@ -174,7 +174,7 @@ export const MODULE_EN_SLUGS: Record<string, { slug: string; publishedEn: boolea
     'modulo-13-casa-residenza': { slug: 'housing-and-residence', publishedEn: true },
     'modulo-14-soldi-banche-truffe': { slug: 'money-banking-and-scams', publishedEn: true },
     'modulo-15-sicurezza-avanzata': { slug: 'advanced-digital-security', publishedEn: true },
-    'modulo-16-famiglia-minori': { slug: 'family-and-minors', publishedEn: false },
+    'modulo-16-famiglia-minori': { slug: 'family-and-minors', publishedEn: true },
     'modulo-17-immigrazione': { slug: 'immigration-and-permits', publishedEn: true },
     'modulo-18-consumatori': { slug: 'consumer-rights', publishedEn: false },
     'modulo-19-mobilita': { slug: 'mobility-and-vehicles', publishedEn: false },
@@ -1149,6 +1149,37 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
         itPath: '/moduli/modulo-08b-scuola-famiglia/patto-digitale-famiglia-regole-condivise/',
         enPath: '/en/guides/school-and-family-deep-dive/family-digital-agreement/',
         publishedEn: false,
+    },
+    // --- FASE 4: Modulo 16 (Famiglia e minori) ---
+    'modulo-16-famiglia-minori/cyberbullismo-24-ore': {
+        itPath: '/moduli/modulo-16-famiglia-minori/cyberbullismo-prime-24-ore-cosa-fare/',
+        enPath: '/en/guides/family-and-minors/cyberbullying-first-24-hours/',
+        publishedEn: true,
+    },
+    'modulo-16-famiglia-minori/ricatto-sessuale-minori': {
+        itPath: '/moduli/modulo-16-famiglia-minori/parlare-a-un-figlio-vittima-di-ricatto/',
+        enPath: '/en/guides/family-and-minors/talking-to-a-blackmailed-child/',
+        publishedEn: true,
+    },
+    'modulo-16-famiglia-minori/gaming-chat-rischi': {
+        itPath: '/moduli/modulo-16-famiglia-minori/gaming-e-chat-vocali-rischi-reali/',
+        enPath: '/en/guides/family-and-minors/gaming-and-voice-chat-risks/',
+        publishedEn: true,
+    },
+    'modulo-16-famiglia-minori/parental-control-realistico': {
+        itPath: '/moduli/modulo-16-famiglia-minori/parental-control-realistico-guida/',
+        enPath: '/en/guides/family-and-minors/realistic-parental-controls/',
+        publishedEn: false,
+    },
+    'modulo-16-famiglia-minori/sharenting-rischi': {
+        itPath: '/moduli/modulo-16-famiglia-minori/sharenting-e-foto-di-minori-online/',
+        enPath: '/en/guides/family-and-minors/sharenting-and-children-photos/',
+        publishedEn: true,
+    },
+    'modulo-16-famiglia-minori/segnalare-contenuti-dannosi': {
+        itPath: '/moduli/modulo-16-famiglia-minori/segnalare-contenuti-dannosi-numeri-utili/',
+        enPath: '/en/guides/family-and-minors/reporting-harmful-content/',
+        publishedEn: true,
     },
     // --- FASE 4: Moduli trattenuti integralmente (Blocco 4A) ---
     'modulo-01b-primo-soccorso/doxxing-sos': {

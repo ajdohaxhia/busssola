@@ -12,6 +12,7 @@ import { EN_MODULO_24 } from './modulo-24-casa-digitale'
 import { EN_MODULO_15 } from './modulo-15-sicurezza-avanzata'
 import { EN_MODULO_08 } from './modulo-08-scuola-famiglia'
 import { EN_MODULO_08B } from './modulo-08b-scuola-famiglia'
+import { EN_MODULO_16 } from './modulo-16-famiglia-minori'
 import { EN_MODULO_09 } from './modulo-09-documenti-identita'
 import { EN_CIE_RICHIESTA } from './cie-richiesta'
 import { EN_CAMBIO_RESIDENZA } from './cambio-residenza'
@@ -47,6 +48,7 @@ export const EN_MODULES_MAP: Record<string, EnglishModuleTranslation> = {
     'modulo-15-sicurezza-avanzata': EN_MODULO_15,
     'modulo-08-scuola-famiglia': EN_MODULO_08,
     'modulo-08b-scuola-famiglia': EN_MODULO_08B,
+    'modulo-16-famiglia-minori': EN_MODULO_16,
     'modulo-09-documenti-identita': EN_MODULO_09,
     'cie-richiesta': EN_CIE_RICHIESTA,
     'cambio-residenza': EN_CAMBIO_RESIDENZA,
