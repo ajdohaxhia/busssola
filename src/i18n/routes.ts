@@ -156,7 +156,7 @@ export const MODULE_EN_SLUGS: Record<string, { slug: string; publishedEn: boolea
     'modulo-02-account-security': { slug: 'account-security', publishedEn: false },
     'modulo-02b-account-security': { slug: 'privacy-and-security-checkup', publishedEn: false },
     'modulo-03-truffe-phishing': { slug: 'scams-and-phishing', publishedEn: true },
-    'modulo-03b-truffe-phishing': { slug: 'specific-scam-cases', publishedEn: false },
+    'modulo-03b-truffe-phishing': { slug: 'specific-scam-cases', publishedEn: true },
     'modulo-04-sextortion-ricatti': { slug: 'sextortion-and-blackmail', publishedEn: false },
     'modulo-04b-sextortion-ricatti': { slug: 'sextortion-advanced-protocols', publishedEn: false },
     'modulo-05-grooming-minori': { slug: 'grooming-and-child-safety', publishedEn: false },
@@ -693,6 +693,21 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
     'modulo-03-truffe-phishing/phishing-cie-clickfix-infocamere': {
         itPath: '/moduli/modulo-03-truffe-phishing/difendersi-da-finto-login-cie-clickfix-cloudflare-e-phishing-infocamere/',
         enPath: '/en/guides/scams-and-phishing/fake-cie-login-clickfix-and-infocamere-phishing/',
+        publishedEn: true,
+    },
+    'modulo-03b-truffe-phishing/vinted-wallet-scam': {
+        itPath: '/moduli/modulo-03b-truffe-phishing/truffa-vinted-finto-supporto-link-sms/',
+        enPath: '/en/guides/specific-scam-cases/vinted-fake-support-sms-scam/',
+        publishedEn: true,
+    },
+    'modulo-03b-truffe-phishing/smishing-fake-courier': {
+        itPath: '/moduli/modulo-03b-truffe-phishing/truffa-sms-finto-corriere-pacco-giacenza/',
+        enPath: '/en/guides/specific-scam-cases/fake-courier-held-parcel-smishing/',
+        publishedEn: true,
+    },
+    'modulo-03b-truffe-phishing/marketplace-buyer-protection': {
+        itPath: '/moduli/modulo-03b-truffe-phishing/truffa-marketplace-acquisto-non-ricevuto/',
+        enPath: '/en/guides/specific-scam-cases/marketplace-buyer-scam-item-not-received/',
         publishedEn: true,
     },
 }
