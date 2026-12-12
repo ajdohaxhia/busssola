@@ -9,6 +9,7 @@ import { EN_MODULO_06B } from './modulo-06b-stalking-doxxing'
 import { EN_MODULO_07 } from './modulo-07-privacy-smartphone'
 import { EN_MODULO_07B } from './modulo-07b-privacy-smartphone'
 import { EN_MODULO_24 } from './modulo-24-casa-digitale'
+import { EN_MODULO_15 } from './modulo-15-sicurezza-avanzata'
 import { EN_MODULO_09 } from './modulo-09-documenti-identita'
 import { EN_CIE_RICHIESTA } from './cie-richiesta'
 import { EN_CAMBIO_RESIDENZA } from './cambio-residenza'
@@ -41,6 +42,7 @@ export const EN_MODULES_MAP: Record<string, EnglishModuleTranslation> = {
     'modulo-07-privacy-smartphone': EN_MODULO_07,
     'modulo-07b-privacy-smartphone': EN_MODULO_07B,
     'modulo-24-casa-digitale': EN_MODULO_24,
+    'modulo-15-sicurezza-avanzata': EN_MODULO_15,
     'modulo-09-documenti-identita': EN_MODULO_09,
     'cie-richiesta': EN_CIE_RICHIESTA,
     'cambio-residenza': EN_CAMBIO_RESIDENZA,

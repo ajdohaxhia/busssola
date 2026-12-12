@@ -173,7 +173,7 @@ export const MODULE_EN_SLUGS: Record<string, { slug: string; publishedEn: boolea
     'modulo-12-lavoro-diritti': { slug: 'workers-rights', publishedEn: true },
     'modulo-13-casa-residenza': { slug: 'housing-and-residence', publishedEn: true },
     'modulo-14-soldi-banche-truffe': { slug: 'money-banking-and-scams', publishedEn: true },
-    'modulo-15-sicurezza-avanzata': { slug: 'advanced-digital-security', publishedEn: false },
+    'modulo-15-sicurezza-avanzata': { slug: 'advanced-digital-security', publishedEn: true },
     'modulo-16-famiglia-minori': { slug: 'family-and-minors', publishedEn: false },
     'modulo-17-immigrazione': { slug: 'immigration-and-permits', publishedEn: true },
     'modulo-18-consumatori': { slug: 'consumer-rights', publishedEn: false },
@@ -1220,6 +1220,102 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
     'modulo-24-casa-digitale/gestione-tecnologica-abitazione': {
         itPath: '/moduli/modulo-24-casa-digitale/gestione-tecnologica-abitazione-manutenzione/',
         enPath: '/en/guides/smart-home-security/home-tech-maintenance/',
+        publishedEn: true,
+    },
+    // --- FASE 4: Modulo 15 (Sicurezza digitale avanzata) ---
+    'modulo-15-sicurezza-avanzata/password-manager': {
+        itPath: '/moduli/modulo-15-sicurezza-avanzata/guida-gestore-password/',
+        enPath: '/en/guides/advanced-digital-security/password-manager/',
+        publishedEn: true,
+    },
+    'modulo-15-sicurezza-avanzata/2fa-autenticazione-due-fattori': {
+        itPath: '/moduli/modulo-15-sicurezza-avanzata/guida-autenticazione-due-fattori-2fa/',
+        enPath: '/en/guides/advanced-digital-security/two-factor-authentication-2fa/',
+        publishedEn: true,
+    },
+    'modulo-15-sicurezza-avanzata/passkey-guida': {
+        itPath: '/moduli/modulo-15-sicurezza-avanzata/passkey-guida-pratica-sicurezza/',
+        enPath: '/en/guides/advanced-digital-security/passkeys-guide/',
+        publishedEn: true,
+    },
+    'modulo-15-sicurezza-avanzata/email-compromessa': {
+        itPath: '/moduli/modulo-15-sicurezza-avanzata/cosa-fare-email-compromessa-violata/',
+        enPath: '/en/guides/advanced-digital-security/compromised-email-first-steps/',
+        publishedEn: true,
+    },
+    'modulo-15-sicurezza-avanzata/recupero-account-major': {
+        itPath: '/moduli/modulo-15-sicurezza-avanzata/recupero-account-google-apple-meta/',
+        enPath: '/en/guides/advanced-digital-security/recover-google-apple-meta-accounts/',
+        publishedEn: true,
+    },
+    'modulo-15-sicurezza-avanzata/smartphone-rubato': {
+        itPath: '/moduli/modulo-15-sicurezza-avanzata/cosa-fare-smartphone-rubato-perso/',
+        enPath: '/en/guides/advanced-digital-security/stolen-or-lost-smartphone/',
+        publishedEn: true,
+    },
+    'modulo-15-sicurezza-avanzata/sim-swap-protezione': {
+        itPath: '/moduli/modulo-15-sicurezza-avanzata/sim-swap-truffa-come-proteggersi/',
+        enPath: '/en/guides/advanced-digital-security/sim-swap-protection/',
+        publishedEn: true,
+    },
+    'modulo-15-sicurezza-avanzata/spyware-stalkerware': {
+        itPath: '/moduli/modulo-15-sicurezza-avanzata/spyware-stalkerware-riconoscere-rimuovere/',
+        enPath: '/en/guides/advanced-digital-security/spyware-and-stalkerware/',
+        publishedEn: true,
+    },
+    'modulo-15-sicurezza-avanzata/doxxing-protezione': {
+        itPath: '/moduli/modulo-15-sicurezza-avanzata/doxxing-come-difendersi/',
+        enPath: '/en/guides/advanced-digital-security/doxxing-defence/',
+        publishedEn: true,
+    },
+    'modulo-15-sicurezza-avanzata/data-breach-controllo': {
+        itPath: '/moduli/modulo-15-sicurezza-avanzata/data-breach-come-sapere-se-dati-rubati/',
+        enPath: '/en/guides/advanced-digital-security/data-breach-check/',
+        publishedEn: true,
+    },
+    'modulo-15-sicurezza-avanzata/backup-3-2-1': {
+        itPath: '/moduli/modulo-15-sicurezza-avanzata/backup-3-2-1-spiegato-semplice/',
+        enPath: '/en/guides/advanced-digital-security/backup-3-2-1-rule/',
+        publishedEn: false,
+    },
+    'modulo-15-sicurezza-avanzata/privacy-smartphone-impostazioni': {
+        itPath: '/moduli/modulo-15-sicurezza-avanzata/privacy-smartphone-impostazioni-essenziali/',
+        enPath: '/en/guides/advanced-digital-security/smartphone-privacy-settings/',
+        publishedEn: true,
+    },
+    'modulo-15-sicurezza-avanzata/watermark-documenti': {
+        itPath: '/moduli/modulo-15-sicurezza-avanzata/come-mettere-watermark-documenti-identita/',
+        enPath: '/en/guides/advanced-digital-security/document-watermark/',
+        publishedEn: true,
+    },
+    'modulo-15-sicurezza-avanzata/invio-sicuro-documenti': {
+        itPath: '/moduli/modulo-15-sicurezza-avanzata/come-inviare-documenti-modo-sicuro/',
+        enPath: '/en/guides/advanced-digital-security/send-documents-safely/',
+        publishedEn: true,
+    },
+    'modulo-15-sicurezza-avanzata/pulizia-sessioni-digitale': {
+        itPath: '/moduli/modulo-15-sicurezza-avanzata/pulizia-sessioni-google-apple-meta/',
+        enPath: '/en/guides/advanced-digital-security/session-cleanup-google-apple-meta/',
+        publishedEn: false,
+    },
+    'modulo-15-sicurezza-avanzata/controllo-app-collegate': {
+        itPath: '/moduli/modulo-15-sicurezza-avanzata/controllo-app-e-servizi-collegati/',
+        enPath: '/en/guides/advanced-digital-security/connected-apps-audit/',
+        publishedEn: true,
+    },
+    'modulo-15-sicurezza-avanzata/verifica-mail-falsa': {
+        itPath: '/moduli/modulo-15-sicurezza-avanzata/come-verificare-una-mail-falsa/',
+        enPath: '/en/guides/advanced-digital-security/spot-a-fake-email/',
+        publishedEn: false,
+    },
+    'modulo-15-sicurezza-avanzata/dns-sicuro-vpn': {
+        itPath: '/moduli/modulo-15-sicurezza-avanzata/dns-sicuro-e-vpn-quando-servono/',
+        enPath: '/en/guides/advanced-digital-security/secure-dns-and-vpn/',
+        publishedEn: true,
+    },
+    'modulo-15-sicurezza-avanzata/browser-privacy-settings': {
+        itPath: '/moduli/modulo-15-sicurezza-avanzata/browser-privacy-settings-configurazione/',
+        enPath: '/en/guides/advanced-digital-security/browser-privacy-settings/',
         publishedEn: true,
     },
 }

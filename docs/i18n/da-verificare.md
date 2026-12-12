@@ -782,3 +782,11 @@ Tutti gli URL esterni presenti in `src/data/deadlines.ts` (21 URL) sono stati ve
 ### 12. `modulo-24-casa-digitale` (4/4 lezioni pubblicate `publishedEn: true`)
 
 - Nessun problema bloccante: `acn.gov.it` e `garanteprivacy.it` rispondono **HTTP 200**. I valori tecnici citati (WPA3/WPA2-AES, passphrase da 14 caratteri, indirizzo di esempio `192.168.1.1`, rete ospiti/VLAN, revoca account) sono linee guida generali e non richiedono aggiornamenti normativi.
+
+### 13. `modulo-15-sicurezza-avanzata` (16/19 lezioni pubblicate; 3 trattenute `publishedEn: false`)
+
+1. **`backup-3-2-1` (`Backup 3-2-1 spiegato semplice`) — Gravità Media**: il dominio `https://www.cert.agid.gov.it/` restituisce **NXDOMAIN** (non esiste più); di conseguenza anche la fonte `.../news/perche-e-importante-fare-il-backup/` e `officialLinks[0]` sono irraggiungibili. Trattenuta in attesa di sostituzione con una pagina ACN attiva sul backup.
+2. **`pulizia-sessioni-digitale` (`Pulizia sessioni Google/Apple/Meta`) — Gravità Media**: la fonte `https://www.garanteprivacy.it/home/doveri/sicurezza` restituisce **HTTP 000/404** (pagina rimossa); la sezione padre `https://www.garanteprivacy.it/home/doveri` risponde **HTTP 200** ed è un candidato per la sostituzione. Trattenuta in attesa dell'aggiornamento del link nei contenuti italiani.
+3. **`verifica-mail-falsa` (`Verifica mail falsa`) — Gravità Media/Alta**: la fonte `https://www.poliziadistato.it/articolo/phishing--come-difendersi` restituisce **HTTP 404 Not Found**. Trattenuta in attesa di un URL Polizia di Stato attivo sul phishing.
+- *Le altre 16 lezioni sono state tradotte senza modificare i fatti italiani*. Fonti verificate **HTTP 200**: `acn.gov.it`, `garanteprivacy.it`, `fidoalliance.org/passkeys/`, `safety.google/`, `stopstalkerware.org/`, `commissariatodips.it/`, `1522.eu/`. I link `support.apple.com` e `safety.google/authentication/passkey/` rispondono a volte con rate limit (429) ai controlli automatici, ma le pagine sono attive.
+- *Nota non bloccante (Bassa)*: nelle lezioni `dns-sicuro-vpn` e `browser-privacy-settings` i fornitori citati (Cloudflare `1.1.1.1`, Google `8.8.8.8`, Quad9) sono esempi tecnici, non raccomandazioni commerciali; i valori sono rimasti identici all'italiano.
