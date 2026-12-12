@@ -183,7 +183,7 @@ export const MODULE_EN_SLUGS: Record<string, { slug: string; publishedEn: boolea
     'modulo-22-universita-giovani': { slug: 'university-and-students', publishedEn: false },
     'modulo-23-bonus-isee': { slug: 'benefits-and-isee', publishedEn: true },
     'modulo-24-casa-digitale': { slug: 'smart-home-security', publishedEn: false },
-    'modulo-25-fisco-cittadini': { slug: 'taxes-and-citizens', publishedEn: false },
+    'modulo-25-fisco-cittadini': { slug: 'taxes-and-citizens', publishedEn: true },
     'modulo-26-poste-pagamenti': { slug: 'post-office-payments-and-certificates', publishedEn: false },
     'modulo-27-pensioni-previdenza': { slug: 'pensions-and-social-security', publishedEn: false },
     'modulo-28-cartelle-riscossione': { slug: 'tax-bills-and-collections', publishedEn: false },
@@ -824,6 +824,62 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
     'modulo-23-bonus-isee/isee-corrente-quando-servire': {
         itPath: '/moduli/modulo-23-bonus-isee/isee-corrente-quando-farlo-e-come/',
         enPath: '/en/guides/benefits-and-isee/current-isee-when-to-apply/',
+        publishedEn: true,
+    },
+    // --- FASE 3: Modulo 25 (Fisco e Cittadini) ---
+    'modulo-25-fisco-cittadini/730-precompilato-base': {
+        itPath: '/moduli/modulo-25-fisco-cittadini/730-precompilato-orientamento-base/',
+        enPath: '/en/guides/taxes-and-citizens/precompiled-730-tax-return-calendar/',
+        publishedEn: true,
+    },
+    'modulo-25-fisco-cittadini/cu-dove-trovarla': {
+        itPath: '/moduli/modulo-25-fisco-cittadini/certificazione-unica-cu-dove-si-scarica/',
+        enPath: '/en/guides/taxes-and-citizens/certificazione-unica-cu-where-to-find-it/',
+        publishedEn: true,
+    },
+    'modulo-25-fisco-cittadini/cassetto-fiscale-cos-e': {
+        itPath: '/moduli/modulo-25-fisco-cittadini/cassetto-fiscale-agenzia-entrate-cosa-contiene/',
+        enPath: '/en/guides/taxes-and-citizens/cassetto-fiscale-online-tax-drawer/',
+        publishedEn: true,
+    },
+    'modulo-25-fisco-cittadini/rimborsi-agenzia-entrate': {
+        itPath: '/moduli/modulo-25-fisco-cittadini/rimborsi-agenzia-entrate-come-riceverli/',
+        enPath: '/en/guides/taxes-and-citizens/italian-tax-refunds-iban/',
+        publishedEn: true,
+    },
+    'modulo-25-fisco-cittadini/canone-tv-esonero': {
+        itPath: '/moduli/modulo-25-fisco-cittadini/canone-tv-casi-di-esonero-domanda/',
+        enPath: '/en/guides/taxes-and-citizens/canone-tv-licence-exemption/',
+        publishedEn: true,
+    },
+    'modulo-25-fisco-cittadini/codice-fiscale-fiscale-focus': {
+        itPath: '/moduli/modulo-25-fisco-cittadini/codice-fiscale-tessera-sanitaria-servizi-fiscali/',
+        enPath: '/en/guides/taxes-and-citizens/codice-fiscale-medical-tax-relief/',
+        publishedEn: true,
+    },
+    'modulo-25-fisco-cittadini/appuntamento-agenzia-entrate': {
+        itPath: '/moduli/modulo-25-fisco-cittadini/come-prenotare-appuntamento-agenzia-entrate/',
+        enPath: '/en/guides/taxes-and-citizens/book-agenzia-entrate-appointment/',
+        publishedEn: false,
+    },
+    'modulo-25-fisco-cittadini/servizi-fiscali-spid-cie': {
+        itPath: '/moduli/modulo-25-fisco-cittadini/usare-spid-cie-per-servizi-fiscali/',
+        enPath: '/en/guides/taxes-and-citizens/use-spid-or-cie-for-tax-services/',
+        publishedEn: true,
+    },
+    'modulo-25-fisco-cittadini/ravvedimento-operoso-orientamento': {
+        itPath: '/moduli/modulo-25-fisco-cittadini/ravvedimento-operoso-orientamento-agenzia-entrate/',
+        enPath: '/en/guides/taxes-and-citizens/ravvedimento-operoso-late-tax-payment/',
+        publishedEn: true,
+    },
+    'modulo-25-fisco-cittadini/secondo-acconto-imposte-f24': {
+        itPath: '/moduli/modulo-25-fisco-cittadini/secondo-acconto-imposte-scadenza-f24-rate/',
+        enPath: '/en/guides/taxes-and-citizens/second-tax-instalment-f24/',
+        publishedEn: false,
+    },
+    'modulo-25-fisco-cittadini/controlli-bancari-fisco-diritti': {
+        itPath: '/moduli/modulo-25-fisco-cittadini/controlli-fisco-conti-correnti-autorizzazione-diritti/',
+        enPath: '/en/guides/taxes-and-citizens/bank-account-tax-audits-safeguards/',
         publishedEn: true,
     },
 }

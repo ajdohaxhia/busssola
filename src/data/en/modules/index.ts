@@ -14,6 +14,7 @@ import { EN_MODULO_14 } from './modulo-14-soldi-banche-truffe'
 import { EN_MODULO_12 } from './modulo-12-lavoro-diritti'
 import { EN_BUSTA_PAGA } from './busta-paga'
 import { EN_MODULO_23 } from './modulo-23-bonus-isee'
+import { EN_MODULO_25 } from './modulo-25-fisco-cittadini'
 
 export const EN_MODULES_MAP: Record<string, EnglishModuleTranslation> = {
     'modulo-09-documenti-identita': EN_MODULO_09,
@@ -31,6 +32,7 @@ export const EN_MODULES_MAP: Record<string, EnglishModuleTranslation> = {
     'phishing-bancario': EN_PHISHING_BANCARIO,
     'modulo-14-soldi-banche-truffe': EN_MODULO_14,
     'modulo-23-bonus-isee': EN_MODULO_23,
+    'modulo-25-fisco-cittadini': EN_MODULO_25,
 }
 
 export function getEnglishModuleTranslation(moduleId: string): EnglishModuleTranslation | undefined {
