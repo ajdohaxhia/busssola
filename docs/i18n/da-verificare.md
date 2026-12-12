@@ -705,3 +705,8 @@ Tutti gli URL esterni presenti in `src/data/deadlines.ts` (21 URL) sono stati ve
 
 1. **`rateizzare-cartelle-ader` (`Come rateizzare una cartella`) — Gravità Alta**: Al passo 4 indica *"per importi oltre 120.000€: modello RS via PEC ... con ISEE o indici di liquidità (fino a 120 rate straordinarie)"*. In base al D.Lgs. 110/2024 e alle istruzioni AdeR, il **Modello RS** riguarda esclusivamente la rateizzazione *su semplice richiesta* (fino a **120.000 €**), mentre le richieste documentate oltre 120.000 € o fino a 120 rate richiedono il **Modello RDF** (persone fisiche/ditte individuali in semplificata con ISEE) o **Modello RDG** (società e altri soggetti con indici di liquidità/Alfa).
 - *Tutte le altre 7 lezioni del modulo (incluse `rottamazione-quinquies-orientamento` e `rottamazione-quater-sesta-rata-tolleranza`)* hanno superato le verifiche con fonti AdE / AdeR / FiscoOggi tutte HTTP 200.
+
+### 5. `modulo-29-partita-iva-forfettario` (7/8 lezioni pubblicate; 1 trattenuta `publishedEn: false`)
+
+1. **`concordato-preventivo-biennale-cpb` (`Concordato Preventivo Biennale: regole e scadenza al 2 novembre`) — Gravità Alta**: Presenta il CPB 2026–2027 come *"Patto biennale con il fisco per forfettari e partite IVA"*. L'**art. 7 del D.Lgs. 81/2025** ha abrogato l'accesso al CPB per i contribuenti in regime forfettario già dal periodo d'imposta 2025 (resta riservato ai soli soggetti ISA); inoltre la finestra di adesione scaduta il 2 novembre 2026 risulta chiusa.
+- *Tutte le altre 7 lezioni del modulo (inclusa `fatturazione-elettronica-specifiche-1-10`: D.Lgs. 10/2026, schemi XSD 1.2.4 / 1.0.3 e codice RF21 dall'11 gennaio 2027)* sono verificate con fonti AdE / InfoCamere / INPS tutte HTTP 200.

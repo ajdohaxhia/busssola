@@ -187,7 +187,7 @@ export const MODULE_EN_SLUGS: Record<string, { slug: string; publishedEn: boolea
     'modulo-26-poste-pagamenti': { slug: 'post-office-payments-and-certificates', publishedEn: false },
     'modulo-27-pensioni-previdenza': { slug: 'pensions-and-social-security', publishedEn: true },
     'modulo-28-cartelle-riscossione': { slug: 'tax-bills-and-collections', publishedEn: true },
-    'modulo-29-partita-iva-forfettario': { slug: 'self-employment-and-vat', publishedEn: false },
+    'modulo-29-partita-iva-forfettario': { slug: 'self-employment-and-vat', publishedEn: true },
     'modulo-30-catasto-imu-successioni': { slug: 'property-cadastre-imu-and-inheritance', publishedEn: false },
     'modulo-31-disabilita-legge-104': { slug: 'disability-and-law-104', publishedEn: false },
     'modulo-32-famiglia-avanzata': { slug: 'family-leave-living-wills-and-separation', publishedEn: false },
@@ -972,6 +972,47 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
     'modulo-28-cartelle-riscossione/rottamazione-quater-sesta-rata-tolleranza': {
         itPath: '/moduli/modulo-28-cartelle-riscossione/rottamazione-quater-sesta-rata-tolleranza-versamenti/',
         enPath: '/en/guides/tax-bills-and-collections/rottamazione-november-deadlines-grace-days/',
+        publishedEn: true,
+    },
+    // --- FASE 3: Modulo 29 (Partita IVA e forfettario) ---
+    'modulo-29-partita-iva-forfettario/aprire-partita-iva': {
+        itPath: '/moduli/modulo-29-partita-iva-forfettario/come-aprire-partita-iva-agenzia-entrate/',
+        enPath: '/en/guides/self-employment-and-vat/how-to-open-partita-iva/',
+        publishedEn: true,
+    },
+    'modulo-29-partita-iva-forfettario/regime-forfettario-orientamento': {
+        itPath: '/moduli/modulo-29-partita-iva-forfettario/regime-forfettario-requisiti-orientamento/',
+        enPath: '/en/guides/self-employment-and-vat/regime-forfetario-overview/',
+        publishedEn: true,
+    },
+    'modulo-29-partita-iva-forfettario/f24-titolari-piva': {
+        itPath: '/moduli/modulo-29-partita-iva-forfettario/f24-telematico-titolari-partita-iva/',
+        enPath: '/en/guides/self-employment-and-vat/electronic-f24-partita-iva/',
+        publishedEn: true,
+    },
+    'modulo-29-partita-iva-forfettario/chiusura-variazione-piva': {
+        itPath: '/moduli/modulo-29-partita-iva-forfettario/chiusura-e-variazione-partita-iva/',
+        enPath: '/en/guides/self-employment-and-vat/update-or-close-partita-iva/',
+        publishedEn: true,
+    },
+    'modulo-29-partita-iva-forfettario/iscrizione-gestione-separata': {
+        itPath: '/moduli/modulo-29-partita-iva-forfettario/iscrizione-gestione-separata-inps-orientamento/',
+        enPath: '/en/guides/self-employment-and-vat/register-inps-gestione-separata/',
+        publishedEn: true,
+    },
+    'modulo-29-partita-iva-forfettario/comunicazione-unica-impresa': {
+        itPath: '/moduli/modulo-29-partita-iva-forfettario/comunicazione-unica-impresa-camera-commercio/',
+        enPath: '/en/guides/self-employment-and-vat/comunicazione-unica-business-registration/',
+        publishedEn: true,
+    },
+    'modulo-29-partita-iva-forfettario/concordato-preventivo-biennale-cpb': {
+        itPath: '/moduli/modulo-29-partita-iva-forfettario/concordato-preventivo-biennale-cpb-regole-scadenze/',
+        enPath: '/en/guides/self-employment-and-vat/two-year-tax-settlement-cpb/',
+        publishedEn: false,
+    },
+    'modulo-29-partita-iva-forfettario/fatturazione-elettronica-specifiche-1-10': {
+        itPath: '/moduli/modulo-29-partita-iva-forfettario/fatturazione-elettronica-2027-specifiche-1-10-codice-rf21/',
+        enPath: '/en/guides/self-employment-and-vat/electronic-invoicing-specifications-v1-10-rf21/',
         publishedEn: true,
     },
 }

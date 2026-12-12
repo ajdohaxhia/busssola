@@ -17,6 +17,7 @@ import { EN_MODULO_23 } from './modulo-23-bonus-isee'
 import { EN_MODULO_25 } from './modulo-25-fisco-cittadini'
 import { EN_MODULO_27 } from './modulo-27-pensioni-previdenza'
 import { EN_MODULO_28 } from './modulo-28-cartelle-riscossione'
+import { EN_MODULO_29 } from './modulo-29-partita-iva-forfettario'
 
 export const EN_MODULES_MAP: Record<string, EnglishModuleTranslation> = {
     'modulo-09-documenti-identita': EN_MODULO_09,
@@ -37,6 +38,7 @@ export const EN_MODULES_MAP: Record<string, EnglishModuleTranslation> = {
     'modulo-25-fisco-cittadini': EN_MODULO_25,
     'modulo-27-pensioni-previdenza': EN_MODULO_27,
     'modulo-28-cartelle-riscossione': EN_MODULO_28,
+    'modulo-29-partita-iva-forfettario': EN_MODULO_29,
 }
 
 export function getEnglishModuleTranslation(moduleId: string): EnglishModuleTranslation | undefined {
