@@ -585,3 +585,94 @@ Questo file raccoglie le discrepanze riscontrate verificando le guide e i modell
 
 1. **`/en/glossary/` (`DID`) (Bassa)**: la voce `DID` cita ancora `"sul portale ANPAL o tramite i Centri per l'Impiego"`, mentre l'ANPAL è stata soppressa dal 1° marzo 2024 in favore di SIISL e dei portali CPI regionali (già segnalato in Fase 2B). Voce tradotta fedelmente.
 2. **`/en/tools/electricity-cost-calculator/` (Bassa)**: lo slider mostra `"0,50 € (Mercato tutelato di picco)"`; dal luglio 2024 la maggior tutela elettrica è riservata ai clienti vulnerabili (`Servizio a Tutele Graduali` transitorio per gli altri domestici non ancora sul mercato libero). Stime kWh e consigli ENEA confermati; tutti gli altri link verificati HTTP 200.
+
+
+---
+
+## Fase 3 — Blocco 3D: Scadenze e Guide pilastro (tutte trattenute `publishedEn: false` per gravità Alta)
+
+Tutti gli URL esterni presenti in `src/data/deadlines.ts` (21 URL) sono stati verificati con risposta HTTP 200 (fatta eccezione per il portale ISEE precompilato su `/isee-2027/` in HTTP 404). Tuttavia ogni pagina di questo blocco presenta discrepanze normative o di importo di gravità **Alta** rispetto alle disposizioni vigenti 2026–2027, tali da poter causare perdite economiche, mancati bonus, sanzioni tributarie o decadenze. Restano quindi tutte con `publishedEn: false` finché l'italiano non viene corretto.
+
+#### 1. `/scadenze/` → `/en/deadlines/`
+- **Frase/codice italiano attuale** (`src/data/deadlines.ts` + `src/app/(it)/scadenze/page.tsx`):
+  - `secondo-acconto-imposte-2026` (`2026-11-30`) e `FAQS[3]`: *"Possibilità di rateizzazione in 5 rate (gennaio-maggio 2027) per persone fisiche con ricavi sotto i 170.000€."* / *"da gennaio a maggio dell’anno successivo con interesse del 4% annuo"*.
+  - `secondo-acconto-imposte-2026` e `FAQS[0]`: *"Sanzione ordinaria del 30% sul non versato"* / *"0,1% per ogni giorno di ritardo fino al 14° giorno"* / *"Dal 15° al 30° giorno la sanzione passa all’1,5%"*.
+  - `richiesta-bonus-natale-tredicesima` (`2026-12-10`): promuove il recupero a credito nella *"dichiarazione 730/2027"* di un bonus straordinario D.L. 113 e 167/2024.
+  - `rottamazione-quater-settima-rata-2027`: definisce genericamente *"settima rata"* la scadenza del 28 febbraio 2027.
+- **Cosa dice la fonte ufficiale**:
+  - La rateizzazione in **5 rate gennaio–maggio** del secondo acconto IRPEF (< 170.000 €) è stata una misura **temporanea** valida solo per gli anni **2023 e 2024** (D.L. 145/2023 e D.L. 155/2024) e **non è stata prorogata** per il 2025/2026: l'acconto del 30 novembre non è rateizzabile.
+  - Con la riforma delle sanzioni tributarie (**D.Lgs. n. 87/2024**, in vigore dal 1° settembre 2024), la sanzione ordinaria per omesso versamento è scesa dal 30% al **25%** (12,5% entro 90 giorni), il ravvedimento *sprint* è **0,0833%/giorno** (non 0,1%) e quello *breve* 15–30 giorni è **1,25%** (non 1,5%).
+  - Il **Bonus Natale 100 €** è stato una misura una tantum valida **solo per dicembre 2024** (recuperabile nel 730/2025), non rinnovata per il 2026/2027.
+  - Il 28 febbraio 2027 cade la **15ª rata** della Rottamazione-quater ordinaria (la **7ª rata** vale solo per i riammessi ex L. 15/2025; inoltre il 28/02/2027 è domenica e con i 5 giorni di tolleranza il termine slitta all'8 marzo 2027).
+- **URL fonti controllate**: `https://www.agenziaentrate.gov.it/`, `https://www.agenziaentrateriscossione.gov.it/`, D.Lgs. 87/2024, D.L. 113/2024, L. 199/2025.
+- **Data del controllo**: `2026-12-12`
+- **Gravità**: **Alta** (rischio sanzioni per mancato versamento al 30 novembre, aliquote sanzionatorie errate e promozione di bonus scaduto dal 2024).
+
+#### 2. `/scadenze/2027/` → `/en/deadlines/annual-calendar/`
+- **Frase/codice italiano attuale** (`src/app/(it)/scadenze/2027/page.tsx`):
+  - `FAQS_2027[2]`: indica *"28 febbraio 2027 (settima rata)"* per la Rottamazione-quater omettendo che per i piani ordinari è la **15ª rata** (7ª solo per i riammessi L. 15/2025).
+  - Inoltre incorpora `<DeadlinesClient initialDeadlines={CIVIC_DEADLINES} ...>` che, selezionando "Tutte" o "Fine 2026", espone le schede 2026 con rateizzazione in 5 rate, sanzione al 30% e Bonus Natale 2026. Linka anche `/isee-2027` e `/bonus-2027`.
+- **Data del controllo**: `2026-12-12`
+- **Gravità**: **Alta** (numero rata errato per piani ordinari Quater e incorporamento diretto del dataset `CIVIC_DEADLINES`).
+
+#### 3. `/bonus-2027/` → `/en/benefits-guide/`
+- **Frase/codice italiano attuale** (`src/app/(it)/bonus-2027/page.tsx`):
+  - **Bonus Sociali Luce, Gas e Acqua**: *"Fino a 9.530€ ISEE"*.
+  - **Bonus Ristrutturazioni 2027**: *"36% su 48.000€ per seconde case"*.
+  - **Bonus Asilo Nido**: *"elevato a 3.600€ per i secondi figli nati dal 2024 con fratellino under 10"*.
+  - **Carta Cultura Giovani e Carta del Merito**: esposte come attive nel 2027 con soglia ISEE 35.000 € e voto 100.
+  - **Assegno Unico**: *"fino a 17.090€ ISEE"* e minimo *"~57€"*.
+- **Cosa dice la fonte ufficiale**:
+  - La soglia ordinaria ARERA per i Bonus Sociali 2026 è **9.796 €** ISEE (non 9.530 €).
+  - Il tetto massimo di spesa del Bonus Ristrutturazioni per unità immobiliare è **96.000 €** anche per le seconde case (non 48.000 €, che torna solo dal 2028 salvo ulteriori proroghe).
+  - Dalla Legge di Bilancio 2025 (L. 207/2024), il Bonus Nido potenziato fino a **3.600 €/anno** per i nati dal 1° gennaio 2024 spetta **a prescindere dalla presenza di un fratello minore di 10 anni**.
+  - Dal **1° gennaio 2027** Carta Cultura Giovani e Carta del Merito sono sostituite dalla nuova **Carta Valore** (senza limite ISEE né voto minimo, destinata a chi consegue il diploma entro i 19 anni).
+  - Le soglie ISEE AUU rivalutate 2026 (Circolare INPS n. 7/2026) sono **17.468,51 €** (fascia massima, base 203,80 €/mese) e minimo **58,30 €/mese**.
+- **URL fonti controllate**: `https://www.inps.it/`, ARERA, L. 207/2024, L. 199/2025.
+- **Data del controllo**: `2026-12-12`
+- **Gravità**: **Alta** (soglie ISEE/massimali errati, requisito inesistente su Bonus Nido e strumento cultura sostituito dal 2027).
+
+#### 4. `/isee-2027/` → `/en/isee-guide/`
+- **Frase/codice italiano attuale** (`src/app/(it)/isee-2027/page.tsx`):
+  - Link CTA ufficiale INPS a fondo pagina (`https://www.inps.it/it/it/dettaglio-scheda.schede-servizio-strumento.schede-servizi.come-compilare-dsu-isee-precompilato.html`).
+  - Omette la riforma dell'**ISEE 2026 per prestazioni familiari e di inclusione** (L. 199/2025, Messaggio INPS n. 102/2026) che innalza la franchigia sulla prima casa da 52.500 € a **91.500 €** (**120.000 €** nei capoluoghi di città metropolitana, più 2.500 € per figlio successivo al primo); riporta inoltre il minimo Assegno Unico a *"~57€"* anziché **58,30 €**.
+- **Cosa dice la fonte ufficiale**:
+  - L'URL del portale ISEE INPS citato nella pagina restituisce **HTTP 404 Not Found**.
+  - La Legge di Bilancio 2026 ha modificato sensibilmente l'esclusione prima casa proprio per le prestazioni familiari collegate alla DSU.
+- **Data del controllo**: `2026-12-12`
+- **Gravità**: **Alta** (CTA ufficiale INPS in HTTP 404 + omissione della nuova franchigia prima casa 91.500/120.000 €).
+
+#### 5. `/pensioni-2027/` → `/en/pensions-guide/`
+- **Frase/codice italiano attuale** (`src/app/(it)/pensioni-2027/page.tsx`):
+  - Elenca **Quota 103** (`62 anni + 41 contributi`) e **Opzione Donna** come canali di pensionamento attivi nel **2027**.
+  - Indica APE Sociale a `63 anni e 5 mesi` e scrive *"Fino al 31 dicembre 2026 i requisiti contributivi sono rimasti bloccati rispetto all’adeguamento alla speranza di vita"* senza indicare l'incremento previsto dal 2027.
+- **Cosa dice la fonte ufficiale**:
+  - La **Legge di Bilancio 2026 (L. 199/2025)** e la **Circolare INPS n. 19/2026** **non hanno prorogato** né Quota 103 né Opzione Donna: possono accedervi solo i lavoratori che avevano già **cristallizzato** i requisiti rispettivamente entro il 31 dicembre 2025 (Quota 103) ed entro il 31 dicembre 2024 (Opzione Donna).
+  - Dal **1° gennaio 2027** entra in vigore il primo scatto legato alla speranza di vita (+1 mese, portando tra l'altro l'APE Sociale prorogata a **63 anni e 6 mesi**).
+- **URL fonti controllate**: `https://www.inps.it/`, L. 199/2025, Circolare INPS n. 19/2026.
+- **Data del controllo**: `2026-12-12`
+- **Gravità**: **Alta** (indicare canali non prorogati come attivi nel 2027 espone al rischio di dimissioni volontarie senza diritto alla pensione).
+
+#### 6. `/guide/f24-acconti/` → `/en/tax-guides/f24-tax-payments/`
+- **Frase/codice italiano attuale** (`src/app/(it)/guide/f24-acconti/page.tsx`):
+  - `FAQS[1]`: presenta come attualmente attiva la *"rateizzazione del secondo acconto in 5 rate mensili (gennaio-maggio, interesse 4%)"* per partite IVA fino a 170.000 €, affermando *"Non è necessaria alcuna comunicazione preventiva: basta compilare il primo F24 a gennaio"*.
+  - `FAQS[2]` e testo Previsionale: riportano sanzioni del **30%**, **0,1%/giorno** (sprint), **1,5%** (15–30 gg) e **1,67%** (31–90 gg).
+- **Cosa dice la fonte ufficiale**:
+  - La proroga in 5 rate gennaio–maggio non è stata rinnovata oltre il 2024: il secondo acconto del 30 novembre si versa in un'unica soluzione entro il **30 novembre**.
+  - Dal 1° settembre 2024 (**D.Lgs. 87/2024**), le sanzioni sono: **25%** ordinaria (12,5% entro 90 gg), **0,0833%/giorno** sprint (1–14 gg), **1,25%** breve (15–30 gg) e **1,3889% / 1,39%** intermedio (31–90 gg).
+- **Data del controllo**: `2026-12-12`
+- **Gravità**: **Alta** (differimento F24 inesistente che porta a saltare la scadenza del 30 novembre e aliquote sanzionatorie abrogate dal 2024).
+
+#### 7. `/guide/rateizzazione-cartelle/` → `/en/tax-guides/tax-bill-instalments/`
+- **Frase/codice italiano attuale** (`src/app/(it)/guide/rateizzazione-cartelle/page.tsx`):
+  - Tabella riga 2 (`Ordinaria documentata`, `Oltre 120.000 €`): *"Fino a 72-84 rate mensili"* e *"Invio telematico modello RS via PEC"*.
+  - Tabella riga 3 (`Straordinaria`): espone separatamente il vecchio schema fino a 120 rate (`"Rata > 20% reddito ISEE o indice Alfa < 0,8"`).
+- **Cosa dice la fonte ufficiale**:
+  - In base al **D.Lgs. 110/2024** (in vigore dal 1° gennaio 2025) e alla nuova modulistica **AdER**, il **Modello RS** si usa **esclusivamente** per istanze *a semplice richiesta* fino a **120.000 €** (84 rate nel 2025–2026, 96 nel 2027–2028).
+  - Per i debiti **oltre 120.000 €** (o fino a 120.000 € chiedendo piani più lunghi fino a 120 rate), l'istanza è *documentata* e consente **fino a 120 rate mensili** tramite **Modello RDF** (persone fisiche/ditte semplificate con ISEE) o **Modello RDG** (società ed enti con indici di liquidità e Alfa), non *"72-84 rate con modello RS"*.
+- **URL fonti controllate**: `https://www.agenziaentrateriscossione.gov.it/`, D.Lgs. 110/2024, DM 27/12/2024.
+- **Data del controllo**: `2026-12-12`
+- **Gravità**: **Alta** (modulistica errata — inviare Modello RS oltre 120.000 € causa rigetto — e durata massima sottostimata a 72–84 rate invece di 120).
+
+#### 8. `/guide/` → `/en/tax-guides/`
+- **Motivazione**: L'indice ospita esclusivamente le 2 guide `/guide/rateizzazione-cartelle/` e `/guide/f24-acconti/` (entrambe trattenute per gravità Alta) e riproduce nella card di F24 il riferimento alla *"rateizzazione in 5 rate"* non più in vigore. Resta `publishedEn: false`.
