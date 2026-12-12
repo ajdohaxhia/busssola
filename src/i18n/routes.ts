@@ -722,6 +722,46 @@ export const TEMPLATE_ROUTES: Record<string, DynamicSlugMapping> = {
         enPath: '/en/templates/theft-or-loss-report/',
         publishedEn: false,
     },
+    'contratto-affitto': {
+        itPath: '/modelli/contratto-affitto/',
+        enPath: '/en/templates/rental-contract-registration/',
+        publishedEn: true,
+    },
+    'volture-utenze': {
+        itPath: '/modelli/volture-utenze/',
+        enPath: '/en/templates/utility-transfers/',
+        publishedEn: true,
+    },
+    'naspi-com': {
+        itPath: '/modelli/naspi-com/',
+        enPath: '/en/templates/naspi-com/',
+        publishedEn: true,
+    },
+    'dimissioni-telematiche': {
+        itPath: '/modelli/dimissioni-telematiche/',
+        enPath: '/en/templates/online-resignation/',
+        publishedEn: true,
+    },
+    naspi: {
+        itPath: '/modelli/naspi/',
+        enPath: '/en/templates/naspi/',
+        publishedEn: false,
+    },
+    'did-cpi': {
+        itPath: '/modelli/did-cpi/',
+        enPath: '/en/templates/did-cpi/',
+        publishedEn: false,
+    },
+    'cedolare-secca': {
+        itPath: '/modelli/cedolare-secca/',
+        enPath: '/en/templates/cedolare-secca/',
+        publishedEn: false,
+    },
+    'patente-crediti-cantieri': {
+        itPath: '/modelli/patente-crediti-cantieri/',
+        enPath: '/en/templates/construction-site-credit-licence/',
+        publishedEn: false,
+    },
 }
 export const TIP_ROUTES: Record<string, DynamicSlugMapping> = {}
 export const NEWS_ROUTES: Record<string, DynamicSlugMapping> = {}

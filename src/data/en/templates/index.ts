@@ -267,6 +267,121 @@ export const EN_TEMPLATES_MAP: Record<string, EnglishTemplateTranslation> = {
         courtesyOfficeNote:
             'Foreign birth and criminal-record certificates must be officially translated into Italian and legalised or apostilled. Check the Ministry of the Interior portal for up-to-date statutory fees and rules: ordinary naturalisation/marriage applications carry a €250 fee via pagoPA (plus €16 stamp duty), while Law No. 74/2025 tightened iure sanguinis eligibility and adult municipal/consular fees stand at €600.',
     },
+    'contratto-affitto': {
+        slug: 'contratto-affitto',
+        title: 'Rental Contract Registration Kit',
+        shortTitle: 'Rent Contract',
+        summary: 'What is needed to register a residential lease with Agenzia delle Entrate.',
+        whenToUse: 'You have signed a residential tenancy agreement.',
+        officialEntity: 'Agenzia delle Entrate (Italian Revenue Agency)',
+        disclaimer: EN_TEMPLATE_DISCLAIMER,
+        documents: [
+            'Signed tenancy contract',
+            'Landlord and tenant personal details',
+            'Cadastral property details (dati catastali)',
+            'Tax payment proof where due',
+        ],
+        steps: [
+            'Register online via Agenzia delle Entrate (RLI Web) or through an accredited intermediary',
+            'Keep the registration model receipt and payment receipts safely',
+        ],
+        dontForget: ['Unregistered leases do not provide full statutory protection'],
+        sources: [
+            {
+                title: 'Agenzia delle Entrate (in Italian)',
+                organization: 'Agenzia delle Entrate',
+            },
+        ],
+        courtesyOfficeNote:
+            'Residential tenancy contracts must normally be registered within 30 days using Agenzia delle Entrate’s RLI Web portal. Registration tax (2% split equally) and revenue stamps apply unless the landlord elects the flat-rate cedolare secca regime.',
+    },
+    'volture-utenze': {
+        slug: 'volture-utenze',
+        title: 'Electricity, Gas & Water Transfers Kit',
+        shortTitle: 'Utilities',
+        summary: 'Documents required to transfer domestic energy and water accounts into your name when moving home.',
+        whenToUse: 'You are moving into or out of a property.',
+        officialEntity: 'ARERA / Energy & Water Suppliers',
+        disclaimer: EN_TEMPLATE_DISCLAIMER,
+        documents: [
+            'Identity document',
+            'POD (electricity) / PDR (gas) meter code',
+            'Self-read meter reading',
+            'Codice Fiscale',
+            'Registered lease agreement or ownership deed',
+        ],
+        steps: [
+            'Contact the outgoing or incoming utility supplier',
+            'Ask for a voltura (account transfer) rather than a brand-new connection if meters are already installed',
+            'Keep your new customer code safely',
+        ],
+        dontForget: ['Social utility bonuses apply automatically through your ISEE; you do not apply separately to the energy supplier'],
+        sources: [
+            {
+                title: 'ARERA Social Bonuses Guide (in Italian)',
+                organization: 'ARERA',
+            },
+        ],
+        courtesyOfficeNote:
+            'Photograph all meter numbers and readings on move-in day. When taking over a live meter left by an unrelated tenant, request a “voltura senza accollo” so you are not asked to cover the previous tenant’s unpaid bills.',
+    },
+    'naspi-com': {
+        slug: 'naspi-com',
+        title: 'NASpI-COM Notification Kit',
+        shortTitle: 'NASpI-COM',
+        summary: 'Reporting new employment, self-employment income or status changes while receiving NASpI.',
+        whenToUse: 'You receive NASpI unemployment benefit and your work or earnings situation changes.',
+        officialEntity: 'INPS (National Social Security Institute)',
+        disclaimer: EN_TEMPLATE_DISCLAIMER,
+        documents: [
+            'SPID credentials',
+            'New contract or projected income details',
+            'Original NASpI application protocol number',
+        ],
+        steps: [
+            'Open the INPS NASpI communications online service',
+            'Submit your status update within statutory deadlines',
+            'Keep your confirmation receipt',
+        ],
+        dontForget: ['Failure to report changes leads to suspension or forfeiture of benefit'],
+        sources: [
+            {
+                title: 'NASpI Communications (in Italian)',
+                organization: 'INPS',
+            },
+        ],
+        courtesyOfficeNote:
+            'NASpI-COM notices must generally be filed online within 30 days of starting a new job, casual/on-call work or self-employment (even if zero revenue is expected initially). Free submission assistance is available at any Patronato.',
+    },
+    'dimissioni-telematiche': {
+        slug: 'dimissioni-telematiche',
+        title: 'Online Resignation Kit (Dimissioni telematiche)',
+        shortTitle: 'Resignation',
+        summary: 'Resigning from private-sector subordinate employment in Italy must be submitted online, barring narrow statutory exemptions.',
+        whenToUse: 'You wish to resign from a private-sector employment contract.',
+        officialEntity: 'Ministry of Labour and Social Policies',
+        disclaimer: EN_TEMPLATE_DISCLAIMER,
+        documents: [
+            'SPID or CIE',
+            'Employer and employment contract details',
+            'IBAN bank details for final TFR payout if due',
+        ],
+        steps: [
+            'Log in to the Ministry of Labour’s online employment services portal',
+            'Complete and submit the form',
+            'Keep your submission receipt',
+            'Serve the notice period set in your CCNL',
+        ],
+        dontForget: ['Sending an informal email to your manager is not legally sufficient'],
+        sources: [
+            {
+                title: 'Ministry of Labour (in Italian)',
+                organization: 'Ministry of Labour and Social Policies',
+            },
+        ],
+        courtesyOfficeNote:
+            'Enter the day AFTER your final working day as the effective date (data di decorrenza). Pregnant employees or parents of children under age 3 cannot resign solely online: their resignation must be validated in person at the Territorial Labour Inspectorate (ITL). Note also that under Law 203/2024, unjustified absence beyond your CCNL threshold or 15 calendar days can constitute constructive resignation without NASpI rights.',
+    },
 }
 
 export function getEnglishTemplateTranslation(slug: string): EnglishTemplateTranslation | undefined {

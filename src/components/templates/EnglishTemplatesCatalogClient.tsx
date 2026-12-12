@@ -27,6 +27,7 @@ const EN_CATS: { id: CategoryID | 'all'; label: string }[] = [
     { id: 'casa', label: 'Housing & Residence' },
     { id: 'immigrazione', label: 'Immigration' },
     { id: 'sanita', label: 'Healthcare' },
+    { id: 'lavoro', label: 'Work & NASpI' },
     { id: 'soldi', label: 'Payments & Money' },
 ]
 
@@ -77,7 +78,7 @@ export function EnglishTemplatesCatalogClient({
                 </p>
             </div>
 
-            <SearchBox value={q} onChange={setQ} placeholder="Search kits: SPID, CIE, residence permit, pagoPA..." />
+            <SearchBox value={q} onChange={setQ} placeholder="Search kits: SPID, CIE, rental contract, utilities, NASpI-COM, resignation..." />
 
             <div className="flex flex-wrap gap-2">
                 {EN_CATS.map((c) => (

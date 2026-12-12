@@ -418,7 +418,7 @@ Questo file raccoglie le discrepanze riscontrate verificando le guide e i modell
 
 #### 10. Modelli `cedolare-secca` e `patente-crediti-cantieri`
 - **URL IT**: `/modelli/cedolare-secca/` e `/modelli/patente-crediti-cantieri/`
-- **URL EN pianificati**: `/en/templates/cedolare-secca-flat-tax/` e `/en/templates/construction-site-credit-licence/` (`publishedEn: false`)
+- **URL EN pianificati**: `/en/templates/cedolare-secca/` e `/en/templates/construction-site-credit-licence/` (`publishedEn: false`)
 - **Frase italiana attuale**:
   - `cedolare-secca`: sia `officialLinks[0]` (`cedolareSeccaAde`) sia `sources[0]` puntano a `.../infogen-cedolare-secca-affitti-agevolazioni`.
   - `patente-crediti-cantieri`: `officialLinks[0]` (`inlPatenteCrediti`) e `sources[0]` puntano a `https://www.ispettorato.gov.it/focus-patente-a-crediti/`.

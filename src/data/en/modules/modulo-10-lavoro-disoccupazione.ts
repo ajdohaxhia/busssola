@@ -353,7 +353,6 @@ export const EN_MODULO_10: EnglishModuleTranslation = {
             seoDescription:
                 'How to understand the header, base pay, INPS social contributions, IRPEF tax withholdings, leave balances and TFR lines on an Italian payslip.',
             audience: ['workers'],
-            mainEntity: 'CNEL',
             summary:
                 'How to read the key sections of an Italian payslip (busta paga): gross pay, take-home pay, deductions, leave balances and TFR.',
             steps: [
@@ -397,7 +396,6 @@ export const EN_MODULO_10: EnglishModuleTranslation = {
             seoDescription:
                 'Core differences among permanent (tempo indeterminato), fixed-term (determinato, up to 24 months), apprenticeship and agency contracts in Italy.',
             audience: ['workers'],
-            mainEntity: 'Ministry of Labour and Social Policies',
             summary:
                 'Key differences between main Italian employment contract types and the legal protections attached to each.',
             steps: [
@@ -540,7 +538,6 @@ export const EN_MODULO_10: EnglishModuleTranslation = {
             seoDescription:
                 'How to locate the exact CCNL and job classification grade on your Italian contract or payslip and verify pay scales and holidays on CNEL’s free archive.',
             audience: ['workers'],
-            mainEntity: 'CNEL',
             summary:
                 'Italy’s CCNL (National Collective Bargaining Agreement) sets your minimum pay, holidays and notice rules. Here is how to identify which one governs your job.',
             steps: [

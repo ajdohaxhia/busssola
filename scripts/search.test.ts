@@ -211,3 +211,67 @@ test('la ricerca inglese gestisce nuovi sinonimi EHIC, PEC, firma digitale e cit
         '/en/templates/pec/',
     )
 })
+
+test('la ricerca inglese Fase 2B trova casa, sanita, busta paga, dimissioni e naspi', () => {
+    const fase2bItems = (
+        [
+            {
+                title: 'How to check a tenancy contract',
+                summary: 'Inspect rent, security deposit, APE energy certificate and registration clauses.',
+                url: '/en/guides/housing-and-residence/how-to-check-a-tenancy-contract/',
+                type: 'lezione',
+                category: 'Housing',
+                keywords: 'contratto di affitto locazione cedolare secca deposito cauzionale',
+            },
+            {
+                title: 'Choosing or changing your family doctor (GP)',
+                summary: 'Select an SSN Medico di Medicina Generale online via regional portal or ASL.',
+                url: '/en/guides/healthcare-and-ssn/choosing-or-changing-your-gp/',
+                type: 'lezione',
+                category: 'Healthcare',
+                keywords: 'medico di base mmg tessera sanitaria asl fse',
+            },
+            {
+                title: 'Core lines on your monthly payslip',
+                summary: 'Understand RAL, IRPEF tax, INPS contributions and net pay on your cedolino.',
+                url: '/en/guides/understanding-your-payslip/core-payslip-lines/',
+                type: 'lezione',
+                category: 'Money',
+                keywords: 'busta paga cedolino ral irpef inps',
+            },
+            {
+                title: 'Online Resignation Kit (Dimissioni telematiche)',
+                summary: 'Submit mandatory online resignations through the Ministry of Labour portal.',
+                url: '/en/templates/online-resignation/',
+                type: 'modello',
+                category: 'Templates',
+                keywords: 'dimissioni telematiche ccnl preavviso lavoro',
+            },
+        ] satisfies SearchItem[]
+    ).map(indexItem)
+
+    assert.equal(
+        searchItems(fase2bItems, 'rental contract', 'all', 10, 'en')[0]?.url,
+        '/en/guides/housing-and-residence/how-to-check-a-tenancy-contract/',
+    )
+    assert.equal(
+        searchItems(fase2bItems, 'medico di base', 'all', 10, 'en')[0]?.url,
+        '/en/guides/healthcare-and-ssn/choosing-or-changing-your-gp/',
+    )
+    assert.equal(
+        searchItems(fase2bItems, 'family doctor', 'all', 10, 'en')[0]?.url,
+        '/en/guides/healthcare-and-ssn/choosing-or-changing-your-gp/',
+    )
+    assert.equal(
+        searchItems(fase2bItems, 'payslip', 'all', 10, 'en')[0]?.url,
+        '/en/guides/understanding-your-payslip/core-payslip-lines/',
+    )
+    assert.equal(
+        searchItems(fase2bItems, 'busta paga', 'all', 10, 'en')[0]?.url,
+        '/en/guides/understanding-your-payslip/core-payslip-lines/',
+    )
+    assert.equal(
+        searchItems(fase2bItems, 'resignation', 'all', 10, 'en')[0]?.url,
+        '/en/templates/online-resignation/',
+    )
+})

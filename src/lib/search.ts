@@ -48,7 +48,21 @@ export const EN_IT_SYNONYMS: readonly string[][] = [
     ['certified email', 'pec', 'posta elettronica certificata'],
     ['digital signature', 'firma digitale'],
     ['passport', 'passaporto'],
-    ['unemployment', 'unemployment benefit', 'naspi', 'disoccupazione'],
+    ['unemployment', 'unemployment benefit', 'naspi', 'naspi com', 'disoccupazione'],
+    ['tenancy contract', 'rental contract', 'lease agreement', 'contratto di affitto', 'contratto affitto', 'locazione'],
+    ['security deposit', 'deposito cauzionale', 'cauzione'],
+    ['utility transfer', 'voltura', 'subentro', 'luce gas', 'utilities'],
+    ['waste tax', 'tari', 'tassa rifiuti'],
+    ['family doctor', 'gp', 'medico di base', 'medico di medicina generale', 'mmg'],
+    ['electronic health record', 'fse', 'fascicolo sanitario elettronico', 'fascicolo sanitario'],
+    ['prescription', 'e prescription', 'ricetta elettronica', 'nre'],
+    ['out of hours doctor', 'guardia medica', 'continuita assistenziale', '116117'],
+    ['paediatrician', 'pediatrician', 'pediatra'],
+    ['payslip', 'busta paga', 'cedolino', 'ral'],
+    ['resignation', 'online resignation', 'dimissioni', 'dimissioni telematiche'],
+    ['undeclared work', 'off the books', 'lavoro nero'],
+    ['collective agreement', 'ccnl', 'cnel'],
+    ['maternity leave', 'paternity leave', 'congedo maternita', 'maternita paternita'],
 ]
 
 export type IndexedItem = SearchItem & {

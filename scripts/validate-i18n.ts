@@ -15,7 +15,12 @@ import path from 'node:path'
 import { JSDOM } from 'jsdom'
 import { itDictionary } from '../src/i18n/dictionaries/it'
 import { enDictionary } from '../src/i18n/dictionaries/en'
-import { getAllRoutePairs, getPublishedEnStaticRoutes } from '../src/i18n/routes'
+import {
+    getAllRoutePairs,
+    getPublishedEnModuleIds,
+    getPublishedEnStaticRoutes,
+    getPublishedEnTemplateSlugs,
+} from '../src/i18n/routes'
 import { ALL_MODULES } from '../src/data/modules/index'
 import { CIVIC_TEMPLATES } from '../src/data/templates'
 import { EN_MODULES_MAP } from '../src/data/en/modules'
@@ -158,8 +163,8 @@ const INTENTIONAL_HEADING_DIFFS: Record<string, IntentionalHeadingDiff> = {
     },
     '/en/guides/': {
         h2Delta: 3 - ALL_MODULES.length,
-        h3Delta: 14,
-        reason: 'Catalogue displays 5 translated EN modules and 9 linked EN templates rather than all untranslated IT module h2 cards.',
+        h3Delta: getPublishedEnModuleIds().length + getPublishedEnTemplateSlugs().length,
+        reason: 'Catalogue displays only translated EN modules and linked EN templates rather than all untranslated IT module h2 cards.',
     },
     '/en/guides/identity-documents/': {
         h2Delta: 2,
@@ -185,6 +190,26 @@ const INTENTIONAL_HEADING_DIFFS: Record<string, IntentionalHeadingDiff> = {
         h2Delta: 2,
         h3Delta: 3,
         reason: 'Separates 2 IT-only held-back lessons (+1 h2) and adds 3 Related Document Kits (+1 h2, +3 h3).',
+    },
+    '/en/guides/housing-and-residence/': {
+        h2Delta: 2,
+        h3Delta: 3,
+        reason: 'Separates 1 IT-only held-back lesson (+1 h2) and adds 3 Related Document Kits (+1 h2, +3 h3 for cambio-residenza, contratto-affitto, volture-utenze).',
+    },
+    '/en/guides/healthcare-and-ssn/': {
+        h2Delta: 2,
+        h3Delta: 1,
+        reason: 'Separates 1 IT-only held-back lesson (+1 h2) and adds 1 Related Document Kit (+1 h2, +1 h3 for fse-scelta-medico).',
+    },
+    '/en/guides/work-and-unemployment/': {
+        h2Delta: 2,
+        h3Delta: 2,
+        reason: 'Separates 6 IT-only held-back lessons (+1 h2) and adds 2 Related Document Kits (+1 h2, +2 h3 for naspi-com, dimissioni-telematiche).',
+    },
+    '/en/guides/workers-rights/': {
+        h2Delta: 1,
+        h3Delta: 0,
+        reason: 'Separates 4 IT-only held-back lessons (+1 h2).',
     },
     '/en/templates/': {
         h2Delta: Object.keys(EN_TEMPLATES_MAP).length - CIVIC_TEMPLATES.length,
@@ -623,6 +648,12 @@ function main() {
                     }
                     if (!visibleText.toLowerCase().includes('courtesy translation')) {
                         fail(`Missing courtesy translation notice in out/${rel}`)
+                    }
+                    if (rel.startsWith('en/guides/healthcare-and-ssn/') && rel.split('/').length >= 5 && !visibleText.includes('199 284 284')) {
+                        fail(`Missing mandatory SSN Health disclaimer in out/${rel}`)
+                    }
+                    if (rel === 'en/guides/understanding-your-payslip/core-payslip-lines/index.html' && !visibleText.includes('Consolidated Law on Finance (TUF)')) {
+                        fail(`Missing mandatory Personal Finance disclaimer in out/${rel}`)
                     }
                 }
             } finally {
