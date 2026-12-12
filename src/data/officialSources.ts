@@ -2161,6 +2161,22 @@ export const OFFICIAL_SOURCES: Record<string, OfficialSource> = {
     category: "soldi",
     type: "ente istituzionale"
   },
+  certAgidSintesiDic511: {
+    id: 'certAgidSintesiDic511',
+    name: "CERT-AgID — Sintesi delle campagne malevole, settimana 5 – 11 dicembre 2026",
+    ente: "AgID",
+    url: "https://cert-agid.gov.it/news/sintesi-riepilogativa-delle-campagne-malevole-nella-settimana-del-5-11-dicembre/",
+    category: "sicurezza",
+    type: "ente istituzionale"
+  },
+  certAgidPecBancoPosta2026: {
+    id: 'certAgidPecBancoPosta2026',
+    name: "CERT-AgID — Phishing via PEC a tema BancoPosta (9 dicembre 2026)",
+    ente: "AgID",
+    url: "https://cert-agid.gov.it/news/campagna-di-phishing-via-pec-a-tema-bancoposta-mirata-a-truffare-clienti-di-poste-italiane/",
+    category: "sicurezza",
+    type: "ente istituzionale"
+  },
   certAgidSintesiNov28Dic4: {
     id: 'certAgidSintesiNov28Dic4',
     name: "CERT-AgID — Sintesi delle campagne malevole, settimana 28 novembre – 4 dicembre 2026",

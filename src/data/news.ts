@@ -8,6 +8,7 @@ const DEC2 = '2026-12-02'
 const DEC4 = '2026-12-04'
 const DEC6 = '2026-12-06'
 const DEC10 = '2026-12-10'
+const DEC12 = '2026-12-12'
 
 const src = (title: string, organization: string, url: string, usedFor = 'Allerta e sicurezza 2026', checkedAt = D): Source => ({
     title,
@@ -19,6 +20,69 @@ const src = (title: string, organization: string, url: string, usedFor = 'Allert
 })
 
 export const CIVIC_NEWS: NewsItem[] = [
+    {
+        slug: 'falsa-pec-bancoposta-bonifico-in-attesa-di-conferma-phishing-dicembre-2026',
+        title: 'Falsa PEC BancoPosta «bonifico in attesa di conferma»: come riconoscere la truffa che ruba l’accesso a Poste',
+        date: '2026-12-09',
+        summary: 'Il CERT-AgID segnala una campagna di phishing via PEC che imita BancoPosta: annuncia un bonifico da confermare o annullare e porta a una falsa pagina di accesso di Poste Italiane. I messaggi partono da caselle PEC compromesse, una riconducibile a una Pubblica Amministrazione. Ricevere una PEC non basta a garantire che il contenuto sia vero.',
+        body: [
+            'Il 9 dicembre 2026 il CERT-AgID ha segnalato una nuova ondata di una campagna attiva almeno dal 30 novembre. Il messaggio arriva via PEC con oggetto «[ BancoPosta ] Operazione ricevuta: bonifico in attesa di conferma» e parla di un bonifico disposto dall’app BancoPosta, con data e ora dell’operazione.',
+            'Con la scusa di verificare o annullare il bonifico, un pulsante porta, attraverso un indirizzo abbreviato, a una pagina che copia l’accesso di Poste Italiane. Nome utente e password inseriti lì finiscono ai truffatori.',
+            'L’inganno funziona perché la PEC viene percepita come sicura. In questo caso le caselle usate sono state compromesse: la PEC certifica l’invio e la consegna, non l’onestà di chi scrive. Il CERT-AgID raccomanda di controllare che il mittente sia davvero riconducibile all’organizzazione citata e di non accedere ai servizi dai link nel messaggio.',
+            'Nella stessa settimana sono state registrate altre 5 campagne di phishing via PEC, a nome di PayPal, Klarna e ING.',
+        ],
+        whatChanged: [
+            'Nuova ondata, rilevata il 9 dicembre 2026, di una campagna attiva almeno dal 30 novembre',
+            'Messaggi inviati da caselle PEC compromesse, tra cui una riconducibile a una Pubblica Amministrazione',
+            'Altre 5 campagne di phishing via PEC nella settimana 5 – 11 dicembre, a nome di PayPal, Klarna e ING',
+        ],
+        whoIsAffected: 'Chi ha una casella PEC, in particolare professionisti, imprese e associazioni con un conto BancoPosta.',
+        whatToDo: [
+            'Non premere il pulsante: apri l’app o il sito di Poste digitando tu l’indirizzo e controlla lì i movimenti',
+            'Guarda l’indirizzo completo del mittente: una PEC di un altro ente non può parlare a nome di Poste Italiane',
+            'Se hai inserito le credenziali, cambia subito la password dal sito ufficiale e contatta Poste Italiane dai canali ufficiali',
+            'Segnala l’accaduto alla Polizia Postale su commissariatodips.it',
+        ],
+        sourceIds: ['certAgidPecBancoPosta2026', 'certAgidSintesiDic511', 'commissariatoPs'],
+        sources: [
+            src('CERT-AgID — Campagna di phishing via PEC a tema BancoPosta', 'AgID', 'https://cert-agid.gov.it/news/campagna-di-phishing-via-pec-a-tema-bancoposta-mirata-a-truffare-clienti-di-poste-italiane/', 'Oggetto del messaggio, funzionamento e raccomandazioni', DEC12),
+            src('CERT-AgID — Sintesi delle campagne malevole, settimana 5 – 11 dicembre', 'AgID', 'https://cert-agid.gov.it/news/sintesi-riepilogativa-delle-campagne-malevole-nella-settimana-del-5-11-dicembre/', 'Altre campagne via PEC', DEC12),
+        ],
+        relatedGuides: ['/moduli/modulo-03-truffe-phishing', '/moduli/modulo-14-soldi-banche-truffe', '/sos'],
+        relatedTemplates: [],
+        lastReviewedAt: DEC12,
+    },
+    {
+        slug: 'falsi-premi-calendari-avvento-coop-conad-sanzioni-tributarie-zip-dicembre-2026',
+        title: 'Falsi calendari dell’Avvento e premi Coop e Conad, finte sanzioni fiscali in ZIP: le truffe della settimana',
+        date: '2026-12-11',
+        summary: 'Tra il 5 e l’11 dicembre il CERT-AgID ha contato 164 campagne malevole in Italia. Sotto Natale girano 16 campagne su premi, kit omaggio e calendari dell’Avvento a nome di marchi noti, 17 su multe da pagare e finti avvisi di sanzioni tributarie con allegati ZIP che installano un virus.',
+        body: [
+            'Nella sintesi pubblicata l’11 dicembre 2026 il CERT-AgID riporta 164 campagne malevole, 120 con obiettivi italiani. Erano 131 la settimana precedente.',
+            'Il tema natalizio è quello dei premi: 16 campagne di phishing promettono vincite, kit omaggio o calendari dell’Avvento abusando dei marchi Coop, MioDottore, CONAD, Sephora, Unisalute, Marionnaud, Leroy Merlin e Vodafone.',
+            'Restano frequenti le false multe: 17 campagne, di cui 16 a nome di pagoPA (2 via SMS) e una di Nexi. Tra le campagne a tema bancario i più colpiti sono i clienti di Nexi e Intesa Sanpaolo. Segnalato anche un SMS a nome della Tessera Sanitaria in scadenza.',
+            'Più pericolose le email che simulano avvisi di irrogazione di sanzioni tributarie e ordinanze fiscali: l’allegato ZIP contiene ValleyRAT, un programma malevolo. Altre email, con finte citazioni in giudizio, riunioni Teams o variazioni di stipendio, installano ScreenConnect, uno strumento legittimo di assistenza remota usato per prendere il controllo del computer.',
+        ],
+        whatChanged: [
+            '164 campagne malevole in una settimana, contro le 131 della precedente',
+            '16 campagne su falsi premi e calendari dell’Avvento, 17 su false multe',
+            'Finte sanzioni tributarie con allegato ZIP che diffondono il malware ValleyRAT',
+        ],
+        whoIsAffected: 'Chi riceve email o SMS su premi, multe, sanzioni fiscali o documenti di lavoro; in particolare chi gestisce la posta di studi e piccole imprese.',
+        whatToDo: [
+            'Non inserire i dati della carta per «ritirare» un premio: controlla l’iniziativa sul sito ufficiale del marchio',
+            'Non aprire allegati ZIP, EXE, MSI o BAT di presunte sanzioni: verifica entrando direttamente nella tua area riservata dell’Agenzia delle Entrate',
+            'Se hai aperto l’allegato, scollega il computer da internet, non accedere alla banca da lì e chiedi aiuto a un tecnico',
+            'Se hai dato i dati della carta, bloccala subito dai canali ufficiali della banca',
+        ],
+        sourceIds: ['certAgidSintesiDic511', 'commissariatoPs'],
+        sources: [
+            src('CERT-AgID — Sintesi delle campagne malevole, settimana 5 – 11 dicembre', 'AgID', 'https://cert-agid.gov.it/news/sintesi-riepilogativa-delle-campagne-malevole-nella-settimana-del-5-11-dicembre/', 'Numeri, temi e marchi coinvolti', DEC12),
+        ],
+        relatedGuides: ['/moduli/modulo-03-truffe-phishing', '/confronti/truffe-come-riconoscerle', '/sos'],
+        relatedTemplates: [],
+        lastReviewedAt: DEC12,
+    },
     {
         slug: 'carta-dedicata-a-te-primo-acquisto-16-dicembre-adi-assegno-unico-date-2026',
         title: 'Carta «Dedicata a te»: primo acquisto entro il 16 dicembre o si perde il contributo. Le date di ADI e Assegno unico',

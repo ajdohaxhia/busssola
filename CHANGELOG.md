@@ -1,5 +1,16 @@
 # Changelog
 
+## [Aggiornamento routine 12 Dicembre 2026 + solo film completo] - 2026-12-12
+### Added
+- Novità: falsa PEC BancoPosta «bonifico in attesa di conferma» (CERT-AgID, 9 dicembre).
+- Novità: falsi premi e calendari dell'Avvento, finte sanzioni tributarie in ZIP (sintesi CERT-AgID 5 – 11 dicembre).
+- Fonti `certAgidSintesiDic511` e `certAgidPecBancoPosta2026`.
+
+### Changed
+- Home: nuova locandina «Film completo» al posto di quella del trailer; rimosso ogni link al trailer, resta solo il film (`zzhBDNrwxpM`). `FilmTrailer` rinominato `FilmPlayer`.
+- Card «Dicembre in una bussola»: tolte le scadenze passate, aggiunte Carta «Dedicata a te» e Assegno unico.
+- Data redazionale portata al 12 dicembre 2026.
+
 ## [Aggiornamento routine 10 Dicembre 2026 + cortometraggio completo] - 2026-12-10
 ### Added
 - Novità: Carta «Dedicata a te» (primo acquisto entro il 16 dicembre), date ADI e Assegno unico di dicembre (INPS, 3 dicembre 2026).

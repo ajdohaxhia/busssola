@@ -12,9 +12,9 @@ import { CIVIC_TEMPLATES } from '@/data/templates'
 import { LEARNING_PATHS } from '@/data/paths'
 import { getModuleById } from '@/data/modules/index'
 import { SecurityAlertBanner } from '@/components/ui/SecurityAlertBanner'
-import { FilmTrailer } from '@/components/home/FilmTrailer'
+import { FilmPlayer } from '@/components/home/FilmPlayer'
 import { JsonLd } from '@/components/seo/JsonLd'
-import { filmTrailerStructuredData } from '@/data/film'
+import { filmStructuredData } from '@/data/film'
 import { CREATOR_URL, SITE_URL } from '@/lib/seo-core'
 
 function hrefIfModule(ids: string[], fallback: string) {
@@ -187,9 +187,9 @@ export default function Home() {
                 </p>
             </section>
 
-            {/* Trailer IL POSTO VUOTO: facciata click-to-load, nessuna richiesta a YouTube prima del play */}
-            <JsonLd data={filmTrailerStructuredData(SITE_URL, `${CREATOR_URL}#person`)} />
-            <FilmTrailer />
+            {/* Film completo IL POSTO VUOTO: facciata click-to-load, nessuna richiesta a YouTube prima del play */}
+            <JsonLd data={filmStructuredData(SITE_URL, `${CREATOR_URL}#person`)} />
+            <FilmPlayer />
 
             {/* FESTIVE-START: card stagionale di dicembre — rimuovere dopo il 7 gennaio (vedi docs/handoff-decorazioni-natalizie.md) */}
             <section
@@ -207,10 +207,10 @@ export default function Home() {
                         Dicembre in una bussola: pagamenti e scadenze prima delle feste
                     </h2>
                     <ul className="grid gap-2 text-sm text-secondary sm:grid-cols-2">
-                        <li><strong className="text-foreground">1 dic</strong> · Pensioni con tredicesima e importo aggiuntivo</li>
-                        <li><strong className="text-foreground">7 dic</strong> · Ultimo giorno di tolleranza rate Rottamazione-quater</li>
                         <li><strong className="text-foreground">15 dic</strong> · Domande Rottamazione enti locali e prima tranche ADI</li>
                         <li><strong className="text-foreground">16 dic</strong> · Saldo IMU 2026</li>
+                        <li><strong className="text-foreground">16 dic</strong> · Primo acquisto con la Carta «Dedicata a te»</li>
+                        <li><strong className="text-foreground">16-17 dic</strong> · Assegno unico, domande senza variazioni</li>
                         <li><strong className="text-foreground">23 dic</strong> · Ricarica ADI anticipata per Natale</li>
                         <li><strong className="text-foreground">28 dic</strong> · Acconto IVA (il 27 è domenica)</li>
                     </ul>

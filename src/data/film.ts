@@ -1,13 +1,13 @@
 /**
  * IL POSTO VUOTO — cortometraggio di Adelajdo Haxhiaj, creatore di Busssola.
- * Dati presi dalla pagina YouTube del trailer (titolo, data di caricamento, durata).
+ * Dati presi dalla pagina YouTube del film (titolo, data di caricamento, durata).
  * Non aggiungere trama, cast o dettagli non pubblicati lì o su adelajdo.com/il-posto-vuoto.
  */
 export const IL_POSTO_VUOTO = {
     title: 'IL POSTO VUOTO',
     releaseDate: '2026-12-10',
     releaseLabel: 'uscito il 10 dicembre 2026 e visibile gratis',
-    /** Durata del cortometraggio (non del trailer). */
+    /** Durata del cortometraggio. */
     runtime: 'PT12M28S',
     runtimeLabel: '12 minuti e 28 secondi',
     runtimeShort: '12 min 28 s',
@@ -16,21 +16,11 @@ export const IL_POSTO_VUOTO = {
     summary:
         'Un cortometraggio sul femminicidio e sulla violenza contro le donne. Sono le 18:32: Nina esce di casa e promette di tornare per cena.',
     poster: {
-        src: '/film/il-posto-vuoto-poster.webp',
-        small: '/film/il-posto-vuoto-poster-640.webp',
+        src: '/film/il-posto-vuoto-film.webp',
+        small: '/film/il-posto-vuoto-film-640.webp',
         width: 1280,
         height: 720,
-        alt: 'Locandina di IL POSTO VUOTO: una ragazza di notte in strada sotto un lampione, con la scritta 19:38, dal 10 dicembre',
-    },
-    trailer: {
-        youtubeId: 'xHB74G65ZaQ',
-        name: 'IL POSTO VUOTO | Trailer 2 | Dal 10 dicembre',
-        watchUrl: 'https://www.youtube.com/watch?v=xHB74G65ZaQ',
-        embedUrl: 'https://www.youtube.com/embed/xHB74G65ZaQ',
-        playerUrl: 'https://www.youtube-nocookie.com/embed/xHB74G65ZaQ',
-        uploadDate: '2026-12-03T10:38:39-08:00',
-        duration: 'PT1M9S',
-        durationLabel: '1:09',
+        alt: 'Locandina di IL POSTO VUOTO: una ragazza di notte in strada sotto un lampione, con le scritte 19:38 e film completo',
     },
     /** Il cortometraggio completo su YouTube (uscito con la premiere del 10 dicembre 2026). */
     video: {
@@ -49,7 +39,7 @@ export const IL_POSTO_VUOTO = {
 } as const
 
 /** Dati strutturati schema.org VideoObject per il cortometraggio completo (home page). */
-export function filmTrailerStructuredData(siteUrl: string, creatorId: string) {
+export function filmStructuredData(siteUrl: string, creatorId: string) {
     const f = IL_POSTO_VUOTO
     return {
         '@context': 'https://schema.org',
@@ -83,7 +73,6 @@ export function filmTrailerStructuredData(siteUrl: string, creatorId: string) {
             musicBy: { '@id': creatorId },
             isAccessibleForFree: true,
             potentialAction: { '@type': 'WatchAction', target: f.video.watchUrl },
-            trailer: { '@type': 'VideoObject', name: f.trailer.name, url: f.trailer.watchUrl, embedUrl: f.trailer.embedUrl, uploadDate: f.trailer.uploadDate, duration: f.trailer.duration, thumbnailUrl: `https://i.ytimg.com/vi/${f.trailer.youtubeId}/maxresdefault.jpg` },
         },
     }
 }
