@@ -827,3 +827,13 @@ Tutti gli URL esterni presenti in `src/data/deadlines.ts` (21 URL) sono stati ve
 3. **`cyberbullismo-24-ore` — Gravità Bassa (non bloccante)**: le `sources` (`miur.gov.it/` e `gazzettaufficiale.it/.../17G00085/sg`) rispondono **HTTP 200**; il legacy `officialLinks[0]` (`miur.gov.it/bullismo-e-cyberbullismo`) è 404 e non viene reso.
 - *Le 5 lezioni pubblicate sono tradotte*. Fonti verificate **HTTP 200**: `miur.gov.it`, `gazzettaufficiale.it`, `garanteprivacy.it/temi/cyberbullismo`, `generazioniconnesse.it`, `pegi.info/it`, `garanteprivacy.it/home/docweb/-/docweb-display/docweb/9886364`, `commissariatodips.it` (home e `/segnalazioni/index.html`), `1522.eu` (home e mappa centri), `114.it`, `pariopportunita.gov.it`.
 - *Nota non bloccante (Bassa)*: `sharenting-rischi` del modulo 16 e `sharenting-risks` del modulo 08b hanno ora tagli diversi (la prima è una panoramica sintetica, la seconda è un approfondimento sul fenomeno), ma condividono alcune regole di base perché derivano dalla stessa fonte Garante Privacy.
+
+### 19. `modulo-32-famiglia-avanzata` (6/6 lezioni pubblicate)
+
+- Tutte le fonti ufficiali rispondono **HTTP 200** (verificate il 13 dicembre 2026):
+  - `inps.it` — scheda congedo parentale (50583), scheda congedo di paternità obbligatorio, news Assegno unico 2026, scheda AUU (55984), circolare n. 106 del 16 ottobre 2026;
+  - `salute.gov.it` — tema DAT, FAQ DAT e banca dati nazionale DAT (3 URL);
+  - `giustizia.it` — patrocinio a spese dello Stato nei giudizi civili e amministrativi.
+- *Nota (Bassa)*: le vecchie URL INPS `dettaglio-approfondimento...` restano 404, mentre le URL `dettaglio-scheda...` usate da questo modulo sono attive. Se in futuro una scheda INPS cambia indirizzo, va verificata di nuovo prima di ogni revisione.
+- *Nota non bloccante (Bassa)*: la lezione italiana `nuovo-bonus-mamme-2026` ha l'anno nello slug; lo slug EN corrispondente è `new-working-mothers-bonus`, senza anno, come richiede la regola sugli URL permanenti.
+- *Nota non bloccante (Bassa)*: il generatore del sito aggiunge i primi tre `steps` alla `checklist` quando la checklist ha meno di tre voci. Le traduzioni EN replicano questa forma (checklist di 5 voci in `congedo-paternita-obbligatorio` e in `assegno-unico-e-congedi`) per mantenere la parità dei testi.

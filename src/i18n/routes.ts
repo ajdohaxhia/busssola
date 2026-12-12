@@ -190,7 +190,7 @@ export const MODULE_EN_SLUGS: Record<string, { slug: string; publishedEn: boolea
     'modulo-29-partita-iva-forfettario': { slug: 'self-employment-and-vat', publishedEn: true },
     'modulo-30-catasto-imu-successioni': { slug: 'property-cadastre-imu-and-inheritance', publishedEn: true },
     'modulo-31-disabilita-legge-104': { slug: 'disability-and-law-104', publishedEn: false },
-    'modulo-32-famiglia-avanzata': { slug: 'family-leave-living-wills-and-separation', publishedEn: false },
+    'modulo-32-famiglia-avanzata': { slug: 'family-leave-living-wills-and-separation', publishedEn: true },
     'modulo-33-concorsi-pa': { slug: 'public-sector-competitions', publishedEn: false },
     'modulo-34-aire-esteri': { slug: 'aire-and-italians-abroad', publishedEn: false },
     'modulo-35-giustizia-cittadino': { slug: 'civil-justice-for-citizens', publishedEn: false },
@@ -1179,6 +1179,37 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
     'modulo-16-famiglia-minori/segnalare-contenuti-dannosi': {
         itPath: '/moduli/modulo-16-famiglia-minori/segnalare-contenuti-dannosi-numeri-utili/',
         enPath: '/en/guides/family-and-minors/reporting-harmful-content/',
+        publishedEn: true,
+    },
+    // --- FASE 4: Modulo 32 (Famiglia avanzata) ---
+    'modulo-32-famiglia-avanzata/congedo-parentale-inps': {
+        itPath: '/moduli/modulo-32-famiglia-avanzata/come-chiedere-congedo-parentale-inps/',
+        enPath: '/en/guides/family-leave-living-wills-and-separation/parental-leave-inps/',
+        publishedEn: true,
+    },
+    'modulo-32-famiglia-avanzata/congedo-paternita-obbligatorio': {
+        itPath: '/moduli/modulo-32-famiglia-avanzata/congedo-di-paternita-obbligatorio-inps/',
+        enPath: '/en/guides/family-leave-living-wills-and-separation/mandatory-paternity-leave/',
+        publishedEn: true,
+    },
+    'modulo-32-famiglia-avanzata/dat-testamento-biologico': {
+        itPath: '/moduli/modulo-32-famiglia-avanzata/disposizioni-anticipate-di-trattamento-dat/',
+        enPath: '/en/guides/family-leave-living-wills-and-separation/advance-healthcare-directives/',
+        publishedEn: true,
+    },
+    'modulo-32-famiglia-avanzata/separazione-consensuale-orientamento': {
+        itPath: '/moduli/modulo-32-famiglia-avanzata/separazione-consensuale-orientamento-giustizia/',
+        enPath: '/en/guides/family-leave-living-wills-and-separation/consensual-separation-basics/',
+        publishedEn: true,
+    },
+    'modulo-32-famiglia-avanzata/assegno-unico-e-congedi': {
+        itPath: '/moduli/modulo-32-famiglia-avanzata/assegno-unico-e-congedi-non-confonderli/',
+        enPath: '/en/guides/family-leave-living-wills-and-separation/child-allowance-vs-leave/',
+        publishedEn: true,
+    },
+    'modulo-32-famiglia-avanzata/nuovo-bonus-mamme-2026': {
+        itPath: '/moduli/modulo-32-famiglia-avanzata/nuovo-bonus-mamme-2026-requisiti-domanda-inps/',
+        enPath: '/en/guides/family-leave-living-wills-and-separation/new-working-mothers-bonus/',
         publishedEn: true,
     },
     // --- FASE 4: Moduli trattenuti integralmente (Blocco 4A) ---
