@@ -151,7 +151,7 @@ export const EN_TRUST_PAGES = {
         disclaimers: [
             {
                 label: 'Health & Psychology',
-                text: 'Purely educational and informational content. It does not constitute a medical diagnosis or psychotherapeutic treatment. In the event of acute psychological distress or emergencies, contact 112, Telefono Amico (02 2327 2327) or the national freephone helpline 199 284 284.',
+                text: 'Purely educational and informational content. It does not constitute a medical diagnosis or psychotherapeutic treatment. In the event of acute psychological distress or emergencies, contact 112, Telefono Amico (02 2327 2327) or the national helpline 199 284 284.',
             },
             {
                 label: 'Personal Finance',
@@ -243,20 +243,20 @@ export const EN_TRUST_PAGES = {
         badge: 'Search',
         title: 'Search Busssola in English',
         description:
-            'Search across published English pages locally in your browser. Further guides, templates and tools are added progressively as translations are completed.',
+            'Search across published English guides, document kits and emergency pages locally in your browser (matching both English terms and Italian official names). Further guides are added progressively.',
         breadcrumbLabel: 'Search',
-        exploreTitle: 'Or explore available sections (and the Italian archive)',
+        exploreTitle: 'Or explore available English guides (and the Italian archive)',
         exploreDescription:
-            'The English edition currently includes the homepage, SOS Centre, search and core information pages. Guides, templates and calculators marked (IT) link to the Italian pages.',
+            'English guides currently include Documents & Identity (/en/guides/), the SPID Application Kit, SOS emergency protocols, search and core information pages. Items marked (IT) link to the Italian pages.',
         exploreLinks: [
-            { routeKey: 'sos' as const, label: 'SOS Centre (112, 1522 & urgent protocols)' },
+            { routeKey: 'guides' as const, label: 'English Guides Catalogue' },
+            { routeKey: 'sos' as const, label: 'SOS Centre (112, 1522 & digital emergencies)' },
             { routeKey: 'about' as const, label: 'About Busssola' },
             { routeKey: 'editorialMethod' as const, label: 'Editorial Method' },
             { routeKey: 'privacy' as const, label: 'Privacy Policy' },
             { routeKey: 'terms' as const, label: 'Terms of Use' },
             { routeKey: 'accessibility' as const, label: 'Accessibility Statement' },
             { routeKey: 'contact' as const, label: 'Contact us' },
-            { routeKey: 'guides' as const, label: 'All Guides Catalogue' },
             { routeKey: 'tools' as const, label: 'Calculators & Tools' },
         ],
     },
