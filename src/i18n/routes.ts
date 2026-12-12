@@ -172,7 +172,7 @@ export const MODULE_EN_SLUGS: Record<string, { slug: string; publishedEn: boolea
     'modulo-11-documenti-identita-avanzata': { slug: 'identity-documents-advanced', publishedEn: true },
     'modulo-12-lavoro-diritti': { slug: 'workers-rights', publishedEn: true },
     'modulo-13-casa-residenza': { slug: 'housing-and-residence', publishedEn: true },
-    'modulo-14-soldi-banche-truffe': { slug: 'money-banking-and-scams', publishedEn: false },
+    'modulo-14-soldi-banche-truffe': { slug: 'money-banking-and-scams', publishedEn: true },
     'modulo-15-sicurezza-avanzata': { slug: 'advanced-digital-security', publishedEn: false },
     'modulo-16-famiglia-minori': { slug: 'family-and-minors', publishedEn: false },
     'modulo-17-immigrazione': { slug: 'immigration-and-permits', publishedEn: true },
@@ -713,6 +713,51 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
     'phishing-bancario/phishing-bancario-riconoscere': {
         itPath: '/moduli/phishing-bancario/riconoscere-phishing-bancario/',
         enPath: '/en/guides/bank-phishing-defence/recognise-bank-phishing/',
+        publishedEn: true,
+    },
+    'modulo-14-soldi-banche-truffe/bloccare-carta-clonata': {
+        itPath: '/moduli/modulo-14-soldi-banche-truffe/come-bloccare-una-carta-clonata/',
+        enPath: '/en/guides/money-banking-and-scams/block-a-cloned-card/',
+        publishedEn: false,
+    },
+    'modulo-14-soldi-banche-truffe/disconoscere-operazione-bancaria': {
+        itPath: '/moduli/modulo-14-soldi-banche-truffe/come-disconoscere-operazione-bancaria-rimborso/',
+        enPath: '/en/guides/money-banking-and-scams/dispute-an-unauthorised-bank-transaction/',
+        publishedEn: false,
+    },
+    'modulo-14-soldi-banche-truffe/reagire-bonifico-truffa': {
+        itPath: '/moduli/modulo-14-soldi-banche-truffe/reagire-bonifico-truffa-primi-10-minuti/',
+        enPath: '/en/guides/money-banking-and-scams/react-to-a-scam-bank-transfer/',
+        publishedEn: true,
+    },
+    'modulo-14-soldi-banche-truffe/capire-chiamata-banca-falsa': {
+        itPath: '/moduli/modulo-14-soldi-banche-truffe/come-capire-se-una-chiamata-della-banca-e-falsa/',
+        enPath: '/en/guides/money-banking-and-scams/spot-a-fake-bank-call/',
+        publishedEn: true,
+    },
+    'modulo-14-soldi-banche-truffe/contestare-pagamento-paypal': {
+        itPath: '/moduli/modulo-14-soldi-banche-truffe/come-contestare-un-pagamento-paypal/',
+        enPath: '/en/guides/money-banking-and-scams/dispute-a-paypal-payment/',
+        publishedEn: true,
+    },
+    'modulo-14-soldi-banche-truffe/reagire-truffa-marketplace': {
+        itPath: '/moduli/modulo-14-soldi-banche-truffe/come-reagire-a-truffa-marketplace-vinted-ebay-subito/',
+        enPath: '/en/guides/money-banking-and-scams/react-to-a-marketplace-scam/',
+        publishedEn: true,
+    },
+    'modulo-14-soldi-banche-truffe/riconoscere-finto-corriere': {
+        itPath: '/moduli/modulo-14-soldi-banche-truffe/come-riconoscere-finto-corriere-smishing/',
+        enPath: '/en/guides/money-banking-and-scams/spot-a-fake-courier-message/',
+        publishedEn: true,
+    },
+    'modulo-14-soldi-banche-truffe/salvare-prove-truffa-online': {
+        itPath: '/moduli/modulo-14-soldi-banche-truffe/come-salvare-prove-di-una-truffa-online/',
+        enPath: '/en/guides/money-banking-and-scams/preserve-evidence-of-an-online-scam/',
+        publishedEn: false,
+    },
+    'modulo-14-soldi-banche-truffe/truffa-trading-online': {
+        itPath: '/moduli/modulo-14-soldi-banche-truffe/truffa-trading-online-investimenti-falsi/',
+        enPath: '/en/guides/money-banking-and-scams/online-trading-and-investment-scams/',
         publishedEn: true,
     },
 }
