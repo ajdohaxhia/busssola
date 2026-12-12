@@ -168,7 +168,7 @@ export const MODULE_EN_SLUGS: Record<string, { slug: string; publishedEn: boolea
     'modulo-08-scuola-famiglia': { slug: 'school-and-digital-family', publishedEn: false },
     'modulo-08b-scuola-famiglia': { slug: 'school-and-family-deep-dive', publishedEn: false },
     'modulo-09-documenti-identita': { slug: 'identity-documents', publishedEn: true },
-    'modulo-10-lavoro-disoccupazione': { slug: 'work-and-unemployment', publishedEn: false },
+    'modulo-10-lavoro-disoccupazione': { slug: 'work-and-unemployment', publishedEn: true },
     'modulo-11-documenti-identita-avanzata': { slug: 'identity-documents-advanced', publishedEn: true },
     'modulo-12-lavoro-diritti': { slug: 'workers-rights', publishedEn: false },
     'modulo-13-casa-residenza': { slug: 'housing-and-residence', publishedEn: true },
@@ -538,6 +538,86 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
     'modulo-20-sanita-territoriale/vaccinazione-autunno-fse': {
         itPath: '/moduli/modulo-20-sanita-territoriale/vaccinazione-autunno-fse-prenotazione/',
         enPath: '/en/guides/healthcare-and-ssn/autumn-flu-covid-vaccination/',
+        publishedEn: true,
+    },
+    'modulo-10-lavoro-disoccupazione/naspi-domanda': {
+        itPath: '/moduli/modulo-10-lavoro-disoccupazione/come-fare-domanda-naspi/',
+        enPath: '/en/guides/work-and-unemployment/how-to-apply-for-naspi/',
+        publishedEn: false,
+    },
+    'modulo-10-lavoro-disoccupazione/naspi-stato-controllo': {
+        itPath: '/moduli/modulo-10-lavoro-disoccupazione/come-controllare-stato-naspi/',
+        enPath: '/en/guides/work-and-unemployment/check-naspi-application-status/',
+        publishedEn: true,
+    },
+    'modulo-10-lavoro-disoccupazione/naspi-com-variazioni': {
+        itPath: '/moduli/modulo-10-lavoro-disoccupazione/come-comunicare-variazioni-naspi/',
+        enPath: '/en/guides/work-and-unemployment/report-changes-naspi-com/',
+        publishedEn: true,
+    },
+    'modulo-10-lavoro-disoccupazione/dimissioni-telematiche-guida': {
+        itPath: '/moduli/modulo-10-lavoro-disoccupazione/come-fare-dimissioni-telematiche/',
+        enPath: '/en/guides/work-and-unemployment/submit-online-resignation/',
+        publishedEn: true,
+    },
+    'modulo-10-lavoro-disoccupazione/cpi-iscrizione-guida': {
+        itPath: '/moduli/modulo-10-lavoro-disoccupazione/come-iscriversi-centro-impiego/',
+        enPath: '/en/guides/work-and-unemployment/registering-at-the-job-centre/',
+        publishedEn: false,
+    },
+    'modulo-10-lavoro-disoccupazione/did-procedura-online': {
+        itPath: '/moduli/modulo-10-lavoro-disoccupazione/come-fare-did-online/',
+        enPath: '/en/guides/work-and-unemployment/online-availability-declaration-did/',
+        publishedEn: false,
+    },
+    'modulo-10-lavoro-disoccupazione/patto-servizio-personalizzato': {
+        itPath: '/moduli/modulo-10-lavoro-disoccupazione/patto-di-servizio-personalizzato-psp/',
+        enPath: '/en/guides/work-and-unemployment/personalised-service-pact/',
+        publishedEn: true,
+    },
+    'modulo-10-lavoro-disoccupazione/busta-paga-lettura': {
+        itPath: '/moduli/modulo-10-lavoro-disoccupazione/come-leggere-la-busta-paga/',
+        enPath: '/en/guides/work-and-unemployment/how-to-read-an-italian-payslip/',
+        publishedEn: true,
+    },
+    'modulo-10-lavoro-disoccupazione/tfr-orientamento': {
+        itPath: '/moduli/modulo-10-lavoro-disoccupazione/tfr-trattamento-fine-rapporto-come-funziona/',
+        enPath: '/en/guides/work-and-unemployment/severance-pay-tfr-basics/',
+        publishedEn: false,
+    },
+    'modulo-10-lavoro-disoccupazione/contratti-lavoro-tipologie': {
+        itPath: '/moduli/modulo-10-lavoro-disoccupazione/differenza-contratto-determinato-indeterminato/',
+        enPath: '/en/guides/work-and-unemployment/fixed-term-vs-permanent-contracts/',
+        publishedEn: true,
+    },
+    'modulo-10-lavoro-disoccupazione/malattia-certificato-telematico': {
+        itPath: '/moduli/modulo-10-lavoro-disoccupazione/malattia-lavoro-certificato-medico-inps/',
+        enPath: '/en/guides/work-and-unemployment/sick-leave-and-electronic-certificate/',
+        publishedEn: false,
+    },
+    'modulo-10-lavoro-disoccupazione/maternita-paternita-base': {
+        itPath: '/moduli/modulo-10-lavoro-disoccupazione/congedo-maternita-paternita-guida-base/',
+        enPath: '/en/guides/work-and-unemployment/maternity-and-paternity-leave-basics/',
+        publishedEn: true,
+    },
+    'modulo-10-lavoro-disoccupazione/lavoro-nero-tutele': {
+        itPath: '/moduli/modulo-10-lavoro-disoccupazione/lavoro-nero-cosa-rischiano-aziende-tutele-lavoratori/',
+        enPath: '/en/guides/work-and-unemployment/undeclared-work-rights-and-risks/',
+        publishedEn: true,
+    },
+    'modulo-10-lavoro-disoccupazione/ccnl-contratto-ricerca': {
+        itPath: '/moduli/modulo-10-lavoro-disoccupazione/come-trovare-ccnl-nel-contratto-di-lavoro/',
+        enPath: '/en/guides/work-and-unemployment/how-to-find-your-ccnl/',
+        publishedEn: true,
+    },
+    'modulo-10-lavoro-disoccupazione/dis-coll-domanda': {
+        itPath: '/moduli/modulo-10-lavoro-disoccupazione/come-fare-domanda-dis-coll/',
+        enPath: '/en/guides/work-and-unemployment/how-to-apply-for-dis-coll/',
+        publishedEn: false,
+    },
+    'modulo-10-lavoro-disoccupazione/somma-non-imponibile-naspi-cig': {
+        itPath: '/moduli/modulo-10-lavoro-disoccupazione/somma-non-imponibile-naspi-cig-rinuncia/',
+        enPath: '/en/guides/work-and-unemployment/tax-free-allowance-naspi-cig-opt-out/',
         publishedEn: true,
     },
 }
