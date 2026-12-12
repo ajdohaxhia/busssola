@@ -20,9 +20,12 @@ import {
     getPublishedEnModuleIds,
     getPublishedEnStaticRoutes,
     getPublishedEnTemplateSlugs,
+    LESSON_ROUTES,
 } from '../src/i18n/routes'
 import { ALL_MODULES } from '../src/data/modules/index'
 import { CIVIC_TEMPLATES } from '../src/data/templates'
+import { LIFE_HACKS } from '../src/data/life-hacks'
+import { CATEGORY_IDS } from '../src/lib/categories'
 import { EN_MODULES_MAP } from '../src/data/en/modules'
 import { EN_TEMPLATES_MAP } from '../src/data/en/templates'
 import { EN_TRUST_PAGES } from '../src/data/en/pages/trust'
@@ -225,6 +228,41 @@ const INTENTIONAL_HEADING_DIFFS: Record<string, IntentionalHeadingDiff> = {
         h2Delta: 2 - 5,
         h3Delta: 0,
         reason: 'Displays only the 2 translated comparisons (SPID vs CIE vs IT-Wallet and Scams & Phishing Matrix) rather than all 5 Italian comparisons.',
+    },
+    '/en/checklists/': {
+        h2Delta: 0,
+        h3Delta:
+            ALL_MODULES.flatMap((m) =>
+                m.lessons.filter(
+                    (l) =>
+                        l.status === 'published' &&
+                        LESSON_ROUTES[`${m.id}/${l.id}`]?.publishedEn &&
+                        EN_MODULES_MAP[m.id]?.lessons[l.id]?.checklist?.length,
+                ),
+            ).length -
+            ALL_MODULES.flatMap((m) =>
+                m.lessons.filter((l) => l.status === 'published' && l.checklist && l.checklist.length > 0),
+            ).length,
+        reason: 'Displays checklists only from guides currently translated into English rather than untranslated Italian checklists.',
+    },
+    '/en/sitemap/': {
+        h2Delta: -2,
+        h3Delta: (() => {
+            const pubModIds = new Set(getPublishedEnModuleIds())
+            const pubTplSlugs = new Set(getPublishedEnTemplateSlugs())
+            const enH3 =
+                CATEGORY_IDS.filter((id) => ALL_MODULES.some((m) => pubModIds.has(m.id) && m.category === id)).length +
+                CATEGORY_IDS.filter((id) =>
+                    CIVIC_TEMPLATES.some((t) => pubTplSlugs.has(t.slug) && t.category === id),
+                ).length
+            const itH3 =
+                CATEGORY_IDS.filter((id) => ALL_MODULES.some((m) => m.category === id)).length +
+                (ALL_MODULES.some((m) => !m.category || !CATEGORY_IDS.includes(m.category)) ? 1 : 0) +
+                CATEGORY_IDS.filter((id) => LIFE_HACKS.some((h) => h.category === id)).length +
+                CATEGORY_IDS.filter((id) => CIVIC_TEMPLATES.some((t) => t.category === id)).length
+            return enH3 - itH3
+        })(),
+        reason: 'English sitemap lists currently translated English guides, kits and hubs plus a single "More in Italian" link.',
     },
 }
 

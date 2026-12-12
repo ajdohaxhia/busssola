@@ -412,18 +412,22 @@ export function getSiteStructuredData(locale: Locale = 'it') {
 
 export const siteStructuredData = getSiteStructuredData('it')
 
-export function profilePageStructuredData() {
+export function profilePageStructuredData(locale: Locale = 'it') {
+    const isEn = locale === 'en'
+    const profileUrl = isEn ? absoluteUrl(STATIC_ROUTES.creator.en) : CREATOR_URL
     return {
         '@context': 'https://schema.org',
         '@type': 'ProfilePage',
-        '@id': `${CREATOR_URL}#profile`,
-        url: CREATOR_URL,
-        name: `${CREATOR_NAME} - creatore di ${SITE_NAME}`,
-        headline: `${CREATOR_NAME}, creatore di ${SITE_NAME}`,
-        description: `${CREATOR_NAME} è il creatore di ${SITE_NAME}, piattaforma gratuita di educazione civica digitale per ragazzi, famiglie e scuole.`,
+        '@id': `${profileUrl}#profile`,
+        url: profileUrl,
+        name: isEn ? `${CREATOR_NAME} — creator of ${SITE_NAME}` : `${CREATOR_NAME} - creatore di ${SITE_NAME}`,
+        headline: isEn ? `${CREATOR_NAME}, creator of ${SITE_NAME}` : `${CREATOR_NAME}, creatore di ${SITE_NAME}`,
+        description: isEn
+            ? `${CREATOR_NAME} is the creator of ${SITE_NAME}, a free digital civic-education platform for citizens, families and schools.`
+            : `${CREATOR_NAME} è il creatore di ${SITE_NAME}, piattaforma gratuita di educazione civica digitale per ragazzi, famiglie e scuole.`,
         dateCreated: '2025-01-01',
         dateModified: '2026-08-14',
-        inLanguage: 'it-IT',
+        inLanguage: LOCALE_CONFIG[locale].bcp47,
         isAccessibleForFree: true,
         mainEntity: creatorPerson,
         isPartOf: { '@id': `${SITE_URL}/#website` },
@@ -970,6 +974,34 @@ export function HUB_METADATA_BUILDER(key: string, locale: Locale = 'it'): SeoMet
                 path: STATIC_ROUTES.sos.en,
                 locale: 'en',
                 keywords: ['call 112 Italy', '1522 helpline English', 'digital SOS Italy', 'scam emergency', 'hijacked account Italy'],
+            },
+            checklist: {
+                title: 'Operational Checklists for Italian Procedures & Safety',
+                description: 'Step-by-step checklists from translated English guides: SPID, CIE, ANPR residence, Permesso di soggiorno, healthcare, work and scam defence.',
+                path: STATIC_ROUTES.checklists.en,
+                locale: 'en',
+                keywords: ['Italy bureaucracy checklists', 'online safety checklist', 'SPID CIE documents checklist'],
+            },
+            glossario: {
+                title: 'Civic Glossary: Italian Bureaucracy Terms in Plain English',
+                description: 'Practical dictionary for citizens and residents: SPID, CIE, ISEE, NASpI, PEC and digital security terms explained clearly with examples.',
+                path: STATIC_ROUTES.glossary.en,
+                locale: 'en',
+                keywords: ['Italian bureaucracy glossary', 'what is ISEE', 'meaning of SPID NASpI PEC', 'Italy civic terms'],
+            },
+            fonti: {
+                title: 'Archive of Verified Official Italian Sources (.gov.it)',
+                description: 'Complete transparency: directory of Italian government portals (.gov.it), agencies and official help documentation used to verify our guides.',
+                path: STATIC_ROUTES.sources.en,
+                locale: 'en',
+                keywords: ['Italian official sources .gov.it', 'public body portals Italy', 'verified Italian links'],
+            },
+            ai: {
+                title: 'Free AI Tools, ChatGPT, Gemini & Claude: Guide & Privacy',
+                description: 'Independent guide to AI tools for study and work: ChatGPT, Gemini, Claude, Copilot and local open-source models compared with practical privacy rules.',
+                path: STATIC_ROUTES.ai.en,
+                locale: 'en',
+                keywords: ['ChatGPT vs Gemini vs Claude', 'AI privacy settings', 'AI for studying and CVs', 'Ollama local models'],
             },
         }
         if (enMap[key]) return enMap[key]

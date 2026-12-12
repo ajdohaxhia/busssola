@@ -21,6 +21,7 @@ import { CIVIC_NEWS } from '../src/data/news'
 import { LEARNING_PATHS } from '../src/data/paths'
 import { SOS_CASES_EN } from '../src/data/en/sos-cases'
 import { EN_TRUST_PAGES } from '../src/data/en/pages/trust'
+import { EN_AI_PAGE, EN_CHECKLISTS_PAGE, EN_CREATOR_PAGE, EN_FAQ_PAGE, EN_GLOSSARY_PAGE, EN_SITEMAP_PAGE, EN_SOURCES_PAGE } from '../src/data/en/pages/reference'
 import { EN_COMPARISONS_HUB, EN_SCAMS_COMPARISON, EN_SPID_CIE_WALLET } from '../src/data/en/pages/comparisons'
 import { getEnglishModuleTranslation } from '../src/data/en/modules'
 import { getEnglishTemplateTranslation } from '../src/data/en/templates'
@@ -506,6 +507,62 @@ function buildEnglishSearchItems(): SearchItem[] {
             type: 'sezione',
             category: 'Project',
             keywords: 'transparency trasparenza independent funding no ads vendor lock-in open source',
+        },
+        {
+            title: EN_GLOSSARY_PAGE.title,
+            summary: truncate(EN_GLOSSARY_PAGE.description),
+            url: STATIC_ROUTES.glossary.en,
+            type: 'sezione',
+            category: 'Support',
+            keywords: 'glossary glossario spid cie isee naspi pec anpr dsu tari imu pod pdr italian bureaucracy terms',
+        },
+        {
+            title: EN_FAQ_PAGE.title,
+            summary: truncate(EN_FAQ_PAGE.description),
+            url: STATIC_ROUTES.faq.en,
+            type: 'sezione',
+            category: 'Support',
+            keywords: 'faq domande frequenti free printable busssola privacy',
+        },
+        {
+            title: EN_SOURCES_PAGE.title,
+            summary: truncate(EN_SOURCES_PAGE.description),
+            url: STATIC_ROUTES.sources.en,
+            type: 'sezione',
+            category: 'Project',
+            keywords: 'official sources fonti gov.it inps agid agenzia entrate polizia postale',
+        },
+        {
+            title: EN_CHECKLISTS_PAGE.title,
+            summary: truncate(EN_CHECKLISTS_PAGE.description),
+            url: STATIC_ROUTES.checklists.en,
+            type: 'sezione',
+            category: 'Support',
+            keywords: 'checklists operational lists copy print documents safety',
+        },
+        {
+            title: EN_AI_PAGE.title,
+            summary: truncate(EN_AI_PAGE.description),
+            url: STATIC_ROUTES.ai.en,
+            type: 'guida',
+            category: 'Digital',
+            keywords: 'ai artificial intelligence chatgpt gemini claude copilot ollama privacy prompt study cv',
+        },
+        {
+            title: EN_CREATOR_PAGE.name,
+            summary: truncate(EN_CREATOR_PAGE.intro),
+            url: STATIC_ROUTES.creator.en,
+            type: 'sezione',
+            category: 'Project',
+            keywords: 'adelajdo haxhiaj creator busssola',
+        },
+        {
+            title: EN_SITEMAP_PAGE.title,
+            summary: truncate(EN_SITEMAP_PAGE.seoDescription),
+            url: STATIC_ROUTES.sitemap.en,
+            type: 'sezione',
+            category: 'Overview',
+            keywords: 'sitemap mappa del sito index all english guides',
         },
     ]
 
