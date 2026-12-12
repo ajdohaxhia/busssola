@@ -837,3 +837,11 @@ Tutti gli URL esterni presenti in `src/data/deadlines.ts` (21 URL) sono stati ve
 - *Nota (Bassa)*: le vecchie URL INPS `dettaglio-approfondimento...` restano 404, mentre le URL `dettaglio-scheda...` usate da questo modulo sono attive. Se in futuro una scheda INPS cambia indirizzo, va verificata di nuovo prima di ogni revisione.
 - *Nota non bloccante (Bassa)*: la lezione italiana `nuovo-bonus-mamme-2026` ha l'anno nello slug; lo slug EN corrispondente è `new-working-mothers-bonus`, senza anno, come richiede la regola sugli URL permanenti.
 - *Nota non bloccante (Bassa)*: il generatore del sito aggiunge i primi tre `steps` alla `checklist` quando la checklist ha meno di tre voci. Le traduzioni EN replicano questa forma (checklist di 5 voci in `congedo-paternita-obbligatorio` e in `assegno-unico-e-congedi`) per mantenere la parità dei testi.
+
+### 20. `modulo-36-animali-affezione` (4/4 lezioni pubblicate)
+
+- Tutte le fonti ufficiali rispondono **HTTP 200** (verificate il 13 dicembre 2026): pagina I&R del Ministero della Salute, usata da tutte e 4 le lezioni.
+- **Aggiornamento rispetto al vecchio handoff**: il link `officialLinksV2` `fseSalute` (`salute.gov.it/portale/fascicoloSanitarioElettronico/homeFascicoloSanitarioElettronico.jsp`) prima risultava 404, ora risponde **HTTP 200**. La lezione `microchip-e-passaporto-animale` quindi è pubblicata.
+- Link ufficiali verificati **HTTP 200**: `saluteAnimaliIR`, `fseSalute`; `emergenza112` usa lo schema `tel:112` e non richiede una verifica HTTP.
+- *Nota non bloccante (Bassa)*: 3 lezioni su 4 hanno una checklist base di 2 voci, quindi il generatore aggiunge i primi tre `steps`. Le traduzioni EN hanno 5 voci come l'italiano.
+- Nessuna lezione trattenuta: non serve una heading delta per `/en/guides/pets-and-registration/`.

@@ -194,7 +194,7 @@ export const MODULE_EN_SLUGS: Record<string, { slug: string; publishedEn: boolea
     'modulo-33-concorsi-pa': { slug: 'public-sector-competitions', publishedEn: false },
     'modulo-34-aire-esteri': { slug: 'aire-and-italians-abroad', publishedEn: false },
     'modulo-35-giustizia-cittadino': { slug: 'civil-justice-for-citizens', publishedEn: false },
-    'modulo-36-animali-affezione': { slug: 'pets-and-registration', publishedEn: false },
+    'modulo-36-animali-affezione': { slug: 'pets-and-registration', publishedEn: true },
     'modulo-37-impresa-camerale': { slug: 'sole-traders-and-chamber-of-commerce', publishedEn: false },
     'modulo-99-kit-checklist': { slug: 'document-kits-and-checklists', publishedEn: false },
     'cambio-residenza': { slug: 'change-of-residence', publishedEn: true },
@@ -1210,6 +1210,27 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
     'modulo-32-famiglia-avanzata/nuovo-bonus-mamme-2026': {
         itPath: '/moduli/modulo-32-famiglia-avanzata/nuovo-bonus-mamme-2026-requisiti-domanda-inps/',
         enPath: '/en/guides/family-leave-living-wills-and-separation/new-working-mothers-bonus/',
+        publishedEn: true,
+    },
+    // --- FASE 4: Modulo 36 (Animali d'affezione) ---
+    'modulo-36-animali-affezione/anagrafe-animali-affezione': {
+        itPath: '/moduli/modulo-36-animali-affezione/anagrafe-animali-da-compagnia-ministero-salute/',
+        enPath: '/en/guides/pets-and-registration/pet-registry/',
+        publishedEn: true,
+    },
+    'modulo-36-animali-affezione/microchip-e-passaporto-animale': {
+        itPath: '/moduli/modulo-36-animali-affezione/microchip-e-documenti-animale-da-compagnia/',
+        enPath: '/en/guides/pets-and-registration/microchip-and-pet-documents/',
+        publishedEn: true,
+    },
+    'modulo-36-animali-affezione/smarrimento-animale-anagrafe': {
+        itPath: '/moduli/modulo-36-animali-affezione/cosa-fare-se-smarisci-un-animale-identificato/',
+        enPath: '/en/guides/pets-and-registration/lost-pet-registry/',
+        publishedEn: true,
+    },
+    'modulo-36-animali-affezione/passaggio-proprieta-animale': {
+        itPath: '/moduli/modulo-36-animali-affezione/passaggio-di-proprieta-animale-da-compagnia/',
+        enPath: '/en/guides/pets-and-registration/pet-ownership-transfer/',
         publishedEn: true,
     },
     // --- FASE 4: Moduli trattenuti integralmente (Blocco 4A) ---
