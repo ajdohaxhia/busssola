@@ -332,9 +332,9 @@ function extractFactTokens(text: string) {
     ].map((m) => m[0].replace(/\D/g, ''))
     const laws = [
         ...strippedUrls.matchAll(
-            /\b(?:art(?:icolo|\.)\s*\d+(?:\s*(?:bis|ter|quater))?|d\.?\s*lgs\.?\s*n?\.?\s*\d+(?:\/\d+)?|l\.?\s*n?\.?\s*\d+(?:\/\d+)?|d\.?\s*p\.?\s*r\.?\s*\d+(?:\/\d+)?)\b/gi,
+            /\b(?:art(?:icle|icolo|\.)\s*\d+(?:\s*(?:bis|ter|quater))?|d\.?\s*lgs\.?\s*n?\.?\s*\d+(?:\/\d+)?|l\.?\s*n?\.?\s*\d+(?:\/\d+)?|d\.?\s*p\.?\s*r\.?\s*\d+(?:\/\d+)?)\b/gi,
         ),
-    ].map((m) => m[0].replace(/\s+/g, ' ').toLowerCase())
+    ].map((m) => m[0].replace(/\s+/g, ' ').toLowerCase().replace(/\b(?:article|articolo)\b/g, 'art.'))
 
     // Estrai numeri e importi (escludendo URL, gestendo suffissi IT come "45gg")
     const numbers = [...strippedUrls.matchAll(/\b\d+(?:[.,]\d+)*(?=(?:gg|min|h)?\b)/g)].map((m) =>

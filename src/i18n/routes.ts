@@ -157,7 +157,7 @@ export const MODULE_EN_SLUGS: Record<string, { slug: string; publishedEn: boolea
     'modulo-02b-account-security': { slug: 'privacy-and-security-checkup', publishedEn: true },
     'modulo-03-truffe-phishing': { slug: 'scams-and-phishing', publishedEn: true },
     'modulo-03b-truffe-phishing': { slug: 'specific-scam-cases', publishedEn: true },
-    'modulo-04-sextortion-ricatti': { slug: 'sextortion-and-blackmail', publishedEn: false },
+    'modulo-04-sextortion-ricatti': { slug: 'sextortion-and-blackmail', publishedEn: true },
     'modulo-04b-sextortion-ricatti': { slug: 'sextortion-advanced-protocols', publishedEn: false },
     'modulo-05-grooming-minori': { slug: 'grooming-and-child-safety', publishedEn: false },
     'modulo-05b-grooming-minori': { slug: 'grooming-gaming-and-education', publishedEn: false },
@@ -1104,6 +1104,27 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
         itPath: '/moduli/modulo-02b-account-security/eredita-digitale-contatto-erede-dati/',
         enPath: '/en/guides/privacy-and-security-checkup/digital-inheritance-legacy-contact/',
         publishedEn: true,
+    },
+    // --- FASE 4: Modulo 04 (Sextortion e Ricatti Sessuali) ---
+    'modulo-04-sextortion-ricatti/sextortion-what-is': {
+        itPath: '/moduli/modulo-04-sextortion-ricatti/sextortion-riconoscere-il-ricatto/',
+        enPath: '/en/guides/sextortion-and-blackmail/sextortion-recognising-blackmail/',
+        publishedEn: false,
+    },
+    'modulo-04-sextortion-ricatti/revenge-porn-legal': {
+        itPath: '/moduli/modulo-04-sextortion-ricatti/revenge-porn-diritti-legali-rimozione/',
+        enPath: '/en/guides/sextortion-and-blackmail/revenge-porn-legal-rights/',
+        publishedEn: true,
+    },
+    'modulo-04-sextortion-ricatti/stopncii-technical': {
+        itPath: '/moduli/modulo-04-sextortion-ricatti/stopncii-bloccare-foto-intime-online/',
+        enPath: '/en/guides/sextortion-and-blackmail/stopncii-block-intimate-photos/',
+        publishedEn: true,
+    },
+    'modulo-04-sextortion-ricatti/paying-blackmail-risks': {
+        itPath: '/moduli/modulo-04-sextortion-ricatti/perche-non-pagare-mai-ricatto-sextortion/',
+        enPath: '/en/guides/sextortion-and-blackmail/why-never-pay-blackmail/',
+        publishedEn: false,
     },
 }
 export const TEMPLATE_ROUTES: Record<string, DynamicSlugMapping> = {

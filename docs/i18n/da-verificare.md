@@ -752,3 +752,8 @@ Tutti gli URL esterni presenti in `src/data/deadlines.ts` (21 URL) sono stati ve
 ### 5. `modulo-02b-account-security` (2/3 lezioni pubblicate; 1 trattenuta `publishedEn: false`)
 
 1. **`data-breach-response` (`Data Breach: Se i tuoi dati sono stati rubati`) — Gravità Media**: la fonte istituzionale italiana citata (`https://www.garanteprivacy.it/temi/data-breach`) restituisce **HTTP 404 Not Found** (`haveibeenpwned.com` risponde 200). Trattenuta in attesa di aggiornamento della pagina del Garante Privacy.
+
+### 6. `modulo-04-sextortion-ricatti` (2/4 lezioni pubblicate; 2 trattenute `publishedEn: false`)
+
+1. **`sextortion-what-is` — Gravità Media/Alta**: l'URL primario Polizia di Stato (`https://www.poliziadistato.it/articolo/116259074a38f3d640989052`) restituisce **HTTP 404 Not Found** (`garanteprivacy.it/revengeporn` è stato inoltre sostituito da `/temi/revengeporn`).
+2. **`paying-blackmail-risks` — Gravità Alta**: l'unico URL fonte presente (`https://www.commissariatodips.it/consigli/per-i-genitori/adescamento-online/sextortion/index.html`) restituisce **HTTP 404 Not Found**.
