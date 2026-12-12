@@ -1,0 +1,1065 @@
+import type { EnglishModuleTranslation } from '../types'
+
+export const EN_MODULO_13: EnglishModuleTranslation = {
+    id: 'modulo-13-casa-residenza',
+    title: 'Housing, Rentals & Municipal Residence',
+    subtitle: 'Tenancy contracts, utility transfers, TARI waste tax, ISEE, energy bonuses and housing rights',
+    description:
+        'Practical English guides to renting a home in Italy, registering leases with Agenzia delle Entrate, transferring or reactivating utilities, handling deposits, TARI waste tax, ISEE and social utility discounts.',
+    seoTitle: 'Housing & Renting in Italy: Leases, Utilities, TARI & ISEE',
+    seoDescription:
+        'Clear English guides to renting and setting up a home in Italy: checking and registering leases (4+4, 3+2), utility voltura and subentro, security deposits, TARI, ISEE and energy bonuses.',
+    mainEntity: 'Agenzia delle Entrate / ARERA / Comune',
+    topProcedures: [
+        'How to check a tenancy contract before signing',
+        'How to transfer or reactivate electricity and gas utilities',
+        'How to declare TARI waste tax after moving home',
+        'ISEE documents & automatic energy bill bonuses',
+    ],
+    relatedTemplateSlugs: ['cambio-residenza', 'contratto-affitto', 'volture-utenze'],
+    italianOnlyLessons: {
+        'riscaldamento-zone-climatiche': {
+            id: 'riscaldamento-zone-climatiche',
+            title: 'Heating rules: switch-on dates, climate zones and boiler checks',
+            summary:
+                'Currently available only in Italian while Zona D heating dates and limits (ordinary D.P.R. 74/2013 rules vs seasonal municipal ordinances such as Rome 2026/2027) and broken MASE/ENEA official links are updated.',
+            reason: 'Pending update of outdated 2022–2023 emergency Zona D dates (8 Nov–7 Apr) and 404 MASE/ENEA links.',
+        },
+    },
+    lessons: {
+        'contratto-affitto-controllo': {
+            id: 'contratto-affitto-controllo',
+            title: 'How to check a tenancy contract',
+            seoTitle: 'How to check an Italian tenancy contract before signing',
+            seoDescription:
+                'What to check in an Italian rental agreement (4+4, 3+2, transitional): maximum 3-month deposit, stamp duty, APE energy certificate and 6-month notice rules.',
+            audience: ['residents & citizens', 'students'],
+            mainEntity: 'Agenzia delle Entrate',
+            summary:
+                'The essential clauses to inspect in an Italian lease (contratto di locazione) before signing to avoid unfair terms or hidden costs.',
+            synthesis:
+                'Verify contract type (4+4 free-market, 3+2 regulated rent or transitional), rent amount, service charges and security deposit.',
+            whenToDo: 'Before signing the tenancy agreement and paying any deposit.',
+            scenario:
+                'You have found a flat to rent and the landlord has sent a draft contract. You want to avoid unfair clauses or unexpected costs.',
+            steps: [
+                'Check the contract duration and notice rules for early termination (recesso)',
+                'Check the rent amount and whether condominium charges are included',
+                'Check the security deposit amount (by law at most 3 months’ rent)',
+                'Make sure the contract explicitly provides for official registration covering both parties',
+                'Check for a handover report (verbale di consegna) recording the condition of the property',
+            ],
+            doNow: [
+                'Check the duration and early-termination notice period',
+                'Verify condominium charges and security deposit',
+                'Ask whether the contract uses cedolare secca (flat-rate rental tax option)',
+            ],
+            dontDo: [
+                'Do not accept verbal agreements for off-the-books cash payments',
+                'Do not sign if the mandatory APE (Attestato di Prestazione Energetica — energy performance certificate) is missing',
+                'Do not accept clauses shifting extraordinary structural maintenance onto the tenant',
+            ],
+            whatToPrepare: [
+                'Draft tenancy contract',
+                'Identity document and Codice Fiscale (Italian tax identification code)',
+                'Inventory list (if the property is furnished)',
+            ],
+            commonErrors: [
+                'Underestimating the notice period for tenant termination (usually 6 months)',
+                'Failing to distinguish ordinary day-to-day maintenance (tenant) from extraordinary structural work (landlord)',
+                'Forgetting to attach floor plans registered at the Land Registry',
+            ],
+            askHelpWhen: [
+                'If the landlord refuses to register the contract officially',
+                'If unjustified payments are demanded before signing',
+            ],
+            whoCanHelp: [
+                'Tenants’ unions (SUNIA, SICET, UNIAT)',
+                'Property-owners’ associations',
+                'Agenzia delle Entrate (Italian Revenue Agency)',
+            ],
+            checklist: [
+                'Contract type verified',
+                'Rent and charges clearly stated',
+                'Security deposit specified',
+                'Termination notice clauses clear',
+                'APE energy certificate attached',
+                'Handover report ready',
+            ],
+            faqs: [
+                {
+                    q: 'What is the maximum legal security deposit?',
+                    a: 'By Italian law, the security deposit (deposito cauzionale, often loosely called caparra) may not exceed three months’ net rent.',
+                },
+                {
+                    q: 'Who pays the contract registration fees?',
+                    a: 'Registration fees (registration tax and stamp duty) are split 50% between landlord (locatore) and tenant (conduttore), unless the landlord opts for cedolare secca (which exempts both stamp duty and registration tax).',
+                },
+                {
+                    q: 'Can I leave the property before the fixed expiry date?',
+                    a: 'Yes, provided you give the contractual notice (generally 6 months) and have serious documented reasons (gravi motivi), unless the contract explicitly grants free early termination.',
+                },
+            ],
+            sources: [
+                {
+                    title: 'Renting property: registration guide (in Italian)',
+                    organization: 'Agenzia delle Entrate',
+                    usedFor: 'Registration rules and contract categories',
+                },
+            ],
+            newcomersNote:
+                'An unregistered Italian residential lease is legally void. Always insist on receiving a copy of the Agenzia delle Entrate registration receipt: you will also need it to register your municipal residence (Anagrafe), open utilities cleanly, or apply for municipal housing support.',
+        },
+        'registrazione-locazione': {
+            id: 'registrazione-locazione',
+            title: 'How to register a tenancy contract',
+            seoTitle: 'How to register an Italian rental contract (RLI Web)',
+            seoDescription:
+                'Step-by-step guide to registering an Italian residential lease online via RLI Web within 30 days: cadastral details, 2% registration tax and cedolare secca option.',
+            audience: ['residents & citizens'],
+            mainEntity: 'Agenzia delle Entrate',
+            summary:
+                'The step-by-step procedure to give an Italian rental agreement full tax and legal validity with Agenzia delle Entrate.',
+            synthesis:
+                'Online (RLI Web) or in-person filing within 30 days of signing to give the lease legal and tax validity.',
+            whenToDo: 'Within 30 days of the signing date or contract start date (whichever is earlier).',
+            scenario:
+                'You have signed a lease and must ensure it is officially registered so you can claim rental tax reliefs or apply for municipal residence.',
+            steps: [
+                'Sign in to Agenzia delle Entrate (Italian Revenue Agency) using SPID or CIE',
+                'Open the RLI Web online software to complete the filing',
+                'Enter details of landlord, tenant and property (dati catastali — official Land Registry details)',
+                'Upload the signed lease copy in PDF/A or TIF format',
+                'Pay any taxes due via direct bank-account debit',
+            ],
+            doNow: [
+                'Retrieve the property’s cadastral details',
+                'Make sure your SPID or CIE login credentials are active',
+            ],
+            dontDo: [
+                'Do not leave a tenancy agreement unregistered (it is legally null and void)',
+                'Do not miscalculate ordinary registration tax (2% of annual rent, split equally)',
+            ],
+            whatToPrepare: [
+                'Signed lease contract saved as PDF',
+                'Dati catastali (Foglio, Particella, Subalterno)',
+                'IBAN for tax payment if due',
+            ],
+            commonErrors: [
+                'Forgetting to register contract extensions (proroghe) or early terminations (risoluzioni)',
+                'Failing to tick the “Cedolare Secca” option when agreed',
+                'Entering a lower rent than actually agreed',
+            ],
+            askHelpWhen: [
+                'If the landlord has not handed over the official registration receipt',
+                'If you have difficulty converting your contract into the required PDF/A or TIF format',
+            ],
+            whoCanHelp: [
+                'Agenzia delle Entrate',
+                'CAF (authorised tax assistance centres)',
+                'Tenants’ unions',
+            ],
+            checklist: [
+                'PDF/A file generated properly',
+                'Cadastral details checked',
+                'Cedolare secca choice confirmed',
+                'Online RLI submission sent',
+                'Registration receipt downloaded and saved',
+            ],
+            faqs: [
+                {
+                    q: '“How to register a tenancy contract”: when is this needed?',
+                    a: 'Within 30 days of the signing date or contract start date (whichever is earlier).',
+                },
+                {
+                    q: '“How to register a tenancy contract”: what is the most common mistake to avoid?',
+                    a: 'Forgetting to register contract extensions or early terminations.',
+                },
+                {
+                    q: '“How to register a tenancy contract”: who can I ask for help?',
+                    a: 'You can contact Agenzia delle Entrate, a CAF (tax assistance centre) or tenants’ unions, especially if the landlord fails to provide the registration receipt.',
+                },
+                {
+                    q: '“How to register a tenancy contract”: what should I have ready?',
+                    a: 'Signed contract in PDF; cadastral details (Foglio, Particella, Subalterno); IBAN for tax payment if required.',
+                },
+            ],
+            sources: [
+                {
+                    title: 'Registration of tenancy agreements (in Italian)',
+                    organization: 'Agenzia delle Entrate',
+                    usedFor: 'RLI Web registration instructions',
+                },
+            ],
+            newcomersNote:
+                'Although the landlord usually submits RLI registration, both landlord and tenant are jointly liable before Italian tax law unless cedolare secca applies. Once registered, both parties can view the registration receipt in their reserved area on agenziaentrate.gov.it.',
+        },
+        'voltura-luce-gas': {
+            id: 'voltura-luce-gas',
+            title: 'How to transfer electricity & gas utilities (voltura)',
+            seoTitle: 'Utility transfer (voltura) in Italy: electricity and gas',
+            seoDescription:
+                'How to transfer active electricity and gas contracts in Italy into your name using POD and PDR codes without disconnection or taking on prior tenant debts.',
+            audience: ['residents & citizens'],
+            mainEntity: 'ARERA (Regulatory Authority for Energy, Networks and Environment)',
+            summary:
+                'How to put active electricity and gas bills into your own name when moving into a home whose meters are still connected.',
+            synthesis:
+                'A voltura transfers an active utility contract from the outgoing occupant to the incoming occupant with no supply interruption.',
+            whenToDo: 'Immediately after moving into your new home if the meters are still supplying power and gas.',
+            scenario:
+                'You have moved in and the lights still work, but the contract is still registered under the previous tenant’s name.',
+            steps: [
+                'Obtain an older bill to read the POD (electricity) and PDR (gas) meter codes',
+                'Take up-to-date meter readings (photo recommended)',
+                'Contact the current energy supplier (or choose a new one where voltura with switch is available)',
+                'Provide your personal details and occupancy title (for example tenancy contract registration details)',
+                'Receive and sign the new utility contract',
+            ],
+            doNow: [
+                'Take a clear photograph of each meter reading',
+                'Ask the previous tenant or landlord for a recent utility bill',
+            ],
+            dontDo: [
+                'Do not agree to pay unpaid arrears left by the previous tenant (ask for a “voltura senza accollo”, i.e. without assuming prior debt)',
+                'Do not delay: if the old tenant cancels the contract, you will need a slower, costlier subentro (reactivation)',
+            ],
+            whatToPrepare: [
+                'POD and PDR meter codes',
+                'Current meter reading',
+                'Identity document and Codice Fiscale',
+                'IBAN for direct debit (domiciliazione)',
+            ],
+            commonErrors: [
+                'Confusing voltura (active meter transfer) with subentro (reactivating a shut-off meter)',
+                'Failing to record the exact handover date',
+                'Misreading or mistyping the POD or PDR codes',
+            ],
+            askHelpWhen: [
+                'If a supplier asks you to pay another occupant’s unpaid bills',
+                'If you cannot trace the outgoing account holder’s details',
+            ],
+            whoCanHelp: [
+                'ARERA (Italy’s energy regulator)',
+                'Sportello per il consumatore Energia (ARERA Consumer Helpdesk)',
+                'Consumer associations',
+            ],
+            checklist: [
+                'POD and PDR codes ready',
+                'Meter readings photographed',
+                'Outgoing tenant details (if requested)',
+                'Contract signed',
+                'First bill in your own name checked',
+            ],
+            faqs: [
+                {
+                    q: '“How to transfer electricity & gas utilities (voltura)”: when is this needed?',
+                    a: 'Immediately after moving into your new home if the meters are still active.',
+                },
+                {
+                    q: '“How to transfer electricity & gas utilities (voltura)”: what is the most common mistake to avoid?',
+                    a: 'Confusing voltura (meter still live) with subentro (meter sealed off).',
+                },
+                {
+                    q: '“How to transfer electricity & gas utilities (voltura)”: who can I ask for help?',
+                    a: 'You can contact ARERA, the Sportello per il consumatore Energia helpdesk or consumer associations, particularly if a supplier demands payment of someone else’s arrears.',
+                },
+                {
+                    q: '“How to transfer electricity & gas utilities (voltura)”: what should I have ready?',
+                    a: 'POD and PDR codes; meter reading; identity document and Codice Fiscale; IBAN for direct debit.',
+                },
+            ],
+            sources: [
+                {
+                    title: 'Guide to utility transfers — Voltura (in Italian)',
+                    organization: 'ARERA',
+                    usedFor: 'Definitions, consumer protections and charges',
+                },
+            ],
+            newcomersNote:
+                'Unless you are legally inheriting the previous occupant’s estate or business, you are not responsible for unpaid arrears left by an unrelated previous tenant: ask explicitly for a “voltura senza accollo”. Keep your move-in meter photos in case estimated bills need correction later.',
+        },
+        'subentro-utenze': {
+            id: 'subentro-utenze',
+            title: 'How to reactivate closed utilities (subentro)',
+            seoTitle: 'Utility reactivation (subentro) in Italy: electricity and gas',
+            seoDescription:
+                'How to reactivate shut-off electricity (up to 7 working days) and gas (up to 12 working days) meters in Italy using POD/PDR codes and cadastral details.',
+            audience: ['residents & citizens'],
+            mainEntity: 'ARERA',
+            summary:
+                'How to switch electricity and gas back on when moving into a flat whose previous occupant closed the utility contracts.',
+            synthesis:
+                'A subentro is required whenever the previous tenant cancelled the supply and the meter has been shut off or sealed.',
+            whenToDo: 'At least a week before moving in so essential supplies are active on arrival.',
+            scenario:
+                'You move into a flat with no power and no gas. The meters are physically installed, but supply has been shut off.',
+            steps: [
+                'Find the POD and PDR meter identification codes on the meters or older paperwork',
+                'Choose an electricity/gas supplier on the free market (mercato libero) or regulated tariff (mercato tutelato, where eligible)',
+                'Submit the subentro reactivation request with the property’s cadastral details',
+                'Wait for reactivation (usually 7 working days for electricity, 12 working days for gas)',
+                'Ensure a technician can physically access the gas meter if required to unseal it',
+            ],
+            doNow: [
+                'Locate your POD and PDR meter codes',
+                'Compare tariffs on official portals before choosing a supplier',
+            ],
+            dontDo: [
+                'Do not leave reactivation to moving day: technical lead times are not instant',
+                'Never tamper with or force utility meter seals (this is a criminal offence in Italy)',
+            ],
+            whatToPrepare: [
+                'POD / PDR codes',
+                'Identity document',
+                'Occupancy title (such as registered lease date)',
+                'Cadastral details (dati catastali)',
+            ],
+            commonErrors: [
+                'Not being at home when the gas distribution technician attends to reopen supply',
+                'Requesting reactivation without checking if the meter was locked due to an unresolved issue',
+            ],
+            askHelpWhen: [
+                'If the meter is sealed due to prior non-payment and a supplier wrongly blocks reactivation',
+                'If statutory maximum reactivation deadlines pass without supply turning on',
+            ],
+            whoCanHelp: [
+                'Sportello per il consumatore Energia',
+                'ARERA',
+                'Your chosen utility supplier',
+            ],
+            checklist: [
+                'Meter ID codes found',
+                'Reactivation order submitted to supplier',
+                'Property occupancy documents sent',
+                'Technician visit booked (if gas meter sealed)',
+                'Supply activation verified',
+            ],
+            faqs: [
+                {
+                    q: '“How to reactivate closed utilities (subentro)”: when is this needed?',
+                    a: 'At least a week before moving in so services are working when you arrive.',
+                },
+                {
+                    q: '“How to reactivate closed utilities (subentro)”: what is the most common mistake to avoid?',
+                    a: 'Missing the gas distributor technician’s appointment when meter access is required.',
+                },
+                {
+                    q: '“How to reactivate closed utilities (subentro)”: who can I ask for help?',
+                    a: 'Contact Sportello per il consumatore Energia, ARERA or your supplier, especially if a supplier tries to refuse reactivation over a former occupant’s debt.',
+                },
+                {
+                    q: '“How to reactivate closed utilities (subentro)”: what should I have ready?',
+                    a: 'POD/PDR codes; identity document; occupancy title (tenancy contract date); cadastral details.',
+                },
+            ],
+            sources: [
+                {
+                    title: 'Returning to utility supply — Subentro (in Italian)',
+                    organization: 'ARERA',
+                    usedFor: 'Statutory technical timelines and procedures',
+                },
+            ],
+            newcomersNote:
+                'Update under ARERA rules: Italy closed the ordinary regulated market (mercato tutelato) for gas in January 2024 and electricity in July 2024. Ordinary households now choose from the free market (mercato libero, compare offers cleanly on ARERA’s official ilportaleofferte.it) or transitional Gradual Protection Service (Servizio a Tutele Graduali) where eligible, while the regulated Servizio di Tutela della Vulnerabilità remains reserved for vulnerable customers (such as adults over 75, social bonus recipients or recognised disability holders).',
+        },
+        'gestione-cauzione-non-restituita': {
+            id: 'gestione-cauzione-non-restituita',
+            title: 'How to handle an unreturned security deposit',
+            seoTitle: 'Unreturned rental security deposit in Italy: what to do',
+            seoDescription:
+                'How to recover a tenancy security deposit in Italy: handover report, legal interest, 15-day formal demand (PEC or registered post) and limits on landlord deductions.',
+            audience: ['residents & citizens'],
+            mainEntity: 'Ministry of Justice',
+            summary:
+                'What to do if your landlord withholds your security deposit without justification when your lease ends.',
+            synthesis:
+                'The security deposit must be refunded with statutory legal interest, unless real, documented and quantified damages are proven.',
+            whenToDo: 'At the handover of the keys or immediately afterwards.',
+            scenario:
+                'You moved out leaving the flat in good order, but the landlord invents excuses or ignores calls instead of returning your deposit.',
+            steps: [
+                'Always sign a key handover report (verbale di riconsegna delle chiavi) recording the property’s condition',
+                'Send a formal written demand for repayment via PEC (certified email) or registered post with advice of receipt (Raccomandata A/R)',
+                'Remind the landlord that statutory legal interest applies to the deposit balance',
+                'If the landlord deducts money for damage, demand real invoices or formal repair quotes',
+                'Send a formal letter of default (messa in mora) if no bank transfer arrives within 15 days',
+            ],
+            doNow: [
+                'Take detailed timestamped photos of the empty, cleaned property',
+                'Check the exact deposit figure written in your contract',
+            ],
+            dontDo: [
+                'Do not arbitrarily “offset” the last month’s rent against the deposit unless agreed in writing (doing so without agreement is unlawful)',
+                'Do not sign a handover report acknowledging damage you did not cause',
+            ],
+            whatToPrepare: [
+                'Copy of the lease showing deposit payment',
+                'Signed key handover report',
+                'Photos of the flat at lease end',
+            ],
+            commonErrors: [
+                'Moving out without a written, signed key handover protocol',
+                'Accepting vague damage claims with no proof or quote',
+                'Forgetting to claim statutory legal interest',
+            ],
+            askHelpWhen: [
+                'If the landlord retains the deposit for ordinary fair wear and tear (“usura normale”), which is not lawful',
+                'If months pass with no written justification',
+            ],
+            whoCanHelp: [
+                'Tenants’ unions',
+                'Civil-law solicitors (avvocati civilisti)',
+                'Mediation bodies (Organismi di Mediazione)',
+            ],
+            checklist: [
+                'Key handover report signed',
+                'Move-out photos taken',
+                'Written demand sent',
+                'Statutory interest calculated',
+                'Formal notice of default prepared if needed',
+            ],
+            faqs: [
+                {
+                    q: '“How to handle an unreturned security deposit”: when is this needed?',
+                    a: 'At the time of handing back the keys or straight after leaving the property.',
+                },
+                {
+                    q: '“How to handle an unreturned security deposit”: what is the most common mistake to avoid?',
+                    a: 'Leaving the property without a written, signed key handover report.',
+                },
+                {
+                    q: '“How to handle an unreturned security deposit”: who can I ask for help?',
+                    a: 'You can approach tenants’ unions, civil lawyers or accredited Mediation Bodies, particularly if a landlord retains your deposit for ordinary fair wear and tear.',
+                },
+                {
+                    q: '“How to handle an unreturned security deposit”: what should I have ready?',
+                    a: 'Copy of the signed contract showing the deposit paid; signed key handover report; photos of the property at the end of the tenancy.',
+                },
+            ],
+            sources: [
+                {
+                    title: 'Statutory rules on security deposits (in Italian)',
+                    organization: 'Codice Civile Art. 11 Legge 392/78',
+                    usedFor: 'Statutory legal basis',
+                },
+            ],
+            newcomersNote:
+                'Under Article 11 of Law 392/1978, a residential security deposit accrues statutory annual interest even if the contract says otherwise, and normal ageing (such as faded paint from ordinary living) cannot be deducted unless the tenant damaged fixtures beyond normal use.',
+        },
+        'condominio-spese': {
+            id: 'condominio-spese',
+            title: 'Condominium costs: ordinary vs extraordinary charges',
+            seoTitle: 'Condominium fees in Italy: tenant vs landlord charges',
+            seoDescription:
+                'How to tell ordinary condominium building costs paid by the tenant from extraordinary structural costs paid by the landlord in Italy.',
+            audience: ['residents & citizens'],
+            mainEntity: 'Confedilizia / Tenants’ Unions',
+            summary:
+                'How to distinguish building service charges paid by the tenant from major capital works paid by the landlord.',
+            synthesis:
+                'As a rule, the tenant pays routine running and shared utility costs, while the landlord pays structural and extraordinary building works.',
+            steps: [
+                'Check the cost-split table attached to your tenancy contract',
+                'Remember: stairwell lighting, cleaning, shared water and routine lift running costs are ordinary charges (tenant)',
+                'Remember: facade renovation, roof repairs and full boiler replacement are extraordinary charges (landlord)',
+                'Always ask for the building administrator’s annual statement (rendiconto) before paying adjustments',
+            ],
+            commonErrors: [
+                'Paying extraordinary charges as a tenant without checking the contract and statutory allocation rules.',
+                'Failing to request the annual condominium statement and supporting invoices before settling year-end balancing bills.',
+                'Skipping building charges owed under your lease: the administrator can pursue recovery from the owner via an injunction, affecting your tenancy.',
+            ],
+            checklist: [
+                'Cost-allocation schedule checked',
+                'Building administrator’s statement requested',
+                'Extraordinary items separated out',
+            ],
+            faqs: [
+                {
+                    q: '“Condominium costs: ordinary vs extraordinary charges”: what is the most common mistake to avoid?',
+                    a: 'Paying extraordinary structural costs as a tenant without checking your lease and the statutory split.',
+                },
+                {
+                    q: '“Condominium costs: ordinary vs extraordinary charges”: what is the first step?',
+                    a: 'Check the cost-allocation table attached to your tenancy contract.',
+                },
+            ],
+            sources: [
+                {
+                    title: 'Owner and tenant condominium charge allocation (in Italian)',
+                    organization: 'Confedilizia',
+                    usedFor: 'Reference cost-allocation tables',
+                },
+            ],
+        },
+        'orientamento-sfratto': {
+            id: 'orientamento-sfratto',
+            title: 'What to do if you face eviction (basics)',
+            seoTitle: 'Facing eviction (sfratto) in Italy: urgent steps and support',
+            seoDescription:
+                'What to do after a court eviction order in Italy: checking bailiff dates, municipal Social Services, innocent-arrears funds and legal grace periods.',
+            audience: ['residents & citizens', 'people seeking help'],
+            mainEntity: 'Comune / Social Services',
+            summary:
+                'Urgent practical orientation if an Italian court has validated an eviction order (convalida di sfratto) and you need housing support.',
+            synthesis:
+                'Legal and social steps to manage leaving the property safely and access public housing assistance.',
+            whenToDo: 'As soon as you receive a court eviction summons or writ of enforcement (precetto).',
+            scenario:
+                'You fell behind on rent and the judge has confirmed the eviction order. A court bailiff enforcement date is approaching.',
+            steps: [
+                'Check the exact enforcement date scheduled for the bailiff’s first visit',
+                'Go immediately to your Comune’s Social Services (Servizi Sociali) to report a housing emergency',
+                'Check whether you qualify for the “Fondo Morosità Incolpevole” (involuntary rent-arrears support fund, where active locally)',
+                'Ask the court for a statutory grace period (“termine di grazia”) if you have not already requested one to clear arrears',
+                'Contact a tenants’ union to check whether grounds for postponement apply (for example dependent minors or severe disability)',
+            ],
+            doNow: [
+                'Take all court papers straight to municipal Social Services',
+                'Contact a tenants’ union without delay',
+            ],
+            dontDo: [
+                'Do not ignore court notices: eviction proceedings do not stop on their own',
+                'Do not wait until the final day to look for emergency housing or social support',
+            ],
+            whatToPrepare: [
+                'Validated eviction court order',
+                'Up-to-date ISEE certificate',
+                'Medical certificates if vulnerable household members are present',
+            ],
+            commonErrors: [
+                'Assuming having children automatically stops eviction permanently (at most it postpones enforcement)',
+                'Failing to attend the court hearing',
+            ],
+            askHelpWhen: [
+                'If you receive a “Precetto” or “Preavviso di rilascio” (enforcement notice)',
+                'If you have nowhere to stay after moving out',
+            ],
+            whoCanHelp: [
+                'Tenants’ unions (SUNIA, SICET and others)',
+                'Municipal Social Services',
+                'Municipal Housing Agency (Agenzia Sociale per la Casa)',
+                'Avvocato di Strada (street-law legal aid volunteers)',
+            ],
+            checklist: [
+                'Enforcement date noted',
+                'Social Services appointment held',
+                'ISEE updated',
+                'Involuntary-arrears grant checked or applied for',
+                'Temporary housing option identified',
+            ],
+            faqs: [
+                {
+                    q: '“What to do if you face eviction (basics)”: when is this needed?',
+                    a: 'As soon as you receive an eviction summons or formal enforcement notice.',
+                },
+                {
+                    q: '“What to do if you face eviction (basics)”: what is the most common mistake to avoid?',
+                    a: 'Assuming the presence of children automatically cancels eviction (it only slows enforcement).',
+                },
+                {
+                    q: '“What to do if you face eviction (basics)”: who can I ask for help?',
+                    a: 'Contact tenants’ unions (SUNIA, SICET, etc.), municipal Social Services, a Social Housing Agency or Avvocato di Strada, especially once a Precetto or Preavviso di rilascio arrives.',
+                },
+                {
+                    q: '“What to do if you face eviction (basics)”: what should I have ready?',
+                    a: 'Validated eviction order; up-to-date ISEE certificate; medical certificates where vulnerable persons live in the household.',
+                },
+            ],
+            sources: [
+                {
+                    title: 'Involuntary rent-arrears support fund (in Italian)',
+                    organization: 'Ministry of Infrastructure and Transport',
+                    usedFor: 'Support scheme rules and criteria',
+                },
+            ],
+            newcomersNote:
+                'Italy’s 2025 Budget Law refinanced the national Fondo Morosità Incolpevole for 2025–2026, while regions and municipalities manage local tenders and allocations directly. Check your Comune’s housing office (politiche abitative) immediately, as active local calls vary by municipality.',
+        },
+        'bonus-affitto-comunali': {
+            id: 'bonus-affitto-comunali',
+            title: 'How to find municipal rent assistance grants',
+            seoTitle: 'Municipal rent support grants in Italy (bonus affitto)',
+            seoDescription:
+                'How to find and apply for Italian municipal rent subsidies: registered lease requirement, ISEE brackets and annual public calls (bandi).',
+            audience: ['residents & citizens', 'families'],
+            mainEntity: 'Comune',
+            summary:
+                'How to spot and apply for local municipal rent-support grants offered to eligible low- and middle-income tenants.',
+            synthesis:
+                'Periodic municipal public calls offering partial rent reimbursements based on your ISEE score.',
+            whenToDo: 'Periodically, checking municipal calls usually published between autumn and spring.',
+            scenario:
+                'You struggle to pay monthly rent and want to check whether your Comune offers financial support.',
+            steps: [
+                'Visit your Comune of residence’s official website',
+                'Search under “Sociale” or “Bandi” for “Contributo affitto” or “Sostegno locazione”',
+                'Read the call rules carefully to check the required ISEE threshold',
+                'Ensure you hold a formally registered tenancy agreement',
+                'Submit your online application or apply through an authorised CAF before the deadline',
+            ],
+            doNow: [
+                'Check your current ISEE certificate',
+                'Subscribe to your Comune’s official alerts',
+            ],
+            dontDo: [
+                'Do not wait until the closing days of the call: document gathering takes time',
+                'Do not apply if your lease is unregistered (formal registration is mandatory)',
+            ],
+            whatToPrepare: [
+                'ISEE certificate',
+                'Registered tenancy contract',
+                'Current-year rent payment receipts',
+                'Copy of your identity document',
+            ],
+            commonErrors: [
+                'Failing to renew ISEE before the call closes',
+                'Omitting the official lease registration receipt',
+                'Entering an incorrect IBAN for grant payment',
+            ],
+            askHelpWhen: [
+                'If the municipal portal is unclear',
+                'If you do not know how to calculate rent-to-income incidence',
+            ],
+            whoCanHelp: [
+                'Comune URP (Public Relations Office)',
+                'CAF (tax assistance centres)',
+                'Tenants’ unions',
+            ],
+            checklist: [
+                'Active call identified',
+                'Eligibility verified',
+                'Supporting documents scanned',
+                'Application submitted',
+                'Submission protocol receipt saved',
+            ],
+            faqs: [
+                {
+                    q: '“How to find municipal rent assistance grants”: when is this needed?',
+                    a: 'Periodically, checking municipal tenders generally published between autumn and spring.',
+                },
+                {
+                    q: '“How to find municipal rent assistance grants”: what is the most common mistake to avoid?',
+                    a: 'Failing to update your ISEE certificate.',
+                },
+                {
+                    q: '“How to find municipal rent assistance grants”: who can I ask for help?',
+                    a: 'Ask your Comune’s URP desk, a CAF or tenants’ unions if instructions are unclear.',
+                },
+                {
+                    q: '“How to find municipal rent assistance grants”: what should I have ready?',
+                    a: 'ISEE certificate; registered lease contract; current-year rent payment receipts; copy of ID.',
+                },
+            ],
+            sources: [
+                {
+                    title: 'National housing-rent access support fund (in Italian)',
+                    organization: 'Ministry of Infrastructure and Transport',
+                    usedFor: 'General legal framework for rent grants',
+                },
+            ],
+        },
+        'tari-cambio-casa': {
+            id: 'tari-cambio-casa',
+            title: 'How to declare TARI waste tax after moving home',
+            seoTitle: 'TARI waste tax in Italy after moving home: 90-day rule',
+            seoDescription:
+                'How to register for TARI household waste collection tax in a new home and cancel your previous address within 90 days of moving.',
+            audience: ['residents & citizens'],
+            mainEntity: 'Comune / Local Waste Operator',
+            summary:
+                'How to notify your municipality of a new occupancy for local household waste tax (TARI) and stop charges on your previous flat.',
+            synthesis:
+                'Mandatory declaration to activate waste billing at your new address and close your account at your previous home.',
+            whenToDo: 'Within 90 days of moving in (or by the deadline set in your local municipal bylaws).',
+            scenario:
+                'You have moved into a new home and must make sure TARI bills go to your new address while stopping bills from your old home.',
+            steps: [
+                'Identify the local waste management operator for your new Comune',
+                'Download the “Inizio Occupazione” (start of occupancy) form from the Comune or operator website',
+                'Retrieve the property’s cadastral details and usable floor area (square metres)',
+                'Submit the declaration by PEC, email or counter appointment',
+                'At the same time, submit a “Cessazione” (termination) declaration for your previous home',
+            ],
+            doNow: [
+                'Check the net floor area on the property floor plan',
+                'Confirm the exact filing deadline in your new Comune',
+            ],
+            dontDo: [
+                'Do not leave out garages or storage cellars (they count toward taxable area)',
+                'Do not wait until next year: late or omitted filings trigger fines',
+            ],
+            whatToPrepare: [
+                'Dati catastali (Foglio, Particella, Subalterno)',
+                'Net usable square metres (metri quadri calpestabili)',
+                'Number of household occupants',
+                'Occupancy start date (for example move-in date)',
+            ],
+            commonErrors: [
+                'Under-declaring floor area (risk of municipal tax audit)',
+                'Forgetting to close your TARI account in the previous municipality',
+                'Failing to update changes in the number of occupants',
+            ],
+            askHelpWhen: [
+                'If the property is empty and disconnected from utilities (you may qualify for exemption)',
+                'If you receive overlapping bills for the same period',
+            ],
+            whoCanHelp: [
+                'Comune Tax Office (Ufficio Tributi)',
+                'Local waste operator’s TARI desk',
+                'CAF',
+            ],
+            checklist: [
+                'New occupancy form sent',
+                'Previous home cessation form sent',
+                'Correct cadastral details entered',
+                'Floor area checked',
+                'Filing confirmation received',
+            ],
+            faqs: [
+                {
+                    q: '“How to declare TARI waste tax after moving home”: when is this needed?',
+                    a: 'Within 90 days of moving in (or according to municipal bylaws).',
+                },
+                {
+                    q: '“How to declare TARI waste tax after moving home”: what is the most common mistake to avoid?',
+                    a: 'Declaring fewer square metres than the actual floor area.',
+                },
+                {
+                    q: '“How to declare TARI waste tax after moving home”: who can I ask for help?',
+                    a: 'Contact your Comune’s Tax Office, local waste-operator TARI desk or a CAF, especially if an unfurnished property without active utilities might qualify for exemption.',
+                },
+                {
+                    q: '“How to declare TARI waste tax after moving home”: what should I have ready?',
+                    a: 'Cadastral details (Foglio, Particella, Subalterno); usable square metres; number of occupants; occupancy start date.',
+                },
+            ],
+            sources: [
+                {
+                    title: 'Municipal Waste Tax — TARI (in Italian)',
+                    organization: 'Ministry of Economy and Finance',
+                    usedFor: 'General statutory TARI framework',
+                },
+            ],
+            newcomersNote:
+                'Unlike utility contracts, closing your residence with ANPR does not automatically close TARI in your previous Comune. Always keep your TARI cessation filing receipt so you are not billed twice after moving out.',
+        },
+        'isee-documenti-necessari': {
+            id: 'isee-documenti-necessari',
+            title: 'ISEE: documents required',
+            seoTitle: 'ISEE in Italy: complete checklist of required documents',
+            seoDescription:
+                'Documents needed for your Italian ISEE (household income and assets indicator): bank balances on 31/12 two years prior, Modello 730/CU, cadastral values and vehicle plates.',
+            audience: ['residents & citizens', 'families'],
+            mainEntity: 'INPS (National Social Security Institute)',
+            summary:
+                'Full list of financial and household paperwork needed to apply for Italy’s ISEE (household income and assets indicator).',
+            synthesis:
+                'Gathering income and asset records from two years earlier to qualify for reduced fees and social benefits.',
+            whenToDo: 'Every year, usually in January, to renew benefits such as Assegno Unico and utility social bonuses.',
+            scenario:
+                'You want to claim energy bill discounts or nursery fee reductions and need an up-to-date ISEE certificate.',
+            steps: [
+                'Retrieve the closing balance and average balance (giacenza media) of bank accounts as of 31/12 two years earlier',
+                'Gather your Certificazione Unica (CU) or Modello 730 from two years earlier',
+                'Collect vehicle registration plates and cadastral property records',
+                'Sign in to the INPS portal to file the pre-filled ISEE (ISEE Precompilato, much faster)',
+            ],
+            doNow: [
+                'Request your bank closing balances and average annual balances',
+                'Download your prior income tax returns',
+            ],
+            dontDo: [
+                'Do not omit bank accounts or prepaid cards (even with small balances)',
+                'Do not omit details of a registered residential lease',
+                'Do not declare a different household composition from your municipal Anagrafe register',
+            ],
+            whatToPrepare: [
+                'Household status certificate details and Codice Fiscale codes',
+                'Account closing balances and average balances on 31/12 (from 2 years earlier)',
+                'Real-estate and financial asset records',
+                'Disability certificate (if applicable)',
+            ],
+            commonErrors: [
+                'Using last year’s bank figures instead of figures from two years earlier',
+                'Omitting bank accounts or assets held outside Italy',
+                'Using the wrong IMU taxable base for real estate',
+            ],
+            askHelpWhen: [
+                'If you have a complex household setup (for instance non-cohabiting parents)',
+                'If you spot discrepancies in pre-filled INPS or Revenue Agency figures',
+            ],
+            whoCanHelp: [
+                'CAF (tax assistance centres)',
+                'Patronati (welfare advice centres)',
+                'INPS website (Pre-filled ISEE)',
+            ],
+            checklist: [
+                'Bank average-balance statements obtained',
+                'Tax returns gathered',
+                'Property and cadastral records ready',
+                'Vehicle number plates noted',
+                'DSU (Dichiarazione Sostitutiva Unica) submitted',
+            ],
+            faqs: [
+                {
+                    q: '“ISEE: documents required”: when is this needed?',
+                    a: 'Each year, typically in January, to keep benefits like Assegno Unico and utility bonuses running.',
+                },
+                {
+                    q: '“ISEE: documents required”: what is the most common mistake to avoid?',
+                    a: 'Entering last year’s financial figures instead of data from two years earlier.',
+                },
+                {
+                    q: '“ISEE: documents required”: who can I ask for help?',
+                    a: 'Contact a CAF, a Patronato or use INPS’s pre-filled ISEE portal, especially for complex family situations.',
+                },
+                {
+                    q: '“ISEE: documents required”: what should I have ready?',
+                    a: 'Household Codice Fiscale numbers; bank closing balances and average balances on 31/12 (from 2 years earlier); real-estate and movable asset records; disability certification if applicable.',
+                },
+            ],
+            sources: [
+                {
+                    title: 'ISEE — Service Guide (in Italian)',
+                    organization: 'INPS',
+                    usedFor: 'Procedure and pre-filled DSU rules',
+                },
+            ],
+            newcomersNote:
+                'Foreign bank accounts and properties abroad must also be declared in the DSU if held by household members resident in Italy. Under Italian rules in force from 2025, Italian government bonds (BTP, BOT) and state-guaranteed postal savings up to €50,000 per household are excluded from ISEE movable wealth calculations.',
+        },
+        'bonus-sociali-energia': {
+            id: 'bonus-sociali-energia',
+            title: 'Social energy, gas & water bonuses',
+            seoTitle: 'Italian social utility bonuses: electricity, gas and water discounts',
+            seoDescription:
+                'How Italy’s automatic utility bill discounts work: obtain a valid ISEE (no separate application needed since 2021) or ASL medical certification for physical hardship.',
+            audience: ['residents & citizens', 'families'],
+            mainEntity: 'ARERA',
+            summary:
+                'How automatic electricity, gas and water bill discounts work in Italy for eligible low-income households.',
+            synthesis:
+                'Automatic discounts applied directly to bills for households whose ISEE falls below statutory limits.',
+            whenToDo: 'Automatically triggered after receiving a valid ISEE certificate.',
+            scenario:
+                'You have a modest income or large family and want lower electricity, gas and water bills.',
+            steps: [
+                'Obtain your ISEE certificate through a CAF or online',
+                'Check the current year’s eligible ISEE threshold',
+                'Make sure utility bills are registered under someone in your ISEE household',
+                'Check your utility bill for the line item “Bonus Sociale”',
+            ],
+            doNow: [
+                'Get an updated ISEE certificate',
+                'Check your latest bill line items',
+            ],
+            dontDo: [
+                'Do not submit a separate application to the Comune or supplier for income-based bonuses (automatic since 2021)',
+                'Do not forget to renew your ISEE every year',
+                'Do not overlook the physical-hardship electricity bonus (which must be applied for through your ASL / Comune)',
+            ],
+            whatToPrepare: [
+                'Valid ISEE certificate',
+                'Recent utility bill to verify contract-holder details',
+            ],
+            commonErrors: [
+                'Thinking a separate application is required for economic-hardship utility discounts',
+                'Keeping utility contracts registered under someone outside the municipal household',
+                'Failing to notice if the discount has not appeared despite eligible ISEE',
+            ],
+            askHelpWhen: [
+                'If your ISEE is below the threshold but the discount still has not appeared after several months',
+                'To claim the physical-hardship bonus (for life-supporting medical equipment at home)',
+            ],
+            whoCanHelp: [
+                'ARERA',
+                'Sportello per il consumatore',
+                'Comune (physical-hardship claims only)',
+                'SGAE (bonus management system)',
+            ],
+            checklist: [
+                'ISEE renewed',
+                'Contract holder inside the ISEE household',
+                'Income threshold checked',
+                'Bonus item checked on bills',
+            ],
+            faqs: [
+                {
+                    q: '“Social energy, gas & water bonuses”: when is this needed?',
+                    a: 'It applies automatically once you hold a valid qualifying ISEE.',
+                },
+                {
+                    q: '“Social energy, gas & water bonuses”: what is the most common mistake to avoid?',
+                    a: 'Believing you must file a separate form for economic-hardship energy discounts.',
+                },
+                {
+                    q: '“Social energy, gas & water bonuses”: who can I ask for help?',
+                    a: 'Contact ARERA, Sportello per il consumatore, your Comune (for physical-hardship claims) or SGAE if an eligible discount fails to appear after a few months.',
+                },
+                {
+                    q: '“Social energy, gas & water bonuses”: what should I have ready?',
+                    a: 'Valid ISEE certificate; recent utility bill showing account holder details.',
+                },
+            ],
+            sources: [
+                {
+                    title: 'Social utility bonuses (in Italian)',
+                    organization: 'ARERA',
+                    usedFor: 'Automatic discount rules',
+                },
+            ],
+            newcomersNote:
+                'On ARERA’s current portal, the ordinary ISEE ceiling for automatic electricity, gas and water bonuses is €9,796 (or €20,000 for large families with at least 4 dependent children). No separate form is needed: submitting your annual ISEE (DSU) starts the data match automatically.',
+        },
+        'residenza-senza-dimora': {
+            id: 'residenza-senza-dimora',
+            title: 'Registered residence without a fixed address',
+            seoTitle: 'Registering municipal residence without a fixed address in Italy',
+            seoDescription:
+                'Right to municipal registration in Italy without a fixed home (via fittizia): how to apply with your Comune and Social Services to access SSN healthcare and benefits.',
+            audience: ['residents & citizens', 'people seeking help'],
+            mainEntity: 'Comune',
+            summary:
+                'The legal right to municipal residence in Italy for people without stable housing, using a virtual municipal street (“via fittizia”).',
+            synthesis:
+                'Registry enrolment in the municipality where you normally stay so essential civic rights remain protected.',
+            whenToDo: 'When living rough, in shelters or in severe housing insecurity.',
+            scenario:
+                'You lost your housing and stay in temporary accommodation. Without Anagrafe residence you cannot keep a GP, vote or receive official post.',
+            steps: [
+                'Identify the Comune where you habitually stay',
+                'Go to the municipal Anagrafe office or local Social Services',
+                'Declare no fixed address and ask to register under a “via fittizia” (virtual street such as Via della Casa Comunale)',
+                'Provide a reliable contact address or desk to receive official notifications',
+            ],
+            doNow: [
+                'Contact municipal Social Services',
+                'Apply for virtual-street registration (via fittizia)',
+            ],
+            dontDo: [
+                'Do not accept informal verbal refusals (municipal registration is a statutory right and duty, not a discretionary favour)',
+                'Do not assume you must own or rent a property to be registered',
+                'Do not lose touch with Social Services after submitting the request',
+            ],
+            whatToPrepare: [
+                'Identity document (if available)',
+                'Any documentation showing loss of housing',
+                'Telephone number or email address',
+            ],
+            commonErrors: [
+                'Fearing virtual-street registration reduces entitlement to welfare support',
+                'Missing municipal verification follow-ups',
+                'Confusing domicile (domicilio) with official registered residence (residenza)',
+            ],
+            askHelpWhen: [
+                'If the Anagrafe counter refuses registration despite your declaration',
+                'If you do not know which local NGOs partner with the Comune to collect post',
+            ],
+            whoCanHelp: [
+                'Municipal Social Services',
+                'Homeless-rights associations (such as Avvocato di Strada)',
+                'Local Ombudsperson for persons deprived of liberty / social rights desks',
+            ],
+            checklist: [
+                'Habitual municipality identified',
+                'Social worker meeting completed',
+                'Registry enrolment request submitted',
+                'Notification contact address provided',
+                'Tessera Sanitaria updated',
+            ],
+            faqs: [
+                {
+                    q: '“Registered residence without a fixed address”: when is this needed?',
+                    a: 'When living without stable housing, in shelters or in severe precarious accommodation.',
+                },
+                {
+                    q: '“Registered residence without a fixed address”: what is the most common mistake to avoid?',
+                    a: 'Assuming virtual-street registration blocks welfare benefits.',
+                },
+                {
+                    q: '“Registered residence without a fixed address”: who can I ask for help?',
+                    a: 'Ask municipal Social Services, Avvocato di Strada or rights-protection NGOs if the registry desk turns away your application.',
+                },
+                {
+                    q: '“Registered residence without a fixed address”: what should I have ready?',
+                    a: 'Any available ID; evidence of housing loss if available; phone number or email.',
+                },
+            ],
+            sources: [
+                {
+                    title: 'Municipal registration of persons with no fixed address (in Italian)',
+                    organization: 'Ministry of the Interior',
+                    usedFor: 'Official Anagrafe circulars and law',
+                },
+            ],
+        },
+        'imu-e-visura-dopo-trasloco': {
+            id: 'imu-e-visura-dopo-trasloco',
+            title: 'IMU property tax & cadastral search after moving or buying',
+            seoTitle: 'IMU property tax & Land Registry search (Visura catastale) in Italy',
+            seoDescription:
+                'How to check your Visura catastale, use Voltura catastale Web (replacing Voltura 2.0 since 12 January 2026) and verify municipal IMU rules vs ANPR residence.',
+            audience: ['residents & citizens'],
+            mainEntity: 'Comune / Agenzia delle Entrate',
+            summary:
+                'After a purchase, inheritance or change of main home, check your Agenzia delle Entrate cadastral search, Voltura Web filing and local IMU rules. Utility transfers do not affect IMU.',
+            steps: [
+                'Download a free cadastral search (visura catastale) of your properties in your Agenzia delle Entrate reserved area (free for owners).',
+                'If ownership details are not updated after an inheritance, use Voltura catastale Web (Voltura 2.0 was permanently retired on 12 January 2026).',
+                'Check your Comune’s website for this year’s IMU rates and due dates; the national legal framework sits with MEF (Ministry of Economy and Finance).',
+                'Electricity and gas transfers (voltura) are utility contracts managed under ARERA rules, completely separate from the Land Registry.',
+            ],
+            officialLinksV2: [
+                {
+                    useWhen: 'To download the cadastral search for properties you own.',
+                    beforeOpening: ['SPID, CIE or CNS'],
+                },
+                {
+                    useWhen: 'To read the national IMU property tax framework.',
+                    beforeOpening: [],
+                },
+                {
+                    useWhen: 'To submit an online cadastral ownership update (Voltura Web) after an inheritance or deed.',
+                    beforeOpening: ['SPID, CIE or CNS'],
+                },
+            ],
+            commonErrors: [
+                'Thinking an ANPR change of residence automatically updates Land Registry ownership records',
+            ],
+            dontDo: [
+                'Do not pay IMU using tax rates from a different municipality',
+            ],
+            checklist: [
+                'Cadastral record downloaded and checked',
+                'Local municipal IMU rates checked',
+                'Utilities and IMU handled as separate procedures',
+            ],
+            faqs: [
+                {
+                    q: 'Does registering residence automatically exempt a property from IMU?',
+                    a: 'Main-residence (abitazione principale) exemption follows specific cadastral-category and municipal rules. Check MEF guidance and local bylaws rather than relying on ANPR alone.',
+                },
+                {
+                    q: 'Who pays IMU on a rented property?',
+                    a: 'As a rule, the property owner pays IMU. While a lease may regulate internal clauses, liability for the local tax follows ownership and Italian law.',
+                },
+            ],
+            sources: [
+                {
+                    title: 'Online cadastral search — Visura catastale (in Italian)',
+                    organization: 'Agenzia delle Entrate',
+                    usedFor: 'Official Land Registry property records',
+                },
+                {
+                    title: 'IMU — local property taxation framework (in Italian)',
+                    organization: 'Ministry of Economy and Finance',
+                    usedFor: 'National IMU legal rules',
+                },
+            ],
+            newcomersNote:
+                'Foreign property owners living in their sole non-luxury Italian residence (cadastral categories other than A/1, A/8 or A/9) generally qualify for the main-residence IMU exemption once both their registered Anagrafe residence and actual habitual dwelling are at that property. Always check municipal resolutions on the MEF portal.',
+        },
+    },
+}

@@ -171,7 +171,7 @@ export const MODULE_EN_SLUGS: Record<string, { slug: string; publishedEn: boolea
     'modulo-10-lavoro-disoccupazione': { slug: 'work-and-unemployment', publishedEn: false },
     'modulo-11-documenti-identita-avanzata': { slug: 'identity-documents-advanced', publishedEn: true },
     'modulo-12-lavoro-diritti': { slug: 'workers-rights', publishedEn: false },
-    'modulo-13-casa-residenza': { slug: 'housing-and-residence', publishedEn: false },
+    'modulo-13-casa-residenza': { slug: 'housing-and-residence', publishedEn: true },
     'modulo-14-soldi-banche-truffe': { slug: 'money-banking-and-scams', publishedEn: false },
     'modulo-15-sicurezza-avanzata': { slug: 'advanced-digital-security', publishedEn: false },
     'modulo-16-famiglia-minori': { slug: 'family-and-minors', publishedEn: false },
@@ -404,6 +404,76 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
         itPath: '/moduli/modulo-17-immigrazione/titoli-di-soggiorno-dove-verificarli-interno/',
         enPath: '/en/guides/immigration-and-permits/checking-official-residence-permits-info/',
         publishedEn: true,
+    },
+    'modulo-13-casa-residenza/contratto-affitto-controllo': {
+        itPath: '/moduli/modulo-13-casa-residenza/come-controllare-contratto-affitto/',
+        enPath: '/en/guides/housing-and-residence/how-to-check-a-tenancy-contract/',
+        publishedEn: true,
+    },
+    'modulo-13-casa-residenza/registrazione-locazione': {
+        itPath: '/moduli/modulo-13-casa-residenza/come-registrare-contratto-locazione/',
+        enPath: '/en/guides/housing-and-residence/how-to-register-a-tenancy-contract/',
+        publishedEn: true,
+    },
+    'modulo-13-casa-residenza/voltura-luce-gas': {
+        itPath: '/moduli/modulo-13-casa-residenza/come-fare-voltura-luce-gas/',
+        enPath: '/en/guides/housing-and-residence/how-to-transfer-electricity-and-gas/',
+        publishedEn: true,
+    },
+    'modulo-13-casa-residenza/subentro-utenze': {
+        itPath: '/moduli/modulo-13-casa-residenza/come-fare-subentro-utenze/',
+        enPath: '/en/guides/housing-and-residence/how-to-reactivate-closed-utilities/',
+        publishedEn: true,
+    },
+    'modulo-13-casa-residenza/gestione-cauzione-non-restituita': {
+        itPath: '/moduli/modulo-13-casa-residenza/come-gestire-cauzione-non-restituita/',
+        enPath: '/en/guides/housing-and-residence/unreturned-security-deposit/',
+        publishedEn: true,
+    },
+    'modulo-13-casa-residenza/condominio-spese': {
+        itPath: '/moduli/modulo-13-casa-residenza/spese-condominiali-ordinarie-straordinarie/',
+        enPath: '/en/guides/housing-and-residence/condominium-ordinary-and-extraordinary-costs/',
+        publishedEn: true,
+    },
+    'modulo-13-casa-residenza/orientamento-sfratto': {
+        itPath: '/moduli/modulo-13-casa-residenza/cosa-fare-dopo-uno-sfratto/',
+        enPath: '/en/guides/housing-and-residence/what-to-do-after-eviction/',
+        publishedEn: true,
+    },
+    'modulo-13-casa-residenza/bonus-affitto-comunali': {
+        itPath: '/moduli/modulo-13-casa-residenza/come-cercare-bonus-affitto-comunali/',
+        enPath: '/en/guides/housing-and-residence/municipal-rent-assistance-schemes/',
+        publishedEn: true,
+    },
+    'modulo-13-casa-residenza/tari-cambio-casa': {
+        itPath: '/moduli/modulo-13-casa-residenza/come-fare-tari-dopo-cambio-casa/',
+        enPath: '/en/guides/housing-and-residence/how-to-update-tari-waste-tax/',
+        publishedEn: true,
+    },
+    'modulo-13-casa-residenza/isee-documenti-necessari': {
+        itPath: '/moduli/modulo-13-casa-residenza/isee-documenti-necessari-per-domanda/',
+        enPath: '/en/guides/housing-and-residence/isee-required-documents/',
+        publishedEn: true,
+    },
+    'modulo-13-casa-residenza/bonus-sociali-energia': {
+        itPath: '/moduli/modulo-13-casa-residenza/bonus-sociali-energia-gas-acqua/',
+        enPath: '/en/guides/housing-and-residence/social-utility-bonuses/',
+        publishedEn: true,
+    },
+    'modulo-13-casa-residenza/residenza-senza-dimora': {
+        itPath: '/moduli/modulo-13-casa-residenza/residenza-senza-dimora-fittizia/',
+        enPath: '/en/guides/housing-and-residence/residence-without-fixed-address/',
+        publishedEn: true,
+    },
+    'modulo-13-casa-residenza/imu-e-visura-dopo-trasloco': {
+        itPath: '/moduli/modulo-13-casa-residenza/imu-e-visura-catastale-dopo-trasloco/',
+        enPath: '/en/guides/housing-and-residence/imu-and-cadastral-search-after-moving/',
+        publishedEn: true,
+    },
+    'modulo-13-casa-residenza/riscaldamento-zone-climatiche': {
+        itPath: '/moduli/modulo-13-casa-residenza/accensione-riscaldamento-condominio-zone-climatiche/',
+        enPath: '/en/guides/housing-and-residence/condominium-heating-climate-zones/',
+        publishedEn: false,
     },
 }
 export const TEMPLATE_ROUTES: Record<string, DynamicSlugMapping> = {
