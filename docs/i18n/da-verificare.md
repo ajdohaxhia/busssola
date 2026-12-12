@@ -452,3 +452,90 @@ Questo file raccoglie le discrepanze riscontrate verificando le guide e i modell
 - **`modulo-12-lavoro-diritti`**: **4 / 8** lezioni pubblicate in EN (`tfr-controllo-guida`, `scelta-caf-patronato-sindacato`, `malattia-certificato-medico-guida`, `stage-tirocinio-diritti-guida` escluse per gravità Alta).
 - **`busta-paga`**: **1 / 1** lezione pubblicata in EN (`busta-paga-basi`).
 - **Modelli collegati Fase 2B**: **4 / 8** pubblicati in EN (`contratto-affitto`, `volture-utenze`, `naspi-com`, `dimissioni-telematiche`; esclusi `naspi`, `did-cpi`, `cedolare-secca`, `patente-crediti-cantieri`; `cambio-residenza` e `fse-scelta-medico` già pubblicati in Fase 2A).
+
+---
+
+## Fase 2C — Truffe, phishing, banche, aiuto e trasparenza (19 lezioni + 2 modelli collegati + confronto truffe)
+
+### A. Discrepanze di gravità **Alta** (`publishedEn: false` finché l'italiano non viene aggiornato)
+
+#### 1. `modulo-14-soldi-banche-truffe` / `bloccare-carta-clonata`
+- **URL IT**: `/moduli/modulo-14-soldi-banche-truffe/bloccare-carta-clonata/`
+- **URL EN pianificato**: `/en/guides/money-banking-and-scams/block-a-cloned-card/` (`publishedEn: false`)
+- **Frase italiana attuale**:
+  - `officialLinksV2[0]` (`bancaItaliaSicurezza`): `https://www.bancaditalia.it/compiti/sispaga-mercati/sicurezza-pagamenti/index.html`
+  - `sources[0].url`: `https://www.bancaditalia.it/pubblicazioni/guide-bi/guida-pagamenti-elettronici/index.html`
+- **Cosa dice la fonte ufficiale**:
+  - Entrambi gli URL della Banca d'Italia (unico pulsante CTA primario `officialLinksV2[0]` e unica fonte visibile `sources[0]`) restituiscono **HTTP 404 Not Found**. In un'emergenza di carta clonata l'utente non trova alcuna scheda attiva raggiungibile dalla lezione.
+- **URL fonti ufficiali controllate**:
+  - https://www.bancaditalia.it/compiti/sispaga-mercati/sicurezza-pagamenti/index.html (**HTTP 404**)
+  - https://www.bancaditalia.it/pubblicazioni/guide-bi/guida-pagamenti-elettronici/index.html (**HTTP 404**)
+- **Data del controllo**: `2026-12-12`
+- **Gravità**: **Alta** (CTA ufficiale primaria e unica fonte della guida entrambi in HTTP 404).
+
+---
+
+#### 2. `modulo-14-soldi-banche-truffe` / `disconoscere-operazione-bancaria`
+- **URL IT**: `/moduli/modulo-14-soldi-banche-truffe/disconoscere-operazione-bancaria/`
+- **URL EN pianificato**: `/en/guides/money-banking-and-scams/dispute-an-unauthorised-bank-transaction/` (`publishedEn: false`)
+- **Frase italiana attuale**:
+  - `whenToDo` e `faqs[0].a`: `"Entro 60 giorni (o secondo i termini contrattuali) dalla ricezione dell'estratto conto"` / `"Entro 60 giorni dall'addebito..."`
+  - `synthesis`: `"Hai diritto al rimborso immediato, al netto di un'eventuale franchigia di 50€."`
+  - `timeToComplete`: `"1-2 ore per la pratica; fino a 30 giorni per il rimborso."`
+- **Cosa dice la fonte ufficiale**:
+  - Ai sensi del **D.Lgs. 11/2010** (recepimento PSD/PSD2, artt. 7, 11 e 12):
+    1. Il termine massimo di legge per comunicare operazioni non autorizzate e ottenere rettifica è **13 mesi** dalla data dell'addebito (i termini contrattuali non possono comprimere questo termine per i consumatori, art. 7). Scrivere `"Entro 60 giorni"` rischia di dissuadere cittadini legittimati a chiedere il rimborso tra 2 e 13 mesi.
+    2. L'**art. 11** obbliga il prestatore di servizi di pagamento a rimborsare l'importo **immediatamente e comunque al più tardi entro la fine della giornata operativa successiva** alla presa d'atto o notifica (non `"fino a 30 giorni"` — i 15 giorni lavorativi valgono per la risposta a un reclamo formale).
+    3. L'**art. 12** esclude la franchigia fino a **50 €** se lo smarrimento/sottrazione/appropriazione indebita non poteva essere notato prima del pagamento o in assenza di autenticazione forte (SCA).
+- **URL fonti ufficiali controllate**:
+  - https://www.bancaditalia.it/ (D.Lgs. 11/2010 artt. 7, 11, 12; Direttiva UE 2015/2366 PSD2; Arbitro Bancario Finanziario HTTP 200)
+- **Data del controllo**: `2026-12-12`
+- **Gravità**: **Alta** (termini legali di decadenza, tempi di rimborso immediato e franchigia PSD2 riportati in modo errato o fuorviante rispetto al D.Lgs. 11/2010, con rischio di rinuncia al rimborso).
+
+---
+
+#### 3. `modulo-14-soldi-banche-truffe` / `salvare-prove-truffa-online`
+- **URL IT**: `/moduli/modulo-14-soldi-banche-truffe/salvare-prove-truffa-online/`
+- **URL EN pianificato**: `/en/guides/money-banking-and-scams/preserve-evidence-of-an-online-scam/` (`publishedEn: false`)
+- **Frase italiana attuale**:
+  - `officialLinksV2[0]` (`psDenunceWeb`): `https://denunceviaweb.poliziadistato.it/`
+- **Cosa dice la fonte ufficiale**:
+  - `https://denunceviaweb.poliziadistato.it/` restituisce **HTTP 502 Bad Gateway** (il portale operativo aggiornato della Polizia di Stato è `https://denunceonline.poliziadistato.it/`, oltre al servizio segnalazioni `https://www.commissariatodips.it/segnalazioni/segnala-online/index.html`, entrambi HTTP 200).
+- **URL fonte controllata**: `https://denunceviaweb.poliziadistato.it/` (**HTTP 502**)
+- **Data del controllo**: `2026-12-12`
+- **Gravità**: **Alta** (unico link ufficiale CTA primario `officialLinksV2[0]` irraggiungibile in HTTP 502).
+
+---
+
+#### 4. Modelli `disconoscimento-operazioni-bancarie-frode` e `segnalazione-truffa-polizia-postale`
+- **URL IT**: `/modelli/disconoscimento-operazioni-bancarie-frode/` e `/modelli/segnalazione-truffa-polizia-postale/`
+- **URL EN pianificati**: `/en/templates/bank-fraud-chargeback/` e `/en/templates/online-scam-police-report/` (`publishedEn: false`)
+- **Frase italiana attuale**:
+  - Entrambi i modelli includono `'psDenunceWeb'` in `officialLinks` (`https://denunceviaweb.poliziadistato.it/`).
+  - Inoltre `segnalazione-truffa-polizia-postale` `steps[2]` cita esplicitamente `"Puoi precompilare la denuncia su denunceWeb (Polizia)"`.
+- **Cosa dice la fonte ufficiale**:
+  - `https://denunceviaweb.poliziadistato.it/` restituisce **HTTP 502 Bad Gateway** (sostituito da `denunceonline.poliziadistato.it`, HTTP 200). In entrambi i modelli il pulsante di azione rinvia al portale in errore 502.
+- **Data del controllo**: `2026-12-12`
+- **Gravità**: **Alta** (pulsante di accesso ufficiale in errore HTTP 502 e istruzione testuale su portale dismesso).
+
+---
+
+### B. Note informative non bloccanti su lezioni pubblicate in inglese (`publishedEn: true`, gravità Media / Bassa)
+
+1. **`phishing-bancario` / `phishing-bancario-riconoscere` (Media)**: `officialLinksV2[0]` (`commissariatoPs`) è **HTTP 200**, mentre `sources[0].url` (`https://www.commissariatodips.it/consigli/internet/phishing/index.html`) restituisce **HTTP 404** nella nuova struttura del Commissariato di PS Online. Regole anti-phishing, numeri verdi bancari e indicazioni di sicurezza confermate.
+2. **`modulo-14` / `reagire-truffa-marketplace` (Media)**: `officialLinksV2[0]` (`psSegnalaOnline`) è **HTTP 200**, mentre `sources[0].url` (`https://www.commissariatodips.it/consigli/per-i-cittadini/acquisti-online/index.html`) restituisce **HTTP 404**. Passi operativi (salvataggio prove, segnalazione piattaforma e Polizia Postale) confermati.
+3. **`modulo-14` / `reagire-bonifico-truffa` (Bassa)**: procedura di *recall*, denuncia tempestiva e nota sui tempi di risposta confermati. Precisato nel riquadro *"For newcomers to Italy"* il meccanismo obbligatorio **SEPA Verification of Payee (VoP)** (verifica gratuita nome-IBAN prima dell'autorizzazione, attiva dal 9 ottobre 2025).
+4. **`modulo-14` / `contestare-pagamento-paypal` (Bassa)**: `paypalRisoluzioni` (`/auth/login`) restituisce HTTP 403 solo ai client automatici per protezione WAF; `paypal.com/it/webapps/mpp/buyer-protection` è **HTTP 200**. Finestra di **180 giorni** per contestazione e **20 giorni** per convertire in reclamo confermate; aggiunto nel riquadro *"For newcomers to Italy"* il dettaglio dei 30 giorni dalla consegna per oggetti non conformi e dell'attesa minima di 7 giorni prima dell'escalation ove applicabile.
+5. **`modulo-14` / `truffa-trading-online` (Bassa)**: `consobTruffe` è **HTTP 200**. Precisato in `"For newcomers to Italy"` come verificare l'elenco dei siti oscurati CONSOB e l'albo dei consulenti finanziari (**OCF**).
+6. **Nota terminologica sul confronto `truffe-come-riconoscerle` e su `phishing-bancario` (Bassa)**: in italiano i documenti citano `"numero verde di blocco"` / `"numero verde"`. Nelle versioni EN è stato reso con `"toll-free"` (mai `"freephone"`), in coerenza con le regole di qualità del progetto.
+
+---
+
+### C. Riepilogo copertura EN Fase 2C
+
+- **`modulo-03-truffe-phishing`**: **6 / 6** lezioni pubblicate in EN (tutte le fonti **HTTP 200** confermate, salvo WAF Zendesk su `assistenza.pagopa.gov.it` già noto).
+- **`modulo-03b-truffe-phishing`**: **3 / 3** lezioni pubblicate in EN (tutte le fonti **HTTP 200** confermate).
+- **`phishing-bancario`**: **1 / 1** lezione pubblicata in EN (`phishing-bancario-riconoscere`).
+- **`modulo-14-soldi-banche-truffe`**: **6 / 9** lezioni pubblicate in EN (`bloccare-carta-clonata`, `disconoscere-operazione-bancaria` e `salvare-prove-truffa-online` escluse per gravità Alta).
+- **Modelli collegati Fase 2C**: **0 / 2** pubblicati (`disconoscimento-operazioni-bancarie-frode` e `segnalazione-truffa-polizia-postale` esclusi per gravità Alta).
+- **Confronto truffe e pagine di fiducia Fase 2C**: `/en/comparisons/how-to-spot-scams/`, `/en/help/` e `/en/transparency/` pubblicati (`publishedEn: true`).

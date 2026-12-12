@@ -23,6 +23,7 @@ export interface EnglishLessonTranslation {
     mainEntity?: string
     summary: string
     synthesis?: string
+    whatIsHappening?: string
     scenario?: string
     question?: string
     whenToDo?: string
@@ -41,6 +42,8 @@ export interface EnglishLessonTranslation {
     ifYouHaveProblems?: string[]
     askHelpWhen?: string[]
     whoCanHelp?: string[]
+    warningSigns?: string[]
+    preserveEvidence?: string[]
     checklist?: string[]
     faqs?: { q: string; a: string }[]
     sources: EnglishSourceOverlay[]
@@ -128,6 +131,20 @@ export const EN_OFFICIAL_SOURCE_LABELS: Record<string, { name: string; ente: str
     inlRichiestaIntervento: { name: 'INL — Inspection & Labour Complaint Form (in Italian)', ente: 'National Labour Inspectorate (INL)' },
     inlPatenteCrediti: { name: 'INL — Construction Credit-Based Licence Focus (in Italian)', ente: 'National Labour Inspectorate (INL)' },
     inlPortaleServizi: { name: 'INL Online Services Portal (in Italian)', ente: 'National Labour Inspectorate (INL)' },
+    certAgidHome: { name: 'CERT-AGID — Security Alerts and Advisories (in Italian)', ente: 'AgID' },
+    poliziaPostaleQuishing2026: { name: 'Polizia Postale — Alerts on Quishing and Forged QR Codes (in Italian)', ente: 'Polizia Postale' },
+    certAgidMalwareMirax2026: { name: 'CERT-AgID — Mirax Android Malware via Fake Agenzia delle Entrate Domain and Fake IO App Update (in Italian)', ente: 'CERT-AgID' },
+    adeAvvisoFalsaPecIrap2026: { name: 'Agenzia delle Entrate — Alert of 23 November 2026: Fake PEC Campaign for IRAP Refunds (in Italian)', ente: 'Agenzia delle Entrate' },
+    aderAvvisoFalsePec2026: { name: 'Agenzia delle Entrate-Riscossione — Alert of 10 November 2026: Watch Out for Fake PECs and Official @pec.agenziariscossione.gov.it Domain (in Italian)', ente: 'Agenzia delle Entrate-Riscossione' },
+    adeAvvisoPhishingCie2026: { name: 'Agenzia delle Entrate — Alert of 27 November 2026: Phishing via Fake CIE Level 2 Login (in Italian)', ente: 'Agenzia delle Entrate' },
+    certAgidClickFixOlympic2026: { name: 'CERT-AgID — ClickFix Technique on Fake Cloudflare Check Spreading Olympic 0.1.0 RAT (in Italian)', ente: 'CERT-AgID' },
+    certAgidSintesiNov2127: { name: 'CERT-AgID — Weekly Summary of Malicious Campaigns 21–27 November 2026 (129 Campaigns) (in Italian)', ente: 'CERT-AgID' },
+    abfHome: { name: 'ABF — Banking and Financial Ombudsman (in Italian)', ente: 'Bank of Italy (Banca d’Italia)' },
+    bancaItaliaSicurezza: { name: 'Bank of Italy — Payment Security (in Italian)', ente: 'Bank of Italy (Banca d’Italia)' },
+    consobTruffe: { name: 'CONSOB — Watch Out for Scams (in Italian)', ente: 'CONSOB' },
+    certfinHome: { name: 'CERTFin — Financial Security and Fraud Prevention (in Italian)', ente: 'ABI / Bank of Italy' },
+    paypalRisoluzioni: { name: 'PayPal Resolution Centre (in Italian)', ente: 'PayPal' },
+    psSegnalaOnline: { name: 'Report Online — Commissariato di PS Online (in Italian)', ente: 'Polizia di Stato' },
 }
 
 export type LocalizedLesson = Lesson & {
@@ -184,6 +201,7 @@ export function mergeLessonWithEnglish(base: Lesson, overlay: EnglishLessonTrans
         mainEntity: overlay.mainEntity ?? base.mainEntity,
         summary: overlay.summary,
         synthesis: overlay.synthesis ?? base.synthesis,
+        whatIsHappening: overlay.whatIsHappening ?? base.whatIsHappening,
         scenario: overlay.scenario ?? base.scenario,
         question: overlay.question ?? base.question,
         whenToDo: overlay.whenToDo ?? base.whenToDo,
@@ -202,6 +220,8 @@ export function mergeLessonWithEnglish(base: Lesson, overlay: EnglishLessonTrans
         ifYouHaveProblems: overlay.ifYouHaveProblems ?? base.ifYouHaveProblems,
         askHelpWhen: overlay.askHelpWhen ?? base.askHelpWhen,
         whoCanHelp: overlay.whoCanHelp ?? base.whoCanHelp,
+        warningSigns: overlay.warningSigns ?? base.warningSigns,
+        preserveEvidence: overlay.preserveEvidence ?? base.preserveEvidence,
         checklist: overlay.checklist ?? base.checklist,
         faqs: overlay.faqs ?? base.faqs,
         sources,
