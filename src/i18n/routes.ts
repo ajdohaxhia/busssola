@@ -188,7 +188,7 @@ export const MODULE_EN_SLUGS: Record<string, { slug: string; publishedEn: boolea
     'modulo-27-pensioni-previdenza': { slug: 'pensions-and-social-security', publishedEn: true },
     'modulo-28-cartelle-riscossione': { slug: 'tax-bills-and-collections', publishedEn: true },
     'modulo-29-partita-iva-forfettario': { slug: 'self-employment-and-vat', publishedEn: true },
-    'modulo-30-catasto-imu-successioni': { slug: 'property-cadastre-imu-and-inheritance', publishedEn: false },
+    'modulo-30-catasto-imu-successioni': { slug: 'property-cadastre-imu-and-inheritance', publishedEn: true },
     'modulo-31-disabilita-legge-104': { slug: 'disability-and-law-104', publishedEn: false },
     'modulo-32-famiglia-avanzata': { slug: 'family-leave-living-wills-and-separation', publishedEn: false },
     'modulo-33-concorsi-pa': { slug: 'public-sector-competitions', publishedEn: false },
@@ -1013,6 +1013,32 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
     'modulo-29-partita-iva-forfettario/fatturazione-elettronica-specifiche-1-10': {
         itPath: '/moduli/modulo-29-partita-iva-forfettario/fatturazione-elettronica-2027-specifiche-1-10-codice-rf21/',
         enPath: '/en/guides/self-employment-and-vat/electronic-invoicing-specifications-v1-10-rf21/',
+        publishedEn: true,
+    },
+    // --- FASE 3: Modulo 30 (Catasto, IMU e successioni) ---
+    'modulo-30-catasto-imu-successioni/visura-catastale-online': {
+        itPath: '/moduli/modulo-30-catasto-imu-successioni/come-richiedere-visura-catastale-online/',
+        enPath: '/en/guides/property-cadastre-imu-and-inheritance/visura-catastale-online/',
+        publishedEn: true,
+    },
+    'modulo-30-catasto-imu-successioni/imu-orientamento': {
+        itPath: '/moduli/modulo-30-catasto-imu-successioni/imu-imposta-municipale-orientamento/',
+        enPath: '/en/guides/property-cadastre-imu-and-inheritance/imu-property-tax-overview/',
+        publishedEn: true,
+    },
+    'modulo-30-catasto-imu-successioni/successione-telematica-ade': {
+        itPath: '/moduli/modulo-30-catasto-imu-successioni/dichiarazione-successione-telematica-agenzia-entrate/',
+        enPath: '/en/guides/property-cadastre-imu-and-inheritance/electronic-inheritance-declaration/',
+        publishedEn: true,
+    },
+    'modulo-30-catasto-imu-successioni/voltura-catastale-web-2026': {
+        itPath: '/moduli/modulo-30-catasto-imu-successioni/voltura-catastale-web-dal-2026/',
+        enPath: '/en/guides/property-cadastre-imu-and-inheritance/online-cadastral-transfer-voltura-web/',
+        publishedEn: true,
+    },
+    'modulo-30-catasto-imu-successioni/dati-catastali-per-atti': {
+        itPath: '/moduli/modulo-30-catasto-imu-successioni/dati-catastali-per-contratti-e-imu/',
+        enPath: '/en/guides/property-cadastre-imu-and-inheritance/cadastral-data-for-contracts-imu-isee/',
         publishedEn: true,
     },
 }

@@ -710,3 +710,7 @@ Tutti gli URL esterni presenti in `src/data/deadlines.ts` (21 URL) sono stati ve
 
 1. **`concordato-preventivo-biennale-cpb` (`Concordato Preventivo Biennale: regole e scadenza al 2 novembre`) — Gravità Alta**: Presenta il CPB 2026–2027 come *"Patto biennale con il fisco per forfettari e partite IVA"*. L'**art. 7 del D.Lgs. 81/2025** ha abrogato l'accesso al CPB per i contribuenti in regime forfettario già dal periodo d'imposta 2025 (resta riservato ai soli soggetti ISA); inoltre la finestra di adesione scaduta il 2 novembre 2026 risulta chiusa.
 - *Tutte le altre 7 lezioni del modulo (inclusa `fatturazione-elettronica-specifiche-1-10`: D.Lgs. 10/2026, schemi XSD 1.2.4 / 1.0.3 e codice RF21 dall'11 gennaio 2027)* sono verificate con fonti AdE / InfoCamere / INPS tutte HTTP 200.
+
+### 6. `modulo-30-catasto-imu-successioni` (5/5 lezioni pubblicate `publishedEn: true`)
+
+- Nessun problema bloccante: tutte e 5 le lezioni (`visura-catastale-online`, `imu-orientamento`, `successione-telematica-ade`, `voltura-catastale-web-2026`, `dati-catastali-per-atti`) e le rispettive fonti ufficiali AdE / MEF / INPS hanno superato il controllo con risposta HTTP 200 (incluso il ritiro di Voltura 2.0 dal 12 gennaio 2026 con passaggio a *Voltura catastale Web*).
