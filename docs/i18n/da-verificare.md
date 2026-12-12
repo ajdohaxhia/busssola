@@ -676,3 +676,14 @@ Tutti gli URL esterni presenti in `src/data/deadlines.ts` (21 URL) sono stati ve
 
 #### 8. `/guide/` → `/en/tax-guides/`
 - **Motivazione**: L'indice ospita esclusivamente le 2 guide `/guide/rateizzazione-cartelle/` e `/guide/f24-acconti/` (entrambe trattenute per gravità Alta) e riproduce nella card di F24 il riferimento alla *"rateizzazione in 5 rate"* non più in vigore. Resta `publishedEn: false`.
+
+---
+
+## Fase 3 — Blocco 3E: Moduli tematici (`23`, `25`, `27`, `28`, `29`, `30`) e Modelli collegati
+
+### 1. `modulo-23-bonus-isee` (9/13 lezioni pubblicate; 4 trattenute `publishedEn: false`)
+
+1. **`bonus-nido` (`Bonus Asilo Nido`) — Gravità Alta**: L'unico link fonte presente (`https://www.inps.it/it/it/dettaglio-scheda/29207.html`) restituisce **HTTP 404 Not Found**.
+2. **`carta-acquisti-guida` (`Carta acquisti`) — Gravità Alta**: Il pulsante ufficiale CTA `officialLinksV2[0]` (`inpsCartaAcquisti`: `.../49714.carta-acquisti.html`) per scaricare la modulistica INPS restituisce **HTTP 404 Not Found**; inoltre indica `"circa 8.000€"` a fronte del limite ISEE 2026 rivalutato a **8.230,81 €** (e 10.974,42 € per redditi over 70).
+3. **`adi-sfl-orientamento` (`ADI e SFL: orientamento base`) — Gravità Alta**: Indica ancora soglie non aggiornate (**ISEE ADI 9.360 €** e **SFL 350 €/mese**), mentre dal 2025–2026 il limite ISEE per ADI e SFL è stato elevato a **10.140 €** e l'assegno mensile **SFL** è salito a **500 €/mese**; inoltre l'URL fonte INPS (`56942.html`) e i pulsanti `officialLinksV2` (`inpsAdi`, `inpsSfl`) restituiscono **HTTP 404**.
+4. **`differenze-tipi-isee` (`Tipi di ISEE: quale ti serve?`) — Gravità Alta**: L'unico URL fonte presente (`https://www.inps.it/it/it/dettaglio-scheda/21760.html`) restituisce **HTTP 404 Not Found** e la classificazione omette il nuovo ISEE per specifiche prestazioni familiari e per l'inclusione introdotto dalla L. 199/2025.

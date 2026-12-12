@@ -181,7 +181,7 @@ export const MODULE_EN_SLUGS: Record<string, { slug: string; publishedEn: boolea
     'modulo-20-sanita-territoriale': { slug: 'healthcare-and-ssn', publishedEn: true },
     'modulo-21-anziani-caregiver': { slug: 'older-adults-and-caregivers', publishedEn: false },
     'modulo-22-universita-giovani': { slug: 'university-and-students', publishedEn: false },
-    'modulo-23-bonus-isee': { slug: 'benefits-and-isee', publishedEn: false },
+    'modulo-23-bonus-isee': { slug: 'benefits-and-isee', publishedEn: true },
     'modulo-24-casa-digitale': { slug: 'smart-home-security', publishedEn: false },
     'modulo-25-fisco-cittadini': { slug: 'taxes-and-citizens', publishedEn: false },
     'modulo-26-poste-pagamenti': { slug: 'post-office-payments-and-certificates', publishedEn: false },
@@ -758,6 +758,72 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
     'modulo-14-soldi-banche-truffe/truffa-trading-online': {
         itPath: '/moduli/modulo-14-soldi-banche-truffe/truffa-trading-online-investimenti-falsi/',
         enPath: '/en/guides/money-banking-and-scams/online-trading-and-investment-scams/',
+        publishedEn: true,
+    },
+    // --- FASE 3: Modulo 23 (Bonus, ISEE e Agevolazioni) ---
+    'modulo-23-bonus-isee/isee-cose-serve': {
+        itPath: '/moduli/modulo-23-bonus-isee/isee-cose-e-quando-serve/',
+        enPath: '/en/guides/benefits-and-isee/what-is-isee-and-when-you-need-it/',
+        publishedEn: true,
+    },
+    'modulo-23-bonus-isee/bonus-sociali-luce-gas': {
+        itPath: '/moduli/modulo-23-bonus-isee/bonus-sociali-luce-gas-acqua/',
+        enPath: '/en/guides/benefits-and-isee/social-electricity-gas-and-water-bonuses/',
+        publishedEn: true,
+    },
+    'modulo-23-bonus-isee/assegno-unico': {
+        itPath: '/moduli/modulo-23-bonus-isee/assegno-unico-universale/',
+        enPath: '/en/guides/benefits-and-isee/assegno-unico-child-allowance/',
+        publishedEn: true,
+    },
+    'modulo-23-bonus-isee/bonus-nido': {
+        itPath: '/moduli/modulo-23-bonus-isee/bonus-asilo-nido-domanda/',
+        enPath: '/en/guides/benefits-and-isee/nursery-fee-bonus-asilo-nido/',
+        publishedEn: false,
+    },
+    'modulo-23-bonus-isee/dsu-precompilata': {
+        itPath: '/moduli/modulo-23-bonus-isee/come-preparare-dsu-precompilata-isee/',
+        enPath: '/en/guides/benefits-and-isee/how-to-prepare-precompiled-dsu-isee/',
+        publishedEn: true,
+    },
+    'modulo-23-bonus-isee/documenti-necessari-isee': {
+        itPath: '/moduli/modulo-23-bonus-isee/documenti-necessari-per-isee/',
+        enPath: '/en/guides/benefits-and-isee/documents-needed-for-isee/',
+        publishedEn: true,
+    },
+    'modulo-23-bonus-isee/isee-universitario-guida': {
+        itPath: '/moduli/modulo-23-bonus-isee/isee-universitario-come-funziona/',
+        enPath: '/en/guides/benefits-and-isee/university-isee-how-it-works/',
+        publishedEn: true,
+    },
+    'modulo-23-bonus-isee/carta-acquisti-guida': {
+        itPath: '/moduli/modulo-23-bonus-isee/carta-acquisti-requisiti-domanda/',
+        enPath: '/en/guides/benefits-and-isee/carta-acquisti-prepaid-card/',
+        publishedEn: false,
+    },
+    'modulo-23-bonus-isee/adi-sfl-orientamento': {
+        itPath: '/moduli/modulo-23-bonus-isee/adi-assegno-di-inclusione-sfl/',
+        enPath: '/en/guides/benefits-and-isee/assegno-di-inclusione-adi-and-sfl/',
+        publishedEn: false,
+    },
+    'modulo-23-bonus-isee/stato-domanda-inps-controllo': {
+        itPath: '/moduli/modulo-23-bonus-isee/come-controllare-stato-domanda-inps/',
+        enPath: '/en/guides/benefits-and-isee/check-inps-benefit-claim-status/',
+        publishedEn: true,
+    },
+    'modulo-23-bonus-isee/correzione-errori-isee': {
+        itPath: '/moduli/modulo-23-bonus-isee/come-correggere-errori-isee-dsu/',
+        enPath: '/en/guides/benefits-and-isee/how-to-correct-isee-dsu-errors/',
+        publishedEn: true,
+    },
+    'modulo-23-bonus-isee/differenze-tipi-isee': {
+        itPath: '/moduli/modulo-23-bonus-isee/tipi-di-isee-quale-ti-serve/',
+        enPath: '/en/guides/benefits-and-isee/types-of-isee-which-one-you-need/',
+        publishedEn: false,
+    },
+    'modulo-23-bonus-isee/isee-corrente-quando-servire': {
+        itPath: '/moduli/modulo-23-bonus-isee/isee-corrente-quando-farlo-e-come/',
+        enPath: '/en/guides/benefits-and-isee/current-isee-when-to-apply/',
         publishedEn: true,
     },
 }
