@@ -176,7 +176,7 @@ export const enDictionary: Dictionary = {
         resultPlural: 'results',
         forQuery: 'for',
         emptyPrompt: 'Try a simpler keyword or explore the sections available in English.',
-        suggestions: ['SOS', '112', '1522', 'about', 'privacy', 'accessibility', 'editorial method', 'contact'],
+        suggestions: ['SOS', '112', '1522', '114', 'about', 'privacy', 'terms', 'accessibility', 'editorial method', 'contact'],
         typeLabels: {
             guida: 'Guide',
             lezione: 'Procedure',

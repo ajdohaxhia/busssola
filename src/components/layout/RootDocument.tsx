@@ -38,6 +38,7 @@ export function RootDocument({
 
     return (
         <html lang={cfg.htmlLang} className={cn(inter.variable, fraunces.variable, 'scroll-smooth')} suppressHydrationWarning>
+            {/* eslint-disable-next-line @next/next/no-head-element */}
             <head>
                 {/* Applica il tema prima del rendering, senza flash */}
                 <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />

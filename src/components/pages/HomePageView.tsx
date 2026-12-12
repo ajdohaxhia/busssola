@@ -1,0 +1,674 @@
+import {
+    ArrowRight, Banknote, Briefcase, Calculator, Calendar, FileText,
+    Gift, GraduationCap, Heart, Home as HomeIcon, Newspaper, Scale,
+    Search, Stethoscope, Users, Zap,
+} from 'lucide-react'
+import { GuideSearch } from '@/components/ui/GuideSearch'
+import { Card } from '@/components/ui/Card'
+import { siteStats } from '@/config/siteStats'
+import { CIVIC_NEWS } from '@/data/news'
+import { CIVIC_TEMPLATES } from '@/data/templates'
+import { LEARNING_PATHS } from '@/data/paths'
+import { getModuleById } from '@/data/modules/index'
+import { SecurityAlertBanner } from '@/components/ui/SecurityAlertBanner'
+import { FilmPlayer } from '@/components/home/FilmPlayer'
+import { EnFallbackNotice } from '@/components/home/EnFallbackNotice'
+import { JsonLd } from '@/components/seo/JsonLd'
+import { filmStructuredData } from '@/data/film'
+import { CREATOR_URL, SITE_URL } from '@/lib/seo-core'
+import { LocalizedLink } from '@/components/ui/LocalizedLink'
+import type { Locale } from '@/i18n/locales'
+import { EN_HOME_COPY } from '@/data/en/pages/home'
+import type { StaticRouteKey } from '@/i18n/routes'
+
+function hrefIfModule(ids: string[], fallback: string) {
+    for (const id of ids) {
+        if (getModuleById(id)) return `/moduli/${id}`
+    }
+    return fallback
+}
+
+function hrefIfTemplate(slugs: string[], fallback: string) {
+    for (const slug of slugs) {
+        if (CIVIC_TEMPLATES.some((t) => t.slug === slug)) return `/modelli/${slug}`
+    }
+    return fallback
+}
+
+const IT_STARTERS = [
+    { label: 'Scadenze', href: '/scadenze', blurb: 'Calendario tasse, F24, IMU e scadenze 2026-2027.', entity: 'Fisco / INPS' },
+    { label: 'Confronti', href: '/confronti', blurb: 'SPID vs CIE, truffe a confronto e tabelle decisionali.', entity: 'Busssola' },
+    { label: 'IT-Wallet', href: '/modelli/it-wallet', blurb: 'Patente e tessera sanitaria su App IO con valore legale.', entity: 'Dipartimento Trasformazione Digitale' },
+    { label: 'SPID', href: '/modelli/spid', blurb: 'Identità digitale per INPS, Ade e Comune.', entity: 'AgID' },
+    { label: 'CIE', href: '/moduli/cie-richiesta', blurb: 'Richiesta, rinnovo e uso della carta elettronica.', entity: 'Comune' },
+    { label: 'ISEE', href: '/modelli/isee-dsu-mini', blurb: 'DSU e attestazione per bonus e prestazioni.', entity: 'INPS' },
+    { label: 'Dedicata a Te', href: '/modelli/carta-dedicata-a-te', blurb: 'Contributo 500 euro spesa per ISEE fino a 15.000 euro.', entity: 'MASAF / INPS' },
+    { label: '730', href: '/modelli/730-precompilato', blurb: 'Precompilato 2026: consultare, correggere, inviare.', entity: 'Agenzia delle Entrate' },
+    { label: 'NASpI', href: '/modelli/naspi', blurb: 'Disoccupazione: domanda entro 68 giorni.', entity: 'INPS' },
+    { label: 'Residenza', href: '/moduli/cambio-residenza', blurb: 'Dichiarazione di cambio residenza, online o allo sportello.', entity: 'ANPR' },
+    { label: 'Passaporto', href: '/modelli/passaporto', blurb: 'Prenotazione in questura e documenti da portare.', entity: 'Polizia di Stato' },
+    { label: 'Bonus', href: '/modelli/bonus-sociali', blurb: 'Bonus sociali luce e gas e altre agevolazioni ISEE.', entity: 'ARERA / INPS' },
+    { label: 'ADI', href: '/modelli/assegno-inclusione', blurb: 'Assegno di Inclusione: requisiti, PAD e rinnovo 18 mesi.', entity: 'INPS' },
+    { label: 'Truffa', href: '/moduli/modulo-03-truffe-phishing', blurb: 'Phishing, SMS falsi, cosa fare dopo un clic.', entity: 'Polizia Postale' },
+    { label: 'Scuola', href: '/moduli/modulo-08-scuola-famiglia', blurb: 'Iscrizioni, registro e tutele per famiglie.', entity: 'Ministero Istruzione' },
+    { label: 'Pensione', href: hrefIfModule(['modulo-27-pensioni-previdenza'], '/moduli/categoria/lavoro'), blurb: 'Domanda INPS, estratto contributivo, vecchiaia e anticipata.', entity: 'INPS' },
+    { label: 'P.IVA', href: hrefIfModule(['modulo-29-partita-iva-forfettario'], '/moduli/modulo-25-fisco-cittadini'), blurb: 'Apertura e adempimenti di base per chi lavora in proprio.', entity: 'Agenzia delle Entrate' },
+    { label: 'Cartelle', href: hrefIfModule(['modulo-28-cartelle-riscossione'], hrefIfTemplate(['pagopa'], '/moduli/categoria/soldi')), blurb: 'Cartelle di pagamento, pagoPA e rateizzazione.', entity: 'Agenzia delle Entrate-Riscossione' },
+    { label: '104', href: hrefIfModule(['modulo-31-disabilita-legge-104'], '/moduli/modulo-21-anziani-caregiver'), blurb: 'Invalidità civile, handicap e permessi per caregiver.', entity: 'INPS' },
+    { label: 'AIRE', href: hrefIfModule(['modulo-34-aire-esteri'], '/moduli/categoria/documenti'), blurb: 'Iscrizione all’anagrafe degli italiani all’estero.', entity: 'Ministero degli Esteri' },
+]
+
+const IT_FIRST_STEPS = [
+    { n: '01', title: 'SPID e CIE', text: 'La chiave per i servizi pubblici. Confronta i provider e usa IT-Wallet.', href: '/modelli/spid' },
+    { n: '02', title: 'IT-Wallet', text: 'Patente di guida e tessera sanitaria su App IO con valore legale.', href: '/modelli/it-wallet' },
+    { n: '03', title: 'pagoPA e App IO', text: 'Pagamenti alla PA e avvisi sul canale ufficiale, non via SMS.', href: '/modelli/pagopa' },
+    { n: '04', title: 'Kit documenti', text: 'Cosa tenere in ordine: identità, sanitario, fiscale, casa.', href: '/moduli/modulo-99-kit-checklist' },
+]
+
+const FEATURED_TEMPLATE_SLUGS = ['730-precompilato', 'it-wallet', 'isee-dsu-mini', 'carta-dedicata-a-te', 'naspi', 'spid', 'passaporto', 'cambio-residenza']
+const HOME_PATH_IDS = ['inizia-da-qui', 'documenti-essenziali', 'lavoro-e-diritti', 'genitori-famiglie']
+
+const IT_AUDIENCES = [
+    {
+        title: 'Famiglie',
+        icon: Heart,
+        links: [
+            { label: 'ISEE e DSU 2026', href: '/modelli/isee-dsu-mini' },
+            { label: 'Carta Dedicata a Te', href: '/modelli/carta-dedicata-a-te' },
+            { label: 'Assegno Unico', href: '/modelli/assegno-unico' },
+            { label: 'Assegno Inclusione', href: '/modelli/assegno-inclusione' },
+        ],
+    },
+    {
+        title: 'Lavoratori',
+        icon: Briefcase,
+        links: [
+            { label: '730 precompilato', href: '/modelli/730-precompilato' },
+            { label: 'NASpI', href: '/modelli/naspi' },
+            { label: 'Patente Cantieri', href: '/modelli/patente-crediti-cantieri' },
+            { label: 'Busta paga', href: hrefIfModule(['busta-paga'], '/moduli/modulo-12-lavoro-diritti') },
+        ],
+    },
+    {
+        title: 'Studenti',
+        icon: GraduationCap,
+        links: [
+            { label: 'ISEE universitario', href: '/moduli/modulo-22-universita-giovani' },
+            { label: 'Borse e tasse', href: '/moduli/categoria/universita' },
+            { label: 'Materiali per le scuole', href: '/scuole' },
+        ],
+    },
+    {
+        title: 'Caregiver',
+        icon: Users,
+        links: [
+            { label: 'Legge 104 e invalidità', href: hrefIfModule(['modulo-31-disabilita-legge-104'], '/moduli/modulo-21-anziani-caregiver') },
+            { label: 'Delega INPS', href: '/modelli/delega-inps' },
+            { label: 'SPID per un familiare', href: '/moduli/modulo-21-anziani-caregiver' },
+        ],
+    },
+]
+
+const AUDIENCE_ICONS = [Heart, Briefcase, GraduationCap, Users] as const
+
+const IT_AREAS = [
+    { title: 'Scadenze', icon: Calendar, href: '/scadenze' },
+    { title: 'Confronti', icon: Scale, href: '/confronti' },
+    { title: 'Documenti', icon: FileText, href: '/moduli/categoria/documenti' },
+    { title: 'Fisco e 730', icon: Banknote, href: '/modelli/730-precompilato' },
+    { title: 'Lavoro', icon: Briefcase, href: '/moduli/categoria/lavoro' },
+    { title: 'Casa', icon: HomeIcon, href: '/moduli/categoria/casa' },
+    { title: 'Sanità', icon: Stethoscope, href: '/moduli/categoria/sanita' },
+    { title: 'Scuola', icon: GraduationCap, href: '/moduli/categoria/scuola' },
+    { title: 'Caregiver', icon: Users, href: '/moduli/categoria/anziani' },
+    { title: 'Modelli', icon: FileText, href: '/modelli' },
+]
+
+const AREA_ICONS = [Calendar, Scale, FileText, Banknote, Briefcase, HomeIcon, Stethoscope, GraduationCap, Users, FileText] as const
+
+function SectionHead({
+    title,
+    href,
+    routeKey,
+    linkLabel,
+    locale = 'it',
+}: {
+    title: string
+    href?: string
+    routeKey?: StaticRouteKey
+    linkLabel?: string
+    locale?: Locale
+}) {
+    const defaultLabel = locale === 'en' ? 'View all' : 'Vedi tutti'
+    return (
+        <div className="flex items-end justify-between gap-4">
+            <h2 className="text-3xl font-display font-semibold">{title}</h2>
+            {(href || routeKey) && (
+                <LocalizedLink
+                    href={href}
+                    routeKey={routeKey}
+                    locale={locale}
+                    className="text-sm font-semibold text-primary inline-flex items-center gap-1 shrink-0"
+                >
+                    {linkLabel ?? defaultLabel} <ArrowRight className="w-4 h-4" />
+                </LocalizedLink>
+            )}
+        </div>
+    )
+}
+
+export function HomePageView({ locale = 'it' }: { locale?: Locale }) {
+    const isEn = locale === 'en'
+    const en = EN_HOME_COPY
+
+    const latestNews = [...CIVIC_NEWS].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3)
+    const featuredTemplates = FEATURED_TEMPLATE_SLUGS
+        .map((slug) => CIVIC_TEMPLATES.find((t) => t.slug === slug))
+        .filter((t): t is NonNullable<typeof t> => Boolean(t))
+    const homePaths = HOME_PATH_IDS
+        .map((id) => LEARNING_PATHS.find((p) => p.id === id))
+        .filter((p): p is NonNullable<typeof p> => Boolean(p))
+
+    const starters = isEn ? en.starters : IT_STARTERS
+    const firstSteps = isEn ? en.firstSteps : IT_FIRST_STEPS
+
+    return (
+        <div className="space-y-20 pb-24 pt-8">
+            {isEn && <EnFallbackNotice />}
+
+            <section className="max-w-3xl mx-auto text-center space-y-6 px-2">
+                <p className="text-sm font-medium text-primary">{isEn ? en.eyebrow : 'Guida civica · Italia 2026'}</p>
+                <h1 className="text-5xl md:text-7xl font-display font-semibold tracking-tight leading-[1.05]">
+                    {isEn ? en.headline : 'Dal dubbio alla pratica ufficiale.'}
+                </h1>
+                <p className="text-lg md:text-xl text-secondary leading-relaxed">
+                    {isEn ? (
+                        <>
+                            {siteStats.guidesCount} guides, {siteStats.templatesCount} document kits and {siteStats.newsCount} civic updates{' '}
+                            {en.subtitleSuffix}
+                        </>
+                    ) : (
+                        <>
+                            {siteStats.guidesCount} guide, {siteStats.templatesCount} kit documentali e {siteStats.newsCount} novità
+                            verificate su INPS, Agenzia delle Entrate e Ministeri. Gratuito, senza login.
+                        </>
+                    )}
+                </p>
+                <GuideSearch />
+                <p className="text-sm text-muted">
+                    {isEn ? en.searchHintBefore : 'La ricerca copre guide, procedure, modelli e novità.'}{' '}
+                    <LocalizedLink routeKey="sitemap" locale={locale} className="font-semibold text-primary hover:underline">
+                        {isEn ? en.searchHintLink : 'Sfoglia la mappa completa del sito'}
+                    </LocalizedLink>
+                    {isEn ? en.searchHintAfter : '.'}
+                </p>
+                <div className="flex flex-wrap justify-center gap-2 pt-2">
+                    {starters.map((item) => (
+                        <LocalizedLink
+                            key={item.label}
+                            href={item.href}
+                            locale={locale}
+                            className="px-4 py-2 rounded-full border border-border bg-surface text-sm hover:border-primary"
+                        >
+                            {item.label}
+                        </LocalizedLink>
+                    ))}
+                </div>
+                <p className="text-sm text-muted">
+                    {isEn ? en.emergencyPrefix : 'Hai un’urgenza digitale o sei in pericolo?'}{' '}
+                    <LocalizedLink routeKey="sos" locale={locale} className="font-semibold text-primary hover:underline">
+                        {isEn ? en.emergencyCta : "Ho un'urgenza"}
+                    </LocalizedLink>
+                </p>
+                {isEn && (
+                    <p className="text-xs text-muted border border-border bg-surface rounded-xl px-4 py-2.5 inline-block">
+                        {en.courtesyNotice}
+                    </p>
+                )}
+            </section>
+
+            {isEn && (
+                <section className="rounded-2xl border border-primary/25 bg-primary/5 p-6 md:p-8 space-y-4">
+                    <h2 className="text-xl font-display font-semibold">{en.englishNowHeading}</h2>
+                    <div className="flex flex-wrap gap-2.5">
+                        {en.englishNowLinks.map((item) => (
+                            <LocalizedLink
+                                key={item.routeKey}
+                                routeKey={item.routeKey}
+                                locale="en"
+                                className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-surface px-3.5 py-2 text-sm font-medium text-foreground hover:border-primary"
+                            >
+                                {item.label}
+                                <ArrowRight className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
+                            </LocalizedLink>
+                        ))}
+                    </div>
+                </section>
+            )}
+
+            {/* Film completo IL POSTO VUOTO: facciata click-to-load, nessuna richiesta a YouTube prima del play */}
+            <JsonLd data={filmStructuredData(SITE_URL, `${CREATOR_URL}#person`, locale)} />
+            <FilmPlayer />
+
+            {/* FESTIVE-START: card stagionale di dicembre */}
+            <section
+                aria-labelledby="dicembre-in-una-bussola"
+                className="relative overflow-hidden rounded-xl border border-sos/25 bg-sos-bg p-6 md:p-8"
+            >
+                <svg aria-hidden="true" viewBox="0 0 120 120" className="pointer-events-none absolute -right-6 -top-6 h-36 w-36 text-success/15">
+                    <path fill="currentColor" d="M60 4 L74 40 L64 40 L84 70 L70 70 L96 108 L24 108 L50 70 L36 70 L56 40 L46 40 Z" />
+                </svg>
+                <div className="relative space-y-4 max-w-3xl">
+                    <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-sos">
+                        <Gift className="h-4 w-4" aria-hidden="true" /> {isEn ? en.festiveBadge : 'Speciale feste · Dicembre 2026'}
+                    </p>
+                    <h2 id="dicembre-in-una-bussola" className="font-display text-2xl md:text-3xl font-semibold">
+                        {isEn ? en.festiveTitle : 'Dicembre in una bussola: pagamenti e scadenze prima delle feste'}
+                    </h2>
+                    {isEn ? (
+                        <ul className="grid gap-2 text-sm text-secondary sm:grid-cols-2">
+                            {en.festiveBullets.map((b) => (
+                                <li key={`${b.date}-${b.text}`}><strong className="text-foreground">{b.date}</strong> · {b.text}</li>
+                            ))}
+                        </ul>
+                    ) : (
+                        <ul className="grid gap-2 text-sm text-secondary sm:grid-cols-2">
+                            <li><strong className="text-foreground">15 dic</strong> · Domande Rottamazione enti locali e prima tranche ADI</li>
+                            <li><strong className="text-foreground">16 dic</strong> · Saldo IMU 2026</li>
+                            <li><strong className="text-foreground">16 dic</strong> · Primo acquisto con la Carta «Dedicata a te»</li>
+                            <li><strong className="text-foreground">16-17 dic</strong> · Assegno unico, domande senza variazioni</li>
+                            <li><strong className="text-foreground">23 dic</strong> · Ricarica ADI anticipata per Natale</li>
+                            <li><strong className="text-foreground">28 dic</strong> · Acconto IVA (il 27 è domenica)</li>
+                        </ul>
+                    )}
+                    <div className="flex flex-wrap gap-3">
+                        <LocalizedLink
+                            href="/novita/calendario-civico-dicembre-2026-pensioni-adi-imu-rottamazioni"
+                            locale={locale}
+                            badgeClassName="ml-1 inline-flex items-center rounded border border-background/30 px-1 py-0 text-[9px] font-semibold uppercase text-background/80"
+                            className="inline-flex items-center gap-2 rounded-md bg-foreground px-4 py-2 text-sm font-semibold text-background hover:bg-primary-hover"
+                        >
+                            {isEn ? en.festiveCalendarCta : 'Leggi il calendario completo'} <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                        </LocalizedLink>
+                        <LocalizedLink
+                            routeKey="toolThirteenthMonth"
+                            locale={locale}
+                            className="inline-flex items-center gap-2 rounded-md border border-border bg-surface px-4 py-2 text-sm font-semibold text-foreground hover:border-foreground/40"
+                        >
+                            {isEn ? en.festiveTredicesimaCta : 'Calcola la tredicesima'}
+                        </LocalizedLink>
+                    </div>
+                </div>
+            </section>
+            {/* FESTIVE-END */}
+
+            <SecurityAlertBanner variant="home" locale={locale} />
+
+            <section className="space-y-6">
+                <SectionHead
+                    title={isEn ? en.firstStepsTitle : 'Inizia da qui'}
+                    href="/percorsi/inizia-da-qui"
+                    linkLabel={isEn ? en.firstStepsLink : 'Percorso completo'}
+                    locale={locale}
+                />
+                <p className="text-secondary max-w-2xl">
+                    {isEn ? en.firstStepsSub : 'Il kit civico di partenza: identità digitale, documenti e pagamenti alla PA. Poi scegli la pratica che ti serve.'}
+                </p>
+                <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    {firstSteps.map((step) => (
+                        <LocalizedLink key={step.n} href={step.href} locale={locale} hideItalianBadge>
+                            <Card className="p-6 h-full space-y-3 hover:border-primary">
+                                <div className="flex items-center justify-between gap-2">
+                                    <p className="font-display text-2xl text-primary">{step.n}</p>
+                                    {isEn && (
+                                        <span className="rounded border border-border bg-surface-muted px-1.5 py-0.5 text-[10px] font-semibold uppercase text-muted">
+                                            IT
+                                        </span>
+                                    )}
+                                </div>
+                                <h3 className="font-display font-semibold text-xl">{step.title}</h3>
+                                <p className="text-sm text-secondary leading-relaxed">{step.text}</p>
+                            </Card>
+                        </LocalizedLink>
+                    ))}
+                </div>
+            </section>
+
+            <section className="space-y-6">
+                <SectionHead
+                    title={isEn ? en.toolsTitle : 'Simulatori e Strumenti Interattivi'}
+                    routeKey="tools"
+                    linkLabel={isEn ? en.toolsLink : 'Tutti gli strumenti'}
+                    locale={locale}
+                />
+                <p className="text-secondary max-w-2xl">
+                    {isEn
+                        ? en.toolsSub
+                        : 'Calcolatori pratici ed educativi eseguiti al 100% in locale nel tuo browser. Nessun dato personale viene salvato né inviato a server esterni.'}
+                </p>
+                <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                    {(isEn
+                        ? [
+                            { ...en.tools[0], icon: Gift, iconCls: 'bg-rose-500/10 text-rose-600 dark:text-rose-400', cardCls: 'border-primary/30' },
+                            { ...en.tools[1], icon: Calculator, iconCls: 'bg-primary/10 text-primary', cardCls: '' },
+                            { ...en.tools[2], icon: Gift, iconCls: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400', cardCls: '' },
+                            { ...en.tools[3], icon: Search, iconCls: 'bg-blue-500/10 text-blue-600 dark:text-blue-400', cardCls: '' },
+                            { ...en.tools[4], icon: Zap, iconCls: 'bg-amber-500/10 text-amber-600 dark:text-amber-400', cardCls: '' },
+                        ]
+                        : [
+                            { title: 'Tredicesima Netta', text: 'Simula la gratifica natalizia da RAL o mensile con ratei, contributi IVS, IRPEF e Bonus Natale.', href: '/tool/calcolo-tredicesima/', icon: Gift, iconCls: 'bg-rose-500/10 text-rose-600 dark:text-rose-400', cardCls: 'border-primary/30' },
+                            { title: 'Stipendio Netto', text: 'Da RAL a netto mensile e annuo con le 3 aliquote IRPEF, contributi IVS e detrazioni TUIR.', href: '/tool/calcolo-stipendio-netto', icon: Calculator, iconCls: 'bg-primary/10 text-primary', cardCls: '' },
+                            { title: 'Trova-Bonus', text: 'Questionario guidato in 5 passi per scoprire i sostegni pubblici compatibili con il tuo nucleo e ISEE.', href: '/tool/trova-bonus', icon: Gift, iconCls: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400', cardCls: '' },
+                            { title: 'Trova la Procedura', text: "Carta d'identità, passaporto, NASpI o dimissioni: primo passo, documenti e link ufficiale .gov.it.", href: '/tool/trova-procedura', icon: Search, iconCls: 'bg-blue-500/10 text-blue-600 dark:text-blue-400', cardCls: '' },
+                            { title: 'Consumi Elettrici', text: 'Calcola quanto spendi in bolletta per condizionatore, lavatrice e boiler con tariffa ARERA e consigli ENEA.', href: '/tool/calcolo-consumo-elettrico', icon: Zap, iconCls: 'bg-amber-500/10 text-amber-600 dark:text-amber-400', cardCls: '' },
+                        ]
+                    ).map((tool) => (
+                        <LocalizedLink key={tool.href} href={tool.href} locale={locale} hideItalianBadge>
+                            <Card className={`p-6 h-full space-y-3 hover:border-primary ${tool.cardCls}`}>
+                                <div className="flex items-center justify-between">
+                                    <span className={`w-10 h-10 flex items-center justify-center rounded-lg ${tool.iconCls}`}>
+                                        <tool.icon className="w-5 h-5" />
+                                    </span>
+                                    {isEn && (
+                                        <span className="rounded border border-border bg-surface-muted px-1.5 py-0.5 text-[10px] font-semibold uppercase text-muted">
+                                            IT
+                                        </span>
+                                    )}
+                                </div>
+                                <h3 className="font-display font-semibold text-xl">{tool.title}</h3>
+                                <p className="text-sm text-secondary leading-relaxed">{tool.text}</p>
+                            </Card>
+                        </LocalizedLink>
+                    ))}
+                </div>
+            </section>
+
+            <section className="space-y-6">
+                <SectionHead
+                    title={isEn ? en.specialTitle : 'Guide speciali e confronti 2026–2027'}
+                    routeKey="taxGuides"
+                    linkLabel={isEn ? en.specialLink : 'Tutte le guide'}
+                    locale={locale}
+                />
+                <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    {(isEn
+                        ? en.specialCards
+                        : [
+                            { tag: 'INPS · DSU 2027', title: 'ISEE 2027 e BTP', text: 'Documenti 2025, esclusione titoli fino a 50.000€ e rinnovo DSU precompilata.', href: '/isee-2027/' },
+                            { tag: 'Agevolazioni', title: 'Guida Bonus 2027', text: 'Assegno Unico, Carta Dedicata a Te, bonus asilo nido e bollette per fasce ISEE.', href: '/bonus-2027/' },
+                            { tag: 'Previdenza', title: 'Pensioni 2027', text: 'Vecchiaia, anticipata, APE Sociale e cedolino di dicembre con tredicesima.', href: '/pensioni-2027/' },
+                            { tag: 'Fisco · AdER', title: 'Rateizzazione Cartelle', text: 'Fino a 84 e 96 rate senza ISEE fino a 120.000€ e rottamazione enti locali.', href: '/guide/rateizzazione-cartelle/' },
+                            { tag: 'Tributi · F24', title: 'Modello F24 Acconti', text: 'Codici tributo 4034 e 1791, metodo storico vs previsionale e ravvedimento.', href: '/guide/f24-acconti/' },
+                            { tag: 'Identità Digitale', title: 'SPID vs CIE vs IT-Wallet', text: 'Confronto completo su costi, livelli 1-2-3, chip NFC e patente su App IO.', href: '/confronti/spid-cie-it-wallet/' },
+                            { tag: 'Difesa Digitale', title: 'Matrice Truffe & Phishing', text: 'Smishing SMS, false telefonate banca, siti clone CIE, ClickFix e finte PEC.', href: '/confronti/truffe-come-riconoscerle/' },
+                            { tag: 'Busssola AI', title: 'AI Gratis e Privacy', text: 'ChatGPT, Gemini e Claude a confronto per studio e lavoro senza perdere dati.', href: '/ai/' },
+                        ]
+                    ).map((card) => (
+                        <LocalizedLink key={card.href} href={card.href} locale={locale} hideItalianBadge>
+                            <Card className="p-5 h-full space-y-2 hover:border-primary">
+                                <div className="flex items-center justify-between gap-2">
+                                    <p className="text-xs font-medium text-primary">{card.tag}</p>
+                                    {isEn && (
+                                        <span className="rounded border border-border bg-surface-muted px-1 py-0.5 text-[9px] font-semibold uppercase text-muted">
+                                            IT
+                                        </span>
+                                    )}
+                                </div>
+                                <h3 className="font-display font-semibold text-lg">{card.title}</h3>
+                                <p className="text-sm text-secondary">{card.text}</p>
+                            </Card>
+                        </LocalizedLink>
+                    ))}
+                </div>
+            </section>
+
+            <section className="space-y-6">
+                <SectionHead
+                    title={isEn ? en.popularTitle : 'Procedure più cercate'}
+                    routeKey="guides"
+                    linkLabel={isEn ? en.popularLink : 'Tutte le guide'}
+                    locale={locale}
+                />
+                <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    {starters.map((item) => (
+                        <LocalizedLink key={item.label} href={item.href} locale={locale} hideItalianBadge>
+                            <Card className="p-5 h-full space-y-2 hover:border-primary">
+                                <div className="flex items-center justify-between gap-2">
+                                    <p className="text-xs font-medium text-primary">{item.entity}</p>
+                                    {isEn && (
+                                        <span className="rounded border border-border bg-surface-muted px-1 py-0.5 text-[9px] font-semibold uppercase text-muted">
+                                            IT
+                                        </span>
+                                    )}
+                                </div>
+                                <h3 className="font-display font-semibold text-lg">{item.label}</h3>
+                                <p className="text-sm text-secondary leading-relaxed">{item.blurb}</p>
+                            </Card>
+                        </LocalizedLink>
+                    ))}
+                </div>
+            </section>
+
+            <section className="space-y-6">
+                <SectionHead
+                    title={isEn ? en.templatesTitle : 'Modelli da stampare'}
+                    routeKey="templates"
+                    linkLabel={isEn ? en.templatesLink : 'Tutti i kit'}
+                    locale={locale}
+                />
+                <p className="text-secondary max-w-2xl">
+                    {isEn
+                        ? en.templatesSub
+                        : 'Liste di documenti e passi. Non sono PDF ufficiali di INPS o dell’Agenzia delle Entrate: servono a preparare la pratica.'}
+                </p>
+                <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    {featuredTemplates.map((t) => (
+                        <LocalizedLink key={t.slug} href={`/modelli/${t.slug}`} locale={locale} hideItalianBadge>
+                            <Card className="p-6 h-full space-y-2 hover:border-primary">
+                                <div className="flex items-center justify-between gap-2">
+                                    <p className="text-xs font-medium text-primary">{t.shortTitle} · {t.officialEntity}</p>
+                                    {isEn && (
+                                        <span className="rounded border border-border bg-surface-muted px-1 py-0.5 text-[9px] font-semibold uppercase text-muted">
+                                            IT
+                                        </span>
+                                    )}
+                                </div>
+                                <h3 className="font-display font-semibold text-lg">{t.title}</h3>
+                                <p className="text-sm text-secondary line-clamp-2">{t.summary}</p>
+                            </Card>
+                        </LocalizedLink>
+                    ))}
+                </div>
+            </section>
+
+            <section className="space-y-6">
+                <SectionHead
+                    title={isEn ? en.newsTitle : 'Cosa è cambiato nel 2026'}
+                    routeKey="news"
+                    linkLabel={isEn ? en.newsLink : 'Archivio'}
+                    locale={locale}
+                />
+                <div className="grid md:grid-cols-3 gap-4">
+                    {latestNews.map((n) => (
+                        <LocalizedLink key={n.slug} href={`/novita/${n.slug}`} locale={locale} hideItalianBadge>
+                            <Card className="p-6 h-full flex flex-col justify-between space-y-3 hover:border-primary transition-all">
+                                <div className="space-y-2">
+                                    <div className="flex items-center justify-between gap-2">
+                                        <p className="text-xs text-muted flex items-center gap-1.5">
+                                            <Newspaper className="w-3.5 h-3.5 text-primary" />{n.date}
+                                        </p>
+                                        <div className="flex items-center gap-1.5">
+                                            {n.sources[0] && (
+                                                <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full">
+                                                    {n.sources[0].organization}
+                                                </span>
+                                            )}
+                                            {isEn && (
+                                                <span className="rounded border border-border bg-surface-muted px-1 py-0.5 text-[9px] font-semibold uppercase text-muted">
+                                                    IT
+                                                </span>
+                                            )}
+                                        </div>
+                                    </div>
+                                    <h3 className="font-display font-semibold text-lg leading-snug">{n.title}</h3>
+                                    <p className="text-sm text-secondary line-clamp-3">{n.summary}</p>
+                                </div>
+                                <div className="pt-3 border-t border-border/40 text-xs flex items-center justify-between text-primary font-medium">
+                                    <span className="inline-flex items-center gap-1.5">
+                                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                                        {isEn ? en.newsVerifiedPrefix : 'Fonte verificata:'} {n.sources[0]?.organization || (isEn ? 'Official' : 'Ufficiale')}
+                                    </span>
+                                    <span>↗</span>
+                                </div>
+                            </Card>
+                        </LocalizedLink>
+                    ))}
+                </div>
+                <p className="text-sm text-muted">
+                    {isEn ? en.newsFeedBefore : 'Ogni notizia indica ente, fonte primaria e data di verifica.'}{' '}
+                    <a href={isEn ? '/en/feed.xml' : '/feed.xml'} className="font-semibold text-primary hover:underline">
+                        {isEn ? en.newsFeedCta : 'Segui il feed RSS delle novità'}
+                    </a>
+                    .
+                </p>
+            </section>
+
+            <section className="space-y-6">
+                <SectionHead
+                    title={isEn ? en.pathsTitle : 'Percorsi'}
+                    routeKey="paths"
+                    linkLabel={isEn ? en.pathsLink : 'Tutti i percorsi'}
+                    locale={locale}
+                />
+                <div className="grid sm:grid-cols-2 gap-4">
+                    {homePaths.map((path) => (
+                        <LocalizedLink key={path.id} href={`/percorsi/${path.id}`} locale={locale} hideItalianBadge>
+                            <Card className="p-6 h-full space-y-2 hover:border-primary">
+                                <div className="flex items-center justify-between gap-2">
+                                    <p className="text-xs font-medium text-primary">{path.estimatedDuration} · {path.level}</p>
+                                    {isEn && (
+                                        <span className="rounded border border-border bg-surface-muted px-1 py-0.5 text-[9px] font-semibold uppercase text-muted">
+                                            IT
+                                        </span>
+                                    )}
+                                </div>
+                                <h3 className="font-display font-semibold text-xl">{path.title}</h3>
+                                <p className="text-sm text-secondary leading-relaxed">{path.description}</p>
+                            </Card>
+                        </LocalizedLink>
+                    ))}
+                </div>
+            </section>
+
+            <section className="space-y-6">
+                <h2 className="text-3xl font-display font-semibold">{isEn ? en.audienceTitle : 'Per chi sei'}</h2>
+                <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    {(isEn ? en.audiences : IT_AUDIENCES).map((row, idx) => {
+                        const Icon = AUDIENCE_ICONS[idx]
+                        return (
+                            <Card key={row.title} className="p-6 space-y-4">
+                                <div className="flex items-center gap-2">
+                                    <Icon className="w-5 h-5 text-primary" />
+                                    <h3 className="font-display font-semibold text-lg">{row.title}</h3>
+                                </div>
+                                <ul className="space-y-2">
+                                    {row.links.map((link) => (
+                                        <li key={link.label}>
+                                            <LocalizedLink href={link.href} locale={locale} className="text-sm text-secondary hover:text-primary inline-flex items-center gap-1">
+                                                {link.label}
+                                                <ArrowRight className="w-3 h-3" />
+                                            </LocalizedLink>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </Card>
+                        )
+                    })}
+                </div>
+            </section>
+
+            <section className="space-y-6">
+                <h2 className="text-3xl font-display font-semibold">{isEn ? en.areasTitle : 'Esplora per area'}</h2>
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+                    {(isEn ? en.areas : IT_AREAS).map((area, idx) => {
+                        const Icon = AREA_ICONS[idx]
+                        return (
+                            <LocalizedLink key={area.title} href={area.href} locale={locale} hideItalianBadge>
+                                <Card className="p-5 flex items-center justify-between gap-2 hover:border-primary">
+                                    <span className="flex items-center gap-3">
+                                        <Icon className="w-5 h-5 text-primary" />
+                                        <span className="font-medium text-sm">{area.title}</span>
+                                    </span>
+                                    {isEn && (
+                                        <span className="rounded border border-border bg-surface-muted px-1 py-0.5 text-[9px] font-semibold uppercase text-muted">
+                                            IT
+                                        </span>
+                                    )}
+                                </Card>
+                            </LocalizedLink>
+                        )
+                    })}
+                </div>
+            </section>
+
+            <section>
+                <LocalizedLink routeKey="schools" locale={locale} hideItalianBadge>
+                    <Card className="p-8 md:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6 hover:border-primary">
+                        <div className="space-y-2 max-w-2xl">
+                            <p className="text-sm font-medium text-primary">
+                                {isEn ? en.schoolsKicker : 'Scuole'}
+                                {isEn && (
+                                    <span className="ml-2 rounded border border-border bg-surface-muted px-1 py-0.5 text-[9px] font-semibold uppercase text-muted">
+                                        IT
+                                    </span>
+                                )}
+                            </p>
+                            <h2 className="text-2xl font-display font-semibold">
+                                {isEn ? en.schoolsTitle : 'Lezioni pronte per la cittadinanza digitale'}
+                            </h2>
+                            <p className="text-secondary">
+                                {isEn
+                                    ? en.schoolsDesc
+                                    : 'Piani da 45–60 minuti su phishing, privacy e SPID/CIE, pensati per secondaria e laboratori.'}
+                            </p>
+                        </div>
+                        <span className="inline-flex items-center gap-2 text-sm font-semibold text-primary shrink-0">
+                            {isEn ? en.schoolsCta : 'Apri i materiali'} <ArrowRight className="w-4 h-4" />
+                        </span>
+                    </Card>
+                </LocalizedLink>
+            </section>
+
+            <section className="rounded-3xl border border-border bg-surface p-8 md:p-10 space-y-4">
+                <h2 className="text-2xl font-display font-semibold">
+                    {isEn ? en.compassTitle : 'Una bussola, non uno sportello'}
+                </h2>
+                <p className="text-secondary max-w-3xl leading-relaxed">
+                    {isEn
+                        ? `${en.compassDescPrefix} ${siteStats.lastEditorialReview}.`
+                        : `Busssola è una risorsa civica open source: traduce procedure pubbliche in passi chiari, con fonti istituzionali. Non è un sito della Pubblica Amministrazione e non sostituisce INPS, Agenzia delle Entrate o i Comuni. Aggiornato al ${siteStats.lastEditorialReview}.`}
+                </p>
+                <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
+                    {(isEn
+                        ? en.compassLinks
+                        : [
+                            { routeKey: 'sources' as const, label: 'Fonti' },
+                            { routeKey: 'editorialMethod' as const, label: 'Metodo' },
+                            { routeKey: 'search' as const, label: 'Cerca nel sito' },
+                            { routeKey: 'sitemap' as const, label: 'Mappa del sito' },
+                            { routeKey: 'about' as const, label: "Cos'è Busssola" },
+                            { routeKey: 'sos' as const, label: "Ho un'urgenza" },
+                        ]
+                    ).map((link) => (
+                        <LocalizedLink key={link.routeKey} routeKey={link.routeKey} locale={locale} className="font-semibold text-primary hover:underline">
+                            {link.label}
+                        </LocalizedLink>
+                    ))}
+                    <a href={siteStats.githubUrl} className="font-semibold text-primary hover:underline" target="_blank" rel="noopener noreferrer">
+                        {isEn ? en.githubLabel : 'Codice su GitHub'}
+                    </a>
+                </div>
+            </section>
+        </div>
+    )
+}

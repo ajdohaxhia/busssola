@@ -53,19 +53,17 @@ export function LocalizedLink({
             >
                 {children}
                 {!hideItalianBadge && (
-                    <>
-                        <span
-                            aria-hidden="true"
-                            className={
-                                badgeClassName ??
-                                'ml-1.5 inline-flex items-center rounded border border-border bg-surface-muted px-1 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-muted align-middle'
-                            }
-                        >
-                            {dict.header.italianOnlyBadge}
-                        </span>
-                        <span className="sr-only"> {dict.header.italianOnlyHint}</span>
-                    </>
+                    <span
+                        aria-hidden="true"
+                        className={
+                            badgeClassName ??
+                            'ml-1.5 inline-flex items-center rounded border border-border bg-surface-muted px-1 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-muted align-middle'
+                        }
+                    >
+                        {dict.header.italianOnlyBadge}
+                    </span>
                 )}
+                <span className="sr-only"> {dict.header.italianOnlyHint}</span>
             </Link>
         )
     }

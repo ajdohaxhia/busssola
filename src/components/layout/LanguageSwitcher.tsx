@@ -63,6 +63,7 @@ export function LanguageSwitcher({
                                 href={itTarget.href}
                                 hrefLang="it"
                                 lang="it"
+                                data-language-switch="it"
                                 onClick={onSelect}
                                 aria-label={dict.languageSwitcher.switchToItTitle}
                                 className="rounded px-2.5 py-1 text-xs font-semibold text-secondary hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
@@ -83,6 +84,7 @@ export function LanguageSwitcher({
                                 href={enTarget.href}
                                 hrefLang="en"
                                 lang="en"
+                                data-language-switch="en"
                                 onClick={markEnFallbackIfNeeded}
                                 aria-label={
                                     enTarget.translated
@@ -134,6 +136,7 @@ export function LanguageSwitcher({
                     href={itTarget.href}
                     hrefLang="it"
                     lang="it"
+                    data-language-switch="it"
                     onClick={onSelect}
                     aria-label={dict.languageSwitcher.switchToItTitle}
                     title={dict.languageSwitcher.switchToItTitle}
@@ -155,6 +158,7 @@ export function LanguageSwitcher({
                     href={enTarget.href}
                     hrefLang="en"
                     lang="en"
+                    data-language-switch="en"
                     onClick={markEnFallbackIfNeeded}
                     aria-label={
                         enTarget.translated
