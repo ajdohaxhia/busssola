@@ -693,3 +693,10 @@ Tutti gli URL esterni presenti in `src/data/deadlines.ts` (21 URL) sono stati ve
 1. **`appuntamento-agenzia-entrate` (`Come prenotare appuntamento Agenzia Entrate`) — Gravità Alta**: L'URL fonte citato (`.../prenotazione-appuntamenti`, utilizzato anche nella voce `adePrenotazione`) restituisce **HTTP 404 Not Found**.
 2. **`secondo-acconto-imposte-f24` (`Secondo acconto imposte: scadenza 30 novembre e rate F24`) — Gravità Alta**: Presenta come opzione attiva per partite IVA fino a 170.000 € la rateizzazione *"in 5 rate da gennaio a maggio 2027"*, mentre tale rinvio è stato in vigore solo per i periodi 2023–2024 e **non è stato prorogato** per il 2025/2026.
 - *Nota non bloccante (Bassa)*: **`ravvedimento-operoso-orientamento`** (corretto e coerente nel rinviare alle aliquote correnti sul portale AdE); nel riquadro *"For newcomers to Italy"* è stata segnalata la riduzione delle sanzioni ordinarie introdotta dal D.Lgs. 87/2024.
+
+### 3. `modulo-27-pensioni-previdenza` (10/10 lezioni pubblicate `publishedEn: true`)
+
+- *Note non bloccanti (Media / Bassa)*:
+  1. **`pensione-vecchiaia-vs-anticipata` (Media)**: il testo segnala in via generale *"finestra di cinque mesi"* nel 2026 per la pensione anticipata ordinaria. Sulle fonti INPS, la finestra progressiva di 5 mesi nel 2026 (7 nel 2027, 9 nel 2028) riguarda specificamente le ex-Casse del pubblico impiego (CPDEL, CPS, CPI, CPUG), mentre per i dipendenti privati AGO la finestra ordinaria resta di 3 mesi. Precisato nel riquadro *"For newcomers to Italy"*.
+  2. **`domanda-pensione-inps` (Bassa)**: i due pulsanti principali (`inpsPensioneVecchiaia`, `inpsFascicoloPrevidenziale`) e le fonti primarie rispondono HTTP 200; il solo 3° link accessorio elenco patronati (`inpsElencoPatronati`) restituisce HTTP 404 (segnalato nel riquadro informativo).
+  3. **`cedolino-pensione-tredicesima-dicembre`** e **`notifiche-send-indebiti-ricongiunzione`**: tutti gli importi 2026 (`7.954,05 €`, `8.108,99 €`, `11.931,08 €`, `23.862,15 €`, `154,94 €`) e i Messaggi INPS `3923/2026`, `3801/2026` e `3900/2026` verificati con risposta HTTP 200.

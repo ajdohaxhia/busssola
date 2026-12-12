@@ -185,7 +185,7 @@ export const MODULE_EN_SLUGS: Record<string, { slug: string; publishedEn: boolea
     'modulo-24-casa-digitale': { slug: 'smart-home-security', publishedEn: false },
     'modulo-25-fisco-cittadini': { slug: 'taxes-and-citizens', publishedEn: true },
     'modulo-26-poste-pagamenti': { slug: 'post-office-payments-and-certificates', publishedEn: false },
-    'modulo-27-pensioni-previdenza': { slug: 'pensions-and-social-security', publishedEn: false },
+    'modulo-27-pensioni-previdenza': { slug: 'pensions-and-social-security', publishedEn: true },
     'modulo-28-cartelle-riscossione': { slug: 'tax-bills-and-collections', publishedEn: false },
     'modulo-29-partita-iva-forfettario': { slug: 'self-employment-and-vat', publishedEn: false },
     'modulo-30-catasto-imu-successioni': { slug: 'property-cadastre-imu-and-inheritance', publishedEn: false },
@@ -880,6 +880,57 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
     'modulo-25-fisco-cittadini/controlli-bancari-fisco-diritti': {
         itPath: '/moduli/modulo-25-fisco-cittadini/controlli-fisco-conti-correnti-autorizzazione-diritti/',
         enPath: '/en/guides/taxes-and-citizens/bank-account-tax-audits-safeguards/',
+        publishedEn: true,
+    },
+    // --- FASE 3: Modulo 27 (Pensioni e previdenza) ---
+    'modulo-27-pensioni-previdenza/domanda-pensione-inps': {
+        itPath: '/moduli/modulo-27-pensioni-previdenza/come-fare-domanda-pensione-inps/',
+        enPath: '/en/guides/pensions-and-social-security/how-to-apply-for-inps-pension/',
+        publishedEn: true,
+    },
+    'modulo-27-pensioni-previdenza/pensione-vecchiaia-vs-anticipata': {
+        itPath: '/moduli/modulo-27-pensioni-previdenza/pensione-vecchiaia-e-anticipata-differenze/',
+        enPath: '/en/guides/pensions-and-social-security/old-age-vs-early-retirement-pension/',
+        publishedEn: true,
+    },
+    'modulo-27-pensioni-previdenza/ape-sociale-orientamento-2026': {
+        itPath: '/moduli/modulo-27-pensioni-previdenza/ape-sociale-domanda-verifica-2026/',
+        enPath: '/en/guides/pensions-and-social-security/ape-sociale-eligibility-check/',
+        publishedEn: true,
+    },
+    'modulo-27-pensioni-previdenza/estratto-contributivo-inps': {
+        itPath: '/moduli/modulo-27-pensioni-previdenza/come-consultare-estratto-contributivo-inps/',
+        enPath: '/en/guides/pensions-and-social-security/check-inps-contribution-record/',
+        publishedEn: true,
+    },
+    'modulo-27-pensioni-previdenza/ricostituzione-pensione-inps': {
+        itPath: '/moduli/modulo-27-pensioni-previdenza/come-chiedere-ricostituzione-pensione-inps/',
+        enPath: '/en/guides/pensions-and-social-security/request-pension-recalculation-ricostituzione/',
+        publishedEn: true,
+    },
+    'modulo-27-pensioni-previdenza/riscatto-laurea-orientamento': {
+        itPath: '/moduli/modulo-27-pensioni-previdenza/riscatto-laurea-inps-orientamento/',
+        enPath: '/en/guides/pensions-and-social-security/university-degree-buyback-inps/',
+        publishedEn: true,
+    },
+    'modulo-27-pensioni-previdenza/cu-inps-pensionati-730': {
+        itPath: '/moduli/modulo-27-pensioni-previdenza/certificazione-unica-inps-pensionati-730/',
+        enPath: '/en/guides/pensions-and-social-security/inps-cu-and-modello-730-for-pensioners/',
+        publishedEn: true,
+    },
+    'modulo-27-pensioni-previdenza/fascicolo-previdenziale-inps': {
+        itPath: '/moduli/modulo-27-pensioni-previdenza/fascicolo-previdenziale-del-cittadino-inps/',
+        enPath: '/en/guides/pensions-and-social-security/inps-citizen-social-security-file/',
+        publishedEn: true,
+    },
+    'modulo-27-pensioni-previdenza/cedolino-pensione-tredicesima-dicembre': {
+        itPath: '/moduli/modulo-27-pensioni-previdenza/cedolino-pensione-dicembre-tredicesima-bonus-154/',
+        enPath: '/en/guides/pensions-and-social-security/december-pension-payslip-bonus/',
+        publishedEn: true,
+    },
+    'modulo-27-pensioni-previdenza/notifiche-send-indebiti-ricongiunzione': {
+        itPath: '/moduli/modulo-27-pensioni-previdenza/notifiche-inps-su-send-e-ricongiunzione-casse-private/',
+        enPath: '/en/guides/pensions-and-social-security/inps-send-notices-and-fund-aggregations/',
         publishedEn: true,
     },
 }
