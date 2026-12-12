@@ -744,3 +744,7 @@ Tutti gli URL esterni presenti in `src/data/deadlines.ts` (21 URL) sono stati ve
 ### 3. `telefono-rubato` (0/1 lezioni pubblicate — modulo trattenuto `publishedEn: false`)
 
 1. **`telefono-rubato-primi-passi` — Gravità Alta**: il pulsante ufficiale CTA primario (`officialLinksV2[0]`: `psDenunceWeb` -> `https://denunceviaweb.poliziadistato.it/`) restituisce **HTTP 502 Bad Gateway** (sostituito da `https://denunceonline.poliziadistato.it/`).
+
+### 4. `modulo-02-account-security` (2/3 lezioni pubblicate; 1 trattenuta `publishedEn: false`)
+
+1. **`password-strategy` (`Come creare password sicure`) — Gravità Media**: l'unico URL fonte presente (`https://www.acn.gov.it/cittadini/consigli-utili`) restituisce costantemente **HTTP 403 Forbidden** (percorso non più attivo sul portale ACN, mentre il solo `acnHome` risponde 200). Trattenuta in attesa di aggiornamento al link ACN attivo.

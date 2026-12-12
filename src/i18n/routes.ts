@@ -153,7 +153,7 @@ export const CATEGORY_EN_SLUGS: Record<CategoryID, { slug: string; publishedEn: 
 export const MODULE_EN_SLUGS: Record<string, { slug: string; publishedEn: boolean }> = {
     'modulo-01-primo-soccorso': { slug: 'digital-first-aid', publishedEn: true },
     'modulo-01b-primo-soccorso': { slug: 'digital-first-aid-cases', publishedEn: false },
-    'modulo-02-account-security': { slug: 'account-security', publishedEn: false },
+    'modulo-02-account-security': { slug: 'account-security', publishedEn: true },
     'modulo-02b-account-security': { slug: 'privacy-and-security-checkup', publishedEn: false },
     'modulo-03-truffe-phishing': { slug: 'scams-and-phishing', publishedEn: true },
     'modulo-03b-truffe-phishing': { slug: 'specific-scam-cases', publishedEn: true },
@@ -1072,6 +1072,22 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
         itPath: '/moduli/telefono-rubato/telefono-rubato-cosa-fare/',
         enPath: '/en/guides/stolen-or-lost-phone/first-10-minutes-stolen-phone/',
         publishedEn: false,
+    },
+    // --- FASE 4: Modulo 02 (Sicurezza Account e Password) ---
+    'modulo-02-account-security/password-strategy': {
+        itPath: '/moduli/modulo-02-account-security/creare-password-sicure-strategia/',
+        enPath: '/en/guides/account-security/creating-strong-passwords/',
+        publishedEn: false,
+    },
+    'modulo-02-account-security/2fa-activation': {
+        itPath: '/moduli/modulo-02-account-security/come-attivare-autenticazione-due-fattori-2fa/',
+        enPath: '/en/guides/account-security/how-to-enable-2fa/',
+        publishedEn: true,
+    },
+    'modulo-02-account-security/passkey-guide': {
+        itPath: '/moduli/modulo-02-account-security/come-usare-le-passkey-guida-pratica/',
+        enPath: '/en/guides/account-security/how-to-use-passkeys/',
+        publishedEn: true,
     },
 }
 export const TEMPLATE_ROUTES: Record<string, DynamicSlugMapping> = {
