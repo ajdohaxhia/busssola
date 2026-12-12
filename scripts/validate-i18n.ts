@@ -254,6 +254,16 @@ const INTENTIONAL_HEADING_DIFFS: Record<string, IntentionalHeadingDiff> = {
         h3Delta: 0,
         reason: 'Separates 3 IT-only held-back lessons (+1 h2).',
     },
+    '/en/guides/school-and-digital-family/': {
+        h2Delta: 1,
+        h3Delta: 0,
+        reason: 'Separates 3 IT-only held-back lessons (+1 h2).',
+    },
+    '/en/guides/school-and-family-deep-dive/': {
+        h2Delta: 1,
+        h3Delta: 0,
+        reason: 'Separates 1 IT-only held-back lesson (+1 h2).',
+    },
     '/en/guides/money-banking-and-scams/': {
         h2Delta: 1,
         h3Delta: 0,
