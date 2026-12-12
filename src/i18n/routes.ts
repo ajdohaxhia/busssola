@@ -186,7 +186,7 @@ export const MODULE_EN_SLUGS: Record<string, { slug: string; publishedEn: boolea
     'modulo-25-fisco-cittadini': { slug: 'taxes-and-citizens', publishedEn: true },
     'modulo-26-poste-pagamenti': { slug: 'post-office-payments-and-certificates', publishedEn: false },
     'modulo-27-pensioni-previdenza': { slug: 'pensions-and-social-security', publishedEn: true },
-    'modulo-28-cartelle-riscossione': { slug: 'tax-bills-and-collections', publishedEn: false },
+    'modulo-28-cartelle-riscossione': { slug: 'tax-bills-and-collections', publishedEn: true },
     'modulo-29-partita-iva-forfettario': { slug: 'self-employment-and-vat', publishedEn: false },
     'modulo-30-catasto-imu-successioni': { slug: 'property-cadastre-imu-and-inheritance', publishedEn: false },
     'modulo-31-disabilita-legge-104': { slug: 'disability-and-law-104', publishedEn: false },
@@ -931,6 +931,47 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
     'modulo-27-pensioni-previdenza/notifiche-send-indebiti-ricongiunzione': {
         itPath: '/moduli/modulo-27-pensioni-previdenza/notifiche-inps-su-send-e-ricongiunzione-casse-private/',
         enPath: '/en/guides/pensions-and-social-security/inps-send-notices-and-fund-aggregations/',
+        publishedEn: true,
+    },
+    // --- FASE 3: Modulo 28 (Cartelle e riscossione AdeR) ---
+    'modulo-28-cartelle-riscossione/consultare-cartelle-ader': {
+        itPath: '/moduli/modulo-28-cartelle-riscossione/come-consultare-cartelle-agenzia-entrate-riscossione/',
+        enPath: '/en/guides/tax-bills-and-collections/check-tax-bills-ader/',
+        publishedEn: true,
+    },
+    'modulo-28-cartelle-riscossione/pagare-cartelle-ader': {
+        itPath: '/moduli/modulo-28-cartelle-riscossione/come-pagare-cartelle-agenzia-entrate-riscossione/',
+        enPath: '/en/guides/tax-bills-and-collections/pay-ader-tax-bill/',
+        publishedEn: true,
+    },
+    'modulo-28-cartelle-riscossione/rateizzare-cartelle-ader': {
+        itPath: '/moduli/modulo-28-cartelle-riscossione/come-rateizzare-cartelle-agenzia-entrate-riscossione/',
+        enPath: '/en/guides/tax-bills-and-collections/split-ader-tax-bill-instalments/',
+        publishedEn: false,
+    },
+    'modulo-28-cartelle-riscossione/sgravio-autotutela-cartelle': {
+        itPath: '/moduli/modulo-28-cartelle-riscossione/sgravio-autotutela-cartella-non-dovuta/',
+        enPath: '/en/guides/tax-bills-and-collections/debt-cancellation-sgravio-autotutela/',
+        publishedEn: true,
+    },
+    'modulo-28-cartelle-riscossione/cartella-non-riconosciuta': {
+        itPath: '/moduli/modulo-28-cartelle-riscossione/cosa-fare-se-non-riconosci-il-debito-della-cartella/',
+        enPath: '/en/guides/tax-bills-and-collections/unrecognised-ader-tax-debt/',
+        publishedEn: true,
+    },
+    'modulo-28-cartelle-riscossione/ader-area-riservata-deleghe': {
+        itPath: '/moduli/modulo-28-cartelle-riscossione/area-riservata-ader-deleghe-e-app-equiclick/',
+        enPath: '/en/guides/tax-bills-and-collections/ader-reserved-area-delegations-equiclick/',
+        publishedEn: true,
+    },
+    'modulo-28-cartelle-riscossione/rottamazione-quinquies-orientamento': {
+        itPath: '/moduli/modulo-28-cartelle-riscossione/rottamazione-quinquies-2026-orientamento/',
+        enPath: '/en/guides/tax-bills-and-collections/rottamazione-quinquies-guide/',
+        publishedEn: true,
+    },
+    'modulo-28-cartelle-riscossione/rottamazione-quater-sesta-rata-tolleranza': {
+        itPath: '/moduli/modulo-28-cartelle-riscossione/rottamazione-quater-sesta-rata-tolleranza-versamenti/',
+        enPath: '/en/guides/tax-bills-and-collections/rottamazione-november-deadlines-grace-days/',
         publishedEn: true,
     },
 }
