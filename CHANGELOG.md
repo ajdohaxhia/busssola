@@ -1,5 +1,17 @@
 # Changelog
 
+## [Correzioni dei dati — Priorità 5: link] - 2026-12-13
+### Fixed
+- **Link IRPEF**: `/portale/come-si-paga-l-irpef6` sostituito con la pagina aggiornata `/portale/come-si-paga-l-irpef` in notizie, fonti ufficiali e `sourceOfTruth`.
+- **Titoli**: la fonte del secondo acconto non parla più di «rateizzazione», perché l’acconto di novembre si paga in unica soluzione.
+- **Denunce online**: `denunceviaweb.poliziadistato.it` sostituito da `denunceonline.poliziadistato.it`.
+- **Passaporto**: agenda su `passaportonline.poliziadistato.it` senza www.
+- **Guide su minori ed emergenze**: aggiornati i link morti di Commissariato di P.S., Garante privacy, Save the Children, MIM e AGCOM.
+- **Controllo link**: nuovo comando `npm run check:links` e script `scripts/check_external_links.py`.
+
+### Known issues
+- Restano 96 link con errore 404 e 11 irraggiungibili, elencati nel registro di lavoro escluso dal repository.
+
 ## [Correzioni dei dati — Priorità 4: lezioni e trucchi] - 2026-12-13
 ### Fixed
 - **TFR**: la scelta tra azienda e fondo pensione passa da 6 mesi a 60 giorni dall’assunzione per i contratti stipulati dal 1° luglio 2026.
