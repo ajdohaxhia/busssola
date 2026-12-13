@@ -33,10 +33,8 @@ const EN_CATS: { id: CategoryID | 'all'; label: string }[] = [
 
 export function EnglishTemplatesCatalogClient({
     items,
-    totalItalianTemplates,
 }: {
     items: EnglishTemplateCatalogItem[]
-    totalItalianTemplates: number
 }) {
     const [q, setQ] = useState('')
     const [cat, setCat] = useState<CategoryID | 'all'>('all')
@@ -65,16 +63,7 @@ export function EnglishTemplatesCatalogClient({
                     This is a courtesy translation. The official Italian sources prevail.
                 </p>
                 <p>
-                    Only fully verified and translated English kits are listed here ({items.length} of {totalItalianTemplates} kits on Busssola). Remaining Italian-only kits remain accessible on the{' '}
-                    <a
-                        href={STATIC_ROUTES.templates.it}
-                        data-it-only="true"
-                        hrefLang="it"
-                        className="text-primary font-semibold underline"
-                    >
-                        full Italian templates directory (IT)
-                    </a>
-                    .
+                    All {items.length} Busssola document kits are available in English.
                 </p>
             </div>
 

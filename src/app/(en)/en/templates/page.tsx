@@ -52,7 +52,7 @@ export default function EnglishTemplatesCatalogPage() {
     return (
         <>
             <JsonLd data={schema} />
-            <EnglishTemplatesCatalogClient items={items} totalItalianTemplates={CIVIC_TEMPLATES.length} />
+            <EnglishTemplatesCatalogClient items={items} />
         </>
     )
 }

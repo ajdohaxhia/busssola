@@ -219,4 +219,6 @@ export interface NewsItem {
     relatedGuides: string[];
     relatedTemplates: string[];
     lastReviewedAt: string;
+    /** Avviso mostrato sopra il testo quando scadenze o prezzi sono ormai passati. */
+    archiveNote?: string;
 }

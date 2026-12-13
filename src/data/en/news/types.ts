@@ -5,4 +5,6 @@ export interface EnglishNewsTranslation {
     whatChanged: string[]
     whoIsAffected: string
     whatToDo: string[]
+    /** Shown above the text when deadlines, prices or facts belong to a past moment. */
+    archiveNote?: string
 }

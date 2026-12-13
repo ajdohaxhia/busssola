@@ -17,15 +17,6 @@ export const EN_MODULO_20: EnglishModuleTranslation = {
         'Out-of-hours care (Guardia Medica & 116117)',
     ],
     relatedTemplateSlugs: ['fse-scelta-medico'],
-    italianOnlyLessons: {
-        'invalidita-civile-orientamento': {
-            id: 'invalidita-civile-orientamento',
-            title: 'Civil disability recognition: healthcare steps overview',
-            summary:
-                'Currently available only in Italian while Italy’s Legislative Decree No. 62/2024 disability assessment reform (already active in ~60 pilot provinces and expanding nationwide from 1 January 2027 under INPS Message No. 4115/2026) is integrated into the guide.',
-            reason: 'Pending update for D.Lgs. 62/2024 single-certificate INPS procedure nationwide from 1 January 2027 (abolishing the 90-day administrative filing and integrated ASL-INPS panel).',
-        },
-    },
     lessons: {
         'scelta-revoca-medico': {
             id: 'scelta-revoca-medico',

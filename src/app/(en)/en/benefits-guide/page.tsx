@@ -40,7 +40,6 @@ type BonusEntry = {
     summary: string
     detailsLink: string
     detailsLabel?: string
-    italianOnly?: boolean
 }
 
 const BONUS_CATALOG: BonusEntry[] = [
@@ -60,9 +59,8 @@ const BONUS_CATALOG: BonusEntry[] = [
         amount: '€500 in 2027, after €500 in 2026: €1,000 in total over the two years',
         channel: 'Assigned automatically by INPS and municipalities (no application form to complete)',
         summary: 'Prepaid card for buying basic foodstuffs, excluding alcohol. In 2026 and 2027 it does not cover fuel or transport.',
-        detailsLink: '/novita/carta-dedicata-a-te-scadenza-primo-acquisto-dicembre-2026',
-        detailsLabel: 'Read the update (in Italian)',
-        italianOnly: true,
+        detailsLink: '/en/news/carta-dedicata-a-te-first-purchase-deadline-december-2026/',
+        detailsLabel: 'Read the update',
     },
     {
         name: 'Bonus Asilo Nido e Supporto Domiciliare',
@@ -243,7 +241,6 @@ export default function EnglishBenefitsGuidePage() {
                                 <span className="text-xs text-muted">Regulatory data verified against MEF and INPS</span>
                                 <Link
                                     href={b.detailsLink}
-                                    {...(b.italianOnly ? { hrefLang: 'it', 'data-it-only': 'true' } : {})}
                                     className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline"
                                 >
                                     {b.detailsLabel ?? 'Read more in the dedicated guide'}

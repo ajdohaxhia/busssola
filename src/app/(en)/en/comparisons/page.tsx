@@ -48,16 +48,6 @@ export default function EnglishComparisonsHubPage() {
 
             <div className="rounded-xl border border-border bg-surface p-4 text-xs text-secondary space-y-1">
                 <p>{EN_COMPARISONS_HUB.courtesyNotice}</p>
-                <p>
-                    <a
-                        href={STATIC_ROUTES.comparisons.it}
-                        data-it-only="true"
-                        hrefLang="it"
-                        className="text-primary font-semibold underline"
-                    >
-                        View all Italian comparisons (IT)
-                    </a>
-                </p>
             </div>
 
             <div className="grid gap-6">

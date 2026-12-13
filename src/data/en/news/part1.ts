@@ -286,6 +286,28 @@ export const EN_NEWS_PART1: Record<string, EnglishNewsTranslation> = {
             'Keep the receipt: in the 2027 tax return you can still recover the benefit if you turn out to meet the requirements',
         ],
     },
+    'siisl-obbligo-pubblicazione-vacancy-incentivi-assunzioni-1-dicembre-2026': {
+        title: 'Hiring incentives: from 1 December 2026 the job must be posted on SIISL (INPS Message 3661)',
+        summary: 'For hires made from 1 December 2026, social contribution relief is granted only if the position was published on the SIISL platform: the vacancy code issued must be reported in the UniEmens return. For hires up to 30 November the step remains optional.',
+        body: [
+            'In Message No. 3661 of 10 November 2026 INPS gave the operating instructions for the obligation, introduced by Decree-Law 159/2025, to publish job offers on SIISL (the national information system for social and labour inclusion) as a condition for using contribution-based hiring incentives.',
+            'From 1 December 2026 publication becomes a binding procedural requirement: for hires from that date, relief cannot be used without a vacancy published on SIISL. For hires made between 1 April and 30 November 2026 publication remains optional, regardless of when the incentive application is submitted.',
+            'On publication the platform issues an identifier for the job (vacancy ID), which the employer or their consultant must enter in the UniEmens contribution return: this link is what authorises the relief. The message lists the incentives concerned and states that the list may be updated with new measures.',
+            'The obligation does not change the substantive requirements of each incentive (age, unemployment status, geographical area, net increase in jobs): it adds a formal step which, if forgotten, can cost the employer the relief even when every other requirement is met.',
+        ],
+        whatChanged: [
+            'INPS Message No. 3661 of 10 November 2026: instructions on SIISL publication and the link with UniEmens',
+            'From 1 December 2026, a vacancy published on SIISL is a condition for contribution incentives on new hires',
+            'Hires from 1 April to 30 November 2026: publication optional',
+        ],
+        whoIsAffected: 'Private employers, small businesses, professional firms and labour consultants who hire with contribution relief; indirectly, jobseekers who use the offers on SIISL.',
+        whatToDo: [
+            'Before signing a new subsidised hire, publish the position on SIISL with SPID or CIE and save the vacancy ID',
+            'Give the ID to your consultant or payroll office so it can be reported in the UniEmens return',
+            'Check in INPS Message 3661/2026 whether the incentive you plan to use is on the list',
+            'If you are looking for work, browse SIISL: from 1 December it gathers the offers of companies using the incentives',
+        ],
+    },
     'inps-messaggio-3923-pensioni-dicembre-tredicesima-adi-2026': {
         title: 'INPS December 2026: pension slips from 1 December (Message 3923 on thirteenth month, fourteenth month and €154.94) and ADI brought forward to 23 December',
         summary: 'In Message No. 3923 of 27 November 2026 INPS confirms central processing of the fourteenth month and the additional amount of 154.94 euros in the 1 December slip, together with the thirteenth month; the early ADI calendar (15 and 23 December) is also confirmed.',
@@ -305,6 +327,28 @@ export const EN_NEWS_PART1: Record<string, EnglishNewsTranslation> = {
             'Open the “Cedolino della pensione” service on inps.it with SPID or CIE to check the thirteenth month, fourteenth month and the €154.94 additional amount',
             'If you were entitled to the additional amount or fourteenth month but income data was missing, apply for a pension recalculation in your pension record or through a patronato',
             'If you receive Assegno di Inclusione, check the ADI card from 15 December (new applications/arrears) or from 23 December (ordinary monthly top-up)',
+        ],
+    },
+    'scadenze-30-novembre-e-rottamazione-enti-locali-15-dicembre-2026': {
+        title: 'Tax deadlines between 30 November and 15 December 2026: final call for F24 and Quinquies payments, and open applications for the local-authority rottamazione (IMU, TARI, fines)',
+        summary: 'On Monday 30 November the second IRPEF, flat-rate and cedolare secca payment on account, the last APE sociale window and the rottamazione instalments fall due (AdER press release of 26/11). Applications for the Rottamazione-quinquies covering taxes of participating municipalities and regions (IMU, TARI, fines) remain open until 15 December 2026.',
+        body: [
+            'Monday 30 November 2026 closes the month with three key deadlines for individuals, VAT holders and taxpayers on instalment plans: the second or single payment on account of income taxes (IRPEF code 4034, flat-rate scheme code 1791, cedolare secca code 1841), the last late window of 2026 for checking APE sociale requirements, and the payment of the debt-settlement instalments mentioned in the AdER press release of 26 November 2026.',
+            'As Agenzia delle Entrate-Riscossione (the tax collection agency) stated in its official release of 26 November, the 30 November deadline covers at the same time the 14th instalment of the Rottamazione-quater, the 6th instalment for people readmitted (Law 15/2025) and the 3rd instalment of the Rottamazione-quinquies. The 5 days of tolerance apply only to the Quater and to readmitted taxpayers (payment on time until Monday 7 December 2026); for the Quinquies the deadline must be met punctually, avoiding missed payments on two instalments.',
+            'Anyone with debts entrusted to the collection agency by municipalities, provinces or regions between 2000 and 2023 (such as IMU and TARI notices, car tax or traffic fines) has a separate window, open until 15 December 2026, to apply online for the Rottamazione-quinquies of local authorities (Decree-Law 38/2026, converted into Law 88/2026). It applies only to the roughly 1,500 local authorities that resolved to take part.',
+            'In the AdER private area you can first request the statement listing the debts that can be settled, and check the official public list to see whether your municipality has joined. The ordinary deadline for the 2026 IMU balance remains 16 December 2026.',
+        ],
+        whatChanged: [
+            'AdER press release of 26 November 2026: confirms payment of the 30 November instalments (Quater and readmitted taxpayers with tolerance until 7 December; take care with the Quinquies)',
+            'Window open until 15 December 2026 to apply for the Rottamazione-quinquies on debts of participating local authorities (IMU, TARI, fines, car tax 2000–2023)',
+            'Reminder for 16 December 2026: ordinary deadline for the IMU balance for tax year 2026',
+        ],
+        archiveNote: 'The 30 November and 7 December payments described here have passed. The local-authority application (15 December) and the IMU balance (16 December) were still open when this page was last reviewed.',
+        whoIsAffected: 'Taxpayers with a second F24 payment on account or rottamazione instalments due on 30 November, people with municipal or regional debts from 2000–2023, and owners who must pay the December IMU balance.',
+        whatToDo: [
+            'If you have to pay the second payment on account or the 3rd Rottamazione-quinquies instalment, complete it by Monday 30 November (for the Quater and readmitted taxpayers, tolerance runs until 7 December)',
+            'Go to agenziaentrateriscossione.gov.it and check the list of local authorities taking part in the Rottamazione-quinquies before 15 December 2026',
+            'If you forgot the F24 for the second payment on account, you can settle it straight away with ravvedimento operoso (voluntary late payment), keeping the penalty to a minimum',
         ],
     },
     'arera-bonus-sociale-teleriscaldamento-tutele-graduali-dicembre-2026': {
@@ -345,50 +389,6 @@ export const EN_NEWS_PART1: Record<string, EnglishNewsTranslation> = {
             'Always pay for school meals and school buses through PagoPA or traceable means so as not to lose the 19% tax deduction',
             'Keep the local authority’s annual statements and payment summaries until you check the pre-filled 730 in spring 2027',
             'When you submit the pre-filled return, check in the information sheets that all municipal receipts were included correctly',
-        ],
-    },
-    'allerta-phishing-cie-rimborsi-irpef-agenzia-entrate-cert-agid-novembre-2026': {
-        title: 'CIE security alert and bogus IRPEF refunds: double warning from Agenzia delle Entrate and CERT-AgID on interactive phishing',
-        summary: 'Urgent warnings of 26 and 27 November 2026: a fake CIE level 2 login page in the name of Agenzia delle Entrate was found, with a real-time control panel on Telegram to steal card numbers and passwords, alongside texts and emails about bogus IRPEF refunds designed to steal payment cards and CVV codes.',
-        body: [
-            'Between 26 and 27 November 2026, Agenzia delle Entrate and CERT-AgID issued two warnings in quick succession about high-risk phishing campaigns that copy the look of the tax authority, the Ministry of the Interior and the CIE (electronic identity card).',
-            'In the case covered by the notice of 27 November 2026 (detailed in the CERT-AgID technical bulletin of 26 November), criminals host on compromised domains a page that faithfully reproduces the CIE level 2 login. The victim is led to enter the CIE document number, codice fiscale or email and password. According to CERT-AgID, the attackers have an interactive panel linked to Telegram to run the session live, simulate errors and ask for further checks by SMS, email or app.',
-            'In parallel, the notice of 26 November 2026 reports a campaign by email, SMS and messaging that promises bogus IRPEF refunds “awaiting credit” with invented protocol numbers: after the codice fiscale is entered, the fraudulent page asks for full payment card details, including the CVV security code.',
-            'Agenzia delle Entrate repeats that tax refunds are credited only to the IBAN given through the reserved area or the Modello 730/Redditi, without ever asking for card numbers or CVV codes, and reminds users to sign in to official services only after checking the official domain agenziaentrate.gov.it and the genuine CieID app process.',
-        ],
-        whatChanged: [
-            'Agenzia delle Entrate notice of 27 November 2026 and CERT-AgID analysis of interactive CIE level 2 phishing with a Telegram panel',
-            'Agenzia delle Entrate notice of 26 November 2026 on emails and texts about bogus IRPEF refunds that steal card numbers and CVV codes',
-            'Combined abuse of the logos of Agenzia delle Entrate, the Ministry of the Interior and the electronic identity card on compromised domains',
-        ],
-        whoIsAffected: 'Everyone with a CIE, taxpayers waiting for refunds and payment card holders.',
-        whatToDo: [
-            'Reach tax portals only by typing agenziaentrate.gov.it in the browser yourself: do not enter CIE credentials or your codice fiscale from links in emails or texts',
-            'During a CIE level 2 login always check the official domain entrata.cie.interno.gov.it and the push notifications in the official CieID app',
-            'Distrust any screen that asks for a card number, expiry date or CVV to receive an IRPEF refund',
-            'If you entered CIE credentials or card details, change your CIE digital identity password at once, block the card with your bank and report it on commissariatodips.it',
-        ],
-    },
-    'allerta-cert-agid-clickfix-cloudflare-infocamere-campagne-novembre-2026': {
-        title: 'CERT-AgID bulletin 21-27 November: 129 campaigns in Italy, “ClickFix” attacks with fake CAPTCHAs on school sites and InfoCamere phishing',
-        summary: 'The CERT-AgID weekly summary of 27 November 2026 reports 129 malicious campaigns analysed (101 aimed at Italy), led by fake renewals, banks and PagoPA/SEND fines, and new threats such as the “ClickFix” technique on fake Cloudflare CAPTCHAs (the Olympic RAT trojan) and InfoCamere phishing.',
-        body: [
-            'In its summary for the week of 21–27 November 2026, CERT-AgID recorded 129 malicious campaigns (101 built specifically against Italian users and services) and sent accredited bodies 884 indicators of compromise (IoC). The most used themes were fake renewals of domains and services (17 campaigns), banks (16), payments/Tessera Sanitaria (13), documents (13), fake winnings and prizes (12) and bogus PagoPA fines or SEND notices (11).',
-            'A specific alert published on 27 November 2026 warns of the “ClickFix” social engineering technique, also found on a subdomain linked to an Italian school: the page imitates a Cloudflare check (“To better prove you are not a robot”) and asks the user to press Windows+X, open PowerShell and paste a command from the clipboard (CTRL+V). Running it downloads the new Windows remote access trojan called “Olympic 0.1.0”.',
-            'In parallel, since 24 November CERT-AgID has been countering a phishing campaign against businesses, professionals and public bodies that copies the login page of InfoCamere (Chambers of Commerce): the SPID, CIE and CNS buttons are purely decorative, to force the user to enter a company username and password.',
-            'The authorities recommend never running commands copied from the browser in a terminal or PowerShell to pass supposed CAPTCHA checks, and always checking the genuine domain of Chamber of Commerce portals before signing in.',
-        ],
-        whatChanged: [
-            'CERT-AgID bulletin 21–27 November 2026: 129 malicious campaigns detected (themes: renewals, banking, PagoPA, SEND)',
-            'ClickFix alert of 27 November 2026: fake Cloudflare CAPTCHAs on a school portal to make users paste PowerShell commands (Olympic RAT)',
-            'InfoCamere phishing alert: fake form with disabled SPID/CIE buttons to steal Chamber of Commerce usernames and passwords',
-        ],
-        whoIsAffected: 'Windows users (including students, families and school staff), businesses, professionals, accountants and users of Chamber of Commerce portals.',
-        whatToDo: [
-            'If a CAPTCHA pop-up or “Cloudflare check” asks you to press Windows+X, open PowerShell/Terminal and paste a command with CTRL+V, close the tab at once: no legitimate check requires the terminal',
-            'To reach Chamber of Commerce services (InfoCamere / Business Register), type the official addresses directly and preferably use CIE or SPID',
-            'Check fines or public notices only in the IO app or on notifichedigitali.it (SEND), never from SMS or email links',
-            'See the Scam Matrix on Busssola and the bulletins on cert-agid.gov.it to recognise the most common patterns',
         ],
     },
 }

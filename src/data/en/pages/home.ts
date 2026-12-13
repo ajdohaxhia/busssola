@@ -3,9 +3,9 @@ export const EN_HOME_COPY = {
     headline: 'From uncertainty to official procedure.',
     subtitleSuffix: 'verified against INPS, Agenzia delle Entrate and Italian ministries. Free, no sign-up.',
     courtesyNotice:
-        'This is a courtesy translation. Official Italian sources prevail. Links marked IT open pages currently available only in Italian.',
+        'This is a courtesy translation. Official Italian sources prevail.',
     searchHintBefore: 'Search covers English pages right now. You can also',
-    searchHintLink: 'browse the full Italian sitemap',
+    searchHintLink: 'browse the full sitemap',
     searchHintAfter: '.',
     emergencyPrefix: 'Facing a digital emergency or physical danger?',
     emergencyCta: 'Open the SOS Centre',

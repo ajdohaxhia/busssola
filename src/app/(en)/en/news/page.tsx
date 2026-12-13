@@ -50,12 +50,8 @@ export default function EnglishNewsPage() {
             />
             <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border bg-surface px-5 py-4">
                 <p className="text-sm text-secondary max-w-3xl">
-                    <strong className="font-semibold text-foreground">{items.length} updates</strong> still in force, newest
-                    first. Past updates, such as closed deadlines, remain in the{' '}
-                    <Link href="/novita/" hrefLang="it" data-it-only="true" className="font-semibold text-primary underline">
-                        Italian archive (IT)
-                    </Link>
-                    . This is a courtesy translation: official Italian sources prevail.
+                    <strong className="font-semibold text-foreground">{items.length} updates</strong>, newest first. Where
+                    deadlines or prices belong to a past moment, a note says so. This is a courtesy translation: official Italian sources prevail.
                 </p>
                 <a
                     href="/en/feed.xml"
@@ -80,6 +76,11 @@ export default function EnglishNewsPage() {
                             </div>
                             <h2 className="text-2xl font-display font-semibold">{n.title}</h2>
                             <p className="text-secondary leading-relaxed">{n.summary}</p>
+                            {n.archiveNote && (
+                                <p className="text-sm text-foreground border-l-2 border-primary pl-3">
+                                    <strong>Note:</strong> {n.archiveNote}
+                                </p>
+                            )}
                             {n.sources[0]?.title && (
                                 <p className="text-xs text-muted pt-1 border-t border-border/30 font-mono truncate">
                                     Ref: <span lang="it">{n.sources[0].title}</span>

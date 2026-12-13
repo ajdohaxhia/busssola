@@ -2,12 +2,13 @@ import type { Metadata } from 'next'
 import { ALL_MODULES } from '@/data/modules/index'
 import { LEARNING_PATHS } from '@/data/paths'
 import { siteStats } from '@/lib/stats'
-import { CATEGORY_LABELS } from '@/lib/categories'
+import { CATEGORY_LABELS, getCategoryLabel } from '@/lib/categories'
+import { EN_CATEGORY_PROFILES } from '@/data/en/categories'
 import { CATEGORY_SEO_PROFILES } from '@/lib/categorySeo'
 import type { Lesson, Module, LifeHack, CategoryID, CivicTemplate, NewsItem } from '@/types'
 import { lessonPath } from '@/lib/lessonPath'
 import { LOCALE_CONFIG, type Locale } from '@/i18n/locales'
-import { getAlternateLanguagesForPath, LEARNING_PATH_EN_SLUGS, resolvePathForLocale, STATIC_ROUTES } from '@/i18n/routes'
+import { CATEGORY_EN_SLUGS, getAlternateLanguagesForPath, LEARNING_PATH_EN_SLUGS, resolvePathForLocale, STATIC_ROUTES } from '@/i18n/routes'
 import { EN_LEARNING_PATHS, EN_PATHS_HUB, EN_SCHOOLS_HUB } from '@/data/en/pages/pathsAndSchools'
 import {
     SITE_URL,
@@ -713,7 +714,17 @@ export function tipMetadata(hack: LifeHack): Metadata {
     })
 }
 
-export function clusterMetadata(category: CategoryID): Metadata {
+export function clusterMetadata(category: CategoryID, locale: Locale = 'it'): Metadata {
+    if (locale === 'en') {
+        const en = EN_CATEGORY_PROFILES[category]
+        return buildSeoMetadata({
+            title: en.seoTitle,
+            description: en.seoDescription,
+            path: `/en/guides/category/${CATEGORY_EN_SLUGS[category].slug}/`,
+            locale: 'en',
+            keywords: [getCategoryLabel(category, 'en'), ...en.entities],
+        })
+    }
     const profile = CATEGORY_SEO_PROFILES[category]
     const label = CATEGORY_LABELS[category]
     return buildSeoMetadata({

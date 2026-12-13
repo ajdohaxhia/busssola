@@ -12,6 +12,7 @@ import {
     STATIC_ROUTES,
     TEMPLATE_ROUTES,
 } from '@/i18n/routes'
+import { CATEGORY_IDS, getCategoryLabel } from '@/lib/categories'
 import { buildSeoMetadata, HUB_METADATA_BUILDER, breadcrumbStructuredData, absoluteUrl } from '@/lib/seo'
 import { PageHeader } from '@/components/ui/PageHeader'
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs'
@@ -100,6 +101,19 @@ export default function EnglishGuidesCatalogPage() {
                 </p>
             </div>
 
+            <nav aria-label="Browse by category" className="flex flex-wrap gap-2">
+                {CATEGORY_IDS.map((id) => (
+                    <LocalizedLink
+                        key={id}
+                        href={`/moduli/categoria/${id}/`}
+                        locale="en"
+                        className="px-3.5 py-1.5 rounded-full border border-border bg-surface text-xs font-semibold text-secondary hover:border-primary hover:text-primary transition-colors"
+                    >
+                        {getCategoryLabel(id, 'en')}
+                    </LocalizedLink>
+                ))}
+            </nav>
+
             <section className="space-y-4">
                 <h2 className="text-2xl font-display font-semibold">Translated Modules</h2>
                 <div className="grid md:grid-cols-2 gap-4">
@@ -145,21 +159,6 @@ export default function EnglishGuidesCatalogPage() {
                     </div>
                 </section>
             )}
-
-            <section className="rounded-2xl border border-border bg-surface p-6 space-y-3">
-                <h2 className="text-xl font-display font-semibold">Full Italian Catalogue</h2>
-                <p className="text-sm text-secondary">
-                    More Italian guides (covering healthcare, housing contracts, work, taxes, benefits and scams) are currently published in Italian and are being translated progressively after official source checks.
-                </p>
-                <a
-                    href={STATIC_ROUTES.guides.it}
-                    data-it-only="true"
-                    hrefLang="it"
-                    className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline"
-                >
-                    Browse full Italian catalogue (IT) <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                </a>
-            </section>
         </div>
     )
 }

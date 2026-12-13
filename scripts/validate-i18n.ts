@@ -171,7 +171,7 @@ const INTENTIONAL_HEADING_DIFFS: Record<string, IntentionalHeadingDiff> = {
         reason: 'Includes one separated "Note on English translations" section at the bottom.',
     },
     '/en/guides/': {
-        h2Delta: 3 - ALL_MODULES.length,
+        h2Delta: 2 - ALL_MODULES.length,
         h3Delta: getPublishedEnModuleIds().length + getPublishedEnTemplateSlugs().length,
         reason: 'Catalogue displays only translated EN modules and linked EN templates rather than all untranslated IT module h2 cards.',
     },
@@ -295,11 +295,6 @@ const INTENTIONAL_HEADING_DIFFS: Record<string, IntentionalHeadingDiff> = {
         h3Delta: 5,
         reason: 'Adds a visible FAQ section (+1 h2, +5 h3) required by the EN tool page.',
     },
-    '/en/news/': {
-        h2Delta: getPublishedEnglishNews().length - CIVIC_NEWS.length,
-        h3Delta: 0,
-        reason: 'Lists only the updates still in force; expired ones stay in the Italian archive.',
-    },
     '/en/guides/money-banking-and-scams/': {
         h2Delta: 0,
         h3Delta: 0,
@@ -340,11 +335,6 @@ const INTENTIONAL_HEADING_DIFFS: Record<string, IntentionalHeadingDiff> = {
         h3Delta: 0,
         reason: 'Catalogue displays only translated English kits rather than all untranslated Italian kit cards.',
     },
-    '/en/comparisons/': {
-        h2Delta: 4 - 5,
-        h3Delta: 0,
-        reason: 'Displays 4 translated comparisons rather than all 5 Italian comparisons (fondo-pensione-vs-etf held pending 2026 €5,300 ceiling update).',
-    },
     '/en/checklists/': {
         h2Delta: 0,
         h3Delta:
@@ -362,7 +352,7 @@ const INTENTIONAL_HEADING_DIFFS: Record<string, IntentionalHeadingDiff> = {
         reason: 'Displays checklists only from guides currently translated into English rather than untranslated Italian checklists.',
     },
     '/en/sitemap/': {
-        h2Delta: -1,
+        h2Delta: -2,
         h3Delta: (() => {
             const pubModIds = new Set(getPublishedEnModuleIds())
             const pubTplSlugs = new Set(getPublishedEnTemplateSlugs())
@@ -378,7 +368,7 @@ const INTENTIONAL_HEADING_DIFFS: Record<string, IntentionalHeadingDiff> = {
                 CATEGORY_IDS.filter((id) => CIVIC_TEMPLATES.some((t) => t.category === id)).length
             return enH3 - itH3
         })(),
-        reason: 'English sitemap lists currently translated English guides, kits and hubs plus a single "More in Italian" link.',
+        reason: 'English sitemap lists currently translated English guides, kits and hubs.',
     },
     '/en/tools/': {
         h2Delta: -4,
@@ -740,7 +730,7 @@ function main() {
             fail(`Published EN news missing in out/: ${item.slug}`)
         }
     }
-    console.log(`  ✅ Published EN news: ${enNews.length} (${CIVIC_NEWS.length - enNews.length} Italian archive only)`)
+    console.log(`  ✅ Published EN news: ${enNews.length}/${CIVIC_NEWS.length}`)
 
     // 4. Scan all HTML files in out/ (lightweight regex for head/links, JSDOM only for /en/ pages)
     const legacyRedirects = loadLegacyRedirectSources()
@@ -894,7 +884,13 @@ function main() {
                         const t = node.textContent ?? ''
                         return (t.includes('"@type":"Course"') || t.includes('"@type":"HowTo"') || t.includes('"@type":"Article"')) && t.includes('"inLanguage":"en-GB"')
                     })
-                    if (!hasHowToOrCourse) {
+                    // Le pagine categoria sono elenchi: il tipo corretto è CollectionPage.
+                    const isCategoryPage = rel.startsWith('en/guides/category/')
+                    const hasCollection = jsonLdNodes.some((node) => {
+                        const t = node.textContent ?? ''
+                        return t.includes('"@type":"CollectionPage"') && t.includes('"inLanguage":"en-GB"')
+                    })
+                    if (isCategoryPage ? !hasCollection : !hasHowToOrCourse) {
                         fail(`Missing en-GB Course/Article/HowTo JSON-LD in out/${rel}`)
                     }
                     if (!visibleText.toLowerCase().includes('courtesy translation')) {

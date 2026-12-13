@@ -131,26 +131,26 @@ export const STATIC_ROUTES: Record<StaticRouteKey, StaticRouteEntry> = {
 }
 
 export const CATEGORY_EN_SLUGS: Record<CategoryID, { slug: string; publishedEn: boolean }> = {
-    documenti: { slug: 'documents', publishedEn: false },
-    lavoro: { slug: 'work', publishedEn: false },
-    casa: { slug: 'housing', publishedEn: false },
-    soldi: { slug: 'money', publishedEn: false },
-    bonus: { slug: 'benefits-and-isee', publishedEn: false },
-    sanita: { slug: 'healthcare', publishedEn: false },
-    famiglia: { slug: 'family', publishedEn: false },
-    scuola: { slug: 'schools', publishedEn: false },
-    sicurezza: { slug: 'security', publishedEn: false },
-    truffe: { slug: 'scams', publishedEn: false },
-    privacy: { slug: 'privacy', publishedEn: false },
-    emergenze: { slug: 'emergencies', publishedEn: false },
-    immigrazione: { slug: 'immigration', publishedEn: false },
-    consumatori: { slug: 'consumers', publishedEn: false },
-    mobilita: { slug: 'mobility', publishedEn: false },
-    universita: { slug: 'university', publishedEn: false },
-    anziani: { slug: 'older-adults', publishedEn: false },
-    disabilita: { slug: 'disability', publishedEn: false },
-    'casa-digitale': { slug: 'smart-home', publishedEn: false },
-    giustizia: { slug: 'justice', publishedEn: false },
+    documenti: { slug: 'documents', publishedEn: true },
+    lavoro: { slug: 'work', publishedEn: true },
+    casa: { slug: 'housing', publishedEn: true },
+    soldi: { slug: 'money', publishedEn: true },
+    bonus: { slug: 'benefits-and-isee', publishedEn: true },
+    sanita: { slug: 'healthcare', publishedEn: true },
+    famiglia: { slug: 'family', publishedEn: true },
+    scuola: { slug: 'schools', publishedEn: true },
+    sicurezza: { slug: 'security', publishedEn: true },
+    truffe: { slug: 'scams', publishedEn: true },
+    privacy: { slug: 'privacy', publishedEn: true },
+    emergenze: { slug: 'emergencies', publishedEn: true },
+    immigrazione: { slug: 'immigration', publishedEn: true },
+    consumatori: { slug: 'consumers', publishedEn: true },
+    mobilita: { slug: 'mobility', publishedEn: true },
+    universita: { slug: 'university', publishedEn: true },
+    anziani: { slug: 'older-adults', publishedEn: true },
+    disabilita: { slug: 'disability', publishedEn: true },
+    'casa-digitale': { slug: 'smart-home', publishedEn: true },
+    giustizia: { slug: 'justice', publishedEn: true },
 }
 
 export const MODULE_EN_SLUGS: Record<string, { slug: string; publishedEn: boolean }> = {
@@ -2323,7 +2323,7 @@ export function resolvePathForLocale(
         return { href: `${normalizedPath}${suffix}`, isItalianFallback: false }
     }
 
-    const pair = BY_IT.get(normalizedPath)
+    const pair = BY_IT.get(normalizedPath) ?? BY_EN.get(normalizedPath)
     if (pair?.publishedEn) {
         return { href: `${pair.en}${suffix}`, isItalianFallback: false }
     }
@@ -2388,6 +2388,12 @@ export function getPublishedModuleEnSlug(moduleId: string): string | undefined {
 
 export function getModuleIdByEnSlug(enSlug: string): string | undefined {
     return Object.entries(MODULE_EN_SLUGS).find(([, cfg]) => cfg.publishedEn && cfg.slug === enSlug)?.[0]
+}
+
+export function getCategoryIdByEnSlug(enSlug: string): CategoryID | undefined {
+    return (Object.keys(CATEGORY_EN_SLUGS) as CategoryID[]).find(
+        (id) => CATEGORY_EN_SLUGS[id].publishedEn && CATEGORY_EN_SLUGS[id].slug === enSlug,
+    )
 }
 
 export function getPublishedEnModuleIds(): string[] {

@@ -706,9 +706,6 @@ export function HomePageView({ locale = 'it' }: { locale?: Locale }) {
                         <h2 id="more-in-italian-heading" className="text-3xl font-display font-semibold">
                             Deadlines, alerts and tools
                         </h2>
-                        <p className="text-sm text-secondary">
-                            Links marked IT open pages that are available only in Italian.
-                        </p>
                     </div>
                     {decemberAndBodySections}
                 </section>

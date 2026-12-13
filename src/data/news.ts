@@ -1380,7 +1380,7 @@ export const CIVIC_NEWS: NewsItem[] = [
             'Lunedì 30 novembre 2026 è il giorno dell’appuntamento fiscale più rilevante dell’autunno: il versamento della seconda rata o dell’unica rata di acconto delle imposte sui redditi e dei contributi previdenziali per il periodo d’imposta 2026. L’adempimento riguarda tutte le persone fisiche con partita IVA, i professionisti iscritti alla Gestione Separata INPS o a casse ordinistiche, i titolari di redditi d’impresa e di capitale e i proprietari immobiliari soggetti a cedolare secca.',
             'A differenza delle somme dovute a saldo e primo acconto tra giugno e luglio, il secondo acconto non può essere rateizzato e deve essere versato per intero in un’unica soluzione tramite Modello F24. L’importo da versare corrisponde al 40% del totale acconto per i soggetti non ISA, e al 50% per i soggetti sottoposti agli Indici Sintetici di Affidabilità (ISA) e per i contribuenti che applicano il regime forfettario (art. 1 commi 54-89 L. 190/2014). Se l’acconto complessivo calcolato a giugno era inferiore a 257,52 euro, non si è versata la prima rata e l’intero debito deve essere corrisposto adesso al 100%.',
             'I contribuenti possono determinare la quota dovuta con due criteri: il metodo storico, che calcola l’acconto parametrato all’imposta netta dichiarata nel Modello Redditi 2026 (anno d’imposta 2025), garantendo l’assoluta immunità da sanzioni; oppure il metodo previsionale, applicabile se per il 2026 si prevede un reddito imponibile inferiore rispetto all’anno precedente. Quest’ultimo metodo richiede cautela: qualora a consuntivo nel 2027 il reddito effettivo risulti superiore alla previsione, sull’acconto versato in difetto si applicano la sanzione del 25% (12,5% entro 90 giorni, con le riduzioni del ravvedimento operoso) e gli interessi legali.',
-            'Il versamento va effettuato tramite modello F24 con modalità telematica obbligatoria per le Partite IVA (F24 Web, F24 Online dell’Agenzia delle Entrate o home banking aziendale). I codici tributo principali comprendono 4034 per il secondo acconto IRPEF, 1795 per l’imposta sostitutiva forfettari, 1841 per la cedolare secca locazioni e i codici matricola INPS per la Gestione Separata.',
+            'Il versamento va effettuato tramite modello F24 con modalità telematica obbligatoria per le Partite IVA (F24 Web, F24 Online dell’Agenzia delle Entrate o home banking aziendale). I codici tributo principali comprendono 4034 per il secondo acconto IRPEF, 1791 per l’imposta sostitutiva forfettari, 1841 per la cedolare secca locazioni e i codici matricola INPS per la Gestione Separata.',
         ],
         whatChanged: [
             'Scadenza definitiva e perentoria al 30 novembre 2026 per il secondo acconto 2026',
@@ -1391,7 +1391,7 @@ export const CIVIC_NEWS: NewsItem[] = [
         whoIsAffected: 'Lavoratori autonomi, liberi professionisti, ditte individuali, forfettari, soci di società di persone e contribuenti con locazioni a cedolare secca.',
         whatToDo: [
             'Consulta il prospetto dei pagamenti allegato al Modello Redditi 2026 o il riepilogo fornito dal tuo commercialista',
-            'Verifica l’ammontare della seconda rata di acconto per IRPEF (cod. 4034), forfettario (cod. 1795) o cedolare (cod. 1841)',
+            'Verifica l’ammontare della seconda rata di acconto per IRPEF (cod. 4034), forfettario (cod. 1791) o cedolare (cod. 1841)',
             'Se i tuoi incassi del 2026 sono sensibilmente inferiori al 2025, valuta con cautela l’adozione del metodo previsionale per ridurre il versamento',
             'Predisponi l’F24 telematico e programma l’addebito sul conto corrente entro le 23:59 di lunedì 30 novembre 2026',
             'In caso di carenza di liquidità, versa quanto possibile entro la data e regolarizza la parte residua con ravvedimento operoso sprint nei giorni successivi',
@@ -1519,7 +1519,7 @@ export const CIVIC_NEWS: NewsItem[] = [
             'Sul fronte dei tributi locali, si moltiplicano inoltre i regolamenti approvati dai singoli Comuni italiani per l’annullamento delle sanzioni sulle ingiunzioni fiscali comunali (IMU, addizionali, tassa rifiuti TARI e multe per violazioni al Codice della Strada) affidate a società di riscossione private. I cittadini possono verificare sul sito del proprio Comune la presenza di bandi per la regolarizzazione agevolata delle posizioni pregresse senza l’aggravio degli interessi legali.',
         ],
         whatChanged: [
-            'Scadenza sesta rata Rottamazione-quater al 30 novembre 2026, con termine ultimo di tolleranza fissato al 9 dicembre 2026',
+            'Scadenza sesta rata Rottamazione-quater al 30 novembre 2026, con termine ultimo di tolleranza fissato al 7 dicembre 2026',
             'Decadenza automatica in caso di mancato pagamento o versamento insufficiente con perdita definitiva delle agevolazioni',
             'Possibilità di scaricare i bollettini PagoPA aggiornati direttamente dal portale online di Agenzia delle Entrate-Riscossione',
             'Attivazione di canali comunali dedicati per la sanatoria agevolata di IMU e contravvenzioni stradali non gestite da AdER',

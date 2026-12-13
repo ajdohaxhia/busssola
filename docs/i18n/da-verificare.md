@@ -1028,3 +1028,14 @@ Audit finale `python3 scripts/check_external_links.py`: **448 URL su 494 rispond
 - Notizie: 52 tradotte su 125 (`src/data/en/news`). Le altre 73 restano solo in italiano perché riguardano scadenze passate, scioperi, campagne chiuse o fasi superate.
 - Non tradotte per prudenza: `codice-della-strada-novita-multe-patenti-it-wallet-minicar-2026` (riforma non ancora definitiva) e `arera-decreto-bollette-gas-luce-tetto-prezzo-controlli-mercato-libero-2026` (prezzi del trimestre non più attuali). Da ricontrollare anche in italiano.
 - Differenze volute rispetto all'italiano: rate AdER (il testo inglese indica fino a 120 rate solo con difficoltà documentata), carte d'identità cartacee già cessate il 3 agosto 2026, termine per la rinuncia INPS già passato.
+
+## 39. Notizie superate e pagine per categoria (13 dicembre 2026)
+
+Le 73 notizie superate sono state tradotte dal testo italiano, senza una nuova verifica sulle fonti ufficiali. `archiveNote` segnala scadenze e prezzi passati. Corretti in italiano il codice 1791 per i forfettari e il termine del 7 dicembre 2026.
+
+Da ricontrollare nel testo italiano:
+
+- Rottamazione-quater: due notizie parlano di "sesta rata"; per i piani originari è un'altra numerazione.
+- Una notizia indica il 31 ottobre 2026 come venerdì: è sabato.
+- Una notizia presenta come in vigore la riforma del Codice della strada, il cui iter non era concluso.
+- Due notizie descrivono in modo diverso il Messaggio INPS n. 3649.

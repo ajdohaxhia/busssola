@@ -1,5 +1,18 @@
 # Changelog
 
+## [Versione inglese completa] - 2026-12-13
+### Added
+- `/en/news/`: tradotte anche le 73 notizie superate, 125 su 125. Dove scadenze o prezzi sono passati compare una nota.
+- 20 pagine inglesi per categoria (`/en/guides/category/…`), con enti, documenti, guide, kit, trucchi e domande frequenti.
+- `/en/comparisons/`: aggiunto il confronto tra fondo pensione ed ETF.
+
+### Changed
+- Tolti dalle pagine inglesi gli avvisi "solo in italiano" e i link all'archivio italiano.
+
+### Fixed
+- Notizia sul secondo acconto: codice tributo forfettari 1791, non 1795.
+- Notizia sulla Rottamazione-quater: tolleranza fino al 7 dicembre 2026 anche nel riepilogo.
+
 ## [Versione inglese: guide ferme e notizie] - 2026-12-13
 ### Added
 - `/en/news/`: 52 notizie ancora valide tradotte, con feed RSS, ricerca, sitemap e prime 3 in home. Le 73 superate restano nell’archivio italiano.

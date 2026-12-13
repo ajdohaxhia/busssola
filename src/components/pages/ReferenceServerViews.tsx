@@ -443,7 +443,9 @@ export function SitemapPageView({ locale = 'it' }: { locale?: Locale }) {
                     {enModulesByCategory.map((group) => (
                         <div key={group.id} className="space-y-4">
                             <h3 className="text-xl font-semibold">
-                                <span>{group.label}</span>
+                                <LocalizedLink href={`/moduli/categoria/${group.id}/`} locale="en" className="hover:underline">
+                                    {group.label}
+                                </LocalizedLink>
                                 <span className="ml-2 text-sm font-normal text-muted">
                                     {group.modules.length} {group.modules.length === 1 ? 'module' : 'modules'} ·{' '}
                                     {group.modules.reduce((acc, mod) => acc + mod.lessons.length, 0)} guides
@@ -527,20 +529,6 @@ export function SitemapPageView({ locale = 'it' }: { locale?: Locale }) {
                             </li>
                         ))}
                     </ul>
-                </section>
-
-                <section className="space-y-4" aria-labelledby="italian-archive">
-                    <SectionTitle id="italian-archive">{EN_SITEMAP_PAGE.italianOnlyHeading}</SectionTitle>
-                    <p className="text-sm text-secondary leading-relaxed">{EN_SITEMAP_PAGE.italianOnlyIntro}</p>
-                    <a
-                        href="/mappa-del-sito/"
-                        data-it-only="true"
-                        hrefLang="it"
-                        className="inline-flex items-center gap-2 rounded-xl border border-border bg-surface px-4 py-2 text-sm font-semibold text-foreground hover:border-primary/40"
-                    >
-                        {EN_SITEMAP_PAGE.italianOnlyCta}
-                        <span className="rounded bg-primary/15 px-1.5 py-0.5 text-[10px] font-bold text-primary">IT</span>
-                    </a>
                 </section>
 
                 <p className="border-t border-border pt-6 text-sm text-muted">

@@ -15,6 +15,7 @@ const COPY = {
         verified: 'verificato',
         verifiedSource: 'Fonte verificata:',
         changes: 'Cosa cambia',
+        archive: 'Nota:',
         who: 'Chi riguarda:',
         todo: 'Cosa fare',
         sources: 'Fonti ufficiali e verificate',
@@ -28,6 +29,7 @@ const COPY = {
         verified: 'verified',
         verifiedSource: 'Verified source:',
         changes: 'What changes',
+        archive: 'Note:',
         who: 'Who it affects:',
         todo: 'What to do',
         sources: 'Official verified sources',
@@ -64,6 +66,11 @@ export default function NewsDetailClient({ item, locale = 'it' }: { item: NewsIt
                 <h1 className="text-4xl font-display font-semibold tracking-tight">{item.title}</h1>
                 <p className="text-lg text-secondary">{item.summary}</p>
             </header>
+            {item.archiveNote && (
+                <p role="note" className="rounded-2xl border border-border bg-surface p-4 text-sm text-foreground">
+                    <strong>{copy.archive}</strong> {item.archiveNote}
+                </p>
+            )}
             <div className="space-y-4">
                 {item.body.map((p) => (
                     <p key={p.slice(0, 40)} className="text-secondary leading-relaxed">{p}</p>

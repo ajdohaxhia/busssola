@@ -237,7 +237,7 @@ export const EN_TRUST_PAGES = {
             'The digital world changes every month. We periodically review our modules to ensure that screenshots (where present) and procedures remain valid for the latest versions of the most widely used software and social media.',
         translationHeading: 'Note on English translations',
         translationBody:
-            'English pages are courtesy translations of the Italian original. Official Italian sources always prevail, dates and links come from a single shared source of truth, and links to pages currently available only in Italian are marked IT.',
+            'English pages are courtesy translations of the Italian original. Official Italian sources always prevail, dates and links come from a single shared source of truth.',
     },
     help: {
         title: 'Help Centre',
@@ -302,11 +302,11 @@ export const EN_TRUST_PAGES = {
         badge: 'Search',
         title: 'Search Busssola in English',
         description:
-            'Search across published English guides, document kits and emergency pages locally in your browser (matching both English terms and Italian official names). Further guides are added progressively.',
+            'Search across published English guides, document kits and emergency pages locally in your browser (matching both English terms and Italian official names).',
         breadcrumbLabel: 'Search',
-        exploreTitle: 'Or explore available English guides (and the Italian archive)',
+        exploreTitle: 'Or explore the English guides',
         exploreDescription:
-            'English guides currently cover Documents & Identity, Housing & Utilities, Local Healthcare, Work & Workers’ Rights, Scams & Banking Defence, Document Kits, Comparisons, SOS emergency protocols, Help and Transparency. Items marked IT link to pages in Italian.',
+            'English guides currently cover Documents & Identity, Housing & Utilities, Local Healthcare, Work & Workers’ Rights, Scams & Banking Defence, Document Kits, Comparisons, SOS emergency protocols, Help and Transparency.',
         exploreLinks: [
             { routeKey: 'guides' as const, label: 'English Guides Catalogue' },
             { routeKey: 'templates' as const, label: 'Document Preparation Kits' },

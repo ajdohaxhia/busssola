@@ -38,7 +38,7 @@ export const enDictionary: Dictionary = {
         fallbackToEnHomeTitle: 'Not yet in English: opens the English homepage (/en/)',
         fallbackMobileNote: 'Not yet translated: opens /en/ homepage',
         fallbackBannerTitle: 'That page is not yet available in English',
-        fallbackBannerBody: 'We brought you to the Busssola English homepage. The English pages currently live are linked below, while the remaining guides are being translated in stages.',
+        fallbackBannerBody: 'We brought you to the Busssola English homepage. You can find all English guides, tools and news from the links below.',
         fallbackBannerDismiss: 'Dismiss notice',
     },
     theme: {

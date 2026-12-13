@@ -4,7 +4,7 @@ export const EN_COMPARISONS_HUB = {
     description:
         'Side-by-side comparisons of Italian digital identities and public-service tools: plain tables, concrete pros and cons, no obscure jargon and a practical verdict on what to choose.',
     courtesyNotice:
-        'This is a courtesy translation. Official Italian sources prevail. Four comparisons covering digital identities, scams, tax returns and Partita IVA regimes are currently published in English; the pension-fund comparison awaits source figure updates on the Italian page (IT).',
+        'This is a courtesy translation. Official Italian sources prevail.',
     verdictPrefix: 'Practical verdict: ',
     updatedLabel: 'Analysis checked against official sources',
     readCta: 'Read full comparison',
@@ -41,6 +41,17 @@ export const EN_COMPARISONS_HUB = {
             verdict:
                 'Always choose Modello 730 if you are an employee or pensioner: you receive tax refunds directly via your pay packet or pension within weeks.',
             href: '/moduli/modulo-25-fisco-cittadini',
+        },
+        {
+            slug: 'fondo-pensione-vs-etf',
+            title: 'Pension Fund vs ETFs and Deposit Accounts for the Long Term',
+            category: 'Pensions & Savings',
+            tag: 'Personal Finance',
+            summary:
+                'Pros and cons of supplementary pensions (IRPEF deduction of up to €5,300 a year from 2026, employer contribution, final tax rate of 9-15%) and independent investment in equity or bond ETFs (maximum flexibility, 26% tax).',
+            verdict:
+                'A negotiated pension fund lets you receive the employer contribution and the IRPEF deduction, which counts for more on middle and higher incomes; ETFs keep money available before retirement. Educational content, not personalised financial advice.',
+            href: '/moduli/modulo-27-pensioni-previdenza',
         },
         {
             slug: 'forfettario-vs-ordinario',
