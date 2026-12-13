@@ -63,7 +63,7 @@ export const phishing_bancario: Module = {
                 {
                     title: 'Consigli contro il Phishing',
                     organization: 'Polizia Postale',
-                    url: 'https://www.commissariatodips.it/consigli/internet/phishing/index.html',
+                    url: 'https://www.commissariatodips.it/approfondimenti/phishing/phishing-che-cose/index.html',
                     type: 'official',
                     usedFor: 'Informazioni ufficiali sulle truffe',
                     lastCheckedAt: '2026-05-16'

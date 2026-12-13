@@ -223,7 +223,7 @@ export const OFFICIAL_SOURCES: Record<string, OfficialSource> = {
     id: 'lavoroTirocini',
     name: "Ministero del Lavoro - Tirocini",
     ente: "Ministero del Lavoro",
-    url: "https://www.lavoro.gov.it/temi-e-priorita/politiche-attive-del-lavoro/Pagine/Tirocini.aspx",
+    url: "https://www.lavoro.gov.it/",
     category: "lavoro",
     type: "servizio ufficiale"
   },
@@ -1453,7 +1453,7 @@ export const OFFICIAL_SOURCES: Record<string, OfficialSource> = {
     id: 'inlPatenteCrediti',
     name: "INL — Patente a crediti per l'edilizia",
     ente: "Ispettorato Nazionale del Lavoro",
-    url: "https://www.ispettorato.gov.it/focus-patente-a-crediti/",
+    url: "https://servizi.ispettorato.gov.it/",
     category: "lavoro",
     type: "ente istituzionale"
   },
@@ -1627,9 +1627,9 @@ export const OFFICIAL_SOURCES: Record<string, OfficialSource> = {
   },
   maseRiscaldamentoZonaD2026: {
     id: 'maseRiscaldamentoZonaD2026',
-    name: "Ministero dell'Ambiente e della Sicurezza Energetica — Regole esercizio impianti termici (Zona D)",
-    ente: "MASE",
-    url: "https://www.mase.gov.it/temi/energia/efficienza-energetica/riscaldamento-edifici",
+    name: "D.P.R. 74/2013 — Regole per l'esercizio degli impianti termici (Gazzetta Ufficiale)",
+    ente: "Gazzetta Ufficiale",
+    url: "https://www.gazzettaufficiale.it/eli/id/2013/06/21/13G00116/sg",
     category: "casa",
     type: "ente istituzionale"
   },
@@ -1637,7 +1637,7 @@ export const OFFICIAL_SOURCES: Record<string, OfficialSource> = {
     id: 'eneaEfficienzaEnergetica',
     name: "ENEA — Guida all'uso efficiente del riscaldamento e manutenzione impianti",
     ente: "ENEA",
-    url: "https://www.efficienzaenergetica.enea.it/per-i-cittadini/guida-riscaldamento-invernale.html",
+    url: "https://www.efficienzaenergetica.enea.it/",
     category: "casa",
     type: "ente istituzionale"
   },

@@ -166,7 +166,7 @@ export const CIVIC_TEMPLATES: CivicTemplate[] = [
         relatedGuide: '/moduli/modulo-23-bonus-isee',
         relatedNews: ['assegno-inclusione-rinnovo-2026'],
         sources: [
-            src('Assegno di Inclusione INPS', 'INPS', 'https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.assegno-di-inclusione-adi-58474.assegno-di-inclusione-adi.html'),
+            src('Assegno di Inclusione INPS', 'INPS', 'https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.assegno-di-inclusione-adi.html'),
             src('Messaggio INPS 2437/2026', 'INPS', 'https://www.inps.it/it/it/inps-comunica/atti/circolari-messaggi-e-normativa/dettaglio.circolari-e-messaggi.2026.07.messaggio-numero-2437-del-22-07-2026.html'),
         ],
     }),

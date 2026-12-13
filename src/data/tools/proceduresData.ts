@@ -161,7 +161,7 @@ export const CIVIC_PROCEDURES: CivicProcedureItem[] = [
         ],
         whatNeverToDo: 'Non consegnare una semplice lettera cartacea firmata: la legge prevede che le dimissioni ordinarie siano valide esclusivamente se inviate in via telematica.',
         officialPortalName: 'Ministero del Lavoro — Cliclavoro Dimissioni Telematiche',
-        officialPortalUrl: 'https://www.cliclavoro.gov.it/Cittadini/Pagine/Dimissioni-Volontarie.aspx',
+        officialPortalUrl: 'https://servizi.lavoro.gov.it/',
         busssolaGuideUrl: '/moduli/modulo-10-lavoro-disoccupazione/come-fare-dimissioni-telematiche/',
         alternativeProcedures: [
             { title: 'Verifica giorni di preavviso contrattuale', url: '/moduli/modulo-12-lavoro-diritti' },

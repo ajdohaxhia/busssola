@@ -4076,9 +4076,9 @@ export const LIFE_HACKS: LifeHack[] = [
         ],
         sources: [
             {
-                title: "Polizia Postale — Allarme campagne phishing e smishing pacchi",
-                organization: "Polizia Postale",
-                url: "https://www.commissariatodips.it/notizie/articolo/allerta-falsi-rimborsi-agenzia-entrate-e-truffe-pacchi-novembre/index.html",
+                title: "Polizia di Stato — Consigli contro le truffe",
+                organization: "Polizia di Stato",
+                url: "https://www.poliziadistato.it/articolo/10340",
                 type: "official",
                 usedFor: "Tecniche di frode e contromisure",
                 lastCheckedAt: "2026-11-08"

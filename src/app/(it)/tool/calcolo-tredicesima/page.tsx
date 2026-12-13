@@ -143,7 +143,7 @@ export default function CalcoloTredicesimaPage() {
                     </a>
 
                     <a
-                        href="https://www.inps.it/it/it/dettaglio-scheda.schede-servizio-strumento.schede-servizi.50150.cedolino-della-pensione.html"
+                        href="https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.cedolino-della-pensione-50615.cedolino-della-pensione.html"
                         target="_blank"
                         rel="noopener noreferrer"
                         className="p-4 rounded-xl border border-border bg-surface hover:border-primary/60 transition-all flex items-start justify-between gap-3 group"
@@ -163,7 +163,7 @@ export default function CalcoloTredicesimaPage() {
                     </a>
 
                     <a
-                        href="https://noipa.mef.gov.it/cl/servizi/stipendi"
+                        href="https://noipa.mef.gov.it/"
                         target="_blank"
                         rel="noopener noreferrer"
                         className="p-4 rounded-xl border border-border bg-surface hover:border-primary/60 transition-all flex items-start justify-between gap-3 group"

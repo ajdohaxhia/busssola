@@ -282,7 +282,7 @@ export default function Isee2027Page() {
                     <span>Per compilare la dichiarazione telematica: portale ufficiale INPS &quot;Come fare ISEE precompilato&quot;.</span>
                 </div>
                 <a
-                    href="https://www.inps.it/it/it/dettaglio-scheda.schede-servizio-strumento.schede-servizi.come-compilare-dsu-isee-precompilato.html"
+                    href="https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.Portale-unico-ISEE.html"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1 font-semibold text-primary hover:underline"

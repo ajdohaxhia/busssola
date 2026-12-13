@@ -871,7 +871,7 @@ export const modulo_13_casa_residenza: Module = {
                 'Sportello energia del Comune o della Regione'
             ],
             officialLinks: [
-                'https://www.mase.gov.it/temi/energia/efficienza-energetica/riscaldamento-edifici'
+                'https://www.gazzettaufficiale.it/eli/id/2013/06/21/13G00116/sg'
             ],
             officialLinksV2: [
                 { sourceId: 'maseRiscaldamentoZonaD2026', useWhen: 'Normativa nazionale zone climatiche e orari', beforeOpening: [] },
@@ -885,9 +885,9 @@ export const modulo_13_casa_residenza: Module = {
             ],
             sources: [
                 {
-                    title: 'Ministero dell’Ambiente e della Sicurezza Energetica — Regole esercizio impianti termici',
-                    organization: 'MASE',
-                    url: 'https://www.mase.gov.it/temi/energia/efficienza-energetica/riscaldamento-edifici',
+                    title: 'D.P.R. 74/2013 — Regole per l’esercizio degli impianti termici',
+                    organization: 'Gazzetta Ufficiale',
+                    url: 'https://www.gazzettaufficiale.it/eli/id/2013/06/21/13G00116/sg',
                     type: 'official',
                     usedFor: 'Quadro normativo D.P.R. 74/2013 e zone climatiche',
                     lastCheckedAt: '2026-11-08'

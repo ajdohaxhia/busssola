@@ -371,7 +371,7 @@ export const modulo_20_sanita_territoriale: Module = {
                 {
                     title: 'I Consultori Familiari',
                     organization: 'Istituto Superiore di Sanità',
-                    url: 'https://www.iss.it/consultori-familiari',
+                    url: 'https://www.iss.it/',
                     type: 'official',
                     usedFor: 'Mappatura e funzioni dei consultori.',
                     lastCheckedAt: '2026-05-16'

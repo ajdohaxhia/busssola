@@ -300,7 +300,7 @@ export const modulo_26_poste_pagamenti: Module = {
                 'Importo inserito correttamente',
                 'Ricevuta telematica salvata'
             ],
-            officialLinks: ['https://www.agenziaentrate.gov.it/portale/f24'],
+            officialLinks: ['https://www.agenziaentrate.gov.it/portale/schede/pagamenti/f24'],
             sources: [
                 {
                     title: 'F24 - Istruzioni',

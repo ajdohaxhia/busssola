@@ -133,7 +133,7 @@ export const BENEFITS_CATALOG: BenefitCriterion[] = [
         whyApplies: 'Contratto di affitto registrato ad uso abitazione principale per giovani con reddito complessivo fino a 15.493,71€.',
         missingCheck: 'Contratto regolarmente registrato presso l’Agenzia delle Entrate e residenza anagrafica nell’immobile.',
         officialEntity: 'Agenzia delle Entrate',
-        officialUrl: 'https://www.agenziaentrate.gov.it/portale/schede/agevolazioni/detrazioni-canoni-locazione/scheda-informativa-detrazioni-canoni-locazione',
+        officialUrl: 'https://www.agenziaentrate.gov.it/portale/',
         guideUrl: '/moduli/modulo-13-casa-residenza',
         legalStatus: 'enacted',
         applicabilityYear: 'strutturale',
