@@ -176,7 +176,7 @@ export const MODULE_EN_SLUGS: Record<string, { slug: string; publishedEn: boolea
     'modulo-15-sicurezza-avanzata': { slug: 'advanced-digital-security', publishedEn: true },
     'modulo-16-famiglia-minori': { slug: 'family-and-minors', publishedEn: true },
     'modulo-17-immigrazione': { slug: 'immigration-and-permits', publishedEn: true },
-    'modulo-18-consumatori': { slug: 'consumer-rights', publishedEn: false },
+    'modulo-18-consumatori': { slug: 'consumer-rights', publishedEn: true },
     'modulo-19-mobilita': { slug: 'mobility-and-vehicles', publishedEn: false },
     'modulo-20-sanita-territoriale': { slug: 'healthcare-and-ssn', publishedEn: true },
     'modulo-21-anziani-caregiver': { slug: 'older-adults-and-caregivers', publishedEn: true },
@@ -1319,6 +1319,77 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
         itPath: '/moduli/modulo-31-disabilita-legge-104/controllare-stato-domanda-invalidita-e-104/',
         enPath: '/en/guides/disability-and-law-104/disability-application-status/',
         publishedEn: false,
+    },
+    // --- FASE 4: Modulo 18 (Diritti dei consumatori) ---
+    'modulo-18-consumatori/reso-online': {
+        itPath: '/moduli/modulo-18-consumatori/reso-online-come-funziona/',
+        enPath: '/en/guides/consumer-rights/online-returns/',
+        publishedEn: true,
+    },
+    'modulo-18-consumatori/garanzia-legale': {
+        itPath: '/moduli/modulo-18-consumatori/garanzia-legale-2-anni/',
+        enPath: '/en/guides/consumer-rights/legal-guarantee/',
+        publishedEn: false,
+    },
+    'modulo-18-consumatori/pacco-smarrito': {
+        itPath: '/moduli/modulo-18-consumatori/pacco-smarrito-o-danneggiato-cosa-fare/',
+        enPath: '/en/guides/consumer-rights/lost-or-damaged-parcel/',
+        publishedEn: true,
+    },
+    'modulo-18-consumatori/prodotto-difettoso': {
+        itPath: '/moduli/modulo-18-consumatori/prodotto-difettoso-cosa-fare/',
+        enPath: '/en/guides/consumer-rights/faulty-product/',
+        publishedEn: true,
+    },
+    'modulo-18-consumatori/chargeback-pagamento': {
+        itPath: '/moduli/modulo-18-consumatori/chargeback-contestare-pagamento-carta/',
+        enPath: '/en/guides/consumer-rights/card-chargeback/',
+        publishedEn: true,
+    },
+    'modulo-18-consumatori/paypal-reclamo': {
+        itPath: '/moduli/modulo-18-consumatori/come-fare-reclamo-paypal/',
+        enPath: '/en/guides/consumer-rights/paypal-claim/',
+        publishedEn: true,
+    },
+    'modulo-18-consumatori/truffa-marketplace': {
+        itPath: '/moduli/modulo-18-consumatori/vinted-subito-marketplace-evitare-truffe/',
+        enPath: '/en/guides/consumer-rights/marketplace-scams/',
+        publishedEn: true,
+    },
+    'modulo-18-consumatori/recesso-14-giorni': {
+        itPath: '/moduli/modulo-18-consumatori/recesso-entro-14-giorni-guida/',
+        enPath: '/en/guides/consumer-rights/14-day-withdrawal/',
+        publishedEn: false,
+    },
+    'modulo-18-consumatori/reclamo-telefonico-agcom': {
+        itPath: '/moduli/modulo-18-consumatori/reclamo-operatore-telefonico-conciliaweb-agcom/',
+        enPath: '/en/guides/consumer-rights/telecom-complaint-conciliaweb/',
+        publishedEn: true,
+    },
+    'modulo-18-consumatori/bollette-contestate': {
+        itPath: '/moduli/modulo-18-consumatori/bollette-luce-gas-contestate-cosa-fare/',
+        enPath: '/en/guides/consumer-rights/disputed-energy-bills/',
+        publishedEn: true,
+    },
+    'modulo-18-consumatori/abbonamenti-non-richiesti': {
+        itPath: '/moduli/modulo-18-consumatori/disattivare-abbonamenti-non-richiesti-smartphone/',
+        enPath: '/en/guides/consumer-rights/unwanted-subscriptions/',
+        publishedEn: true,
+    },
+    'modulo-18-consumatori/salvare-prove-acquisto': {
+        itPath: '/moduli/modulo-18-consumatori/come-salvare-prove-acquisto-scontrini/',
+        enPath: '/en/guides/consumer-rights/proof-of-purchase/',
+        publishedEn: true,
+    },
+    'modulo-18-consumatori/switching-fornitore-arera': {
+        itPath: '/moduli/modulo-18-consumatori/come-cambiare-fornitore-luce-o-gas-arera/',
+        enPath: '/en/guides/consumer-rights/switching-energy-supplier/',
+        publishedEn: true,
+    },
+    'modulo-18-consumatori/reclamo-conciliazione-arera': {
+        itPath: '/moduli/modulo-18-consumatori/reclamo-e-conciliazione-arera/',
+        enPath: '/en/guides/consumer-rights/arera-complaint-and-conciliation/',
+        publishedEn: true,
     },
     // --- FASE 4: Moduli trattenuti integralmente (Blocco 4A) ---
     'modulo-01b-primo-soccorso/doxxing-sos': {

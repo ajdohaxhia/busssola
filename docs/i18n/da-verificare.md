@@ -866,3 +866,11 @@ Tutti gli URL esterni presenti in `src/data/deadlines.ts` (21 URL) sono stati ve
 - *Le 2 lezioni pubblicate sono tradotte*. Fonti verificate **HTTP 200**: scheda INPS «Carta europea della disabilità» (58828), pagina INPS «Disabilità e Disability Card», home `inps.it` e scheda del Fascicolo previdenziale.
 - *Nota non bloccante (Bassa)*: `invaliditaInps` non ha ancora un'etichetta EN in `EN_OFFICIAL_SOURCE_LABELS`; serve aggiungerla quando INPS pubblica una scheda valida e le 4 lezioni vengono tradotte.
 - *Nota sulla verifica*: il primo run di `npm run validate:seo` è terminato con `JavaScript heap out of memory` sul secondo script (`validate-i18n`). Il secondo run con `NODE_OPTIONS=--max-old-space-size=6144` è passato. Non è un errore di contenuto.
+
+### 23. `modulo-18-consumatori` (12/14 lezioni pubblicate; 2 trattenute `publishedEn: false`)
+
+1. **`garanzia-legale` — Gravità Media/Alta**: la fonte primaria AGCM (`https://www.agcm.it/consumatore/diritti-del-consumatore/garanzia-legale`) restituisce **HTTP 404** (la home `agcm.it` risponde 200). La fonte europea `europa.eu/youreurope/...` risponde 200 ma non sostituisce la scheda AGCM.
+2. **`recesso-14-giorni` — Gravità Media**: la fonte `https://www.consumatori.it/recesso-ripensamento/` restituisce **HTTP 404**. Il testo di legge su `gazzettaufficiale.it` risponde 200.
+- *Le 12 lezioni pubblicate sono tradotte*. Fonti verificate **HTTP 200**: `mimit.gov.it` (diritto di recesso), `altroconsumo.it`, `europa.eu`/`ec.europa.eu`, `consumatori.it`, `paypal.it`, `commissariatodips.it`, `conciliaweb.agcom.it`, `arera.it` (home, single digital gateway elettricità e gas, pagina conciliazione), `agcom.it`.
+- *Nota non bloccante (Bassa)*: 8 delle 12 lezioni pubblicate ricevono i `commonErrors` dal completamento del sito (`LESSON_COMPLETIONS`), non dal file sorgente. Le traduzioni EN includono gli stessi 3 errori per lezione.
+- *Nota non bloccante (Bassa)*: `switching-fornitore-arera` e `reclamo-conciliazione-arera` hanno `officialLinksV2` ARERA; le etichette EN esistono già in `EN_OFFICIAL_SOURCE_LABELS`.
