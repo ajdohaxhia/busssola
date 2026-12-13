@@ -892,3 +892,8 @@ Tutti gli URL esterni presenti in `src/data/deadlines.ts` (21 URL) sono stati ve
 5. **`stage-tirocini-guida` — Gravità Media**: la pagina Tirocini di lavoro.gov.it restituisce **HTTP 404**.
 6. **`garanzia-giovani-orientamento` — Gravità Media**: `anpal.gov.it/garanzia-giovani` non risponde (**000** su due tentativi); è l'unica fonte.
 - *Le 3 lezioni pubblicate* (`tasse-universitarie-guida`, `rinuncia-sospensione-studi`, `erasmus-documenti-base`) hanno fonti **HTTP 200** (`mur.gov.it`, `istruzione.it`, `erasmus-plus.ec.europa.eu`).
+
+### 26. `modulo-26-poste-pagamenti` (10/10 lezioni pubblicate)
+
+- Nessuna lezione trattenuta. Tutte le 9 URL uniche delle fonti hanno risposto **HTTP 200** (`pagopa.gov.it`, `io.italia.it`, `agid.gov.it`, `poste.it`, `posteid.poste.it/assistenza.shtml`, `agenziaentrate.gov.it`, `bancaditalia.it`, `anagrafenazionale.interno.it`, `funzionepubblica.gov.it`).
+- *Nota (Bassa)*: gli `officialLinks` legacy di PagoPA, F24 e autocertificazioni non sono resi in pagina e non sono stati verificati; le fonti `sources` sono 200.

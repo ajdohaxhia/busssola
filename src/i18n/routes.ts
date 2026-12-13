@@ -184,7 +184,7 @@ export const MODULE_EN_SLUGS: Record<string, { slug: string; publishedEn: boolea
     'modulo-23-bonus-isee': { slug: 'benefits-and-isee', publishedEn: true },
     'modulo-24-casa-digitale': { slug: 'smart-home-security', publishedEn: true },
     'modulo-25-fisco-cittadini': { slug: 'taxes-and-citizens', publishedEn: true },
-    'modulo-26-poste-pagamenti': { slug: 'post-office-payments-and-certificates', publishedEn: false },
+    'modulo-26-poste-pagamenti': { slug: 'post-office-payments-and-certificates', publishedEn: true },
     'modulo-27-pensioni-previdenza': { slug: 'pensions-and-social-security', publishedEn: true },
     'modulo-28-cartelle-riscossione': { slug: 'tax-bills-and-collections', publishedEn: true },
     'modulo-29-partita-iva-forfettario': { slug: 'self-employment-and-vat', publishedEn: true },
@@ -1496,6 +1496,57 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
     'modulo-22-universita-giovani/erasmus-documenti-base': {
         itPath: '/moduli/modulo-22-universita-giovani/erasmus-documenti-base/',
         enPath: '/en/guides/university-and-students/erasmus-documents/',
+        publishedEn: true,
+    },
+    // --- FASE 4: Modulo 26 (Poste, pagamenti e certificati) ---
+    'modulo-26-poste-pagamenti/pagopa-sicuro': {
+        itPath: '/moduli/modulo-26-poste-pagamenti/come-usare-pagopa-sicuro/',
+        enPath: '/en/guides/post-office-payments-and-certificates/pay-with-pagopa/',
+        publishedEn: true,
+    },
+    'modulo-26-poste-pagamenti/app-io-guida': {
+        itPath: '/moduli/modulo-26-poste-pagamenti/guida-app-io-servizi-pubblici/',
+        enPath: '/en/guides/post-office-payments-and-certificates/io-app/',
+        publishedEn: true,
+    },
+    'modulo-26-poste-pagamenti/pec-disdetta-reclamo': {
+        itPath: '/moduli/modulo-26-poste-pagamenti/come-usare-pec-disdetta-reclamo/',
+        enPath: '/en/guides/post-office-payments-and-certificates/pec-cancellations/',
+        publishedEn: true,
+    },
+    'modulo-26-poste-pagamenti/raccomandata-ar-guida': {
+        itPath: '/moduli/modulo-26-poste-pagamenti/come-fare-raccomandata-ar-poste/',
+        enPath: '/en/guides/post-office-payments-and-certificates/registered-mail/',
+        publishedEn: true,
+    },
+    'modulo-26-poste-pagamenti/posteid-spid-recupero': {
+        itPath: '/moduli/modulo-26-poste-pagamenti/recupero-credenziali-posteid-spid/',
+        enPath: '/en/guides/post-office-payments-and-certificates/posteid-recovery/',
+        publishedEn: true,
+    },
+    'modulo-26-poste-pagamenti/bollettini-pagopa-differenze': {
+        itPath: '/moduli/modulo-26-poste-pagamenti/differenza-bollettini-avvisi-pagopa/',
+        enPath: '/en/guides/post-office-payments-and-certificates/slips-vs-pagopa/',
+        publishedEn: true,
+    },
+    'modulo-26-poste-pagamenti/f24-orientamento-base': {
+        itPath: '/moduli/modulo-26-poste-pagamenti/modello-f24-spiegazione-base/',
+        enPath: '/en/guides/post-office-payments-and-certificates/f24-basics/',
+        publishedEn: true,
+    },
+    'modulo-26-poste-pagamenti/iban-verifica-bonifici': {
+        itPath: '/moduli/modulo-26-poste-pagamenti/verifica-iban-sicurezza-bonifici/',
+        enPath: '/en/guides/post-office-payments-and-certificates/iban-checks/',
+        publishedEn: true,
+    },
+    'modulo-26-poste-pagamenti/deleghe-semplici-guida': {
+        itPath: '/moduli/modulo-26-poste-pagamenti/come-scrivere-delega-semplice/',
+        enPath: '/en/guides/post-office-payments-and-certificates/simple-delegation/',
+        publishedEn: true,
+    },
+    'modulo-26-poste-pagamenti/autocertificazioni-guida': {
+        itPath: '/moduli/modulo-26-poste-pagamenti/come-fare-autocertificazione-valida/',
+        enPath: '/en/guides/post-office-payments-and-certificates/self-certification/',
         publishedEn: true,
     },
     // --- FASE 4: Moduli trattenuti integralmente (Blocco 4A) ---
