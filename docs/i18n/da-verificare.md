@@ -929,3 +929,9 @@ Tutti gli URL esterni presenti in `src/data/deadlines.ts` (21 URL) sono stati ve
 - Fonti verificate **HTTP 200** il 13/12/2026: `inps.it` (CED e congedo), `inpa.gov.it`, `esteri.it` (302 con redirect), `giustizia.it` (civile e penale), `registroimprese.infocamere.it`, `arera.it`, `garanteprivacy.it`, `gpdp.it`, `1522.eu`, `pariopportunita.gov.it`, `interno.gov.it`, `registrodelleopposizioni.it`.
 - *Nota (Bassa)*: `blocco-telemarketing...` era segnalato con timeout `gpdp.it`; oggi risponde 200. `invalidita-caregiver` usa la home INPS (200), non la scheda 404.
 - *Nota (Media)*: i limiti di reddito del patrocinio a spese dello Stato non sono indicati nel kit EN, come nel kit IT; resta il rinvio alla fonte ufficiale aggiornata.
+
+### 33. Template prima trattenuti, ora ripubblicati (6)
+
+Verifica fonti il 13/12/2026 (**HTTP 200**): `denuncia-furto` (112 + `commissariatodips.it`), `naspi` (INPS + Ministero del Lavoro), `did-cpi` (INPS), `disconoscimento-operazioni-bancarie-frode` (ABF + Polizia Postale), `segnalazione-truffa-polizia-postale` (Commissariato online), `rateizzazione-ader` (Agenzia delle Entrate).
+
+Restano trattenuti e registrati sopra: `it-wallet` (404), `cedolare-secca` (404), `patente-crediti-cantieri` (404 `ispettorato.gov.it`), `assegno-inclusione` (scheda INPS 404), `carta-dedicata-a-te` (scheda ISEE INPS 404), `esenzione-canone-rai-non-detenzione` (`canone.rai.it` 404), `bonus-natale-100-euro` (`noipa.mef.gov.it/cl/servizi/...` 404).

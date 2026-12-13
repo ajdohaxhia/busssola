@@ -2026,7 +2026,7 @@ export const TEMPLATE_ROUTES: Record<string, DynamicSlugMapping> = {
     'denuncia-furto': {
         itPath: '/modelli/denuncia-furto/',
         enPath: '/en/templates/theft-or-loss-report/',
-        publishedEn: false,
+        publishedEn: true,
     },
     'contratto-affitto': {
         itPath: '/modelli/contratto-affitto/',
@@ -2051,12 +2051,12 @@ export const TEMPLATE_ROUTES: Record<string, DynamicSlugMapping> = {
     naspi: {
         itPath: '/modelli/naspi/',
         enPath: '/en/templates/naspi/',
-        publishedEn: false,
+        publishedEn: true,
     },
     'did-cpi': {
         itPath: '/modelli/did-cpi/',
         enPath: '/en/templates/did-cpi/',
-        publishedEn: false,
+        publishedEn: true,
     },
     'cedolare-secca': {
         itPath: '/modelli/cedolare-secca/',
@@ -2071,12 +2071,12 @@ export const TEMPLATE_ROUTES: Record<string, DynamicSlugMapping> = {
     'disconoscimento-operazioni-bancarie-frode': {
         itPath: '/modelli/disconoscimento-operazioni-bancarie-frode/',
         enPath: '/en/templates/bank-fraud-chargeback/',
-        publishedEn: false,
+        publishedEn: true,
     },
     'segnalazione-truffa-polizia-postale': {
         itPath: '/modelli/segnalazione-truffa-polizia-postale/',
         enPath: '/en/templates/online-scam-police-report/',
-        publishedEn: false,
+        publishedEn: true,
     },
     // --- FASE 3: Templates (Bonus, ISEE, Fisco, Pensioni, Catasto & IMU) ---
     'isee-dsu-mini': {
@@ -2172,7 +2172,7 @@ export const TEMPLATE_ROUTES: Record<string, DynamicSlugMapping> = {
     'rateizzazione-ader': {
         itPath: '/modelli/rateizzazione-ader/',
         enPath: '/en/templates/ader-tax-bill-instalments/',
-        publishedEn: false,
+        publishedEn: true,
     },
     'esenzione-canone-rai-non-detenzione': {
         itPath: '/modelli/esenzione-canone-rai-non-detenzione/',
