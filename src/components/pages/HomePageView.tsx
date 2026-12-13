@@ -22,7 +22,10 @@ import { EN_HOME_COPY } from '@/data/en/pages/home'
 import { EN_LEARNING_PATHS } from '@/data/en/pages/pathsAndSchools'
 import { getEnglishTemplateTranslation } from '@/data/en/templates'
 import { DECEMBER_HIGHLIGHT_BOX } from '@/data/editorial/datedHighlights'
-import { resolvePathForLocale, type StaticRouteKey } from '@/i18n/routes'
+import { getPublishedEnTemplateSlugs, LESSON_ROUTES, resolvePathForLocale, type StaticRouteKey } from '@/i18n/routes'
+
+const EN_GUIDES_COUNT = Object.values(LESSON_ROUTES).filter((route) => route.publishedEn).length
+const EN_TEMPLATES_COUNT = getPublishedEnTemplateSlugs().length
 
 function hrefIfModule(ids: string[], fallback: string) {
     for (const id of ids) {
@@ -614,7 +617,7 @@ export function HomePageView({ locale = 'it' }: { locale?: Locale }) {
                 <p className="text-lg md:text-xl text-secondary leading-relaxed">
                     {isEn ? (
                         <>
-                            {siteStats.guidesCount} guides, {siteStats.templatesCount} document kits and {siteStats.newsCount} civic updates{' '}
+                            {EN_GUIDES_COUNT} guides and {EN_TEMPLATES_COUNT} document kits in English,{' '}
                             {en.subtitleSuffix}
                         </>
                     ) : (

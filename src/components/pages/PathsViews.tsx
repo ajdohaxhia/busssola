@@ -183,23 +183,26 @@ export function PathsDirectoryPageView({ locale = 'it' }: { locale?: Locale }) {
                 })}
             </div>
 
-            <div className="bg-surface rounded-[2.5rem] p-8 md:p-12 border border-border flex flex-col md:flex-row items-center justify-between gap-8 text-center md:text-left">
-                <div className="space-y-2 max-w-xl">
-                    <h2 className="text-2xl font-display font-bold">
+            <section className="bg-ink text-ink-foreground rounded-[4rem] p-12 md:p-20 relative overflow-hidden text-center space-y-10">
+                <div className="absolute top-0 right-0 p-24 opacity-[0.05] pointer-events-none">
+                    <ShieldCheck size={400} />
+                </div>
+                <div className="max-w-2xl mx-auto space-y-6 relative z-10 text-center">
+                    <h2 className="text-4xl md:text-6xl font-display font-black text-white tracking-tight leading-tight">
                         {isEn ? EN_PATHS_HUB.ctaTitle : 'Preferisci esplorare da solo?'}
                     </h2>
-                    <p className="text-secondary">
+                    <p className="text-white/60 text-xl font-medium">
                         {isEn
                             ? EN_PATHS_HUB.ctaDescription
-                            : 'Tutte le guide sono organizzate anche per tema, così puoi consultarle singolarmente e nell’ordine che preferisci.'}
+                            : "Se cerchi un argomento specifico, puoi sfogliare l'elenco di tutte le guide disponibili nel nostro catalogo completo."}
                     </p>
+                    <Button asChild size="lg" className="bg-white text-ink hover:bg-white/90 rounded-2xl h-16 px-10 font-black uppercase tracking-widest active:scale-95 transition-all">
+                        <Link href={isEn ? STATIC_ROUTES.guides.en : '/moduli'}>
+                            {isEn ? EN_PATHS_HUB.ctaButton : 'Vai al Catalogo'}
+                        </Link>
+                    </Button>
                 </div>
-                <Button asChild size="lg" className="rounded-xl px-8 font-bold shrink-0">
-                    <Link href={isEn ? STATIC_ROUTES.guides.en : '/moduli'}>
-                        {isEn ? EN_PATHS_HUB.ctaButton : 'Vai al catalogo completo'}
-                    </Link>
-                </Button>
-            </div>
+            </section>
         </Container>
     )
 }
