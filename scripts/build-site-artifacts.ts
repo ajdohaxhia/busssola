@@ -628,7 +628,7 @@ function buildEnglishSearchItems(): SearchItem[] {
             url: `${STATIC_ROUTES.tips.en}${tip.slug}/`,
             type: 'trucco',
             category: getCategoryLabel(tip.category, 'en'),
-            keywords: [tip.title, tip.summary, tip.benefit, ...(tip.badges as string[])].join(' '),
+            keywords: [tip.title, tip.summary, tip.benefit, 'life hacks', 'trucchi', ...(tip.badges as string[])].join(' '),
         })
     }
 
@@ -958,6 +958,39 @@ function buildEnglishSearchItems(): SearchItem[] {
                               'voltura web',
                               'foglio particella subalterno',
                           ]
+                        : []),
+                    ...(moduleId === 'modulo-18-consumatori'
+                        ? ['consumer rights', 'garanzia legale', 'recesso', 'rimborso', 'reclamo', 'conciliazione', 'agcm', 'consumatori']
+                        : []),
+                    ...(moduleId === 'modulo-19-mobilita'
+                        ? ['patente', 'driving licence', 'bollo auto', 'car tax', 'multa', 'traffic fine', 'pra', 'revisione', 'vehicle registration']
+                        : []),
+                    ...(moduleId === 'modulo-22-universita-giovani'
+                        ? ['universita', 'university', 'borse di studio', 'scholarship', 'tasse universitarie', 'isee universitario', 'erasmus', 'studenti']
+                        : []),
+                    ...(moduleId === 'modulo-26-poste-pagamenti'
+                        ? ['poste italiane', 'post office', 'libretto postale', 'conto corrente postale', 'buoni fruttiferi', 'pagopa', 'bollettino']
+                        : []),
+                    ...(moduleId === 'modulo-33-concorsi-pa'
+                        ? ['concorso pubblico', 'public competition', 'inpa', 'bando', 'prova scritta', 'graduatoria']
+                        : []),
+                    ...(moduleId === 'modulo-34-aire-esteri'
+                        ? ['aire', 'italiani all estero', 'italians abroad', 'voto dall estero', 'voting abroad', 'consolato']
+                        : []),
+                    ...(moduleId === 'modulo-35-giustizia-cittadino'
+                        ? ['mediazione', 'mediation', 'patrocinio a spese dello stato', 'legal aid', 'giudice di pace', 'negoziazione assistita']
+                        : []),
+                    ...(moduleId === 'modulo-37-impresa-camerale'
+                        ? ['visura camerale', 'registro imprese', 'business register', 'camera di commercio', 'sole trader', 'suap', 'rea']
+                        : []),
+                    ...(moduleId === 'modulo-36-animali-affezione'
+                        ? ['microchip', 'animali domestici', 'pets', 'veterinario', 'anagrafe animali', 'pet passport']
+                        : []),
+                    ...(moduleId === 'modulo-21-anziani-caregiver'
+                        ? ['anziani', 'caregiver', 'badante', 'amministratore di sostegno', 'assistenza domiciliare']
+                        : []),
+                    ...(moduleId === 'modulo-31-disabilita-legge-104' || moduleId === 'modulo-32-famiglia-avanzata'
+                        ? ['disabilita', 'legge 104', 'invalidita civile', 'congedo straordinario', 'dat', 'dichiarazione anticipata di trattamento', 'separazione']
                         : []),
                 ]
                     .filter(Boolean)

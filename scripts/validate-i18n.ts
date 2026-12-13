@@ -29,6 +29,7 @@ import { CATEGORY_IDS } from '../src/lib/categories'
 import { EN_MODULES_MAP } from '../src/data/en/modules'
 import { EN_TEMPLATES_MAP } from '../src/data/en/templates'
 import { EN_TRUST_PAGES } from '../src/data/en/pages/trust'
+import { getPublishedEnglishTips } from '../src/data/en/tips'
 import { SITE_URL } from '../src/lib/seo-core'
 
 const OUT_DIR = path.join(process.cwd(), 'out')
@@ -710,6 +711,22 @@ function main() {
         }
     }
 
+    // 3-bis. Published EN life hacks exist in out/ and the held set stays at 11
+    const enTips = getPublishedEnglishTips()
+    const heldTips = LIFE_HACKS.length - enTips.length
+    if (heldTips !== 11) {
+        fail(`Unexpected number of held EN life hacks: ${heldTips} (expected 11 dead-source cards)`)
+    }
+    let missingTips = 0
+    for (const tip of enTips) {
+        const rel = `en/tips/${tip.slug}/index.html`
+        if (!fs.existsSync(path.join(OUT_DIR, rel))) {
+            fail(`Published EN life hack missing in out/: ${rel}`)
+            missingTips++
+        }
+    }
+    console.log(`  ✅ Published EN life hacks: ${enTips.length - missingTips}/${enTips.length} (${heldTips} held)`)
+
     // 4. Scan all HTML files in out/ (lightweight regex for head/links, JSDOM only for /en/ pages)
     const legacyRedirects = loadLegacyRedirectSources()
     const htmlFiles = collectHtmlFiles(OUT_DIR)
@@ -839,7 +856,8 @@ function main() {
                             ((rel.startsWith('en/guides/money-banking-and-scams/') ||
                                 rel.startsWith('en/guides/taxes-and-citizens/') ||
                                 rel.startsWith('en/guides/tax-bills-and-collections/') ||
-                                rel.startsWith('en/guides/self-employment-and-vat/')) &&
+                                rel.startsWith('en/guides/self-employment-and-vat/') ||
+                            rel.startsWith('en/guides/sole-traders-and-chamber-of-commerce/')) &&
                                 rel.split('/').length >= 5)) &&
                         !visibleText.includes('Consolidated Law on Finance (TUF)')
                     ) {

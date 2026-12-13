@@ -447,3 +447,99 @@ test('la ricerca inglese Fase 3 trova fisco, bonus ISEE, pensioni, cartelle AdeR
         '/en/tools/electricity-cost-calculator/',
     )
 })
+
+test('la ricerca inglese Fase 4 trova life hacks, consumatori, patente a crediti, animali e concorsi', () => {
+    const fase4Items = (
+        [
+            {
+                title: 'Photograph the meters when you move in',
+                summary: 'Take a readable photo of every meter on the day you get the keys and email it to yourself.',
+                url: '/en/tips/photograph-meters-on-moving-in/',
+                type: 'trucco',
+                category: 'Home',
+                keywords: 'life hacks trucchi contatori bolletta luce gas trasloco',
+            },
+            {
+                title: 'Legal warranty and returns',
+                summary: 'How consumer rights work for faulty goods, refunds and complaints.',
+                url: '/en/guides/consumer-rights/legal-warranty/',
+                type: 'lezione',
+                category: 'Consumer Rights',
+                keywords: 'garanzia legale recesso consumatori rimborso',
+            },
+            {
+                title: 'Construction Licence Credits',
+                summary: 'How companies and self-employed workers obtain construction site safety credits.',
+                url: '/en/templates/construction-site-licence/',
+                type: 'modello',
+                category: 'Templates',
+                keywords: 'patente a crediti sicurezza cantieri construction licence',
+            },
+            {
+                title: 'Registering a pet and microchip rules',
+                summary: 'National pet register, microchip deadlines and the pet passport for travel.',
+                url: '/en/guides/pets-and-registration/microchip/',
+                type: 'lezione',
+                category: 'Pets & Registration',
+                keywords: 'pets animali domestici microchip veterinario',
+            },
+            {
+                title: 'inPA public competitions: how to apply',
+                summary: 'Find a public sector job competition and submit the application on inPA.',
+                url: '/en/guides/public-sector-competitions/inpa-application/',
+                type: 'lezione',
+                category: 'Public Sector Competitions',
+                keywords: 'concorso pubblico inpa bando public competition',
+            },
+            {
+                title: 'Chamber of Commerce company extract (visura camerale)',
+                summary: 'Official company report from the Italian business register.',
+                url: '/en/guides/sole-traders-and-chamber-of-commerce/company-extract/',
+                type: 'lezione',
+                category: 'Business Register',
+                keywords: 'visura camerale registro imprese business register camera di commercio',
+            },
+            {
+                title: 'University scholarships and tuition fees',
+                summary: 'How to apply for a scholarship and calculate university tuition from your ISEE.',
+                url: '/en/guides/university-and-students/scholarships/',
+                type: 'lezione',
+                category: 'University',
+                keywords: 'universita borse di studio scholarship tasse universitarie isee',
+            },
+        ] satisfies SearchItem[]
+    ).map(indexItem)
+
+    assert.equal(
+        searchItems(fase4Items, 'life hacks', 'all', 10, 'en')[0]?.url,
+        '/en/tips/photograph-meters-on-moving-in/',
+    )
+    assert.equal(
+        searchItems(fase4Items, 'trucchi', 'all', 10, 'en')[0]?.url,
+        '/en/tips/photograph-meters-on-moving-in/',
+    )
+    assert.equal(
+        searchItems(fase4Items, 'construction licence', 'all', 10, 'en')[0]?.url,
+        '/en/templates/construction-site-licence/',
+    )
+    assert.equal(
+        searchItems(fase4Items, 'patente a crediti', 'all', 10, 'en')[0]?.url,
+        '/en/templates/construction-site-licence/',
+    )
+    assert.equal(
+        searchItems(fase4Items, 'pets', 'all', 10, 'en')[0]?.url,
+        '/en/guides/pets-and-registration/microchip/',
+    )
+    assert.equal(
+        searchItems(fase4Items, 'concorso pubblico', 'all', 10, 'en')[0]?.url,
+        '/en/guides/public-sector-competitions/inpa-application/',
+    )
+    assert.equal(
+        searchItems(fase4Items, 'visura camerale', 'all', 10, 'en')[0]?.url,
+        '/en/guides/sole-traders-and-chamber-of-commerce/company-extract/',
+    )
+    assert.equal(
+        searchItems(fase4Items, 'university scholarship', 'all', 10, 'en')[0]?.url,
+        '/en/guides/university-and-students/scholarships/',
+    )
+})

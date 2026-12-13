@@ -105,6 +105,21 @@ export const EN_IT_SYNONYMS: readonly string[][] = [
     ['schools', 'lesson plans', 'scuole', 'parents guide'],
     ['electricity calculator', 'kwh calculator', 'calcolo consumo elettrico'],
     ['glossary', 'glossario'],
+    ['life hacks', 'life hack', 'tips', 'trucchi', 'consigli pratici'],
+    ['consumer rights', 'warranty', 'guarantee', 'refund', 'garanzia', 'recesso', 'rimborso', 'consumatori'],
+    ['traffic fine', 'speeding ticket', 'multa', 'verbale', 'contravvenzione'],
+    ['car tax', 'vehicle tax', 'bollo auto', 'tassa automobilistica'],
+    ['driving licence', 'driving license', 'patente', 'patente di guida'],
+    ['construction licence', 'construction site safety', 'patente a crediti', 'sicurezza cantieri'],
+    ['university', 'universita', 'scholarship', 'borse di studio', 'tuition fees', 'tasse universitarie'],
+    ['post office', 'poste italiane', 'ufficio postale', 'libretto postale', 'conto postale'],
+    ['public competition', 'public sector job', 'concorso pubblico', 'concorsi pubblici', 'inpa'],
+    ['italians abroad', 'aire', 'italiani all estero', 'vote from abroad', 'voto dall estero'],
+    ['legal aid', 'mediation', 'patrocinio a spese dello stato', 'gratuito patrocinio', 'mediazione'],
+    ['business register', 'visura camerale', 'registro imprese', 'camera di commercio', 'sole trader'],
+    ['pets', 'animali domestici', 'microchip', 'veterinario', 'pet passport'],
+    ['caregiver', 'older adults', 'anziani', 'badante', 'assistenza anziani'],
+    ['disability', 'legge 104', 'invalidita civile', 'disabilita'],
 ]
 
 export type IndexedItem = SearchItem & {
