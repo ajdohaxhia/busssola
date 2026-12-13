@@ -1,0 +1,26 @@
+import type { NewsItem } from '@/types'
+import { CIVIC_NEWS } from '@/data/news'
+import { NEWS_EN_SLUGS } from './routeConfig'
+import type { EnglishNewsTranslation } from './types'
+import { EN_NEWS_PART1 } from './part1'
+import { EN_NEWS_PART2 } from './part2'
+import { EN_NEWS_PART3 } from './part3'
+
+export const EN_NEWS_MAP: Record<string, EnglishNewsTranslation> = {
+    ...EN_NEWS_PART1,
+    ...EN_NEWS_PART2,
+    ...EN_NEWS_PART3,
+}
+
+/** English updates, newest first. `slug` is the English slug; facts and sources come from the Italian item. */
+export function getPublishedEnglishNews(): NewsItem[] {
+    return CIVIC_NEWS.flatMap((item) => {
+        const overlay = EN_NEWS_MAP[item.slug]
+        const slug = NEWS_EN_SLUGS[item.slug]
+        return overlay && slug ? [{ ...item, ...overlay, slug }] : []
+    }).sort((a, b) => b.date.localeCompare(a.date))
+}
+
+export function getEnglishNewsByEnSlug(enSlug: string): NewsItem | undefined {
+    return getPublishedEnglishNews().find((item) => item.slug === enSlug)
+}

@@ -1,6 +1,22 @@
 import type { EnglishTipTranslation } from '../types'
 
 export const EN_TIPS_DOCUMENTS: Record<string, EnglishTipTranslation> = {
+    'scaricare-ricevuta-prima-chiudere': {
+        slug: 'download-receipt-before-closing',
+        title: 'Download the receipt before closing',
+        summary: 'Do not assume the receipt will arrive by email. Always download it from the confirmation page.',
+        benefit: 'No doubts about the outcome of your application',
+        whyUseful: 'If the system has a bug or the email goes missing, the downloaded receipt is the only proof that you met your legal obligation.',
+        steps: [
+            'Find the “Scarica Ricevuta” (Download receipt) or “Download PDF” button',
+            'Click it before closing the browser or logging out',
+            'Check that the file was saved correctly in your folder',
+            'If there is no button, print the page to PDF',
+        ],
+        whatYouNeed: ['Browser'],
+        commonErrors: ['Closing the tab as soon as “Success” appears', 'Thinking the receipt is always available in your reserved area (it is not always there straight away)'],
+        limitations: ['Some systems produce the receipt after a few hours: in that case write down the application number'],
+    },
     'certificati-anagrafici-online-anpr': {
         slug: 'anpr-certificates-online',
         title: 'Download civil registry certificates from ANPR',

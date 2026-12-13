@@ -1021,3 +1021,10 @@ Audit finale `python3 scripts/check_external_links.py`: **448 URL su 494 rispond
 - Corretti in italiano e pubblicati in inglese: modello `it-wallet` (CIE e NFC) e lezione `invalidita-civile-orientamento` (Messaggio INPS 4115/2026). Trucco IMU: sanzione 25%.
 - Home inglese: le notizie solo italiane non sono più mostrate.
 - Restano in italiano: 6 lezioni, 1 modello (`cedolare-secca`), 2 trucchi e le notizie.
+
+## 38. Guide ferme e notizie (13 dicembre 2026)
+
+- Pubblicate in inglese le 6 lezioni, il modello `cedolare-secca` e i 2 trucchi elencati in §36.2, dopo aver sostituito le fonti morte anche in italiano.
+- Notizie: 52 tradotte su 125 (`src/data/en/news`). Le altre 73 restano solo in italiano perché riguardano scadenze passate, scioperi, campagne chiuse o fasi superate.
+- Non tradotte per prudenza: `codice-della-strada-novita-multe-patenti-it-wallet-minicar-2026` (riforma non ancora definitiva) e `arera-decreto-bollette-gas-luce-tetto-prezzo-controlli-mercato-libero-2026` (prezzi del trimestre non più attuali). Da ricontrollare anche in italiano.
+- Differenze volute rispetto all'italiano: rate AdER (il testo inglese indica fino a 120 rate solo con difficoltà documentata), carte d'identità cartacee già cessate il 3 agosto 2026, termine per la rinuncia INPS già passato.

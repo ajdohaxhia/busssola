@@ -21,16 +21,56 @@ export const EN_MODULO_19: EnglishModuleTranslation = {
         'Checking car insurance',
         'ZTL cameras and notices',
     ],
-    italianOnlyLessons: {
+    lessons: {
         'bollo-auto-guida': {
             id: 'bollo-auto-guida',
-            title: 'Car Tax',
-            summary:
-                'Currently available only in Italian while the ACI service page referenced in the lesson (HTTP 503) is available again.',
-            reason: 'Source https://iservizi.aci.it/VisualizzaBollo/ returns HTTP 503.',
+            title: 'Car Tax (Bollo Auto)',
+            seoTitle: 'Bollo Auto: How to Pay Italian Car Tax',
+            seoDescription: 'How to work out and pay the Italian regional car tax (bollo auto): deadlines, kW and Euro class, exemptions, PagoPA and late payment.',
+            audience: ['cittadini'],
+            mainEntity: 'ACI',
+            summary: 'All about the regional car tax: how to calculate it and pay it without mistakes.',
+            synthesis: 'The bollo auto is an ownership tax run by the Regions. It is paid every year by the last day of the month after the one in which it expires. The amount depends on engine power (kW) and environmental class (Euro).',
+            prerequisites: ['Vehicle number plate'],
+            whenToDo: 'Every year, usually in the month the car was registered.',
+            doNow: [
+                'Check the deadline and amount on the ACI website or in the IO app.',
+                'Check whether you are entitled to an exemption (for example electric cars, Law 104, historic cars).',
+                'Pay through PagoPA (online, tobacconist, post office).',
+                'Keep the receipt for at least 3 years (the claim expires at the end of the third year after the one in which payment was due).',
+                'If you pay late, add penalties and interest (reduced if you pay within the year through ravvedimento operoso, voluntary correction).',
+            ],
+            steps: [
+                'Check the deadline and amount on the ACI website or in the IO app.',
+                'Check whether you are entitled to an exemption (for example electric cars, Law 104, historic cars).',
+                'Pay through PagoPA (online, tobacconist, post office).',
+                'Keep the receipt for at least 3 years (the claim expires at the end of the third year after the one in which payment was due).',
+                'If you pay late, add penalties and interest (reduced if you pay within the year through ravvedimento operoso, voluntary correction).',
+            ],
+            dontDo: [
+                'Do not drive without having paid: it is not a document checked at the roadside, but after several reminders your vehicle may be blocked by an administrative order (fermo amministrativo).',
+                'Do not forget to pay the tax even if the car stays in the garage.',
+                'Do not pay last year’s amount without checking for regional increases.',
+            ],
+            commonErrors: [
+                'Getting the kW wrong by looking only at the power in horsepower (CV).',
+                'Paying the wrong Region if you have recently moved residence.',
+                'Forgetting to pay after first buying a used car.',
+            ],
+            askHelpWhen: ['If you receive an assessment for a tax you have already paid.', 'If you want a refund for a double payment.'],
+            whoCanHelp: ['Tax office of your Region', 'ACI branches', 'Agenzia delle Entrate (only for Sardinia and Friuli Venezia Giulia)'],
+            whereToDo: 'Online (ACI, IO app) or in person (tobacconists, post offices).',
+            timeToComplete: '5 minutes.',
+            practicalDisclaimer: 'Since 2020, car tax payments must go through PagoPA.',
+            sources: [{ title: 'Car tax service (in Italian)', organization: 'ACI', usedFor: 'Checking the amount and deadline.' }],
+            checklist: ['Deadline checked', 'Amount calculated', 'Payment made', 'Receipt saved', 'Exemptions checked'],
+            faqs: [
+                { q: '“Car tax”: when is it due?', a: 'Every year, usually in the month the car was registered.' },
+                { q: '“Car tax”: where do I pay?', a: 'Online (ACI, IO app) or in person (tobacconists, post offices).' },
+                { q: '“Car tax”: how long does it take?', a: 'Approximate time: 5 minutes.' },
+                { q: '“Car tax”: what is the most common mistake to avoid?', a: 'Getting the kW wrong by looking only at the power in horsepower (CV).' },
+            ],
         },
-    },
-    lessons: {
         'pagare-multa-online': {
             id: 'pagare-multa-online',
             title: 'Paying a Fine Online',

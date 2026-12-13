@@ -3,12 +3,11 @@ export interface TipRouteConfig {
     publishedEn: boolean
 }
 
-const held = (enSlug: string): TipRouteConfig => ({ enSlug, publishedEn: false })
 const live = (enSlug: string): TipRouteConfig => ({ enSlug, publishedEn: true })
 
 /**
  * English slug for every Italian life hack, plus its publication state.
- * A hack is held when one of its rendered sources does not answer.
+ * Set `publishedEn: false` when one of its rendered sources does not answer.
  */
 export const TIP_ROUTE_CONFIG: Record<string, TipRouteConfig> = {
     'richiesta-bonus-natale-autocertificazione': live('christmas-bonus-self-certification'),
@@ -44,7 +43,7 @@ export const TIP_ROUTE_CONFIG: Record<string, TipRouteConfig> = {
     'pratica-online-vs-sportello': live('online-procedure-vs-counter'),
     'documenti-pdf-separati': live('separate-pdf-documents'),
     'nomi-file-semplici-upload': live('simple-file-names-for-upload'),
-    'scaricare-ricevuta-prima-chiudere': held('download-receipt-before-closing'),
+    'scaricare-ricevuta-prima-chiudere': { enSlug: 'download-receipt-before-closing', publishedEn: true },
     'lista-credenziali-no-password': live('credentials-list-without-passwords'),
     'mini-scheda-dati-ricorrenti': live('recurring-data-card'),
     'bloccare-carta-da-app': live('block-card-from-app'),
@@ -82,7 +81,7 @@ export const TIP_ROUTE_CONFIG: Record<string, TipRouteConfig> = {
     'no-pagamento-ricatti-online': live('no-payment-online-blackmail'),
     'salvare-prove-prima-blocco': live('save-evidence-before-blocking'),
     'no-cancellazione-chat-minacce': live('do-not-delete-threat-chats'),
-    'screenshot-con-data-ora': held('screenshots-with-date-time'),
+    'screenshot-con-data-ora': { enSlug: 'screenshots-with-date-time', publishedEn: true },
     'non-avvisare-truffatore': live('do-not-warn-the-scammer'),
     'contatto-banca-numero-ufficiale': live('contact-bank-official-number'),
     'controllo-mittente-email': live('check-email-sender'),

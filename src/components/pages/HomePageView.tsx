@@ -7,6 +7,7 @@ import { GuideSearch } from '@/components/ui/GuideSearch'
 import { Card } from '@/components/ui/Card'
 import { siteStats } from '@/config/siteStats'
 import { CIVIC_NEWS } from '@/data/news'
+import { getPublishedEnglishNews } from '@/data/en/news'
 import { CIVIC_TEMPLATES } from '@/data/templates'
 import { LEARNING_PATHS } from '@/data/paths'
 import { getModuleById } from '@/data/modules/index'
@@ -188,7 +189,9 @@ export function HomePageView({ locale = 'it' }: { locale?: Locale }) {
     const isEn = locale === 'en'
     const en = EN_HOME_COPY
 
-    const latestNews = [...CIVIC_NEWS].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3)
+    const latestNews = isEn
+        ? getPublishedEnglishNews().slice(0, 3)
+        : [...CIVIC_NEWS].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3)
     const featuredTemplates = FEATURED_TEMPLATE_SLUGS
         .map((slug) => CIVIC_TEMPLATES.find((t) => t.slug === slug))
         .filter((t): t is NonNullable<typeof t> => Boolean(t))
@@ -458,12 +461,9 @@ export function HomePageView({ locale = 'it' }: { locale?: Locale }) {
                     linkLabel={isEn ? en.newsLink : 'Archivio'}
                     locale={locale}
                 />
-                {isEn ? (
-                    <p className="text-sm text-secondary">{en.newsItalianOnly}</p>
-                ) : (
                 <div className="grid md:grid-cols-3 gap-4">
                     {latestNews.map((n) => {
-                        const href = `/novita/${n.slug}`
+                        const href = isEn ? `/en/news/${n.slug}/` : `/novita/${n.slug}`
                         return (
                             <LocalizedLink key={n.slug} href={href} locale={locale} hideItalianBadge>
                                 <Card className="p-6 h-full flex flex-col justify-between space-y-3 hover:border-primary transition-all">
@@ -496,7 +496,6 @@ export function HomePageView({ locale = 'it' }: { locale?: Locale }) {
                         )
                     })}
                 </div>
-                )}
                 <p className="text-sm text-muted">
                     {isEn ? en.newsFeedBefore : 'Ogni notizia indica ente, fonte primaria e data di verifica.'}{' '}
                     <a href={isEn ? '/en/feed.xml' : '/feed.xml'} className="font-semibold text-primary hover:underline">
@@ -708,7 +707,7 @@ export function HomePageView({ locale = 'it' }: { locale?: Locale }) {
                             Deadlines, alerts and tools
                         </h2>
                         <p className="text-sm text-secondary">
-                            Links marked IT open pages that are available only in Italian, such as news updates.
+                            Links marked IT open pages that are available only in Italian.
                         </p>
                     </div>
                     {decemberAndBodySections}

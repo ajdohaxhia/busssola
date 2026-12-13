@@ -216,7 +216,6 @@ export const EN_HOME_COPY = {
     newsTitle: 'Verified Civic Updates (2026)',
     newsLink: 'Archive',
     newsVerifiedPrefix: 'Verified source:',
-    newsItalianOnly: 'News updates are currently published in Italian only. Key changes are included in the English guides, deadlines and tools.',
     newsFeedBefore: 'Every update names the Italian authority, primary source and verification date.',
     newsFeedCta: 'Follow the English RSS feed',
     pathsTitle: 'Guided Learning Paths',

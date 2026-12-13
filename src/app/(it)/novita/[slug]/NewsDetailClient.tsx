@@ -3,20 +3,61 @@
 import Link from 'next/link'
 import { ExternalLink } from 'lucide-react'
 import type { NewsItem } from '@/types'
+import type { Locale } from '@/i18n/locales'
+import { resolvePathForLocale } from '@/i18n/routes'
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs'
 
-export default function NewsDetailClient({ item }: { item: NewsItem }) {
+const COPY = {
+    it: {
+        base: '/novita',
+        back: '← Tutte le novità',
+        crumb: 'Novità',
+        verified: 'verificato',
+        verifiedSource: 'Fonte verificata:',
+        changes: 'Cosa cambia',
+        who: 'Chi riguarda:',
+        todo: 'Cosa fare',
+        sources: 'Fonti ufficiali e verificate',
+        guide: 'Guida →',
+        template: 'Modello →',
+    },
+    en: {
+        base: '/en/news',
+        back: '← All updates',
+        crumb: 'News',
+        verified: 'verified',
+        verifiedSource: 'Verified source:',
+        changes: 'What changes',
+        who: 'Who it affects:',
+        todo: 'What to do',
+        sources: 'Official verified sources',
+        guide: 'Guide →',
+        template: 'Template →',
+    },
+}
+
+export default function NewsDetailClient({ item, locale = 'it' }: { item: NewsItem; locale?: Locale }) {
+    const copy = COPY[locale]
+    const isEn = locale === 'en'
+    const related = [
+        ...item.relatedGuides.map((href) => ({ href, label: copy.guide })),
+        ...item.relatedTemplates.map((slug) => ({ href: `/modelli/${slug}`, label: copy.template })),
+    ].map((link) => {
+        if (!isEn) return { ...link, italianOnly: false }
+        const resolved = resolvePathForLocale(link.href, 'en')
+        return { ...link, href: resolved.href, italianOnly: resolved.isItalianFallback }
+    })
     return (
         <article className="max-w-3xl mx-auto py-8 space-y-8">
-            <Link href="/novita" className="text-sm font-semibold text-primary print:hidden">← Tutte le novità</Link>
-            <Breadcrumbs items={[{ label: 'Novità', href: '/novita' }, { label: item.title, href: '#' }]} className="print:hidden" />
+            <Link href={copy.base} className="text-sm font-semibold text-primary print:hidden">{copy.back}</Link>
+            <Breadcrumbs items={[{ label: copy.crumb, href: '/novita' }, { label: item.title, href: '#' }]} className="print:hidden" />
             <header className="space-y-3">
                 <div className="flex flex-wrap items-center gap-3">
-                    <p className="text-sm text-muted">{item.date} · verificato {item.lastReviewedAt}</p>
+                    <p className="text-sm text-muted">{item.date} · {copy.verified} {item.lastReviewedAt}</p>
                     {item.sources[0] && (
                         <span className="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
                             <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-                            Fonte verificata: {item.sources[0].organization}
+                            {copy.verifiedSource} {item.sources[0].organization}
                         </span>
                     )}
                 </div>
@@ -29,14 +70,14 @@ export default function NewsDetailClient({ item }: { item: NewsItem }) {
                 ))}
             </div>
             <section>
-                <h2 className="text-xl font-display font-semibold mb-3">Cosa cambia</h2>
+                <h2 className="text-xl font-display font-semibold mb-3">{copy.changes}</h2>
                 <ul className="list-disc pl-5 space-y-2 text-secondary">
                     {item.whatChanged.map((x) => <li key={x}>{x}</li>)}
                 </ul>
             </section>
-            <p className="text-secondary"><strong>Chi riguarda:</strong> {item.whoIsAffected}</p>
+            <p className="text-secondary"><strong>{copy.who}</strong> {item.whoIsAffected}</p>
             <section>
-                <h2 className="text-xl font-display font-semibold mb-3">Cosa fare</h2>
+                <h2 className="text-xl font-display font-semibold mb-3">{copy.todo}</h2>
                 <ol className="list-decimal pl-5 space-y-2 text-secondary">
                     {item.whatToDo.map((x) => <li key={x}>{x}</li>)}
                 </ol>
@@ -44,7 +85,7 @@ export default function NewsDetailClient({ item }: { item: NewsItem }) {
             <section className="space-y-3 pt-6 border-t border-border">
                 <div className="flex items-center gap-2">
                     <span className="w-2 h-2 rounded-full bg-emerald-500" />
-                    <h2 className="text-xl font-display font-semibold">Fonti ufficiali e verificate</h2>
+                    <h2 className="text-xl font-display font-semibold">{copy.sources}</h2>
                 </div>
                 <div className="grid gap-3">
                     {item.sources.map((s) => (
@@ -58,11 +99,11 @@ export default function NewsDetailClient({ item }: { item: NewsItem }) {
                             <div className="space-y-1">
                                 <div className="flex items-center gap-2">
                                     <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-md">
-                                        Fonte verificata: {s.organization} ↗
+                                        {copy.verifiedSource} {s.organization} ↗
                                     </span>
                                 </div>
                                 <p className="font-semibold text-foreground group-hover:text-primary transition-colors text-base">
-                                    {s.title}
+                                    {isEn ? <><span lang="it">{s.title}</span> (in Italian)</> : s.title}
                                 </p>
                                 <p className="text-xs text-muted font-mono break-all">
                                     {s.url}
@@ -74,11 +115,15 @@ export default function NewsDetailClient({ item }: { item: NewsItem }) {
                 </div>
             </section>
             <div className="flex flex-wrap gap-3 print:hidden">
-                {item.relatedGuides.map((href) => (
-                    <Link key={href} href={href} className="text-primary font-semibold">Guida →</Link>
-                ))}
-                {item.relatedTemplates.map((slug) => (
-                    <Link key={slug} href={`/modelli/${slug}`} className="text-primary font-semibold">Modello →</Link>
+                {related.map((link) => (
+                    <Link
+                        key={link.href}
+                        href={link.href}
+                        className="text-primary font-semibold"
+                        {...(link.italianOnly ? { hrefLang: 'it', 'data-it-only': 'true' } : {})}
+                    >
+                        {link.label}{link.italianOnly ? ' (IT)' : ''}
+                    </Link>
                 ))}
             </div>
         </article>

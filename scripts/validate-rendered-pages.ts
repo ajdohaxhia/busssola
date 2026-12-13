@@ -59,7 +59,7 @@ async function main() {
         { path: './out/en/guides/healthcare-and-ssn/index.html', expect: ['Local Healthcare', 'FSE Electronic Health Record'] },
         { path: './out/en/guides/healthcare-and-ssn/autumn-flu-covid-vaccination/index.html', expect: ['Autumn 2026 vaccination', 'Telefono Amico', 'courtesy translation'] },
         { path: './out/en/guides/work-and-unemployment/index.html', expect: ['Work, Employment Contracts', 'NASpI-COM Notification Kit'] },
-        { path: './out/en/guides/workers-rights/index.html', expect: ['Workers’ Rights', 'Available only in Italian for now'] },
+        { path: './out/en/guides/workers-rights/index.html', expect: ['Workers’ Rights'] },
         { path: './out/en/guides/understanding-your-payslip/core-payslip-lines/index.html', expect: ['Core lines on your monthly payslip', 'Consolidated Law on Finance (TUF)', 'courtesy translation'] },
         { path: './out/en/templates/rental-contract-registration/index.html', expect: ['Rental Contract Registration Kit', 'For newcomers to Italy', 'courtesy translation'] },
         { path: './out/en/templates/online-resignation/index.html', expect: ['Online Resignation Kit', 'For newcomers to Italy', 'courtesy translation'] },

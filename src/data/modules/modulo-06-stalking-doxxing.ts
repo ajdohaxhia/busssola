@@ -142,7 +142,7 @@ export const modulo_06_stalking_doxxing: Module = {
                     url: 'https://support.apple.com/it-it/guide/personal-safety/welcome/web',
                     type: 'platform',
                     usedFor: 'Protocollo di sicurezza per proteggere account e posizioni.',
-                    lastCheckedAt: '2026-05-14'
+                    lastCheckedAt: '2026-12-13'
                 }
             ],
             lastReviewedAt: '2026-05-14',
@@ -152,7 +152,7 @@ export const modulo_06_stalking_doxxing: Module = {
             id: 'ex-partner-shared-accounts',
             slug: 'ex-partner-account-condivisi-sicurezza',
             title: 'Ex partner e account condivisi',
-            mainEntity: 'Electronic Frontier Foundation (EFF)',
+            mainEntity: 'Rete antiviolenza 1522',
             category: 'privacy',
             audience: ['adults', 'victims'],
             level: 'base',
@@ -190,7 +190,7 @@ export const modulo_06_stalking_doxxing: Module = {
             ],
             whoCanHelp: [
                 '1522 - Numero Antiviolenza',
-                'EFF Surveillance Self-Defense Guide',
+                'Guida alla sicurezza personale di Apple e Controllo sicurezza dell’account Google',
                 'Avvocato familiarista'
             ],
             checklist: [
@@ -201,12 +201,12 @@ export const modulo_06_stalking_doxxing: Module = {
             ],
             sources: [
                 {
-                    title: 'Surveillance Self-Defense: Domestic Violence',
-                    organization: 'Electronic Frontier Foundation (EFF)',
-                    url: 'https://ssd.eff.org/module/privacy-strategies-survivors-domestic-violence',
-                    type: 'nonprofit',
+                    title: "Guida alla sicurezza personale: interrompere la condivisione e controllare gli accessi",
+                    organization: "Apple",
+                    url: 'https://support.apple.com/it-it/guide/personal-safety/welcome/web',
+                    type: 'institutional',
                     usedFor: 'Strategie di difesa per sopravvissuti a violenza domestica.',
-                    lastCheckedAt: '2026-05-14'
+                    lastCheckedAt: '2026-12-13'
                 }
             ],
             lastReviewedAt: '2026-05-14',

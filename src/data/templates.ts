@@ -500,7 +500,7 @@ export const CIVIC_TEMPLATES: CivicTemplate[] = [
         dontForget: ['Vincoli su aggiornamento canone'],
         officialLinks: ['cedolareSeccaAde'],
         relatedGuide: '/moduli/modulo-13-casa-residenza',
-        sources: [src('Cedolare secca', 'Agenzia delle Entrate', 'https://www.agenziaentrate.gov.it/portale/web/guest/schede/agevolazioni/cedolare-secca-affitti/infogen-cedolare-secca-affitti-agevolazioni')],
+        sources: [src('Cedolare secca', 'Agenzia delle Entrate', 'https://www.agenziaentrate.gov.it/portale/schede/fabbricatiterreni/cedolare-secca/scheda-informativa-cedolare-secca')],
     }),
     pack({
         slug: 'volture-utenze',

@@ -827,7 +827,7 @@ export const OFFICIAL_SOURCES: Record<string, OfficialSource> = {
     id: 'cedolareSeccaAde',
     name: "Cedolare secca sugli affitti",
     ente: "Agenzia delle Entrate",
-    url: "https://www.agenziaentrate.gov.it/portale/web/guest/schede/agevolazioni/cedolare-secca-affitti/infogen-cedolare-secca-affitti-agevolazioni",
+    url: "https://www.agenziaentrate.gov.it/portale/schede/fabbricatiterreni/cedolare-secca/scheda-informativa-cedolare-secca",
     category: "casa",
     type: "servizio ufficiale"
   },

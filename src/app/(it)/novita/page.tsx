@@ -27,7 +27,7 @@ export default function NovitaPage() {
                     <span aria-hidden="true">↗</span>
                 </a>
             </div>
-            <div className="grid gap-4">
+            <div className="grid grid-cols-1 gap-4">
                 {items.map((n) => (
                     <Link key={n.slug} href={`/novita/${n.slug}`}>
                         <Card className="p-6 space-y-3 hover:border-primary transition-all">

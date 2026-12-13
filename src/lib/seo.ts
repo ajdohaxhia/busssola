@@ -834,7 +834,20 @@ export function templateMetadata(tpl: CivicTemplate, locale: Locale = 'it'): Met
     })
 }
 
-export function newsMetadata(item: NewsItem): Metadata {
+export function newsMetadata(item: NewsItem, locale: Locale = 'it'): Metadata {
+    if (locale === 'en') {
+        return buildSeoMetadata({
+            title: formatSeoTitle(item.title, undefined, 54),
+            description: formatSeoDescription(item.summary, 'Update verified against official Italian sources.'),
+            path: `/en/news/${item.slug}/`,
+            type: 'article',
+            publishedTime: item.date,
+            modifiedTime: item.lastReviewedAt,
+            section: 'News',
+            keywords: [item.title, 'Italy news 2026', item.whoIsAffected],
+            locale: 'en',
+        })
+    }
     return buildSeoMetadata({
         title: formatSeoTitle(item.title, undefined, 54),
         description: formatSeoDescription(item.summary, 'Aggiornamento verificato con fonte ufficiale italiana.'),
@@ -911,8 +924,9 @@ export function templateStructuredData(tpl: CivicTemplate, locale: Locale = 'it'
     }
 }
 
-export function newsStructuredData(item: NewsItem) {
-    const path = `/novita/${item.slug}/`
+export function newsStructuredData(item: NewsItem, locale: Locale = 'it') {
+    const isEn = locale === 'en'
+    const path = isEn ? `/en/news/${item.slug}/` : `/novita/${item.slug}/`
     return {
         '@context': 'https://schema.org',
         '@graph': [
@@ -923,7 +937,7 @@ export function newsStructuredData(item: NewsItem) {
                 description: item.summary,
                 url: absoluteUrl(path),
                 image: absoluteUrl(DEFAULT_OG_IMAGE),
-                inLanguage: 'it-IT',
+                inLanguage: LOCALE_CONFIG[locale].bcp47,
                 isAccessibleForFree: true,
                 datePublished: item.date,
                 dateModified: item.lastReviewedAt,
@@ -938,8 +952,10 @@ export function newsStructuredData(item: NewsItem) {
                     '@type': 'SpeakableSpecification',
                     cssSelector: ['h1', 'p'],
                 },
-                articleSection: 'Novità civiche',
-                keywords: [item.title, 'novità 2026', 'procedure ufficiali italia', item.whoIsAffected],
+                articleSection: isEn ? 'Civic news' : 'Novità civiche',
+                keywords: isEn
+                    ? [item.title, 'Italy news 2026', 'official procedures Italy', item.whoIsAffected]
+                    : [item.title, 'novità 2026', 'procedure ufficiali italia', item.whoIsAffected],
                 citation: item.sources.map((source) => ({
                     '@type': 'CreativeWork',
                     name: source.title,
@@ -948,7 +964,7 @@ export function newsStructuredData(item: NewsItem) {
                 })),
             },
             breadcrumbStructuredData([
-                { name: 'Novità', path: '/novita/' },
+                isEn ? { name: 'News', path: '/en/news/' } : { name: 'Novità', path: '/novita/' },
                 { name: item.title, path },
             ]),
         ],

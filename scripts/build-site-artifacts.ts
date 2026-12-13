@@ -29,6 +29,7 @@ import { EN_COMPARISONS_HUB, EN_SCAMS_COMPARISON, EN_SPID_CIE_WALLET } from '../
 import { getEnglishModuleTranslation } from '../src/data/en/modules'
 import { getEnglishTemplateTranslation } from '../src/data/en/templates'
 import { getPublishedEnglishTips } from '../src/data/en/tips'
+import { getPublishedEnglishNews } from '../src/data/en/news'
 import { CATEGORY_LABELS, getCategoryLabel } from '../src/lib/categories'
 import { SITE_URL } from '../src/lib/seo-core'
 import { legacyLessonPath, lessonPath } from '../src/lib/lessonPath'
@@ -619,7 +620,26 @@ function buildEnglishSearchItems(): SearchItem[] {
             category: 'Life hacks',
             keywords: 'life hacks trucchi tips catalogue english documents security money home mobility emergencies',
         },
+        {
+            title: 'Verified news and updates',
+            summary: 'What has changed in Italian public procedures, with official sources and verification dates.',
+            url: STATIC_ROUTES.news.en,
+            type: 'sezione',
+            category: 'News',
+            keywords: 'news updates alerts scams deadlines novità notizie aggiornamenti',
+        },
     ]
+
+    for (const item of getPublishedEnglishNews()) {
+        items.push({
+            title: item.title,
+            summary: truncate(item.summary),
+            url: `${STATIC_ROUTES.news.en}${item.slug}/`,
+            type: 'novita',
+            meta: item.date,
+            keywords: [item.whoIsAffected, ...item.whatChanged].join(' '),
+        })
+    }
 
     for (const tip of getPublishedEnglishTips()) {
         items.push({
@@ -1107,7 +1127,21 @@ function buildEnglishFeed() {
     const channelLink = STATIC_ROUTES.news.publishedEn
         ? `${SITE_URL}${STATIC_ROUTES.news.en}`
         : `${SITE_URL}${STATIC_ROUTES.home.en}`
-    const lastBuild = '2026-12-12'
+    const items = getPublishedEnglishNews().slice(0, 50)
+    const lastBuild = items[0]?.date ?? '2026-12-12'
+    const entries = items.map((item) => {
+        const url = `${SITE_URL}${STATIC_ROUTES.news.en}${item.slug}/`
+        return [
+            '    <item>',
+            `      <title>${escapeXml(item.title)}</title>`,
+            `      <link>${escapeXml(url)}</link>`,
+            `      <guid isPermaLink="true">${escapeXml(url)}</guid>`,
+            `      <pubDate>${toRfc822(item.date)}</pubDate>`,
+            '      <category>Civic news</category>',
+            `      <description>${escapeXml(item.summary)}</description>`,
+            '    </item>',
+        ].join('\n')
+    })
 
     return [
         '<?xml version="1.0" encoding="UTF-8"?>',
@@ -1119,6 +1153,7 @@ function buildEnglishFeed() {
         '    <language>en-GB</language>',
         `    <lastBuildDate>${toRfc822(lastBuild)}</lastBuildDate>`,
         `    <atom:link href="${SITE_URL}/en/feed.xml" rel="self" type="application/rss+xml" />`,
+        ...entries,
         '  </channel>',
         '</rss>',
         '',

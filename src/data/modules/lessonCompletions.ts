@@ -573,7 +573,7 @@ export const LESSON_COMPLETIONS: Record<string, Completion> = {
             },
             {
                 "q": "«Ex partner e account condivisi»: a chi posso chiedere aiuto?",
-                "a": "Puoi rivolgerti a: 1522 - Numero Antiviolenza; EFF Surveillance Self-Defense Guide; avvocato familiarista. Chiedilo soprattutto se la rottura è legata a violenza domestica: contatta centri specializzati PRIMA di cambiare password."
+                "a": "Puoi rivolgerti a: 1522 - Numero Antiviolenza; guida alla sicurezza personale di Apple e Controllo sicurezza dell’account Google; avvocato familiarista. Chiedilo soprattutto se la rottura è legata a violenza domestica: contatta centri specializzati PRIMA di cambiare password."
             },
             {
                 "q": "«Ex partner e account condivisi»: qual è il primo passo?",

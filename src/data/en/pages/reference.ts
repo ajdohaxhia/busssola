@@ -348,15 +348,17 @@ export const EN_SITEMAP_PAGE = {
     navItems: [
         { id: 'guide', label: 'Guides' },
         { id: 'modelli', label: 'Document Kits' },
+        { id: 'news', label: 'News' },
         { id: 'sezioni', label: 'Site Sections' },
         { id: 'italian-archive', label: 'More in Italian' },
     ],
     guidesHeading: 'Translated Guides & Procedures by Category',
     kitsHeading: 'Translated Document Kits (Templates)',
+    newsHeading: 'Verified Updates in English',
     sectionsHeading: 'English Site Sections',
     italianOnlyHeading: 'Sections currently available in Italian only',
     italianOnlyIntro:
-        'Remaining modules, interactive calculators, deadlines, tips and verified Italian news not yet translated remain accessible in Italian with clear IT markers:',
+        'Past news updates that are no longer in force remain in the Italian archive only:',
     italianOnlyCta: 'Open the full Italian sitemap (IT)',
     courtesyNotice: 'This is a courtesy translation. Official Italian sources prevail. Links marked IT open Italian-only pages.',
     contactLineBefore: 'links listed in this English index. Something missing or unclear? Let us know via our',

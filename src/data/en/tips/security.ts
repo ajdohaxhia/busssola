@@ -1,6 +1,22 @@
 import type { EnglishTipTranslation } from '../types'
 
 export const EN_TIPS_SECURITY: Record<string, EnglishTipTranslation> = {
+    'screenshot-con-data-ora': {
+        slug: 'screenshots-with-date-time',
+        title: 'Screenshots with date and time',
+        summary: 'When you take a screenshot for a police report, make sure the phone’s time and date are visible.',
+        benefit: 'Evidence placed in time',
+        whyUseful: 'A screenshot cropped to the text alone is less credible. Seeing the time, battery level and system icons helps show it is genuine.',
+        steps: [
+            'Do not crop the screenshot: leave it whole',
+            'If possible, include the notification bar at the top',
+            'If the system does not show the date, pull down the notification shade and take the screenshot from there',
+            'Save the file without renaming it straight away, to keep the original metadata',
+        ],
+        whatYouNeed: ['Smartphone'],
+        commonErrors: ['Using apps that add filters or crop automatically', 'Deleting the original after sending it to a friend'],
+        limitations: ['None'],
+    },
     'attivare-2fa-subito': {
         slug: 'turn-on-2fa-now',
         title: 'Turn on 2FA now',

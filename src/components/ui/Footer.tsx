@@ -25,7 +25,7 @@ export function Footer() {
                         </LocalizedLink>
                         <p className="text-white/60 text-sm leading-relaxed max-w-xs">
                             {locale === 'en'
-                                ? `${siteStats.guidesCount} Italian civic guides, ${siteStats.templatesCount} templates & ${siteStats.newsCount} verified updates (currently being translated into English). ${dict.footer.summarySuffix}`
+                                ? `${siteStats.guidesCount} Italian civic guides, ${siteStats.templatesCount} templates and verified updates. ${dict.footer.summarySuffix}`
                                 : `${siteStats.guidesCount} guide, ${siteStats.templatesCount} modelli e ${siteStats.newsCount} novità verificate. ${dict.footer.summarySuffix}`}
                         </p>
                         <div className="flex gap-3">

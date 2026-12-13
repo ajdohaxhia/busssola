@@ -29,6 +29,7 @@ import { ALL_MODULES } from '@/data/modules/index'
 import { LIFE_HACKS } from '@/data/life-hacks'
 import { CIVIC_TEMPLATES } from '@/data/templates'
 import { CIVIC_NEWS } from '@/data/news'
+import { getPublishedEnglishNews } from '@/data/en/news'
 import { LEARNING_PATHS } from '@/data/paths'
 import { getEnglishModuleTranslation } from '@/data/en/modules'
 import { getEnglishTemplateTranslation } from '@/data/en/templates'
@@ -372,6 +373,7 @@ export function SitemapPageView({ locale = 'it' }: { locale?: Locale }) {
             { href: STATIC_ROUTES.paths.en, label: 'Guided Pathways' },
             { href: STATIC_ROUTES.schools.en, label: 'Schools & Teachers' },
             { href: STATIC_ROUTES.schoolsParents.en, label: 'Parent Guide' },
+            { href: STATIC_ROUTES.news.en, label: 'Verified News' },
             { href: STATIC_ROUTES.tools.en, label: 'Tools & Calculators' },
             { href: STATIC_ROUTES.toolElectricity.en, label: 'Electricity Cost Calculator' },
             { href: STATIC_ROUTES.ai.en, label: 'AI Assistants & Privacy' },
@@ -396,8 +398,9 @@ export function SitemapPageView({ locale = 'it' }: { locale?: Locale }) {
             (sum, g) => sum + g.modules.reduce((mSum, mod) => mSum + mod.lessons.length, 0),
             0,
         )
+        const enNews = getPublishedEnglishNews()
         const totalEnLinks =
-            publishedModules.length + totalEnLessons + publishedTemplates.length + enHubSections.length
+            publishedModules.length + totalEnLessons + publishedTemplates.length + enNews.length + enHubSections.length
 
         return (
             <div className="space-y-12 py-8">
@@ -492,6 +495,22 @@ export function SitemapPageView({ locale = 'it' }: { locale?: Locale }) {
                             </ul>
                         </div>
                     ))}
+                </section>
+
+                <section className="space-y-4" aria-labelledby="news">
+                    <SectionTitle id="news">{EN_SITEMAP_PAGE.newsHeading}</SectionTitle>
+                    <ul className="space-y-2 text-sm">
+                        {enNews.map((item) => (
+                            <li key={item.slug}>
+                                <a
+                                    href={`${STATIC_ROUTES.news.en}${item.slug}/`}
+                                    className="text-secondary underline decoration-transparent underline-offset-2 transition-colors hover:text-foreground hover:decoration-current"
+                                >
+                                    {item.title}
+                                </a>
+                            </li>
+                        ))}
+                    </ul>
                 </section>
 
                 <section className="space-y-4" aria-labelledby="sezioni">

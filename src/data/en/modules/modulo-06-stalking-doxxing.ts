@@ -15,16 +15,45 @@ export const EN_MODULO_06: EnglishModuleTranslation = {
         'Personal digital safety plan to lock down accounts',
         '1522 helpline, anti-violence centres, Reddito di Libertà & workplace leave',
     ],
-    italianOnlyLessons: {
+    lessons: {
         'ex-partner-shared-accounts': {
             id: 'ex-partner-shared-accounts',
-            title: 'Ex-Partners and Shared Accounts Safety',
-            summary:
-                'Currently available only in Italian while the external EFF Surveillance Self-Defense URL referenced in the sources (HTTP 404) is replaced.',
-            reason: 'Only source URL (https://ssd.eff.org/module/privacy-strategies-survivors-domestic-violence) returns HTTP 404.',
+            title: 'Ex-Partners and Shared Accounts',
+            seoTitle: 'Ex-Partner Safety: Separating Shared Accounts',
+            seoDescription: 'After a break-up, leave family groups, change shared passwords and check cloud photos and smart-home apps so an ex cannot monitor you.',
+            audience: ['Adults', 'Victims'],
+            mainEntity: '1522 anti-violence network',
+            summary: 'What to do after a break-up so that an ex-partner can no longer monitor your digital life.',
+            scenario: 'You have recently separated. In the past you shared passwords for Netflix and Spotify, but also Amazon accounts, cloud photo access or Apple/Google family groups.',
+            question: 'How can I separate my data from my ex’s without losing my content?',
+            whatIsHappening: 'Shared accounts are a common tool of technology-facilitated abuse. An ex-partner acting in bad faith can use that access to spy on your photos.',
+            warningSigns: [
+                'Your ex comments on things you bought online.',
+                'You receive alerts that your account is in use on another device.',
+                'You find new photos or contacts in your cloud that you did not add.',
+            ],
+            steps: ['Leave the family groups (Apple/Google).', 'Change the passwords of all shared accounts.'],
+            doNow: [
+                'Leave the family groups (Apple/Google) if you are not the organiser.',
+                'Change the passwords of every account you shared, especially Amazon, Netflix and utility sites.',
+                'Check whether your home address is still saved as “Home” on your ex’s navigation app, or the other way round.',
+                'Revoke access for third-party apps that may be linked to your ex’s accounts.',
+            ],
+            dontDo: [
+                'Do not underestimate “secondary” accounts (for example the thermostat or home camera app).',
+                'Do not keep old passwords “for convenience” if the break-up was not mutual and calm.',
+            ],
+            preserveEvidence: ['If you find signs of unauthorised access (different IP addresses in the logs), take a screenshot before changing passwords.'],
+            askHelpWhen: ['If the break-up involves domestic violence: contact a specialist centre BEFORE changing passwords.'],
+            whoCanHelp: ['1522 - Anti-violence helpline', 'Apple Personal Safety guide and Google Account Security Checkup', 'Family lawyer'],
+            checklist: ['Leave family groups', 'Change shared passwords', 'Check cloud photos', 'Check smart-home apps'],
+            faqs: [
+                { q: '“Ex-partners and shared accounts”: what is the most common mistake to avoid?', a: 'Do not underestimate “secondary” accounts (for example the thermostat or home camera app).' },
+                { q: '“Ex-partners and shared accounts”: who can I ask for help?', a: 'You can contact: 1522 - Anti-violence helpline; the Apple Personal Safety guide and Google Account Security Checkup; a family lawyer. Ask above all if the break-up involves domestic violence: contact a specialist centre BEFORE changing passwords.' },
+                { q: '“Ex-partners and shared accounts”: what is the first step?', a: 'Leave the family groups (Apple/Google) if you are not the organiser.' },
+            ],
+            sources: [{ title: 'Personal Safety User Guide: stopping sharing and checking access (in Italian)', organization: 'Apple', usedFor: 'Safety strategies for people leaving an abusive relationship.' }],
         },
-    },
-    lessons: {
         'cyberstalking-logic': {
             id: 'cyberstalking-logic',
             title: 'Cyberstalking: Digital Harassment',

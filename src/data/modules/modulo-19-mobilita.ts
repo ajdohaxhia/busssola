@@ -399,14 +399,14 @@ export const modulo_19_mobilita: Module = {
                 'Verifica la scadenza e l\'importo sul sito dell\'ACI o tramite l\'app IO.',
                 'Controlla se hai diritto a esenzioni (es. auto elettriche, Legge 104, auto storiche).',
                 'Effettua il pagamento tramite PagoPA (online, tabaccheria, posta).',
-                'Conserva la ricevuta per 5 anni (tempo di prescrizione per controlli).',
+                'Conserva la ricevuta per almeno 3 anni (la richiesta si prescrive alla fine del terzo anno successivo a quello del pagamento).',
                 'Se paghi in ritardo, aggiungi sanzioni e interessi (ridotti se paghi entro l\'anno col ravvedimento operoso).'
             ],
             steps: [
                 'Verifica la scadenza e l\'importo sul sito dell\'ACI o tramite l\'app IO.',
                 'Controlla se hai diritto a esenzioni (es. auto elettriche, Legge 104, auto storiche).',
                 'Effettua il pagamento tramite PagoPA (online, tabaccheria, posta).',
-                'Conserva la ricevuta per 5 anni (tempo di prescrizione per controlli).',
+                'Conserva la ricevuta per almeno 3 anni (la richiesta si prescrive alla fine del terzo anno successivo a quello del pagamento).',
                 'Se paghi in ritardo, aggiungi sanzioni e interessi (ridotti se paghi entro l\'anno col ravvedimento operoso).'
             ],
             dontDo: [
@@ -435,7 +435,7 @@ export const modulo_19_mobilita: Module = {
                 {
                     title: 'Calcolo Bollo Auto',
                     organization: 'ACI',
-                    url: 'https://iservizi.aci.it/VisualizzaBollo/',
+                    url: 'https://aci.gov.it/servizi/bollo-auto/',
                     type: 'official',
                     usedFor: 'Verifica importo e scadenza.',
                     lastCheckedAt: '2026-05-16'

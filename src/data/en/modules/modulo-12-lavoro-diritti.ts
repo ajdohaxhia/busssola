@@ -16,16 +16,49 @@ export const EN_MODULO_12: EnglishModuleTranslation = {
         'Preparing documents for an Italian job interview',
         'Undeclared work: guidance and legal protections',
     ],
-    italianOnlyLessons: {
+    lessons: {
         'stage-tirocinio-diritti-guida': {
             id: 'stage-tirocinio-diritti-guida',
             title: 'Internships (stage / tirocinio): minimum rights',
-            summary:
-                'Currently available only in Italian while the archived Ministry of Labour internships guidelines link (HTTP 404) is updated.',
-            reason: 'Primary Ministry of Labour internships CTA link returns HTTP 404.',
+            seoTitle: 'Internships in Italy: Pay, Insurance and Hours',
+            seoDescription: 'Your rights during an Italian extracurricular internship: minimum regional allowance, tutors, INAIL insurance, hours and the training plan.',
+            audience: ['workers'],
+            mainEntity: 'Conferenza Stato-Regioni',
+            summary: 'Know your rights during an internship: allowance, insurance and hours.',
+            prerequisites: ['Start of an extracurricular internship'],
+            whatToPrepare: ['Individual training plan (Progetto Formativo Individuale, PFI)', 'Internship agreement (convenzione di tirocinio)'],
+            estimatedCosts: 'Free',
+            timeToComplete: '15 minutes',
+            steps: [
+                'Check that the minimum allowance matches the amount set by your Region',
+                'Check that you have both a company tutor and a tutor from the promoting body',
+                'Make sure you are covered by INAIL accident insurance and third-party liability insurance',
+                'Keep to the hours set out in the training plan',
+                'Remember that an internship is not an employment relationship',
+            ],
+            officialLinksV2: [{ label: 'Internship guidelines (in Italian)', useWhen: 'To check national and regional rules', beforeOpening: [] }],
+            commonErrors: [
+                'Confusing an internship with a job (there is no right to paid holiday or sick pay)',
+                'Doing tasks that do not match the training plan',
+                'Working without a tutor',
+            ],
+            dontDo: [
+                'Do not accept unpaid internships (if extracurricular)',
+                'Do not let yourself be used in place of employees at peak times or to cover staff on holiday',
+            ],
+            ifYouHaveProblems: [
+                'Contact the promoting body (for example the university or the Centro per l’Impiego, the public job centre)',
+                'Report any abuse to the Ispettorato del Lavoro (labour inspectorate)',
+            ],
+            checklist: ['Training plan signed', 'Minimum allowance guaranteed', 'Insurance active', 'Tutor assigned'],
+            faqs: [
+                { q: '“Internships: minimum rights”: how long does it take?', a: 'Approximate time: 15 minutes.' },
+                { q: '“Internships: minimum rights”: how much does it cost?', a: 'Free.' },
+                { q: '“Internships: minimum rights”: what is the most common mistake to avoid?', a: 'Confusing an internship with a job (there is no right to paid holiday or sick pay).' },
+                { q: '“Internships: minimum rights”: what should I have to hand?', a: 'Individual training plan (PFI); internship agreement; start of an extracurricular internship.' },
+            ],
+            sources: [{ title: 'State-Regions agreement on internships (in Italian)', organization: 'Conferenza Stato-Regioni', usedFor: 'Minimum requirements' }],
         },
-    },
-    lessons: {
         'busta-paga-lettura-guida': {
             id: 'busta-paga-lettura-guida',
             title: 'How to read a basic payslip',

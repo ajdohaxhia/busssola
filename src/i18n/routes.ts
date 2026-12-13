@@ -3,6 +3,7 @@ import { SITE_URL, withTrailingSlash } from '@/lib/seo-core'
 import type { Locale } from './locales'
 import { TIP_ROUTE_CONFIG } from '@/data/en/tips/routeConfig'
 import { EN_TIPS_MAP } from '@/data/en/tips'
+import { NEWS_EN_SLUGS } from '@/data/en/news/routeConfig'
 
 export type StaticRouteKey =
     | 'home'
@@ -126,7 +127,7 @@ export const STATIC_ROUTES: Record<StaticRouteKey, StaticRouteEntry> = {
     checklists: { key: 'checklists', it: '/checklist/', en: '/en/checklists/', publishedEn: true, phase: 3 },
     ai: { key: 'ai', it: '/ai/', en: '/en/ai/', publishedEn: true, phase: 3 },
     tips: { key: 'tips', it: '/tips/', en: '/en/tips/', publishedEn: true, phase: 4 },
-    news: { key: 'news', it: '/novita/', en: '/en/news/', publishedEn: false, phase: 5 },
+    news: { key: 'news', it: '/novita/', en: '/en/news/', publishedEn: true, phase: 5 },
 }
 
 export const CATEGORY_EN_SLUGS: Record<CategoryID, { slug: string; publishedEn: boolean }> = {
@@ -655,7 +656,7 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
     'modulo-12-lavoro-diritti/stage-tirocinio-diritti-guida': {
         itPath: '/moduli/modulo-12-lavoro-diritti/diritti-stage-tirocinio/',
         enPath: '/en/guides/workers-rights/internship-minimum-rights/',
-        publishedEn: false,
+        publishedEn: true,
     },
     'modulo-12-lavoro-diritti/lavoro-nero-orientamento-guida': {
         itPath: '/moduli/modulo-12-lavoro-diritti/aiuto-lavoro-nero/',
@@ -1331,7 +1332,7 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
     'modulo-18-consumatori/garanzia-legale': {
         itPath: '/moduli/modulo-18-consumatori/garanzia-legale-2-anni/',
         enPath: '/en/guides/consumer-rights/legal-guarantee/',
-        publishedEn: false,
+        publishedEn: true,
     },
     'modulo-18-consumatori/pacco-smarrito': {
         itPath: '/moduli/modulo-18-consumatori/pacco-smarrito-o-danneggiato-cosa-fare/',
@@ -1361,7 +1362,7 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
     'modulo-18-consumatori/recesso-14-giorni': {
         itPath: '/moduli/modulo-18-consumatori/recesso-entro-14-giorni-guida/',
         enPath: '/en/guides/consumer-rights/14-day-withdrawal/',
-        publishedEn: false,
+        publishedEn: true,
     },
     'modulo-18-consumatori/reclamo-telefonico-agcom': {
         itPath: '/moduli/modulo-18-consumatori/reclamo-operatore-telefonico-conciliaweb-agcom/',
@@ -1422,7 +1423,7 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
     'modulo-19-mobilita/bollo-auto-guida': {
         itPath: '/moduli/modulo-19-mobilita/bollo-auto-pagamento-scadenze/',
         enPath: '/en/guides/mobility-and-vehicles/car-tax/',
-        publishedEn: false,
+        publishedEn: true,
     },
     'modulo-19-mobilita/cambio-residenza-patente': {
         itPath: '/moduli/modulo-19-mobilita/cambio-residenza-su-patente-libretto/',
@@ -1468,7 +1469,7 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
     'modulo-22-universita-giovani/alloggi-studenti-cerca': {
         itPath: '/moduli/modulo-22-universita-giovani/alloggi-studenti-cerca-casa/',
         enPath: '/en/guides/university-and-students/student-housing/',
-        publishedEn: false,
+        publishedEn: true,
     },
     'modulo-22-universita-giovani/cv-primo-lavoro-giovani': {
         itPath: '/moduli/modulo-22-universita-giovani/cv-primo-lavoro-guida-giovani/',
@@ -1750,7 +1751,7 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
     'modulo-06-stalking-doxxing/ex-partner-shared-accounts': {
         itPath: '/moduli/modulo-06-stalking-doxxing/ex-partner-account-condivisi-sicurezza/',
         enPath: '/en/guides/cyberstalking-and-doxxing/ex-partner-shared-accounts/',
-        publishedEn: false,
+        publishedEn: true,
     },
     'modulo-06-stalking-doxxing/risorse-1522-rete-antiviolenza-sostegni': {
         itPath: '/moduli/modulo-06-stalking-doxxing/1522-centri-antiviolenza-reddito-liberta-tutele/',
@@ -2063,7 +2064,7 @@ export const TEMPLATE_ROUTES: Record<string, DynamicSlugMapping> = {
     'cedolare-secca': {
         itPath: '/modelli/cedolare-secca/',
         enPath: '/en/templates/cedolare-secca/',
-        publishedEn: false,
+        publishedEn: true,
     },
     'patente-crediti-cantieri': {
         itPath: '/modelli/patente-crediti-cantieri/',
@@ -2197,7 +2198,13 @@ export const TIP_ROUTES: Record<string, DynamicSlugMapping> = Object.fromEntries
         },
     ]),
 )
-export const NEWS_ROUTES: Record<string, DynamicSlugMapping> = {}
+/** Updates without an English slug stay in the Italian archive. */
+export const NEWS_ROUTES: Record<string, DynamicSlugMapping> = Object.fromEntries(
+    Object.entries(NEWS_EN_SLUGS).map(([itSlug, enSlug]) => [
+        itSlug,
+        { itPath: `/novita/${itSlug}/`, enPath: `/en/news/${enSlug}/`, publishedEn: true },
+    ]),
+)
 
 export interface RoutePair {
     it: string

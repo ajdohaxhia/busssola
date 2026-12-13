@@ -1,5 +1,15 @@
 # Changelog
 
+## [Versione inglese: guide ferme e notizie] - 2026-12-13
+### Added
+- `/en/news/`: 52 notizie ancora valide tradotte, con feed RSS, ricerca, sitemap e prime 3 in home. Le 73 superate restano nell’archivio italiano.
+- In inglese anche le ultime 6 lezioni, il modello `cedolare-secca` e 2 trucchi: ora sono 328 lezioni, 53 kit e 109 trucchi.
+
+### Fixed
+- Fonti non più raggiungibili sostituite: cedolare secca, affitto studenti, garanzia, recesso, bollo auto, Difensore civico digitale, account condivisi con un ex.
+- Novità: sul telefono l’elenco non esce più dallo schermo.
+- Recesso: 30 giorni per i contratti porta a porta non richiesti. Ricevute del bollo auto: da conservare 3 anni, non 5.
+
 ## [Versione inglese] - 2026-12-13
 ### Added
 - Busssola in inglese sotto `/en/`: 51 moduli, 322 lezioni, 52 kit, 107 trucchi, strumenti, scadenze e guide fiscali, con selettore IT/EN, `hreflang`, sitemap e ricerca dedicata. Gli URL italiani non cambiano.

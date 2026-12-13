@@ -223,7 +223,7 @@ export const modulo_22_universita_giovani: Module = {
                 {
                     title: 'Detrazioni affitto studenti fuori sede',
                     organization: 'Agenzia delle Entrate',
-                    url: 'https://www.agenziaentrate.gov.it/portale/web/guest/schede/agevolazioni/detrazioni-spese-affitto-studenti-fuori-sede',
+                    url: 'https://www.agenziaentrate.gov.it/portale/documents/20143/5629825/Detrazioni+per+canoni+di+locazione_tabella_aggiornata.pdf/f76fe2b8-ecab-9d12-1986-752885a8b95a',
                     type: 'official',
                     usedFor: 'Vantaggi fiscali per le famiglie.',
                     lastCheckedAt: '2026-05-14'

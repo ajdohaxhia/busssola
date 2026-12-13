@@ -320,6 +320,23 @@ export const EN_TEMPLATES_MAP: Record<string, EnglishTemplateTranslation> = {
         courtesyOfficeNote:
             'IT-Wallet needs an Italian CIE. If you do not have one yet, you can request it at your Comune (local municipality).',
     },
+    'cedolare-secca': {
+        slug: 'cedolare-secca',
+        title: 'Cedolare Secca (Flat-Rate Rental Tax) Kit',
+        shortTitle: 'Cedolare Secca',
+        summary: 'The flat-rate option for residential leases in place of ordinary IRPEF, under Agenzia delle Entrate rules.',
+        whenToUse: 'You rent out a home and are considering the flat-rate tax.',
+        officialEntity: 'Agenzia delle Entrate (Italian Revenue Agency)',
+        disclaimer: EN_TEMPLATE_DISCLAIMER,
+        documents: ['Contract', 'Property details', 'Registration'],
+        steps: [
+            'Check whether the property and the contract qualify',
+            'Choose the option at registration or in later years, following Agenzia delle Entrate instructions',
+        ],
+        dontForget: ['Limits on rent increases: you give them up while the option lasts'],
+        sources: [{ title: 'Cedolare secca (in Italian)', organization: 'Agenzia delle Entrate' }],
+        courtesyOfficeNote: 'The option is available to individuals who own residential property or hold rights such as usufruct, not to companies.',
+    },
     'volture-utenze': {
         slug: 'volture-utenze',
         title: 'Electricity, Gas & Water Transfers Kit',

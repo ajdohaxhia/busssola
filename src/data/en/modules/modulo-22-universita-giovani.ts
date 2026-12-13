@@ -1,13 +1,5 @@
 import type { EnglishModuleTranslation } from '../types'
 
-const held = (id: string, title: string, reason: string) => ({
-    id,
-    title,
-    summary:
-        'Currently available only in Italian while the official page referenced in the lesson is replaced with a working link.',
-    reason,
-})
-
 export const EN_MODULO_22: EnglishModuleTranslation = {
     id: 'modulo-22-universita-giovani',
     title: 'University and Young People',
@@ -19,14 +11,59 @@ export const EN_MODULO_22: EnglishModuleTranslation = {
         'How tuition fees and the no-tax area work, the difference between suspending and withdrawing from a course, and the Erasmus Learning Agreement.',
     mainEntity: 'Università / Commissione Europea',
     topProcedures: ['Paying university tuition', 'Suspending or withdrawing from studies', 'Erasmus paperwork'],
-    italianOnlyLessons: {
-        'alloggi-studenti-cerca': held(
-            'alloggi-studenti-cerca',
-            'Student Housing',
-            'Source https://www.agenziaentrate.gov.it/portale/web/guest/schede/agevolazioni/detrazioni-spese-affitto-studenti-fuori-sede returns HTTP 404.',
-        ),
-    },
     lessons: {
+        'alloggi-studenti-cerca': {
+            id: 'alloggi-studenti-cerca',
+            title: 'Student Housing',
+            seoTitle: 'Student Housing in Italy: Rooms and Contracts',
+            seoDescription: 'How to find a student room in Italy: halls of residence, contract types, deposits, rental scams and the tax deduction for students away from home.',
+            audience: ['studenti'],
+            mainEntity: 'Regional bodies for the right to study',
+            summary: 'Tips for finding a room, understanding contract types and getting tax relief.',
+            synthesis: 'Finding a home in Italian university cities is a challenge. There are three main routes: university residences (through a public call), merit colleges and the private market. A registered contract is essential for your safety and for tax deductions.',
+            prerequisites: ['Monthly budget set', 'University enrolment certificate'],
+            whenToDo: 'At least 2-3 months before lessons start (May-July is the best period).',
+            doNow: [
+                'Check the regional calls for places in university residences.',
+                'Search specialised portals or university social groups, but beware of anyone asking for money without a viewing.',
+                'Check how close it is to public transport or the university.',
+                'Read the contract carefully: students can use the “Contratto Transitorio per Studenti Universitari” (temporary student lease) with regulated rent.',
+                'Register the contract with Agenzia delle Entrate (it is the landlord’s job, but check that it is done).',
+            ],
+            steps: [
+                'Check the regional calls for places in university residences.',
+                'Search specialised portals or university social groups, but beware of anyone asking for money without a viewing.',
+                'Check how close it is to public transport or the university.',
+                'Read the contract carefully: students can use the “Contratto Transitorio per Studenti Universitari” (temporary student lease) with regulated rent.',
+                'Register the contract with Agenzia delle Entrate (it is the landlord’s job, but check that it is done).',
+            ],
+            dontDo: [
+                'Never pay deposits or “advances to hold the room” without seeing the home and the landlord in person.',
+                'Do not accept off-the-books rent (in nero): you lose tax deductions and have no legal protection.',
+                'Do not underestimate building charges and utilities (ask whether they are included).',
+            ],
+            commonErrors: [
+                'Signing a contract without an early-termination clause for the student.',
+                'Forgetting a hand-over report with photos of the room, so the deposit is not withheld at the end.',
+                'Not checking the condition of appliances and windows during the viewing.',
+            ],
+            askHelpWhen: ['If the landlord does not return your deposit without a reason.', 'If you find hidden structural or mould problems.'],
+            whoCanHelp: ['University housing office', 'Tenants’ unions (SUNIA and others)', 'Agenzia delle Entrate (to check registration)'],
+            whereToDo: 'Listing sites, university noticeboards and DSU (right to study) offices.',
+            timeToComplete: 'Several weeks of searching.',
+            practicalDisclaimer: 'Rent paid by students living away from home is deductible from their parents’ taxes if the town is at least 100 km away.',
+            sources: [
+                { title: 'Rent deductions, including students away from home (in Italian)', organization: 'Agenzia delle Entrate', usedFor: 'Tax benefits for families.' },
+                { title: 'University residences (in Italian)', organization: 'Ministry of University and Research', usedFor: 'Map of public housing.' },
+            ],
+            checklist: ['Budget set', 'Residence call checked', 'Room viewed', 'Contract read and signed', 'Hand-over report done'],
+            faqs: [
+                { q: '“Student housing”: when should I start?', a: 'At least 2-3 months before lessons start (May-July is the best period).' },
+                { q: '“Student housing”: where do I look?', a: 'Listing sites, university noticeboards and DSU offices.' },
+                { q: '“Student housing”: how long does it take?', a: 'Approximate time: several weeks of searching.' },
+                { q: '“Student housing”: what is the most common mistake to avoid?', a: 'Signing a contract without an early-termination clause for the student.' },
+            ],
+        },
         'tasse-universitarie-guida': {
             id: 'tasse-universitarie-guida',
             title: 'University Tuition Fees',

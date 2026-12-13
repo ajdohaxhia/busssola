@@ -1326,7 +1326,7 @@ export const LIFE_HACKS: LifeHack[] = [
             {
                 title: "Diritti del cittadino digitale",
                 organization: "Difensore Civico Digitale",
-                url: "https://www.agid.gov.it/it/agenzia/difensore-civico-digitale",
+                url: "https://www.agid.gov.it/it/agenzia/difensore-civico-il-digitale",
                 type: "official",
                 usedFor: "Tutela",
                 lastCheckedAt: "2024-05-20"
@@ -2768,10 +2768,10 @@ export const LIFE_HACKS: LifeHack[] = [
         ],
         sources: [
             {
-                title: "Acquisizione forense delle prove digitali",
-                organization: "Associazione Informatica Forense",
-                url: "https://www.informaticaforense.it/",
-                type: "expert",
+                title: "Commissariato di P.S. online: segnalazioni e consigli",
+                organization: "Polizia Postale",
+                url: "https://www.commissariatodips.it/",
+                type: "official",
                 usedFor: "Consigli tecnici",
                 lastCheckedAt: "2024-05-20"
             }

@@ -30,6 +30,9 @@ import { EN_MODULES_MAP } from '../src/data/en/modules'
 import { EN_TEMPLATES_MAP } from '../src/data/en/templates'
 import { EN_TRUST_PAGES } from '../src/data/en/pages/trust'
 import { getPublishedEnglishTips } from '../src/data/en/tips'
+import { CIVIC_NEWS } from '../src/data/news'
+import { EN_NEWS_MAP, getPublishedEnglishNews } from '../src/data/en/news'
+import { NEWS_EN_SLUGS } from '../src/data/en/news/routeConfig'
 import { TIP_ROUTE_CONFIG } from '../src/data/en/tips/routeConfig'
 import { TIP_BADGE_LABELS_EN, TIP_CATEGORY_LABELS_EN } from '../src/data/en/tips/ui'
 import { SITE_URL } from '../src/lib/seo-core'
@@ -154,8 +157,8 @@ interface IntentionalHeadingDiff {
 const INTENTIONAL_HEADING_DIFFS: Record<string, IntentionalHeadingDiff> = {
     '/en/': {
         h2Delta: 2,
-        h3Delta: -3,
-        reason: 'Includes "Available in English right now" index box (+1 h2) and "Deadlines, alerts and tools" heading (+1 h2); the 3 Italian-only news cards are not shown (-3 h3).',
+        h3Delta: 0,
+        reason: 'Includes "Available in English right now" index box (+1 h2) and "Deadlines, alerts and tools" heading (+1 h2).',
     },
     '/en/terms/': {
         h2Delta: 2,
@@ -212,11 +215,6 @@ const INTENTIONAL_HEADING_DIFFS: Record<string, IntentionalHeadingDiff> = {
         h3Delta: 2,
         reason: 'Adds 2 Related Document Kits (+1 h2, +2 h3 for naspi-com, dimissioni-telematiche).',
     },
-    '/en/guides/workers-rights/': {
-        h2Delta: 1,
-        h3Delta: 0,
-        reason: 'Separates 1 IT-only held-back lesson (+1 h2).',
-    },
     '/en/guides/account-security/': {
         h2Delta: 0,
         h3Delta: 0,
@@ -234,11 +232,6 @@ const INTENTIONAL_HEADING_DIFFS: Record<string, IntentionalHeadingDiff> = {
     },
     '/en/guides/sextortion-advanced-protocols/': {
         h2Delta: 0,
-        h3Delta: 0,
-        reason: 'Separates 1 IT-only held-back lesson (+1 h2).',
-    },
-    '/en/guides/cyberstalking-and-doxxing/': {
-        h2Delta: 1,
         h3Delta: 0,
         reason: 'Separates 1 IT-only held-back lesson (+1 h2).',
     },
@@ -282,21 +275,6 @@ const INTENTIONAL_HEADING_DIFFS: Record<string, IntentionalHeadingDiff> = {
         h3Delta: 0,
         reason: 'Separates 1 IT-only held-back lesson (+1 h2).',
     },
-    '/en/guides/consumer-rights/': {
-        h2Delta: 1,
-        h3Delta: 0,
-        reason: 'Separates 2 IT-only held-back lessons (+1 h2).',
-    },
-    '/en/guides/mobility-and-vehicles/': {
-        h2Delta: 1,
-        h3Delta: 0,
-        reason: 'Separates 1 IT-only held-back lesson (+1 h2).',
-    },
-    '/en/guides/university-and-students/': {
-        h2Delta: 1,
-        h3Delta: 0,
-        reason: 'Separates 1 IT-only held-back lesson (+1 h2).',
-    },
     '/en/tools/procedure-finder/': {
         h2Delta: 1,
         h3Delta: 4,
@@ -317,10 +295,10 @@ const INTENTIONAL_HEADING_DIFFS: Record<string, IntentionalHeadingDiff> = {
         h3Delta: 5,
         reason: 'Adds a visible FAQ section (+1 h2, +5 h3) required by the EN tool page.',
     },
-    '/en/tips/': {
-        h2Delta: 1,
+    '/en/news/': {
+        h2Delta: getPublishedEnglishNews().length - CIVIC_NEWS.length,
         h3Delta: 0,
-        reason: 'Separates the tips still available in Italian only (+1 h2).',
+        reason: 'Lists only the updates still in force; expired ones stay in the Italian archive.',
     },
     '/en/guides/money-banking-and-scams/': {
         h2Delta: 0,
@@ -384,7 +362,7 @@ const INTENTIONAL_HEADING_DIFFS: Record<string, IntentionalHeadingDiff> = {
         reason: 'Displays checklists only from guides currently translated into English rather than untranslated Italian checklists.',
     },
     '/en/sitemap/': {
-        h2Delta: -2,
+        h2Delta: -1,
         h3Delta: (() => {
             const pubModIds = new Set(getPublishedEnModuleIds())
             const pubTplSlugs = new Set(getPublishedEnTemplateSlugs())
@@ -741,6 +719,29 @@ function main() {
     }
     console.log(`  ✅ Published EN life hacks: ${enTips.length - missingTips}/${enTips.length} (${heldTips} held)`)
 
+    // 3-ter. Published EN news: one slug per translation, same list lengths as Italian, page in out/
+    for (const slug of new Set([...Object.keys(EN_NEWS_MAP), ...Object.keys(NEWS_EN_SLUGS)])) {
+        const base = CIVIC_NEWS.find((item) => item.slug === slug)
+        const overlay = EN_NEWS_MAP[slug]
+        if (!base || !overlay || !NEWS_EN_SLUGS[slug]) {
+            fail(`EN news without Italian item, translation or slug: ${slug}`)
+            continue
+        }
+        for (const field of ['body', 'whatChanged', 'whatToDo'] as const) {
+            if (base[field].length !== overlay[field].length) {
+                fail(`EN news parity mismatch in ${slug} (${field}): IT=${base[field].length}, EN=${overlay[field].length}`)
+            }
+        }
+    }
+    const enNews = getPublishedEnglishNews()
+    if (new Set(enNews.map((item) => item.slug)).size !== enNews.length) fail('Duplicate EN news slug')
+    for (const item of enNews) {
+        if (!fs.existsSync(path.join(OUT_DIR, `en/news/${item.slug}/index.html`))) {
+            fail(`Published EN news missing in out/: ${item.slug}`)
+        }
+    }
+    console.log(`  ✅ Published EN news: ${enNews.length} (${CIVIC_NEWS.length - enNews.length} Italian archive only)`)
+
     // 4. Scan all HTML files in out/ (lightweight regex for head/links, JSDOM only for /en/ pages)
     const legacyRedirects = loadLegacyRedirectSources()
     const htmlFiles = collectHtmlFiles(OUT_DIR)
@@ -824,7 +825,8 @@ function main() {
 
         if (isEn) {
             // Gli importi nelle pagine inglesi usano il formato inglese: €1,000.50, mai 1.000,50€
-            const visibleText = html.replace(/<(script|style|template)\b[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]+>/g, ' ')
+            // (esclusi i titoli originali marcati lang="it")
+            const visibleText = html.replace(/<span lang="it">[^<]*<\/span>/g, ' ').replace(/<(script|style|template)\b[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]+>/g, ' ')
             const italianAmount = visibleText.match(/(?<![\d.,])(?:\d{1,3}(?:\.\d{3})+(?:,\d{1,2})?|\d+,\d{2})\s?(?:€|euros?\b)|€\s?(?:\d{1,3}(?:\.\d{3})+|\d+,\d{2}(?!\d))/i)
             if (italianAmount) fail(`Italian number format in out/${rel}: "${italianAmount[0]}"`)
 

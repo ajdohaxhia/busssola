@@ -107,14 +107,14 @@ export const modulo_18_consumatori: Module = {
             whenToDo: 'Quando un prodotto smette di funzionare correttamente o mostra difetti non causati da te entro 2 anni.',
             doNow: [
                 'Recupera la prova d\'acquisto (scontrino o transazione bancaria).',
-                'Contatta the venditore (non il centro assistenza del produttore, se preferisci esercitare la legale).',
+                'Contatta il venditore (non il centro assistenza del produttore, se preferisci esercitare la legale).',
                 'Descrivi il difetto e richiedi la riparazione o la sostituzione gratuita.',
                 'Se la riparazione è impossibile o troppo costosa, richiedi una riduzione del prezzo o il rimborso.',
                 'Consegna il prodotto e fatti rilasciare una ricevuta di presa in carico.'
             ],
             steps: [
                 'Recupera la prova d\'acquisto (scontrino o transazione bancaria).',
-                'Contatta the venditore (non il centro assistenza del produttore, se preferisci esercitare la legale).',
+                'Contatta il venditore (non il centro assistenza del produttore, se preferisci esercitare la legale).',
                 'Descrivi il difetto e richiedi la riparazione o la sostituzione gratuita.',
                 'Se la riparazione è impossibile o troppo costosa, richiedi una riduzione del prezzo o il rimborso.',
                 'Consegna il prodotto e fatti rilasciare una ricevuta di presa in carico.'
@@ -143,12 +143,12 @@ export const modulo_18_consumatori: Module = {
             practicalDisclaimer: 'La garanzia non copre i danni accidentali (es. caduta del telefono).',
             sources: [
                 {
-                    title: 'Garanzia legale di conformità',
-                    organization: 'AGCM',
-                    url: 'https://www.agcm.it/consumatore/diritti-del-consumatore/garanzia-legale',
-                    type: 'official',
+                    title: "Your Europe: garanzie sulle merci acquistate nell’UE",
+                    organization: "Unione Europea",
+                    url: 'https://europa.eu/youreurope/citizens/consumers/shopping/guarantees/index_it.htm',
+                    type: 'institutional',
                     usedFor: 'Definizione e obblighi del venditore.',
-                    lastCheckedAt: '2026-05-16'
+                    lastCheckedAt: '2026-12-13'
                 },
                 {
                     title: 'Your Europe: Garanzie e resi',
@@ -444,15 +444,15 @@ export const modulo_18_consumatori: Module = {
             ],
             whereToDo: 'Tramite Posta (Raccomandata) o Posta Elettronica Certificata (PEC).',
             timeToComplete: '15 minuti per inviare una PEC o andare in Posta.',
-            practicalDisclaimer: 'Il termine di 14 giorni si estende a 12 mesi se il professionista non ti ha informato correttamente del tuo diritto di recesso.',
+            practicalDisclaimer: 'Per i contratti firmati durante visite a domicilio non richieste o gite organizzate per vendere, il termine è di 30 giorni. Il termine si estende di 12 mesi se il professionista non ti ha informato correttamente del tuo diritto di recesso.',
             sources: [
                 {
-                    title: 'Diritto di recesso: 14 giorni per ripensarci',
-                    organization: 'Unione Nazionale Consumatori',
-                    url: 'https://www.consumatori.it/recesso-ripensamento/',
-                    type: 'nonprofit',
+                    title: "Your Europe: restituzioni e diritto di recesso",
+                    organization: "Unione Europea",
+                    url: 'https://europa.eu/youreurope/citizens/consumers/shopping/returns/index_it.htm',
+                    type: 'institutional',
                     usedFor: 'Dettagli sul diritto di ripensamento.',
-                    lastCheckedAt: '2026-05-16'
+                    lastCheckedAt: '2026-12-13'
                 },
                 {
                     title: 'Codice del Consumo',
