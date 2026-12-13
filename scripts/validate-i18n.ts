@@ -154,8 +154,8 @@ interface IntentionalHeadingDiff {
 const INTENTIONAL_HEADING_DIFFS: Record<string, IntentionalHeadingDiff> = {
     '/en/': {
         h2Delta: 2,
-        h3Delta: 0,
-        reason: 'Includes "Available in English right now" index box (+1 h2) and separated "More in Italian" section (+1 h2).',
+        h3Delta: -3,
+        reason: 'Includes "Available in English right now" index box (+1 h2) and "Deadlines, alerts and tools" heading (+1 h2); the 3 Italian-only news cards are not shown (-3 h3).',
     },
     '/en/terms/': {
         h2Delta: 2,
@@ -203,9 +203,9 @@ const INTENTIONAL_HEADING_DIFFS: Record<string, IntentionalHeadingDiff> = {
         reason: 'Adds 3 Related Document Kits (+1 h2, +3 h3 for cambio-residenza, contratto-affitto, volture-utenze).',
     },
     '/en/guides/healthcare-and-ssn/': {
-        h2Delta: 2,
+        h2Delta: 1,
         h3Delta: 1,
-        reason: 'Separates 1 IT-only held-back lesson (+1 h2) and adds 1 Related Document Kit (+1 h2, +1 h3 for fse-scelta-medico).',
+        reason: 'Adds 1 Related Document Kit (+1 h2, +1 h3 for fse-scelta-medico).',
     },
     '/en/guides/work-and-unemployment/': {
         h2Delta: 1,
@@ -654,19 +654,10 @@ function checkLessonAndTemplateParity() {
 }
 
 function countHeadings(htmlFilePath: string): { h2: number; h3: number } {
-    const html = fs.readFileSync(htmlFilePath, 'utf8')
-    const dom = new JSDOM(html)
-    try {
-        const doc = dom.window.document
-        for (const el of Array.from(doc.body?.querySelectorAll('script, style, template') ?? [])) {
-            el.remove()
-        }
-        return {
-            h2: doc.body?.querySelectorAll('h2').length ?? 0,
-            h3: doc.body?.querySelectorAll('h3').length ?? 0,
-        }
-    } finally {
-        dom.window.close()
+    const html = fs.readFileSync(htmlFilePath, 'utf8').replace(/<(script|style|template)\b[\s\S]*?<\/\1>/gi, '')
+    return {
+        h2: (html.match(/<h2[\s>]/gi) ?? []).length,
+        h3: (html.match(/<h3[\s>]/gi) ?? []).length,
     }
 }
 
@@ -832,6 +823,11 @@ function main() {
         }
 
         if (isEn) {
+            // Gli importi nelle pagine inglesi usano il formato inglese: €1,000.50, mai 1.000,50€
+            const visibleText = html.replace(/<(script|style|template)\b[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]+>/g, ' ')
+            const italianAmount = visibleText.match(/(?<![\d.,])(?:\d{1,3}(?:\.\d{3})+(?:,\d{1,2})?|\d+,\d{2})\s?(?:€|euros?\b)|€\s?(?:\d{1,3}(?:\.\d{3})+|\d+,\d{2}(?!\d))/i)
+            if (italianAmount) fail(`Italian number format in out/${rel}: "${italianAmount[0]}"`)
+
             const dom = new JSDOM(html)
             try {
                 const doc = dom.window.document

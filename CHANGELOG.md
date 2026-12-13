@@ -1,5 +1,13 @@
 # Changelog
 
+## [Versione inglese] - 2026-12-13
+### Added
+- Busssola in inglese sotto `/en/`: 51 moduli, 322 lezioni, 52 kit, 107 trucchi, strumenti, scadenze e guide fiscali, con selettore IT/EN, `hreflang`, sitemap e ricerca dedicata. Gli URL italiani non cambiano.
+
+### Fixed
+- Sicurezza: trucco, kit e notizia sul 1522 non consigliano più la navigazione privata su un dispositivo controllato né YouPol al posto del 112.
+- Modello IT-Wallet: serve la CIE e un telefono con NFC. Lezione sull'invalidità civile aggiornata alla nuova procedura. Trucco e notizia IMU: sanzione del 25%.
+
 ## [Seconda verifica delle correzioni] - 2026-12-13
 ### Fixed
 - Permesso di soggiorno: rinnovo almeno 90 giorni prima della scadenza, non 60 (art. 5 c. 4 D.Lgs. 286/1998, D.Lgs. 83/2026).

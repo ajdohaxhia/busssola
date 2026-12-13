@@ -316,7 +316,7 @@ export const EN_MODULO_32: EnglishModuleTranslation = {
             audience: ['famiglie', 'lavoratori'],
             mainEntity: 'INPS',
             summary:
-                'A 60€ monthly contribution (up to 720€ a year) for mothers with at least 2 children, extended to self-employed and Gestione Separata workers. Exempt from IRPEF and not counted for ISEE. Applications by 31 December 2026.',
+                'A €60 monthly contribution (up to €720 a year) for mothers with at least 2 children, extended to self-employed and Gestione Separata workers. Exempt from IRPEF and not counted for ISEE. Applications by 31 December 2026.',
             steps: [
                 'Check the personal requirements: being a working mother with at least 2 children (up to year 10 of the youngest, or year 18 for 3 or more children), employed, self-employed or enrolled in Gestione Separata or a professional fund.',
                 'Access the inps.it online portal with your SPID level 2, CIE or CNS credentials.',

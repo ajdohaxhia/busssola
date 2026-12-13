@@ -464,9 +464,9 @@ export const EN_MODULO_29: EnglishModuleTranslation = {
                 'Two-year agreement with the tax authority for VAT numbers subject to the ISA. Flat-rate taxpayers cannot join: since 2025 the Concordato is no longer available to them. Agreed income, with excess amounts untaxed, no compliance visa and special voluntary correction.',
             steps: [
                 'Log in to your Cassetto Fiscale on the Agenzia delle Entrate website or consult your adviser to view the agreed-income proposal drawn up for 2026 and 2027.',
-                'Check that you do not have tax or social-security debts above 5.000 euro (except compliant instalment plans, which still allow access).',
+                'Check that you do not have tax or social-security debts above 5,000 euro (except compliant instalment plans, which still allow access).',
                 'Assess the economic advantage: if you accept, actual income above the agreed amount is not taxed and does not generate higher taxes.',
-                'Take advantage of the reward benefits: exemption from the compliance visa for offsetting VAT credits (up to 100.000€) and direct taxes (up to 70.000€), plus a 2-year reduction in the tax assessment limitation period.',
+                'Take advantage of the reward benefits: exemption from the compliance visa for offsetting VAT credits (up to €100,000) and direct taxes (up to €70,000), plus a 2-year reduction in the tax assessment limitation period.',
                 'Submit your adherence by Monday 2 November 2026 (31 October falls on a Saturday, triggering the automatic postponement) as an attachment to the Modello Redditi 2026.',
             ],
             commonErrors: [
@@ -478,7 +478,7 @@ export const EN_MODULO_29: EnglishModuleTranslation = {
             ],
             checklist: [
                 'CPB proposal downloaded from the Cassetto Fiscale',
-                'Tax debts below 5.000€ checked',
+                'Tax debts below €5,000 checked',
                 'Adherence submitted electronically by 2 November',
             ],
             faqs: [

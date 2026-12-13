@@ -220,14 +220,14 @@ export const EN_MODULO_19: EnglishModuleTranslation = {
                 'Pay the PagoPA slips (tariff N004 for motorisation fees and stamp duty).',
                 'Go to the visit with your licence, tax code and glasses (if needed).',
                 'The doctor issues a temporary document valid for driving.',
-                'Receive the new licence at home by insured post (about 7€ to pay to the postman).',
+                'Receive the new licence at home by insured post (about €7 to pay to the postman).',
             ],
             steps: [
                 'Book a medical visit at an ASL, a driving school or an approved centre.',
                 'Pay the PagoPA slips (tariff N004 for motorisation fees and stamp duty).',
                 'Go to the visit with your licence, tax code and glasses (if needed).',
                 'The doctor issues a temporary document valid for driving.',
-                'Receive the new licence at home by insured post (about 7€ to pay to the postman).',
+                'Receive the new licence at home by insured post (about €7 to pay to the postman).',
             ],
             dontDo: [
                 'Do not drive with an expired licence: you risk a heavy fine and withdrawal of the document.',
@@ -314,7 +314,7 @@ export const EN_MODULO_19: EnglishModuleTranslation = {
             ],
             dontDo: [
                 'Do not wait until you reach zero points: the licence must then be reviewed (new theory and practical exam).',
-                'Do not forget to report the driver’s details if you receive a fine at home: if you do not, you lose 286€ but not the points, although reporting is a legal duty when you were driving.',
+                'Do not forget to report the driver’s details if you receive a fine at home: if you do not, you lose €286 but not the points, although reporting is a legal duty when you were driving.',
             ],
             commonErrors: [
                 'Thinking points come back when you pay the fine (payment and deduction are separate processes).',

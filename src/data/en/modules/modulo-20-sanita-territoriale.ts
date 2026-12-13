@@ -691,6 +691,50 @@ export const EN_MODULO_20: EnglishModuleTranslation = {
                 },
             ],
         },
+        'invalidita-civile-orientamento': {
+            id: 'invalidita-civile-orientamento',
+            title: 'Civil disability: health assessment overview',
+            audience: ['Citizens', 'People with disabilities', 'Older adults'],
+            mainEntity: 'INPS',
+            summary: 'First steps towards recognition of civil disability (invalidità civile) and the related health benefits.',
+            synthesis: 'The route to recognition as a person with a civil disability, blindness or deafness.',
+            steps: [
+                'Go to your GP for the electronic “certificato medico introduttivo” (introductory medical certificate)',
+                'Ask for the receipt showing the certificate number',
+                'If the certificate follows the old rules and you live in a province outside the pilot scheme, submit the INPS application by 31 December 2026, including through a patronato (welfare advice centre)',
+                'From 1 January 2027 the new certificate sent online by the doctor is enough: a separate application is no longer needed',
+                'Wait for the assessment appointment',
+                'Receive the final report at home or by PEC (certified email)',
+            ],
+            commonErrors: [
+                'Not linking the old certificate to the application by 31 December 2026: after that date it can no longer be used.',
+                'Not bringing up-to-date medical documentation to the assessment.',
+                'Not appealing within the deadline if you disagree with the report.',
+            ],
+            checklist: [
+                'Medical certificate done',
+                'INPS application sent by 31 December 2026, if required',
+                'Assessment completed',
+                'Report received',
+            ],
+            faqs: [
+                {
+                    q: '“Civil disability: health assessment overview”: what is the most common mistake to avoid?',
+                    a: 'Not linking the old certificate to the application by 31 December 2026: after that date it can no longer be used.',
+                },
+                {
+                    q: '“Civil disability: health assessment overview”: what is the first step?',
+                    a: 'Go to your GP for the electronic “certificato medico introduttivo” (introductory medical certificate).',
+                },
+            ],
+            sources: [
+                {
+                    title: 'INPS Message No. 4115 of 9 December 2026 — Disability reform (in Italian)',
+                    organization: 'INPS',
+                    usedFor: '31 December 2026 deadline and new procedure from 2027',
+                },
+            ],
+        },
         'scelta-pediatra-ssn': {
             id: 'scelta-pediatra-ssn',
             title: 'Choosing or changing an SSN paediatrician',

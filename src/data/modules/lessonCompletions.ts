@@ -3486,14 +3486,14 @@ export const LESSON_COMPLETIONS: Record<string, Completion> = {
     },
     "invalidita-civile-orientamento": {
         "commonErrors": [
-            "Lasciar passare 90 giorni dal certificato medico introduttivo senza presentare la domanda: il certificato scade.",
+            "Non abbinare il vecchio certificato alla domanda entro il 31 dicembre 2026: dopo quella data non si può più usare.",
             "Non portare alla visita la documentazione sanitaria aggiornata.",
             "Non presentare ricorso entro i termini se il verbale non ti convince."
         ],
         "faqs": [
             {
                 "q": "«Invalidità civile: orientamento sanitario»: qual è l’errore più comune da evitare?",
-                "a": "Lasciar passare 90 giorni dal certificato medico introduttivo senza presentare la domanda: il certificato scade."
+                "a": "Non abbinare il vecchio certificato alla domanda entro il 31 dicembre 2026: dopo quella data non si può più usare."
             },
             {
                 "q": "«Invalidità civile: orientamento sanitario»: qual è il primo passo?",

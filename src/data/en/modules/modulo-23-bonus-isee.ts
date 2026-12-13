@@ -647,11 +647,11 @@ export const EN_MODULO_23: EnglishModuleTranslation = {
             audience: ['Families', 'Older Adults'],
             mainEntity: 'Ministry of Economy and Finance',
             summary:
-                'A prepaid card with 80€ every two months for food shopping, healthcare and paying bills.',
+                'A prepaid card with €80 every two months for food shopping, healthcare and paying bills.',
             prerequisites: [
                 'Italian or EU citizenship (or a long-term residence permit)',
                 'Having children under 3 OR being over 65',
-                'ISEE below the annual threshold (about 8.000€)',
+                'ISEE below the annual threshold (about €8,000)',
             ],
             steps: [
                 'Download the application form from the Ministry or Poste Italiane website',
@@ -673,7 +673,7 @@ export const EN_MODULO_23: EnglishModuleTranslation = {
                 },
                 {
                     q: '“Carta Acquisti”: what should I have to hand?',
-                    a: 'Italian or EU citizenship (or a long-term residence permit); having children under 3 OR being over 65; ISEE below the annual threshold (about 8.000€).',
+                    a: 'Italian or EU citizenship (or a long-term residence permit); having children under 3 OR being over 65; ISEE below the annual threshold (about €8,000).',
                 },
                 {
                     q: '“Carta Acquisti”: what is the first step?',
@@ -702,9 +702,9 @@ export const EN_MODULO_23: EnglishModuleTranslation = {
             synthesis:
                 'ADI is for households with fragilities (minors, disabled people, people over 60); SFL is for single employable people aged between 18 and 59.',
             steps: [
-                'Check your ISEE (ADI threshold 10.140€)',
+                'Check your ISEE (ADI threshold €10,140)',
                 'Check whether the household includes minors, disabled people or people over 60 (ADI entitlement)',
-                'If you are employable with no fragilities in the family, consider SFL (500€ per month, ISEE up to 10.140€, for max 12 months)',
+                'If you are employable with no fragilities in the family, consider SFL (€500 per month, ISEE up to €10,140, for max 12 months)',
                 'Submit the application online on the INPS website',
                 'Register on the SIISL portal and sign the PAD (Patto di Attivazione Digitale — digital activation agreement)',
             ],
@@ -738,13 +738,13 @@ export const EN_MODULO_23: EnglishModuleTranslation = {
                 },
                 {
                     q: '“ADI and SFL: basic orientation”: what is the first step?',
-                    a: 'Check your ISEE (ADI threshold 10.140€).',
+                    a: 'Check your ISEE (ADI threshold €10,140).',
                 },
             ],
             checklist: [
-                'Check your ISEE (ADI threshold 10.140€)',
+                'Check your ISEE (ADI threshold €10,140)',
                 'Check whether the household includes minors, disabled people or people over 60 (ADI entitlement)',
-                'If you are employable with no fragilities in the family, consider SFL (500€ per month, ISEE up to 10.140€, for max 12 months)',
+                'If you are employable with no fragilities in the family, consider SFL (€500 per month, ISEE up to €10,140, for max 12 months)',
                 'Submit the application online on the INPS website',
                 'Register on the SIISL portal and sign the PAD (Patto di Attivazione Digitale — digital activation agreement)',
             ],

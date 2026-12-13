@@ -41,14 +41,14 @@ export const EN_MODULO_22: EnglishModuleTranslation = {
             prerequisites: ['A valid university ISEE'],
             whenToDo: 'Usually three deadlines: October (enrolment), January (second instalment) and May (third instalment).',
             doNow: [
-                'Check whether you fall in the “No Tax Area” (ISEE below 22.000€, which varies by university).',
+                'Check whether you fall in the “No Tax Area” (ISEE below €22,000, which varies by university).',
                 'Look for the PagoPA payment notice for the first instalment on the student portal.',
                 'Authorise the university to retrieve the ISEE from the INPS database.',
                 'Pay the instalments by the deadlines to avoid late-payment penalties.',
                 'Check whether you qualify for merit refunds (for example a high average or graduating on time).',
             ],
             steps: [
-                'Check whether you fall in the “No Tax Area” (ISEE below 22.000€, which varies by university).',
+                'Check whether you fall in the “No Tax Area” (ISEE below €22,000, which varies by university).',
                 'Look for the PagoPA payment notice for the first instalment on the student portal.',
                 'Authorise the university to retrieve the ISEE from the INPS database.',
                 'Pay the instalments by the deadlines to avoid late-payment penalties.',
@@ -59,8 +59,8 @@ export const EN_MODULO_22: EnglishModuleTranslation = {
                 'Do not wait until the last day: the PagoPA system can take 24h to tell the university about the payment.',
             ],
             commonErrors: [
-                'Forgetting to submit the ISEE, so you pay the highest band (even over 3000€).',
-                'Thinking the study grant pays everything automatically (you often still have to pay the 16€ stamp duty).',
+                'Forgetting to submit the ISEE, so you pay the highest band (even over €3000).',
+                'Thinking the study grant pays everything automatically (you often still have to pay the €16 stamp duty).',
             ],
             askHelpWhen: [
                 'If the fee calculation on the portal looks wrong compared with your ISEE.',
@@ -93,7 +93,7 @@ export const EN_MODULO_22: EnglishModuleTranslation = {
                 },
                 {
                     q: '“University Tuition Fees”: what is the commonest mistake to avoid?',
-                    a: 'Forgetting to submit the ISEE, so you pay the highest band (even over 3000€).',
+                    a: 'Forgetting to submit the ISEE, so you pay the highest band (even over €3000).',
                 },
             ],
             sources: [
@@ -549,14 +549,14 @@ export const EN_MODULO_22: EnglishModuleTranslation = {
                 'Check the maximum weekly hours (usually 40).',
                 'Make sure you are covered by INAIL insurance (paid by the promoting body).',
                 'Request the skills certificate at the end of the internship.',
-                'If it is extracurricular, check that the expense reimbursement meets the regional minimum (e.g. 600-800€).',
+                'If it is extracurricular, check that the expense reimbursement meets the regional minimum (e.g. 600-€800).',
             ],
             steps: [
                 'Check that there is a “Progetto Formativo” (training project) signed by you, the company and the tutor.',
                 'Check the maximum weekly hours (usually 40).',
                 'Make sure you are covered by INAIL insurance (paid by the promoting body).',
                 'Request the skills certificate at the end of the internship.',
-                'If it is extracurricular, check that the expense reimbursement meets the regional minimum (e.g. 600-800€).',
+                'If it is extracurricular, check that the expense reimbursement meets the regional minimum (e.g. 600-€800).',
             ],
             dontDo: [
                 'Do not let yourself replace an employee: an intern must learn, not cover staffing shortages.',

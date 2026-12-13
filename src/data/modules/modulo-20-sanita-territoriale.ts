@@ -558,30 +558,31 @@ export const modulo_20_sanita_territoriale: Module = {
             summary: 'Primi passi per il riconoscimento dell\'invalidità civile e dei benefici sanitari correlati.',
             status: 'published',
             qualityGatePassed: true,
-            lastReviewedAt: '2026-05-16',
+            lastReviewedAt: '2026-12-13',
             mainEntity: 'INPS',
             synthesis: 'Percorso per il riconoscimento dello stato di invalido civile, cieco o sordo.',
             steps: [
                 'Recati dal tuo medico curante per il "certificato medico introduttivo" telematico',
                 'Fatti consegnare la ricevuta con il numero di certificato',
-                'Presenta la domanda online sul sito INPS o tramite patronato entro 90 giorni',
-                'Attendi la convocazione per la visita presso la Commissione Medica Integrata (ASL-INPS)',
+                'Se il certificato segue le vecchie regole e vivi in una provincia fuori dalla sperimentazione, presenta la domanda INPS entro il 31 dicembre 2026, anche tramite patronato',
+                'Dal 1° gennaio 2027 basta il nuovo certificato inviato online dal medico: non serve più una domanda separata',
+                'Attendi la convocazione per la valutazione',
                 'Ricevi il verbale definitivo a casa o via PEC'
             ],
             checklist: [
                 'Certificato medico fatto',
-                'Domanda INPS inviata',
+                'Domanda INPS inviata entro il 31 dicembre 2026, se serve',
                 'Visita effettuata',
                 'Verbale ricevuto'
             ],
             sources: [
                 {
-                    title: 'Invalidità civile',
+                    title: 'Messaggio INPS n. 4115 del 9 dicembre 2026 — Riforma della disabilità',
                     organization: 'INPS',
-                    url: 'https://www.inps.it/',
+                    url: 'https://www.inps.it/it/it/inps-comunica/atti/circolari-messaggi-e-normativa/dettaglio.circolari-e-messaggi.2026.12.messaggio-numero-4115-del-09-12-2026_16436.html',
                     type: 'official',
-                    usedFor: 'Domanda e benefici',
-                    lastCheckedAt: '2026-05-16'
+                    usedFor: 'Termine del 31 dicembre 2026 e nuova procedura dal 2027',
+                    lastCheckedAt: '2026-12-13'
                 }
             ]
         },

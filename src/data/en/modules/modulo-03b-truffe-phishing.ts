@@ -101,12 +101,12 @@ export const EN_MODULO_03B: EnglishModuleTranslation = {
             title: 'Fake Courier: SMS Texts and Held Parcels',
             seoTitle: 'Fake Courier SMS Scam (Smishing) in Italy: What to Do',
             seoDescription:
-                'How to spot fake POSTE, SDA or DHL parcel-held SMS messages requesting 1.99€ fees and how to protect your phone and bank card.',
+                'How to spot fake POSTE, SDA or DHL parcel-held SMS messages requesting €1.99 fees and how to protect your phone and bank card.',
             audience: ['Adults', 'Parents'],
             mainEntity: 'Polizia Postale',
             summary: 'One of the most common phishing attempts: an SMS alerting you to a blocked parcel or delivery fees that need paying.',
             scenario:
-                'You receive an SMS: “Your parcel is being held at our shipping centre. To release it, pay 1.99€ by clicking here: bit.ly/pacco-info”. Often the sender name displays as “POSTE”, “SDA” or “DHL”.',
+                'You receive an SMS: “Your parcel is being held at our shipping centre. To release it, pay €1.99 by clicking here: bit.ly/pacco-info”. Often the sender name displays as “POSTE”, “SDA” or “DHL”.',
             question: 'How do I tell whether a delivery message is genuine?',
             whatIsHappening:
                 'This is “Smishing” (SMS phishing). Its goal is either to make you enter your credit card details on a cloned site to steal them, or to trick you into downloading malware (especially on Android) that steals your banking passwords.',

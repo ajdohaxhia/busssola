@@ -1013,3 +1013,11 @@ Audit finale `python3 scripts/check_external_links.py`: **448 URL su 494 rispond
 - **Modelli**: pubblicati `assegno-inclusione`, `carta-dedicata-a-te`, `patente-crediti-cantieri`, `esenzione-canone-rai-non-detenzione`, `bonus-natale-100-euro`. Restano trattenuti `it-wallet` (testo superato) e `cedolare-secca` (fonte 404). Totale EN: 51 kit.
 - **Trucchi**: 9 schede trattenute sono state pubblicate; restano 2 (elenco §36.2). Totale EN: 107 trucchi. Le etichette italiane sono state tradotte anche nei badge e nel percorso dei trucchi.
 - **Pagine**: pubblicate `/en/deadlines/`, `/en/deadlines/annual-calendar/`, `/en/benefits-guide/`, `/en/isee-guide/`, `/en/pensions-guide/`, `/en/tax-guides/`, `/en/tax-guides/f24-tax-payments/`, `/en/tax-guides/tax-bill-instalments/`, i 4 strumenti EN.
+
+## 37. Seconda verifica inglese (13 dicembre 2026)
+
+- Unito `main` 5d117f6. Guida 1522 allineata in inglese: 112 e 1522 distinti, YouPol non sostituisce il 112, la navigazione privata non protegge da un dispositivo controllato. Corretti anche trucco, kit e notizia in italiano.
+- Importi nelle pagine inglesi in formato inglese (€91,500). Nuovo controllo in `validate-i18n.ts`.
+- Corretti in italiano e pubblicati in inglese: modello `it-wallet` (CIE e NFC) e lezione `invalidita-civile-orientamento` (Messaggio INPS 4115/2026). Trucco IMU: sanzione 25%.
+- Home inglese: le notizie solo italiane non sono più mostrate.
+- Restano in italiano: 6 lezioni, 1 modello (`cedolare-secca`), 2 trucchi e le notizie.

@@ -135,14 +135,14 @@ export const EN_TIPS_HOME: Record<string, EnglishTipTranslation> = {
         benefit: 'Free 24-hour help in full anonymity without speaking aloud, and the nearest 1522 anti-violence centre at once',
         whyUseful: 'People living with a controlling partner often cannot make a phone call. The chat on 1522.eu lets you talk to trained operators in several languages, silently and privately.',
         steps: [
-            'If there is immediate physical danger, call 112 or send a quick report through the Polizia di Stato YouPol app.',
-            'Open the browser in private mode and go to 1522.eu (the quick “LEAVE THIS SITE” button is at the top).',
+            'If there is immediate physical danger, call 112. The YouPol app is for reports and does not replace 112.',
+            'On a device the other person does not control, go to 1522.eu (the quick “LEAVE THIS SITE” button is at the top).',
             'Start the free 24/7 chat with the 1522 operators, or call 1522 from a landline or mobile in full anonymity.',
             'Find the nearest accredited anti-violence centre on 1522.eu/centri-antiviolenza/mappa.html or on the D.i.Re network.',
             'Ask the centre to activate Reddito di Libertà (INPS and municipality), Microcredito di Libertà, paid leave of up to 90 days (art. 24 D.Lgs. 80/2015) and free legal aid without income limits.',
         ],
-        whatYouNeed: ['Smartphone or PC, preferably in a private window', 'No document is needed for the first 1522 hearing'],
-        commonErrors: ['Thinking you need a police report before calling 1522 or an anti-violence centre', 'Leaving the browser history open on a shared device instead of using private browsing'],
+        whatYouNeed: ['Smartphone or PC the other person cannot access', 'No document is needed for the first 1522 hearing'],
+        commonErrors: ['Thinking you need a police report before calling 1522 or an anti-violence centre', 'Believing private browsing protects you on a monitored phone: it does not block device monitoring'],
         limitations: ['1522 helps and activates local services, but for assault or immediate physical danger always call 112.'],
     },
     'disdetta-canone-rai-senza-tv': {
@@ -192,7 +192,7 @@ export const EN_TIPS_HOME: Record<string, EnglishTipTranslation> = {
         slug: 'imu-balance-f24-calculation',
         title: 'IMU balance on 16 December: check the municipal rate on the MEF site first',
         summary: 'Quick guide to the IMU balance: check the new municipal resolutions on the Fiscal Federalism Portal, the formula and the F24 codes 3918 and 3912.',
-        benefit: 'Work out the exact F24 top-up and avoid municipal assessment notices with 30% penalties',
+        benefit: 'Work out the exact F24 top-up and avoid municipal assessment notices with 25% penalties',
         whyUseful: 'The December balance is not a copy of the June advance: it includes the top-up if the municipality changed the rates for the current year.',
         steps: [
             'Open the MEF Fiscal Federalism Portal and find your municipality’s rate resolution for the current year',

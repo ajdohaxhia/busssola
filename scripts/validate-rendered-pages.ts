@@ -56,7 +56,7 @@ async function main() {
         { path: './out/en/transparency/index.html', expect: ['Transparency', 'Who funds the project?', 'courtesy translation'] },
         { path: './out/en/guides/housing-and-residence/index.html', expect: ['Housing, Rentals', 'Rental Contract Registration Kit'] },
         { path: './out/en/guides/housing-and-residence/how-to-check-a-tenancy-contract/index.html', expect: ['How to check a tenancy contract', 'For newcomers to Italy', 'courtesy translation'] },
-        { path: './out/en/guides/healthcare-and-ssn/index.html', expect: ['Local Healthcare', 'Available only in Italian for now', 'FSE Electronic Health Record'] },
+        { path: './out/en/guides/healthcare-and-ssn/index.html', expect: ['Local Healthcare', 'FSE Electronic Health Record'] },
         { path: './out/en/guides/healthcare-and-ssn/autumn-flu-covid-vaccination/index.html', expect: ['Autumn 2026 vaccination', 'Telefono Amico', 'courtesy translation'] },
         { path: './out/en/guides/work-and-unemployment/index.html', expect: ['Work, Employment Contracts', 'NASpI-COM Notification Kit'] },
         { path: './out/en/guides/workers-rights/index.html', expect: ['Workers’ Rights', 'Available only in Italian for now'] },

@@ -47,8 +47,8 @@ const BONUS_CATALOG: BonusEntry[] = [
     {
         name: 'Assegno Unico e Universale 2027',
         category: 'Family and children',
-        iseeThreshold: 'Maximum amount with ISEE up to 17.468,51€; minimum without ISEE or above 46.582,71€',
-        amount: 'From 58,30€ to 203,80€ a month per minor child, plus top-ups for non-self-sufficiency and large families',
+        iseeThreshold: 'Maximum amount with ISEE up to €17,468.51; minimum without ISEE or above €46,582.71',
+        amount: 'From €58.30 to €203.80 a month per minor child, plus top-ups for non-self-sufficiency and large families',
         channel: 'Automatic once the ISEE DSU is filed by February 2027 (or apply on the INPS portal)',
         summary: 'Universal support for every dependent child from the 7th month of pregnancy up to age 21. The amount is adjusted every year for ISTAT inflation.',
         detailsLink: '/en/guides/benefits-and-isee/',
@@ -56,8 +56,8 @@ const BONUS_CATALOG: BonusEntry[] = [
     {
         name: 'Carta "Dedicata a Te" 2027',
         category: 'Food shopping',
-        iseeThreshold: 'Up to 15.000€ ISEE (households of at least 3 people, with priority for households with young children)',
-        amount: '500€ in 2027, after 500€ in 2026: 1.000€ in total over the two years',
+        iseeThreshold: 'Up to €15,000 ISEE (households of at least 3 people, with priority for households with young children)',
+        amount: '€500 in 2027, after €500 in 2026: €1,000 in total over the two years',
         channel: 'Assigned automatically by INPS and municipalities (no application form to complete)',
         summary: 'Prepaid card for buying basic foodstuffs, excluding alcohol. In 2026 and 2027 it does not cover fuel or transport.',
         detailsLink: '/novita/carta-dedicata-a-te-scadenza-primo-acquisto-dicembre-2026',
@@ -67,8 +67,8 @@ const BONUS_CATALOG: BonusEntry[] = [
     {
         name: 'Bonus Asilo Nido e Supporto Domiciliare',
         category: 'Early childhood and education',
-        iseeThreshold: 'Up to 40.000€ ISEE (reimbursement in bands)',
-        amount: 'Up to 3.600€/year for children born from 1 January 2024 with ISEE up to 40.000€; 1.500€ above the threshold. For children born before 2024: 3.000€, 2.500€ or 1.500€ depending on ISEE.',
+        iseeThreshold: 'Up to €40,000 ISEE (reimbursement in bands)',
+        amount: 'Up to €3,600/year for children born from 1 January 2024 with ISEE up to €40,000; €1,500 above the threshold. For children born before 2024: €3,000, €2,500 or €1,500 depending on ISEE.',
         channel: 'Online application on the INPS portal with the paid nursery fee receipts attached',
         summary: 'Reimbursement of fees for public and authorised private nurseries, paid monthly by INPS when receipted invoices are submitted.',
         detailsLink: '/en/guides/benefits-and-isee/',
@@ -77,7 +77,7 @@ const BONUS_CATALOG: BonusEntry[] = [
         name: 'Bonus Ristrutturazioni Edilizie 2027',
         category: 'Housing and energy',
         iseeThreshold: 'No ISEE income limit',
-        amount: 'IRPEF deduction of 36% for the main home and 30% for other properties, on a cap of 96.000€ in both cases (law in force in December 2026)',
+        amount: 'IRPEF deduction of 36% for the main home and 30% for other properties, on a cap of €96,000 in both cases (law in force in December 2026)',
         channel: 'Income tax return (Modello 730 or Redditi PF) with a “bonifico parlante” (itemised bank transfer) and ENEA notification',
         summary: 'Tax relief for extraordinary maintenance, restoration and building renovation, spread over 10 annual instalments. The 2027 budget package proposes keeping 50% for the main home and 36% for other properties: this is a proposal, not yet law.',
         detailsLink: '/en/guides/housing-and-residence/',
@@ -85,7 +85,7 @@ const BONUS_CATALOG: BonusEntry[] = [
     {
         name: 'Bonus Sociali Luce, Gas e Acqua',
         category: 'Household utilities',
-        iseeThreshold: 'Up to 9.796€ ISEE from 1 January 2026 (raised to 20.000€ with at least 4 dependent children)',
+        iseeThreshold: 'Up to €9,796 ISEE from 1 January 2026 (raised to €20,000 with at least 4 dependent children)',
         amount: 'Direct, continuous discount applied to energy bills for 12 months',
         channel: 'Fully automatic once the ISEE DSU has been certified',
         summary: 'Automatic discount on electricity, natural gas and integrated water service costs, managed through the SGAte information system.',
@@ -95,7 +95,7 @@ const BONUS_CATALOG: BonusEntry[] = [
         name: 'Carta Valore (from 2027)',
         category: 'Young people and culture',
         iseeThreshold: 'No ISEE limit and no grade requirement',
-        amount: 'Amount to be set each year by decree: the law does not fix it at 500€',
+        amount: 'Amount to be set each year by decree: the law does not fix it at €500',
         channel: 'Ministry of Culture online platform with SPID or CIE credentials',
         summary: 'From 2027 it replaces the Carta Cultura Giovani and the Carta del Merito. It is available to those who graduate by the year they turn 19, with no ISEE and no grade requirement. The first beneficiaries are 2026 graduates, who use it in 2027.',
         detailsLink: '/en/guides/university-and-students/',
@@ -105,7 +105,7 @@ const BONUS_CATALOG: BonusEntry[] = [
 const FAQS = [
     {
         question: 'Do I have to reapply for the Assegno Unico every year?',
-        answer: 'No. If you already receive the Assegno Unico and there have been no changes in your household, you do not need to reapply to INPS. However, you must file the new DSU to obtain the 2027 ISEE by the last day of February 2027. If you do not, from March 2027 the allowance drops to the minimum amount of 58,30€ per child.',
+        answer: 'No. If you already receive the Assegno Unico and there have been no changes in your household, you do not need to reapply to INPS. However, you must file the new DSU to obtain the 2027 ISEE by the last day of February 2027. If you do not, from March 2027 the allowance drops to the minimum amount of €58.30 per child.',
     },
     {
         question: 'How can I find out whether I am on the Carta Dedicata a Te list?',
@@ -113,11 +113,11 @@ const FAQS = [
     },
     {
         question: 'What is the difference between the main home and a second home for property deductions in 2027?',
-        answer: 'Under the law in force in December 2026, for 2027 expenses the deduction is 36% for the main home and 30% for other properties, on a cap of 96.000 euros in both cases. The 2027 budget package proposes keeping 50% for the main home and 36% for others, but the text is not yet law.',
+        answer: 'Under the law in force in December 2026, for 2027 expenses the deduction is 36% for the main home and 30% for other properties, on a cap of 96,000 euros in both cases. The 2027 budget package proposes keeping 50% for the main home and 36% for others, but the text is not yet law.',
     },
     {
         question: 'Are government securities (BTP, Buoni Fruttiferi) counted in the 2027 ISEE?',
-        answer: 'The Budget Law established the exclusion of Italian government securities (BTP, BOT, CCT) and savings products with a repayment obligation backed by the State guarantee (such as Buoni Postali Fruttiferi) from the ISEE calculation, up to a total value of 50.000 euros.',
+        answer: 'The Budget Law established the exclusion of Italian government securities (BTP, BOT, CCT) and savings products with a repayment obligation backed by the State guarantee (such as Buoni Postali Fruttiferi) from the ISEE calculation, up to a total value of 50,000 euros.',
     },
 ]
 

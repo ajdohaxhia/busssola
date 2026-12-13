@@ -295,6 +295,31 @@ export const EN_TEMPLATES_MAP: Record<string, EnglishTemplateTranslation> = {
         courtesyOfficeNote:
             'Residential tenancy contracts must normally be registered within 30 days using Agenzia delle Entrate’s RLI Web portal. Registration tax (2% split equally) and revenue stamps apply unless the landlord elects the flat-rate cedolare secca regime.',
     },
+    'it-wallet': {
+        slug: 'it-wallet',
+        title: 'IT-Wallet and Digital Documents on the IO App Kit',
+        shortTitle: 'IT-Wallet',
+        summary: 'How to activate and show your driving licence, Tessera Sanitaria (health card) and Disability Card with legal value on the IO app.',
+        whenToUse: 'You want your official documents always available on your smartphone with full legal value.',
+        officialEntity: 'Dipartimento per la trasformazione digitale / PagoPA',
+        disclaimer: EN_TEMPLATE_DISCLAIMER,
+        documents: ['Smartphone with NFC (iOS or Android)', 'CIE (Electronic Identity Card) with its PIN, needed even if you sign in with SPID', 'Up-to-date IO app'],
+        steps: [
+            'Download or update the IO app to the latest official version.',
+            'Sign in with SPID or CIE.',
+            'Open Portafoglio (Wallet) > Documenti and activate IT-Wallet by holding your CIE against the phone.',
+            'Add your driving licence, Tessera Sanitaria (EHIC) and European Disability Card.',
+            'Check that the details and expiry date match those held in the State databases.',
+            'During a check, generate and show the protected digital code/QR directly from the app.',
+        ],
+        dontForget: ['Documents in IT-Wallet have legal value in Italy; to travel outside the EU you need your physical passport'],
+        sources: [
+            { title: 'IT-Wallet on the IO app (in Italian)', organization: 'Dipartimento per la trasformazione digitale' },
+            { title: 'Digital documents on the IO app (in Italian)', organization: 'PagoPA' },
+        ],
+        courtesyOfficeNote:
+            'IT-Wallet needs an Italian CIE. If you do not have one yet, you can request it at your Comune (local municipality).',
+    },
     'volture-utenze': {
         slug: 'volture-utenze',
         title: 'Electricity, Gas & Water Transfers Kit',
@@ -1034,7 +1059,7 @@ export const EN_TEMPLATES_MAP: Record<string, EnglishTemplateTranslation> = {
             'For the police commissioner’s warning or free legal aid: screenshots, messages, medical reports or police records (not required to ask for help)',
         ],
         steps: [
-            'Immediate safety: if violence is happening or you are in physical danger, call 112 at once (or use the Polizia di Stato YouPol app if you cannot speak).',
+            'Immediate safety: if violence is happening or you are in physical danger, call 112 at once (the YouPol app is for reports and does not replace it).',
             'Free 24/7 contact with 1522: call 1522 (even from an anonymous number) or use the confidential real-time chat on 1522.eu, available in Italian, English, French, Spanish, Arabic, German and by appointment in many other languages.',
             'Access to anti-violence centres and shelters: find the nearest centre on the official map (1522.eu/centri-antiviolenza/mappa.html or the D.i.Re network) for a protected interview, psychological support, emergency shelter and dedicated lawyers.',
             'Free administrative and judicial protection: you can ask the police commissioner for a warning for stalking or domestic violence without filing a complaint or having a lawyer; if you start criminal proceedings for abuse, stalking or sexual violence you get legal aid at the State’s expense above the income limits (art. 76 co. 4-ter D.P.R. 115/2002).',
@@ -1042,7 +1067,7 @@ export const EN_TEMPLATES_MAP: Record<string, EnglishTemplateTranslation> = {
             'Work protection (leave under art. 24 D.Lgs. 80/2015 and INPS pink desks): if you work (public or private employee, co.co.co. or self-employed) you are entitled to up to 90 paid working days of leave over 3 years, plus resignation for just cause with the right to NASpI.',
         ],
         dontForget: [
-            'The 1522.eu portal has a quick-exit button and you can use private browsing if the device is monitored',
+            'The 1522.eu portal has a quick-exit button. If you fear your device is monitored, use one the other person cannot access when it is safe to do so. Private browsing does not protect against device monitoring',
             'Do not delete evidence, threats or bank statements before making a safe copy with the help of an anti-violence centre or the police',
             'For ISEE and INPS benefits there are protected paths and ways to remove the violent partner from the household (contact a CAV, the municipality or an INPS pink desk)',
         ],
@@ -1368,7 +1393,7 @@ export const EN_TEMPLATES_MAP: Record<string, EnglishTemplateTranslation> = {
     },
     'bonus-natale-100-euro': {
         slug: 'bonus-natale-100-euro',
-        title: 'Christmas Bonus 100€: the 2024 kit, now closed',
+        title: 'Christmas Bonus €100: the 2024 kit, now closed',
         shortTitle: 'Christmas Bonus 2024',
         summary:
             'Measure closed: the 100 euro Christmas Bonus applied only in 2024 (D.L. 113/2024 and D.L. 167/2024) and was not renewed for 2025 or 2026. The kit remains as an archive: requirements, the private-employer request and the NoiPA procedure of the time.',

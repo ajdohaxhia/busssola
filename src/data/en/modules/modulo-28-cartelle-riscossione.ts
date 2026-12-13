@@ -480,7 +480,7 @@ export const EN_MODULO_28: EnglishModuleTranslation = {
                 'Check the AdE page “Come chiedere la rateizzazione” and the AdeR “Rateizza il debito” services.',
                 'For amounts up to 120 thousand euro (limit including instalment plans already under way) use “Rateizza adesso” with SPID/CIE/CNS, including via the Equiclick app.',
                 'Select the documents that can be paid in instalments, check the plan simulation (up to 84 ordinary instalments, 96 from 2027) and activate the plan.',
-                'For amounts over 120.000€ documentation is always required: form RDF (individuals and simplified sole traders) or RDG (other entities), up to 120 instalments.',
+                'For amounts over €120,000 documentation is always required: form RDF (individuals and simplified sole traders) or RDG (other entities), up to 120 instalments.',
                 'Pay the instalments with a pagoPA slip: forfeiture is triggered only by non-payment of 8 instalments, even non-consecutive.',
             ],
             commonErrors: [
@@ -491,14 +491,14 @@ export const EN_MODULO_28: EnglishModuleTranslation = {
                 'Do not use undelegated intermediaries who ask for cash advances to “sort out” the tax bill, and do not miss 8 instalments, even non-consecutive',
             ],
             checklist: [
-                'Total amount checked and within 120.000€',
+                'Total amount checked and within €120,000',
                 'Plan simulated and downloaded',
                 'pagoPA slips saved; 8-instalment forfeiture rule checked',
             ],
             faqs: [
                 {
                     q: 'Is the ISEE required?',
-                    a: 'For the “on simple request” instalment plan up to 120 thousand euro (D.Lgs. 110/2024), AdeR grants up to 84 instalments in 2025-2026 and 96 from 2027 without economic documentation. The ISEE is required for debts over 120.000€ or if you request from 85 to 120 instalments (from 97 in 2027).',
+                    a: 'For the “on simple request” instalment plan up to 120 thousand euro (D.Lgs. 110/2024), AdeR grants up to 84 instalments in 2025-2026 and 96 from 2027 without economic documentation. The ISEE is required for debts over €120,000 or if you request from 85 to 120 instalments (from 97 in 2027).',
                 },
                 {
                     q: 'What happens if I miss an instalment?',

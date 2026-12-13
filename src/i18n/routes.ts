@@ -530,7 +530,7 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
     'modulo-20-sanita-territoriale/invalidita-civile-orientamento': {
         itPath: '/moduli/modulo-20-sanita-territoriale/invalidita-civile-orientamento-sanitario/',
         enPath: '/en/guides/healthcare-and-ssn/civil-disability-overview/',
-        publishedEn: false,
+        publishedEn: true,
     },
     'modulo-20-sanita-territoriale/scelta-pediatra-ssn': {
         itPath: '/moduli/modulo-20-sanita-territoriale/come-scegliere-o-cambiare-il-pediatra/',
@@ -1983,7 +1983,7 @@ export const TEMPLATE_ROUTES: Record<string, DynamicSlugMapping> = {
     'it-wallet': {
         itPath: '/modelli/it-wallet/',
         enPath: '/en/templates/it-wallet/',
-        publishedEn: false,
+        publishedEn: true,
     },
     cie: {
         itPath: '/modelli/cie/',

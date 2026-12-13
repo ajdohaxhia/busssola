@@ -95,11 +95,11 @@ export const CIVIC_TEMPLATES: CivicTemplate[] = [
         whenToUse: 'Vuoi avere i tuoi documenti ufficiali sempre disponibili su smartphone con pieno valore di legge.',
         estimatedMinutes: 10,
         officialEntity: 'Dipartimento per la trasformazione digitale / PagoPA',
-        documents: ['Smartphone compatibile (iOS o Android)', 'SPID (livello 2) o CIE 3.0 con PIN', 'App IO aggiornata'],
+        documents: ['Smartphone con NFC (iOS o Android)', 'CIE con PIN (serve anche se accedi con SPID)', 'App IO aggiornata'],
         steps: [
             'Scarica o aggiorna l’App IO all’ultima versione ufficiale.',
             'Effettua l’accesso con SPID o CIE.',
-            'Accedi alla sezione Portafoglio > Documenti.',
+            'Apri la sezione Portafoglio > Documenti e attiva IT-Wallet avvicinando la CIE al telefono.',
             'Aggiungi la Patente di Guida, la Tessera Sanitaria (TEAM) e la Carta Europea della Disabilità.',
             'Verifica che i dati e la data di scadenza corrispondano a quelli registrati nelle banche dati statali.',
             'In caso di controllo, genera e mostra il codice digitale/QR protetto direttamente dall’app.',
@@ -1122,7 +1122,7 @@ export const CIVIC_TEMPLATES: CivicTemplate[] = [
             'Per l’ammonimento del Questore o gratuito patrocinio: cronologia di screenshot, messaggi, referti medici o verbali di intervento (non indispensabili per chiedere aiuto)',
         ],
         steps: [
-            'Messa in sicurezza immediata: se c’è violenza in corso o pericolo fisico, chiama subito il 112 (o usa l’app YouPol della Polizia di Stato se non puoi parlare).',
+            'Messa in sicurezza immediata: se c’è violenza in corso o pericolo fisico, chiama subito il 112 (l’app YouPol serve per le segnalazioni e non lo sostituisce).',
             'Contatto gratuito 24/7 con il 1522: chiama il 1522 (anche da numero anonimo) oppure utilizza la chat riservata in tempo reale su 1522.eu, disponibile in italiano, inglese, francese, spagnolo, arabo, tedesco e su appuntamento in molte altre lingue.',
             'Accesso ai Centri Antiviolenza (CAV) e Case Rifugio: individua il centro più vicino sulla mappatura ufficiale (1522.eu/centri-antiviolenza/mappa.html o rete D.i.Re) per colloquio protetto, supporto psicologico, ospitalità d’urgenza e avvocate dedicate.',
             'Protezione amministrativa e giudiziaria gratuita: puoi chiedere l’ammonimento del Questore per stalking o violenza domestica anche senza sporgere querela e senza avvocato; se avvii un procedimento penale per maltrattamenti, stalking o violenza sessuale accedi al patrocinio a spese dello Stato in deroga ai limiti di reddito (art. 76 co. 4-ter D.P.R. 115/2002).',
@@ -1130,7 +1130,7 @@ export const CIVIC_TEMPLATES: CivicTemplate[] = [
             'Tutela sul lavoro (Congedo art. 24 D.Lgs. 80/2015 e Sportelli Rosa INPS): se lavori (dipendente pubblico/privato, co.co.co. o autonoma) hai diritto fino a 90 giorni lavorativi retribuiti di astensione nell’arco di 3 anni, oltre a dimissioni per giusta causa con diritto alla NASpI.',
         ],
         dontForget: [
-            'Il portale 1522.eu integra un pulsante di uscita rapida e puoi usare la navigazione privata se il dispositivo è controllato',
+            'Il portale 1522.eu ha un pulsante di uscita rapida. Se temi che il dispositivo sia controllato, quando puoi farlo in sicurezza usane uno a cui l’altra persona non ha accesso: la navigazione in incognito non protegge dal monitoraggio',
             'Non cancellare prove, minacce o estratti conto prima di averne fatto copia sicura con l’aiuto di un Centro Antiviolenza o delle forze dell’ordine',
             'Per l’ISEE e le prestazioni INPS esistono percorsi protetti e possibilità di escludere il partner violento dal nucleo (rivolgiti a CAV, Comune o Sportelli Rosa INPS)',
         ],

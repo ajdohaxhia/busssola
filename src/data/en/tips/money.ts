@@ -22,11 +22,11 @@ export const EN_TIPS_MONEY: Record<string, EnglishTipTranslation> = {
         title: 'Set daily card limits',
         summary: 'Lower the daily and monthly spending limits of your card to the minimum you need for normal spending.',
         benefit: 'Limit the damage if the card is cloned',
-        whyUseful: 'If the card is cloned and the limit is 500€, nobody can empty an account of 5000€. You can raise the limit for a large purchase.',
+        whyUseful: 'If the card is cloned and the limit is €500, nobody can empty an account of €5000. You can raise the limit for a large purchase.',
         steps: [
             'Open the cards area of your bank',
             'Look for “Spending limits” or “Caps”',
-            'Set a safety threshold (for example 200€ a day)',
+            'Set a safety threshold (for example €200 a day)',
             'Save the settings',
         ],
         whatYouNeed: ['Bank app or website'],
@@ -136,7 +136,7 @@ export const EN_TIPS_MONEY: Record<string, EnglishTipTranslation> = {
         title: 'Check Apple, Google and PayPal subscriptions',
         summary: 'Review the recurring payment lists hidden in your account settings from time to time.',
         benefit: 'Stop paying for services you do not use',
-        whyUseful: 'We often start free trials and forget to cancel. 5€ a month for 3 years is 180€ wasted.',
+        whyUseful: 'We often start free trials and forget to cancel. €5 a month for 3 years is €180 wasted.',
         steps: [
             'On iPhone: Settings, your name, Subscriptions',
             'On Android: Play Store, profile, Payments and subscriptions',

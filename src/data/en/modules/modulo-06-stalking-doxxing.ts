@@ -187,30 +187,30 @@ export const EN_MODULO_06: EnglishModuleTranslation = {
             title: '1522 Helpline, Anti-Violence Centres, Reddito di Libertà & Work Protections',
             seoTitle: '1522 Anti-Violence Helpline, Reddito di Libertà & Paid Leave Italy',
             seoDescription:
-                'How to contact 1522 by phone or anonymous chat on 1522.eu, locate a Centro Antiviolenza, access Reddito di Libertà, 90 days paid leave and free legal aid.',
+                'How to contact 1522 for support and guidance by phone or anonymous chat on 1522.eu, locate a Centro Antiviolenza, access Reddito di Libertà, 90 days paid leave and free legal aid.',
             audience: ['Adults', 'Victims', 'Citizens'],
             mainEntity: 'Department for Equal Opportunities / INPS',
             summary:
-                'How to reach Italy’s 1522 helpline by phone or anonymous chat on 1522.eu, locate a local Anti-Violence Centre and access Reddito di Libertà, Microcredit, 90 days paid leave and income-waived legal aid.',
+                'How to reach Italy’s 1522 helpline for support and guidance by phone or anonymous chat on 1522.eu, locate a local Anti-Violence Centre and access Reddito di Libertà, Microcredit, 90 days paid leave and income-waived legal aid.',
             scenario:
                 'You are experiencing physical, psychological or economic abuse or stalking (or supporting someone close to you) and need safe help plus clear details on practical financial and workplace protections.',
-            question: 'What concrete help does 1522 offer beyond the phone emergency line?',
+            question: 'What concrete help does 1522 offer beyond its phone support and guidance line?',
             whatIsHappening:
-                'Operated by Italy’s Department for Equal Opportunities, 1522 is the free round-the-clock (h24) public gateway to local Anti-Violence Centres (CAV) and safe shelters (Case Rifugio), linked to economic independence measures through INPS/municipalities (Reddito di Libertà and Microcredito di Libertà), workplace leave and free legal defence.',
+                'Operated by Italy’s Department for Equal Opportunities, 1522 is the free round-the-clock (h24) public gateway for support and guidance, linked to local Anti-Violence Centres (CAV) and safe shelters (Case Rifugio), economic independence measures through INPS/municipalities (Reddito di Libertà and Microcredito di Libertà), workplace leave and free legal defence.',
             warningSigns: [
                 'Routine monitoring of your phone or movements, or blocked access to bank accounts and household money (economic violence)',
                 'Threats, stalking, blackmail or isolation from family and workplace colleagues',
                 'Fear of losing housing, wages or child custody if you leave an abusive situation',
             ],
             steps: [
-                'If you are in immediate physical danger or violence is happening right now, call 112 first (or report via the Polizia di Stato YouPol app).',
-                'Call 1522 free of charge from landline or mobile (open 24/7 in Italian, English, French, Spanish, Arabic, German and additional languages by appointment) or use anonymous web chat on 1522.eu.',
+                'If you are in immediate danger, call 112. For support and guidance on violence or stalking, call 1522 or use the chat at https://www.1522.eu/.',
+                'The service is free from landline or mobile (open 24/7 in Italian, English, French, Spanish, Arabic, German and additional languages by appointment); the chat is anonymous and available on the portal.',
                 'Consult the official Anti-Violence Centres map at 1522.eu/centri-antiviolenza/mappa.html or via the D.i.Re network for a confidential consultation, psychological support and safe shelter placement if needed.',
                 'Ask the Anti-Violence Centre and municipal social services to help apply for INPS Reddito di Libertà and Microcredito di Libertà (microcredito.gov.it/mdl/) alongside financial-inclusion routes under the DPO-ABI banking protocol.',
                 'If you are employed, request certification of your protection pathway to take up to 90 paid working days of leave over 3 years (Art. 24 D.Lgs. 80/2015), and note that for gender-based violence and stalking criminal cases victims qualify for State-funded legal aid regardless of income caps (Art. 76 paragraph 4-ter D.P.R. 115/2002).',
             ],
             doNow: [
-                'Browse in a private window or use the quick-exit button on 1522.eu if your phone or computer is shared or monitored',
+                'If you fear your device is monitored, use one the other person cannot access when it is safe to do so. Private browsing does not protect against device monitoring.',
                 'Store a local Anti-Violence Centre or 1522 contact under a neutral name if you worry someone checks your device',
                 'Check eligibility for an ISEE separated from an abusive household and INPS/Comune dedicated desks (“Sportelli Rosa”) with your CAV',
             ],
@@ -228,13 +228,13 @@ export const EN_MODULO_06: EnglishModuleTranslation = {
             whoCanHelp: [
                 '1522 — Free round-the-clock (h24) telephone line & anonymous chat (Department for Equal Opportunities)',
                 'Local Anti-Violence Centres (1522 Map / D.i.Re Network)',
-                'Emergency services 112 and YouPol app (including Questore warning orders)',
+                'Police and the YouPol app (a Polizia di Stato reporting channel; it does not replace 112 in immediate danger)',
                 'Municipal social services and INPS desks (Reddito di Libertà & 90 days paid leave)',
             ],
             officialLinksV2: [
                 {
                     useWhen: 'To open the round-the-clock (h24) anonymous chat and 1522 information portal',
-                    beforeOpening: ['If someone monitors your device, open in a private browsing window'],
+                    beforeOpening: ['If you fear your device is monitored, use one the other person cannot access when it is safe to do so. Private browsing does not protect against device monitoring.'],
                 },
                 {
                     useWhen: 'To locate your nearest accredited Anti-Violence Centre',
@@ -267,9 +267,19 @@ export const EN_MODULO_06: EnglishModuleTranslation = {
             ],
             sources: [
                 {
-                    title: '1522 — Free Round-the-Clock (h24) Multilingual Service & Chat (in Italian)',
+                    title: '1522 — Anti-violence and anti-stalking number: the free round-the-clock (h24) service (in Italian)',
                     organization: 'Department for Equal Opportunities',
-                    usedFor: 'Voice helpline, anonymous chat and supported languages',
+                    usedFor: 'Helpline numbers, how to get in touch, chat and supported languages',
+                },
+                {
+                    title: 'Ministry of the Interior — “...this is NOT LOVE” campaign: 112 and the YouPol app (in Italian)',
+                    organization: 'Ministry of the Interior / Polizia di Stato',
+                    usedFor: 'Difference between 112 (immediate danger) and YouPol (reporting channel)',
+                },
+                {
+                    title: 'eSafety Commissioner — Online safety checklist for domestic and family violence',
+                    organization: 'eSafety Commissioner (Australia)',
+                    usedFor: 'Using a safe device and the limits of private browsing',
                 },
                 {
                     title: 'DPO — Economic Support for Victims of Gender-Based Violence (in Italian)',

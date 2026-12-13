@@ -258,7 +258,7 @@ export const EN_SCAMS_COMPARISON = {
             icon: 'MessageSquare' as const,
             color: 'text-emerald-500',
             howItWorks:
-                'A message arrives from an unknown number: “Hi Mum/Dad, I dropped my phone in the toilet, this is my temporary number. I urgently need 750€ to pay an overdue bill before my account is blocked”.',
+                'A message arrives from an unknown number: “Hi Mum/Dad, I dropped my phone in the toilet, this is my temporary number. I urgently need €750 to pay an overdue bill before my account is blocked”.',
             redFlags: [
                 'Immediate money demand via instant bank transfer, PostePay top-up or prepaid card',
                 'Repeated excuses avoiding a voice or video call (“my microphone is broken”)',

@@ -18,7 +18,7 @@ import { absoluteUrl, breadcrumbStructuredData, buildSeoMetadata } from '@/lib/s
 
 export const metadata: Metadata = buildSeoMetadata({
     title: 'ISEE 2027 and DSU renewal: documents and BTP rules',
-    description: 'Step-by-step guide to filing the 2027 ISEE: 2025 asset documents, the INPS pre-filled ISEE, the BTP exclusion up to 50.000€ and the deadlines for the Assegno Unico.',
+    description: 'Step-by-step guide to filing the 2027 ISEE: 2025 asset documents, the INPS pre-filled ISEE, the BTP exclusion up to €50,000 and the deadlines for the Assegno Unico.',
     path: '/en/isee-guide/',
     locale: 'en',
     keywords: [
@@ -47,7 +47,7 @@ const REQUIRED_DOCUMENTS = [
         items: [
             'Account balances and average annual holdings at 31 December 2025 for all current accounts and prepaid cards with an IBAN',
             'Balance at 31/12/2025 of postal passbooks, top-up cards without an IBAN and deposit accounts',
-            'Nominal value of BTPs, BOTs, CCTs and Buoni Fruttiferi Postali (excluded from the calculation up to 50.000€ in total)',
+            'Nominal value of BTPs, BOTs, CCTs and Buoni Fruttiferi Postali (excluded from the calculation up to €50,000 in total)',
             'Statements for investments, mutual funds, shares, bonds and life insurance policies with a financial component',
         ],
     },
@@ -75,12 +75,12 @@ const FAQS = [
         answer: 'The 2027 ISEE follows the two-previous-calendar-years rule: income received and movable/immovable assets must refer to 2025 (balances and average holdings at 31 December 2025). Only motor vehicles and household composition refer to the date the DSU is filed.',
     },
     {
-        question: 'How does the BTP and Buoni Fruttiferi exclusion up to 50.000€ work in the 2027 ISEE?',
-        answer: 'The rules exclude Italian government securities (BOT, BTP, CCT) and State-guaranteed Buoni Fruttiferi Postali from the calculation of the Indicatore della Situazione Economica (ISE), up to a maximum total of 50.000 euros per household. In the INPS online procedure the securities must still be declared in the asset section, but the system automatically deducts up to 50.000 euros from the total value before calculating the final indicator.',
+        question: 'How does the BTP and Buoni Fruttiferi exclusion up to €50,000 work in the 2027 ISEE?',
+        answer: 'The rules exclude Italian government securities (BOT, BTP, CCT) and State-guaranteed Buoni Fruttiferi Postali from the calculation of the Indicatore della Situazione Economica (ISE), up to a maximum total of 50,000 euros per household. In the INPS online procedure the securities must still be declared in the asset section, but the system automatically deducts up to 50,000 euros from the total value before calculating the final indicator.',
     },
     {
         question: 'What happens if I file the DSU after 28 February 2027?',
-        answer: 'If the DSU for the 2027 ISEE is filed in March or in later months, from the March payment INPS will credit the Assegno Unico at the statutory minimum (58,30€ per child). However, if you file the DSU by 30 June 2027 at the latest, INPS will make a positive adjustment, retroactively crediting all arrears due from March.',
+        answer: 'If the DSU for the 2027 ISEE is filed in March or in later months, from the March payment INPS will credit the Assegno Unico at the statutory minimum (€58.30 per child). However, if you file the DSU by 30 June 2027 at the latest, INPS will make a positive adjustment, retroactively crediting all arrears due from March.',
     },
     {
         question: 'When can I apply for the ISEE Corrente instead of the ordinary ISEE?',
@@ -220,9 +220,9 @@ export default function EnglishIseeGuidePage() {
                     Since 2026, the ISEE certificate also reports this more favourable indicator. It applies only to five benefits: Assegno di Inclusione, Supporto per la Formazione e il Lavoro, Assegno Unico, the nursery bonus and the newborn bonus. For everything else, the ordinary ISEE still applies.
                 </p>
                 <ul className="space-y-1.5 text-xs md:text-sm text-secondary list-disc pl-5">
-                    <li>First-home allowance: <strong>91.500€</strong>.</li>
-                    <li><strong>120.000€</strong> if the home is in the capital municipality of a metropolitan city (Bari, Bologna, Cagliari, Catania, Firenze, Genova, Messina, Milano, Napoli, Palermo, Reggio Calabria, Roma, Sassari, Torino, Venezia).</li>
-                    <li><strong>+2.500€</strong> for each cohabiting child after the first.</li>
+                    <li>First-home allowance: <strong>€91,500</strong>.</li>
+                    <li><strong>€120,000</strong> if the home is in the capital municipality of a metropolitan city (Bari, Bologna, Cagliari, Catania, Firenze, Genova, Messina, Milano, Napoli, Palermo, Reggio Calabria, Roma, Sassari, Torino, Venezia).</li>
+                    <li><strong>+€2,500</strong> for each cohabiting child after the first.</li>
                     <li>Above the allowance, two thirds of the excess value of the home counts.</li>
                 </ul>
                 <p className="text-[11px] text-muted">
@@ -259,11 +259,11 @@ export default function EnglishIseeGuidePage() {
             <section className="p-6 md:p-8 rounded-xl bg-blue-500/10 border border-blue-500/20 text-blue-950 dark:text-blue-100 space-y-3">
                 <div className="flex items-center gap-2 text-blue-900 dark:text-blue-200 font-semibold text-base">
                     <ShieldCheck className="w-5 h-5 text-blue-600 dark:text-blue-400" />
-                    <h3>How the BTP and Buoni Fruttiferi exclusion up to 50.000€ works</h3>
+                    <h3>How the BTP and Buoni Fruttiferi exclusion up to €50,000 works</h3>
                 </div>
                 <p className="text-xs md:text-sm text-blue-900/80 dark:text-blue-200/80 leading-relaxed">
                     The rule protects small Italian savers who have invested in securities issued by the State (BTP, BOT, BTP Valore, CCT) and guaranteed postal savings products (Buoni Fruttiferi Postali).
-                    In the calculation of movable assets, <strong>the first 50.000 euros in total</strong> invested in these instruments do not count towards the ISEE.
+                    In the calculation of movable assets, <strong>the first 50,000 euros in total</strong> invested in these instruments do not count towards the ISEE.
                 </p>
                 <div className="p-3 bg-blue-500/15 rounded-lg text-xs font-medium text-blue-950 dark:text-blue-100">
                     💡 <strong>Practical tip:</strong> Remember to ask your financial intermediary or Poste Italiane for the 2025 ISEE certification, clearly separating government securities from mutual funds or private shares.

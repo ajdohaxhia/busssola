@@ -455,6 +455,9 @@ export function HomePageView({ locale = 'it' }: { locale?: Locale }) {
                     linkLabel={isEn ? en.newsLink : 'Archivio'}
                     locale={locale}
                 />
+                {isEn ? (
+                    <p className="text-sm text-secondary">{en.newsItalianOnly}</p>
+                ) : (
                 <div className="grid md:grid-cols-3 gap-4">
                     {latestNews.map((n) => {
                         const href = `/novita/${n.slug}`
@@ -490,6 +493,7 @@ export function HomePageView({ locale = 'it' }: { locale?: Locale }) {
                         )
                     })}
                 </div>
+                )}
                 <p className="text-sm text-muted">
                     {isEn ? en.newsFeedBefore : 'Ogni notizia indica ente, fonte primaria e data di verifica.'}{' '}
                     <a href={isEn ? '/en/feed.xml' : '/feed.xml'} className="font-semibold text-primary hover:underline">
@@ -698,10 +702,10 @@ export function HomePageView({ locale = 'it' }: { locale?: Locale }) {
                 <section aria-labelledby="more-in-italian-heading" className="space-y-16 pt-8 border-t-2 border-border">
                     <div className="space-y-2 max-w-3xl">
                         <h2 id="more-in-italian-heading" className="text-3xl font-display font-semibold">
-                            More in Italian
+                            Deadlines, alerts and tools
                         </h2>
                         <p className="text-sm text-secondary">
-                            The tools, calendars, security alerts and guides below currently open the Italian edition (marked IT) while their English translations are being prepared.
+                            Links marked IT open pages that are available only in Italian, such as news updates.
                         </p>
                     </div>
                     {decemberAndBodySections}

@@ -93,7 +93,7 @@ export const LIFE_HACKS: LifeHack[] = [
         target: ["cittadini", "famiglie", "adults"],
         difficulty: "media",
         time: "20 minuti",
-        benefit: "Calcolare l'esatto conguaglio F24 evitando avvisi di accertamento comunali con sanzioni del 30%",
+        benefit: "Calcolare l'esatto conguaglio F24 evitando avvisi di accertamento comunali con sanzioni del 25%",
         summary: "Guida rapida per calcolare il saldo IMU: verifica delle nuove delibere comunali sul Portale del Federalismo Fiscale, formula matematica e codici F24 3918 e 3912.",
         whyUseful: "Il saldo di dicembre non è una fotocopia dell'acconto di giugno: include il conguaglio se il Comune ha modificato le aliquote per l'anno in corso.",
         steps: [
@@ -4138,17 +4138,17 @@ export const LIFE_HACKS: LifeHack[] = [
         summary: "Come usare la chat anonima h24 del 1522 su 1522.eu, attivare il pulsante di uscita rapida, trovare un Centro Antiviolenza e richiedere Reddito di Libertà o congedo.",
         whyUseful: "Chi convive con una persona controllante spesso non può telefonare. La chat su 1522.eu permette di dialogare con operatrici specializzate in più lingue in modo silenzioso e riservato.",
         steps: [
-            "Se c'è pericolo fisico immediato chiama il 112 o invia una segnalazione rapida tramite l'app YouPol della Polizia di Stato.",
-            "Apri il browser in modalità anonima/privata e vai su 1522.eu (in alto è presente il pulsante rapido «ESCI DAL SITO»).",
+            "Se c'è pericolo immediato chiama il 112. L'app YouPol serve per le segnalazioni e non sostituisce il 112.",
+            "Da un dispositivo che l’altra persona non controlla, vai su 1522.eu (in alto è presente il pulsante rapido «ESCI DAL SITO»).",
             "Avvia la chat gratuita 24/7 con le operatrici del 1522 (oppure chiama il numero 1522 da telefono fisso o mobile in pieno anonimato).",
             "Cerca il Centro Antiviolenza (CAV) accreditato più vicino su 1522.eu/centri-antiviolenza/mappa.html o sulla rete D.i.Re.",
             "Chiedi al CAV l'attivazione di Reddito di Libertà (INPS/Comune), Microcredito di Libertà, congedo retribuito fino a 90 giorni (art. 24 D.Lgs. 80/2015) e patrocinio legale gratuito senza limiti di reddito."
         ],
-        whatYouNeed: ["Smartphone o PC (preferibilmente in finestra anonima)", "Nessun documento richiesto per il primo ascolto 1522"],
+        whatYouNeed: ["Smartphone o PC a cui l’altra persona non ha accesso", "Nessun documento richiesto per il primo ascolto 1522"],
         officialLinks: ["antiviolenza1522Portale", "antiviolenza1522Mappa", "dpoSostegnoEconomicoViolenza", "giustiziaPatrocinioPenale"],
         commonErrors: [
             "Pensare che serva una denuncia già depositata per chiamare il 1522 o rivolgersi a un Centro Antiviolenza",
-            "Lasciare la cronologia aperta su un dispositivo condiviso anziché usare la navigazione privata"
+            "Credere che la navigazione in incognito protegga da un telefono controllato: non blocca il monitoraggio del dispositivo"
         ],
         limitations: [
             "Il 1522 orienta e attiva i servizi territoriali, ma in caso di aggressione o emergenza fisica immediata occorre chiamare sempre il 112."
