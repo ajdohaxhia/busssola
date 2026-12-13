@@ -23,6 +23,7 @@ import { EN_MODULO_22 } from './modulo-22-universita-giovani'
 import { EN_MODULO_26 } from './modulo-26-poste-pagamenti'
 import { EN_MODULO_33 } from './modulo-33-concorsi-pa'
 import { EN_MODULO_34 } from './modulo-34-aire-esteri'
+import { EN_MODULO_35 } from './modulo-35-giustizia-cittadino'
 import { EN_MODULO_09 } from './modulo-09-documenti-identita'
 import { EN_CIE_RICHIESTA } from './cie-richiesta'
 import { EN_CAMBIO_RESIDENZA } from './cambio-residenza'
@@ -69,6 +70,7 @@ export const EN_MODULES_MAP: Record<string, EnglishModuleTranslation> = {
     'modulo-26-poste-pagamenti': EN_MODULO_26,
     'modulo-33-concorsi-pa': EN_MODULO_33,
     'modulo-34-aire-esteri': EN_MODULO_34,
+    'modulo-35-giustizia-cittadino': EN_MODULO_35,
     'modulo-09-documenti-identita': EN_MODULO_09,
     'cie-richiesta': EN_CIE_RICHIESTA,
     'cambio-residenza': EN_CAMBIO_RESIDENZA,

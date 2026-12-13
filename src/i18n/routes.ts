@@ -193,7 +193,7 @@ export const MODULE_EN_SLUGS: Record<string, { slug: string; publishedEn: boolea
     'modulo-32-famiglia-avanzata': { slug: 'family-leave-living-wills-and-separation', publishedEn: true },
     'modulo-33-concorsi-pa': { slug: 'public-sector-competitions', publishedEn: true },
     'modulo-34-aire-esteri': { slug: 'aire-and-italians-abroad', publishedEn: true },
-    'modulo-35-giustizia-cittadino': { slug: 'civil-justice-for-citizens', publishedEn: false },
+    'modulo-35-giustizia-cittadino': { slug: 'civil-justice-for-citizens', publishedEn: true },
     'modulo-36-animali-affezione': { slug: 'pets-and-registration', publishedEn: true },
     'modulo-37-impresa-camerale': { slug: 'sole-traders-and-chamber-of-commerce', publishedEn: false },
     'modulo-99-kit-checklist': { slug: 'document-kits-and-checklists', publishedEn: false },
@@ -1589,6 +1589,27 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
     'modulo-34-aire-esteri/servizi-consolari-documenti-estero': {
         itPath: '/moduli/modulo-34-aire-esteri/documenti-e-servizi-consolari-all-estero/',
         enPath: '/en/guides/aire-and-italians-abroad/consular-services/',
+        publishedEn: true,
+    },
+    // --- FASE 4: Modulo 35 (Giustizia del cittadino) ---
+    'modulo-35-giustizia-cittadino/patrocinio-spese-stato': {
+        itPath: '/moduli/modulo-35-giustizia-cittadino/patrocinio-a-spese-dello-stato-come-chiederlo/',
+        enPath: '/en/guides/civil-justice-for-citizens/legal-aid/',
+        publishedEn: true,
+    },
+    'modulo-35-giustizia-cittadino/mediazione-civile-orientamento': {
+        itPath: '/moduli/modulo-35-giustizia-cittadino/mediazione-civile-orientamento-giustizia/',
+        enPath: '/en/guides/civil-justice-for-citizens/civil-mediation/',
+        publishedEn: true,
+    },
+    'modulo-35-giustizia-cittadino/giudice-di-pace-orientamento': {
+        itPath: '/moduli/modulo-35-giustizia-cittadino/giudice-di-pace-quando-rivolgersi/',
+        enPath: '/en/guides/civil-justice-for-citizens/justice-of-the-peace/',
+        publishedEn: true,
+    },
+    'modulo-35-giustizia-cittadino/dove-trovare-uffici-giudiziari': {
+        itPath: '/moduli/modulo-35-giustizia-cittadino/come-trovare-uffici-giudiziari-su-giustizia-it/',
+        enPath: '/en/guides/civil-justice-for-citizens/finding-court-offices/',
         publishedEn: true,
     },
     // --- FASE 4: Moduli trattenuti integralmente (Blocco 4A) ---

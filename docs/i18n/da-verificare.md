@@ -907,3 +907,8 @@ Tutti gli URL esterni presenti in `src/data/deadlines.ts` (21 URL) sono stati ve
 
 - Nessuna lezione trattenuta. **HTTP 200** su `esteri.it` (pagina AIRE), `dait.interno.gov.it`, `spid.gov.it`, `cartaidentita.interno.gov.it`. La pagina MAECI sul voto all'estero risponde **302** ma il contenuto è raggiungibile (redirect).
 - *Nota (Bassa)*: termini elettorali (31 dicembre, 10 e 11 giorni, 18 anni) restano identici all'italiano.
+
+### 29. `modulo-35-giustizia-cittadino` (4/4 lezioni pubblicate)
+
+- Nessuna lezione trattenuta. **HTTP 200** su `giustizia.it` (portale, pagina patrocinio, registro mediazione), `mediazione.giustizia.it`, `inpa.gov.it`.
+- *Nota (Bassa)*: i riferimenti normativi (`DPR 115/2002`, `d.lgs. 28/2010`, `d.lgs. 149/2022`) restano identici; nessun importo di reddito è fissato, come nel testo italiano.
