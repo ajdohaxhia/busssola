@@ -192,7 +192,7 @@ export const MODULE_EN_SLUGS: Record<string, { slug: string; publishedEn: boolea
     'modulo-31-disabilita-legge-104': { slug: 'disability-and-law-104', publishedEn: true },
     'modulo-32-famiglia-avanzata': { slug: 'family-leave-living-wills-and-separation', publishedEn: true },
     'modulo-33-concorsi-pa': { slug: 'public-sector-competitions', publishedEn: true },
-    'modulo-34-aire-esteri': { slug: 'aire-and-italians-abroad', publishedEn: false },
+    'modulo-34-aire-esteri': { slug: 'aire-and-italians-abroad', publishedEn: true },
     'modulo-35-giustizia-cittadino': { slug: 'civil-justice-for-citizens', publishedEn: false },
     'modulo-36-animali-affezione': { slug: 'pets-and-registration', publishedEn: true },
     'modulo-37-impresa-camerale': { slug: 'sole-traders-and-chamber-of-commerce', publishedEn: false },
@@ -1552,22 +1552,43 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
     // --- FASE 4: Modulo 33 (Concorsi e PA) ---
     'modulo-33-concorsi-pa/registrarsi-inpa': {
         itPath: '/moduli/modulo-33-concorsi-pa/come-registrarsi-al-portale-inpa/',
-        enPath: '/en/guides/public-competitions/register-on-inpa/',
+        enPath: '/en/guides/public-sector-competitions/register-on-inpa/',
         publishedEn: true,
     },
     'modulo-33-concorsi-pa/domanda-concorso-inpa': {
         itPath: '/moduli/modulo-33-concorsi-pa/come-fare-domanda-di-concorso-su-inpa/',
-        enPath: '/en/guides/public-competitions/apply-on-inpa/',
+        enPath: '/en/guides/public-sector-competitions/apply-on-inpa/',
         publishedEn: true,
     },
     'modulo-33-concorsi-pa/curriculum-format-inpa': {
         itPath: '/moduli/modulo-33-concorsi-pa/curriculum-format-inpa-non-pdf/',
-        enPath: '/en/guides/public-competitions/inpa-cv-format/',
+        enPath: '/en/guides/public-sector-competitions/inpa-cv-format/',
         publishedEn: true,
     },
     'modulo-33-concorsi-pa/leggere-bando-concorso': {
         itPath: '/moduli/modulo-33-concorsi-pa/come-leggere-un-bando-di-concorso-pubblico/',
-        enPath: '/en/guides/public-competitions/reading-a-public-call/',
+        enPath: '/en/guides/public-sector-competitions/reading-a-public-call/',
+        publishedEn: true,
+    },
+    // --- FASE 4: Modulo 34 (AIRE e italiani all'estero) ---
+    'modulo-34-aire-esteri/iscrizione-aire-fast-it': {
+        itPath: '/moduli/modulo-34-aire-esteri/come-iscriversi-all-aire-su-fast-it/',
+        enPath: '/en/guides/aire-and-italians-abroad/aire-registration/',
+        publishedEn: true,
+    },
+    'modulo-34-aire-esteri/spid-dall-estero': {
+        itPath: '/moduli/modulo-34-aire-esteri/come-ottenere-spid-dall-estero/',
+        enPath: '/en/guides/aire-and-italians-abroad/spid-from-abroad/',
+        publishedEn: true,
+    },
+    'modulo-34-aire-esteri/voto-estero-orientamento': {
+        itPath: '/moduli/modulo-34-aire-esteri/voto-all-estero-aire-orientamento/',
+        enPath: '/en/guides/aire-and-italians-abroad/voting-from-abroad/',
+        publishedEn: true,
+    },
+    'modulo-34-aire-esteri/servizi-consolari-documenti-estero': {
+        itPath: '/moduli/modulo-34-aire-esteri/documenti-e-servizi-consolari-all-estero/',
+        enPath: '/en/guides/aire-and-italians-abroad/consular-services/',
         publishedEn: true,
     },
     // --- FASE 4: Moduli trattenuti integralmente (Blocco 4A) ---
