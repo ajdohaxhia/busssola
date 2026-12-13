@@ -71,7 +71,7 @@ export const modulo_10_lavoro_disoccupazione: Module = {
                 'Rivolgiti a un Patronato per assistenza gratuita nella compilazione'
             ],
             checklist: [
-                'Ho controllato di avere almeno 13 settimane di contributi',
+                'Ho controllato di avere almeno 13 settimane di contributi; se mi sono dimesso nei 12 mesi prima del licenziamento, ho 13 settimane versate dopo le dimissioni',
                 'Ho inserito l\'IBAN correttamente',
                 'Ho scaricato la ricevuta con il numero di protocollo',
                 'So che dovrò fare la DID entro 15 giorni'
@@ -79,7 +79,8 @@ export const modulo_10_lavoro_disoccupazione: Module = {
             faqs: [
                 { q: 'Entro quando va fatta la domanda NASpI?', a: 'Hai 68 giorni di tempo dalla data di cessazione del rapporto di lavoro. Se la fai entro 8 giorni, la disoccupazione parte subito; altrimenti parte dal giorno dopo la domanda.' },
                 { q: 'Cosa succede se trovo un nuovo lavoro?', a: 'Se il lavoro è breve (sotto i 6 mesi) la NASpI viene sospesa. Se superi certi limiti di reddito o durata, decade. Va sempre comunicato all\'INPS tramite NASpI-COM.' },
-                { q: 'La NASpI vale per i dipendenti pubblici?', a: 'No, la NASpI è per i lavoratori del settore privato con contratto subordinato. I dipendenti pubblici a tempo indeterminato non ne hanno diritto.' }
+                { q: 'La NASpI vale per i dipendenti pubblici?', a: 'No, la NASpI è per i lavoratori del settore privato con contratto subordinato. I dipendenti pubblici a tempo indeterminato non ne hanno diritto.' },
+                { q: 'Mi sono dimesso e poi mi hanno licenziato: ho diritto alla NASpI?', a: 'Dipende. Se ti eri dimesso da un contratto a tempo indeterminato nei 12 mesi prima del licenziamento, servono almeno 13 settimane di contributi maturate dopo quelle dimissioni. La regola non si applica, per esempio, alle dimissioni per giusta causa o nel periodo protetto di maternità e paternità (L. 207/2024, Circolare INPS 98/2025).' }
             ],
             relatedLessons: ['naspi-stato-controllo', 'naspi-com-variazioni', 'did-procedura-online'],
             sources: [
@@ -342,7 +343,7 @@ export const modulo_10_lavoro_disoccupazione: Module = {
                 {
                     sourceId: 'inpsHome',
                     label: 'Cerca il tuo CPI',
-                    url: 'https://www.anpal.gov.it/centri-per-l-impiego',
+                    url: 'https://siisl.lavoro.gov.it/',
                     useWhen: 'Per trovare l\'indirizzo e i contatti del centro più vicino',
                     beforeOpening: ['Controlla gli orari di apertura']
                 }
@@ -401,7 +402,7 @@ export const modulo_10_lavoro_disoccupazione: Module = {
             estimatedCosts: 'Gratuito',
             timeToComplete: '10 minuti',
             steps: [
-                'Accedi al portale MyANPAL o al portale regionale del lavoro',
+                'Accedi al portale SIISL (siisl.lavoro.gov.it) o al portale regionale del lavoro',
                 'Seleziona il servizio "Dichiarazione di Immediata Disponibilità"',
                 'Inserisci le informazioni sulla tua ultima esperienza lavorativa',
                 'Conferma la disponibilità a partecipare a misure di politica attiva del lavoro',
@@ -411,8 +412,8 @@ export const modulo_10_lavoro_disoccupazione: Module = {
             officialLinksV2: [
                 {
                     sourceId: 'inpsHome',
-                    label: 'Portale MyANPAL',
-                    url: 'https://myanpal.anpal.gov.it/',
+                    label: 'Portale SIISL',
+                    url: 'https://siisl.lavoro.gov.it/',
                     useWhen: 'Per rilasciare la DID a livello nazionale',
                     beforeOpening: ['Usa SPID per entrare']
                 }
@@ -427,7 +428,7 @@ export const modulo_10_lavoro_disoccupazione: Module = {
             ],
             ifYouHaveProblems: [
                 'Se sei straniero e hai dubbi sul permesso di soggiorno, contatta un ufficio immigrazione o un patronato',
-                'In caso di errori tecnici su MyANPAL, contatta l\'assistenza tecnica del portale'
+                'In caso di errori tecnici su SIISL, contatta l\'assistenza tecnica del portale'
             ],
             checklist: [
                 'Ho rilasciato la DID online o tramite domanda NASpI',
@@ -436,9 +437,9 @@ export const modulo_10_lavoro_disoccupazione: Module = {
             ],
             sources: [
                 {
-                    title: 'Manuale utente MyANPAL',
-                    organization: 'ANPAL',
-                    url: 'https://www.anpal.gov.it/',
+                    title: 'Guida al portale SIISL',
+                    organization: 'Ministero del Lavoro',
+                    url: 'https://siisl.lavoro.gov.it/',
                     type: 'official',
                     usedFor: 'Istruzioni operative',
                     lastCheckedAt: '2026-05-14'
@@ -528,13 +529,13 @@ export const modulo_10_lavoro_disoccupazione: Module = {
             lastReviewedAt: '2026-05-16',
             mainEntity: 'INPS',
             steps: [
-                'Scegli se lasciare il TFR in azienda o destinarlo a un fondo pensione entro 6 mesi dall\'assunzione',
+                'Se il contratto è stipulato dal 1° luglio 2026, scegli entro 60 giorni dall’assunzione se lasciare il TFR in azienda o destinarlo a un fondo pensione: senza scelta scatta l’adesione automatica',
                 'Verifica ogni anno l\'accantonamento nella busta paga di dicembre o nella Certificazione Unica',
                 'In caso di necessità (spese sanitarie documentate, acquisto prima casa) e dopo almeno 8 anni presso lo stesso datore, puoi chiedere un anticipo fino al 70% del maturato',
                 'Ricevi la liquidazione dell\'intera somma residua al termine del rapporto di lavoro secondo i tempi del CCNL'
             ],
             commonErrors: [
-                'Lasciar scadere i 6 mesi dall’assunzione senza compilare il modulo TFR2 (silenzio-assenso al fondo previsto dal contratto)',
+                'Lasciar scadere i 60 giorni dall’assunzione (contratti dal 1° luglio 2026) senza comunicare la scelta: il TFR va al fondo previsto dal contratto',
                 'Chiedere un anticipo del TFR senza aver maturato 8 anni di anzianità o senza giustificativo previsto dall’art. 2120 c.c.'
             ],
             checklist: ['Scelta modulo TFR2 salvata', 'Quota accantonata controllata in busta paga'],

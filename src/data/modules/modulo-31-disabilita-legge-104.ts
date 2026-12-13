@@ -3,7 +3,7 @@ import { published, src, ol } from './civicPublished';
 
 export const modulo_31_disabilita_legge_104: Module = {
     id: 'modulo-31-disabilita-legge-104',
-    lastUpdated: '2026-08-27',
+    lastUpdated: '2026-12-13',
     title: 'Disabilità e legge 104',
     description: 'Domanda di invalidità civile INPS, orientamento alla legge 104, Carta europea della disabilità e deleghe per caregiver. Sempre sulle schede INPS, senza inventare percentuali o importi.',
     category: 'disabilita',
@@ -21,27 +21,32 @@ export const modulo_31_disabilita_legge_104: Module = {
             level: 'base',
             estimatedMinutes: 16,
             mainEntity: 'INPS',
-            summary: 'Prima il medico invia il certificato introduttivo. Poi la domanda telematica INPS (o patronato/associazioni). Segue l’accertamento sanitario. Non è una procedura d’emergenza.',
+            summary: 'Fino al 31 dicembre 2026, nelle province fuori dalla sperimentazione, il certificato introduttivo va abbinato alla domanda telematica INPS. Dal 1° gennaio 2027 basta il nuovo certificato inviato dal medico. Segue l’accertamento sanitario. Non è una procedura d’emergenza.',
             steps: [
                 'Il medico abilitato compila e invia all’INPS il certificato medico introduttivo.',
-                'Con SPID/CIE/CNS, oppure tramite patronato o associazioni abilitate, presenta la domanda di invalidità civile sulla scheda INPS.',
+                'Se vivi in una provincia fuori dalla sperimentazione e il certificato è stato redatto con le vecchie regole, presenta la domanda amministrativa entro il 31 dicembre 2026, anche tramite patronato o associazioni abilitate. Dopo quella data il certificato non è più utilizzabile.',
+                'Dal 1° gennaio 2027 il nuovo certificato medico introduttivo trasmesso online avvia da solo il procedimento di valutazione di base: non serve più la domanda separata.',
                 'Conserva protocollo e date di visita o di accertamento sugli atti, secondo quanto comunica l’Istituto.',
                 'All’esito leggi il verbale: da esso dipendono prestazioni e tutele. I ricorsi hanno termini indicati nel provvedimento e sulla scheda.',
                 'Se c’è pericolo di vita in corso chiama 112: questa domanda non sostituisce l’emergenza sanitaria.',
             ],
             commonErrors: ['Inviare la domanda senza certificato introduttivo', 'Confondere invalidità civile, handicap (104) e disabilità lavorativa INAIL'],
             dontDo: ['Non pagare intermediari non autorizzati che promettono «verbali garantiti»'],
-            checklist: ['Certificato introduttivo inviato dal medico', 'Domanda INPS protocollata', 'Documentazione clinica allegata se richiesta'],
+            checklist: ['Certificato introduttivo inviato dal medico', 'Domanda INPS protocollata entro il 31 dicembre 2026 (vecchio certificato)', 'Documentazione clinica allegata se richiesta'],
             faqs: [
                 { q: 'Invalidità e legge 104 sono la stessa cosa?', a: 'No. L’invalidità civile riguarda le prestazioni economiche e indennità collegate al verbale. La 104 (handicap) è un accertamento distinto, spesso chiesto insieme. Segui le voci del servizio INPS.' },
                 { q: 'Quanto tempo ci vuole?', a: 'I tempi dipendono dalla commissione e dal territorio. Controlla lo stato della domanda sui servizi INPS; Busssola non fissa giorni non scritti sulla scheda.' },
+                { q: 'Ho un certificato vecchio: entro quando devo presentare la domanda?', a: 'Nelle province fuori dalla sperimentazione, i certificati redatti con le modalità vigenti fino al 31 dicembre 2026 vanno abbinati alla domanda amministrativa entro il 31 dicembre 2026, anche se i 90 giorni scadono dopo. Altrimenti il certificato non è più utilizzabile (Messaggio INPS n. 4115 del 9 dicembre 2026).' },
+                { q: 'Cosa cambia dal 1° gennaio 2027?', a: 'Il nuovo procedimento di valutazione di base parte in tutta Italia con il nuovo certificato medico introduttivo trasmesso online all’INPS. Non serve più una domanda amministrativa separata.' },
             ],
             officialLinksV2: [
                 ol('invaliditaInps', 'Scheda invalidità civile INPS', []),
+                ol('inpsMsg4115', 'Messaggio INPS n. 4115/2026 (PDF)', []),
                 ol('inpsElencoPatronati', 'Patronati per la domanda', []),
             ],
             sources: [
                 src('Invalidità civile', 'INPS', 'https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.invalidita-civile.html'),
+                src('Messaggio INPS n. 4115 del 9 dicembre 2026 — Riforma della disabilità', 'INPS', 'https://www.inps.it/it/it/inps-comunica/atti/circolari-messaggi-e-normativa/dettaglio.circolari-e-messaggi.2026.12.messaggio-numero-4115-del-09-12-2026_16436.html'),
             ],
         }),
         published({

@@ -484,7 +484,7 @@ export const MODULES_MAP: ModuleMetadata[] = [
     "difficulty": "intermedia",
     "icon": "HeartHandshake",
     "category": "disabilita",
-    "lastUpdated": "2026-08-27",
+    "lastUpdated": "2026-12-13",
     "featuredType": "none",
     "mainEntity": "INPS"
   },

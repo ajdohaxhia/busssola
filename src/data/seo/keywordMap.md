@@ -76,7 +76,7 @@ Questo documento mappa le principali query degli utenti agli indirizzi e agli in
 | `/bonus-2027` | Guida completa agevolazioni | bonus 2027, guida bonus 2027, assegno unico 2027 importi, carta dedicata a te | Article, FAQPage |
 | `/isee-2027` | Guida rinnovo DSU | isee 2027, documenti isee 2027, dsu precompilata inps, esclusione btp 50000 euro | Article, FAQPage |
 | `/pensioni-2027` | Canali di uscita previdenziale | pensioni 2027, requisiti pensione vecchiaia 67 anni, quota 103, opzione donna | Article, FAQPage |
-| `/guide/f24-acconti` | Compilazione tributi F24 | modello f24 acconti, codice tributo 4034 1791, rateizzazione secondo acconto | HowTo, FAQPage |
+| `/guide/f24-acconti` | Compilazione tributi F24 | modello f24 acconti, codice tributo 4034 1791, ravvedimento operoso acconto | HowTo, FAQPage |
 
 ---
 

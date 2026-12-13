@@ -448,9 +448,9 @@ export const modulo_23_bonus_isee: Module = {
             mainEntity: 'INPS',
             synthesis: 'L\'ADI è per nuclei con fragilità (minori, disabili, over 60); lo SFL è per singoli occupabili tra 18 e 59 anni.',
             steps: [
-                'Verifica il tuo ISEE (soglia ADI 9.360€)',
+                'Verifica il tuo ISEE (soglia ADI 10.140€)',
                 'Controlla se nel nucleo ci sono minori, disabili o persone con oltre 60 anni (diritto ADI)',
-                'Se sei occupabile senza fragilità in famiglia, valuta lo SFL (350€ al mese per max 12 mesi)',
+                'Se sei occupabile senza fragilità in famiglia, valuta lo SFL (500€ al mese, ISEE fino a 10.140€, per max 12 mesi)',
                 'Presenta domanda online sul sito INPS',
                 'Iscriviti al portale SIISL e sottoscrivi il PAD (Patto Attivazione Digitale)'
             ],

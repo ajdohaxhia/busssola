@@ -869,6 +869,7 @@ out/novita/inps-notifiche-digitali-send-indebiti-e-ricongiunzione-casse-private-
 out/novita/inps-nuove-sanzioni-omissione-contributiva-120-giorni-2026/index.html
 out/novita/inps-perequazione-pensioni-conferma-gennaio-2027/index.html
 out/novita/inps-somma-non-imponibile-naspi-cig-rinuncia-pagamento-dicembre-2026/index.html
+out/novita/invalidita-civile-certificato-domanda-31-dicembre-2026-nuova-procedura-2027/index.html
 out/novita/iscrizioni-scuola-2026-2027/index.html
 out/novita/iscrizioni-scuola-anno-scolastico-piattaforma-unica-mim-guida-2026-2027/index.html
 out/novita/isee-dsu-2026/index.html
@@ -903,6 +904,7 @@ out/novita/prestazione-universale-anziani-non-autosufficienti-fondo-sanitario-20
 out/novita/prestazione-universale-card-anziani-decreto-inps-salute-2026-2027/index.html
 out/novita/rateizzazione-cartelle-2026/index.html
 out/novita/rete-antiviolenza-1522-tutela-economica-sportelli-rosa-protocollo-abi-2026/index.html
+out/novita/rettifica-secondo-acconto-2026-nessun-rinvio-gennaio-ravvedimento/index.html
 out/novita/riforma-riscossione-rate-cartelle-esattoriali-ader-novita-2026-2027/index.html
 out/novita/rimborsi-irpef-modello-redditi-2026-tempi-accredito-controlli-agenzia-entrate/index.html
 out/novita/rinnovo-isee-2027-dsu-precompilata-documenti-giacenze-medie/index.html

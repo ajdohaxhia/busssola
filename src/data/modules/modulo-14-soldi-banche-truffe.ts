@@ -86,15 +86,15 @@ export const modulo_14_soldi_banche_truffe: Module = {
             summary: 'Procedura formale per contestare pagamenti fraudolenti e richiedere il rimborso alla banca.',
             status: 'published',
             qualityGatePassed: true,
-            lastReviewedAt: '2026-05-14',
+            lastReviewedAt: '2026-12-13',
             mainEntity: 'Arbitro Bancario Finanziario',
-            synthesis: 'Dopo il blocco, hai diritto al rimborso delle somme rubate, al netto di un\'eventuale franchigia di 50€.',
-            whenToDo: 'Entro 60 giorni (o secondo i termini contrattuali) dalla ricezione dell\'estratto conto con l\'operazione sospetta.',
+            synthesis: 'La banca deve rimborsarti le operazioni che non hai autorizzato. Può trattenere al massimo 50€ in alcuni casi di carta smarrita o rubata, e nulla se non potevi accorgertene prima; non rimborsa in caso di dolo o colpa grave (D.Lgs. 11/2010).',
+            whenToDo: 'Subito, appena scopri l’addebito. Il termine di legge per disconoscere un’operazione è di 13 mesi dalla data dell’addebito; la banca rimborsa entro il primo giorno lavorativo successivo al disconoscimento, salvo dolo o colpa grave.',
             scenario: 'Hai bloccato la carta per clonazione e ora devi formalizzare la richiesta per riavere indietro i 200€ che ti hanno sottratto.',
             prerequisites: ['Aver già bloccato la carta', 'Aver sporto denuncia'],
             whatToPrepare: ['Copia della denuncia alle autorità', 'Codice di blocco della carta', 'Modulo di disconoscimento (fornito dalla banca)', 'Estratto conto con l\'operazione evidenziata'],
             estimatedCosts: 'Gratuito',
-            timeToComplete: '30 minuti per la pratica, fino a 30 giorni per il rimborso',
+            timeToComplete: '30 minuti per la pratica; la banca deve rimborsare entro il giorno lavorativo successivo, salvo sospetto di frode',
             steps: [
                 'Recati presso una caserma (Carabinieri o Polizia) per sporgere denuncia',
                 'Scarica il modulo di disconoscimento dal sito della tua banca o richiedilo in filiale',
@@ -108,7 +108,7 @@ export const modulo_14_soldi_banche_truffe: Module = {
             ],
             dontDo: [
                 'Non inviare la richiesta tramite semplice email ordinaria',
-                'Non aspettare mesi: i termini per la contestazione scadono'
+                'Non aspettare: contesta subito, e comunque entro 13 mesi dall\'addebito'
             ],
             commonErrors: [
                 'Non allegare la denuncia (obbligatoria per il rimborso)',

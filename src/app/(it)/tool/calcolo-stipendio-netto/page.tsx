@@ -8,7 +8,7 @@ import { StipendioNettoClient } from './StipendioNettoClient'
 
 export const metadata = buildSeoMetadata({
     title: 'Calcolo stipendio netto da RAL: simulatore IRPEF',
-    description: 'Calcola gratis lo stipendio netto mensile e annuo dalla tua RAL. Simulatore trasparente con le aliquote IRPEF a 3 scaglioni, contributi IVS 9,19% e detrazioni TUIR.',
+    description: 'Calcola gratis lo stipendio netto mensile e annuo dalla tua RAL. Simulatore con aliquote IRPEF 2026 (23%, 33%, 43%), contributi IVS 9,19%, detrazioni TUIR e taglio del cuneo fiscale.',
     path: '/tool/calcolo-stipendio-netto/',
     keywords: [
         'calcolo stipendio netto',
@@ -17,7 +17,8 @@ export const metadata = buildSeoMetadata({
         'calcolo stipendio netto mensile',
         'stipendio netto 30000 euro',
         'calcolo tredicesima stipendio netto',
-        'aliquote irpef 3 scaglioni',
+        'aliquote irpef 2026',
+        'taglio cuneo fiscale 2026',
         'simulatore busta paga dipendente',
     ],
 })
@@ -55,7 +56,7 @@ export default function CalcoloStipendioNettoPage() {
                 badge="Simulatore Busta Paga"
                 icon={Calculator}
                 title="Calcolo Stipendio Netto da RAL"
-                description="Simula in tempo reale lo stipendio netto mensile (su 13 o 14 mensilità) e il reddito annuo netto partendo dalla tua RAL. Calcolo basato sul sistema fiscale italiano con aliquote IRPEF a 3 scaglioni (23%, 35%, 43%), contributi IVS e detrazioni da lavoro dipendente."
+                description="Simula in tempo reale lo stipendio netto mensile (su 12, 13 o 14 mensilità) e il reddito annuo netto partendo dalla tua RAL. Calcolo con aliquote IRPEF 2026 (23%, 33%, 43%), contributi IVS, detrazioni da lavoro dipendente e taglio del cuneo fiscale."
             />
 
             <StipendioNettoClient />

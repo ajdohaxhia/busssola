@@ -31,10 +31,10 @@ export const modulo_09_documenti_identita: Module = {
                 'Tessera sanitaria (per il codice fiscale)',
                 'Smartphone con fotocamera'
             ],
-            estimatedCosts: 'Gratis (il riconoscimento di persona o video può essere a pagamento)',
+            estimatedCosts: 'Dipende dal gestore: alcuni sono gratuiti, altri chiedono un canone annuale dal secondo anno o un costo per il riconoscimento',
             timeToComplete: '15-20 minuti per la registrazione, attivazione variabile',
             steps: [
-                'Scegli un Identity Provider (es. Poste Italiane, Aruba, Sielte)',
+                'Confronta i gestori su spid.gov.it e controlla costo di attivazione e canone annuale prima di scegliere',
                 'Inserisci i tuoi dati anagrafici sul sito del provider',
                 'Crea le tue credenziali (username e password)',
                 'Scegli la modalità di riconoscimento (CIE, firma digitale, di persona o video)',
@@ -75,7 +75,7 @@ export const modulo_09_documenti_identita: Module = {
                 'Ho verificato l\'accesso su un sito (es. INPS)'
             ],
             faqs: [
-                { q: 'Quanto costa fare lo SPID?', a: 'Lo SPID è generalmente gratuito per i cittadini. Alcuni provider potrebbero chiedere un pagamento per il riconoscimento via webcam o di persona.' },
+                { q: 'Quanto costa fare lo SPID?', a: 'L’attivazione può essere gratuita con CIE, CNS o firma digitale, ma molti gestori hanno introdotto un canone annuale dal secondo anno: PosteID 6€, Aruba 4,90€ più IVA, InfoCert 5,98€. Altri gestori, come LepidaID e SielteID, restano gratuiti. Controlla il costo prima di scegliere il gestore.' },
                 { q: 'Serve lo SPID per vedere la pensione?', a: 'Sì, lo SPID è uno dei metodi principali (insieme a CIE e CNS) per accedere al portale INPS e consultare la propria situazione previdenziale.' },
                 { q: 'Posso avere due account SPID?', a: 'Sì, puoi avere più identità SPID fornite da provider diversi, ma sono tutte collegate alla tua persona fisica tramite il codice fiscale.' }
             ],
@@ -241,11 +241,12 @@ export const modulo_09_documenti_identita: Module = {
             estimatedCosts: 'Gratis',
             timeToComplete: '5 minuti (online) o tempo di attesa allo sportello',
             steps: [
-                'Se hai fornito email/cellulare in fase di richiesta, usa la funzione "Recupero PUK" sul sito CIE',
-                'Inserisci il numero della carta e i tuoi dati',
-                'Riceverai il PUK via email o SMS',
-                'Se non hai fornito contatti, devi recarti fisicamente all\'ufficio anagrafe del Comune',
-                'Una volta ottenuto il PUK, puoi generare un nuovo PIN tramite l\'app CieID'
+                'Scarica o aggiorna l’app CieID su uno smartphone con lettore NFC',
+                'Apri la voce "Recupero PUK" dal menu dell’app e avvicina la CIE al telefono',
+                'Inserisci il numero di serie della carta e i contatti forniti al Comune',
+                'Attendi 48 ore, poi apri la notifica ricevuta via SMS o email e inserisci l’OTP',
+                'Avvicina di nuovo la CIE per visualizzare il PUK e genera un nuovo PIN dall’app',
+                'Se non hai fornito contatti, richiedi la ristampa del PUK a un Comune'
             ],
             officialLinksV2: [
                 {
@@ -358,19 +359,19 @@ export const modulo_09_documenti_identita: Module = {
             level: 'base',
             estimatedMinutes: 5,
             mainEntity: 'Dipartimento per la trasformazione digitale / PagoPA S.p.A.',
-            summary: 'Come attivare e mostrare patente di guida e tessera sanitaria con valore legale direttamente dall’App IO.',
+            summary: 'Come attivare e mostrare patente di guida e tessera sanitaria con valore legale dall’App IO. Per aggiungere i documenti servono la CIE e uno smartphone con NFC, anche se accedi con SPID.',
             status: 'published',
             qualityGatePassed: true,
             lastReviewedAt: '2026-08-27',
-            prerequisites: ['SPID o CIE attiva', 'Smartphone con App IO aggiornata'],
+            prerequisites: ['CIE attiva', 'Smartphone con lettore NFC e App IO aggiornata'],
             whatToPrepare: [
-                'Credenziali SPID o PIN CIE',
-                'Smartphone connesso a internet'
+                'CIE e PIN (anche se entri con SPID)',
+                'Smartphone con NFC connesso a internet'
             ],
             estimatedCosts: 'Gratuito',
             timeToComplete: '3-5 minuti',
             steps: [
-                'Apri l’App IO sul tuo smartphone ed esegui l’accesso con SPID o CIE',
+                'Apri l’App IO sul tuo smartphone ed esegui l’accesso con SPID o CIE. Per aggiungere i documenti serve comunque la CIE con il PIN su un telefono NFC',
                 'Tocca la voce "Portafoglio" nel menu in basso e seleziona "Aggiungi al Portafoglio"',
                 'Scegli "Documenti su IO" e seleziona la patente di guida o la tessera sanitaria',
                 'Attendi la sincronizzazione crittografata con le banche dati della PA',

@@ -1,5 +1,66 @@
 # Changelog
 
+## [Seconda verifica delle correzioni] - 2026-12-13
+### Fixed
+- Permesso di soggiorno: rinnovo almeno 90 giorni prima della scadenza, non 60 (art. 5 c. 4 D.Lgs. 286/1998, D.Lgs. 83/2026).
+- Ricongiungimento familiare: servono 2 anni di soggiorno legale di chi fa domanda, con eccezioni (art. 28 c. 1-bis).
+- Riscaldamento: limite di legge 20°C + 2°C, non 19°C (D.P.R. 74/2013, art. 3).
+- NASpI dopo dimissioni: i contributi non devono essere per forza con lo stesso datore; aggiunte le eccezioni.
+- Rateizzazione AdER documentata: modelli RDF e RDG anche fino a 120.000 euro.
+- Carta «Dedicata a te» 2026: solo alimentari anche in notizia, scadenza e kit.
+- Passaporto, SPID, PUK della CIE, TFR e disconoscimento bancario: rimossi i residui delle vecchie regole.
+
+## [Correzioni dei dati — Priorità 5: link] - 2026-12-13
+### Fixed
+- **Link IRPEF**: `/portale/come-si-paga-l-irpef6` sostituito con la pagina aggiornata `/portale/come-si-paga-l-irpef` in notizie, fonti ufficiali e `sourceOfTruth`.
+- **Titoli**: la fonte del secondo acconto non parla più di «rateizzazione», perché l’acconto di novembre si paga in unica soluzione.
+- **Denunce online**: `denunceviaweb.poliziadistato.it` sostituito da `denunceonline.poliziadistato.it`.
+- **Passaporto**: agenda su `passaportonline.poliziadistato.it` senza www.
+- **Guide su minori ed emergenze**: aggiornati i link morti di Commissariato di P.S., Garante privacy, Save the Children, MIM e AGCOM.
+- **Controllo link**: nuovo comando `npm run check:links` e script `scripts/check_external_links.py`.
+
+### Known issues
+- Restano 96 link con errore 404 e 11 irraggiungibili, elencati nel registro di lavoro escluso dal repository.
+
+## [Correzioni dei dati — Priorità 4: lezioni e trucchi] - 2026-12-13
+### Fixed
+- **TFR**: la scelta tra azienda e fondo pensione passa da 6 mesi a 60 giorni dall’assunzione per i contratti stipulati dal 1° luglio 2026.
+- **Centri per l’impiego**: MyANPAL sostituito da SIISL (`siisl.lavoro.gov.it`) in modulo 10 e modulo 22.
+- **NASpI**: aggiunto il requisito delle 13 settimane dopo dimissioni seguite da licenziamento (L. 207/2024, Circolare INPS 98/2025).
+- **ADI e SFL**: soglia ADI da 9.360€ a 10.140€; SFL da 350€ a 500€ al mese con ISEE fino a 10.140€.
+- **SPID**: chiarito che molti gestori hanno un canone dal secondo anno (PosteID 6€, Aruba 4,90€ + IVA); restano gratuiti LepidaID e SielteID.
+- **PUK CIE**: recupero solo con app CieID e smartphone NFC, notifica dopo 48 ore, ristampa in Comune senza contatti.
+- **IT-Wallet**: per aggiungere i documenti servono CIE e NFC anche entrando con SPID.
+- **Passaporto**: contributo da 42,50€ a 42,70€ con pagoPA; agenda su `passaportonline.poliziadistato.it` senza www.
+- **Riscaldamento Zona D**: dal 1° novembre al 15 aprile, 12 ore al giorno (non più 8 novembre – 7 aprile, 11 ore), salvo ordinanza comunale; aggiornati modulo 13, trucco e notizia.
+- **Disconoscimento operazioni**: termine da 60 giorni a 13 mesi; rimborso entro il giorno lavorativo successivo.
+- **Concordato Preventivo Biennale**: chiarito che i forfettari non possono aderire.
+- **Fondi pensione**: deducibilità da 5.164,57€ a 5.300€ nello schema confronti.
+- **Immigrazione**: aggiunti il termine anticipato per il rinnovo del permesso e i 2 anni di rapporto stabile per coniuge e figli maggiorenni nel ricongiungimento.
+- **Numero 199 284 284**: rimosso da `AGENTS.md` e da `/scuole/genitori`, perché l’attività non è confermata; resta il Telefono Amico 02 2327 2327.
+
+## [Correzioni dei dati — Priorità 3: scadenze 2027] - 2026-12-13
+### Fixed
+- **Pensioni 2027**: 67 anni e 1 mese; anticipata 42 anni e 11 mesi per gli uomini, 41 e 11 per le donne; Quota 103 e Opzione Donna non prorogate; APE sociale solo fino al 31 dicembre 2026.
+- **Ristrutturazioni 2027**: detrazione al 36% prima casa e 30% altri immobili, tetto 96.000€. Il 50/36 è solo una proposta della manovra, non legge.
+- **Bonus 2027**: asilo nido 3.600€ senza requisito del fratello; Assegno unico 58,30€ (203,80€ per figli con disabilità); bonus bollette con ISEE 9.796€; Carta «Dedicata a te» solo alimentari.
+- **ISEE 2027**: nuove soglie per ISEE ordinario (91.500€), università (120.000€) e prestazioni per minori (+2.500€).
+- **Rateizzazione cartelle**: fino a 120.000€ a semplice richiesta 84 rate nel 2025-2026, 96 nel 2027-2028, 108 dal 2029; oltre 120.000€ serve la documentazione.
+- **Rottamazione**: corretta la scadenza della sesta rata dal 9 al 7 dicembre 2026.
+
+## [Correzioni dei dati — Priorità 2: stipendio e bonus] - 2026-12-13
+### Fixed
+- **Calcolatore stipendio**: nuova formula 2026 in `src/lib/calcolo-stipendio.ts` con aliquote 33%, detrazione, cuneo fiscale, somma esente e trattamento integrativo; 13 test automatici, compresi i 6 casi della tabella 3.1 dell’handoff.
+- **Tredicesima**: tassazione al 33%, non più al 35%.
+- **Bonus Natale**: concluso, rimosso da scadenze, template, trucchi, notizie e fonti.
+- **Passaporto e NASpI**: importi e durata aggiornati nelle procedure.
+
+## [Correzioni dei dati — Priorità 1: secondo acconto] - 2026-12-13
+### Fixed
+- **Secondo acconto 2026 non rinviabile a gennaio**: il rinvio al 16 gennaio e la rateizzazione in 5 rate hanno valso solo per il 2023 (D.L. 145/2023) e il 2024 (D.L. 155/2024). La scadenza era il 30 novembre 2026, in unica soluzione. Corretti notizie, scadenzario, FAQ di `/scadenze/`, guida `/guide/f24-acconti/`, scheda `/guide/`, lezione del modulo 25, trucco, `sourceOfTruth`, `officialSources` e keyword map.
+- **Sanzioni**: 25% ordinaria (12,5% entro 90 giorni), ravvedimento 0,0833% al giorno fino al 14 dicembre 2026, 1,25% dal 15 al 30 dicembre, 1,39% dal 31 dicembre al 28 febbraio 2027, interessi legali all'1,6% annuo. Sostituiscono il 30%, lo 0,1%, l'1,5%, l'1,67% e il 4% annuo.
+- Nuova notizia di rettifica con le scuse e le istruzioni per il ravvedimento.
+
 ## [Aggiornamento routine 12 Dicembre 2026 + solo film completo] - 2026-12-12
 ### Added
 - Novità: falsa PEC BancoPosta «bonifico in attesa di conferma» (CERT-AgID, 9 dicembre).

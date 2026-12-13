@@ -56,7 +56,7 @@ export const modulo_16_famiglia_minori: Module = {
                 'Se gli atti di bullismo includono minacce fisiche o diffusione di materiale intimo'
             ],
             whoCanHelp: ['Referente Cyberbullismo della scuola', 'Polizia Postale', 'Telefono Azzurro (1.96.96)', 'Centri antiviolenza'],
-            officialLinks: ['https://www.miur.gov.it/bullismo-e-cyberbullismo', 'https://www.azzurro.it/'],
+            officialLinks: ['https://www.mim.gov.it/', 'https://www.azzurro.it/'],
             checklist: [
                 'Vittima rassicurata',
                 'Prove salvate (screenshot)',
@@ -129,7 +129,7 @@ export const modulo_16_famiglia_minori: Module = {
                 'Se il minore manifesta ansia estrema o panico'
             ],
             whoCanHelp: ['Polizia Postale (SOS Sextortion)', 'Telefono Azzurro', 'Servizi di psicologia clinica'],
-            officialLinks: ['https://www.commissariatodips.it/notizie/articolo/sextortion-e-minori-come-difendersi/index.html'],
+            officialLinks: ['https://www.commissariatodips.it/'],
             checklist: [
                 'Minore messo in sicurezza emotiva',
                 'Dialogo aperto senza colpevolizzazione',
@@ -286,7 +286,7 @@ export const modulo_16_famiglia_minori: Module = {
                 {
                     title: 'Vademecum Parental Control',
                     organization: 'Autorità per le Garanzie nelle Comunicazioni (AGCOM)',
-                    url: 'https://www.agcom.it/sistemi-di-parental-control',
+                    url: 'https://www.agcom.it/parental-control',
                     type: 'official',
                     usedFor: 'Linee guida tecniche e normative',
                     lastCheckedAt: '2026-05-14'

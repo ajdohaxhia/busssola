@@ -834,13 +834,13 @@ export const modulo_13_casa_residenza: Module = {
             status: 'published',
             qualityGatePassed: true,
             lastReviewedAt: '2026-11-08',
-            synthesis: 'Il D.P.R. 74/2013 disciplina le date e le ore massime di accensione del riscaldamento in base alle 6 zone climatiche italiane. In Zona D l’accensione è consentita dall’8 novembre al 7 aprile per massimo 11 ore al giorno a 19°C (+2°C di tolleranza).',
+            synthesis: 'Il D.P.R. 74/2013 disciplina le date e le ore massime di accensione del riscaldamento in base alle 6 zone climatiche italiane. In Zona D l’accensione ordinaria è consentita dal 1° novembre al 15 aprile per massimo 12 ore al giorno, tra le 5 e le 23, a 20°C (+2°C di tolleranza). I Comuni possono fissare date e orari diversi con un’ordinanza.',
             whenToDo: 'All’inizio della stagione autunno/inverno e prima di accendere l’impianto autonomo o centralizzato.',
             scenario: 'Arriva l’autunno e vuoi sapere quando possono accendersi i termosifoni nel tuo Comune e quali verifiche fare sulla caldaia.',
             steps: [
                 'Individua la zona climatica del tuo Comune (da Zona A per le isole calde a Zona F per le aree alpine)',
                 'Verifica le date di accensione e il numero massimo di ore giornaliere stabilite dalla legge o da ordinanze del Sindaco',
-                'Imposta il termostato di casa a 19°C (+2°C di margine di tolleranza) per non incorrere in sanzioni e contenere le bollette',
+                'Non superare 20°C (+2°C di tolleranza), il limite di legge: tenere 19°C aiuta anche a ridurre la bolletta',
                 'Effettua la manutenzione ordinaria e il controllo fumi con un tecnico abilitato rilasciante il bollino verde',
                 'Controlla la pressione della caldaia e fai lo sfiato d’aria dai radiatori prima della prima accensione'
             ],
@@ -858,7 +858,7 @@ export const modulo_13_casa_residenza: Module = {
                 'Chiavetta per la valvola di sfiato dei termosifoni'
             ],
             commonErrors: [
-                'Confondere la data della propria zona climatica (es. Zona E dal 15 ottobre, Zona D dall’8 novembre)',
+                'Confondere la data della propria zona climatica (es. Zona E dal 15 ottobre, Zona D dal 1° novembre) o dimenticare l’ordinanza del proprio Comune',
                 'Dimenticare di registrare il rapporto di efficienza energetica al catasto regionale degli impianti termici'
             ],
             askHelpWhen: [

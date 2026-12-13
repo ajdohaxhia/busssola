@@ -11,7 +11,7 @@ const COMPARISONS = [
         category: 'Identità e Documenti',
         tag: 'Molto Richiesto',
         summary: 'Tabella comparativa dettagliata tra SPID (Identity Provider privati), Carta d’Identità Elettronica (CIE 3.0) e la nuova funzionalità IT-Wallet su App IO. Costi, livelli di sicurezza (LoA 1, 2, 3), requisiti hardware e supporto all’estero.',
-        verdict: 'Se hai la CIE e uno smartphone con NFC, attiva subito CieID con livello 2 e 3: è gratuita, statale e valida a vita. Tieni uno SPID gratuito di riserva se il tuo telefono non ha NFC.',
+        verdict: 'Se hai la CIE e uno smartphone con NFC, attiva subito CieID con livello 2 e 3: è statale, senza canone e dura 10 anni. Tieni uno SPID gratuito di riserva se il tuo telefono non ha NFC.',
         href: '/confronti/spid-cie-it-wallet',
     },
     {
@@ -37,7 +37,7 @@ const COMPARISONS = [
         title: 'Fondo Pensione vs ETF e Conto Deposito per il Lungo Termine',
         category: 'Previdenza e Risparmio',
         tag: 'Finanza Personale',
-        summary: 'Analisi dei pro e contro tra previdenza complementare (deducibilità IRPEF fino a 5.164,57€/anno, contributo datoriale, aliquota finale 9-15%) e investimenti liberi in ETF azionari/obbligazionari (massima flessibilità, tassazione 26%).',
+        summary: 'Analisi dei pro e contro tra previdenza complementare (deducibilità IRPEF fino a 5.300€/anno dal 2026, contributo datoriale, aliquota finale 9-15%) e investimenti liberi in ETF azionari/obbligazionari (massima flessibilità, tassazione 26%).',
         verdict: 'Sfrutta il fondo pensione negoziale per incassare il contributo del datore di lavoro e la deduzione IRPEF se hai un reddito medio-alto; abbina ETF per gli obiettivi di liquidità prima del pensionamento.',
         href: '/moduli/modulo-27-pensioni-previdenza',
     },

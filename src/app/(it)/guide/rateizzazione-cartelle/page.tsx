@@ -23,31 +23,31 @@ export const metadata = buildSeoMetadata({
         '84 rate cartelle senza documenti',
         'dlgs 110 2024 riscossione',
         'decadenza rateizzazione 8 rate',
-        'rateizzazione straordinaria 120 rate isee',
+        'rateizzazione documentata 120 rate',
     ],
 })
 
 const PLANS_COMPARISON = [
     {
-        type: 'Ordinaria su semplice richiesta',
-        threshold: 'Fino a 120.000 €',
-        duration: 'Fino a 84 rate (2025-2026) / 96 rate (2027-2028)',
-        requirements: 'Nessun documento economico richiesto (nessun ISEE o bilancio)',
-        channel: 'Servizio telematico «Rateizza adesso» in area riservata AdER o App Equiclick',
+        type: 'Ordinaria «a semplice richiesta»',
+        threshold: 'Fino a 120.000 € per richiesta',
+        duration: '84 rate (2025-2026); 96 rate (2027-2028); 108 dal 2029',
+        requirements: 'Basta dichiarare una temporanea difficoltà economica: nessun ISEE o bilancio da allegare',
+        channel: 'Servizio «Rateizza adesso» in area riservata AdER, App Equiclick o sportello; modello RS',
     },
     {
-        type: 'Ordinaria documentata',
-        threshold: 'Oltre 120.000 €',
-        duration: 'Fino a 72-84 rate mensili',
-        requirements: 'Attestazione ISEE del nucleo familiare (persone fisiche) o indice di liquidità (imprese)',
-        channel: 'Invio telematico modello RS via PEC all’indirizzo provinciale AdER o sportello',
+        type: 'Documentata fino a 120.000 €',
+        threshold: 'Fino a 120.000 € per richiesta',
+        duration: 'Da 85 a 120 rate (2025-2026); da 97 a 120 (2027-2028); da 109 a 120 dal 2029',
+        requirements: 'Serve documentare la difficoltà: ISEE per persone fisiche e ditte individuali semplificate, indici di liquidità o Alfa per gli altri',
+        channel: 'Modello RDF (persone fisiche e ditte individuali semplificate) o RDG (altri soggetti), via PEC, online o allo sportello',
     },
     {
-        type: 'Straordinaria (grave difficoltà)',
-        threshold: 'Qualsiasi importo con comprovata difficoltà',
-        duration: 'Fino a 120 rate mensili (10 anni)',
-        requirements: 'Rata ordinaria superiore al 20% del reddito ISEE o indice Alfa < 0,8',
-        channel: 'Modello dedicato con documentazione economica e perizia o certificazioni reddituali',
+        type: 'Documentata oltre 120.000 €',
+        threshold: 'Oltre 120.000 € per richiesta',
+        duration: 'Fino a 120 rate mensili',
+        requirements: 'Documentazione sempre obbligatoria: ISEE, indice di liquidità o Alfa per le imprese, indice Beta per i condomini',
+        channel: 'Modello RDF (persone fisiche e ditte individuali semplificate) o RDG (altri soggetti), invio telematico',
     },
     {
         type: 'Proroga del piano in corso',
@@ -61,7 +61,7 @@ const PLANS_COMPARISON = [
 const FAQS = [
     {
         question: 'Serve presentare l’ISEE per rateizzare una cartella esattoriale?',
-        answer: 'No, se il debito complessivo da rateizzare non supera i 120.000 euro. In base al D.Lgs. 110/2024 e alle disposizioni operative di Agenzia delle Entrate-Riscossione, per importi fino a 120.000 euro la rateizzazione fino a 84 rate mensili si ottiene su semplice richiesta online, senza dover allegare ISEE, buste paga o dichiarazioni dei redditi.',
+                        answer: 'No, se il debito complessivo da rateizzare non supera i 120.000 euro e chiedi fino a 84 rate nel 2025-2026 o fino a 96 rate nel 2027-2028. In base al D.Lgs. 110/2024 e alle disposizioni di Agenzia delle Entrate-Riscossione, per questi importi basta dichiarare una temporanea difficoltà economica, senza allegare ISEE, buste paga o dichiarazioni. Se chiedi più rate, la difficoltà va documentata.',
     },
     {
         question: 'Dopo quante rate non pagate si decade dalla rateizzazione AdER?',
@@ -155,7 +155,7 @@ export default function RateizzazioneCartelleGuidePage() {
                         Fino a 120.000€ bastano 5 minuti online senza allegare ISEE
                     </h2>
                     <p className="text-xs md:text-sm text-secondary max-w-xl">
-                        Con il servizio «Rateizza adesso» in area riservata AdER ottieni subito fino a 84 rate mensili (7 anni), senza buste paga né certificazioni. Il pagamento della prima rata attiva il piano e blocca le azioni esecutive.
+                        Con il servizio «Rateizza adesso» in area riservata AdER ottieni subito fino a 84 rate mensili nel 2025-2026 e fino a 96 dal 2027, senza buste paga né certificazioni. Il pagamento della prima rata attiva il piano e blocca le azioni esecutive.
                     </p>
                 </div>
                 <div className="flex gap-2">
@@ -249,7 +249,7 @@ export default function RateizzazioneCartelleGuidePage() {
                             Scegli Numero Rate
                         </strong>
                         <p className="text-secondary leading-relaxed">
-                            Scegli il piano fino a 84 rate mensili. Puoi optare per rata costante oppure per rata variabile crescente anno per anno.
+                            Scegli il piano: fino a 84 rate nel 2025-2026, fino a 96 nel 2027-2028, fino a 108 dal 2029. Puoi optare per rata costante oppure per rata variabile crescente anno per anno.
                         </p>
                     </div>
 
@@ -336,7 +336,7 @@ export default function RateizzazioneCartelleGuidePage() {
                         <CheckCircle2 className="w-4 h-4 text-emerald-500" />
                         <span>Autore e revisione editoriale: <strong>Adelajdo Haxhiaj</strong> (Redazione Busssola)</span>
                     </div>
-                    <span>Data di ultima revisione: <strong>22 novembre 2026</strong></span>
+                    <span>Data di ultima revisione: <strong>13 dicembre 2026</strong></span>
                 </div>
                 <p className="text-xs text-secondary leading-relaxed border-t border-border/40 pt-2">
                     <strong>Disclaimer di Busssola:</strong> Busssola è una guida civica indipendente e non sostituisce gli sportelli ufficiali della Pubblica Amministrazione o l&apos;assistenza legale professionale. Per situazioni di contenzioso o iscrizioni ipotecarie complesse, rivolgiti direttamente a uno sportello AdER o a un professionista abilitato.

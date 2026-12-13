@@ -332,7 +332,7 @@ export function HomePageView({ locale = 'it' }: { locale?: Locale }) {
                                 Number(resolvePathForLocale(b.href, 'en').isItalianFallback),
                         )
                         : [
-                            { title: 'Tredicesima Netta', text: 'Simula la gratifica natalizia da RAL o mensile con ratei, contributi IVS, IRPEF e Bonus Natale.', href: '/tool/calcolo-tredicesima/', icon: Gift, iconCls: 'bg-rose-500/10 text-rose-600 dark:text-rose-400', cardCls: 'border-primary/30' },
+                            { title: 'Tredicesima Netta', text: 'Simula la gratifica natalizia da RAL o mensile con ratei, contributi IVS e IRPEF 2026.', href: '/tool/calcolo-tredicesima/', icon: Gift, iconCls: 'bg-rose-500/10 text-rose-600 dark:text-rose-400', cardCls: 'border-primary/30' },
                             { title: 'Stipendio Netto', text: 'Da RAL a netto mensile e annuo con le 3 aliquote IRPEF, contributi IVS e detrazioni TUIR.', href: '/tool/calcolo-stipendio-netto', icon: Calculator, iconCls: 'bg-primary/10 text-primary', cardCls: '' },
                             { title: 'Trova-Bonus', text: 'Questionario guidato in 5 passi per scoprire i sostegni pubblici compatibili con il tuo nucleo e ISEE.', href: '/tool/trova-bonus', icon: Gift, iconCls: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400', cardCls: '' },
                             { title: 'Trova la Procedura', text: "Carta d'identità, passaporto, NASpI o dimissioni: primo passo, documenti e link ufficiale .gov.it.", href: '/tool/trova-procedura', icon: Search, iconCls: 'bg-blue-500/10 text-blue-600 dark:text-blue-400', cardCls: '' },

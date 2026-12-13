@@ -29,7 +29,7 @@
   5. Box autore, revisore editoriale e data di ultima revisione (`dateModified`).
   6. Box fonti con collegamenti a documentazione primaria (leggi, enti ufficiali, paper scientifici, repository open-source).
 - **Disclaimer obbligatori**:
-  - *Salute e psicologia*: "Contenuto puramente divulgativo e informativo. Non costituisce diagnosi medica né percorso psicoterapeutico. In caso di sofferenza psicologica acuta o emergenze, contatta il 112, il Telefono Amico (02 2327 2327) o il numero verde nazionale 199 284 284."
+  - *Salute e psicologia*: "Contenuto puramente divulgativo e informativo. Non costituisce diagnosi medica né percorso psicoterapeutico. In caso di sofferenza psicologica acuta o emergenze, contatta il 112 o il Telefono Amico (02 2327 2327)."
   - *Finanza personale*: "I contenuti di Busssola sono formulati a scopo educativo e informativo e non costituiscono in alcun modo consulenza finanziaria personalizzata ai sensi del TUF. Prima di compiere scelte d'investimento, valuta il tuo profilo di rischio o consulta un consulente autonomo iscritto all'albo OCF."
   - *Legale e burocratico*: "Busssola è una guida civica indipendente e non sostituisce gli sportelli ufficiali della Pubblica Amministrazione o l'assistenza legale professionale."
 

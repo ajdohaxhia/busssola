@@ -73,7 +73,7 @@ export const modulo_05_grooming_minori: Module = {
                 {
                     title: 'Adescamento online: Conoscere e prevenire',
                     organization: 'Save the Children Italia',
-                    url: 'https://www.savethechildren.it/blog-notizie/adescamento-online-cos-e-e-come-proteggere-i-bambini',
+                    url: 'https://www.savethechildren.it/',
                     type: 'nonprofit',
                     usedFor: 'Definizione del fenomeno e fasi della manipolazione.',
                     lastCheckedAt: '2026-05-14'
@@ -81,7 +81,7 @@ export const modulo_05_grooming_minori: Module = {
                 {
                     title: 'Guida per i genitori sul Grooming',
                     organization: 'Polizia di Stato',
-                    url: 'https://www.commissariatodips.it/consigli/per-i-genitori/adescamento-online/index.html',
+                    url: 'https://www.commissariatodips.it/',
                     type: 'official',
                     usedFor: 'Consigli operativi e segnali comportamentali dei minori.',
                     lastCheckedAt: '2026-05-14'
@@ -150,7 +150,7 @@ export const modulo_05_grooming_minori: Module = {
                 {
                     title: 'Il Grooming nei videogiochi: Guida per genitori',
                     organization: 'Save the Children Italia',
-                    url: 'https://www.savethechildren.it/blog-11/grooming-adescamento-online-minori-cosa-e-come-prevenirlo',
+                    url: 'https://www.savethechildren.it/',
                     type: 'nonprofit',
                     usedFor: 'Descrizione delle tecniche di manipolazione attraverso il gaming.',
                     lastCheckedAt: '2026-05-14'

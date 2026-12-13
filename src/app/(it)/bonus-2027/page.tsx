@@ -14,7 +14,7 @@ import { absoluteUrl } from '@/lib/seo-core'
 
 export const metadata = buildSeoMetadata({
     title: 'Bonus 2027: guida ISEE, Assegno Unico e domande',
-    description: 'Tutti i bonus e le agevolazioni confermati per il 2027 in Italia: Assegno Unico, Carta Dedicata a Te, Bonus Asilo Nido, detrazioni edilizie e bonus sociali in bolletta.',
+    description: 'Bonus e agevolazioni in vigore per il 2027 in Italia e proposte della manovra: Assegno Unico, Carta Dedicata a Te, Bonus Asilo Nido, detrazioni edilizie e bonus sociali in bolletta.',
     path: '/bonus-2027/',
     keywords: [
         'bonus 2027',
@@ -23,7 +23,7 @@ export const metadata = buildSeoMetadata({
         'assegno unico 2027 importi',
         'carta dedicata a te 2027',
         'bonus asilo nido 2027',
-        'bonus ristrutturazioni 2027 50 per cento',
+        'bonus ristrutturazioni 2027 36 per cento',
         'bonus sociali bollette 2027',
     ],
 })
@@ -32,26 +32,26 @@ const BONUS_CATALOG = [
     {
         name: 'Assegno Unico e Universale 2027',
         category: 'Famiglia e Figli',
-        iseeThreshold: 'Senza limite (importo massimo fino a 17.090€ ISEE)',
-        amount: 'Da ~57€ fino a oltre 200€ al mese per figlio (maggiorazioni per non autosufficienza e famiglie numerose)',
+        iseeThreshold: 'Importo massimo con ISEE fino a 17.468,51€; minimo senza ISEE o oltre 46.582,71€',
+        amount: 'Da 58,30€ a 203,80€ al mese per figlio minorenne, più maggiorazioni per non autosufficienza e famiglie numerose',
         channel: 'Automatico previa presentazione DSU ISEE entro febbraio 2027 (oppure domanda sul portale INPS)',
         summary: 'Il sostegno universale per ogni figlio a carico dal 7° mese di gravidanza fino ai 21 anni. L’importo viene rivalutato annualmente all’inflazione ISTAT.',
         detailsLink: '/moduli/modulo-23-bonus-isee',
     },
     {
         name: 'Carta "Dedicata a Te" 2027',
-        category: 'Spesa e Carburante',
-        iseeThreshold: 'Fino a 15.000€ ISEE (nuclei di almeno 3 persone, prioritari con figli piccoli)',
-        amount: '500€ una tantum erogati su carta prepagata PostePay',
+        category: 'Spesa Alimentare',
+        iseeThreshold: 'Fino a 15.000€ ISEE (nuclei di almeno 3 persone, con priorità ai nuclei con figli piccoli)',
+        amount: '500€ nel 2027, dopo i 500€ del 2026: 1.000€ totali sul biennio',
         channel: 'Assegnazione automatica da INPS e Comuni (nessuna domanda da compilare)',
-        summary: 'Carta elettronica prepagata per l’acquisto di beni alimentari di prima necessità, carburanti o abbonamenti al trasporto pubblico locale.',
+        summary: 'Carta prepagata per l’acquisto di beni alimentari di prima necessità, esclusi gli alcolici. Nel 2026 e nel 2027 non copre carburanti e trasporti.',
         detailsLink: '/novita/carta-dedicata-a-te-scadenza-primo-acquisto-dicembre-2026',
     },
     {
         name: 'Bonus Asilo Nido e Supporto Domiciliare',
         category: 'Infanzia ed Educazione',
         iseeThreshold: 'Fino a 40.000€ ISEE (rimborso scaglionato per fasce)',
-        amount: 'Fino a 3.000€/anno (elevato a 3.600€ per i secondi figli nati dal 2024 con fratellino under 10)',
+        amount: 'Fino a 3.600€/anno per i nati dal 1° gennaio 2024 con ISEE fino a 40.000€; 1.500€ oltre la soglia. Per i nati prima del 2024: 3.000€, 2.500€ o 1.500€ secondo l’ISEE.',
         channel: 'Domanda online sul portale INPS con allegate le ricevute di pagamento delle rette',
         summary: 'Rimborso per le rette di asili nido pubblici e privati autorizzati, erogato mensilmente dall’INPS su presentazione delle fatture quietanzate.',
         detailsLink: '/moduli/modulo-23-bonus-isee',
@@ -60,27 +60,27 @@ const BONUS_CATALOG = [
         name: 'Bonus Ristrutturazioni Edilizie 2027',
         category: 'Casa ed Energia',
         iseeThreshold: 'Nessun limite di reddito ISEE',
-        amount: 'Detrazione IRPEF al 50% su tetto massimo di 96.000€ per la prima casa (36% su 48.000€ per seconde case)',
+        amount: 'Detrazione IRPEF al 36% per l’abitazione principale e al 30% per gli altri immobili, su un tetto di 96.000€ in entrambi i casi (legge in vigore a dicembre 2026)',
         channel: 'Dichiarazione dei redditi (Modello 730 o Redditi PF) con bonifico parlante e comunicazione ENEA',
-        summary: 'Agevolazione fiscale per interventi di manutenzione straordinaria, restauro e riqualificazione edilizia ripartita in 10 quote annuali costanti.',
+        summary: 'Agevolazione fiscale per manutenzione straordinaria, restauro e riqualificazione edilizia, in 10 quote annuali. La manovra 2027 propone di mantenere il 50% per la prima casa e il 36% per le altre: è una proposta, non ancora legge.',
         detailsLink: '/moduli/modulo-13-casa-residenza',
     },
     {
         name: 'Bonus Sociali Luce, Gas e Acqua',
         category: 'Utenze Domestiche',
-        iseeThreshold: 'Fino a 9.530€ ISEE (elevato a 20.000€ con almeno 4 figli a carico)',
+        iseeThreshold: 'Fino a 9.796€ ISEE dal 1° gennaio 2026 (elevato a 20.000€ con almeno 4 figli a carico)',
         amount: 'Sconto diretto e continuativo applicato sulle bollette energetiche per 12 mesi',
         channel: 'Completamente automatico dopo l’attestazione della DSU ISEE',
         summary: 'Sconto automatico sulla spesa per l’energia elettrica, il gas naturale e il servizio idrico integrato, gestito tramite il sistema informativo SGAte.',
         detailsLink: '/moduli/modulo-23-bonus-isee',
     },
     {
-        name: 'Carta Cultura Giovani e Carta del Merito',
+        name: 'Carta Valore (dal 2027)',
         category: 'Giovani e Cultura',
-        iseeThreshold: 'Fino a 35.000€ ISEE per Carta Cultura; nessun limite ISEE con voto 100 alla maturità per Carta Merito',
-        amount: '500€ ciascuna (cumulabili fino a 1.000€ totali per chi possiede entrambi i requisiti)',
+        iseeThreshold: 'Nessun limite ISEE e nessun requisito di voto',
+        amount: 'Importo da definire ogni anno con decreto: la legge non fissa 500€',
         channel: 'Piattaforma telematica del Ministero della Cultura con credenziali SPID o CIE',
-        summary: 'Buoni digitali spendibili per libri, biglietti di concerti, cinema, teatri, corsi di musica e musei, riservati a residenti che compiono 18 anni.',
+        summary: 'Dal 2027 sostituisce la Carta Cultura Giovani e la Carta del Merito. Spetta a chi si diploma entro l’anno in cui compie 19 anni, senza ISEE e senza voto. I primi beneficiari sono i diplomati del 2026, che la usano nel 2027.',
         detailsLink: '/moduli/modulo-22-universita-giovani',
     },
 ]
@@ -88,7 +88,7 @@ const BONUS_CATALOG = [
 const FAQS = [
     {
         question: 'Devo rifare la domanda dell’Assegno Unico ogni anno?',
-        answer: 'No. Chi percepisce già l’Assegno Unico e non ha subito variazioni nel nucleo familiare non deve ripresentare la domanda all’INPS. Tuttavia, è assolutamente obbligatorio presentare la nuova DSU per ottenere l’ISEE 2027 entro l’ultimo giorno di febbraio 2027. Se non lo fai, da marzo 2027 l’assegno scenderà all’importo minimo (circa 57€ a figlio).',
+                        answer: 'No. Chi percepisce già l’Assegno Unico e non ha subito variazioni nel nucleo familiare non deve ripresentare la domanda all’INPS. Tuttavia, è obbligatorio presentare la nuova DSU per ottenere l’ISEE 2027 entro l’ultimo giorno di febbraio 2027. Se non lo fai, da marzo 2027 l’assegno scende all’importo minimo di 58,30€ a figlio.',
     },
     {
         question: 'Come posso sapere se sono nella lista della Carta Dedicata a Te?',
@@ -96,7 +96,7 @@ const FAQS = [
     },
     {
         question: 'Qual è la differenza per le detrazioni edilizie tra prima casa e seconda casa nel 2027?',
-        answer: 'Per le abitazioni principali (prima casa) la detrazione IRPEF sulle ristrutturazioni si attesta al 50% delle spese sostenute fino a un massimale di 96.000 euro per unità immobiliare. Per le unità immobiliari diverse dalla prima casa (seconde case o immobili locati), la detrazione scende all’aliquota base del 36% con massimale ridotto a 48.000 euro.',
+                        answer: 'Con la legge in vigore a dicembre 2026, per le spese del 2027 la detrazione è del 36% per l’abitazione principale e del 30% per gli altri immobili, su un massimale di 96.000 euro in entrambi i casi. La manovra 2027 propone di mantenere il 50% per la prima casa e il 36% per le altre, ma il testo non è ancora legge.',
     },
     {
         question: 'I titoli di Stato (BTP, Buoni Fruttiferi) vengono conteggiati nell’ISEE 2027?',
@@ -109,7 +109,7 @@ export default function Bonus2027Page() {
         '@context': 'https://schema.org',
         '@type': 'Article',
         headline: 'Guida Completa ai Bonus 2027: Requisiti ISEE, Importi e Domande',
-        description: 'Tutti i bonus e contributi per famiglie, lavoratori e casa in Italia confermati per il 2027 con soglie ISEE e canali ufficiali.',
+        description: 'Bonus e contributi per famiglie, lavoratori e casa in Italia per il 2027: regole in vigore, proposte della manovra, soglie ISEE e canali ufficiali.',
         url: absoluteUrl('/bonus-2027/'),
         author: {
             '@type': 'Person',
@@ -120,7 +120,7 @@ export default function Bonus2027Page() {
             name: 'Busssola',
         },
         datePublished: '2026-11-01',
-        dateModified: '2026-11-29',
+        dateModified: '2026-12-13',
     }
 
     const faqSchema = {

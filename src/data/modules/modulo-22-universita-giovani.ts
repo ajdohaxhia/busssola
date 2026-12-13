@@ -309,8 +309,8 @@ export const modulo_22_universita_giovani: Module = {
                 },
                 {
                     title: 'Orientamento al lavoro',
-                    organization: 'Anpal / Ministero del Lavoro',
-                    url: 'https://www.anpal.gov.it/',
+                    organization: 'Ministero del Lavoro',
+                    url: 'https://www.lavoro.gov.it/',
                     type: 'official',
                     usedFor: 'Consigli per la ricerca attiva di lavoro.',
                     lastCheckedAt: '2026-05-14'
@@ -550,14 +550,14 @@ export const modulo_22_universita_giovani: Module = {
             prerequisites: ['Età tra 15 e 29 anni (esteso a 34 in alcune regioni)', 'Essere disoccupati o non frequentare corsi di studio'],
             whenToDo: 'Subito dopo aver terminato gli studi se non si trova occupazione.',
             doNow: [
-                'Iscriviti online sul portale nazionale MyANPAL o sul sito regionale dedicato.',
+                'Iscriviti online sul portale SIISL (siisl.lavoro.gov.it) o sul sito regionale dedicato.',
                 'Recati al Centro per l\'Impiego per il "colloquio di profilazione".',
                 'Firma il "Patto di Servizio Personalizzato".',
                 'Scegli tra le misure disponibili: formazione, tirocinio, supporto all\'autoimprenditorialità.',
                 'Monitora le offerte di lavoro dedicate nel portale.'
             ],
             steps: [
-                'Iscriviti online sul portale nazionale MyANPAL o sul sito regionale dedicato.',
+                'Iscriviti online sul portale SIISL (siisl.lavoro.gov.it) o sul sito regionale dedicato.',
                 'Recati al Centro per l\'Impiego per il "colloquio di profilazione".',
                 'Firma il "Patto di Servizio Personalizzato".',
                 'Scegli tra le misure disponibili: formazione, tirocinio, supporto all\'autoimprenditorialità.',
@@ -573,34 +573,34 @@ export const modulo_22_universita_giovani: Module = {
             ],
             askHelpWhen: [
                 'Se dopo 4 mesi dall\'iscrizione non sei ancora stato contattato per il primo colloquio.',
-                'Se hai problemi con l\'accesso al portale MyANPAL.'
+                'Se hai problemi con l\'accesso al portale SIISL.'
             ],
             whoCanHelp: [
                 'Centro per l\'Impiego (CPI)',
                 'Agenzie per il lavoro accreditate',
                 'Informagiovani'
             ],
-            whereToDo: 'Online (MyANPAL) e Centro per l\'Impiego territoriale.',
+            whereToDo: 'Online (SIISL) e Centro per l\'Impiego territoriale.',
             timeToComplete: '15 minuti per l\'iscrizione online.',
             practicalDisclaimer: 'Il programma è finanziato dall\'Unione Europea e gestito dalle singole Regioni.',
             sources: [
                 {
                     title: 'Garanzia Giovani Italia',
-                    organization: 'ANPAL',
-                    url: 'https://www.anpal.gov.it/garanzia-giovani',
+                    organization: 'Ministero del Lavoro',
+                    url: 'https://www.lavoro.gov.it/',
                     type: 'official',
                     usedFor: 'Accesso al programma e regole.',
                     lastCheckedAt: '2026-05-16'
                 }
             ],
             checklist: [
-                'Iscrizione MyANPAL fatta',
+                'Iscrizione SIISL fatta',
                 'Colloquio CPI effettuato',
                 'Patto di servizio firmato',
                 'Profilazione ottenuta',
                 'Corso o tirocinio scelto'
             ],
-            relatedGlossaryTerms: ['NEET', 'DID (Dichiarazione di Immediata Disponibilità)', 'MyANPAL']
+            relatedGlossaryTerms: ['NEET', 'DID (Dichiarazione di Immediata Disponibilità)', 'SIISL']
         },
         {
             id: 'erasmus-documenti-base',

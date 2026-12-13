@@ -217,7 +217,7 @@ export const modulo_29_partita_iva_forfettario: Module = {
             level: 'intermedia',
             estimatedMinutes: 14,
             mainEntity: 'Agenzia delle Entrate',
-            summary: 'Patto biennale con il fisco per forfettari e partite IVA: reddito concordato detassato sulle eccedenze, stop visti di conformità, scadenza prorogata al 2 novembre 2026 e ravvedimento speciale.',
+            summary: 'Patto biennale con il fisco per le partite IVA soggette agli ISA. I forfettari non possono aderire: dal 2025 il Concordato non è più disponibile per loro. Reddito concordato detassato sulle eccedenze, stop visti di conformità e ravvedimento speciale.',
             steps: [
                 'Accedi al tuo Cassetto Fiscale sul sito dell’Agenzia delle Entrate o consulta il tuo consulente per visualizzare la proposta di reddito concordato formulata per gli anni 2026 e 2027.',
                 'Verifica di non avere debiti tributari o previdenziali superiori a 5.000 euro (salvo rateizzazioni in regola, che consentono comunque l’accesso).',
@@ -239,6 +239,7 @@ export const modulo_29_partita_iva_forfettario: Module = {
             ],
             faqs: [
                 { q: 'Cosa succede se guadagno di più rispetto alla cifra concordata?', a: 'Il maggior reddito conseguito rispetto a quello concordato con l’Agenzia delle Entrate non è soggetto a ulteriori imposte sui redditi.' },
+                { q: 'I forfettari possono aderire al Concordato Preventivo Biennale?', a: 'No. Il Concordato è riservato alle partite IVA soggette agli ISA. Per i contribuenti in regime forfettario non è più disponibile.' },
                 { q: 'Posso regolarizzare gli anni passati?', a: 'Sì: l’adesione al CPB permette di accedere al ravvedimento speciale con imposta sostitutiva agevolata per gli anni dal 2020 al 2023.' },
             ],
             officialLinksV2: [

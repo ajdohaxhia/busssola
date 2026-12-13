@@ -2,15 +2,15 @@ import { LifeHack } from '@/types';
 
 export const LIFE_HACKS: LifeHack[] = [
     {
-        title: "Bonus Natale 100€: come richiedere l'indennità al datore prima di dicembre",
+        title: "Bonus Natale 100€: la misura è finita, valeva solo per il 2024",
         slug: "richiesta-bonus-natale-autocertificazione",
         category: "soldi",
         target: ["lavoratori", "famiglie", "cittadini"],
         difficulty: "facile",
         time: "10 minuti",
-        benefit: "Ricevere fino a 100€ netti aggiuntivi con la tredicesima mensilità senza attendere il 730 dell'anno prossimo",
-        summary: "Guida rapida per dipendenti privati e pubblici: requisiti D.L. 167/2024 (aperto a conviventi e genitori soli), fac-simile autocertificazione e invio su NoiPA.",
-        whyUseful: "Il datore di lavoro non può erogare il bonus in automatico: senza la tua richiesta scritta firmata con i codici fiscali dei figli, l'indennità non viene caricata nel cedolino di dicembre.",
+        benefit: "Capire perché il bonus non spetta più e come controllare un 730 del 2024 che lo ha incluso",
+        summary: "Misura conclusa: il Bonus Natale da 100 euro è stato pagato solo nel 2024 e non è stato riproposto per il 2025 e il 2026. Il trucco resta come archivio della procedura D.L. 167/2024.",
+        whyUseful: "Serve a non perdere tempo: molti siti lo presentano ancora come disponibile, ma il datore di lavoro non può più erogarlo né recuperarlo nel 730.",
         steps: [
             "Verifica di avere reddito annuo stimato entro i 28.000€, almeno un figlio a carico e capienza IRPEF lorda.",
             "Recupera il codice fiscale del figlio (o figli) fiscalmente a carico e del coniuge o convivente.",
@@ -26,6 +26,7 @@ export const LIFE_HACKS: LifeHack[] = [
             "Richiederlo se l'imposta lorda è azzerata dalle detrazioni (mancanza di capienza fiscale)"
         ],
         limitations: [
+            "Misura conclusa: valeva solo per il periodo d'imposta 2024 e non è stata riproposta per il 2025 né per il 2026",
             "Non spetta ai titolari di partita IVA o ai pensionati (riservato al lavoro dipendente)",
             "L'importo di 100€ è riparametrato sui giorni di detrazione da lavoro prestati nell'anno"
         ],
@@ -37,11 +38,11 @@ export const LIFE_HACKS: LifeHack[] = [
                 organization: "MEF",
                 url: "https://www.mef.gov.it/focus/Bonus-Natale-lavoratori-dipendenti/",
                 type: "official",
-                usedFor: "Requisiti e normativa",
-                lastCheckedAt: "2026-11-08"
+                usedFor: "Requisiti della misura 2024, conclusa",
+                lastCheckedAt: "2026-12-13"
             }
         ],
-        lastReviewedAt: "2026-11-08",
+        lastReviewedAt: "2026-12-13",
         badges: ["Soldi", "Lavoro", "Risparmia tempo"]
     },
     {
@@ -419,16 +420,16 @@ export const LIFE_HACKS: LifeHack[] = [
         difficulty: "facile",
         time: "5 minuti",
         benefit: "Sblocchi la tua identità digitale senza rifare la carta",
-        summary: "Se hai perso il PUK della Carta d'Identità Elettronica, puoi recuperarlo tramite l'app o il sito ufficiale se hai fornito i contatti.",
+        summary: "Se hai perso il PUK della Carta d'Identità Elettronica, puoi recuperarlo solo dall'app CieID con un telefono NFC, se hai fornito i contatti al Comune. Servono 48 ore.",
         whyUseful: "Senza PUK non puoi sbloccare il PIN se lo sbagli 3 volte, rendendo la CIE inutilizzabile per i servizi online.",
         steps: [
-            "Apri l'app CieID o il portale CIE",
-            "Usa la funzione 'Recupero PUK'",
-            "Inserisci il numero della CIE e i dati richiesti",
-            "Ricevi il PUK via email o SMS (se avevi associato i contatti in fase di rilascio)",
-            "Se non avevi fornito contatti, devi recarti in Comune"
+            "Scarica o aggiorna l'app CieID su uno smartphone con lettore NFC",
+            "Apri 'Recupero PUK' dal menu dell'app e avvicina la CIE al telefono",
+            "Inserisci il numero di serie della carta e i contatti comunicati al Comune",
+            "Attendi 48 ore: ricevi un SMS o un'email con la notifica per completare la procedura",
+            "Riapri la richiesta, inserisci l'OTP e avvicina di nuovo la CIE per vedere il PUK. Se non avevi fornito contatti, vai in un Comune per la ristampa"
         ],
-        whatYouNeed: ["Numero della CIE", "Email o cellulare fornito al Comune"],
+        whatYouNeed: ["CIE", "Smartphone con NFC", "App CieID", "Email o cellulare fornito al Comune"],
         officialLinks: ["cieRecuperoPuk"],
         commonErrors: [
             "Pensare che serva rifare la carta intera",
@@ -558,7 +559,7 @@ export const LIFE_HACKS: LifeHack[] = [
             {
                 title: "Portale della Polizia di Stato - Passaporti",
                 organization: "Polizia di Stato",
-                url: "https://www.passaportonline.poliziadistato.it/",
+                url: "https://passaportonline.poliziadistato.it/",
                 type: "official",
                 usedFor: "Prenotazioni",
                 lastCheckedAt: "2024-05-20"
@@ -3967,19 +3968,19 @@ export const LIFE_HACKS: LifeHack[] = [
         badges: ["Risparmia tempo", "Evita errore"]
     },
     {
-        title: "Come versare o rateizzare il secondo acconto delle imposte entro il 30 novembre",
+        title: "Come versare il secondo acconto delle imposte entro il 30 novembre (e regolarizzare un ritardo)",
         slug: "secondo-acconto-f24-imposte-dilazione",
         category: "soldi",
         target: ["cittadini", "lavoratori"],
         difficulty: "media",
         time: "15 minuti",
-        benefit: "Pianificare i versamenti di novembre ed evitare sanzioni del 30% per mancato o tardivo pagamento F24",
-        summary: "Istruzioni per calcolare il secondo acconto IRPEF, cedolare secca o imposta sostitutiva e fruire della rateizzazione per partite IVA sotto i 170.000€.",
-        whyUseful: "Il 30 novembre scade il secondo acconto d'imposta per la maggior parte dei contribuenti; per le partite IVA persone fisiche è possibile dilazionare in 5 rate mensili.",
+        benefit: "Pianificare il versamento di novembre ed evitare sanzioni del 25% per mancato o tardivo pagamento F24",
+        summary: "Istruzioni per calcolare il secondo acconto IRPEF, cedolare secca o imposta sostitutiva e per regolarizzare un ritardo con il ravvedimento operoso.",
+        whyUseful: "Il 30 novembre scade il secondo acconto d'imposta per la maggior parte dei contribuenti. Il versamento è in unica soluzione: il rinvio a gennaio e le 5 rate hanno valso solo per il 2023 e il 2024.",
         steps: [
             "Controlla il Modello 730/2026 o il Modello Redditi Persone Fisiche per individuare l'importo esatto del secondo o unico acconto dovuto.",
             "Scegli tra metodo storico (percentuale standard su imposte anno precedente) o previsionale (se prevedi un reddito 2026 inferiore).",
-            "Se sei partita IVA persona fisica con ricavi 2025 fino a 170.000 euro, puoi optare per il versamento in 5 rate mensili di pari importo (da gennaio a maggio 2027).",
+            "Versa l'intero importo in unica soluzione: il rinvio al 16 gennaio e la rateizzazione in 5 rate non sono previsti per il 2026.",
             "Prepara il Modello F24 compilando la sezione Erario con i codici tributo corretti (es. 4034 per IRPEF, 1791 per forfettario, 1841 per cedolare secca, anno di riferimento 2026).",
             "Invia l'F24 telematico tramite i servizi online dell'Agenzia delle Entrate (F24 Web) o l'home banking del tuo istituto bancario entro il 30 novembre 2026.",
             "Conserva la quietanza telematica rilasciata dal sistema bancario o da Entratel/Fisconline come prova liberatoria del pagamento."
@@ -3991,19 +3992,19 @@ export const LIFE_HACKS: LifeHack[] = [
             "Sottostimare il reddito con il metodo previsionale (scattano sanzioni per acconto insufficiente)"
         ],
         limitations: [
-            "La rateizzazione in 5 rate è riservata alle persone fisiche esercenti attività d'impresa o professione con compensi fino a 170.000 euro"
+            "Se hai superato il 30 novembre, il ravvedimento costa: 0,0833% al giorno fino al 14 dicembre 2026, 1,25% fino al 30 dicembre, 1,39% fino al 28 febbraio 2027, più gli interessi legali all'1,6% annuo"
         ],
         sources: [
             {
-                title: "Agenzia delle Entrate — Scadenza e rateizzazione secondo acconto imposte sui redditi",
+                title: "Agenzia delle Entrate — Imposte sui redditi (Irpef, Ires): che cos'è",
                 organization: "Agenzia delle Entrate",
-                url: "https://www.agenziaentrate.gov.it/portale/come-si-paga-l-irpef6",
+                url: "https://www.agenziaentrate.gov.it/portale/schede/pagamenti/imposte-sui-redditi/cosa-imposte-sui-redditi",
                 type: "official",
-                usedFor: "Scadenze e codici tributo F24",
-                lastCheckedAt: "2026-11-25"
+                usedFor: "Scadenza 30 novembre e versamento in unica soluzione",
+                lastCheckedAt: "2026-12-13"
             }
         ],
-        lastReviewedAt: "2026-11-25",
+        lastReviewedAt: "2026-12-13",
         badges: ["Soldi", "Evita errore", "Lavoro"]
     },
     {
@@ -4094,10 +4095,10 @@ export const LIFE_HACKS: LifeHack[] = [
         difficulty: "facile",
         time: "5 minuti",
         benefit: "Riscaldare la casa a norma di legge risparmiando fino al 15% sui consumi in bolletta ed evitando multe comunali",
-        summary: "Regole operative per la Zona D (dall'8 novembre al 7 aprile per max 11 ore al giorno) e verifica del bollino verde.",
-        whyUseful: "Dall'8 novembre si accendono i termosifoni a Roma, Firenze, Napoli e in tutta la Zona D; rispettare le regole evita sanzioni e sprechi.",
+        summary: "Regole operative per la Zona D (dal 1° novembre al 15 aprile per max 12 ore al giorno, salvo ordinanza del Comune) e verifica del bollino verde.",
+        whyUseful: "Dal 1° novembre si accendono i termosifoni a Roma, Firenze e in gran parte della Zona D; rispettare le regole evita sanzioni e sprechi. Controlla sempre l’ordinanza del tuo Comune, che può cambiare date e orari.",
         steps: [
-            "Imposta il cronotermostato per non superare il limite massimo di 11 ore giornaliere complessive (consigliate: 3 ore la mattina e 8 ore nel tardo pomeriggio/sera).",
+            "Imposta il cronotermostato per non superare il limite massimo di 12 ore giornaliere complessive, salvo diversa ordinanza comunale.",
             "Regola la temperatura a 19°C per la zona giorno e 18°C per le camere da letto; ogni grado in più aumenta la bolletta del gas del 7-8%.",
             "Verifica la pressione dell'impianto sul manometro della caldaia: il valore ottimale a freddo deve essere compreso tra 1,2 e 1,5 bar.",
             "Sfoga l'aria dai termosifoni aprendo la valvolina finché non fuoriesce solo acqua continua, per garantire un riscaldamento uniforme.",

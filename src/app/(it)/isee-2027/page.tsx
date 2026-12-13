@@ -77,7 +77,7 @@ const FAQS = [
     },
     {
         question: 'Cosa succede se presento la DSU dopo il 28 febbraio 2027?',
-        answer: 'Se la DSU per l’ISEE 2027 viene presentata a marzo o nei mesi successivi, a partire dalla mensilità di marzo l’INPS accrediterà l’Assegno Unico nella misura minima di legge (~57€ per figlio). Tuttavia, presentando la DSU entro e non oltre il 30 giugno 2027, l’INPS effettuerà un conguaglio positivo accreditando retroattivamente tutti gli arretrati spettanti a partire da marzo.',
+                        answer: 'Se la DSU per l’ISEE 2027 viene presentata a marzo o nei mesi successivi, a partire dalla mensilità di marzo l’INPS accrediterà l’Assegno Unico nella misura minima di legge (58,30€ per figlio). Tuttavia, presentando la DSU entro e non oltre il 30 giugno 2027, l’INPS effettuerà un conguaglio positivo accreditando retroattivamente tutti gli arretrati spettanti a partire da marzo.',
     },
     {
         question: 'Quando posso richiedere l’ISEE Corrente invece dell’ISEE Ordinario?',
@@ -101,7 +101,7 @@ export default function Isee2027Page() {
             name: 'Busssola',
         },
         datePublished: '2026-11-02',
-        dateModified: '2026-11-29',
+        dateModified: '2026-12-13',
     }
 
     const faqSchema = {
@@ -192,6 +192,25 @@ export default function Isee2027Page() {
                         </p>
                     </div>
                 </div>
+            </section>
+
+            {/* Nuovo ISEE per prestazioni familiari */}
+            <section className="p-6 md:p-8 rounded-xl bg-emerald-500/10 border border-emerald-500/20 space-y-3">
+                <h2 className="text-xl md:text-2xl font-display font-semibold text-foreground">
+                    Nuovo ISEE per prestazioni familiari e inclusione
+                </h2>
+                <p className="text-xs md:text-sm text-secondary leading-relaxed">
+                    Dal 2026 l’attestazione ISEE riporta anche questo indicatore, più favorevole. Vale solo per cinque prestazioni: Assegno di Inclusione, Supporto per la Formazione e il Lavoro, Assegno Unico, bonus asilo nido e bonus nuovi nati. Per tutto il resto resta l’ISEE ordinario.
+                </p>
+                <ul className="space-y-1.5 text-xs md:text-sm text-secondary list-disc pl-5">
+                    <li>Franchigia sulla casa di abitazione: <strong>91.500€</strong>.</li>
+                    <li><strong>120.000€</strong> se la casa è nel Comune capoluogo di una città metropolitana (Bari, Bologna, Cagliari, Catania, Firenze, Genova, Messina, Milano, Napoli, Palermo, Reggio Calabria, Roma, Sassari, Torino, Venezia).</li>
+                    <li><strong>+2.500€</strong> per ogni figlio convivente successivo al primo.</li>
+                    <li>Oltre la franchigia, il valore della casa conta per i due terzi della parte eccedente.</li>
+                </ul>
+                <p className="text-[11px] text-muted">
+                    Fonte: L. 199/2025 e Messaggio INPS n. 102 del 12 gennaio 2026.
+                </p>
             </section>
 
             {/* Checklist of Required Documents */}

@@ -79,7 +79,7 @@ export const modulo_01b_primo_soccorso: Module = {
                 {
                     title: 'Esercizio dei diritti (Cancellazione)',
                     organization: 'Garante Privacy',
-                    url: 'https://www.garanteprivacy.it/diritti',
+                    url: 'https://www.garanteprivacy.it/it/i-miei-diritti',
                     type: 'official',
                     usedFor: 'Base legale per richiedere la rimozione dei propri dati ai sensi del GDPR.',
                     lastCheckedAt: '2026-05-14'
@@ -148,7 +148,7 @@ export const modulo_01b_primo_soccorso: Module = {
                 {
                     title: 'SIM Swap: La truffa dello scambio della SIM',
                     organization: 'Commissariato di PS Online',
-                    url: 'https://www.commissariatodips.it/notizie/articolo/sim-swap-la-truffa-dello-scambio-della-sim/index.html',
+                    url: 'https://www.commissariatodips.it/',
                     type: 'official',
                     usedFor: 'Spiegazione del fenomeno e consigli di prevenzione e reazione.',
                     lastCheckedAt: '2026-05-14'

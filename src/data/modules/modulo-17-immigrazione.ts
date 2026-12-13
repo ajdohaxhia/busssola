@@ -25,7 +25,7 @@ export const modulo_17_immigrazione: Module = {
             lastReviewedAt: '2026-05-16',
             synthesis: 'Il permesso di soggiorno è il documento che permette ai cittadini non UE di vivere in Italia. Esistono diverse tipologie (lavoro, famiglia, studio) con durate differenti. È fondamentale richiederlo entro 8 giorni dall\'ingresso in Italia.',
             prerequisites: ['Visto d\'ingresso (se richiesto)', 'Passaporto in corso di validità'],
-            whenToDo: 'Quando entri in Italia con un visto di lunga durata o quando devi regolarizzare la tua posizione.',
+            whenToDo: 'Quando entri in Italia con un visto di lunga durata o quando devi regolarizzare la tua posizione. Per il rinnovo, presenta la domanda almeno 90 giorni prima della scadenza (art. 5, comma 4, D.Lgs. 286/1998, modificato dal D.Lgs. 83/2026).',
             doNow: [
                 'Verifica il tipo di visto con cui sei entrato.',
                 'Recati presso un ufficio postale abilitato (Sportello Amico) per ritirare il kit.',
@@ -43,7 +43,8 @@ export const modulo_17_immigrazione: Module = {
             dontDo: [
                 'Non aspettare oltre gli 8 giorni lavorativi dall\'ingresso in Italia.',
                 'Non affidarti a intermediari non ufficiali che chiedono pagamenti extra.',
-                'Non perdere la ricevuta dell\'invio del kit: è il tuo documento provvisorio.'
+                'Non perdere la ricevuta dell\'invio del kit: è il tuo documento provvisorio.',
+                'Non aspettare la scadenza per il rinnovo: presenta la domanda almeno 90 giorni prima.'
             ],
             commonErrors: [
                 'Compilare il modulo con inchiostro non nero.',
@@ -101,10 +102,10 @@ export const modulo_17_immigrazione: Module = {
             summary: 'Elenco dei documenti necessari per rinnovare il permesso di soggiorno prima della scadenza.',
             status: 'published',
             qualityGatePassed: true,
-            lastReviewedAt: '2026-05-16',
-            synthesis: 'Per rinnovare il permesso servono prove della continuità dei requisiti (lavoro, reddito, alloggio). La domanda va presentata tra 60 e 90 giorni prima della scadenza, a seconda della durata del permesso attuale.',
+            lastReviewedAt: '2026-12-13',
+            synthesis: 'Per rinnovare il permesso servono prove della continuità dei requisiti (lavoro, reddito, alloggio). Dal 2026 la domanda va presentata almeno 90 giorni prima della scadenza: prima il termine era di 60 giorni (D.Lgs. 83/2026).',
             prerequisites: ['Permesso di soggiorno in scadenza', 'Documentazione reddituale (CUD, buste paga)'],
-            whenToDo: 'Almeno 60 giorni prima della scadenza del permesso attuale.',
+            whenToDo: 'Almeno 90 giorni prima della scadenza del permesso attuale.',
             doNow: [
                 'Controlla la data di scadenza sul tuo permesso attuale.',
                 'Raccogli le ultime 3 buste paga o l\'ultimo CUD/Unico.',
@@ -408,17 +409,19 @@ export const modulo_17_immigrazione: Module = {
             summary: 'La procedura per portare in Italia i propri familiari (coniuge, figli, genitori).',
             status: 'published',
             qualityGatePassed: true,
-            lastReviewedAt: '2026-05-16',
+            lastReviewedAt: '2026-12-13',
             mainEntity: 'Sportello Unico per l\'Immigrazione (Prefettura)',
             synthesis: 'Richiede il Nulla Osta della Prefettura dimostrando reddito e alloggio idoneo.',
             steps: [
                 'Verifica di avere i requisiti di reddito annuo (parametro assegno sociale)',
+                'Controlla da quanto tempo vivi legalmente in Italia: per chiedere il ricongiungimento di coniuge, figli maggiorenni a carico e genitori servono almeno 2 anni di soggiorno legale ininterrotto. Il requisito non vale per i figli minori né se hai la protezione internazionale (art. 28, comma 1-bis, D.Lgs. 286/1998)',
                 'Ottieni il certificato di idoneità alloggiativa dal Comune',
                 'Invia la domanda telematicamente allo Sportello Unico (Nulla Osta)',
                 'Una volta ottenuto il Nulla Osta, il familiare può chiedere il visto al consolato italiano all\'estero'
             ],
             checklist: [
                 'Reddito minimo verificato',
+                'Verificati i 2 anni di soggiorno legale, se richiesti',
                 'Idoneità alloggiativa ottenuta',
                 'Documenti familiari tradotti e legalizzati'
             ],

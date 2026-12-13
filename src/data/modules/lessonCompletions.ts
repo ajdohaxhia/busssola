@@ -1239,7 +1239,7 @@ export const LESSON_COMPLETIONS: Record<string, Completion> = {
         "checklist": [
             "Scelta modulo TFR2 salvata",
             "Quota accantonata controllata in busta paga",
-            "Scegli se lasciare il TFR in azienda o destinarlo a un fondo pensione entro 6 mesi dall'assunzione",
+            "Scegli se lasciare il TFR in azienda o destinarlo a un fondo pensione: per i contratti dal 1° luglio 2026 hai 60 giorni dall'assunzione",
             "Verifica ogni anno l'accantonamento nella busta paga di dicembre o nella Certificazione Unica",
             "In caso di necessità (spese sanitarie documentate, acquisto prima casa) e dopo almeno 8 anni presso lo stesso datore, puoi chiedere un anticipo fino al 70% del maturato"
         ]
@@ -1346,7 +1346,7 @@ export const LESSON_COMPLETIONS: Record<string, Completion> = {
             },
             {
                 "q": "«Passaporto: richiesta e rinnovo»: cosa devo avere a portata di mano?",
-                "a": "Modulo stampato della richiesta; documento di identità valido e fotocopia; 2 foto tessera identiche e recenti; ricevuta del bollettino postale."
+                "a": "Modulo stampato della richiesta; documento di identità valido e fotocopia; 2 foto tessera identiche e recenti; ricevuta del pagamento pagoPA di 42,70€."
             }
         ]
     },
@@ -1992,7 +1992,7 @@ export const LESSON_COMPLETIONS: Record<string, Completion> = {
             },
             {
                 "q": "«Riscaldamento: regole di accensione, zone e controlli caldaia»: qual è l’errore più comune da evitare?",
-                "a": "Confondere la data della propria zona climatica (es. Zona E dal 15 ottobre, Zona D dall’8 novembre)."
+                "a": "Confondere la data della propria zona climatica (es. Zona E dal 15 ottobre, Zona D dal 1° novembre)."
             },
             {
                 "q": "«Riscaldamento: regole di accensione, zone e controlli caldaia»: a chi posso chiedere aiuto?",
@@ -2028,7 +2028,7 @@ export const LESSON_COMPLETIONS: Record<string, Completion> = {
         "faqs": [
             {
                 "q": "«Come disconoscere un’operazione bancaria»: in quali casi serve?",
-                "a": "Entro 60 giorni (o secondo i termini contrattuali) dalla ricezione dell'estratto conto con l'operazione sospetta."
+                "a": "Subito, appena scopri un addebito che non hai autorizzato. Il termine massimo di legge è di 13 mesi dalla data dell'addebito."
             },
             {
                 "q": "«Come disconoscere un’operazione bancaria»: quanto tempo serve?",
@@ -2680,7 +2680,7 @@ export const LESSON_COMPLETIONS: Record<string, Completion> = {
         "faqs": [
             {
                 "q": "«Rinnovo permesso: documenti comuni»: in quali casi serve?",
-                "a": "Almeno 60 giorni prima della scadenza del permesso attuale."
+                "a": "Almeno 90 giorni prima della scadenza del permesso attuale."
             },
             {
                 "q": "«Rinnovo permesso: documenti comuni»: dove si fa?",
@@ -3887,7 +3887,7 @@ export const LESSON_COMPLETIONS: Record<string, Completion> = {
             },
             {
                 "q": "«Garanzia Giovani»: dove si fa?",
-                "a": "Online (MyANPAL) e Centro per l'Impiego territoriale."
+                "a": "Online (SIISL) e Centro per l'Impiego territoriale."
             },
             {
                 "q": "«Garanzia Giovani»: quanto tempo serve?",
@@ -4041,9 +4041,9 @@ export const LESSON_COMPLETIONS: Record<string, Completion> = {
     },
     "adi-sfl-orientamento": {
         "checklist": [
-            "Verifica il tuo ISEE (soglia ADI 9.360€)",
+            "Verifica il tuo ISEE (soglia ADI 10.140€)",
             "Controlla se nel nucleo ci sono minori, disabili o persone con oltre 60 anni (diritto ADI)",
-            "Se sei occupabile senza fragilità in famiglia, valuta lo SFL (350€ al mese per max 12 mesi)",
+            "Se sei occupabile senza fragilità in famiglia, valuta lo SFL (500€ al mese, ISEE fino a 10.140€, per max 12 mesi)",
             "Presenta domanda online sul sito INPS",
             "Iscriviti al portale SIISL e sottoscrivi il PAD (Patto Attivazione Digitale)"
         ],
@@ -4054,7 +4054,7 @@ export const LESSON_COMPLETIONS: Record<string, Completion> = {
             },
             {
                 "q": "«ADI e SFL: orientamento base»: qual è il primo passo?",
-                "a": "Verifica il tuo ISEE (soglia ADI 9.360€)."
+                "a": "Verifica il tuo ISEE (soglia ADI 10.140€)."
             }
         ]
     },

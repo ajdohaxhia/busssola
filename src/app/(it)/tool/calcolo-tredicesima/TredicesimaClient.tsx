@@ -6,8 +6,6 @@ import {
     Info,
     Calendar,
     HelpCircle,
-    CheckCircle2,
-    Gift,
     FileText,
 } from 'lucide-react'
 
@@ -20,7 +18,6 @@ export function TredicesimaClient() {
     const [partTimePercent, setPartTimePercent] = useState<number>(100)
     const [contractType, setContractType] = useState<'standard' | 'apprendistato'>('standard')
     const [incomeBracket, setIncomeBracket] = useState<'low' | 'mid' | 'high'>('low') // low: <=28k, mid: 28k-50k, high: >50k
-    const [applyBonusNatale, setApplyBonusNatale] = useState<boolean>(false)
 
     // Sincronizzazione dinamica o calcolo base
     const effectiveMonthlyGross = useMemo(() => {
@@ -48,7 +45,7 @@ export function TredicesimaClient() {
         // 6. Aliquota IRPEF applicata (aliquota marginale del lavoratore sulla tredicesima)
         // Sulla tredicesima NON si applicano le detrazioni da lavoro dipendente né carichi di famiglia
         let irpefRate = 0.23
-        if (incomeBracket === 'mid') irpefRate = 0.35
+        if (incomeBracket === 'mid') irpefRate = 0.33
         if (incomeBracket === 'high') irpefRate = 0.43
 
         const irpefTax = taxableIncome * irpefRate
@@ -57,15 +54,9 @@ export function TredicesimaClient() {
         // Spesso applicate a conguaglio o a rate da inizio anno, stimiamo l'impatto medio
         const addizionaliStima = taxableIncome * 0.02
 
-        // 8. Eventuale Bonus Natale fino a 100€ netti (D.L. 113 e 167/2024)
-        // Riproprozionato ai mesi di lavoro dipendente prestati
-        const bonusNataleAmount = (applyBonusNatale && incomeBracket === 'low')
-            ? Math.round(100 * rateiRatio * 100) / 100
-            : 0
-
-        // 9. Netto stimato
+        // 8. Netto stimato
         const netBase = Math.max(0, taxableIncome - irpefTax - addizionaliStima)
-        const netTotal = netBase + bonusNataleAmount
+        const netTotal = netBase
 
         // Percentuale netta rispetto al lordo
         const netPercent = grossTredicesima > 0 ? (netTotal / grossTredicesima) * 100 : 0
@@ -79,12 +70,11 @@ export function TredicesimaClient() {
             irpefTax,
             irpefRate,
             addizionaliStima,
-            bonusNataleAmount,
             netBase,
             netTotal,
             netPercent,
         }
-    }, [effectiveMonthlyGross, monthsWorked, partTimePercent, contractType, incomeBracket, applyBonusNatale])
+    }, [effectiveMonthlyGross, monthsWorked, partTimePercent, contractType, incomeBracket])
 
     const formatCur = (val: number) => {
         return new Intl.NumberFormat('it-IT', {
@@ -339,36 +329,12 @@ export function TredicesimaClient() {
                                 className="w-full px-3 py-2 text-xs bg-background border border-border rounded-lg text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
                             >
                                 <option value="low">Fino a 28.000 € (Aliquota 23%)</option>
-                                <option value="mid">Da 28.001 a 50.000 € (Aliquota 35%)</option>
+                                <option value="mid">Da 28.001 a 50.000 € (Aliquota 33%)</option>
                                 <option value="high">Oltre 50.000 € (Aliquota 43%)</option>
                             </select>
                         </div>
                     </div>
 
-                    {/* Checkbox Bonus Natale 100€ */}
-                    <div className="pt-2">
-                        <label className={`flex items-start gap-3 p-3.5 rounded-xl border transition-all cursor-pointer ${
-                            applyBonusNatale
-                                ? 'border-emerald-500/50 bg-emerald-500/5'
-                                : 'border-border bg-surface hover:bg-surface-muted'
-                        }`}>
-                            <input
-                                type="checkbox"
-                                checked={applyBonusNatale}
-                                onChange={(e) => setApplyBonusNatale(e.target.checked)}
-                                className="mt-0.5 rounded border-border text-primary focus:ring-primary"
-                            />
-                            <div className="space-y-0.5 text-xs">
-                                <span className="font-semibold text-foreground flex items-center gap-1.5">
-                                    <Gift className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
-                                    Aggiungi Bonus Natale fino a 100 € (D.L. 113/2024 e D.L. 167/2024)
-                                </span>
-                                <p className="text-secondary leading-relaxed">
-                                    Spetta a lavoratori dipendenti con reddito annuo complessivo non superiore a 28.000 €, capienza IRPEF lorda e almeno un figlio a carico (anche per genitori single o conviventi). Viene erogato con la tredicesima o recuperato a conguaglio nel Modello 730.
-                                </p>
-                            </div>
-                        </label>
-                    </div>
                 </div>
             </div>
 
@@ -384,12 +350,6 @@ export function TredicesimaClient() {
                     <div className="text-4xl md:text-5xl font-display font-bold text-foreground">
                         {formatCurDec(calculation.netTotal)}
                     </div>
-                    {calculation.bonusNataleAmount > 0 && (
-                        <p className="text-xs text-emerald-600 dark:text-emerald-400 font-semibold flex items-center gap-1">
-                            <CheckCircle2 className="w-3.5 h-3.5" />
-                            Include +{formatCurDec(calculation.bonusNataleAmount)} di Bonus Natale una tantum
-                        </p>
-                    )}
                     <p className="text-xs text-secondary leading-relaxed">
                         Importo effettivo netto stimato per il cedolino di dicembre. Il netto corrisponde a circa il{' '}
                         <strong>{calculation.netPercent.toFixed(1)}%</strong> della tredicesima lorda.
@@ -480,21 +440,6 @@ export function TredicesimaClient() {
                             -{formatCurDec(calculation.addizionaliStima)}
                         </span>
                     </div>
-
-                    {calculation.bonusNataleAmount > 0 && (
-                        <div className="py-2.5 flex items-center justify-between bg-emerald-500/5 px-2 rounded">
-                            <div>
-                                <span className="font-semibold text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
-                                    <Gift className="w-3.5 h-3.5" />
-                                    Bonus Natale (D.L. 113/2024 e D.L. 167/2024)
-                                </span>
-                                <p className="text-[11px] text-muted">Indennità una tantum esente o netta per dipendenti con figli</p>
-                            </div>
-                            <span className="font-mono font-bold text-emerald-600 dark:text-emerald-400">
-                                +{formatCurDec(calculation.bonusNataleAmount)}
-                            </span>
-                        </div>
-                    )}
 
                     <div className="pt-3 pb-1 flex items-center justify-between text-sm md:text-base">
                         <strong className="text-foreground font-display font-semibold">Netto Effettivo da Percepire</strong>
@@ -614,12 +559,6 @@ export function TredicesimaClient() {
                         className="px-4 py-2 rounded-xl bg-primary text-primary-foreground font-semibold text-xs hover:bg-primary/90 transition-all shadow-sm"
                     >
                         Simulatore Stipendio Netto →
-                    </Link>
-                    <Link
-                        href="/novita/bonus-natale-100-euro-guida-modulo-noipa-2026"
-                        className="px-4 py-2 rounded-xl border border-border bg-surface hover:bg-surface-muted text-foreground font-semibold text-xs transition-all"
-                    >
-                        Guida Bonus Natale 100€ →
                     </Link>
                 </div>
             </div>

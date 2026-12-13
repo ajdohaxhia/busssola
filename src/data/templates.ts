@@ -128,8 +128,8 @@ export const CIVIC_TEMPLATES: CivicTemplate[] = [
             'Non inviare alcuna domanda: l’INPS stila le graduatorie e le invia ai Comuni di residenza.',
             'Verifica se sei presente nella graduatoria pubblicata sul sito del tuo Comune (con numero di protocollo DSU) e attendi la lettera comunale.',
             'Recati presso qualsiasi ufficio postale con documento, codice fiscale e lettera del Comune per ritirare la Postepay precaricata con 500 euro (o farla ricaricare se già posseduta dallo scorso anno).',
-            'Scadenza fondamentale: effettua il primo pagamento entro la scadenza perentoria di metà dicembre, altrimenti la carta viene disattivata e il contributo revocato.',
-            'Utilizza la carta per acquistare beni alimentari di prima necessità, carburanti o abbonamenti al trasporto pubblico nei negozi convenzionati.'
+            'Scadenza fondamentale: effettua il primo pagamento entro il 16 dicembre 2026, altrimenti la carta viene disattivata e il contributo revocato.',
+            'Utilizza la carta per acquistare beni alimentari di prima necessità, esclusi gli alcolici, nei negozi convenzionati. Nel 2026 non copre carburanti e trasporti.'
         ],
         dontForget: [
             'Il mancato primo acquisto entro la scadenza di dicembre comporta la decadenza irreversibile dal beneficio di 500 euro',
@@ -344,6 +344,7 @@ export const CIVIC_TEMPLATES: CivicTemplate[] = [
         documents: ['SPID/CIE', 'IBAN', 'Dati ultimo rapporto', 'Lettera di cessazione se ce l’hai'],
         steps: [
             'Verifica 13 settimane di contribuzione nei 4 anni.',
+            'Se ti sei dimesso da un contratto a tempo indeterminato nei 12 mesi prima, servono 13 settimane maturate dopo quelle dimissioni, salvo eccezioni come la giusta causa (L. 207/2024).',
             'Invia domanda INPS entro 68 giorni dalla cessazione.',
             'La domanda vale come DID; vai al CPI per il patto di servizio.',
             'Dal 2026 l’anticipo per autoimprenditorialità è in due rate (70% e 30%), secondo la legge di bilancio 2026.',
@@ -662,7 +663,7 @@ export const CIVIC_TEMPLATES: CivicTemplate[] = [
         estimatedMinutes: 30,
         officialEntity: 'INPS',
         documents: ['Certificato medico introduttivo', 'SPID', 'Documentazione clinica', 'Delega se presentata da altri'],
-        steps: ['Medico invia certificato', 'Domanda INPS', 'Visita / atti', 'Esito e ricorsi nei termini'],
+        steps: ['Medico invia il certificato introduttivo', 'Entro il 31/12/2026 abbina la domanda al vecchio certificato', 'Dal 1/1/2027 basta il nuovo certificato online', 'Visita / atti', 'Esito e ricorsi nei termini'],
         dontForget: ['Non è una procedura d’emergenza: se c’è pericolo chiama 112'],
         officialLinks: ['invaliditaInps'],
         relatedGuide: '/moduli/modulo-21-anziani-caregiver',
@@ -762,7 +763,7 @@ export const CIVIC_TEMPLATES: CivicTemplate[] = [
         title: 'Kit rateizzazione cartelle',
         shortTitle: 'Rate AdeR',
         category: 'soldi',
-        summary: 'Fino a 120 mila euro: Rateizza adesso, fino a 84 rate. Oltre: richiesta documentata sui modelli AdeR.',
+        summary: 'Fino a 120 mila euro: «Rateizza adesso», fino a 84 rate nel 2025-2026 e 96 dal 2027. Oltre 120 mila euro, o per più rate: richiesta documentata con modello RDF o RDG.',
         whenToUse: 'Non puoi pagare in un’unica soluzione un carico AdeR.',
         estimatedMinutes: 20,
         officialEntity: 'Agenzia delle entrate-Riscossione',
@@ -997,11 +998,11 @@ export const CIVIC_TEMPLATES: CivicTemplate[] = [
     }),
     pack({
         slug: 'bonus-natale-100-euro',
-        title: 'Kit Richiesta Bonus Natale 100€ e Indennità Tredicesima',
-        shortTitle: 'Bonus Natale 100€',
+        title: 'Bonus Natale 100€: il kit della misura 2024, ormai conclusa',
+        shortTitle: 'Bonus Natale 2024',
         category: 'soldi',
-        summary: 'Requisiti aggiornati (D.L. 167/2024: reddito fino a 28.000€ e almeno un figlio a carico, anche per conviventi e genitori soli), fac-simile di richiesta per il datore privato e procedura telematica NoiPA per dipendenti pubblici.',
-        whenToUse: 'Sei lavoratore dipendente (tempo indeterminato o determinato) con reddito complessivo fino a 28.000 euro, capienza fiscale e almeno un figlio a carico e vuoi ricevere fino a 100 euro netti con la tredicesima.',
+        summary: 'Misura conclusa: il Bonus Natale da 100 euro valeva solo per il 2024 (D.L. 113/2024 e D.L. 167/2024) e non è stato riproposto per il 2025 né per il 2026. Il kit resta come archivio: requisiti, fac-simile per il datore privato e procedura NoiPA di allora.',
+        whenToUse: 'Non serve più per richiedere il bonus: la misura è finita. Usa il kit solo per capire come funzionava o per controllare un 730 del 2024.',
         estimatedMinutes: 15,
         officialEntity: 'Ministero dell\'Economia e delle Finanze / Agenzia delle Entrate / NoiPA',
         documents: [
@@ -1019,6 +1020,7 @@ export const CIVIC_TEMPLATES: CivicTemplate[] = [
             'Se non riesci a presentare la richiesta in tempo al datore di lavoro: non perdi l\'importo; potrai recuperarlo direttamente a credito nel Modello 730/2027 o Redditi PF.'
         ],
         dontForget: [
+            'La misura è conclusa: non presentare richieste per il 2025 o il 2026, il datore non può erogarla',
             'Il bonus spetta a un solo componente del nucleo familiare: se entrambi i genitori lavorano, uno solo può fare richiesta',
             'L\'importo massimo di 100 euro netti è riparametrato in base ai giorni di lavoro dipendente effettuati nell\'anno',
             'Se a consuntivo il reddito supera i 28.000 euro o manca la capienza, il bonus dovrà essere restituito in sede di conguaglio o 730'
@@ -1093,7 +1095,7 @@ export const CIVIC_TEMPLATES: CivicTemplate[] = [
         ],
         dontForget: [
             'Se il Comune ha aumentato l\'aliquota con delibera valida entro il 28 ottobre, il saldo assorbe il conguaglio anche per il primo semestre',
-            'In caso di ritardo o dimenticanza, non attendere l\'avviso di accertamento con sanzione piena: usa subito il ravvedimento operoso sprint (0,1% al giorno di sanzione nei primi 14 giorni) + interessi legali'
+            'In caso di ritardo o dimenticanza, non attendere l\'avviso di accertamento con sanzione piena: usa subito il ravvedimento operoso sprint (0,0833% al giorno di sanzione nei primi 14 giorni) + interessi legali all\'1,6% annuo'
         ],
         officialLinks: ['mefImu', 'mefFederalismoFiscaleImu2026', 'adeF24Versamenti'],
         relatedGuide: '/moduli/modulo-30-catasto-imu-successioni',
