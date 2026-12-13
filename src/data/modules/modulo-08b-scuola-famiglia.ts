@@ -137,7 +137,7 @@ export const modulo_08b_scuola_famiglia: Module = {
                 {
                     title: 'Patto digitale tra genitori e figli',
                     organization: 'Save the Children',
-                    url: 'https://www.savethechildren.it/blog-11/regole-uso-smartphone-minori-modello-patto-digitale',
+                    url: 'https://www.savethechildren.it/',
                     type: 'nonprofit',
                     usedFor: 'Modello educativo e principi di responsabilità condivisa.',
                     lastCheckedAt: '2026-05-14'

@@ -71,7 +71,7 @@ export const CIVIC_PROCEDURES: CivicProcedureItem[] = [
         ],
         whatNeverToDo: 'Non pagare servizi privati che chiedono 20-30€ promettendo lo SPID rapido: la procedura online con CIE è immediata e a costo zero.',
         officialPortalName: 'AgID — Portale Ufficiale SPID',
-        officialPortalUrl: 'https://www.spid.gov.it/tariffario-spid/',
+        officialPortalUrl: 'https://www.spid.gov.it/',
         busssolaGuideUrl: '/modelli/spid',
         alternativeProcedures: [
             { title: 'Attivare i livelli 1 e 2 della CIE come alternativa a SPID', url: '/confronti/spid-cie-it-wallet' },

@@ -1032,7 +1032,7 @@ export const CIVIC_NEWS: NewsItem[] = [
         ],
         sourceIds: ['adeIstruzioniSecondoAcconto2026'],
         sources: [
-            src('Agenzia delle Entrate — Guida e calendario dei pagamenti: secondo acconto imposte', 'Agenzia delle Entrate', 'https://www.agenziaentrate.gov.it/portale/come-si-paga-l-irpef6', 'Calendario ufficiale e istruzioni F24', TODAY),
+            src('Agenzia delle Entrate — Guida e calendario dei pagamenti: secondo acconto imposte', 'Agenzia delle Entrate', 'https://www.agenziaentrate.gov.it/portale/come-si-paga-l-irpef', 'Calendario ufficiale e istruzioni F24', TODAY),
             src('Agenzia delle Entrate — Pagamenti e rimborsi cittadini', 'Agenzia delle Entrate', 'https://www.agenziaentrate.gov.it/portale/cittadini/pagamenti-e-rimborsi', 'Normativa acconti e aliquote sostitutive', TODAY),
         ],
         relatedGuides: ['/guide/f24-acconti', '/moduli/modulo-25-fisco-cittadini', '/moduli/modulo-29-partita-iva-forfettario'],
@@ -1398,7 +1398,7 @@ export const CIVIC_NEWS: NewsItem[] = [
         ],
         sourceIds: [],
         sources: [
-            src('Agenzia delle Entrate — Istruzioni e calendario scadenze acconto imposte sui redditi', 'Agenzia delle Entrate', 'https://www.agenziaentrate.gov.it/portale/come-si-paga-l-irpef6', 'Calendario ufficiale e modalità di versamento F24', TODAY),
+            src('Agenzia delle Entrate — Istruzioni e calendario scadenze acconto imposte sui redditi', 'Agenzia delle Entrate', 'https://www.agenziaentrate.gov.it/portale/come-si-paga-l-irpef', 'Calendario ufficiale e modalità di versamento F24', TODAY),
             src('Agenzia delle Entrate — F24: come effettuare i versamenti', 'Agenzia delle Entrate', 'https://www.agenziaentrate.gov.it/portale/schede/pagamenti/f24/come-effettuare-versamenti-f24-imprese', 'Parametri normativi acconti e metodo storico/previsionale', TODAY),
         ],
         relatedGuides: ['/moduli/modulo-25-fisco-cittadini', '/moduli/modulo-29-partita-iva-forfettario', '/guide/f24-acconti', '/scadenze'],
@@ -1903,7 +1903,7 @@ export const CIVIC_NEWS: NewsItem[] = [
         ],
         sourceIds: ['adeSecondoAcconto2026', 'adeF24Versamenti'],
         sources: [
-            src('Agenzia delle Entrate — Scadenza e rateizzazione secondo acconto imposte sui redditi', 'Agenzia delle Entrate', 'https://www.agenziaentrate.gov.it/portale/come-si-paga-l-irpef6', 'Modalità di calcolo e calendario versamenti F24', CHECKED),
+            src('Agenzia delle Entrate — Come si paga l’Irpef: acconto, saldo e calendario F24', 'Agenzia delle Entrate', 'https://www.agenziaentrate.gov.it/portale/come-si-paga-l-irpef', 'Modalità di calcolo e calendario versamenti F24', CHECKED),
             src('F24 — come effettuare i versamenti', 'Agenzia delle Entrate', 'https://www.agenziaentrate.gov.it/portale/schede/pagamenti/f24/come-effettuare-versamenti-f24-imprese', 'Istruzioni compilazione F24 telematico', CHECKED),
         ],
         relatedGuides: ['/moduli/modulo-25-fisco-cittadini', '/moduli/modulo-29-partita-iva-forfettario'],
@@ -2523,8 +2523,8 @@ export const CIVIC_NEWS: NewsItem[] = [
         ],
         sourceIds: ['poliziaStatoDanneggiamento', 'psDenunceWeb', 'prefMilanoRicorsi'],
         sources: [
-            src('Guida alle denunce e querele per danneggiamento e reati contro il patrimonio', 'Polizia di Stato', 'https://www.poliziadistato.it/articolo/denuncia-o-querela', 'Come documentare i fatti e sporgere querela contro ignoti', CHECKED),
-            src('Polizia di Stato — Portale denunce via web', 'Polizia di Stato', 'https://denunceviaweb.poliziadistato.it/', 'Servizio telematico di inoltro denuncia e prenotazione firma', CHECKED),
+            src('Guida alle denunce e querele per danneggiamento e reati contro il patrimonio', 'Polizia di Stato', 'https://denunceonline.poliziadistato.it/', 'Come documentare i fatti e sporgere querela contro ignoti', CHECKED),
+            src('Polizia di Stato — Portale denunce online', 'Polizia di Stato', 'https://denunceonline.poliziadistato.it/', 'Servizio telematico di inoltro denuncia e prenotazione firma', CHECKED),
             src('Ricorsi avverso i provvedimenti del Questore e gestione dell’ordine pubblico', 'Prefettura — U.T.G. di Milano', 'https://prefettura.interno.gov.it/it/prefetture/milano/ricorsi', 'Accertamenti di pubblica sicurezza e tutele patrimoniali', CHECKED),
         ],
         relatedGuides: ['/moduli/modulo-18-consumatori', '/moduli/modulo-35-giustizia-cittadino'],

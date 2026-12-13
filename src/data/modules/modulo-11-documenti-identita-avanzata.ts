@@ -72,7 +72,7 @@ export const modulo_11_documenti_identita_avanzata: Module = {
                 {
                     title: 'Passaporto Elettronico',
                     organization: 'Polizia di Stato',
-                    url: 'https://www.poliziadistato.it/articolo/il-rilascio-del-passaporto',
+                    url: 'https://passaportonline.poliziadistato.it/',
                     type: 'official',
                     usedFor: 'Procedura ufficiale e documenti necessari',
                     lastCheckedAt: '2026-05-14'
@@ -482,7 +482,7 @@ export const modulo_11_documenti_identita_avanzata: Module = {
                 'Se sospetti che qualcuno abbia cambiato la tua password senza autorizzazione'
             ],
             whoCanHelp: ['Assistenza clienti del Provider SPID (es. Poste, Aruba, Lepida)'],
-            officialLinks: ['https://www.spid.gov.it/assistenza/'],
+            officialLinks: ['https://www.spid.gov.it/'],
             checklist: [
                 'Provider identificato',
                 'Email di recupero ricevuta',

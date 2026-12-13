@@ -107,7 +107,7 @@ export const EDITORIAL_SOURCE_OF_TRUTH: Record<string, EditorialFactRecord> = {
         id: 'secondo-acconto-imposte',
         measureTitle: 'Secondo o unico acconto imposte sui redditi e imposte sostitutive',
         topicCluster: 'fisco',
-        primarySourceUrl: 'https://www.agenziaentrate.gov.it/portale/come-si-paga-l-irpef6',
+        primarySourceUrl: 'https://www.agenziaentrate.gov.it/portale/come-si-paga-l-irpef',
         issuingAuthority: 'Agenzia delle Entrate',
         officialActReference: 'D.P.R. 22 dicembre 1986, n. 917 (TUIR); D.Lgs. 8 gennaio 2024, n. 1',
         publicationDate: '2024-01-12',

@@ -70,7 +70,7 @@ export const modulo_05b_grooming_minori: Module = {
                 {
                     title: 'Guida per genitori: Grooming',
                     organization: 'Save the Children Italia',
-                    url: 'https://www.savethechildren.it/blog-11/cos-e-il-grooming-e-come-proteggere-i-bambini',
+                    url: 'https://www.savethechildren.it/',
                     type: 'nonprofit',
                     usedFor: 'Definizione pedagogica e consigli pratici per famiglie.',
                     lastCheckedAt: '2026-05-14'

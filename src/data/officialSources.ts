@@ -331,7 +331,7 @@ export const OFFICIAL_SOURCES: Record<string, OfficialSource> = {
     id: 'psDenunceWeb',
     name: "Polizia di Stato - Denunce via web",
     ente: "Polizia di Stato",
-    url: "https://denunceviaweb.poliziadistato.it/",
+    url: "https://denunceonline.poliziadistato.it/",
     category: "sicurezza",
     type: "servizio ufficiale"
   },
@@ -445,7 +445,7 @@ export const OFFICIAL_SOURCES: Record<string, OfficialSource> = {
     id: 'poliziaStatoDanneggiamento',
     name: "Polizia di Stato — Guida alle denunce e querele per danneggiamenti e reati patrimoniali",
     ente: "Polizia di Stato",
-    url: "https://www.poliziadistato.it/articolo/denuncia-o-querela",
+    url: "https://denunceonline.poliziadistato.it/",
     category: "sicurezza",
     type: "servizio ufficiale"
   },
@@ -1837,7 +1837,7 @@ export const OFFICIAL_SOURCES: Record<string, OfficialSource> = {
     id: 'adeIstruzioniSecondoAcconto2026',
     name: "Agenzia delle Entrate — Chiarimenti sul secondo acconto imposte, metodo storico/previsionale e CPB",
     ente: "Agenzia delle Entrate",
-    url: "https://www.agenziaentrate.gov.it/portale/come-si-paga-l-irpef6",
+    url: "https://www.agenziaentrate.gov.it/portale/come-si-paga-l-irpef",
     category: "soldi",
     type: "servizio ufficiale"
   },
