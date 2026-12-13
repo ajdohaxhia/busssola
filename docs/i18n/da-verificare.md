@@ -917,3 +917,8 @@ Tutti gli URL esterni presenti in `src/data/deadlines.ts` (21 URL) sono stati ve
 
 - Nessuna lezione trattenuta. **HTTP 200** su `registroimprese.infocamere.it`, `agenziaentrate.gov.it` (scheda IVA), `agid.gov.it` (PEC).
 - *Nota (Bassa)*: restano citati `AA9/12`, `ATECO`, `SCIA/SUAP` e `ComUnica` senza importi; nessuna soglia o tariffa è stata introdotta nella traduzione.
+
+### 31. `modulo-99-kit-checklist` (3/3 lezioni pubblicate)
+
+- Nessuna lezione trattenuta. **HTTP 200** su `anagrafenazionale.interno.it`, `acn.gov.it`, `commissariatodips.it`.
+- Fine del Blocco 4C: nessuna fonte morta in questo modulo.

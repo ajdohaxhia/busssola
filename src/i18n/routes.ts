@@ -196,7 +196,7 @@ export const MODULE_EN_SLUGS: Record<string, { slug: string; publishedEn: boolea
     'modulo-35-giustizia-cittadino': { slug: 'civil-justice-for-citizens', publishedEn: true },
     'modulo-36-animali-affezione': { slug: 'pets-and-registration', publishedEn: true },
     'modulo-37-impresa-camerale': { slug: 'sole-traders-and-chamber-of-commerce', publishedEn: true },
-    'modulo-99-kit-checklist': { slug: 'document-kits-and-checklists', publishedEn: false },
+    'modulo-99-kit-checklist': { slug: 'document-kits-and-checklists', publishedEn: true },
     'cambio-residenza': { slug: 'change-of-residence', publishedEn: true },
     'cie-richiesta': { slug: 'electronic-id-card-cie', publishedEn: true },
     'telefono-rubato': { slug: 'stolen-or-lost-phone', publishedEn: false },
@@ -1631,6 +1631,22 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
     'modulo-37-impresa-camerale/pec-impresa-e-camera': {
         itPath: '/moduli/modulo-37-impresa-camerale/pec-obbligatoria-impresa-e-registro/',
         enPath: '/en/guides/sole-traders-and-chamber-of-commerce/business-pec/',
+        publishedEn: true,
+    },
+    // --- FASE 4: Modulo 99 (Kit e checklist) ---
+    'modulo-99-kit-checklist/kit-documenti-personali': {
+        itPath: '/moduli/modulo-99-kit-checklist/kit-documenti-personali/',
+        enPath: '/en/guides/document-kits-and-checklists/personal-document-kit/',
+        publishedEn: true,
+    },
+    'modulo-99-kit-checklist/kit-sicurezza-account': {
+        itPath: '/moduli/modulo-99-kit-checklist/kit-sicurezza-account/',
+        enPath: '/en/guides/document-kits-and-checklists/account-security-kit/',
+        publishedEn: true,
+    },
+    'modulo-99-kit-checklist/kit-telefono-rubato': {
+        itPath: '/moduli/modulo-99-kit-checklist/kit-telefono-rubato-emergenza/',
+        enPath: '/en/guides/document-kits-and-checklists/stolen-phone-kit/',
         publishedEn: true,
     },
     // --- FASE 4: Moduli trattenuti integralmente (Blocco 4A) ---

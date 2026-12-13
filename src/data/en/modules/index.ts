@@ -25,6 +25,7 @@ import { EN_MODULO_33 } from './modulo-33-concorsi-pa'
 import { EN_MODULO_34 } from './modulo-34-aire-esteri'
 import { EN_MODULO_35 } from './modulo-35-giustizia-cittadino'
 import { EN_MODULO_37 } from './modulo-37-impresa-camerale'
+import { EN_MODULO_99 } from './modulo-99-kit-checklist'
 import { EN_MODULO_09 } from './modulo-09-documenti-identita'
 import { EN_CIE_RICHIESTA } from './cie-richiesta'
 import { EN_CAMBIO_RESIDENZA } from './cambio-residenza'
@@ -73,6 +74,7 @@ export const EN_MODULES_MAP: Record<string, EnglishModuleTranslation> = {
     'modulo-34-aire-esteri': EN_MODULO_34,
     'modulo-35-giustizia-cittadino': EN_MODULO_35,
     'modulo-37-impresa-camerale': EN_MODULO_37,
+    'modulo-99-kit-checklist': EN_MODULO_99,
     'modulo-09-documenti-identita': EN_MODULO_09,
     'cie-richiesta': EN_CIE_RICHIESTA,
     'cambio-residenza': EN_CAMBIO_RESIDENZA,
