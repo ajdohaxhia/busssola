@@ -1,5 +1,15 @@
 # Changelog
 
+## [Seconda verifica delle correzioni] - 2026-12-13
+### Fixed
+- Permesso di soggiorno: rinnovo almeno 90 giorni prima della scadenza, non 60 (art. 5 c. 4 D.Lgs. 286/1998, D.Lgs. 83/2026).
+- Ricongiungimento familiare: servono 2 anni di soggiorno legale di chi fa domanda, con eccezioni (art. 28 c. 1-bis).
+- Riscaldamento: limite di legge 20°C + 2°C, non 19°C (D.P.R. 74/2013, art. 3).
+- NASpI dopo dimissioni: i contributi non devono essere per forza con lo stesso datore; aggiunte le eccezioni.
+- Rateizzazione AdER documentata: modelli RDF e RDG anche fino a 120.000 euro.
+- Carta «Dedicata a te» 2026: solo alimentari anche in notizia, scadenza e kit.
+- Passaporto, SPID, PUK della CIE, TFR e disconoscimento bancario: rimossi i residui delle vecchie regole.
+
 ## [Correzioni dei dati — Priorità 5: link] - 2026-12-13
 ### Fixed
 - **Link IRPEF**: `/portale/come-si-paga-l-irpef6` sostituito con la pagina aggiornata `/portale/come-si-paga-l-irpef` in notizie, fonti ufficiali e `sourceOfTruth`.

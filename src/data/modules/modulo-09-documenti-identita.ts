@@ -31,10 +31,10 @@ export const modulo_09_documenti_identita: Module = {
                 'Tessera sanitaria (per il codice fiscale)',
                 'Smartphone con fotocamera'
             ],
-            estimatedCosts: 'Gratis (il riconoscimento di persona o video può essere a pagamento)',
+            estimatedCosts: 'Dipende dal gestore: alcuni sono gratuiti, altri chiedono un canone annuale dal secondo anno o un costo per il riconoscimento',
             timeToComplete: '15-20 minuti per la registrazione, attivazione variabile',
             steps: [
-                'Scegli un Identity Provider (es. Poste Italiane, Aruba, Sielte)',
+                'Confronta i gestori su spid.gov.it e controlla costo di attivazione e canone annuale prima di scegliere',
                 'Inserisci i tuoi dati anagrafici sul sito del provider',
                 'Crea le tue credenziali (username e password)',
                 'Scegli la modalità di riconoscimento (CIE, firma digitale, di persona o video)',

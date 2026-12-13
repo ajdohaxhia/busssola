@@ -309,8 +309,8 @@ export const modulo_22_universita_giovani: Module = {
                 },
                 {
                     title: 'Orientamento al lavoro',
-                    organization: 'Anpal / Ministero del Lavoro',
-                    url: 'https://www.anpal.gov.it/',
+                    organization: 'Ministero del Lavoro',
+                    url: 'https://www.lavoro.gov.it/',
                     type: 'official',
                     usedFor: 'Consigli per la ricerca attiva di lavoro.',
                     lastCheckedAt: '2026-05-14'
@@ -586,8 +586,8 @@ export const modulo_22_universita_giovani: Module = {
             sources: [
                 {
                     title: 'Garanzia Giovani Italia',
-                    organization: 'ANPAL',
-                    url: 'https://www.anpal.gov.it/garanzia-giovani',
+                    organization: 'Ministero del Lavoro',
+                    url: 'https://www.lavoro.gov.it/',
                     type: 'official',
                     usedFor: 'Accesso al programma e regole.',
                     lastCheckedAt: '2026-05-16'

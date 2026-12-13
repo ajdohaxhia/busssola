@@ -209,8 +209,8 @@ export const modulo_12_lavoro_diritti: Module = {
             sources: [
                 {
                     title: 'Guida alla ricerca del lavoro',
-                    organization: 'ANPAL',
-                    url: 'https://www.anpal.gov.it/',
+                    organization: 'Ministero del Lavoro',
+                    url: 'https://www.lavoro.gov.it/',
                     type: 'official',
                     usedFor: 'Consigli carriera',
                     lastCheckedAt: '2026-05-14'

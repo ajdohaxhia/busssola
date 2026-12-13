@@ -128,8 +128,8 @@ export const CIVIC_TEMPLATES: CivicTemplate[] = [
             'Non inviare alcuna domanda: l’INPS stila le graduatorie e le invia ai Comuni di residenza.',
             'Verifica se sei presente nella graduatoria pubblicata sul sito del tuo Comune (con numero di protocollo DSU) e attendi la lettera comunale.',
             'Recati presso qualsiasi ufficio postale con documento, codice fiscale e lettera del Comune per ritirare la Postepay precaricata con 500 euro (o farla ricaricare se già posseduta dallo scorso anno).',
-            'Scadenza fondamentale: effettua il primo pagamento entro la scadenza perentoria di metà dicembre, altrimenti la carta viene disattivata e il contributo revocato.',
-            'Utilizza la carta per acquistare beni alimentari di prima necessità, carburanti o abbonamenti al trasporto pubblico nei negozi convenzionati.'
+            'Scadenza fondamentale: effettua il primo pagamento entro il 16 dicembre 2026, altrimenti la carta viene disattivata e il contributo revocato.',
+            'Utilizza la carta per acquistare beni alimentari di prima necessità, esclusi gli alcolici, nei negozi convenzionati. Nel 2026 non copre carburanti e trasporti.'
         ],
         dontForget: [
             'Il mancato primo acquisto entro la scadenza di dicembre comporta la decadenza irreversibile dal beneficio di 500 euro',
@@ -344,6 +344,7 @@ export const CIVIC_TEMPLATES: CivicTemplate[] = [
         documents: ['SPID/CIE', 'IBAN', 'Dati ultimo rapporto', 'Lettera di cessazione se ce l’hai'],
         steps: [
             'Verifica 13 settimane di contribuzione nei 4 anni.',
+            'Se ti sei dimesso da un contratto a tempo indeterminato nei 12 mesi prima, servono 13 settimane maturate dopo quelle dimissioni, salvo eccezioni come la giusta causa (L. 207/2024).',
             'Invia domanda INPS entro 68 giorni dalla cessazione.',
             'La domanda vale come DID; vai al CPI per il patto di servizio.',
             'Dal 2026 l’anticipo per autoimprenditorialità è in due rate (70% e 30%), secondo la legge di bilancio 2026.',

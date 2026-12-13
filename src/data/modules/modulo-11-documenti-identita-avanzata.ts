@@ -45,14 +45,14 @@ export const modulo_11_documenti_identita_avanzata: Module = {
                 'Modulo stampato della richiesta',
                 'Documento di identità valido e fotocopia',
                 '2 foto tessera identiche e recenti',
-                'Ricevuta del bollettino postale',
+                'Ricevuta del pagamento pagoPA di 42,70€',
                 'Contributo amministrativo (marca da bollo)',
                 'Ricevuta di prenotazione'
             ],
             commonErrors: [
                 'Sottovalutare i tempi di attesa for l\'appuntamento',
                 'Portare una sola foto tessera',
-                'Sbagliare l\'intestazione del bollettino postale'
+                'Pagare con il vecchio bollettino da 42,50€ invece che con pagoPA'
             ],
             askHelpWhen: [
                 'Se hai urgenza documentata (salute, lavoro, studio)',
@@ -62,7 +62,7 @@ export const modulo_11_documenti_identita_avanzata: Module = {
             officialLinks: ['https://passaportonline.poliziadistato.it/'],
             checklist: [
                 'Prenotazione effettuata online',
-                'Bollettino postale pagato',
+                'Pagamento pagoPA di 42,70€ effettuato',
                 'Marca da bollo acquistata',
                 'Foto tessera conformi',
                 'Modulo di richiesta compilato',
@@ -378,7 +378,7 @@ export const modulo_11_documenti_identita_avanzata: Module = {
             steps: [
                 'Controlla la ricevuta cartacea rilasciata dal Comune (contiene la prima metà)',
                 'Controlla la lettera di accompagnamento ricevuta per posta (contiene la seconda metà)',
-                'Se non hai nulla, usa la funzione di recupero su App CieID (se avevi attivato il recupero)'
+                'Se non hai nulla, recupera il PUK dall\'app CieID con un telefono NFC: servono i contatti dati al Comune e 48 ore di attesa. Con il PUK puoi creare un nuovo PIN'
             ],
             doNow: [
                 'Controlla la ricevuta cartacea rilasciata dal Comune',
@@ -667,7 +667,7 @@ export const modulo_11_documenti_identita_avanzata: Module = {
             ],
             dontDo: [
                 'Non pensare che basti l\'iscrizione sul passaporto dei genitori (non è più valida)',
-                'Non dimenticare l\'originale del documento dell\'altro genitore se non è presente'
+                'Se l\'altro genitore non è presente, non dimenticare il suo assenso firmato in originale e la fotocopia firmata del suo documento'
             ],
             checklist: [
                 'Atto di assenso firmato',
@@ -775,7 +775,7 @@ export const modulo_11_documenti_identita_avanzata: Module = {
             mainEntity: 'AgID',
             steps: [
                 'Vai sul sito ufficiale spid.gov.it e confronta i "Identity Provider"',
-                'Verifica quali offrono il riconoscimento gratuito (es. di persona alle Poste o con CIE/CNS)',
+                'Verifica quali sono davvero gratuiti: alcuni gestori, come PosteID e Aruba, chiedono un canone annuale dal secondo anno',
                 'Controlla i costi per il riconoscimento via webcam se non vuoi uscire di casa',
                 'Scegli in base alla facilità d\'uso dell\'app (leggi le recensioni sugli store)'
             ],

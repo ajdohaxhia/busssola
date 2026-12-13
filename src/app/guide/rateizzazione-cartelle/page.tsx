@@ -40,7 +40,7 @@ const PLANS_COMPARISON = [
         threshold: 'Fino a 120.000 € per richiesta',
         duration: 'Da 85 a 120 rate (2025-2026); da 97 a 120 (2027-2028); da 109 a 120 dal 2029',
         requirements: 'Serve documentare la difficoltà: ISEE per persone fisiche e ditte individuali semplificate, indici di liquidità o Alfa per gli altri',
-        channel: 'Modello RS con documentazione, invio telematico o sportello AdER',
+        channel: 'Modello RDF (persone fisiche e ditte individuali semplificate) o RDG (altri soggetti), via PEC, online o allo sportello',
     },
     {
         type: 'Documentata oltre 120.000 €',

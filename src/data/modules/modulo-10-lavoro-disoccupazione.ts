@@ -80,7 +80,7 @@ export const modulo_10_lavoro_disoccupazione: Module = {
                 { q: 'Entro quando va fatta la domanda NASpI?', a: 'Hai 68 giorni di tempo dalla data di cessazione del rapporto di lavoro. Se la fai entro 8 giorni, la disoccupazione parte subito; altrimenti parte dal giorno dopo la domanda.' },
                 { q: 'Cosa succede se trovo un nuovo lavoro?', a: 'Se il lavoro è breve (sotto i 6 mesi) la NASpI viene sospesa. Se superi certi limiti di reddito o durata, decade. Va sempre comunicato all\'INPS tramite NASpI-COM.' },
                 { q: 'La NASpI vale per i dipendenti pubblici?', a: 'No, la NASpI è per i lavoratori del settore privato con contratto subordinato. I dipendenti pubblici a tempo indeterminato non ne hanno diritto.' },
-                { q: 'Mi sono dimesso e poi mi hanno licenziato: ho diritto alla NASpI?', a: 'Sì, ma solo se tra le dimissioni e il licenziamento hai versato almeno 13 settimane di contributi con il datore che ti ha licenziato. Le dimissioni devono essere arrivate nei 12 mesi precedenti il licenziamento (L. 207/2024, Circolare INPS 98/2025).' }
+                { q: 'Mi sono dimesso e poi mi hanno licenziato: ho diritto alla NASpI?', a: 'Dipende. Se ti eri dimesso da un contratto a tempo indeterminato nei 12 mesi prima del licenziamento, servono almeno 13 settimane di contributi maturate dopo quelle dimissioni. La regola non si applica, per esempio, alle dimissioni per giusta causa o nel periodo protetto di maternità e paternità (L. 207/2024, Circolare INPS 98/2025).' }
             ],
             relatedLessons: ['naspi-stato-controllo', 'naspi-com-variazioni', 'did-procedura-online'],
             sources: [
@@ -439,7 +439,7 @@ export const modulo_10_lavoro_disoccupazione: Module = {
                 {
                     title: 'Guida al portale SIISL',
                     organization: 'Ministero del Lavoro',
-                    url: 'https://www.anpal.gov.it/',
+                    url: 'https://siisl.lavoro.gov.it/',
                     type: 'official',
                     usedFor: 'Istruzioni operative',
                     lastCheckedAt: '2026-05-14'

@@ -11,7 +11,7 @@ const COMPARISONS = [
         category: 'Identità e Documenti',
         tag: 'Molto Richiesto',
         summary: 'Tabella comparativa dettagliata tra SPID (Identity Provider privati), Carta d’Identità Elettronica (CIE 3.0) e la nuova funzionalità IT-Wallet su App IO. Costi, livelli di sicurezza (LoA 1, 2, 3), requisiti hardware e supporto all’estero.',
-        verdict: 'Se hai la CIE e uno smartphone con NFC, attiva subito CieID con livello 2 e 3: è gratuita, statale e valida a vita. Tieni uno SPID gratuito di riserva se il tuo telefono non ha NFC.',
+        verdict: 'Se hai la CIE e uno smartphone con NFC, attiva subito CieID con livello 2 e 3: è statale, senza canone e dura 10 anni. Tieni uno SPID gratuito di riserva se il tuo telefono non ha NFC.',
         href: '/confronti/spid-cie-it-wallet',
     },
     {

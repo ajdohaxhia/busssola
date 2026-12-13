@@ -160,7 +160,7 @@ export const CIVIC_DEADLINES: CivicDeadline[] = [
         title: 'Carta «Dedicata a te» 500€: termine perentorio primo acquisto nei negozi convenzionati',
         category: 'famiglia',
         entity: 'MASAF / INPS / Comuni',
-        summary: 'I beneficiari che hanno ritirato la Postepay da 500 euro devono effettuare almeno una prima transazione (spesa alimentare o carburante) entro metà dicembre per attivare definitivamente la scheda.',
+        summary: 'I beneficiari che hanno ritirato la Postepay da 500 euro devono effettuare almeno una prima transazione di spesa alimentare entro mercoledì 16 dicembre 2026. Chi non usa la carta perde l’intero contributo del 2026.',
         whoIsAffected: 'Famiglie con ISEE fino a 15.000 euro assegnatarie della social card 2026.',
         whatToDo: 'Esegui almeno una spesa alimentare presso un supermercato o negozio convenzionato.',
         whatHappensIfNot: 'Decadenza irreversibile dal beneficio e blocco automatico della carta.',
