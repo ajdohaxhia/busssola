@@ -912,3 +912,8 @@ Tutti gli URL esterni presenti in `src/data/deadlines.ts` (21 URL) sono stati ve
 
 - Nessuna lezione trattenuta. **HTTP 200** su `giustizia.it` (portale, pagina patrocinio, registro mediazione), `mediazione.giustizia.it`, `inpa.gov.it`.
 - *Nota (Bassa)*: i riferimenti normativi (`DPR 115/2002`, `d.lgs. 28/2010`, `d.lgs. 149/2022`) restano identici; nessun importo di reddito è fissato, come nel testo italiano.
+
+### 30. `modulo-37-impresa-camerale` (4/4 lezioni pubblicate)
+
+- Nessuna lezione trattenuta. **HTTP 200** su `registroimprese.infocamere.it`, `agenziaentrate.gov.it` (scheda IVA), `agid.gov.it` (PEC).
+- *Nota (Bassa)*: restano citati `AA9/12`, `ATECO`, `SCIA/SUAP` e `ComUnica` senza importi; nessuna soglia o tariffa è stata introdotta nella traduzione.

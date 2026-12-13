@@ -195,7 +195,7 @@ export const MODULE_EN_SLUGS: Record<string, { slug: string; publishedEn: boolea
     'modulo-34-aire-esteri': { slug: 'aire-and-italians-abroad', publishedEn: true },
     'modulo-35-giustizia-cittadino': { slug: 'civil-justice-for-citizens', publishedEn: true },
     'modulo-36-animali-affezione': { slug: 'pets-and-registration', publishedEn: true },
-    'modulo-37-impresa-camerale': { slug: 'sole-traders-and-chamber-of-commerce', publishedEn: false },
+    'modulo-37-impresa-camerale': { slug: 'sole-traders-and-chamber-of-commerce', publishedEn: true },
     'modulo-99-kit-checklist': { slug: 'document-kits-and-checklists', publishedEn: false },
     'cambio-residenza': { slug: 'change-of-residence', publishedEn: true },
     'cie-richiesta': { slug: 'electronic-id-card-cie', publishedEn: true },
@@ -1610,6 +1610,27 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
     'modulo-35-giustizia-cittadino/dove-trovare-uffici-giudiziari': {
         itPath: '/moduli/modulo-35-giustizia-cittadino/come-trovare-uffici-giudiziari-su-giustizia-it/',
         enPath: '/en/guides/civil-justice-for-citizens/finding-court-offices/',
+        publishedEn: true,
+    },
+    // --- FASE 4: Modulo 37 (Impresa e visura camerale) ---
+    'modulo-37-impresa-camerale/visura-camerale-come-ottenerla': {
+        itPath: '/moduli/modulo-37-impresa-camerale/come-ottenere-la-visura-camerale/',
+        enPath: '/en/guides/sole-traders-and-chamber-of-commerce/getting-a-company-report/',
+        publishedEn: true,
+    },
+    'modulo-37-impresa-camerale/impresa-individuale-orientamento': {
+        itPath: '/moduli/modulo-37-impresa-camerale/aprire-impresa-individuale-orientamento/',
+        enPath: '/en/guides/sole-traders-and-chamber-of-commerce/opening-a-sole-trader/',
+        publishedEn: true,
+    },
+    'modulo-37-impresa-camerale/leggere-visura-camerale': {
+        itPath: '/moduli/modulo-37-impresa-camerale/come-leggere-una-visura-camerale/',
+        enPath: '/en/guides/sole-traders-and-chamber-of-commerce/reading-a-company-report/',
+        publishedEn: true,
+    },
+    'modulo-37-impresa-camerale/pec-impresa-e-camera': {
+        itPath: '/moduli/modulo-37-impresa-camerale/pec-obbligatoria-impresa-e-registro/',
+        enPath: '/en/guides/sole-traders-and-chamber-of-commerce/business-pec/',
         publishedEn: true,
     },
     // --- FASE 4: Moduli trattenuti integralmente (Blocco 4A) ---
