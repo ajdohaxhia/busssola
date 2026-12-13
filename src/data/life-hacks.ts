@@ -2,15 +2,15 @@ import { LifeHack } from '@/types';
 
 export const LIFE_HACKS: LifeHack[] = [
     {
-        title: "Bonus Natale 100€: come richiedere l'indennità al datore prima di dicembre",
+        title: "Bonus Natale 100€: la misura è finita, valeva solo per il 2024",
         slug: "richiesta-bonus-natale-autocertificazione",
         category: "soldi",
         target: ["lavoratori", "famiglie", "cittadini"],
         difficulty: "facile",
         time: "10 minuti",
-        benefit: "Ricevere fino a 100€ netti aggiuntivi con la tredicesima mensilità senza attendere il 730 dell'anno prossimo",
-        summary: "Guida rapida per dipendenti privati e pubblici: requisiti D.L. 167/2024 (aperto a conviventi e genitori soli), fac-simile autocertificazione e invio su NoiPA.",
-        whyUseful: "Il datore di lavoro non può erogare il bonus in automatico: senza la tua richiesta scritta firmata con i codici fiscali dei figli, l'indennità non viene caricata nel cedolino di dicembre.",
+        benefit: "Capire perché il bonus non spetta più e come controllare un 730 del 2024 che lo ha incluso",
+        summary: "Misura conclusa: il Bonus Natale da 100 euro è stato pagato solo nel 2024 e non è stato riproposto per il 2025 e il 2026. Il trucco resta come archivio della procedura D.L. 167/2024.",
+        whyUseful: "Serve a non perdere tempo: molti siti lo presentano ancora come disponibile, ma il datore di lavoro non può più erogarlo né recuperarlo nel 730.",
         steps: [
             "Verifica di avere reddito annuo stimato entro i 28.000€, almeno un figlio a carico e capienza IRPEF lorda.",
             "Recupera il codice fiscale del figlio (o figli) fiscalmente a carico e del coniuge o convivente.",
@@ -26,6 +26,7 @@ export const LIFE_HACKS: LifeHack[] = [
             "Richiederlo se l'imposta lorda è azzerata dalle detrazioni (mancanza di capienza fiscale)"
         ],
         limitations: [
+            "Misura conclusa: valeva solo per il periodo d'imposta 2024 e non è stata riproposta per il 2025 né per il 2026",
             "Non spetta ai titolari di partita IVA o ai pensionati (riservato al lavoro dipendente)",
             "L'importo di 100€ è riparametrato sui giorni di detrazione da lavoro prestati nell'anno"
         ],
@@ -37,11 +38,11 @@ export const LIFE_HACKS: LifeHack[] = [
                 organization: "MEF",
                 url: "https://www.mef.gov.it/focus/Bonus-Natale-lavoratori-dipendenti/",
                 type: "official",
-                usedFor: "Requisiti e normativa",
-                lastCheckedAt: "2026-11-08"
+                usedFor: "Requisiti della misura 2024, conclusa",
+                lastCheckedAt: "2026-12-13"
             }
         ],
-        lastReviewedAt: "2026-11-08",
+        lastReviewedAt: "2026-12-13",
         badges: ["Soldi", "Lavoro", "Risparmia tempo"]
     },
     {

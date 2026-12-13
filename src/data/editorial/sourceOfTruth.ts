@@ -49,7 +49,7 @@ export const EDITORIAL_SOURCE_OF_TRUTH: Record<string, EditorialFactRecord> = {
         geographicApplicability: 'nazionale',
         applicabilityYear: '2024 (recuperabile nel 730)',
         substantiveSummary: 'Indennità fino a 100 euro netti per lavoratori dipendenti con reddito fino a 28.000 euro e almeno un figlio a carico. Non è una misura strutturale automatica per gli anni successivi.',
-        caveatsAndLimitations: 'Chi non ha presentato la richiesta scritta al datore per la tredicesima può recuperare la somma a credito nel Modello 730.',
+        caveatsAndLimitations: 'Misura conclusa: è stata pagata solo per il periodo d’imposta 2024 e non è stata riproposta per il 2025 né per il 2026. Chi non ha presentato la richiesta scritta al datore per la tredicesima 2024 poteva recuperare la somma a credito nel Modello 730.',
         internalUrl: '/novita/bonus-natale-100-euro-guida-modulo-noipa-2026',
     },
     'canone-rai-esenzione': {

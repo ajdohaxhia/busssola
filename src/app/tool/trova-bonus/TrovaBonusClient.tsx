@@ -30,7 +30,8 @@ export function TrovaBonusClient() {
     const matchedBenefits = useMemo(() => {
         // Parse ISEE upper bound
         let iseeValue: number = 999999
-        if (iseeRange === 'under_9k') iseeValue = 9530
+        if (iseeRange === 'under_9796') iseeValue = 9796
+        else if (iseeRange === 'under_10140') iseeValue = 10140
         else if (iseeRange === 'under_15k') iseeValue = 15000
         else if (iseeRange === 'under_20k') iseeValue = 20000
         else if (iseeRange === 'under_35k') iseeValue = 35000
@@ -168,8 +169,9 @@ export function TrovaBonusClient() {
                             onChange={(e) => setIseeRange(e.target.value)}
                             className="w-full px-3 py-2 text-xs md:text-sm bg-background border border-border rounded-lg text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
                         >
-                            <option value="under_9k">Fino a 9.530€ (Disagio economico acuto)</option>
-                            <option value="under_15k">Tra 9.531€ e 15.000€ (Soglia Carta Dedicata a Te)</option>
+                            <option value="under_9796">Fino a 9.796€ (bonus sociali bollette)</option>
+                            <option value="under_10140">Tra 9.797€ e 10.140€ (ADI e SFL)</option>
+                            <option value="under_15k">Tra 10.141€ e 15.000€ (Carta Dedicata a Te)</option>
                             <option value="under_20k">Tra 15.001€ e 20.000€</option>
                             <option value="under_35k">Tra 20.001€ e 35.000€</option>
                             <option value="under_40k">Tra 35.001€ e 40.000€ (Soglia Bonus Asilo Nido)</option>

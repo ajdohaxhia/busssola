@@ -4,6 +4,7 @@ import { useState, useMemo } from 'react'
 import {
     Info,
 } from 'lucide-react'
+import { calcolaStipendioNetto } from '@/lib/calcolo-stipendio'
 
 const REGIONAL_RATES: Record<string, { name: string; rate: number }> = {
     lombardia: { name: 'Lombardia', rate: 0.014 },
@@ -36,92 +37,25 @@ export function StipendioNettoClient() {
     const [hasDependentSpouse, setHasDependentSpouse] = useState<boolean>(false)
 
     const calculation = useMemo(() => {
-        // 1. Contributi previdenziali IVS a carico del lavoratore
-        const ivsRate = contractType === 'apprendistato' ? 0.0584 : 0.0919
-        const ivsContributions = ral * ivsRate
-
-        // 2. Imponibile Fiscale IRPEF
-        const taxableIncome = Math.max(0, ral - ivsContributions)
-
-        // 3. IRPEF Lorda calcolata sui 3 scaglioni vigenti:
-        // - fino a 28.000€: 23%
-        // - da 28.001€ a 50.000€: 35%
-        // - oltre 50.000€: 43%
-        let grossIrpef = 0
-        if (taxableIncome <= 28000) {
-            grossIrpef = taxableIncome * 0.23
-        } else if (taxableIncome <= 50000) {
-            grossIrpef = 28000 * 0.23 + (taxableIncome - 28000) * 0.35
-        } else {
-            grossIrpef = 28000 * 0.23 + (50000 - 28000) * 0.35 + (taxableIncome - 50000) * 0.43
-        }
-
-        // 4. Detrazione da lavoro dipendente (art. 13 TUIR)
-        let workDeduction = 0
-        if (taxableIncome <= 15000) {
-            workDeduction = 1955
-        } else if (taxableIncome <= 28000) {
-            workDeduction = 1910 + 1190 * ((28000 - taxableIncome) / 13000)
-        } else if (taxableIncome <= 50000) {
-            workDeduction = 1910 * ((50000 - taxableIncome) / 22000)
-        } else {
-            workDeduction = 0
-        }
-
-        // 5. Detrazione coniuge a carico (art. 12 TUIR)
-        let spouseDeduction = 0
-        if (hasDependentSpouse) {
-            if (taxableIncome <= 15000) {
-                spouseDeduction = 800 - 110 * (taxableIncome / 15000)
-            } else if (taxableIncome <= 40000) {
-                spouseDeduction = 690
-            } else if (taxableIncome <= 80000) {
-                spouseDeduction = 690 * ((80000 - taxableIncome) / 40000)
-            }
-        }
-
-        const totalDeductions = workDeduction + spouseDeduction
-
-        // 6. IRPEF Netta
-        const netIrpef = Math.max(0, grossIrpef - totalDeductions)
-
-        // 7. Addizionali regionali e comunali
         const regRate = REGIONAL_RATES[selectedRegion]?.rate || 0.017
-        const regionalTax = taxableIncome * regRate
-        const municipalTax = taxableIncome * 0.008 // Stima media aliquota comunale 0,8%
-        const totalAddizionali = regionalTax + municipalTax
-
-        // 8. Netto Annuo e Netto Mensile
-        const netAnnual = Math.max(0, taxableIncome - netIrpef - totalAddizionali)
-        const netMonthly = netAnnual / months
-
-        // 9. Costo aziendale indicativo (RAL + contributi c/azienda ~28% + TFR 7.41% + INAIL ~2%)
-        const companyCost = ral * 1.34
-
-        // Percentuali per grafico di distribuzione
-        const netPercent = (netAnnual / ral) * 100
-        const ivsPercent = (ivsContributions / ral) * 100
-        const taxesPercent = ((netIrpef + totalAddizionali) / ral) * 100
-
+        const result = calcolaStipendioNetto({
+            ral,
+            months,
+            contractType,
+            regionalRate: regRate,
+            municipalRate: 0.008,
+            hasDependentSpouse,
+        })
         return {
-            ivsContributions,
-            taxableIncome,
-            grossIrpef,
-            workDeduction,
-            spouseDeduction,
-            totalDeductions,
-            netIrpef,
-            regionalTax,
-            municipalTax,
-            totalAddizionali,
-            netAnnual,
-            netMonthly,
-            companyCost,
-            netPercent,
-            ivsPercent,
-            taxesPercent,
+            ...result,
+            // Costo aziendale indicativo (RAL + contributi c/azienda ~28% + TFR 7,41% + INAIL ~2%)
+            companyCost: ral * 1.34,
         }
     }, [ral, months, contractType, selectedRegion, hasDependentSpouse])
+
+    // Le somme esenti e il trattamento integrativo si aggiungono al netto:
+    // il grafico va normalizzato per non superare il 100%.
+    const chartScale = Math.max(100, calculation.totalPercent)
 
     const formatCur = (val: number) => {
         return new Intl.NumberFormat('it-IT', {
@@ -345,17 +279,17 @@ export function StipendioNettoClient() {
                 </h3>
                 <div className="w-full h-5 bg-surface-muted rounded-full overflow-hidden flex">
                     <div
-                        style={{ width: `${calculation.netPercent}%` }}
+                        style={{ width: `${(calculation.netPercent / chartScale) * 100}%` }}
                         className="bg-emerald-500 h-full transition-all duration-300"
                         title={`Stipendio Netto: ${formatCur(calculation.netAnnual)} (${calculation.netPercent.toFixed(1)}%)`}
                     />
                     <div
-                        style={{ width: `${calculation.ivsPercent}%` }}
+                        style={{ width: `${(calculation.ivsPercent / chartScale) * 100}%` }}
                         className="bg-blue-500 h-full transition-all duration-300"
                         title={`Contributi IVS Pensione: ${formatCur(calculation.ivsContributions)} (${calculation.ivsPercent.toFixed(1)}%)`}
                     />
                     <div
-                        style={{ width: `${calculation.taxesPercent}%` }}
+                        style={{ width: `${(calculation.taxesPercent / chartScale) * 100}%` }}
                         className="bg-amber-500 h-full transition-all duration-300"
                         title={`Imposte IRPEF + Addizionali: ${formatCur(calculation.netIrpef + calculation.totalAddizionali)} (${calculation.taxesPercent.toFixed(1)}%)`}
                     />
@@ -409,15 +343,36 @@ export function StipendioNettoClient() {
                             <td className="p-4 text-secondary text-xs hidden md:table-cell">Reddito su cui vengono calcolate le aliquote IRPEF a scaglioni</td>
                         </tr>
                         <tr className="hover:bg-surface-muted/20 text-muted">
-                            <td className="p-4">IRPEF Lorda (Scaglioni 23% / 35% / 43%)</td>
+                            <td className="p-4">IRPEF Lorda (Scaglioni 23% / 33% / 43%)</td>
                             <td className="p-4 text-right font-mono">{formatCurDec(calculation.grossIrpef)}</td>
                             <td className="p-4 text-secondary text-xs hidden md:table-cell">Imposta calcolata al lordo delle detrazioni fiscali</td>
                         </tr>
                         <tr className="hover:bg-surface-muted/20 text-emerald-600 dark:text-emerald-400">
                             <td className="p-4 font-semibold">+ Detrazioni Lavoro Dipendente</td>
                             <td className="p-4 text-right font-mono font-semibold">+{formatCurDec(calculation.workDeduction)}</td>
-                            <td className="p-4 text-secondary text-xs hidden md:table-cell">Art. 13 TUIR: importo decrescente fino ad azzerarsi a 50.000€</td>
+                            <td className="p-4 text-secondary text-xs hidden md:table-cell">Art. 13 TUIR, più 65€ tra 25.000€ e 35.000€; decrescente fino ad azzerarsi a 50.000€</td>
                         </tr>
+                        {calculation.cuneoDeduction > 0 && (
+                            <tr className="hover:bg-surface-muted/20 text-emerald-600 dark:text-emerald-400">
+                                <td className="p-4 font-semibold">+ Ulteriore detrazione cuneo fiscale</td>
+                                <td className="p-4 text-right font-mono font-semibold">+{formatCurDec(calculation.cuneoDeduction)}</td>
+                                <td className="p-4 text-secondary text-xs hidden md:table-cell">1.000€ da 20.000€ a 32.000€; poi 1.000 × (40.000 − reddito) / 8.000 fino a 40.000€</td>
+                            </tr>
+                        )}
+                        {calculation.esenteCuneo > 0 && (
+                            <tr className="hover:bg-surface-muted/20 text-emerald-600 dark:text-emerald-400">
+                                <td className="p-4 font-semibold">+ Somma esente cuneo fiscale (non tassata)</td>
+                                <td className="p-4 text-right font-mono font-semibold">+{formatCurDec(calculation.esenteCuneo)}</td>
+                                <td className="p-4 text-secondary text-xs hidden md:table-cell">7,1% fino a 8.500€; 5,3% fino a 15.000€; 4,8% fino a 20.000€. Si aggiunge al netto</td>
+                            </tr>
+                        )}
+                        {calculation.trattamentoIntegrativo > 0 && (
+                            <tr className="hover:bg-surface-muted/20 text-emerald-600 dark:text-emerald-400">
+                                <td className="p-4 font-semibold">+ Trattamento integrativo</td>
+                                <td className="p-4 text-right font-mono font-semibold">+{formatCurDec(calculation.trattamentoIntegrativo)}</td>
+                                <td className="p-4 text-secondary text-xs hidden md:table-cell">1.200€ se il reddito è fino a 15.000€ e l&apos;IRPEF lorda supera la detrazione lavoro meno 75€</td>
+                            </tr>
+                        )}
                         {hasDependentSpouse && (
                             <tr className="hover:bg-surface-muted/20 text-emerald-600 dark:text-emerald-400">
                                 <td className="p-4 font-semibold">+ Detrazione Coniuge a Carico</td>
@@ -438,7 +393,7 @@ export function StipendioNettoClient() {
                         <tr className="hover:bg-surface-muted/40 bg-primary/10 text-primary font-bold text-base">
                             <td className="p-4">= Stipendio Netto Annuo</td>
                             <td className="p-4 text-right font-mono">{formatCurDec(calculation.netAnnual)}</td>
-                            <td className="p-4 text-secondary text-xs hidden md:table-cell">Totale effettivamente percepito dal lavoratore nell’anno solare</td>
+                            <td className="p-4 text-secondary text-xs hidden md:table-cell">Totale percepito nell’anno: include somma esente e trattamento integrativo, che non sono tassati</td>
                         </tr>
                     </tbody>
                 </table>
@@ -461,7 +416,7 @@ export function StipendioNettoClient() {
             <div className="p-4 rounded-xl border border-border/70 bg-surface-muted text-xs text-secondary space-y-1.5">
                 <strong className="text-foreground font-semibold">Nota di trasparenza metodologica:</strong>
                 <p className="leading-relaxed">
-                    Questo simulatore applica rigorosamente le aliquote IRPEF a 3 scaglioni (23%, 35%, 43%) e le formule dell&apos;art. 13 TUIR. Trattandosi di una stima a scopo educativo, non tiene conto di specificità individuali come TFR a tassazione separata, indennità di trasferta, fringe benefit o aliquote comunali differenziate per singolo CAP.
+                    Questo simulatore applica le aliquote IRPEF 2026 a 3 scaglioni (23%, 33%, 43%), le formule dell&apos;art. 13 TUIR e il taglio del cuneo fiscale (L. 207/2024): ulteriore detrazione fino a 40.000€, somma esente fino a 20.000€ e trattamento integrativo. È una stima: le addizionali regionali e comunali nel file sono aliquote medie uniche, mentre molte Regioni e Comuni usano scaglioni e soglie di esenzione. Non tiene conto di TFR a tassazione separata, indennità di trasferta, fringe benefit o detrazioni per altri familiari.
                 </p>
             </div>
         </div>

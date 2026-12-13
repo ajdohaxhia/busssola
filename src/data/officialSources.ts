@@ -1643,7 +1643,7 @@ export const OFFICIAL_SOURCES: Record<string, OfficialSource> = {
   },
   mefBonusNatale2026: {
     id: 'mefBonusNatale2026',
-    name: "Ministero dell'Economia e delle Finanze — D.L. 167/2024 e disposizioni indennità una tantum (Bonus Natale)",
+    name: "Ministero dell'Economia e delle Finanze — D.L. 167/2024, Bonus Natale 2024 (misura conclusa)",
     ente: "MEF",
     url: "https://noipa.mef.gov.it/cl/bonus-natale",
     category: "soldi",
@@ -1651,7 +1651,7 @@ export const OFFICIAL_SOURCES: Record<string, OfficialSource> = {
   },
   adeBonusNataleCirc19: {
     id: 'adeBonusNataleCirc19',
-    name: "Agenzia delle Entrate — Circolari n. 19/E e 22/E: istruzioni applicative per il Bonus Natale 100 euro",
+    name: "Agenzia delle Entrate — Circolari n. 19/E e 22/E: Bonus Natale 2024, istruzioni applicative (misura conclusa)",
     ente: "Agenzia delle Entrate",
     url: "https://www.agenziaentrate.gov.it/portale/-/bonus-natale-2024-con-piu-beneficiari-in-una-circolare-i-chiarimenti-sulle-nuove-regole",
     category: "soldi",
@@ -1659,7 +1659,7 @@ export const OFFICIAL_SOURCES: Record<string, OfficialSource> = {
   },
   noipaBonusNatale2026: {
     id: 'noipaBonusNatale2026',
-    name: "NoiPA — Autocertificazione e richiesta telematica Bonus Natale per il personale dipendente pubblico",
+    name: "NoiPA — Bonus Natale 2024 per il personale pubblico: procedura di allora (misura conclusa)",
     ente: "NoiPA / MEF",
     url: "https://noipa.mef.gov.it/cl/servizi/indennita-bonus-natale",
     category: "lavoro",

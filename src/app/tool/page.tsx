@@ -30,7 +30,7 @@ const TOOLS = [
         badge: 'Nuovo · Scadenze Dicembre',
         icon: Calculator,
         time: '1 minuto',
-        summary: 'Calcola la tredicesima netta effettiva in arrivo a dicembre partendo dalla retribuzione mensile lorda o dalla RAL. Include calcolo dei ratei maturati (mesi lavorati su 12), contributi IVS, aliquota IRPEF senza detrazioni e verifica Bonus Natale fino a 100€.',
+        summary: 'Calcola la tredicesima netta effettiva in arrivo a dicembre partendo dalla retribuzione mensile lorda o dalla RAL. Include i ratei maturati (mesi lavorati su 12), i contributi IVS e l’aliquota IRPEF 2026 senza detrazioni.',
         href: '/tool/calcolo-tredicesima',
     },
     {

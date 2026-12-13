@@ -265,7 +265,7 @@ export default function Home() {
                             </span>
                             <h3 className="font-display font-semibold text-xl">Tredicesima Netta</h3>
                             <p className="text-sm text-secondary leading-relaxed">
-                                Simula la gratifica natalizia da RAL o mensile con ratei, contributi IVS, IRPEF e Bonus Natale.
+                                Simula la gratifica natalizia da RAL o mensile con ratei, contributi IVS e IRPEF 2026.
                             </p>
                         </Card>
                     </Link>

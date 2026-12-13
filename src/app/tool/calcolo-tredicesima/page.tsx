@@ -8,7 +8,7 @@ import { TredicesimaClient } from './TredicesimaClient'
 
 export const metadata = buildSeoMetadata({
     title: 'Calcolo tredicesima netta 2026: simulatore gratis',
-    description: 'Calcola subito online la tredicesima netta dalla retribuzione lorda o dalla RAL. Formula ufficiale con contributi IVS, ritenute IRPEF, ratei maturati e Bonus Natale.',
+    description: 'Calcola subito online la tredicesima netta dalla retribuzione lorda o dalla RAL. Formula con contributi IVS, ritenute IRPEF 2026, ratei maturati e aliquota marginale.',
     path: '/tool/calcolo-tredicesima/',
     keywords: [
         'calcolo tredicesima netta',
@@ -18,7 +18,6 @@ export const metadata = buildSeoMetadata({
         'tredicesima lordo netto',
         'formula calcolo tredicesima',
         'ratei tredicesima mesi lavorati',
-        'tredicesima bonus natale 100 euro',
         'tredicesima dipendenti pubblici noipa',
         'tredicesima ccnl commercio metalmeccanici',
     ],
@@ -105,7 +104,7 @@ export default function CalcoloTredicesimaPage() {
                 badge="Gratifica Natalizia"
                 icon={Calculator}
                 title="Calcolo Tredicesima Netta da Stipendio o RAL"
-                description="Calcola online la tredicesima netta in busta paga dalla retribuzione lorda mensile o dalla RAL. Formula trasparente basata su ratei maturati (mesi lavorati su 12), contributi IVS 9,19%, aliquote IRPEF a 3 scaglioni e integrazione Bonus Natale fino a 100€."
+                description="Calcola online la tredicesima netta in busta paga dalla retribuzione lorda mensile o dalla RAL. Formula trasparente basata su ratei maturati (mesi lavorati su 12), contributi IVS 9,19% e aliquote IRPEF 2026 (23%, 33%, 43%)."
             />
 
             <TredicesimaClient />
@@ -178,26 +177,6 @@ export default function CalcoloTredicesimaPage() {
                             </p>
                             <p className="text-xs text-muted">
                                 Calendario dell’emissione congiunta stipendio di dicembre e gratifica natalizia nel pubblico.
-                            </p>
-                        </div>
-                        <ExternalLink className="w-4 h-4 text-primary shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                    </a>
-
-                    <a
-                        href="https://www.mef.gov.it/focus/Bonus-Natale-lavoratori-dipendenti/"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="p-4 rounded-xl border border-border bg-surface hover:border-primary/60 transition-all flex items-start justify-between gap-3 group"
-                    >
-                        <div>
-                            <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded">
-                                Fonte MEF
-                            </span>
-                            <p className="font-semibold text-foreground text-sm group-hover:text-primary mt-1">
-                                MEF — Disposizioni Bonus Natale (D.L. 113 e 167/2024)
-                            </p>
-                            <p className="text-xs text-muted">
-                                Requisiti reddituali e familiari per l’indennità fino a 100€ corrisposta con la tredicesima.
                             </p>
                         </div>
                         <ExternalLink className="w-4 h-4 text-primary shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
