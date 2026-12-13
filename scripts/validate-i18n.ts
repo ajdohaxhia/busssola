@@ -30,6 +30,7 @@ import { EN_MODULES_MAP } from '../src/data/en/modules'
 import { EN_TEMPLATES_MAP } from '../src/data/en/templates'
 import { EN_TRUST_PAGES } from '../src/data/en/pages/trust'
 import { getPublishedEnglishTips } from '../src/data/en/tips'
+import { TIP_ROUTE_CONFIG } from '../src/data/en/tips/routeConfig'
 import { SITE_URL } from '../src/lib/seo-core'
 
 const OUT_DIR = path.join(process.cwd(), 'out')
@@ -711,11 +712,12 @@ function main() {
         }
     }
 
-    // 3-bis. Published EN life hacks exist in out/ and the held set stays at 11
+    // 3-bis. Published EN life hacks exist in out/ and match the routeConfig gate
     const enTips = getPublishedEnglishTips()
     const heldTips = LIFE_HACKS.length - enTips.length
-    if (heldTips !== 11) {
-        fail(`Unexpected number of held EN life hacks: ${heldTips} (expected 11 dead-source cards)`)
+    const heldByConfig = Object.keys(TIP_ROUTE_CONFIG).filter((slug) => !TIP_ROUTE_CONFIG[slug].publishedEn).length
+    if (heldTips !== heldByConfig) {
+        fail(`Held EN life hacks (${heldTips}) do not match routeConfig (${heldByConfig})`)
     }
     let missingTips = 0
     for (const tip of enTips) {
