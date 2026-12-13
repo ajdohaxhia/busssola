@@ -1,6 +1,8 @@
 import type { CategoryID } from '@/types'
 import { SITE_URL, withTrailingSlash } from '@/lib/seo-core'
 import type { Locale } from './locales'
+import { TIP_ROUTE_CONFIG } from '@/data/en/tips/routeConfig'
+import { EN_TIPS_MAP } from '@/data/en/tips'
 
 export type StaticRouteKey =
     | 'home'
@@ -123,7 +125,7 @@ export const STATIC_ROUTES: Record<StaticRouteKey, StaticRouteEntry> = {
     sources: { key: 'sources', it: '/fonti/', en: '/en/sources/', publishedEn: true, phase: 3 },
     checklists: { key: 'checklists', it: '/checklist/', en: '/en/checklists/', publishedEn: true, phase: 3 },
     ai: { key: 'ai', it: '/ai/', en: '/en/ai/', publishedEn: true, phase: 3 },
-    tips: { key: 'tips', it: '/tips/', en: '/en/tips/', publishedEn: false, phase: 4 },
+    tips: { key: 'tips', it: '/tips/', en: '/en/tips/', publishedEn: true, phase: 4 },
     news: { key: 'news', it: '/novita/', en: '/en/news/', publishedEn: false, phase: 5 },
 }
 
@@ -2185,7 +2187,16 @@ export const TEMPLATE_ROUTES: Record<string, DynamicSlugMapping> = {
         publishedEn: false,
     },
 }
-export const TIP_ROUTES: Record<string, DynamicSlugMapping> = {}
+export const TIP_ROUTES: Record<string, DynamicSlugMapping> = Object.fromEntries(
+    Object.entries(TIP_ROUTE_CONFIG).map(([itSlug, cfg]) => [
+        itSlug,
+        {
+            itPath: `/tips/${itSlug}/`,
+            enPath: `/en/tips/${cfg.enSlug}/`,
+            publishedEn: cfg.publishedEn && Boolean(EN_TIPS_MAP[itSlug]),
+        },
+    ]),
+)
 export const NEWS_ROUTES: Record<string, DynamicSlugMapping> = {}
 
 export interface RoutePair {

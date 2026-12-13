@@ -28,7 +28,8 @@ import { EN_LEARNING_PATHS, EN_PARENTS_GUIDE, EN_PATHS_HUB, EN_SCHOOLS_HUB, EN_T
 import { EN_COMPARISONS_HUB, EN_SCAMS_COMPARISON, EN_SPID_CIE_WALLET } from '../src/data/en/pages/comparisons'
 import { getEnglishModuleTranslation } from '../src/data/en/modules'
 import { getEnglishTemplateTranslation } from '../src/data/en/templates'
-import { CATEGORY_LABELS } from '../src/lib/categories'
+import { getPublishedEnglishTips } from '../src/data/en/tips'
+import { CATEGORY_LABELS, getCategoryLabel } from '../src/lib/categories'
 import { SITE_URL } from '../src/lib/seo-core'
 import { legacyLessonPath, lessonPath } from '../src/lib/lessonPath'
 import {
@@ -609,7 +610,27 @@ function buildEnglishSearchItems(): SearchItem[] {
             category: 'Schools',
             keywords: 'parent guide figli smartphone parental control cyberbullying 114 112 genitori scuole',
         },
+        {
+            title: 'Life Hacks Catalogue (Italy in English)',
+            summary:
+                'Short practical Italian life hacks in plain English: documents, security, money, home, mobility and emergencies, each with verified official sources.',
+            url: STATIC_ROUTES.tips.en,
+            type: 'sezione',
+            category: 'Life hacks',
+            keywords: 'life hacks trucchi tips catalogue english documents security money home mobility emergencies',
+        },
     ]
+
+    for (const tip of getPublishedEnglishTips()) {
+        items.push({
+            title: tip.title,
+            summary: truncate(tip.summary),
+            url: `${STATIC_ROUTES.tips.en}${tip.slug}/`,
+            type: 'trucco',
+            category: getCategoryLabel(tip.category, 'en'),
+            keywords: [tip.title, tip.summary, tip.benefit, ...(tip.badges as string[])].join(' '),
+        })
+    }
 
     for (const lp of LEARNING_PATHS) {
         const enLp = EN_LEARNING_PATHS[lp.id]

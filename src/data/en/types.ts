@@ -1,4 +1,4 @@
-import type { CivicTemplate, Lesson, Module, OfficialLinkV2, Source } from '@/types'
+import type { CivicTemplate, Lesson, LifeHack, Module, OfficialLinkV2, Source } from '@/types'
 
 export interface EnglishOfficialLinkOverlay {
     label?: string
@@ -69,6 +69,33 @@ export interface EnglishModuleTranslation {
     lessons: Record<string, EnglishLessonTranslation>
     italianOnlyLessons?: Record<string, ItalianOnlyLessonSummary>
     relatedTemplateSlugs?: string[]
+}
+
+export interface EnglishTipTranslation {
+    slug: string
+    title: string
+    summary: string
+    benefit: string
+    whyUseful: string
+    steps: string[]
+    whatYouNeed: string[]
+    commonErrors: string[]
+    limitations: string[]
+}
+
+export function mergeTipWithEnglish(base: LifeHack, overlay: EnglishTipTranslation): LifeHack {
+    return {
+        ...base,
+        slug: overlay.slug,
+        title: overlay.title,
+        summary: overlay.summary,
+        benefit: overlay.benefit,
+        whyUseful: overlay.whyUseful,
+        steps: overlay.steps,
+        whatYouNeed: overlay.whatYouNeed,
+        commonErrors: overlay.commonErrors,
+        limitations: overlay.limitations,
+    }
 }
 
 export interface EnglishTemplateTranslation {

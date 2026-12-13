@@ -935,3 +935,29 @@ Tutti gli URL esterni presenti in `src/data/deadlines.ts` (21 URL) sono stati ve
 Verifica fonti il 13/12/2026 (**HTTP 200**): `denuncia-furto` (112 + `commissariatodips.it`), `naspi` (INPS + Ministero del Lavoro), `did-cpi` (INPS), `disconoscimento-operazioni-bancarie-frode` (ABF + Polizia Postale), `segnalazione-truffa-polizia-postale` (Commissariato online), `rateizzazione-ader` (Agenzia delle Entrate).
 
 Restano trattenuti e registrati sopra: `it-wallet` (404), `cedolare-secca` (404), `patente-crediti-cantieri` (404 `ispettorato.gov.it`), `assegno-inclusione` (scheda INPS 404), `carta-dedicata-a-te` (scheda ISEE INPS 404), `esenzione-canone-rai-non-detenzione` (`canone.rai.it` 404), `bonus-natale-100-euro` (`noipa.mef.gov.it/cl/servizi/...` 404).
+
+### 34. Life hacks `/en/tips/` (56/109 schede pubblicate; 11 trattenute, 42 da tradurre)
+
+Audit delle fonti il 13/12/2026 sulle 69 URL uniche citate nelle 109 schede. Regola applicata: una scheda si traduce solo se **tutte** le fonti `sources` rese in pagina rispondono **HTTP 200**; un `officialLinks` legacy morto non blocca.
+
+**Schede trattenute (`publishedEn: false`) per fonte morta:**
+
+1. `richiesta-bonus-natale-autocertificazione` (`christmas-bonus-self-certification`) — `https://www.mef.gov.it/focus/Bonus-Natale-lavoratori-dipendenti/` → **404**. Gravità Media.
+2. `attivazione-documenti-it-wallet-app-io` (`it-wallet-documents-activation`) — `https://innovazione.gov.it/notizie/articoli/it-wallet-seconda-fase-pilota-un-milione-italiani-novembre-2026/` → **404**. Gravità Media.
+3. `attivazione-it-wallet-app-io` (`it-wallet-activation`) — `https://innovazione.gov.it/notizie/articoli/it-wallet-il-portafoglio-digitale-degli-italiani/` → **404**. Gravità Media.
+4. `attivazione-it-wallet-app-io-patente-digitale` (`it-wallet-digital-licence`) — stessa URL 404. Gravità Media.
+5. `usare-cieid-alternativa-spid` (`cieid-instead-of-spid`) — `https://www.cartaidentita.interno.gov.it/identifica-online/entra-con-cie/` → **403**. Gravità Media.
+6. `controllo-scadenza-documenti` (`check-document-expiry`) — `https://www.passaportonline.poliziadistato.it/` → **000** (connessione rifiutata/SSL su due tentativi). Gravità Alta: è il canale ufficiale del passaporto.
+7. `scaricare-ricevuta-prima-chiudere` (`download-receipt-before-closing`) — `https://www.agid.gov.it/it/agenzia/difensore-civico-digitale` → **404**. Gravità Media.
+8. `screenshot-con-data-ora` (`screenshots-with-date-time`) — `https://www.informaticaforense.it/` → **000** (host non raggiungibile, certificato non verificabile). Gravità Bassa.
+9. `codice-pod-pdr-bolletta` (`pod-pdr-code-on-bill`) — `https://www.arera.it/it/glossario.htm` → **404**. Gravità Media.
+10. `difesa-smishing-pacchi-falsi-corrieri` (`smishing-fake-parcels`) — `https://www.commissariatodips.it/notizie/articolo/allerta-falsi-rimborsi-agenzia-entrate-e-truffe-pacchi-novembre/index.html` → **404**. Gravità Media.
+11. `riscaldamento-zona-d-orari-termostato` (`heating-zones-and-thermostat`) — `https://www.efficienzaenergetica.enea.it/per-i-cittadini/guida-riscaldamento-invernale.html` → **404**. Gravità Media.
+
+**Schede pubblicate (56):** 21 documenti, 14 sicurezza/privacy, 12 soldi/lavoro, 9 casa/emergenza. Fonti verificate 200: `inps.it`, `agenziaentrate.gov.it`, `anpr.interno.it`, `cartaidentita.interno.gov.it`, `spid.gov.it`, `pagopa.gov.it`, `io.italia.it`, `agid.gov.it`, `garanteprivacy.it`, `commissariatodips.it`, `poliziadistato.it`, `salute.gov.it`, `aci.it`, `arera.it`, `mimit.gov.it`, `1522.eu`, `112` (numero, non URL), `europa.eu`.
+
+**Da tradurre (42):** restano in italiano e compaiono nella sezione “Italian only” di `/en/tips/`. Nessuna è trattenuta per fonte morta: la traduzione è il solo lavoro mancante. Il file `src/data/en/tips/routeConfig.ts` le tiene `live(...)` e la route EN si attiva da sola quando compare l'overlay in `EN_TIPS_MAP` (`publishedEn: cfg.publishedEn && Boolean(EN_TIPS_MAP[itSlug])`).
+
+- *Nota (Media)*: il parity check token numerici/dates/telefoni/euro è passato su tutte le 56 schede pubblicate, con 0 errori. Numeri, telefoni (`112`, `1522`), euro e riferimenti normativi (`art. 24 D.Lgs. 80/2015`) sono identici all'italiano.
+- *Nota (Bassa)*: `/en/tips/` ha un `h2` in più (sezione “Italian only”) e gli stessi 109 `h3` dell'italiano; delta registrato in `INTENTIONAL_HEADING_DIFFS`.
+- *Nota (Bassa)*: le 42 schede non tradotte sono link IT con `data-it-only="true"` e `hreflang="it"`, come richiesto da `validate:seo`.
