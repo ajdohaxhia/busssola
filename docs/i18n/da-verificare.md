@@ -897,3 +897,8 @@ Tutti gli URL esterni presenti in `src/data/deadlines.ts` (21 URL) sono stati ve
 
 - Nessuna lezione trattenuta. Tutte le 9 URL uniche delle fonti hanno risposto **HTTP 200** (`pagopa.gov.it`, `io.italia.it`, `agid.gov.it`, `poste.it`, `posteid.poste.it/assistenza.shtml`, `agenziaentrate.gov.it`, `bancaditalia.it`, `anagrafenazionale.interno.it`, `funzionepubblica.gov.it`).
 - *Nota (Bassa)*: gli `officialLinks` legacy di PagoPA, F24 e autocertificazioni non sono resi in pagina e non sono stati verificati; le fonti `sources` sono 200.
+
+### 27. `modulo-33-concorsi-pa` (4/4 lezioni pubblicate)
+
+- Nessuna lezione trattenuta. `inpa.gov.it` e `giustizia.it` hanno risposto **HTTP 200** su due tentativi.
+- *Nota (Bassa)*: gli importi del contributo (esempio 10 euro) e il termine «trentesimo giorno» restano quelli del bando, come nel testo italiano.
