@@ -266,19 +266,20 @@ export const EN_NEWS_PART1: Record<string, EnglishNewsTranslation> = {
     },
     'inps-somma-non-imponibile-naspi-cig-rinuncia-pagamento-dicembre-2026': {
         title: 'Non-taxable sum on NASpI and CIG: payment moved to December, and what to consider if your 2026 income exceeds 20,000 euros',
-        summary: 'The tax benefit for employees (non-taxable sum, trattamento integrativo and further deduction) also applies to NASpI, DIS-COLL, CIG and agricultural unemployment benefit (INPS Message 3649/2026). Payment moves to December to give people who expect to exceed the income thresholds time to opt out online.',
+        summary: 'The non-taxable sum for employees also applies to NASpI, Cassa integrazione and agricultural unemployment benefit (INPS Message 3649/2026), but not to DIS-COLL. Anyone expecting 2026 income above 20,000 euros can opt out online to avoid having to repay it.',
         body: [
-            'In Message No. 3649 of 10 November 2026 INPS explained how to apply to non-pension benefits — NASpI and DIS-COLL (unemployment benefits), directly paid Cassa integrazione (wage support) and agricultural unemployment benefit — the tax measures reserved for employment income: the additional non-taxable sum, the trattamento integrativo (income supplement) and the further deduction. Amounts accrued from 1 January 2026 are granted automatically, with no application.',
-            'The critical point is income: the thresholds (starting at 20,000 euros for the non-taxable sum) are measured on total income for the whole of 2026, not just the benefit paid by INPS. Anyone who also had wages, freelance work or other income and expects to exceed the limit may have to repay the benefit in the 2027 tax return.',
+            'In Message No. 3649 of 10 November 2026 INPS explained how to apply the “somma non imponibile” (non-taxable sum) to NASpI (unemployment benefit), directly paid Cassa integrazione (wage support) and agricultural unemployment benefit. DIS-COLL is excluded. The trattamento integrativo (income supplement) is a different benefit with its own rules, and can also apply to income treated like employment income. Amounts accrued from 1 January 2026 are granted automatically, with no application.',
+            'The critical point is income: the 20,000 euro limit is measured on total income for the whole of 2026, not just the benefit paid by INPS. Anyone who also had wages, freelance work or other income and expects to exceed the limit may have to repay the benefit in the 2027 tax return.',
             'For this reason INPS opened an online service on its portal to opt out of the trattamento integrativo, the non-taxable sum and the further deduction. According to the trade press, the original deadline of 30 November was moved to 9 December 2026, a date that has now passed, with payments starting only after the window closed: check the current date directly in the INPS service before acting.',
             'Opting out does not mean losing the right for good: if the final figures show you met the requirements, the amount can be recovered in the 2027 Modello 730 or Redditi return. Conversely, anyone who does not opt out and exceeds the thresholds will have to repay what they received through the tax return.',
         ],
         whatChanged: [
-            'INPS Message No. 3649 of 10 November 2026: non-taxable sum, trattamento integrativo and further deduction also applied to NASpI, DIS-COLL, CIG and agricultural unemployment benefit',
-            'Payment of amounts accrued from 1 January 2026 moved to December, after the opt-out window',
-            'INPS online opt-out service for people who expect total 2026 income above the thresholds',
+            'INPS Message No. 3649 of 10 November 2026: non-taxable sum applied to NASpI, CIG and agricultural unemployment benefit; DIS-COLL excluded',
+            'Amounts accrued from 1 January 2026: payments planned from November in the message, after 9 December according to the press',
+            'INPS online opt-out service for people who expect total 2026 income above 20,000 euros',
         ],
-        whoIsAffected: 'People who received NASpI, DIS-COLL, directly paid Cassa integrazione or agricultural unemployment benefit in 2026, especially those who also had other employment income in the same year.',
+        archiveNote: 'The 9 December 2026 opt-out date reported by the press has passed. Check in the INPS service whether you can still opt out.',
+        whoIsAffected: 'People who received NASpI, directly paid Cassa integrazione or agricultural unemployment benefit in 2026, especially those who also had other employment income in the same year.',
         whatToDo: [
             'Add up all your 2026 income (wages, INPS benefits, freelance work) using payslips and the payments shown in your Fascicolo previdenziale (pension record)',
             'If you expect to stay within the threshold, do nothing: payment is automatic to the same IBAN as the benefit',

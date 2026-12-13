@@ -321,11 +321,11 @@ export const EN_TIPS_MONEY: Record<string, EnglishTipTranslation> = {
         title: 'Pay the Rottamazione-quater instalment and recover lost payment slips',
         summary: 'How to download the pagoPA forms for the November instalment and pay safely without losing the tax settlement benefits.',
         benefit: 'Keep the discount on penalties and interest even if you lost the notice or pay within the 5-day grace period',
-        whyUseful: 'The sixth instalment is due on 30 November but still counts as on time until 7 December; missing it means losing the settlement for good.',
+        whyUseful: 'The 30 November 2026 instalment (the 14th for original plans, the 6th for people readmitted) counts as on time until 7 December; missing it means losing the settlement for good.',
         steps: [
             'Sign in to agenziaentrateriscossione.gov.it with SPID or CIE in the “Cittadini” reserved area',
             'Open “Definizione agevolata” and select “Visualizza piano di ammortamento”',
-            'Download the pagoPA payment form for the sixth instalment due at the end of November',
+            'Download the pagoPA payment form for the instalment due at the end of November',
             'If you have no SPID, use “ContiTu” or fill in the public web form to receive the payment slips by email with your tax code',
             'Pay through home banking (CBILL/pagoPA circuit), banking app, tobacconist or post office',
             'Check that the payment is recorded by the final grace date (Monday 7 December 2026)',

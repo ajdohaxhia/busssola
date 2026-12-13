@@ -542,16 +542,16 @@ export const EN_MODULO_10: EnglishModuleTranslation = {
             title: 'Tax-free allowance on NASpI & CIG: when to opt out',
             seoTitle: 'Tax-free allowance on NASpI & CIG in Italy: avoiding tax clawbacks',
             seoDescription:
-                'How Italy’s 2026 tax-free allowance (somma non imponibile) and tax reliefs work on NASpI, DIS-COLL and CIG under INPS Message 3649/2026, total-income limits (€20,000) and when to opt out.',
+                'How Italy’s 2026 tax-free allowance (somma non imponibile) works on NASpI and CIG (not DIS-COLL) under INPS Message 3649/2026, the €20,000 total-income limit and when to opt out.',
             audience: ['workers'],
             mainEntity: 'INPS',
             summary:
-                'From 2026, Italy’s tax-free allowance (somma non imponibile), supplementary treatment and extra tax deduction also apply automatically to NASpI, DIS-COLL, CIG and agricultural unemployment. Thresholds depend on total annual income: here is when to keep or opt out.',
+                'Italy’s tax-free allowance (somma non imponibile) also applies to NASpI, CIG and agricultural unemployment, but not to DIS-COLL. The limit is 20,000 euro of total annual income: here is when to keep it or opt out.',
             whenToDo:
                 'Before year-end payouts are credited by INPS (December 2026), if you earned other income during the same calendar year.',
             steps: [
                 'Add up all annual earnings: payslip wages, INPS benefits (via your Social Security File) and other taxable income',
-                'Compare your total with the thresholds in INPS Message No. 3649/2026 (starting from 20,000 euro for the tax-free allowance)',
+                'Compare your total with the limit in INPS Message No. 3649/2026: 20,000 euro of total income',
                 'If you stay below the ceiling you need do nothing: payment is credited automatically to the same IBAN as your benefit',
                 'If you expect to exceed the limit, submit the online INPS opt-out notice (or visit a Patronato) before the deadline shown inside the service',
                 'Keep the confirmation receipt and review Certificazione Unica 2027 before filing your tax return',

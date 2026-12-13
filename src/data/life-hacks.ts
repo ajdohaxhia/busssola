@@ -4016,11 +4016,11 @@ export const LIFE_HACKS: LifeHack[] = [
         time: "5 minuti",
         benefit: "Mantenere i benefici dello sconto su sanzioni e interessi anche se hai perso la comunicazione o paghi nei 5 giorni di tolleranza",
         summary: "Come scaricare i moduli PagoPA della rata di novembre e pagare in sicurezza senza perdere la definizione agevolata.",
-        whyUseful: "La sesta rata scade il 30 novembre ma è considerata tempestiva fino al 7 dicembre; non pagare comporta la decadenza insanabile.",
+        whyUseful: "La rata del 30 novembre 2026 (14ª per i piani originari, 6ª per i riammessi) è considerata tempestiva fino al 7 dicembre; non pagare comporta la decadenza insanabile.",
         steps: [
             "Accedi al portale agenziaentrateriscossione.gov.it con SPID o CIE nell'area riservata 'Cittadini'.",
             "Entra nella sezione 'Definizione agevolata' e seleziona 'Visualizza piano di ammortamento'.",
-            "Scarica il modulo di pagamento PagoPA corrispondente alla sesta rata in scadenza a fine novembre.",
+            "Scarica il modulo di pagamento PagoPA corrispondente alla rata in scadenza a fine novembre.",
             "Se non hai SPID, usa il servizio 'ContiTu' o compila il modulo web pubblico per ricevere i bollettini via email indicando il codice fiscale.",
             "Effettua il pagamento tramite home banking (circuito CBILL/pagoPA), app bancaria, tabaccheria o sportello postale.",
             "Verifica che il versamento sia contabilizzato entro il termine massimo di tolleranza (lunedì 7 dicembre 2026)."

@@ -1033,9 +1033,6 @@ Audit finale `python3 scripts/check_external_links.py`: **448 URL su 494 rispond
 
 Le 73 notizie superate sono state tradotte dal testo italiano, senza una nuova verifica sulle fonti ufficiali. `archiveNote` segnala scadenze e prezzi passati. Corretti in italiano il codice 1791 per i forfettari e il termine del 7 dicembre 2026.
 
-Da ricontrollare nel testo italiano:
+Verificate e corrette il 13 dicembre 2026, in italiano e in inglese: data e sigle dello sciopero di ottobre (avviso MIM), stato della riforma del Codice della strada, numero della rata della Rottamazione-quater, contenuto del Messaggio INPS n. 3649. Gli URL non cambiano.
 
-- Rottamazione-quater: due notizie parlano di "sesta rata"; per i piani originari è un'altra numerazione.
-- Una notizia indica il 31 ottobre 2026 come venerdì: è sabato.
-- Una notizia presenta come in vigore la riforma del Codice della strada, il cui iter non era concluso.
-- Due notizie descrivono in modo diverso il Messaggio INPS n. 3649.
+La data del 9 dicembre per la rinuncia INPS viene dalla stampa: il messaggio non indica un termine.

@@ -12,6 +12,10 @@
 ### Fixed
 - Notizia sul secondo acconto: codice tributo forfettari 1791, non 1795.
 - Notizia sulla Rottamazione-quater: tolleranza fino al 7 dicembre 2026 anche nel riepilogo.
+- Sciopero di ottobre: la data è venerdì 30 ottobre 2026, non il 31, e le sigle sono quelle dell'avviso del Ministero.
+- Codice della strada: la riforma ha solo l'approvazione preliminare del 13 ottobre 2026; tolti importi e misure senza conferma.
+- Rata del 30 novembre della Rottamazione-quater: 14ª per i piani originari, 6ª per i riammessi.
+- Somma non imponibile INPS: la DIS-COLL è esclusa (Messaggio 3649/2026), in due notizie e in una lezione.
 
 ## [Versione inglese: guide ferme e notizie] - 2026-12-13
 ### Added

@@ -1609,11 +1609,11 @@ export const OFFICIAL_SOURCES: Record<string, OfficialSource> = {
     category: "lavoro",
     type: "ente istituzionale"
   },
-  cgsScioperoScuola31Ottobre2026: {
-    id: 'cgsScioperoScuola31Ottobre2026',
-    name: "Commissione di Garanzia Sciopero — Proclamazione sciopero comparto istruzione e ricerca 31 ottobre 2026",
-    ente: "Commissione di Garanzia Sciopero nei Servizi Pubblici Essenziali",
-    url: "https://www.commissionegaranziasciopero.it/dettaglio-sciopero/2026-10-31-scuola-ricerca",
+  mimScioperoScuola30Ottobre2026: {
+    id: 'mimScioperoScuola30Ottobre2026',
+    name: "MIM — Azioni di sciopero previste nella scuola per il 30 ottobre 2026",
+    ente: "Ministero dell'Istruzione e del Merito",
+    url: "https://www.mim.gov.it/web/guest/-/comparto-e-area-istruzione-e-ricerca-settore-scuola-azioni-di-sciopero-previste-per-il-30-ottobre-2026-",
     category: "lavoro",
     type: "ente istituzionale"
   },
@@ -1763,7 +1763,7 @@ export const OFFICIAL_SOURCES: Record<string, OfficialSource> = {
   },
   inpsMessaggio3649Arretrati2026: {
     id: 'inpsMessaggio3649Arretrati2026',
-    name: "INPS — Messaggio n. 3649 del 10 novembre 2026: liquidazione arretrati e conguagli fine anno ammortizzatori sociali",
+    name: "INPS — Messaggio n. 3649 del 10 novembre 2026: somma non imponibile sulle prestazioni non pensionistiche",
     ente: "INPS",
     url: "https://www.inps.it/it/it/inps-comunica/atti/circolari-messaggi-e-normativa/dettaglio.messaggi.2026.11.messaggio-numero-3649-del-10-11-2026.html",
     category: "lavoro",
