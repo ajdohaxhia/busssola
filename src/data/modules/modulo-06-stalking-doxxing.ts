@@ -221,26 +221,26 @@ export const modulo_06_stalking_doxxing: Module = {
             audience: ['adults', 'victims', 'cittadini'],
             level: 'base',
             estimatedMinutes: 10,
-            summary: 'Come contattare il 1522 via telefono o chat anonima su 1522.eu, trovare un Centro Antiviolenza e attivare Reddito di Libertà, Microcredito, congedo 90 giorni e gratuito patrocinio.',
+            summary: 'Come contattare il 1522 per ascolto e orientamento via telefono o chat anonima su 1522.eu, trovare un Centro Antiviolenza e attivare Reddito di Libertà, Microcredito, congedo 90 giorni e gratuito patrocinio.',
             status: 'published',
             emergencyLevel: 'high',
             scenario: 'Subisci violenza fisica, psicologica, economica o atti persecutori (o vuoi aiutare una persona vicina) e hai bisogno di sapere come chiedere aiuto in sicurezza e quali sostegni pratici spettano.',
-            question: 'Cosa offre concretamente il 1522 oltre al numero di emergenza telefonico?',
-            whatIsHappening: 'Il 1522 del Dipartimento per le Pari Opportunità è il punto d’accesso pubblico gratuito h24 alla rete territoriale dei Centri Antiviolenza (CAV) e Case Rifugio, collegato alle misure di autonomia economica INPS/Comuni (Reddito di Libertà e Microcredito di Libertà), tutele lavorative e difesa legale gratuita.',
+            question: 'Cosa offre concretamente il 1522 oltre al numero di ascolto e orientamento telefonico?',
+            whatIsHappening: 'Il 1522 del Dipartimento per le Pari Opportunità è il punto d’accesso pubblico gratuito h24 per ascolto e orientamento, collegato alla rete territoriale dei Centri Antiviolenza (CAV) e Case Rifugio, alle misure di autonomia economica INPS/Comuni (Reddito di Libertà e Microcredito di Libertà), alle tutele lavorative e alla difesa legale gratuita.',
             warningSigns: [
                 'Controllo sistematico del telefono, degli spostamenti o accesso impedito al conto bancario e al denaro (violenza economica)',
                 'Minacce, pedinamenti, ricatti o isolamento da familiari e colleghe di lavoro',
                 'Paura di perdere casa, stipendio o tutela dei figli se ti allontani da una situazione violenta',
             ],
             steps: [
-                'Se c’è pericolo immediato o violenza in corso, chiama prima il 112 (o segnala tramite app YouPol della Polizia di Stato).',
-                'Chiama il 1522 gratuitamente da fisso o cellulare (attivo 24/7 in italiano, inglese, francese, spagnolo, arabo, tedesco e altre lingue su appuntamento) oppure usa la chat anonima su 1522.eu.',
+                'Se c’è un pericolo immediato, chiama il 112. Per ascolto e orientamento su violenza o stalking, chiama il 1522 o usa la chat su https://www.1522.eu/.',
+                'Il servizio è gratuito da fisso o cellulare (attivo 24/7 in italiano, inglese, francese, spagnolo, arabo, tedesco e altre lingue su appuntamento); la chat è anonima e accessibile dal portale.',
                 'Consulta la mappatura ufficiale dei Centri Antiviolenza su 1522.eu/centri-antiviolenza/mappa.html o sulla rete D.i.Re per colloquio riservato, supporto psicologico e eventuale ospitalità in Casa Rifugio.',
                 'Chiedi al Centro Antiviolenza e ai servizi sociali comunali l’attivazione del Reddito di Libertà INPS e del Microcredito di Libertà (microcredito.gov.it/mdl/) oltre ai percorsi di inclusione bancaria previsti dal Protocollo DPO-ABI.',
                 'Se lavori, richiedi la certificazione del percorso di protezione per fruire fino a 90 giorni lavorativi retribuiti di congedo in 3 anni (art. 24 D.Lgs. 80/2015) e sappi che per i reati di violenza di genere e stalking spetta il patrocinio a spese dello Stato in deroga ai limiti di reddito (art. 76 co. 4-ter D.P.R. 115/2002).',
             ],
             doNow: [
-                'Usa la navigazione privata o il pulsante di uscita rapida su 1522.eu se il dispositivo è condiviso o controllato',
+                'Se temi che il dispositivo sia controllato, quando puoi farlo in sicurezza usa un dispositivo a cui l’altra persona non ha accesso. La navigazione in incognito non protegge dal monitoraggio del dispositivo.',
                 'Salva il contatto di un Centro Antiviolenza o del 1522 sotto un nome neutro se temi controlli sul telefono',
                 'Verifica le condizioni per ISEE escluso dal nucleo violento e gli Sportelli Rosa presso INPS e Comune tramite CAV',
             ],
@@ -258,14 +258,14 @@ export const modulo_06_stalking_doxxing: Module = {
             whoCanHelp: [
                 '1522 — Numero verde e chat anonima h24 (Dipartimento Pari Opportunità)',
                 'Centri Antiviolenza territoriali (Mappa 1522 / Rete D.i.Re)',
-                'Forze dell’Ordine 112 e app YouPol (anche per ammonimento del Questore)',
+                'Forze dell’Ordine e app YouPol (canale di segnalazione della Polizia di Stato; non sostituisce il 112 in caso di pericolo immediato)',
                 'Servizi Sociali comunali e Sportelli INPS (Reddito di Libertà e congedo 90 giorni)',
             ],
             officialLinksV2: [
                 {
                     sourceId: 'antiviolenza1522Portale',
                     useWhen: 'Per accedere alla chat anonima h24 e alle informazioni 1522',
-                    beforeOpening: ['Se temi controlli sul dispositivo, apri in finestra anonima']
+                    beforeOpening: ['Se temi che il dispositivo sia controllato, quando puoi farlo in sicurezza usa un dispositivo a cui l’altra persona non ha accesso. La navigazione in incognito non protegge dal monitoraggio del dispositivo.']
                 },
                 {
                     sourceId: 'antiviolenza1522Mappa',
@@ -295,12 +295,20 @@ export const modulo_06_stalking_doxxing: Module = {
             ],
             sources: [
                 {
-                    title: '1522 — Il servizio gratuito h24 multilingua e chat',
+                    title: '1522 — Numero antiviolenza e antistalking: il servizio gratuito h24',
                     organization: 'Dipartimento per le Pari Opportunità',
-                    url: 'https://www.1522.eu/1522/il-servizio.html',
+                    url: 'https://www.pariopportunita.gov.it/it/numeri-utili/1522-numero-antiviolenza-e-antistalking',
                     type: 'official',
-                    usedFor: 'Modalità di accesso voce, chat e lingue disponibili',
-                    lastCheckedAt: '2026-11-27'
+                    usedFor: 'Numeri utili, modalità di accesso, chat e lingue disponibili',
+                    lastCheckedAt: '2026-12-13'
+                },
+                {
+                    title: 'Ministero dell’Interno — Campagna «...questo NON è AMORE»: 112 e app YouPol',
+                    organization: 'Ministero dell’Interno / Polizia di Stato',
+                    url: 'https://www.interno.gov.it/it/notizie/violenza-contro-donne-limpegno-polizia-stato-campagna-questo-non-e-amore',
+                    type: 'official',
+                    usedFor: 'Distinzione tra 112 (pericolo immediato) e YouPol (canale di segnalazione)',
+                    lastCheckedAt: '2026-12-13'
                 },
                 {
                     title: 'DPO — Il sostegno economico alle vittime della violenza di genere',
@@ -317,9 +325,17 @@ export const modulo_06_stalking_doxxing: Module = {
                     type: 'official',
                     usedFor: 'Deroga limiti di reddito ex art. 76 co. 4-ter D.P.R. 115/2002',
                     lastCheckedAt: '2026-11-27'
+                },
+                {
+                    title: 'eSafety Commissioner — Online safety checklist for domestic and family violence',
+                    organization: 'eSafety Commissioner (Australia)',
+                    url: 'https://www.esafety.gov.au/key-topics/domestic-family-violence/online-safety-checklist',
+                    type: 'official',
+                    usedFor: 'Uso di un dispositivo sicuro e limiti della navigazione in incognito',
+                    lastCheckedAt: '2026-12-13'
                 }
             ],
-            lastReviewedAt: '2026-11-27',
+            lastReviewedAt: '2026-12-13',
             qualityGatePassed: true
         }
     ]
