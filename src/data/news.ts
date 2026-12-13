@@ -3653,7 +3653,7 @@ export const CIVIC_NEWS: NewsItem[] = [
         sources: [
             src('Convenzioni IdP fino al 2027', 'AgID', 'https://www.agid.gov.it/it/notizie/spid-rinnovate-le-convenzioni-con-gli-identity-provider-fino-al-2027'),
             src('SPID', 'AgID', 'https://www.spid.gov.it/'),
-            src('HelpDesk SPID', 'AgID', 'https://helpdesk.spid.gov.it/'),
+            src('HelpDesk SPID', 'AgID', 'https://www.spid.gov.it/ottieni-assistenza-dagli-identity-provider/'),
         ],
         relatedGuides: ['/moduli/modulo-09-documenti-identita', '/moduli/modulo-34-aire-esteri'],
         relatedTemplates: ['spid', 'cie'],

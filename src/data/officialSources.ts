@@ -21,7 +21,7 @@ export const OFFICIAL_SOURCES: Record<string, OfficialSource> = {
     id: 'spidHelpdesk',
     name: "SPID HelpDesk",
     ente: "AgID",
-    url: "https://helpdesk.spid.gov.it/",
+    url: "https://www.spid.gov.it/ottieni-assistenza-dagli-identity-provider/",
     category: "identita-digitale",
     type: "assistenza ufficiale"
   },

@@ -336,7 +336,7 @@ export const SOS_CASES: SosCase[] = [
             PS,
             CERT_AGID,
             src('Agenzia delle Entrate — Avviso phishing falso accesso CIE (27 nov 2026)', 'Agenzia delle Entrate', 'https://www.agenziaentrate.gov.it/portale/avviso-del-27-novembre', 'Verifica frode login CIE livello 2'),
-            src('SPID HelpDesk', 'AgID', 'https://helpdesk.spid.gov.it/', 'Assistenza identità digitale'),
+            src('SPID HelpDesk', 'AgID', 'https://www.spid.gov.it/ottieni-assistenza-dagli-identity-provider/', 'Assistenza identità digitale'),
         ],
     },
     {

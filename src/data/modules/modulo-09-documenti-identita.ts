@@ -146,7 +146,7 @@ export const modulo_09_documenti_identita: Module = {
                 {
                     title: 'Recupero credenziali SPID',
                     organization: 'AgID',
-                    url: 'https://helpdesk.spid.gov.it/',
+                    url: 'https://www.spid.gov.it/ottieni-assistenza-dagli-identity-provider/',
                     type: 'official',
                     usedFor: 'Procedure di assistenza',
                     lastCheckedAt: '2026-05-14'
