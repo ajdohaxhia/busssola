@@ -420,16 +420,16 @@ export const LIFE_HACKS: LifeHack[] = [
         difficulty: "facile",
         time: "5 minuti",
         benefit: "Sblocchi la tua identità digitale senza rifare la carta",
-        summary: "Se hai perso il PUK della Carta d'Identità Elettronica, puoi recuperarlo tramite l'app o il sito ufficiale se hai fornito i contatti.",
+        summary: "Se hai perso il PUK della Carta d'Identità Elettronica, puoi recuperarlo solo dall'app CieID con un telefono NFC, se hai fornito i contatti al Comune. Servono 48 ore.",
         whyUseful: "Senza PUK non puoi sbloccare il PIN se lo sbagli 3 volte, rendendo la CIE inutilizzabile per i servizi online.",
         steps: [
-            "Apri l'app CieID o il portale CIE",
-            "Usa la funzione 'Recupero PUK'",
-            "Inserisci il numero della CIE e i dati richiesti",
-            "Ricevi il PUK via email o SMS (se avevi associato i contatti in fase di rilascio)",
-            "Se non avevi fornito contatti, devi recarti in Comune"
+            "Scarica o aggiorna l'app CieID su uno smartphone con lettore NFC",
+            "Apri 'Recupero PUK' dal menu dell'app e avvicina la CIE al telefono",
+            "Inserisci il numero di serie della carta e i contatti comunicati al Comune",
+            "Attendi 48 ore: ricevi un SMS o un'email con la notifica per completare la procedura",
+            "Riapri la richiesta, inserisci l'OTP e avvicina di nuovo la CIE per vedere il PUK. Se non avevi fornito contatti, vai in un Comune per la ristampa"
         ],
-        whatYouNeed: ["Numero della CIE", "Email o cellulare fornito al Comune"],
+        whatYouNeed: ["CIE", "Smartphone con NFC", "App CieID", "Email o cellulare fornito al Comune"],
         officialLinks: ["cieRecuperoPuk"],
         commonErrors: [
             "Pensare che serva rifare la carta intera",
@@ -559,7 +559,7 @@ export const LIFE_HACKS: LifeHack[] = [
             {
                 title: "Portale della Polizia di Stato - Passaporti",
                 organization: "Polizia di Stato",
-                url: "https://www.passaportonline.poliziadistato.it/",
+                url: "https://passaportonline.poliziadistato.it/",
                 type: "official",
                 usedFor: "Prenotazioni",
                 lastCheckedAt: "2024-05-20"
@@ -4095,10 +4095,10 @@ export const LIFE_HACKS: LifeHack[] = [
         difficulty: "facile",
         time: "5 minuti",
         benefit: "Riscaldare la casa a norma di legge risparmiando fino al 15% sui consumi in bolletta ed evitando multe comunali",
-        summary: "Regole operative per la Zona D (dall'8 novembre al 7 aprile per max 11 ore al giorno) e verifica del bollino verde.",
-        whyUseful: "Dall'8 novembre si accendono i termosifoni a Roma, Firenze, Napoli e in tutta la Zona D; rispettare le regole evita sanzioni e sprechi.",
+        summary: "Regole operative per la Zona D (dal 1° novembre al 15 aprile per max 12 ore al giorno, salvo ordinanza del Comune) e verifica del bollino verde.",
+        whyUseful: "Dal 1° novembre si accendono i termosifoni a Roma, Firenze e in gran parte della Zona D; rispettare le regole evita sanzioni e sprechi. Controlla sempre l’ordinanza del tuo Comune, che può cambiare date e orari.",
         steps: [
-            "Imposta il cronotermostato per non superare il limite massimo di 11 ore giornaliere complessive (consigliate: 3 ore la mattina e 8 ore nel tardo pomeriggio/sera).",
+            "Imposta il cronotermostato per non superare il limite massimo di 12 ore giornaliere complessive, salvo diversa ordinanza comunale.",
             "Regola la temperatura a 19°C per la zona giorno e 18°C per le camere da letto; ogni grado in più aumenta la bolletta del gas del 7-8%.",
             "Verifica la pressione dell'impianto sul manometro della caldaia: il valore ottimale a freddo deve essere compreso tra 1,2 e 1,5 bar.",
             "Sfoga l'aria dai termosifoni aprendo la valvolina finché non fuoriesce solo acqua continua, per garantire un riscaldamento uniforme.",

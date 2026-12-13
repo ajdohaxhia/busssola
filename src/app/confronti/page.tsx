@@ -37,7 +37,7 @@ const COMPARISONS = [
         title: 'Fondo Pensione vs ETF e Conto Deposito per il Lungo Termine',
         category: 'Previdenza e Risparmio',
         tag: 'Finanza Personale',
-        summary: 'Analisi dei pro e contro tra previdenza complementare (deducibilità IRPEF fino a 5.164,57€/anno, contributo datoriale, aliquota finale 9-15%) e investimenti liberi in ETF azionari/obbligazionari (massima flessibilità, tassazione 26%).',
+        summary: 'Analisi dei pro e contro tra previdenza complementare (deducibilità IRPEF fino a 5.300€/anno dal 2026, contributo datoriale, aliquota finale 9-15%) e investimenti liberi in ETF azionari/obbligazionari (massima flessibilità, tassazione 26%).',
         verdict: 'Sfrutta il fondo pensione negoziale per incassare il contributo del datore di lavoro e la deduzione IRPEF se hai un reddito medio-alto; abbina ETF per gli obiettivi di liquidità prima del pensionamento.',
         href: '/moduli/modulo-27-pensioni-previdenza',
     },

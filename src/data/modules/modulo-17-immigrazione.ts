@@ -25,7 +25,7 @@ export const modulo_17_immigrazione: Module = {
             lastReviewedAt: '2026-05-16',
             synthesis: 'Il permesso di soggiorno è il documento che permette ai cittadini non UE di vivere in Italia. Esistono diverse tipologie (lavoro, famiglia, studio) con durate differenti. È fondamentale richiederlo entro 8 giorni dall\'ingresso in Italia.',
             prerequisites: ['Visto d\'ingresso (se richiesto)', 'Passaporto in corso di validità'],
-            whenToDo: 'Quando entri in Italia con un visto di lunga durata o quando devi regolarizzare la tua posizione.',
+            whenToDo: 'Quando entri in Italia con un visto di lunga durata o quando devi regolarizzare la tua posizione. Per il rinnovo, presenta la domanda con anticipo: la legge parla di almeno 60 giorni prima della scadenza e molte Questure consigliano 90 giorni.',
             doNow: [
                 'Verifica il tipo di visto con cui sei entrato.',
                 'Recati presso un ufficio postale abilitato (Sportello Amico) per ritirare il kit.',
@@ -43,7 +43,8 @@ export const modulo_17_immigrazione: Module = {
             dontDo: [
                 'Non aspettare oltre gli 8 giorni lavorativi dall\'ingresso in Italia.',
                 'Non affidarti a intermediari non ufficiali che chiedono pagamenti extra.',
-                'Non perdere la ricevuta dell\'invio del kit: è il tuo documento provvisorio.'
+                'Non perdere la ricevuta dell\'invio del kit: è il tuo documento provvisorio.',
+                'Non aspettare la scadenza per il rinnovo: presenta la domanda almeno 60 giorni prima, meglio 90.'
             ],
             commonErrors: [
                 'Compilare il modulo con inchiostro non nero.',
@@ -412,7 +413,9 @@ export const modulo_17_immigrazione: Module = {
             mainEntity: 'Sportello Unico per l\'Immigrazione (Prefettura)',
             synthesis: 'Richiede il Nulla Osta della Prefettura dimostrando reddito e alloggio idoneo.',
             steps: [
-                'Verifica di avere i requisiti di reddito annuo (parametro assegno sociale)',
+                                'Verifica di avere i requisiti di reddito annuo (parametro assegno sociale)',
+                'Controlla i requisiti di permanenza: per coniuge e figli maggiorenni serve di norma un rapporto stabile di almeno 2 anni prima della domanda; non serve per i figli minori e per i familiari in condizioni di protezione internazionale',
+                'Prepara il certificato di idoneità alloggiativa',
                 'Ottieni il certificato di idoneità alloggiativa dal Comune',
                 'Invia la domanda telematicamente allo Sportello Unico (Nulla Osta)',
                 'Una volta ottenuto il Nulla Osta, il familiare può chiedere il visto al consolato italiano all\'estero'

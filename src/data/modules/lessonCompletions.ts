@@ -3887,7 +3887,7 @@ export const LESSON_COMPLETIONS: Record<string, Completion> = {
             },
             {
                 "q": "«Garanzia Giovani»: dove si fa?",
-                "a": "Online (MyANPAL) e Centro per l'Impiego territoriale."
+                "a": "Online (SIISL) e Centro per l'Impiego territoriale."
             },
             {
                 "q": "«Garanzia Giovani»: quanto tempo serve?",
@@ -4041,9 +4041,9 @@ export const LESSON_COMPLETIONS: Record<string, Completion> = {
     },
     "adi-sfl-orientamento": {
         "checklist": [
-            "Verifica il tuo ISEE (soglia ADI 9.360€)",
+            "Verifica il tuo ISEE (soglia ADI 10.140€)",
             "Controlla se nel nucleo ci sono minori, disabili o persone con oltre 60 anni (diritto ADI)",
-            "Se sei occupabile senza fragilità in famiglia, valuta lo SFL (350€ al mese per max 12 mesi)",
+            "Se sei occupabile senza fragilità in famiglia, valuta lo SFL (500€ al mese, ISEE fino a 10.140€, per max 12 mesi)",
             "Presenta domanda online sul sito INPS",
             "Iscriviti al portale SIISL e sottoscrivi il PAD (Patto Attivazione Digitale)"
         ],
@@ -4054,7 +4054,7 @@ export const LESSON_COMPLETIONS: Record<string, Completion> = {
             },
             {
                 "q": "«ADI e SFL: orientamento base»: qual è il primo passo?",
-                "a": "Verifica il tuo ISEE (soglia ADI 9.360€)."
+                "a": "Verifica il tuo ISEE (soglia ADI 10.140€)."
             }
         ]
     },

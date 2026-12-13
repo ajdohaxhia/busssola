@@ -29,7 +29,7 @@ export const modulo_11_documenti_identita_avanzata: Module = {
             steps: [
                 'Accedi all\'Agenda Passaporto con SPID o CIE',
                 'Prenota un appuntamento presso la Questura o il Commissariato',
-                'Paga il bollettino postale di 42,50€',
+                'Paga 42,70€ con pagoPA',
                 'Acquista la marca da bollo da 73,50€'
             ],
             doNow: [
@@ -59,7 +59,7 @@ export const modulo_11_documenti_identita_avanzata: Module = {
                 'Se il sistema di prenotazione non mostra date disponibili'
             ],
             whoCanHelp: ['Ufficio Passaporti della Questura', 'Commissariato di Pubblica Sicurezza'],
-            officialLinks: ['https://www.passaportonline.poliziadistato.it/'],
+            officialLinks: ['https://passaportonline.poliziadistato.it/'],
             checklist: [
                 'Prenotazione effettuata online',
                 'Bollettino postale pagato',
@@ -80,7 +80,7 @@ export const modulo_11_documenti_identita_avanzata: Module = {
                 {
                     title: 'Agenda Passaporto',
                     organization: 'Ministero dell\'Interno',
-                    url: 'https://www.passaportonline.poliziadistato.it/',
+                    url: 'https://passaportonline.poliziadistato.it/',
                     type: 'official',
                     usedFor: 'Prenotazione appuntamenti',
                     lastCheckedAt: '2026-05-14'
@@ -679,7 +679,7 @@ export const modulo_11_documenti_identita_avanzata: Module = {
             ],
             checklist: [
                 'Atto di assenso firmato',
-                'Bollettino da 42,50€ pagato a nome del minore',
+                'Pagamento di 42,70€ con pagoPA a nome del minore',
                 'Marca da bollo da 73,50€',
                 'Foto tessera recenti del minore'
             ],

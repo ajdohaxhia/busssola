@@ -161,7 +161,7 @@ export default function ParentGuidePage() {
 
             <footer className="border-t border-border pt-6 text-sm text-muted">
                 Contenuto informativo e divulgativo, aggiornato al 6 dicembre 2026. Non sostituisce il parere di pediatri,
-                psicologi o forze dell’ordine. In caso di sofferenza psicologica acuta o emergenze, contatta il 112, il Telefono Amico (02 2327 2327) o il numero verde nazionale 199 284 284.
+                psicologi o forze dell’ordine. In caso di sofferenza psicologica acuta o emergenze, contatta il 112 o il Telefono Amico (02 2327 2327).
             </footer>
         </Container>
     )
