@@ -14,12 +14,12 @@ import { absoluteUrl } from '@/lib/seo-core'
 
 export const metadata = buildSeoMetadata({
     title: 'Pensioni 2027: requisiti, età e rivalutazione',
-    description: 'Come andare in pensione nel 2027: requisiti per vecchiaia (67 anni), anticipata ordinaria, Quota 103, Opzione Donna, APE Sociale e aumento per perequazione.',
+    description: 'Come andare in pensione nel 2027: vecchiaia a 67 anni e 1 mese, anticipata a 42 anni e 11 mesi (uomini) e 41 e 11 (donne), APE Sociale fino al 31 dicembre 2026. Quota 103 e Opzione Donna non sono prorogate.',
     path: '/pensioni-2027/',
     keywords: [
         'pensioni 2027',
         'requisiti pensione 2027',
-        'pensione vecchiaia 67 anni',
+        'pensione vecchiaia 67 anni e 1 mese',
         'pensione anticipata 2027',
         'quota 103 requisiti 2027',
         'opzione donna 2027',
@@ -31,42 +31,46 @@ export const metadata = buildSeoMetadata({
 const RETIREMENT_CHANNELS = [
     {
         name: 'Pensione di Vecchiaia Ordinaria',
-        age: '67 anni di età',
+        age: '67 anni e 1 mese nel 2027 (67 anni e 3 mesi nel 2028)',
         contributions: 'Almeno 20 anni di contribuzione (1.040 settimane)',
         window: 'Decorrenza dal primo giorno del mese successivo alla maturazione dei requisiti',
-        summary: 'Il canale standard di pensionamento valido per tutti i lavoratori dipendenti, autonomi e parasubordinati. Per i lavoratori con primo accredito contributivo successivo al 31/12/1995 (contributivi puri), non è più richiesta la soglia minima di importo dell’assegno.',
+        summary: 'Il canale standard di pensionamento valido per tutti i lavoratori dipendenti, autonomi e parasubordinati. Per i contributivi puri (primo accredito dal 1996) serve anche un assegno pari almeno all’assegno sociale. Restano esclusi dall’aumento i lavori gravosi e usuranti alle condizioni della circolare INPS 28/2026.',
     },
     {
         name: 'Pensione Anticipata Ordinaria',
         age: 'Nessun limite di età anagrafica',
-        contributions: '42 anni e 10 mesi per gli uomini (2.227 settimane); 41 anni e 10 mesi per le donne (2.175 settimane)',
+        contributions: '42 anni e 11 mesi per gli uomini; 41 anni e 11 mesi per le donne nel 2027 (43 e 1 mese, 42 e 1 mese nel 2028)',
         window: 'Finestra mobile di decorrenza pari a 3 mesi dalla maturazione del requisito',
-        summary: 'Consente il collocamento a riposo indipendentemente dall’età. Fino al 31 dicembre 2026 i requisiti contributivi sono rimasti bloccati rispetto all’adeguamento alla speranza di vita.',
+        summary: 'Consente il collocamento a riposo indipendentemente dall’età. Dal 2027 i requisiti salgono di un mese per l’adeguamento alla speranza di vita; non cambiano per i lavori gravosi e usuranti alle condizioni della circolare INPS 28/2026.',
     },
-    {
-        name: 'Flessibilità: Canale Quota 103',
-        age: 'Almeno 62 anni di età',
-        contributions: 'Almeno 41 anni di contribuzione accreditata',
-        window: 'Finestra di decorrenza di 7 mesi per il settore privato, 9 mesi per il settore pubblico',
-        summary: 'Pensione anticipata flessibile con assegno ricalcolato integralmente con le regole del sistema contributivo e un tetto massimo mensile erogabile fino al compimento dei 67 anni di età.',
-    },
-    {
-        name: 'Opzione Donna',
-        age: '61 anni (60 con 1 figlio, 59 con 2 o più figli)',
-        contributions: 'Almeno 35 anni di contributi maturati al 31/12 dell’anno precedente',
-        window: 'Finestra di 12 mesi per lavoratrici dipendenti, 18 mesi per autonome',
-        summary: 'Riservata a specifiche categorie: lavoratrici che assistono familiari con handicap grave (caregiver), lavoratrici con invalidità civile pari o superiore al 74%, o dipendenti da imprese per le quali è attivo un tavolo di crisi aziendale.',
-    },
+
     {
         name: 'APE Sociale (Indennità Ponte)',
         age: 'Almeno 63 anni e 5 mesi',
         contributions: 'Da 30 a 36 anni a seconda della categoria tutelata',
         window: 'Erogata fino al raggiungimento dell’età per la pensione di vecchiaia',
-        summary: 'Indennità economica a carico dello Stato per lavoratori in condizioni di difficoltà: disoccupati di lungo corso, caregiver, invalidi civili al 74% o addetti a mansioni particolarmente gravose e faticose.',
+        summary: 'Indennità economica a carico dello Stato per disoccupati di lungo corso, caregiver, invalidi civili al 74% o addetti a mansioni gravose. La proroga vale fino al 31 dicembre 2026: per il 2027 serve una legge e la manovra in discussione propone di rinnovarla, ma non è ancora approvata.',
+    },
+]
+
+const CLOSED_CHANNELS = [
+    {
+        name: 'Quota 103',
+        requirements: '62 anni e 41 anni di contributi maturati entro il 31 dicembre 2025',
+        summary: 'Non è prorogata per il 2027. Può ancora usarla solo chi ha maturato i requisiti entro il 31 dicembre 2025; il disegno di legge di bilancio 2027 non la riapre.',
+    },
+    {
+        name: 'Opzione Donna',
+        requirements: '61 anni (60 con 1 figlio, 59 con 2 o più) e 35 anni di contributi maturati entro il 31 dicembre 2024, più una delle condizioni di legge',
+        summary: 'Non è prorogata per il 2027. Resta accessibile solo a chi aveva già maturato i requisiti entro il 31 dicembre 2024 ed è caregiver, invalida almeno al 74% o dipendente di un’azienda in crisi.',
     },
 ]
 
 const FAQS = [
+    {
+        question: 'Quota 103 e Opzione Donna valgono anche nel 2027?',
+        answer: 'No, non sono state prorogate. Quota 103 resta accessibile solo a chi ha maturato i requisiti entro il 31 dicembre 2025 (62 anni e 41 anni di contributi). Opzione Donna solo a chi li ha maturati entro il 31 dicembre 2024 (61 anni, ridotti con i figli, e 35 anni di contributi, più caregiver, invalidità almeno al 74% o crisi aziendale). Il disegno di legge di bilancio 2027 non le riapre; eventuali emendamenti non sono legge.',
+    },
     {
         question: 'Come posso controllare quanti contributi ho versato fino ad oggi?',
         answer: 'Accedendo al portale MyINPS con SPID o CIE puoi consultare l’"Estratto Conto Contributivo" (ordinario o certificativo EcoCert). Il documento elenca anno per anno e datore per datore tutti i contributi versati (obbligatori da lavoro, figurativi per maternità, malattia o servizio militare, da riscatto e volontari). In caso di buchi contributivi, è possibile inviare telematicamente una richiesta di Segnalazione Contributiva (RVPA).',
@@ -101,7 +105,7 @@ export default function Pensioni2027Page() {
             name: 'Busssola',
         },
         datePublished: '2026-11-03',
-        dateModified: '2026-11-29',
+        dateModified: '2026-12-13',
     }
 
     const faqSchema = {
@@ -126,7 +130,7 @@ export default function Pensioni2027Page() {
                 badge="Guida Previdenziale 2027"
                 icon={Briefcase}
                 title="Pensione 2027: Requisiti, Canali di Uscita e Rivalutazione"
-                description="La bussola chiara per capire quando e come andare in pensione nel 2027. Requisiti anagrafici e contributivi per vecchiaia ordinaria, anticipata, Quota 103, Opzione Donna, APE Sociale e come verificare i contributi versati su MyINPS."
+                description="La bussola chiara per capire quando andare in pensione nel 2027: vecchiaia a 67 anni e 1 mese, anticipata a 42 anni e 11 mesi per gli uomini e 41 e 11 per le donne, APE Sociale fino al 31 dicembre 2026. Quota 103 e Opzione Donna non sono prorogate. Come verificare i contributi su MyINPS."
             />
 
             {/* Crucial Disclaimer */}
@@ -182,6 +186,22 @@ export default function Pensioni2027Page() {
                                     <p className="text-secondary font-medium">{ch.contributions}</p>
                                 </div>
                             </div>
+                        </article>
+                    ))}
+                </div>
+            </section>
+
+            {/* Canali chiusi nel 2027 */}
+            <section className="space-y-4">
+                <h2 className="text-xl md:text-2xl font-display font-semibold text-foreground">
+                    Non più accessibili nel 2027 per chi non ha già il diritto
+                </h2>
+                <div className="grid gap-4 md:grid-cols-2">
+                    {CLOSED_CHANNELS.map((ch) => (
+                        <article key={ch.name} className="bg-surface-muted border border-border rounded-xl p-5 space-y-2">
+                            <h3 className="font-display font-semibold text-lg text-foreground">{ch.name}</h3>
+                            <p className="text-xs font-semibold text-amber-700 dark:text-amber-300">{ch.requirements}</p>
+                            <p className="text-sm text-secondary leading-relaxed">{ch.summary}</p>
                         </article>
                     ))}
                 </div>

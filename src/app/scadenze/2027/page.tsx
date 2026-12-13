@@ -33,7 +33,7 @@ const FAQS_2027 = [
     },
     {
         question: 'Quali sono le scadenze della Rottamazione-quater nel 2027?',
-        answer: 'I contribuenti con piano di definizione agevolata attivo devono versare le rate del 2027 entro: 28 febbraio 2027 (settima rata), 31 maggio 2027 (ottava rata), 31 luglio 2027 (nona rata) e 30 novembre 2027 (decima rata). Si applica sempre la tolleranza di 5 giorni lavorativi.',
+        answer: 'Per i piani ordinari la rata del 28 febbraio 2027 è la 15ª; per i piani riammessi è la 7ª. Il 28 febbraio 2027 è domenica: con la tolleranza di 5 giorni il pagamento arriva all’8 marzo 2027. Seguono le rate del 31 maggio, 31 luglio e 30 novembre 2027. La tolleranza è di 5 giorni, non «lavorativi».',
     },
     {
         question: 'Quando i datori di lavoro devono consegnare la Certificazione Unica 2027?',

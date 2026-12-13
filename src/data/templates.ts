@@ -762,7 +762,7 @@ export const CIVIC_TEMPLATES: CivicTemplate[] = [
         title: 'Kit rateizzazione cartelle',
         shortTitle: 'Rate AdeR',
         category: 'soldi',
-        summary: 'Fino a 120 mila euro: Rateizza adesso, fino a 84 rate. Oltre: richiesta documentata sui modelli AdeR.',
+        summary: 'Fino a 120 mila euro: «Rateizza adesso», fino a 84 rate nel 2025-2026 e 96 dal 2027. Oltre 120 mila euro, o per più rate: richiesta documentata con modello RDF o RDG.',
         whenToUse: 'Non puoi pagare in un’unica soluzione un carico AdeR.',
         estimatedMinutes: 20,
         officialEntity: 'Agenzia delle entrate-Riscossione',
@@ -997,11 +997,11 @@ export const CIVIC_TEMPLATES: CivicTemplate[] = [
     }),
     pack({
         slug: 'bonus-natale-100-euro',
-        title: 'Kit Richiesta Bonus Natale 100€ e Indennità Tredicesima',
-        shortTitle: 'Bonus Natale 100€',
+        title: 'Bonus Natale 100€: il kit della misura 2024, ormai conclusa',
+        shortTitle: 'Bonus Natale 2024',
         category: 'soldi',
-        summary: 'Requisiti aggiornati (D.L. 167/2024: reddito fino a 28.000€ e almeno un figlio a carico, anche per conviventi e genitori soli), fac-simile di richiesta per il datore privato e procedura telematica NoiPA per dipendenti pubblici.',
-        whenToUse: 'Sei lavoratore dipendente (tempo indeterminato o determinato) con reddito complessivo fino a 28.000 euro, capienza fiscale e almeno un figlio a carico e vuoi ricevere fino a 100 euro netti con la tredicesima.',
+        summary: 'Misura conclusa: il Bonus Natale da 100 euro valeva solo per il 2024 (D.L. 113/2024 e D.L. 167/2024) e non è stato riproposto per il 2025 né per il 2026. Il kit resta come archivio: requisiti, fac-simile per il datore privato e procedura NoiPA di allora.',
+        whenToUse: 'Non serve più per richiedere il bonus: la misura è finita. Usa il kit solo per capire come funzionava o per controllare un 730 del 2024.',
         estimatedMinutes: 15,
         officialEntity: 'Ministero dell\'Economia e delle Finanze / Agenzia delle Entrate / NoiPA',
         documents: [
@@ -1019,6 +1019,7 @@ export const CIVIC_TEMPLATES: CivicTemplate[] = [
             'Se non riesci a presentare la richiesta in tempo al datore di lavoro: non perdi l\'importo; potrai recuperarlo direttamente a credito nel Modello 730/2027 o Redditi PF.'
         ],
         dontForget: [
+            'La misura è conclusa: non presentare richieste per il 2025 o il 2026, il datore non può erogarla',
             'Il bonus spetta a un solo componente del nucleo familiare: se entrambi i genitori lavorano, uno solo può fare richiesta',
             'L\'importo massimo di 100 euro netti è riparametrato in base ai giorni di lavoro dipendente effettuati nell\'anno',
             'Se a consuntivo il reddito supera i 28.000 euro o manca la capienza, il bonus dovrà essere restituito in sede di conguaglio o 730'
