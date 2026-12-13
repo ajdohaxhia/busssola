@@ -22,13 +22,6 @@ export const EN_MODULO_19: EnglishModuleTranslation = {
         'ZTL cameras and notices',
     ],
     italianOnlyLessons: {
-        'leggere-verbale-multa': {
-            id: 'leggere-verbale-multa',
-            title: 'Fine: How to Read the Report',
-            summary:
-                'Currently available only in Italian while the Polizia di Stato page referenced in the lesson (HTTP 404) is replaced with a working official link.',
-            reason: 'Source https://www.poliziadistato.it/articolo/13 returns HTTP 404; the ACI page is still online.',
-        },
         'bollo-auto-guida': {
             id: 'bollo-auto-guida',
             title: 'Car Tax',
@@ -862,6 +855,95 @@ export const EN_MODULO_19: EnglishModuleTranslation = {
                     title: 'Portale dell’Automobilista home',
                     organization: 'Ministero delle Infrastrutture e dei Trasporti',
                     usedFor: 'Access to all motorisation services',
+                },
+            ],
+        },
+        'leggere-verbale-multa': {
+            id: 'leggere-verbale-multa',
+            title: 'Traffic fine: how to read the report',
+            seoTitle: 'Reading a traffic fine in Italy: amounts, points and deadlines',
+            seoDescription:
+                'How to read an Italian traffic fine: notification date, the 30% discount within 5 days, reporting the driver’s details, the issuing authority and the 60-day appeal deadline.',
+            audience: ['cittadini'],
+            mainEntity: 'Comune (municipality)',
+            summary:
+                'Understanding the sections of an administrative penalty and the deadlines for the reduced payment.',
+            synthesis:
+                'A traffic report contains crucial information: the rule breached, the penalty amount, the points deducted and how to appeal. It is essential to distinguish between the base penalty and the notification/assessment costs.',
+            prerequisites: ['Receipt of a penalty report'],
+            whenToDo: 'As soon as you receive a fine by post or find the notice on your windscreen.',
+            doNow: [
+                'Look for the “Data di notifica” (notification date): the date you received the recorded letter, not the date of the offence.',
+                'Check whether the 30% discount applies if you pay within 5 days.',
+                'Check whether you must report the driver’s details (for licence points).',
+                'Identify the issuing authority (Polizia Locale, Carabinieri, Polizia Stradale).',
+                'Check the number plate and vehicle model to rule out mistakes about the person.',
+            ],
+            steps: [
+                'Look for the “Data di notifica” (notification date): the date you received the recorded letter, not the date of the offence.',
+                'Check whether the 30% discount applies if you pay within 5 days.',
+                'Check whether you must report the driver’s details (for licence points).',
+                'Identify the issuing authority (Polizia Locale, Carabinieri, Polizia Stradale).',
+                'Check the number plate and vehicle model to rule out mistakes about the person.',
+            ],
+            dontDo: [
+                'Do not ignore the fine hoping that it will expire (it takes 5 years and the amount soon doubles).',
+                'Do not pay the reduced amount if more than 5 days have passed since notification.',
+                'Do not forget to report the driver’s details if required, even if you pay straight away (you risk another heavy fine).',
+            ],
+            commonErrors: [
+                'Confusing the assessment notice (on the windscreen) with the notified report (at home).',
+                'Paying only the penalty and forgetting the notification costs.',
+                'Getting the day count wrong (it runs from the day after notification).',
+            ],
+            askHelpWhen: [
+                'If you believe the fine is unfair and want to appeal.',
+                'If you receive a fine for a car you have already sold.',
+            ],
+            whoCanHelp: [
+                'The fines office (Ufficio Contravvenzioni) of the issuing authority',
+                'The Prefettura (for a free appeal)',
+                'The Justice of the Peace (for a paid appeal)',
+            ],
+            whereToDo: 'At home, analysing the document you received.',
+            timeToComplete: '10 minutes.',
+            practicalDisclaimer:
+                'If the postman leaves a collection notice, notification is deemed complete after 10 days even if you do not collect the envelope.',
+            sources: [
+                {
+                    title: 'Highway Code (Codice della Strada)',
+                    organization: 'ACI',
+                    usedFor: 'Legal framework for penalties.',
+                },
+                {
+                    title: 'Guide to fines',
+                    organization: 'Polizia di Stato',
+                    usedFor: 'Notification and payment arrangements.',
+                },
+            ],
+            checklist: [
+                'Notification date noted',
+                'Reduced amount (-30%) calculated',
+                'Driver details requirement checked',
+                'Plate and model correct',
+                '60-day appeal deadline noted',
+            ],
+            faqs: [
+                {
+                    q: '“Traffic fine: how to read the report”: when do I need this?',
+                    a: 'As soon as you receive a fine by post or find the notice on your windscreen.',
+                },
+                {
+                    q: '“Traffic fine: how to read the report”: where do I do it?',
+                    a: 'At home, analysing the document you received.',
+                },
+                {
+                    q: '“Traffic fine: how to read the report”: how long does it take?',
+                    a: 'Indicative time: 10 minutes.',
+                },
+                {
+                    q: '“Traffic fine: how to read the report”: what is the most common mistake to avoid?',
+                    a: 'Confusing the assessment notice (on the windscreen) with the notified report (at home).',
                 },
             ],
         },

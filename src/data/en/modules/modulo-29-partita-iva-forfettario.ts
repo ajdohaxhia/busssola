@@ -19,15 +19,6 @@ export const EN_MODULO_29: EnglishModuleTranslation = {
         'Electronic invoicing v. 1.10 and regime code RF21',
     ],
     relatedTemplateSlugs: ['aprire-partita-iva'],
-    italianOnlyLessons: {
-        'concordato-preventivo-biennale-cpb': {
-            id: 'concordato-preventivo-biennale-cpb',
-            title: 'Two-Year Preventive Tax Settlement (CPB): Rules and 2 November Deadline',
-            summary:
-                'Currently available only in Italian while eligibility references for Regime Forfetario taxpayers (excluded from 2025 onward under Art. 7 D.Lgs. 81/2025) and closed adherence dates are reviewed.',
-            reason: 'States the CPB applies to "forfettari e partite IVA" for 2026–2027, whereas Art. 7 D.Lgs. 81/2025 excluded Regime Forfetario taxpayers from the CPB from 2025 onward (ISA taxpayers only) and the 2 November 2026 adherence deadline has passed.',
-        },
-    },
     lessons: {
         'aprire-partita-iva': {
             id: 'aprire-partita-iva',
@@ -461,6 +452,64 @@ export const EN_MODULO_29: EnglishModuleTranslation = {
                     title: 'Electronic Invoicing Topic Hub (in Italian)',
                     organization: 'Agenzia delle Entrate',
                     usedFor: 'Procedure and requirements on the official portal',
+                },
+            ],
+        },
+        'concordato-preventivo-biennale-cpb': {
+            id: 'concordato-preventivo-biennale-cpb',
+            title: 'Two-Year Preventive Tax Settlement (CPB): Rules and 2 November Deadline',
+            audience: ['Workers'],
+            mainEntity: 'Agenzia delle Entrate',
+            summary:
+                'Two-year agreement with the tax authority for VAT numbers subject to the ISA. Flat-rate taxpayers cannot join: since 2025 the Concordato is no longer available to them. Agreed income, with excess amounts untaxed, no compliance visa and special voluntary correction.',
+            steps: [
+                'Log in to your Cassetto Fiscale on the Agenzia delle Entrate website or consult your adviser to view the agreed-income proposal drawn up for 2026 and 2027.',
+                'Check that you do not have tax or social-security debts above 5.000 euro (except compliant instalment plans, which still allow access).',
+                'Assess the economic advantage: if you accept, actual income above the agreed amount is not taxed and does not generate higher taxes.',
+                'Take advantage of the reward benefits: exemption from the compliance visa for offsetting VAT credits (up to 100.000€) and direct taxes (up to 70.000€), plus a 2-year reduction in the tax assessment limitation period.',
+                'Submit your adherence by Monday 2 November 2026 (31 October falls on a Saturday, triggering the automatic postponement) as an attachment to the Modello Redditi 2026.',
+            ],
+            commonErrors: [
+                'Thinking the CPB is mandatory: it is an optional choice for the taxpayer',
+                'Forgetting to check unpaid prior tax debts before submitting',
+            ],
+            dontDo: [
+                'Do not join blindly without estimating your revenue for the next two years: the agreed income is due even if turnover falls',
+            ],
+            checklist: [
+                'CPB proposal downloaded from the Cassetto Fiscale',
+                'Tax debts below 5.000€ checked',
+                'Adherence submitted electronically by 2 November',
+            ],
+            faqs: [
+                {
+                    q: 'What happens if I earn more than the agreed amount?',
+                    a: 'The higher income earned compared with the amount agreed with the Agenzia delle Entrate is not subject to further income taxes.',
+                },
+                {
+                    q: 'Can flat-rate taxpayers join the Two-Year Preventive Tax Settlement?',
+                    a: 'No. The Concordato is reserved for VAT numbers subject to the ISA. It is no longer available to taxpayers under the flat-rate regime.',
+                },
+                {
+                    q: 'Can I regularise previous years?',
+                    a: 'Yes: joining the CPB gives access to the special voluntary correction with a reduced substitute tax for the years from 2020 to 2023.',
+                },
+            ],
+            officialLinksV2: [
+                {
+                    useWhen: 'Circular and instructions for the Two-Year Preventive Tax Settlement',
+                    beforeOpening: [],
+                },
+                {
+                    useWhen: 'Flat-rate requirements and CPB',
+                    beforeOpening: [],
+                },
+            ],
+            sources: [
+                {
+                    title: 'Two-Year Preventive Tax Settlement — Circular No. 8/E (in Italian)',
+                    organization: 'Agenzia delle Entrate',
+                    usedFor: 'Operating instructions and reward rules',
                 },
             ],
         },

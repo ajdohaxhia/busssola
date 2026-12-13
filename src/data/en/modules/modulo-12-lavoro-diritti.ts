@@ -17,27 +17,6 @@ export const EN_MODULO_12: EnglishModuleTranslation = {
         'Undeclared work: guidance and legal protections',
     ],
     italianOnlyLessons: {
-        'tfr-controllo-guida': {
-            id: 'tfr-controllo-guida',
-            title: 'How to check your severance pay (TFR)',
-            summary:
-                'Currently available only in Italian while the INPS TFR service sheet link (HTTP 404) and the July 2026 Budget Law 60-day TFR pension-fund election rule are updated.',
-            reason: 'INPS CTA link returns HTTP 404 and July 2026 60-day automatic TFR rule requires IT integration.',
-        },
-        'scelta-caf-patronato-sindacato': {
-            id: 'scelta-caf-patronato-sindacato',
-            title: 'How to tell whether you need a CAF, Patronato or trade union',
-            summary:
-                'Currently available only in Italian while the INPS approved-Patronati directory link (HTTP 404) is replaced.',
-            reason: 'Primary INPS Patronati directory CTA link returns HTTP 404.',
-        },
-        'malattia-certificato-medico-guida': {
-            id: 'malattia-certificato-medico-guida',
-            title: 'Sick leave and medical certificates',
-            summary:
-                'Currently available only in Italian while the broken INPS sick-certificate link (HTTP 404) and unified public/private home-check hours are updated.',
-            reason: 'Primary INPS certificate CTA link returns HTTP 404.',
-        },
         'stage-tirocinio-diritti-guida': {
             id: 'stage-tirocinio-diritti-guida',
             title: 'Internships (stage / tirocinio): minimum rights',
@@ -204,12 +183,12 @@ export const EN_MODULO_12: EnglishModuleTranslation = {
             sources: [
                 {
                     title: 'Job search guide (in Italian)',
-                    organization: 'ANPAL',
+                    organization: 'Ministero del Lavoro',
                     usedFor: 'Career preparation tips',
                 },
             ],
             newcomersNote:
-                'Foreign nationals attending interviews should also carry their valid Permesso di soggiorno (or postal renewal receipt) if asked to confirm right to work in Italy. Note that ANPAL was abolished in 2024 so its historical link above is archived; use the live European Europass portal above to build an Italian/English CV.',
+                'Foreign nationals attending interviews should also carry their valid Permesso di soggiorno (or postal renewal receipt) if asked to confirm right to work in Italy. The Italian source now points to the Ministry of Labour; use the European Europass portal above to build an Italian/English CV.',
         },
         'contratto-lavoro-controllo-guida': {
             id: 'contratto-lavoro-controllo-guida',
@@ -365,6 +344,216 @@ export const EN_MODULO_12: EnglishModuleTranslation = {
                     title: 'Guide to workers’ rights (in Italian)',
                     organization: 'Ispettorato Nazionale del Lavoro (INL)',
                     usedFor: 'Statutory enforcement protections',
+                },
+            ],
+        },
+        'tfr-controllo-guida': {
+            id: 'tfr-controllo-guida',
+            title: 'How to check your TFR (severance pay)',
+            seoTitle: 'How to check your TFR in Italy: accrued severance pay and where it is',
+            seoDescription:
+                'Find out how much TFR severance pay you have accrued in Italy and where it is held: payslip lines, INPS Treasury Fund for companies over 50 employees and pension funds.',
+            audience: ['workers'],
+            mainEntity: 'INPS',
+            summary: 'Find out how much severance pay (TFR) you have accrued and where it is held.',
+            prerequisites: ['At least 6 months of seniority', 'SPID or CIE credentials'],
+            whatToPrepare: ['Your payslips for the year', 'Your Certificazione Unica (CU) for the previous year'],
+            estimatedCosts: 'Free',
+            timeToComplete: '10 minutes',
+            steps: [
+                'Look for the “Fondo TFR” or “Accantonamento annuo” line on your payslip (usually at the bottom)',
+                'Check whether you chose to leave your TFR in the company or pay it into a pension fund',
+                'If the company has more than 50 employees, log in to the INPS website to see the “Fondo Tesoreria”',
+                'If you have a pension fund, log in to the fund’s reserved area to see the balance',
+            ],
+            officialLinksV2: [
+                {
+                    useWhen: 'To check the TFR paid into the INPS Treasury Fund',
+                    beforeOpening: ['Sign in with SPID'],
+                },
+            ],
+            commonErrors: [
+                'Thinking that the TFR on your payslip is already net of tax (it will be taxed at the end)',
+                'Forgetting that you chose a pension fund years earlier',
+            ],
+            dontDo: [
+                'Do not request an advance on your TFR unless you have at least 8 years of service (except in exceptional cases)',
+                'Do not worry too much if you do not see the total balance on every payslip: some companies show only the monthly increase',
+            ],
+            ifYouHaveProblems: [
+                'If the company does not pay the TFR into the fund you chose, report it to your union representative immediately',
+                'If the company goes bankrupt, contact the INPS Guarantee Fund',
+            ],
+            checklist: [
+                'I know where my TFR is set aside',
+                'I checked the amount accrued in the last year',
+                'I know the procedure for requesting a possible advance',
+            ],
+            sources: [
+                {
+                    title: 'TFR Guarantee Fund',
+                    organization: 'INPS',
+                    usedFor: 'Protections in the event of insolvency',
+                },
+            ],
+            faqs: [
+                {
+                    q: '“How to check your TFR (severance pay)”: how long does it take?',
+                    a: 'Indicative time: 10 minutes.',
+                },
+                {
+                    q: '“How to check your TFR (severance pay)”: how much does it cost?',
+                    a: 'Free.',
+                },
+                {
+                    q: '“How to check your TFR (severance pay)”: what is the most common mistake to avoid?',
+                    a: 'Thinking that the TFR on your payslip is already net of tax (it will be taxed at the end).',
+                },
+                {
+                    q: '“How to check your TFR (severance pay)”: what should I have ready?',
+                    a: 'Your payslips for the year; Certificazione Unica (CU) for the previous year; at least 6 months of seniority; SPID or CIE credentials.',
+                },
+            ],
+        },
+        'scelta-caf-patronato-sindacato': {
+            id: 'scelta-caf-patronato-sindacato',
+            title: 'How to tell whether you need a CAF, Patronato or trade union',
+            seoTitle: 'CAF, Patronato or trade union in Italy: which office you need',
+            seoDescription:
+                'A quick guide to telling Italy’s CAF, Patronato and trade union apart: tax returns (730), ISEE and IMU at the CAF, pensions and NASpI at the Patronato, contract disputes at the union.',
+            audience: ['workers'],
+            mainEntity: 'Ministry of Labour',
+            summary:
+                'A quick guide to telling the different assistance bodies apart and choosing the right one for your needs.',
+            prerequisites: ['A need for tax, social security or employment assistance'],
+            whatToPrepare: ['A clear description of the problem or the application to be handled'],
+            estimatedCosts: 'Variable (often free for members or at reduced rates)',
+            timeToComplete: '5 minutes of reading',
+            steps: [
+                'Choose the **CAF** for TAX matters: income tax return (730), ISEE, IMU, inheritance',
+                'Choose the **Patronato** for SOCIAL SECURITY matters: pensions, NASpI, maternity, disability, family allowances',
+                'Choose the **trade union** for CONTRACTUAL matters: payslip checks, disputes, dismissals, mobbing',
+                'Check whether the body you have chosen requires an appointment or membership (card)',
+            ],
+            officialLinksV2: [
+                {
+                    useWhen: 'To find a Patronato recognised by INPS',
+                    beforeOpening: [],
+                },
+            ],
+            commonErrors: [
+                'Going to the CAF to ask about your pension (you need the Patronato)',
+                'Going to the Patronato to file your 730 (you need the CAF)',
+                'Thinking they are all State bodies (they are private bodies with agreements or linked to the social partners)',
+            ],
+            dontDo: [
+                'Do not pay large sums for procedures that should be free by law (such as NASpI)',
+                'Do not give blank authorisations without understanding what you are signing',
+            ],
+            ifYouHaveProblems: [
+                'If you are not satisfied with the assistance, you can revoke the authorisation and go to another office',
+                'Always check reviews or ask people you know in order to find reliable offices',
+            ],
+            checklist: [
+                'I understand the difference between the three bodies',
+                'I have identified the one suited to my procedure',
+                'I have checked whether an appointment is needed',
+            ],
+            sources: [
+                {
+                    title: 'Rules governing Patronati',
+                    organization: 'Ministry of Labour',
+                    usedFor: 'Definition of roles',
+                },
+            ],
+            faqs: [
+                {
+                    q: '“How to tell whether you need a CAF, Patronato or trade union”: how long does it take?',
+                    a: 'Indicative time: 5 minutes of reading.',
+                },
+                {
+                    q: '“How to tell whether you need a CAF, Patronato or trade union”: how much does it cost?',
+                    a: 'Variable (often free for members or at reduced rates).',
+                },
+                {
+                    q: '“How to tell whether you need a CAF, Patronato or trade union”: what is the most common mistake to avoid?',
+                    a: 'Going to the CAF to ask about your pension (you need the Patronato).',
+                },
+                {
+                    q: '“How to tell whether you need a CAF, Patronato or trade union”: what should I have ready?',
+                    a: 'A clear description of the problem or the application to be handled; a need for tax, social security or employment assistance.',
+                },
+            ],
+        },
+        'malattia-certificato-medico-guida': {
+            id: 'malattia-certificato-medico-guida',
+            title: 'Sick leave and medical certificate',
+            seoTitle: 'Sick leave in Italy: obligations, availability windows and inspections',
+            seoDescription:
+                'What to do when you cannot work for health reasons in Italy: notify your employer, get the electronic certificate from your GP, keep the protocol number and stay available for inspections.',
+            audience: ['workers'],
+            mainEntity: 'INPS',
+            summary:
+                'What to do when you cannot go to work for health reasons: obligations, time windows and medical inspections.',
+            prerequisites: ['Being on sick leave'],
+            whatToPrepare: ['Tessera Sanitaria (health card)', 'Your full availability address'],
+            estimatedCosts: 'Free (basic medical visit)',
+            timeToComplete: '1 hour (for the visit)',
+            steps: [
+                'Notify your employer of the absence promptly',
+                'Go to your GP on the first day of sickness',
+                'Make sure the doctor sends the electronic certificate to INPS',
+                'Ask for the certificate’s protocol number',
+                'Stay available at home during the time windows for the medical inspection',
+            ],
+            officialLinksV2: [
+                {
+                    useWhen: 'To check that the doctor has sent the certificate correctly',
+                    beforeOpening: [],
+                },
+            ],
+            commonErrors: [
+                'Forgetting to notify your employer by email or phone',
+                'Leaving home during the availability time windows (10-12 and 17-19 for private-sector employees)',
+                'Waiting until the second day to call the doctor',
+            ],
+            dontDo: [
+                'Do not take it for granted that the doctor will send the certificate without examining you',
+                'Do not forget to tell the doctor if your sick-leave address is different from your residence',
+            ],
+            ifYouHaveProblems: [
+                'If your GP is unavailable, contact the out-of-hours medical service (Guardia Medica)',
+                'If your absence at the medical inspection is disputed, you have 10 days to justify it',
+            ],
+            checklist: [
+                'Employer notified',
+                'Medical visit done',
+                'Protocol number received',
+                'Availability time windows known',
+            ],
+            sources: [
+                {
+                    title: 'Rules on sick leave',
+                    organization: 'INPS',
+                    usedFor: 'Rules on medical inspections',
+                },
+            ],
+            faqs: [
+                {
+                    q: '“Sick leave and medical certificate”: how long does it take?',
+                    a: 'Indicative time: 1 hour (for the visit).',
+                },
+                {
+                    q: '“Sick leave and medical certificate”: how much does it cost?',
+                    a: 'Free (basic medical visit).',
+                },
+                {
+                    q: '“Sick leave and medical certificate”: what is the most common mistake to avoid?',
+                    a: 'Forgetting to notify your employer by email or phone.',
+                },
+                {
+                    q: '“Sick leave and medical certificate”: what should I have ready?',
+                    a: 'Tessera Sanitaria; full availability address; being on sick leave.',
                 },
             ],
         },

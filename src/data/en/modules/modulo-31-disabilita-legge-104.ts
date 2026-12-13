@@ -3,47 +3,21 @@ import type { EnglishModuleTranslation } from '../types'
 export const EN_MODULO_31: EnglishModuleTranslation = {
     id: 'modulo-31-disabilita-legge-104',
     title: 'Disability and Law 104',
-    subtitle: 'European Disability Card and INPS delegations for caregivers',
+    subtitle: 'European Disability Card, civil disability, Law 104 permits and INPS delegations',
     description:
-        'The European Disability Card (Disability Card) and INPS digital identity delegations for caregivers. The civil disability, law 104 and tax benefit lessons stay in Italian while their INPS pages return errors.',
-    seoTitle: 'Disability: European Disability Card and INPS Delegations',
+        'The European Disability Card (CED), INPS digital delegations for caregivers, the civil disability application, Law 104 permits, where to check disability benefits and how to track an application.',
+    seoTitle: 'Disability in Italy: CED, Civil Disability & Law 104',
     seoDescription:
-        'How to apply for the European Disability Card on the INPS website, what it proves, and how a caregiver gets a limited, revocable INPS delegation.',
+        'How to apply for the European Disability Card and INPS civil disability, what Law 104 permits require, where disability benefits are checked and how to track your application.',
     mainEntity: 'INPS',
     topProcedures: [
         'Applying for the European Disability Card',
         'INPS delegations for caregivers',
+        'Applying for INPS civil disability',
+        'Law 104 permits and protections',
+        'Where to check disability benefits',
+        'Checking the status of a disability application',
     ],
-    italianOnlyLessons: {
-        'invalidita-civile-domanda-inps': {
-            id: 'invalidita-civile-domanda-inps',
-            title: 'How to Apply for INPS Civil Disability',
-            summary:
-                'Currently available only in Italian while the INPS page referenced in the lesson (HTTP 404) is replaced with a working official link.',
-            reason: 'Source https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.invalidita-civile.html returns HTTP 404.',
-        },
-        'legge-104-permessi-orientamento': {
-            id: 'legge-104-permessi-orientamento',
-            title: 'Law 104: Permits and Protections (Orientation)',
-            summary:
-                'Currently available only in Italian while the INPS page referenced in the lesson (HTTP 404) is replaced with a working official link.',
-            reason: 'The lesson sources include https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.invalidita-civile.html, which returns HTTP 404.',
-        },
-        'agevolazioni-disabilita-orientamento': {
-            id: 'agevolazioni-disabilita-orientamento',
-            title: 'Disability Benefits: Where to Check Them',
-            summary:
-                'Currently available only in Italian while the INPS page referenced in the lesson (HTTP 404) is replaced with a working official link.',
-            reason: 'The lesson sources include https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.invalidita-civile.html, which returns HTTP 404.',
-        },
-        'stato-domanda-invalidita': {
-            id: 'stato-domanda-invalidita',
-            title: 'How to Check the Status of a Disability Application',
-            summary:
-                'Currently available only in Italian while the INPS page referenced in the lesson (HTTP 404) is replaced with a working official link.',
-            reason: 'The lesson sources include https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.invalidita-civile.html, which returns HTTP 404.',
-        },
-    },
     lessons: {
         'carta-europea-disabilita-2026': {
             id: 'carta-europea-disabilita-2026',
@@ -154,6 +128,252 @@ export const EN_MODULO_31: EnglishModuleTranslation = {
                     title: 'INPS',
                     organization: 'INPS',
                     usedFor: 'Delegation procedure and services',
+                },
+            ],
+        },
+        'invalidita-civile-domanda-inps': {
+            id: 'invalidita-civile-domanda-inps',
+            title: 'How to Apply for INPS Civil Disability',
+            audience: ['disabili', 'caregiver', 'cittadini'],
+            mainEntity: 'INPS',
+            summary:
+                'Until 31 December 2026, in provinces outside the pilot scheme, the introductory certificate must be paired with the INPS online application. From 1 January 2027 the new certificate sent by the doctor is enough. The health assessment follows. This is not an emergency procedure.',
+            steps: [
+                'The authorised doctor fills in and sends the introductory medical certificate to INPS.',
+                'If you live in a province outside the pilot scheme and the certificate was drawn up under the old rules, submit the administrative application by 31 December 2026, including through a patronato or an approved association. After that date the certificate can no longer be used.',
+                'From 1 January 2027 the new introductory medical certificate transmitted online starts the basic assessment procedure by itself: a separate application is no longer required.',
+                'Keep the protocol number and the dates of the visit or assessment on the documents, as the Institute communicates.',
+                'Read the report when it arrives: benefits and protections depend on it. Appeals have the deadlines stated in the measure and on the sheet.',
+                'If there is a life-threatening emergency call 112: this application does not replace health emergencies.',
+            ],
+            commonErrors: [
+                'Submitting the application without the introductory certificate',
+                'Confusing civil disability, handicap (104) and INAIL work disability',
+            ],
+            dontDo: [
+                'Do not pay unauthorised intermediaries who promise “guaranteed reports”',
+            ],
+            checklist: [
+                'Introductory certificate sent by the doctor',
+                'INPS application filed by 31 December 2026 (old certificate)',
+                'Clinical documentation attached if required',
+            ],
+            faqs: [
+                {
+                    q: 'Are disability and law 104 the same thing?',
+                    a: 'No. Civil disability concerns the economic benefits and allowances linked to the report. Law 104 (handicap) is a separate assessment, often requested together with it. Follow the items in the INPS service.',
+                },
+                {
+                    q: 'How long does it take?',
+                    a: 'Times depend on the committee and the area. Check the status of your application on the INPS services; Busssola does not set days that are not written on the sheet.',
+                },
+                {
+                    q: 'I have an old certificate: by when must I submit the application?',
+                    a: 'In provinces outside the pilot scheme, certificates drawn up under the rules in force until 31 December 2026 must be paired with the administrative application by 31 December 2026, even if the 90 days expire later. Otherwise the certificate can no longer be used (INPS Message No. 4115 of 9 December 2026).',
+                },
+                {
+                    q: 'What changes from 1 January 2027?',
+                    a: 'The new basic assessment procedure starts throughout Italy with the new introductory medical certificate transmitted online to INPS. A separate administrative application is no longer required.',
+                },
+            ],
+            officialLinksV2: [
+                {
+                    useWhen: 'INPS civil disability sheet',
+                    beforeOpening: [],
+                },
+                {
+                    useWhen: 'INPS Message No. 4115/2026 (PDF)',
+                    beforeOpening: [],
+                },
+                {
+                    useWhen: 'Patronati for the application',
+                    beforeOpening: [],
+                },
+            ],
+            sources: [
+                {
+                    title: 'Civil disability (in Italian)',
+                    organization: 'INPS',
+                    usedFor: 'Procedure and requirements on the official website',
+                },
+                {
+                    title: 'INPS Message No. 4115 of 9 December 2026 — Disability reform (in Italian)',
+                    organization: 'INPS',
+                    usedFor: 'Procedure and requirements on the official website',
+                },
+            ],
+        },
+        'legge-104-permessi-orientamento': {
+            id: 'legge-104-permessi-orientamento',
+            title: 'Law 104: Permits and Protections (Orientation)',
+            audience: ['disabili', 'caregiver', 'lavoratori'],
+            mainEntity: 'INPS',
+            summary:
+                'Permits and extraordinary leave for severe handicap are requested from INPS after the report. Requirements, days and beneficiaries are on the INPS sheet: do not copy them from hearsay.',
+            steps: [
+                'Check that the report recognises the handicap situation (Art. 3 of Law 104/1992) and, where relevant, its severe nature.',
+                'Open the INPS services for Law 104 permits and, if it applies to you, extraordinary leave.',
+                'The worker submits the online application; the employer has its own duties. Public and private sectors may differ in detail: read the sheet.',
+                'Update the application if the cohabiting person, workplace or report changes.',
+                'For tax benefits (vehicles, deductions) go to the AdE sheets, not the INPS benefit service.',
+            ],
+            commonErrors: [
+                'Using permits before INPS authorisation',
+                'Combining incompatible protections without reading the sheet',
+            ],
+            dontDo: ['Do not transfer your permits to a family member who is not entitled'],
+            checklist: [
+                'Law 104 report read',
+                'INPS application submitted',
+                'Employer informed as instructed',
+            ],
+            faqs: [
+                {
+                    q: 'How many days am I entitled to?',
+                    a: 'The figure is on the INPS Law 104 permits sheet, with distinctions for the disabled worker and the family member. Check the current year there.',
+                },
+                {
+                    q: 'Is the ISEE required?',
+                    a: 'Law 104 permits are not an ISEE benefit. Other benefits are: do not mix them up.',
+                },
+            ],
+            officialLinksV2: [
+                {
+                    useWhen: 'Assessments and related benefits',
+                    beforeOpening: [],
+                },
+                {
+                    useWhen: 'Search for Law 104 permits and extraordinary leave',
+                    beforeOpening: [],
+                },
+            ],
+            sources: [
+                {
+                    title: 'Civil disability and related assessments (in Italian)',
+                    organization: 'INPS',
+                    usedFor: 'Procedure and requirements on the official website',
+                },
+                {
+                    title: 'INPS Home (in Italian)',
+                    organization: 'INPS',
+                    usedFor: 'Procedure and requirements on the official website',
+                },
+            ],
+        },
+        'agevolazioni-disabilita-orientamento': {
+            id: 'agevolazioni-disabilita-orientamento',
+            title: 'Disability Benefits: Where to Check Them',
+            audience: ['disabili', 'famiglie', 'caregiver'],
+            mainEntity: 'INPS / Ade / Comune',
+            summary:
+                'INPS benefits, AdE deductions, municipal transport and the CED have different rules. Each benefit is read on the sheet of the body that provides it.',
+            steps: [
+                'INPS: disability, allowances, Law 104, CED — the Institute’s sheets.',
+                'Agenzia delle Entrate: deductions, reduced VAT, vehicles: look for the updated AdE sheets, without copying caps from commercial websites.',
+                'Region/ASL: aids, rehabilitation, ticket exemptions. The FSE and the regional CUP are the channels.',
+                'Comune: disabled parking permits, transport, local contributions. Municipal regulations.',
+                'There is no single “disability bonus”: if a call requires an ISEE, use the official 2026 DSU.',
+            ],
+            commonErrors: ['Confusing ticket exemption with civil disability'],
+            dontDo: ['Do not send health data to non-institutional chats'],
+            checklist: [
+                'Providing body identified',
+                'Official sheet opened',
+                'INPS: disability, allowances, Law 104, CED — the Institute’s sheets.',
+                'Agenzia delle Entrate: deductions, reduced VAT, vehicles: look for the updated AdE sheets, without copying caps from commercial websites.',
+                'Region/ASL: aids, rehabilitation, ticket exemptions. The FSE and the regional CUP are the channels.',
+            ],
+            faqs: [
+                {
+                    q: 'Does the CED give automatic discounts everywhere?',
+                    a: 'No. INPS explains that the benefits come from agreements. Ask the business whether it is a participating provider and use the QR code.',
+                },
+                {
+                    q: 'Is the paper report always required?',
+                    a: 'For the CED, with participating providers, showing the card can exempt you from other certificates. For INPS and AdE the report is still required.',
+                },
+            ],
+            officialLinksV2: [
+                {
+                    useWhen: 'What the CED certifies',
+                    beforeOpening: [],
+                },
+                {
+                    useWhen: 'INPS benefits',
+                    beforeOpening: [],
+                },
+                {
+                    useWhen: 'Tax benefits to check on the AdE website',
+                    beforeOpening: [],
+                },
+            ],
+            sources: [
+                {
+                    title: 'European Disability Card (in Italian)',
+                    organization: 'INPS',
+                    usedFor: 'Procedure and requirements on the official website',
+                },
+                {
+                    title: 'Civil disability (in Italian)',
+                    organization: 'INPS',
+                    usedFor: 'Procedure and requirements on the official website',
+                },
+            ],
+        },
+        'stato-domanda-invalidita': {
+            id: 'stato-domanda-invalidita',
+            title: 'How to Check the Status of a Disability Application',
+            audience: ['disabili', 'caregiver'],
+            mainEntity: 'INPS',
+            summary:
+                'Protocol number, Fascicolo previdenziale and «Stato di una pratica» on the INPS website. Do not call unofficial numbers that ask for report data.',
+            steps: [
+                'Log in to the INPS services with SPID/CIE or with the delegation.',
+                'Open the status of the disability/handicap application and the Fascicolo (personal file).',
+                'Note any requests for additional documents and their deadlines.',
+                'If the case has been stalled beyond what the communications indicate, contact the 803 164 / 06 164 164 Contact Centre or a patronato.',
+            ],
+            commonErrors: ['Losing the PEC/email address that INPS writes to'],
+            dontDo: [
+                'Do not forward the report to strangers who claim to “unblock” the committee',
+            ],
+            checklist: [
+                'Protocol number to hand',
+                'PEC/email address checked',
+                'Log in to the INPS services with SPID/CIE or with the delegation.',
+                'Open the status of the disability/handicap application and the Fascicolo (personal file).',
+                'Note any requests for additional documents and their deadlines.',
+            ],
+            faqs: [
+                {
+                    q: 'Can I see the report online?',
+                    a: 'When it is available, INPS publishes it in the citizen services. If it does not appear, contact a patronato or the local office.',
+                },
+                {
+                    q: 'Is the CED visible in the same case?',
+                    a: 'It is a separate application. Check the CED service and the shipping notifications.',
+                },
+            ],
+            officialLinksV2: [
+                {
+                    useWhen: 'Personal file and applications',
+                    beforeOpening: [],
+                },
+                {
+                    useWhen: 'Disability sheet',
+                    beforeOpening: [],
+                },
+            ],
+            sources: [
+                {
+                    title: 'Fascicolo previdenziale (in Italian)',
+                    organization: 'INPS',
+                    usedFor: 'Procedure and requirements on the official website',
+                },
+                {
+                    title: 'Civil disability (in Italian)',
+                    organization: 'INPS',
+                    usedFor: 'Procedure and requirements on the official website',
                 },
             ],
         },

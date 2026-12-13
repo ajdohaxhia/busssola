@@ -14,16 +14,93 @@ export const EN_MODULO_02B: EnglishModuleTranslation = {
         'Google Privacy Checkup: clearing activity and tracking',
         'Digital legacy: naming an Apple Legacy Contact or Google trusted person',
     ],
-    italianOnlyLessons: {
+    lessons: {
         'data-breach-response': {
             id: 'data-breach-response',
-            title: 'Data Breach: If Your Personal Data Was Leaked',
+            title: 'Data Breach: If Your Data Was Stolen',
+            seoTitle: 'Data Breach in Italy: What to Do If Your Data Is Leaked',
+            seoDescription:
+                'What to do when a site informs you of a cyber-attack: change the compromised password, replace reused ones, enable two-factor authentication and monitor phishing.',
+            audience: ['Adults', 'Victims'],
+            mainEntity: 'Garante Privacy',
             summary:
-                'Currently available only in Italian while the Garante Privacy data-breach guidance URL cited in the lesson (HTTP 404) is updated.',
-            reason: 'Primary Italian source URL (https://www.garanteprivacy.it/temi/data-breach) returns HTTP 404.',
+                'Passwords, emails or phone numbers stolen from a website? Here is how to assess the damage and protect yourself.',
+            scenario:
+                'You receive an email from a service you use (e.g. a shopping site or social network) telling you it has suffered a cyber-attack and that your data may have been exposed.',
+            question: 'What should I do if a site loses my password?',
+            whatIsHappening:
+                'A data breach happens when hackers steal a company’s database. Even if your password is encrypted, they may manage to decrypt it or use your email for targeted phishing attempts.',
+            warningSigns: [
+                'An official email from the company confirming the breach.',
+                'Your email address appears on services such as “Have I Been Pwned”.',
+                'A sudden increase in phishing SMS or spam in your mailbox.',
+                'Notifications of sign-in attempts on your accounts from other countries.',
+            ],
+            doNow: [
+                'Change the password of the affected site immediately.',
+                'If you used the same password on other sites, change it EVERYWHERE (and use a password manager so you never do it again).',
+                'Turn on 2FA (two-factor authentication) on all sensitive accounts.',
+                'Monitor your bank account if the affected site held payment data.',
+                'Be extremely suspicious of emails or SMS you receive in the coming days: the hacker knows your data and will use it to make you click on fake links.',
+            ],
+            steps: [
+                'Change the password of the affected site immediately.',
+                'If you used the same password on other sites, change it EVERYWHERE (and use a password manager so you never do it again).',
+                'Turn on 2FA (two-factor authentication) on all sensitive accounts.',
+                'Monitor your bank account if the affected site held payment data.',
+                'Be extremely suspicious of emails or SMS you receive in the coming days: the hacker knows your data and will use it to make you click on fake links.',
+            ],
+            dontDo: [
+                'Do not ignore the notification thinking “I have nothing to hide anyway”.',
+                'Do not click on the links in the breach notification email: go directly to the official website by typing the address into your browser.',
+            ],
+            preserveEvidence: [
+                'Keep the official notification email sent by the company.',
+                'Take a screenshot of the HaveIBeenPwned results as a reminder of the data exposed.',
+            ],
+            askHelpWhen: [
+                'If you notice unauthorised bank transactions.',
+                'If you lose access to a critical account right after the breach.',
+            ],
+            whoCanHelp: [
+                'Italian Data Protection Authority (garanteprivacy.it)',
+                'Polizia Postale',
+                'Your bank (if financial data is involved)',
+            ],
+            checklist: [
+                'Change the site password',
+                'Change duplicated passwords',
+                'Enable 2FA everywhere',
+                'Monitor spam and phishing',
+                'Check HaveIBeenPwned',
+            ],
+            sources: [
+                {
+                    title: 'What a data breach is and what to do',
+                    organization: 'Garante Privacy',
+                    usedFor: 'Legal definition and obligations to protect the data subject.',
+                },
+                {
+                    title: 'Have I Been Pwned — Breach check',
+                    organization: 'Have I Been Pwned',
+                    usedFor: 'Verification tool to confirm whether your data has been exposed in known breaches.',
+                },
+            ],
+            faqs: [
+                {
+                    q: '“Data Breach: If Your Data Was Stolen”: what is the commonest mistake to avoid?',
+                    a: 'Do not ignore the notification thinking “I have nothing to hide anyway”.',
+                },
+                {
+                    q: '“Data Breach: If Your Data Was Stolen”: who can I ask for help?',
+                    a: 'You can turn to: the Italian Data Protection Authority (garanteprivacy.it); Polizia Postale; your bank (if financial data is involved) — especially if you notice unauthorised bank transactions.',
+                },
+                {
+                    q: '“Data Breach: If Your Data Was Stolen”: what is the first step?',
+                    a: 'Change the password of the affected site immediately.',
+                },
+            ],
         },
-    },
-    lessons: {
         'google-privacy-audit': {
             id: 'google-privacy-audit',
             title: 'Google Privacy Checkup: Full Data Clean-Up',

@@ -14,16 +14,77 @@ export const EN_MODULO_02: EnglishModuleTranslation = {
         'How to activate two-factor authentication (2FA)',
         'How to use Passkeys instead of traditional passwords',
     ],
-    italianOnlyLessons: {
+    lessons: {
         'password-strategy': {
             id: 'password-strategy',
             title: 'How to Create Strong Passwords',
+            seoTitle: 'Strong Passwords: The Modern Length-Based Strategy',
+            seoDescription:
+                'Why changing passwords every 3 months is outdated, how to build a long passphrase, avoid personal data and use a unique password for every important account.',
+            audience: ['Adults', 'Minors', 'Prevention'],
+            mainEntity: 'AgID / ACN',
             summary:
-                'Currently available only in Italian while the ACN citizens guidance URL referenced in the lesson (HTTP 403) is replaced with the active ACN portal path.',
-            reason: 'Primary source URL (https://www.acn.gov.it/cittadini/consigli-utili) consistently returns HTTP 403.',
+                'The old rules (changing your password every 3 months) are outdated. Here is the modern strategy based on length and uniqueness.',
+            prerequisites: ['An account to protect'],
+            whatToPrepare: ['A sheet of paper (only to note the master password temporarily)'],
+            estimatedCosts: 'Free',
+            timeToComplete: '5 minutes',
+            steps: [
+                'Use at least 12-14 characters (length matters more than complexity)',
+                'Create a “passphrase”: a long sentence that is easy to remember (e.g. “TheBlueCatRunsOnTheRoofs2024!”)',
+                'Never use personal data (dates of birth, names of children or pets)',
+                'Use a different password for every important site (email, bank, social media)',
+                'Do not write them on sticky notes attached to your PC',
+            ],
+            officialLinksV2: [
+                {
+                    useWhen: 'To read the national cybersecurity guidelines in more depth',
+                    beforeOpening: [],
+                },
+            ],
+            commonErrors: [
+                'Using the same password everywhere',
+                'Using passwords such as “Password123” or “Admin”',
+                'Saving passwords in the browser without a system master password',
+            ],
+            dontDo: [
+                'Never share your passwords via chat or email',
+                'Never dictate your passwords over the phone',
+            ],
+            ifYouHaveProblems: [
+                'If you fear a password has been stolen, change it immediately everywhere it is used',
+            ],
+            checklist: [
+                'Password at least 12 characters long',
+                'Unique for this site',
+                'No obvious personal data',
+            ],
+            sources: [
+                {
+                    title: 'Advice for citizens: Strong passwords',
+                    organization: 'National Cybersecurity Agency (ACN)',
+                    usedFor: 'Security standard',
+                },
+            ],
+            faqs: [
+                {
+                    q: '“How to Create Strong Passwords”: how long does it take?',
+                    a: 'Indicative time: 5 minutes.',
+                },
+                {
+                    q: '“How to Create Strong Passwords”: how much does it cost?',
+                    a: 'Free.',
+                },
+                {
+                    q: '“How to Create Strong Passwords”: what is the commonest mistake to avoid?',
+                    a: 'Using the same password everywhere.',
+                },
+                {
+                    q: '“How to Create Strong Passwords”: what should I have ready?',
+                    a: 'A sheet of paper (only to note the master password temporarily); an account to protect.',
+                },
+            ],
         },
-    },
-    lessons: {
         '2fa-activation': {
             id: '2fa-activation',
             title: 'How to Enable 2FA',

@@ -18,29 +18,6 @@ export const EN_MODULO_14: EnglishModuleTranslation = {
         'How to spot a fake courier parcel text (smishing)',
         'How to verify online trading and crypto platforms via CONSOB',
     ],
-    italianOnlyLessons: {
-        'bloccare-carta-clonata': {
-            id: 'bloccare-carta-clonata',
-            title: 'How to block a cloned card',
-            summary:
-                'Currently available only in Italian while both Bank of Italy payment-security links referenced in the guide (HTTP 404) are replaced.',
-            reason: 'Primary Bank of Italy official CTA link and visible source URL both return HTTP 404.',
-        },
-        'disconoscere-operazione-bancaria': {
-            id: 'disconoscere-operazione-bancaria',
-            title: 'How to dispute an unauthorised bank transaction',
-            summary:
-                'Currently available only in Italian while the statutory PSD2 deadline (13 months under Art. 7 D.Lgs. 11/2010), immediate next-business-day refund rule (Art. 11) and deductible exceptions are updated.',
-            reason: 'Current Italian copy cites 60 days and 30-day refund terms instead of statutory D.Lgs. 11/2010 rules.',
-        },
-        'salvare-prove-truffa-online': {
-            id: 'salvare-prove-truffa-online',
-            title: 'How to preserve digital evidence of an online scam',
-            summary:
-                'Currently available only in Italian while the primary online police-report CTA link (denunceviaweb.poliziadistato.it, HTTP 502) is updated.',
-            reason: 'Primary Polizia di Stato online-report CTA link returns HTTP 502 Bad Gateway.',
-        },
-    },
     lessons: {
         'reagire-bonifico-truffa': {
             id: 'reagire-bonifico-truffa',
@@ -516,6 +493,247 @@ export const EN_MODULO_14: EnglishModuleTranslation = {
             ],
             newcomersNote:
                 'Under Italian law (TUF), only firms authorised by CONSOB / Bank of Italy or properly passported EU intermediaries—and financial advisers listed on the official OCF register (organismocf.it)—may legally offer investment services in Italy. Use CONSOB’s public “Occhio alle truffe” warnings before sending funds.',
+        },
+        'bloccare-carta-clonata': {
+            id: 'bloccare-carta-clonata',
+            title: 'How to block a cloned card',
+            seoTitle: 'Cloned card in Italy: how to block it immediately',
+            seoDescription:
+                'Emergency procedure to block a cloned credit or debit card at once: your bank’s 24/7 blocking line or app, the blocking code and checking the statement for other suspicious transactions.',
+            audience: ['adults', 'victims'],
+            mainEntity: 'Bank of Italy',
+            summary:
+                'Emergency procedure to block a credit or debit card instantly in the event of unauthorised use.',
+            synthesis:
+                'Blocking the card is the only action that immediately stops further theft from your account.',
+            whenToDo: 'As soon as you receive an SMS about a suspicious payment or can no longer find your card.',
+            scenario:
+                'You receive a purchase notification from a foreign website that you did not make, or you realise you have lost your wallet.',
+            prerequisites: ['You are the cardholder or you have the cardholder’s details'],
+            whatToPrepare: [
+                'Last 4 digits of the card (if available)',
+                'Codice Fiscale (Italian tax code)',
+                'Your bank’s card-blocking number',
+            ],
+            estimatedCosts: 'Free',
+            timeToComplete: '2 minutes',
+            steps: [
+                'Call your bank’s card-blocking line immediately (open 24/7)',
+                'Alternatively, use the “Block card” option in your bank’s app',
+                'Give the operator your details and the reason for the block',
+                'Write down the “blocking code” you are given (it is the legal proof that the block was made)',
+                'Check the statement for any other suspicious transactions',
+            ],
+            doNow: [
+                'Use the bank’s app for an instant block',
+                'Call the blocking line if the app is not accessible',
+            ],
+            dontDo: [
+                'Do not wait until the next morning to call',
+                'Do not contact the Carabinieri first: blocking must be the first thing you do',
+            ],
+            commonErrors: [
+                'Thinking that blocking your bank account also blocks the physical card',
+                'Not writing down the blocking code given to you over the phone',
+            ],
+            ifYouHaveProblems: [
+                'If you cannot find the blocking number, call your bank’s general number and ask for the blocking service',
+            ],
+            officialLinksV2: [
+                {
+                    useWhen: 'To understand your rights if your card is cloned',
+                    beforeOpening: ['Check your bank’s contact details'],
+                },
+            ],
+            checklist: [
+                'Card blocked via the app or by phone',
+                'Blocking code saved',
+                'Bank notifications enabled for the future',
+            ],
+            sources: [
+                {
+                    title: 'Guide to electronic payments',
+                    organization: 'Bank of Italy',
+                    usedFor: 'Security procedures',
+                },
+            ],
+            faqs: [
+                {
+                    q: '“How to block a cloned card”: when do I need this?',
+                    a: 'As soon as you receive an SMS about a suspicious payment or can no longer find your card.',
+                },
+                {
+                    q: '“How to block a cloned card”: how long does it take?',
+                    a: 'Indicative time: 2 minutes.',
+                },
+                {
+                    q: '“How to block a cloned card”: how much does it cost?',
+                    a: 'Free.',
+                },
+                {
+                    q: '“How to block a cloned card”: what is the most common mistake to avoid?',
+                    a: 'Thinking that blocking your bank account also blocks the physical card.',
+                },
+            ],
+        },
+        'disconoscere-operazione-bancaria': {
+            id: 'disconoscere-operazione-bancaria',
+            title: 'How to dispute an unauthorised bank transaction',
+            seoTitle: 'Disputing a fraudulent card payment in Italy: refund and ABF',
+            seoDescription:
+                'Formal procedure to dispute fraudulent payments and claim a refund from your bank in Italy: police report, dispute form, PEC or recorded post and the 13-month deadline.',
+            audience: ['adults', 'victims'],
+            mainEntity: 'Banking and Financial Ombudsman (ABF)',
+            summary:
+                'Formal procedure for disputing fraudulent payments and requesting a refund from your bank.',
+            synthesis:
+                'The bank must refund transactions you did not authorise. It may keep at most €50 in some cases of a lost or stolen card, and nothing if you could not have noticed beforehand; it does not refund in cases of intent or gross negligence (D.Lgs. 11/2010).',
+            whenToDo:
+                'Immediately, as soon as you discover the charge. The legal deadline to dispute a transaction is 13 months from the charge date; the bank refunds by the first working day after the dispute, except in cases of intent or gross negligence.',
+            scenario:
+                'You have blocked your card because it was cloned and now need to formalise the claim to get back the €200 that was taken from you.',
+            prerequisites: ['You have already blocked the card', 'You have filed a police report'],
+            whatToPrepare: [
+                'Copy of the police report',
+                'The card’s blocking code',
+                'Dispute form (provided by the bank)',
+                'Statement with the transaction highlighted',
+            ],
+            estimatedCosts: 'Free',
+            timeToComplete:
+                '30 minutes for the claim; the bank must refund by the next working day, unless fraud is suspected',
+            steps: [
+                'Go to a police station (Carabinieri or Polizia) to file a report',
+                'Download the dispute form from your bank’s website or ask for it at the branch',
+                'Complete the form stating the date, time, amount and type of the fraudulent transaction',
+                'Attach a copy of the police report and your identity document',
+                'Send everything by PEC or recorded delivery to the bank, or hand it in at the branch and ask for a stamped copy as receipt',
+            ],
+            doNow: [
+                'File the police report',
+                'Send the dispute form by PEC',
+            ],
+            dontDo: [
+                'Do not send the claim by ordinary email',
+                'Do not wait: dispute it immediately, and in any case within 13 months of the charge',
+            ],
+            commonErrors: [
+                'Not attaching the police report (required for a refund)',
+                'Forgetting to sign the form',
+            ],
+            ifYouHaveProblems: ['If the bank refuses the refund, you can appeal to the ABF'],
+            officialLinksV2: [
+                {
+                    useWhen: 'If the bank does not refund the sums you disputed',
+                    beforeOpening: ['Make sure you have the bank’s written refusal'],
+                },
+            ],
+            checklist: [
+                'Police report filed',
+                'Form completed and signed',
+                'Trackable dispatch made (PEC or recorded delivery)',
+                'Copy of all the documentation saved',
+            ],
+            sources: [
+                {
+                    title: 'How to dispute a transaction',
+                    organization: 'Banking and Financial Ombudsman',
+                    usedFor: 'Refund rules',
+                },
+            ],
+            faqs: [
+                {
+                    q: '“How to dispute an unauthorised bank transaction”: when do I need this?',
+                    a: 'Immediately, as soon as you discover a charge you did not authorise. The maximum legal deadline is 13 months from the charge date.',
+                },
+                {
+                    q: '“How to dispute an unauthorised bank transaction”: how long does it take?',
+                    a: 'Indicative time: 30 minutes for the claim, up to 30 days for the refund.',
+                },
+                {
+                    q: '“How to dispute an unauthorised bank transaction”: how much does it cost?',
+                    a: 'Free.',
+                },
+                {
+                    q: '“How to dispute an unauthorised bank transaction”: what is the most common mistake to avoid?',
+                    a: 'Not attaching the police report (required for a refund).',
+                },
+            ],
+        },
+        'salvare-prove-truffa-online': {
+            id: 'salvare-prove-truffa-online',
+            title: 'How to preserve digital evidence of an online scam',
+            seoTitle: 'Saving evidence of an online scam in Italy: screenshots and receipts',
+            seoDescription:
+                'The correct method for collecting digital evidence valid for a police report or a refund request: full chat screenshots, the original listing, order emails, payment receipts and a backup.',
+            audience: ['adults', 'victims'],
+            mainEntity: 'Polizia Postale',
+            summary:
+                'The correct method for collecting digital evidence that is valid for a police report or a refund request.',
+            synthesis: 'Do not delete anything: screenshots and receipts are your only legal weapons.',
+            whenToDo: 'As soon as you suspect you are the victim of a scam, before the scammer disappears.',
+            scenario:
+                'You realise that the website you bought from is fake and the seller is not responding. You need to gather everything before going to the police.',
+            prerequisites: ['Access to the chats and emails exchanged'],
+            whatToPrepare: ['Smartphone or PC', 'Cloud storage or a USB stick for the backup'],
+            estimatedCosts: 'Free',
+            timeToComplete: '15 minutes',
+            steps: [
+                'Take screenshots of the whole chat, making sure the phone number or user ID is visible',
+                'Save the original sales listing (even if it says “no longer available”)',
+                'Save the order confirmation email and the payment receipt (PayPal, bank transfer, etc.)',
+                'Do not delete the SMS messages or WhatsApp chats: the police may need the original files',
+                'If possible, print everything as a PDF so you have a copy ready for the report',
+            ],
+            doNow: ['Take the screenshots now', 'Save the emails in a dedicated folder'],
+            dontDo: [
+                'Do not delete the chat “out of anger” or to tidy up',
+                'Do not edit or crop the screenshots: they must be intact',
+            ],
+            commonErrors: [
+                'Saving only part of the conversation',
+                'Forgetting to save the URL (web address) of the fraudulent website',
+            ],
+            ifYouHaveProblems: [
+                'If the website has disappeared, try searching for it on the “Wayback Machine” (Archive.org) to see whether a saved copy exists',
+            ],
+            officialLinksV2: [
+                {
+                    useWhen: 'To start the report procedure attaching the evidence',
+                    beforeOpening: ['Make sure you have all the files ready'],
+                },
+            ],
+            checklist: [
+                'Chat saved in full',
+                'Payment receipt saved',
+                'Website URL noted',
+                'Backup made on a second device',
+            ],
+            sources: [
+                {
+                    title: 'Preservation of digital evidence',
+                    organization: 'Polizia Postale',
+                    usedFor: 'Evidence standards',
+                },
+            ],
+            faqs: [
+                {
+                    q: '“How to preserve digital evidence of an online scam”: when do I need this?',
+                    a: 'As soon as you suspect you are the victim of a scam, before the scammer disappears.',
+                },
+                {
+                    q: '“How to preserve digital evidence of an online scam”: how long does it take?',
+                    a: 'Indicative time: 15 minutes.',
+                },
+                {
+                    q: '“How to preserve digital evidence of an online scam”: how much does it cost?',
+                    a: 'Free.',
+                },
+                {
+                    q: '“How to preserve digital evidence of an online scam”: what is the most common mistake to avoid?',
+                    a: 'Saving only part of the conversation.',
+                },
+            ],
         },
     },
 }

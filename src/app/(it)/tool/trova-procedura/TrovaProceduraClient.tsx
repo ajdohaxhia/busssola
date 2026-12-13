@@ -1,7 +1,8 @@
 'use client'
 
 import { useState, useMemo } from 'react'
-import Link from 'next/link'
+import { LocalizedLink } from '@/components/ui/LocalizedLink'
+import type { Locale } from '@/i18n/locales'
 import {
     Search,
     CheckCircle2,
@@ -13,8 +14,9 @@ import {
     FileText,
 } from 'lucide-react'
 import { CIVIC_PROCEDURES } from '@/data/tools/proceduresData'
+import { EN_CIVIC_PROCEDURES } from '@/data/en/tools'
 
-const QUICK_PROMPTS = [
+const QUICK_PROMPTS_IT = [
     { label: 'Ho perso la carta d’identità', query: 'carta identita perso smarrimento' },
     { label: 'Recupero password o SPID bloccato', query: 'spid recupero password' },
     { label: 'Ho perso il lavoro (NASpI)', query: 'naspi disoccupazione licenziamento' },
@@ -24,12 +26,66 @@ const QUICK_PROMPTS = [
     { label: 'Ho cliccato su un SMS o link truffa', query: 'truffa phishing sms banca' },
 ]
 
-export function TrovaProceduraClient() {
+const QUICK_PROMPTS_EN = [
+    { label: 'I lost my identity card', query: 'lost identity card' },
+    { label: 'Password recovery or SPID locked', query: 'spid recovery' },
+    { label: 'I lost my job (NASpI)', query: 'naspi unemployment' },
+    { label: 'I need to change residence', query: 'change residence anpr' },
+    { label: 'I need to resign online', query: 'resignation online' },
+    { label: 'Book a passport appointment', query: 'passport agenda' },
+    { label: 'I clicked on a scam SMS or link', query: 'fraud phishing' },
+]
+
+const CATEGORIES_IT = [
+    { id: 'all', label: 'Tutte' },
+    { id: 'documenti', label: 'Documenti e Identità' },
+    { id: 'lavoro', label: 'Lavoro e Disoccupazione' },
+    { id: 'casa', label: 'Casa e Residenza' },
+    { id: 'emergenza', label: 'Emergenze e Truffe' },
+]
+
+const CATEGORIES_EN = [
+    { id: 'all', label: 'All' },
+    { id: 'documenti', label: 'Documents & Identity' },
+    { id: 'lavoro', label: 'Work & Unemployment' },
+    { id: 'casa', label: 'Home & Residence' },
+    { id: 'emergenza', label: 'Emergencies & Scams' },
+]
+
+const EN_COPY = {
+    heading: 'Which problem or procedure do you need to solve?',
+    subHeading: 'Search by keyword or select one of the most common situations.',
+    placeholder:
+        'E.g. lost identity card, resignation, naspi, residence, passport…',
+    searchAria: 'Search procedure',
+    quickLabel: 'Common situations with one click:',
+    categoryLabel: 'Category:',
+    foundBefore: 'Found',
+    foundAfter: 'official procedures',
+    verifiedChannels: 'Verified official .gov.it channels',
+    emptyTitle: 'No procedure found for this search',
+    emptyBody:
+        'Try different words (e.g. “SPID”, “residence”, “passport”) or browse the general catalogue of civic guides.',
+    showAll: 'Show all procedures',
+    firstActionLabel: 'First concrete step to take right now:',
+    documentsLabel: 'Documents to have ready:',
+    neverLabel: 'Mistake to avoid at all costs:',
+    portalCta: 'Open {portal}',
+    guideCta: 'Full guide on Busssola',
+    relatedLabel: 'Related:',
+} as const
+
+export function TrovaProceduraClient({ locale = 'it' }: { locale?: Locale }) {
+    const isEn = locale === 'en'
+    const en = EN_COPY
+    const procedures = isEn ? EN_CIVIC_PROCEDURES : CIVIC_PROCEDURES
+    const quickPrompts = isEn ? QUICK_PROMPTS_EN : QUICK_PROMPTS_IT
+    const categories = isEn ? CATEGORIES_EN : CATEGORIES_IT
     const [searchQuery, setSearchQuery] = useState<string>('')
     const [selectedCategory, setSelectedCategory] = useState<string>('all')
 
     const filteredProcedures = useMemo(() => {
-        return CIVIC_PROCEDURES.filter((proc) => {
+        return procedures.filter((proc) => {
             // Category filter
             if (selectedCategory !== 'all' && proc.category !== selectedCategory) {
                 return false
@@ -54,7 +110,7 @@ export function TrovaProceduraClient() {
 
             return true
         })
-    }, [searchQuery, selectedCategory])
+    }, [procedures, searchQuery, selectedCategory])
 
     return (
         <div className="space-y-8">
@@ -62,10 +118,12 @@ export function TrovaProceduraClient() {
             <div className="bg-surface border border-border rounded-xl p-6 md:p-8 space-y-5 shadow-sm">
                 <div>
                     <h2 className="text-xl md:text-2xl font-display font-semibold text-foreground">
-                        Quale problema o pratica devi risolvere?
+                        {isEn ? en.heading : 'Quale problema o pratica devi risolvere?'}
                     </h2>
                     <p className="text-xs md:text-sm text-secondary mt-1">
-                        Cerca per parola chiave o seleziona una delle situazioni più frequenti.
+                        {isEn
+                            ? en.subHeading
+                            : 'Cerca per parola chiave o seleziona una delle situazioni più frequenti.'}
                     </p>
                 </div>
 
@@ -76,19 +134,19 @@ export function TrovaProceduraClient() {
                         type="search"
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
-                        placeholder="Es: carta d'identità persa, dimissioni, naspi, residenza, passaporto..."
+                        placeholder={isEn ? en.placeholder : "Es: carta d'identità persa, dimissioni, naspi, residenza, passaporto..."}
                         className="w-full pl-12 pr-4 py-3.5 text-sm md:text-base bg-background border border-border rounded-xl text-foreground placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all shadow-sm"
-                        aria-label="Cerca procedura"
+                        aria-label={isEn ? en.searchAria : 'Cerca procedura'}
                     />
                 </div>
 
                 {/* Quick Prompts Pills */}
                 <div className="space-y-2">
                     <span className="text-[11px] font-semibold text-muted uppercase tracking-wider block">
-                        Situazioni frequenti con un clic:
+                        {isEn ? en.quickLabel : 'Situazioni frequenti con un clic:'}
                     </span>
                     <div className="flex flex-wrap gap-2 text-xs">
-                        {QUICK_PROMPTS.map((p, idx) => (
+                        {quickPrompts.map((p, idx) => (
                             <button
                                 key={idx}
                                 type="button"
@@ -103,14 +161,8 @@ export function TrovaProceduraClient() {
 
                 {/* Category Filter Pills */}
                 <div className="flex items-center gap-2 overflow-x-auto pt-2 text-xs border-t border-border/50">
-                    <span className="text-muted shrink-0 text-[11px]">Categoria:</span>
-                    {[
-                        { id: 'all', label: 'Tutte' },
-                        { id: 'documenti', label: 'Documenti e Identità' },
-                        { id: 'lavoro', label: 'Lavoro e Disoccupazione' },
-                        { id: 'casa', label: 'Casa e Residenza' },
-                        { id: 'emergenza', label: 'Emergenze e Truffe' },
-                    ].map((cat) => (
+                    <span className="text-muted shrink-0 text-[11px]">{isEn ? en.categoryLabel : 'Categoria:'}</span>
+                    {categories.map((cat) => (
                         <button
                             key={cat.id}
                             type="button"
@@ -130,18 +182,24 @@ export function TrovaProceduraClient() {
             {/* Results Count */}
             <div className="flex items-center justify-between text-xs text-muted px-1">
                 <span>
-                    Trovate <strong className="text-foreground">{filteredProcedures.length}</strong> procedure ufficiali
+                    {isEn ? `${en.foundBefore} ` : 'Trovate '}
+                    <strong className="text-foreground">{filteredProcedures.length}</strong>
+                    {isEn ? ` ${en.foundAfter}` : ' procedure ufficiali'}
                 </span>
-                <span>Canali ufficiali .gov.it verificati</span>
+                <span>{isEn ? en.verifiedChannels : 'Canali ufficiali .gov.it verificati'}</span>
             </div>
 
             {/* Procedure Results */}
             {filteredProcedures.length === 0 ? (
                 <div className="p-8 text-center bg-surface border border-dashed border-border rounded-xl space-y-3">
                     <FileText className="w-10 h-10 text-muted mx-auto" />
-                    <h3 className="font-semibold text-foreground">Nessuna procedura trovata per la ricerca</h3>
+                    <h3 className="font-semibold text-foreground">
+                        {isEn ? en.emptyTitle : 'Nessuna procedura trovata per la ricerca'}
+                    </h3>
                     <p className="text-xs text-secondary max-w-md mx-auto">
-                        Prova con parole diverse (es. &quot;SPID&quot;, &quot;residenza&quot;, &quot;passaporto&quot;) oppure esplora il catalogo generale delle guide civiche.
+                        {isEn
+                            ? en.emptyBody
+                            : 'Prova con parole diverse (es. "SPID", "residenza", "passaporto") oppure esplora il catalogo generale delle guide civiche.'}
                     </p>
                     <button
                         type="button"
@@ -151,7 +209,7 @@ export function TrovaProceduraClient() {
                         }}
                         className="px-4 py-2 text-xs font-semibold rounded-lg bg-surface border border-border text-foreground hover:bg-surface-muted"
                     >
-                        Mostra tutte le procedure
+                        {isEn ? en.showAll : 'Mostra tutte le procedure'}
                     </button>
                 </div>
             ) : (
@@ -182,7 +240,7 @@ export function TrovaProceduraClient() {
                             <div className="p-4 rounded-xl bg-primary/10 border border-primary/20 text-xs md:text-sm text-foreground space-y-1">
                                 <div className="flex items-center gap-2 font-bold text-primary">
                                     <CheckCircle2 className="w-4 h-4 text-primary" />
-                                    <span>Primo passo concreto da compiere subito:</span>
+                                    <span>{isEn ? en.firstActionLabel : 'Primo passo concreto da compiere subito:'}</span>
                                 </div>
                                 <p className="text-secondary leading-relaxed pl-6">{proc.firstAction}</p>
                             </div>
@@ -190,7 +248,7 @@ export function TrovaProceduraClient() {
                             {/* Documents Needed Checklist */}
                             <div className="space-y-2 text-xs">
                                 <strong className="text-foreground font-semibold block">
-                                    Documenti da avere pronti:
+                                    {isEn ? en.documentsLabel : 'Documenti da avere pronti:'}
                                 </strong>
                                 <ul className="grid grid-cols-1 md:grid-cols-2 gap-2 text-secondary">
                                     {proc.documentsNeeded.map((doc, dIdx) => (
@@ -207,7 +265,7 @@ export function TrovaProceduraClient() {
                                 <AlertTriangle className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
                                 <div>
                                     <strong className="font-semibold text-amber-900 dark:text-amber-200">
-                                        Errore da evitare assolutamente:{' '}
+                                        {isEn ? en.neverLabel : 'Errore da evitare assolutamente:'}{' '}
                                     </strong>
                                     <span>{proc.whatNeverToDo}</span>
                                 </div>
@@ -222,29 +280,34 @@ export function TrovaProceduraClient() {
                                         rel="noopener noreferrer"
                                         className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-primary text-primary-foreground font-semibold hover:bg-primary-hover transition-colors shadow-sm"
                                     >
-                                        Vai al portale {proc.officialPortalName}
+                                        {isEn
+                                            ? en.portalCta.replace('{portal}', proc.officialPortalName)
+                                            : `Vai al portale ${proc.officialPortalName}`}
                                         <ExternalLink className="w-3.5 h-3.5" />
                                     </a>
-                                    <Link
+                                    <LocalizedLink
                                         href={proc.busssolaGuideUrl}
+                                        locale={locale}
                                         className="inline-flex items-center gap-1 font-semibold text-primary hover:underline"
                                     >
-                                        Guida completa su Busssola
+                                        {isEn ? en.guideCta : 'Guida completa su Busssola'}
                                         <ArrowRight className="w-3.5 h-3.5" />
-                                    </Link>
+                                    </LocalizedLink>
                                 </div>
 
                                 {proc.alternativeProcedures.length > 0 && (
                                     <div className="flex items-center gap-2 text-muted">
-                                        <span>Correlate:</span>
+                                        <span>{isEn ? en.relatedLabel : 'Correlate:'}</span>
                                         {proc.alternativeProcedures.map((alt, aIdx) => (
-                                            <Link
+                                            <LocalizedLink
                                                 key={aIdx}
                                                 href={alt.url}
+                                                locale={locale}
+                                                hideItalianBadge
                                                 className="text-secondary hover:text-foreground hover:underline"
                                             >
                                                 {alt.title}
-                                            </Link>
+                                            </LocalizedLink>
                                         ))}
                                     </div>
                                 )}

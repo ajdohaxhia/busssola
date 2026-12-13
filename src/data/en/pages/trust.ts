@@ -151,7 +151,7 @@ export const EN_TRUST_PAGES = {
         disclaimers: [
             {
                 label: 'Health & Psychology',
-                text: 'Purely educational and informational content. It does not constitute a medical diagnosis or psychotherapeutic treatment. In the event of acute psychological distress or emergencies, contact 112, Telefono Amico (02 2327 2327) or the national helpline 199 284 284.',
+                text: 'Purely educational and informational content. It does not constitute a medical diagnosis or psychotherapeutic treatment. In the event of acute psychological distress or emergencies, contact 112 or Telefono Amico (02 2327 2327).',
             },
             {
                 label: 'Personal Finance',

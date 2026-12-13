@@ -1,7 +1,8 @@
 'use client'
 
 import { useState, useMemo } from 'react'
-import Link from 'next/link'
+import { LocalizedLink } from '@/components/ui/LocalizedLink'
+import type { Locale } from '@/i18n/locales'
 import {
     Gift,
     ArrowRight,
@@ -12,10 +13,59 @@ import {
     Users,
 } from 'lucide-react'
 import { BENEFITS_CATALOG } from '@/data/tools/benefitsData'
+import { EN_BENEFITS_CATALOG } from '@/data/en/tools'
 
 type EmploymentType = 'dipendente' | 'autonomo' | 'disoccupato' | 'pensionato' | 'studente'
 
-export function TrovaBonusClient() {
+const EN_COPY = {
+    formHeading: 'Set your household situation',
+    formSub: 'Change the options to see in real time which public supports may apply to you.',
+    membersLabel: 'Number of members in the household',
+    iseeLabel: 'Estimated ordinary ISEE band',
+    iseeUnder9796: 'Up to €9,796 (utility social bonuses)',
+    iseeUnder10140: 'Between €9,797 and €10,140 (ADI and SFL)',
+    iseeUnder15k: 'Between €10,141 and €15,000 (Carta Dedicata a Te)',
+    iseeUnder20k: 'Between €15,001 and €20,000',
+    iseeUnder35k: 'Between €20,001 and €35,000',
+    iseeUnder40k: 'Between €35,001 and €40,000 (Nursery Bonus threshold)',
+    iseeOver40k: 'Over €40,000',
+    iseeUnknown: 'I don’t have an ISEE / I don’t know',
+    employmentLabel: 'Main employment situation',
+    employmentEmployee: 'Employee (public or private sector)',
+    employmentSelfEmployed: 'Self-employed / VAT number / Professional',
+    employmentUnemployed: 'Jobless or unemployed (looking for work)',
+    employmentPensioner: 'Pensioner / INPS benefit recipient',
+    employmentStudent: 'Dependent student',
+    childrenLabel: 'Dependent children in the household',
+    childrenMinor: 'Minor children (0-17)',
+    childrenUnder3: 'Children aged 0-3 (nursery)',
+    children18to21: 'Children aged 18-21 in education',
+    childrenAge18: '18-year-olds',
+    conditionsLabel: 'Special household conditions',
+    conditionRent: 'Main home rented with a registered contract',
+    conditionDisability: 'Civil disability or Law 104 recognition',
+    conditionSingleParent: 'Single parent / one-parent household',
+    resetLabel: 'Reset criteria',
+    printLabel: 'Print or Save PDF',
+    resultsHeading: 'Benefits compatible with your profile: {count}',
+    resultsSub: 'Indicative results ranked by relevance to the selected criteria.',
+    emptyTitle: 'No specific benefit found with these filters',
+    emptyBody:
+        'Try changing the ISEE band or selecting conditions such as minors, a rental contract or disability.',
+    amountLabel: 'Estimated financial benefit:',
+    whyLabel: 'Why it may apply to you:',
+    checkLabel: 'What you need to check:',
+    guideCta: 'Read the practical guide on Busssola',
+    portalCta: 'Official {entity} portal',
+    disclaimerTitle: 'Important: nature of this orientation tool',
+    disclaimerBody:
+        'This questionnaire cross-checks the official legal criteria of Italian legislation to help you discover rights and benefits. It is not professional advice or a formal assessment by INPS or municipalities. Final amounts and approval of applications depend exclusively on the verification of the online applications submitted to the competent bodies, supported by a valid ISEE DSU.',
+} as const
+
+export function TrovaBonusClient({ locale = 'it' }: { locale?: Locale }) {
+    const isEn = locale === 'en'
+    const en = EN_COPY
+    const catalog = isEn ? EN_BENEFITS_CATALOG : BENEFITS_CATALOG
     const [familyMembers, setFamilyMembers] = useState<number>(3)
     const [hasMinorChildren, setHasMinorChildren] = useState<boolean>(true)
     const [hasDependentChildrenUnder21, setHasDependentChildrenUnder21] = useState<boolean>(false)
@@ -39,7 +89,7 @@ export function TrovaBonusClient() {
         else if (iseeRange === 'over_40k') iseeValue = 999999
         else if (iseeRange === 'no_isee') iseeValue = -1 // Unknown
 
-        return BENEFITS_CATALOG.filter((item) => {
+        return catalog.filter((item) => {
             // Check children requirements
             if (item.minChildren && item.minChildren > 0) {
                 const hasAnyChild = hasMinorChildren || hasDependentChildrenUnder21 || hasChildrenUnder3
@@ -96,6 +146,7 @@ export function TrovaBonusClient() {
             return true
         })
     }, [
+        catalog,
         familyMembers,
         hasMinorChildren,
         hasDependentChildrenUnder21,
@@ -127,10 +178,12 @@ export function TrovaBonusClient() {
             <div className="bg-surface border border-border rounded-xl p-6 md:p-8 space-y-6 shadow-sm">
                 <div className="border-b border-border/50 pb-4">
                     <h2 className="text-xl md:text-2xl font-display font-semibold text-foreground">
-                        Imposta la situazione del tuo nucleo familiare
+                        {isEn ? en.formHeading : 'Imposta la situazione del tuo nucleo familiare'}
                     </h2>
                     <p className="text-xs md:text-sm text-secondary mt-1">
-                        Modifica le opzioni per vedere in tempo reale quali sostegni pubblici potrebbero spettarti.
+                        {isEn
+                            ? en.formSub
+                            : 'Modifica le opzioni per vedere in tempo reale quali sostegni pubblici potrebbero spettarti.'}
                     </p>
                 </div>
 
@@ -139,7 +192,7 @@ export function TrovaBonusClient() {
                     <div className="space-y-2">
                         <label className="text-xs font-semibold text-foreground flex items-center gap-1.5">
                             <Users className="w-4 h-4 text-primary" />
-                            Numero di componenti nel nucleo anagrafico
+                            {isEn ? en.membersLabel : 'Numero di componenti nel nucleo anagrafico'}
                         </label>
                         <div className="flex gap-2">
                             {[1, 2, 3, 4, 5].map((num) => (
@@ -162,46 +215,46 @@ export function TrovaBonusClient() {
                     {/* Fascia ISEE */}
                     <div className="space-y-2">
                         <label className="text-xs font-semibold text-foreground block">
-                            Fascia ISEE ordinario presunta
+                            {isEn ? en.iseeLabel : 'Fascia ISEE ordinario presunta'}
                         </label>
                         <select
                             value={iseeRange}
                             onChange={(e) => setIseeRange(e.target.value)}
                             className="w-full px-3 py-2 text-xs md:text-sm bg-background border border-border rounded-lg text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
                         >
-                            <option value="under_9796">Fino a 9.796€ (bonus sociali bollette)</option>
-                            <option value="under_10140">Tra 9.797€ e 10.140€ (ADI e SFL)</option>
-                            <option value="under_15k">Tra 10.141€ e 15.000€ (Carta Dedicata a Te)</option>
-                            <option value="under_20k">Tra 15.001€ e 20.000€</option>
-                            <option value="under_35k">Tra 20.001€ e 35.000€</option>
-                            <option value="under_40k">Tra 35.001€ e 40.000€ (Soglia Bonus Asilo Nido)</option>
-                            <option value="over_40k">Oltre 40.000€</option>
-                            <option value="no_isee">Non possiedo l&apos;ISEE / Non lo so</option>
+                            <option value="under_9796">{isEn ? en.iseeUnder9796 : 'Fino a 9.796€ (bonus sociali bollette)'}</option>
+                            <option value="under_10140">{isEn ? en.iseeUnder10140 : 'Tra 9.797€ e 10.140€ (ADI e SFL)'}</option>
+                            <option value="under_15k">{isEn ? en.iseeUnder15k : 'Tra 10.141€ e 15.000€ (Carta Dedicata a Te)'}</option>
+                            <option value="under_20k">{isEn ? en.iseeUnder20k : 'Tra 15.001€ e 20.000€'}</option>
+                            <option value="under_35k">{isEn ? en.iseeUnder35k : 'Tra 20.001€ e 35.000€'}</option>
+                            <option value="under_40k">{isEn ? en.iseeUnder40k : 'Tra 35.001€ e 40.000€ (Soglia Bonus Asilo Nido)'}</option>
+                            <option value="over_40k">{isEn ? en.iseeOver40k : 'Oltre 40.000€'}</option>
+                            <option value="no_isee">{isEn ? en.iseeUnknown : 'Non possiedo l’ISEE / Non lo so'}</option>
                         </select>
                     </div>
 
                     {/* Situazione lavorativa */}
                     <div className="space-y-2">
                         <label className="text-xs font-semibold text-foreground block">
-                            Situazione lavorativa prevalente
+                            {isEn ? en.employmentLabel : 'Situazione lavorativa prevalente'}
                         </label>
                         <select
                             value={employmentType}
                             onChange={(e) => setEmploymentType(e.target.value as EmploymentType)}
                             className="w-full px-3 py-2 text-xs md:text-sm bg-background border border-border rounded-lg text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
                         >
-                            <option value="dipendente">Lavoratore Dipendente (Pubblico o Privato)</option>
-                            <option value="autonomo">Lavoratore Autonomo / Partita IVA / Professionista</option>
-                            <option value="disoccupato">Inoccupato o Disoccupato (in cerca di lavoro)</option>
-                            <option value="pensionato">Pensionato / Titolare di trattamento INPS</option>
-                            <option value="studente">Studente a carico</option>
+                            <option value="dipendente">{isEn ? en.employmentEmployee : 'Lavoratore Dipendente (Pubblico o Privato)'}</option>
+                            <option value="autonomo">{isEn ? en.employmentSelfEmployed : 'Lavoratore Autonomo / Partita IVA / Professionista'}</option>
+                            <option value="disoccupato">{isEn ? en.employmentUnemployed : 'Inoccupato o Disoccupato (in cerca di lavoro)'}</option>
+                            <option value="pensionato">{isEn ? en.employmentPensioner : 'Pensionato / Titolare di trattamento INPS'}</option>
+                            <option value="studente">{isEn ? en.employmentStudent : 'Studente a carico'}</option>
                         </select>
                     </div>
 
                     {/* Figli e Minori */}
                     <div className="space-y-2">
                         <label className="text-xs font-semibold text-foreground block">
-                            Presenza di figli a carico
+                            {isEn ? en.childrenLabel : 'Presenza di figli a carico'}
                         </label>
                         <div className="grid grid-cols-2 gap-2 text-xs">
                             <label className="flex items-center gap-2 p-2 rounded-lg border border-border bg-surface hover:bg-surface-muted cursor-pointer">
@@ -211,7 +264,7 @@ export function TrovaBonusClient() {
                                     onChange={(e) => setHasMinorChildren(e.target.checked)}
                                     className="rounded border-border text-primary focus:ring-primary"
                                 />
-                                <span>Figli minori (0-17 anni)</span>
+                                <span>{isEn ? en.childrenMinor : 'Figli minori (0-17 anni)'}</span>
                             </label>
 
                             <label className="flex items-center gap-2 p-2 rounded-lg border border-border bg-surface hover:bg-surface-muted cursor-pointer">
@@ -221,7 +274,7 @@ export function TrovaBonusClient() {
                                     onChange={(e) => setHasChildrenUnder3(e.target.checked)}
                                     className="rounded border-border text-primary focus:ring-primary"
                                 />
-                                <span>Figli 0-3 anni (Nido)</span>
+                                <span>{isEn ? en.childrenUnder3 : 'Figli 0-3 anni (Nido)'}</span>
                             </label>
 
                             <label className="flex items-center gap-2 p-2 rounded-lg border border-border bg-surface hover:bg-surface-muted cursor-pointer">
@@ -231,7 +284,7 @@ export function TrovaBonusClient() {
                                     onChange={(e) => setHasDependentChildrenUnder21(e.target.checked)}
                                     className="rounded border-border text-primary focus:ring-primary"
                                 />
-                                <span>Figli 18-21 studenti</span>
+                                <span>{isEn ? en.children18to21 : 'Figli 18-21 studenti'}</span>
                             </label>
 
                             <label className="flex items-center gap-2 p-2 rounded-lg border border-border bg-surface hover:bg-surface-muted cursor-pointer">
@@ -241,7 +294,7 @@ export function TrovaBonusClient() {
                                     onChange={(e) => setHasAge18(e.target.checked)}
                                     className="rounded border-border text-primary focus:ring-primary"
                                 />
-                                <span>Diciottenni (18 anni)</span>
+                                <span>{isEn ? en.childrenAge18 : 'Diciottenni (18 anni)'}</span>
                             </label>
                         </div>
                     </div>
@@ -250,7 +303,7 @@ export function TrovaBonusClient() {
                 {/* Condizioni aggiuntive */}
                 <div className="border-t border-border/50 pt-4 space-y-2">
                     <span className="text-xs font-semibold text-foreground block">
-                        Condizioni particolari del nucleo
+                        {isEn ? en.conditionsLabel : 'Condizioni particolari del nucleo'}
                     </span>
                     <div className="flex flex-wrap gap-3 text-xs">
                         <label className="flex items-center gap-2 p-2.5 rounded-lg border border-border bg-surface hover:bg-surface-muted cursor-pointer">
@@ -260,7 +313,11 @@ export function TrovaBonusClient() {
                                 onChange={(e) => setHasRent(e.target.checked)}
                                 className="rounded border-border text-primary focus:ring-primary"
                             />
-                            <span>Abitazione principale in affitto con contratto registrato</span>
+                            <span>
+                                {isEn
+                                    ? en.conditionRent
+                                    : 'Abitazione principale in affitto con contratto registrato'}
+                            </span>
                         </label>
 
                         <label className="flex items-center gap-2 p-2.5 rounded-lg border border-border bg-surface hover:bg-surface-muted cursor-pointer">
@@ -270,7 +327,11 @@ export function TrovaBonusClient() {
                                 onChange={(e) => setHasDisability(e.target.checked)}
                                 className="rounded border-border text-primary focus:ring-primary"
                             />
-                            <span>Presenza di invalidità civile o riconoscimento Legge 104</span>
+                            <span>
+                                {isEn
+                                    ? en.conditionDisability
+                                    : 'Presenza di invalidità civile o riconoscimento Legge 104'}
+                            </span>
                         </label>
 
                         <label className="flex items-center gap-2 p-2.5 rounded-lg border border-border bg-surface hover:bg-surface-muted cursor-pointer">
@@ -280,7 +341,11 @@ export function TrovaBonusClient() {
                                 onChange={(e) => setIsSingleParent(e.target.checked)}
                                 className="rounded border-border text-primary focus:ring-primary"
                             />
-                            <span>Genitore unico / nucleo monogenitoriale</span>
+                            <span>
+                                {isEn
+                                    ? en.conditionSingleParent
+                                    : 'Genitore unico / nucleo monogenitoriale'}
+                            </span>
                         </label>
                     </div>
                 </div>
@@ -292,7 +357,7 @@ export function TrovaBonusClient() {
                         className="inline-flex items-center gap-1.5 text-xs text-muted hover:text-foreground transition-colors"
                     >
                         <RotateCcw className="w-3.5 h-3.5" />
-                        Reimposta criteri
+                        {isEn ? en.resetLabel : 'Reimposta criteri'}
                     </button>
                     <button
                         type="button"
@@ -300,7 +365,7 @@ export function TrovaBonusClient() {
                         className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-border bg-surface-muted hover:bg-surface text-xs font-semibold text-secondary hover:text-foreground transition-all"
                     >
                         <Printer className="w-3.5 h-3.5" />
-                        Stampa o Salva PDF
+                        {isEn ? en.printLabel : 'Stampa o Salva PDF'}
                     </button>
                 </div>
             </div>
@@ -310,10 +375,14 @@ export function TrovaBonusClient() {
                 <div className="flex items-center justify-between">
                     <div>
                         <h3 className="text-xl md:text-2xl font-display font-semibold text-foreground">
-                            Agevolazioni compatibili con il tuo profilo: {matchedBenefits.length}
+                            {isEn
+                                ? en.resultsHeading.replace('{count}', String(matchedBenefits.length))
+                                : `Agevolazioni compatibili con il tuo profilo: ${matchedBenefits.length}`}
                         </h3>
                         <p className="text-xs text-muted mt-0.5">
-                            Risultati orientativi ordinati per pertinenza rispetto ai criteri selezionati.
+                            {isEn
+                                ? en.resultsSub
+                                : 'Risultati orientativi ordinati per pertinenza rispetto ai criteri selezionati.'}
                         </p>
                     </div>
                 </div>
@@ -321,9 +390,13 @@ export function TrovaBonusClient() {
                 {matchedBenefits.length === 0 ? (
                     <div className="p-8 text-center bg-surface border border-dashed border-border rounded-xl space-y-3">
                         <Gift className="w-10 h-10 text-muted mx-auto" />
-                        <h4 className="font-semibold text-foreground">Nessun beneficio specifico trovato con questi filtri</h4>
+                        <h4 className="font-semibold text-foreground">
+                            {isEn ? en.emptyTitle : 'Nessun beneficio specifico trovato con questi filtri'}
+                        </h4>
                         <p className="text-xs text-secondary max-w-md mx-auto">
-                            Prova a modificare la fascia ISEE o a selezionare condizioni come la presenza di minori, contratto di locazione o disabilità.
+                            {isEn
+                                ? en.emptyBody
+                                : 'Prova a modificare la fascia ISEE o a selezionare condizioni come la presenza di minori, contratto di locazione o disabilità.'}
                         </p>
                     </div>
                 ) : (
@@ -357,7 +430,7 @@ export function TrovaBonusClient() {
                                 {/* Benefit Amount Box */}
                                 <div className="p-3.5 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-xs">
                                     <strong className="text-emerald-950 dark:text-emerald-200 block mb-0.5">
-                                        Stima del beneficio economico:
+                                        {isEn ? en.amountLabel : 'Stima del beneficio economico:'}
                                     </strong>
                                     <span className="text-emerald-900/90 dark:text-emerald-300 font-medium">
                                         {b.amountEstimate}
@@ -367,33 +440,36 @@ export function TrovaBonusClient() {
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs bg-surface-muted p-4 rounded-lg border border-border/40">
                                     <div className="space-y-1">
                                         <strong className="text-foreground block font-semibold">
-                                            Perché potrebbe spettarti:
+                                            {isEn ? en.whyLabel : 'Perché potrebbe spettarti:'}
                                         </strong>
                                         <p className="text-secondary leading-relaxed">{b.whyApplies}</p>
                                     </div>
                                     <div className="space-y-1">
                                         <strong className="text-foreground block font-semibold">
-                                            Cosa devi verificare:
+                                            {isEn ? en.checkLabel : 'Cosa devi verificare:'}
                                         </strong>
                                         <p className="text-secondary leading-relaxed">{b.missingCheck}</p>
                                     </div>
                                 </div>
 
                                 <div className="pt-3 border-t border-border/40 flex flex-wrap items-center justify-between gap-3 text-xs">
-                                    <Link
+                                    <LocalizedLink
                                         href={b.guideUrl}
+                                        locale={locale}
                                         className="inline-flex items-center gap-1 font-semibold text-primary hover:underline"
                                     >
-                                        Leggi la guida pratica su Busssola
+                                        {isEn ? en.guideCta : 'Leggi la guida pratica su Busssola'}
                                         <ArrowRight className="w-3.5 h-3.5" />
-                                    </Link>
+                                    </LocalizedLink>
                                     <a
                                         href={b.officialUrl}
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         className="inline-flex items-center gap-1 text-muted hover:text-foreground transition-colors"
                                     >
-                                        Portale ufficiale {b.officialEntity}
+                                        {isEn
+                                            ? en.portalCta.replace('{entity}', b.officialEntity)
+                                            : `Portale ufficiale ${b.officialEntity}`}
                                         <ExternalLink className="w-3 h-3" />
                                     </a>
                                 </div>
@@ -407,10 +483,12 @@ export function TrovaBonusClient() {
             <div className="p-5 rounded-xl border border-border/70 bg-surface-muted text-xs text-secondary space-y-2">
                 <div className="flex items-center gap-2 font-semibold text-foreground">
                     <Info className="w-4 h-4 text-primary" />
-                    <span>Importante: Natura dello strumento di orientamento</span>
+                    <span>{isEn ? en.disclaimerTitle : 'Importante: Natura dello strumento di orientamento'}</span>
                 </div>
                 <p className="leading-relaxed">
-                    Questo questionario incrocia i criteri normativi ufficiali della legislazione italiana per facilitare la scoperta dei diritti e delle agevolazioni. <strong>Non costituisce una consulenza professionale né un accertamento formale dell’INPS o dei Comuni</strong>. Gli importi definitivi e l’accoglimento delle domande dipendono esclusivamente dalla verifica delle istanze telematiche presentate agli enti preposti corredate da DSU ISEE valida.
+                    {isEn
+                        ? en.disclaimerBody
+                        : 'Questo questionario incrocia i criteri normativi ufficiali della legislazione italiana per facilitare la scoperta dei diritti e delle agevolazioni. Non costituisce una consulenza professionale né un accertamento formale dell’INPS o dei Comuni. Gli importi definitivi e l’accoglimento delle domande dipendono esclusivamente dalla verifica delle istanze telematiche presentate agli enti preposti corredate da DSU ISEE valida.'}
                 </p>
             </div>
         </div>

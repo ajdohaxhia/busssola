@@ -17,16 +17,98 @@ export const EN_MODULO_13: EnglishModuleTranslation = {
         'ISEE documents & automatic energy bill bonuses',
     ],
     relatedTemplateSlugs: ['cambio-residenza', 'contratto-affitto', 'volture-utenze'],
-    italianOnlyLessons: {
+    lessons: {
         'riscaldamento-zone-climatiche': {
             id: 'riscaldamento-zone-climatiche',
             title: 'Heating rules: switch-on dates, climate zones and boiler checks',
+            seoTitle: 'Italian heating rules: climate zones and switch-on dates',
+            seoDescription:
+                'National heating calendar by climate zone, maximum daily hours, temperature limits and mandatory boiler maintenance under D.P.R. 74/2013.',
+            audience: ['residents & citizens', 'families'],
+            mainEntity: 'MASE',
             summary:
-                'Currently available only in Italian while Zona D heating dates and limits (ordinary D.P.R. 74/2013 rules vs seasonal municipal ordinances such as Rome 2026/2027) and broken MASE/ENEA official links are updated.',
-            reason: 'Pending update of outdated 2022–2023 emergency Zona D dates (8 Nov–7 Apr) and 404 MASE/ENEA links.',
+                'National heating switch-on calendar by climate zone (A–F), maximum daily hours, permitted temperatures and mandatory maintenance.',
+            synthesis:
+                'D.P.R. 74/2013 sets the dates and maximum daily heating hours according to Italy’s 6 climate zones. In Zone D, standard operation is permitted from 1 November to 15 April for a maximum of 12 hours a day, between 5 and 23, at 20°C (+2°C tolerance). Municipalities may set different dates and times by ordinance.',
+            whenToDo:
+                'At the start of the autumn/winter season and before switching on an independent or centralised heating system.',
+            scenario:
+                'Autumn arrives and you want to know when radiators can be switched on in your Comune and what checks to carry out on the boiler.',
+            steps: [
+                'Identify your Comune’s climate zone (from Zone A for the warm islands to Zone F for the Alpine areas)',
+                'Check the switch-on dates and maximum daily hours set by law or by mayoral ordinances',
+                'Do not exceed 20°C (+2°C tolerance), the legal limit: keeping 19°C also helps reduce your bill',
+                'Carry out routine maintenance and flue checks with a qualified technician who issues the green sticker (bollino verde)',
+                'Check the boiler pressure and bleed the radiators before the first switch-on',
+            ],
+            doNow: [
+                'Check whether your Comune has issued a mayoral ordinance with reduced hours or dates',
+                'Check the date of the last maintenance recorded in the heating system logbook',
+            ],
+            dontDo: [
+                'Do not exceed the daily hours allowed for your climate zone',
+                'Do not place furniture or heavy curtains right next to radiators',
+            ],
+            whatToPrepare: [
+                'Heating system logbook (libretto di impianto termico)',
+                'Contact details of the qualified boiler maintenance technician',
+                'Bleed key for the radiator valves',
+            ],
+            commonErrors: [
+                'Confusing the dates for your climate zone (e.g. Zone E from 15 October, Zone D from 1 November) or forgetting your Comune’s ordinance',
+                'Forgetting to register the energy efficiency report with the regional heating system registry',
+            ],
+            askHelpWhen: [
+                'If the boiler locks out or the pressure drops below 1 bar',
+                'If in a condominium the radiators stay lukewarm because the heating column is not balanced',
+            ],
+            whoCanHelp: [
+                'Qualified heating system maintenance technician',
+                'Condominium administrator',
+                'Comune or regional energy desk',
+            ],
+            officialLinksV2: [
+                {
+                    useWhen: 'National rules on climate zones and operating hours',
+                    beforeOpening: [],
+                },
+                {
+                    useWhen: 'Guide to energy efficiency and gas savings',
+                    beforeOpening: [],
+                },
+            ],
+            checklist: [
+                'Climate zone and municipal ordinances checked',
+                'Boiler maintenance and green sticker up to date',
+                'Thermostat programmed within the permitted hours',
+                'Radiators bled and thermostatic valves open',
+            ],
+            sources: [
+                {
+                    title: 'D.P.R. 74/2013 — Rules for the operation of heating systems (in Italian)',
+                    organization: 'Gazzetta Ufficiale',
+                    usedFor: 'D.P.R. 74/2013 regulatory framework and climate zones',
+                },
+            ],
+            faqs: [
+                {
+                    q: '“Heating rules: switch-on dates, climate zones and boiler checks”: when do you need it?',
+                    a: 'At the start of the autumn/winter season and before switching on an independent or centralised heating system.',
+                },
+                {
+                    q: '“Heating rules: switch-on dates, climate zones and boiler checks”: what is the most common mistake to avoid?',
+                    a: 'Confusing the dates for your climate zone (e.g. Zone E from 15 October, Zone D from 1 November).',
+                },
+                {
+                    q: '“Heating rules: switch-on dates, climate zones and boiler checks”: who can I ask for help?',
+                    a: 'You can contact a qualified heating system maintenance technician, the condominium administrator or your Comune or regional energy desk, especially if the boiler locks out or the pressure drops below 1 bar.',
+                },
+                {
+                    q: '“Heating rules: switch-on dates, climate zones and boiler checks”: what should I have ready?',
+                    a: 'Heating system logbook; contact details of the qualified boiler maintenance technician; bleed key for the radiator valves.',
+                },
+            ],
         },
-    },
-    lessons: {
         'contratto-affitto-controllo': {
             id: 'contratto-affitto-controllo',
             title: 'How to check a tenancy contract',

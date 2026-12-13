@@ -1,9 +1,12 @@
 import type { EnglishModuleTranslation } from '../types'
 import { EN_MODULO_01 } from './modulo-01-primo-soccorso'
+import { EN_MODULO_01B } from './modulo-01b-primo-soccorso'
 import { EN_MODULO_02 } from './modulo-02-account-security'
 import { EN_MODULO_02B } from './modulo-02b-account-security'
 import { EN_MODULO_04 } from './modulo-04-sextortion-ricatti'
 import { EN_MODULO_04B } from './modulo-04b-sextortion-ricatti'
+import { EN_MODULO_05 } from './modulo-05-grooming-minori'
+import { EN_MODULO_05B } from './modulo-05b-grooming-minori'
 import { EN_MODULO_06 } from './modulo-06-stalking-doxxing'
 import { EN_MODULO_06B } from './modulo-06b-stalking-doxxing'
 import { EN_MODULO_07 } from './modulo-07-privacy-smartphone'
@@ -25,6 +28,7 @@ import { EN_MODULO_33 } from './modulo-33-concorsi-pa'
 import { EN_MODULO_34 } from './modulo-34-aire-esteri'
 import { EN_MODULO_35 } from './modulo-35-giustizia-cittadino'
 import { EN_MODULO_37 } from './modulo-37-impresa-camerale'
+import { EN_TELEFONO_RUBATO } from './telefono-rubato'
 import { EN_MODULO_99 } from './modulo-99-kit-checklist'
 import { EN_MODULO_09 } from './modulo-09-documenti-identita'
 import { EN_CIE_RICHIESTA } from './cie-richiesta'
@@ -49,10 +53,13 @@ import { EN_MODULO_30 } from './modulo-30-catasto-imu-successioni'
 
 export const EN_MODULES_MAP: Record<string, EnglishModuleTranslation> = {
     'modulo-01-primo-soccorso': EN_MODULO_01,
+    'modulo-01b-primo-soccorso': EN_MODULO_01B,
     'modulo-02-account-security': EN_MODULO_02,
     'modulo-02b-account-security': EN_MODULO_02B,
     'modulo-04-sextortion-ricatti': EN_MODULO_04,
     'modulo-04b-sextortion-ricatti': EN_MODULO_04B,
+    'modulo-05-grooming-minori': EN_MODULO_05,
+    'modulo-05b-grooming-minori': EN_MODULO_05B,
     'modulo-06-stalking-doxxing': EN_MODULO_06,
     'modulo-06b-stalking-doxxing': EN_MODULO_06B,
     'modulo-07-privacy-smartphone': EN_MODULO_07,
@@ -95,6 +102,7 @@ export const EN_MODULES_MAP: Record<string, EnglishModuleTranslation> = {
     'modulo-28-cartelle-riscossione': EN_MODULO_28,
     'modulo-29-partita-iva-forfettario': EN_MODULO_29,
     'modulo-30-catasto-imu-successioni': EN_MODULO_30,
+    'telefono-rubato': EN_TELEFONO_RUBATO,
 }
 
 export function getEnglishModuleTranslation(moduleId: string): EnglishModuleTranslation | undefined {

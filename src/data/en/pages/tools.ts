@@ -1,7 +1,7 @@
 export const EN_TOOLS_HUB = {
     seoTitle: 'Free Calculators & Civic Tools in English — Busssola',
     seoDescription:
-        'Privacy-first interactive tools running locally in your browser: Italian household electricity cost simulator aligned with ENEA & ARERA data, plus Italian-only tax and benefit calculators.',
+        'Privacy-first interactive tools running locally in your browser: Italian net salary, thirteenth-month pay, benefits finder, procedure finder and household electricity cost simulator.',
     keywords: [
         'Italy electricity cost calculator kWh',
         'Italian civic calculators English',
@@ -12,14 +12,14 @@ export const EN_TOOLS_HUB = {
     description:
         'Independent, practical calculators for daily household, work and administrative decisions. No personal data is ever stored: every calculation runs 100% locally inside your browser.',
     courtesyNotice:
-        'This is a courtesy translation. Official Italian sources prevail. Because statutory 2026 IRPEF brackets, ISEE bonus thresholds and official .gov.it links are currently awaiting update in four Italian calculators, only the Electricity Cost Simulator is published in English right now.',
+        'This is a courtesy translation. Official Italian sources prevail. All five calculators now use the 2026 statutory rules and working official links.',
     privacyStrong: 'Full privacy guaranteed: ',
     privacyBody:
         'None of the figures you enter (electricity consumption, income or household size) are saved to any server or shared with third parties. All calculations stay strictly on your device.',
     enAvailableHeading: 'Available in English',
     itOnlyHeading: 'Available only in Italian for now',
     itOnlyIntro:
-        'These four Italian calculators stay in Italian until their 2026 statutory rates (33% IRPEF second bracket under Budget Law 199/2025, updated ADI/SFL thresholds) and official portal links are updated:',
+        'These calculators are still being updated. Check back soon:',
     estimatedTimePrefix: 'Estimated time:',
     openToolCta: 'Open tool',
     openInItalianCta: 'Open in Italian',
@@ -33,44 +33,56 @@ export const EN_TOOLS_HUB = {
             'How much does your air conditioner, washing machine or electric water heater really cost in summer or winter? Pick your appliances, set daily usage hours and estimate monthly and annual kWh and euro costs with ENEA energy-saving tips.',
         href: '/tool/calcolo-consumo-elettrico/',
     },
-    heldBackTools: [
+    availableTools: [
         {
             id: 'calcolo-stipendio-netto',
             title: 'Net Salary Calculator from Gross RAL',
             category: 'Work & Tax',
+            badge: 'IRPEF 2026',
             time: '1 minute',
             summary:
-                'Simulates monthly and annual take-home pay from gross annual salary (RAL). Held in Italian while the 2026 Budget Law 33% second IRPEF rate replaces the 2024–2025 35% bracket.',
+                'Simulates monthly and annual take-home pay from gross annual salary (RAL) with the 2026 three-bracket IRPEF, IVS contributions and employee tax deductions.',
             href: '/tool/calcolo-stipendio-netto/',
         },
         {
             id: 'calcolo-tredicesima',
             title: 'Net 13th-Month Pay (Tredicesima) Calculator',
             category: 'Work & Tax',
+            badge: 'December pay',
             time: '1 minute',
             summary:
-                'Estimates net December 13th-month pay from monthly gross or RAL. Held in Italian while the 33% IRPEF bracket is updated, the expired 2024 Bonus Natale toggle is retired and broken INPS/MEF links (HTTP 404) are replaced.',
+                'Estimates net December 13th-month pay from monthly gross or RAL, including accrual months, IVS contributions and the 2026 IRPEF rate. The expired 2024 Christmas Bonus is not included.',
             href: '/tool/calcolo-tredicesima/',
         },
         {
             id: 'trova-bonus',
             title: 'Benefits & ISEE Allowances Finder',
             category: 'Family & Support',
+            badge: '5-step check',
             time: '2 minutes',
             summary:
-                '5-step household questionnaire matching Italian public allowances. Held in Italian while 2025–2026 ADI (€10,140 ISEE), SFL (€500/month, €10,140 ISEE) and ARERA Bonus Sociale (€9,796) thresholds and INPS links are updated.',
+                'Household questionnaire matching Italian public allowances using the 2026 ADI and SFL ISEE threshold (€10,140), SFL €500/month and the ARERA Bonus Sociale threshold (€9,796).',
             href: '/tool/trova-bonus/',
         },
         {
             id: 'trova-procedura',
             title: 'Official Procedure Finder',
             category: 'Documents & Procedures',
+            badge: 'Official portals',
             time: '30 seconds',
             summary:
-                'Quick action checklist and official portal finder for CIE, SPID, ANPR, NASpI and resignations. Held in Italian while broken SPID/INPS/Cliclavoro portal links (HTTP 404) are replaced.',
+                'Quick action checklist and official portal finder for CIE, SPID, ANPR, NASpI and resignations, with verified .gov.it links.',
             href: '/tool/trova-procedura/',
         },
     ],
+    heldBackTools: [] as {
+        id: string
+        title: string
+        category: string
+        time: string
+        summary: string
+        href: string
+    }[],
     methodTitle: 'How Busssola tools are designed',
     methodBody:
         'All calculation engines follow published public rules and benchmarks: Italian tax simulators model Art. 13 of the Consolidated Income Tax Act (TUIR), benefit filters map INPS and MASAF criteria, and electricity consumption estimates use average ENEA and ARERA residential benchmark figures with no opaque tracking.',

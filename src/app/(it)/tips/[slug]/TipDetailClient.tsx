@@ -7,6 +7,7 @@ import { ReadingWidth } from '@/components/ui/ReadingWidth'
 import { LifeHack } from '@/types'
 import { OFFICIAL_SOURCES } from '@/data/officialSources'
 import { EN_OFFICIAL_SOURCE_LABELS } from '@/data/en/types'
+import { translateTipBadge, translateTipCategory } from '@/data/en/tips/ui'
 import { resolvePathForLocale } from '@/i18n/routes'
 import {
     ChevronLeft, Zap, Clock, Target, CheckCircle2,
@@ -107,8 +108,8 @@ export default function TipDetailClient({ hack, locale = 'it' }: TipDetailClient
                 <ReadingWidth className="space-y-8 print:pt-0">
                     <Breadcrumbs
                         items={[
-                            { label: copy.breadcrumbHacks, href: base },
-                            { label: hack.category, href: `${base}?cat=${hack.category}` },
+                            { label: copy.breadcrumbHacks, href: '/tips' },
+                            { label: translateTipCategory(hack.category, locale), href: `/tips?cat=${hack.category}` },
                             { label: 'Tip', href: '#' }
                         ]}
                         className="print:hidden"
@@ -119,7 +120,7 @@ export default function TipDetailClient({ hack, locale = 'it' }: TipDetailClient
                         <div className="flex flex-wrap justify-center gap-2 print:hidden">
                             {hack.badges.map(badge => (
                                 <Badge key={badge} variant="outline" className="bg-primary/5 text-primary border-primary/20 uppercase tracking-[0.2em] text-[10px] font-black">
-                                    {badge}
+                                    {translateTipBadge(badge, locale)}
                                 </Badge>
                             ))}
                         </div>
@@ -146,7 +147,7 @@ export default function TipDetailClient({ hack, locale = 'it' }: TipDetailClient
                         <div className="flex flex-col items-center text-center space-y-1 col-span-2 md:col-span-1 print:col-span-1 print:items-start print:text-left">
                             <Zap className="w-5 h-5 text-primary print:hidden" />
                             <span className="text-[10px] font-black uppercase text-secondary/40 tracking-[0.2em]">{copy.area}</span>
-                            <span className="text-base font-bold text-foreground capitalize">{hack.category.replace('-', ' ')}</span>
+                            <span className="text-base font-bold text-foreground capitalize">{translateTipCategory(hack.category, locale)}</span>
                         </div>
                     </div>
 

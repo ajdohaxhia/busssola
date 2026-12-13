@@ -11,16 +11,84 @@ export const EN_MODULO_07: EnglishModuleTranslation = {
         'How to audit app permissions on your phone and how to choose a public or private social profile to keep personal data, contacts and location under control.',
     mainEntity: 'Garante per la protezione dei dati personali',
     topProcedures: ['Auditing app permissions', 'Choosing a private or public social profile'],
-    italianOnlyLessons: {
+    lessons: {
         'app-permissions-audit': {
             id: 'app-permissions-audit',
-            title: 'App Permissions: Who Is Watching You?',
+            title: 'App Permissions: Who Is Spying on You?',
+            seoTitle: 'App Permissions on Android and iPhone: Full Audit',
+            seoDescription:
+                'How to audit app permissions, revoke microphone, camera and location access, remove unused apps and spot spyware on your smartphone.',
+            audience: ['adults', 'minors', 'prevention'],
+            mainEntity: 'Garante per la protezione dei dati personali',
             summary:
-                'Currently available only in Italian while the Garante Privacy source page referenced in the lesson (HTTP 404) is replaced with a working official link.',
-            reason: 'Source https://www.garanteprivacy.it/temi/smartphone-e-tablet returns HTTP 404 (gpdp.it times out to automated checks).',
+                'Apps ask for more data than they need. Learn how to audit permissions to protect your microphone, location and contacts.',
+            scenario:
+                'You installed a weather app or a simple game, but it asks for access to your address book, your messages and your precise location 24 hours out of 24.',
+            question: 'Why would a calculator need access to my photos?',
+            whatIsHappening:
+                'Many free apps make money by reselling your data to marketing companies. They request “excessive” permissions compared with their real functions. Limiting these accesses not only protects your privacy but also extends battery life and reduces the risk of spyware.',
+            warningSigns: [
+                'The app asks for microphone or camera access even when it is not in use.',
+                'You receive extremely targeted advertising based on private conversations.',
+                'The phone gets very hot or drains the battery unusually fast (a possible malicious app running in the background).',
+                'The app asks to “access data from other apps” or to “read notifications”.',
+            ],
+            steps: [
+                'Open your phone’s privacy settings.',
+                'Disable unnecessary permissions for suspicious apps.',
+            ],
+            doNow: [
+                'Go to Settings -> Privacy -> Permission manager.',
+                'Revoke access to Microphone, Camera and Location for every app that does not use them for a specific function.',
+                'Turn on “Remove permissions if app isn’t used” (on Android) or “Allow only while using the app” (on iOS).',
+                'Uninstall apps you have not used for more than 3 months.',
+            ],
+            dontDo: [
+                'Do not install apps (.APK files on Android) from outside the official stores.',
+                'Do not accept the terms of service without checking the permissions.',
+                'Do not leave Bluetooth or Location always on.',
+            ],
+            preserveEvidence: [
+                'If you find an app that is spying on you, take a screenshot of the permissions it has obtained before uninstalling it.',
+                'Write down the app name and the developer.',
+            ],
+            askHelpWhen: [
+                'If you notice that permissions you revoked turn themselves back on (a possible sign of compromise).',
+                'If you find apps you do not remember installing.',
+            ],
+            whoCanHelp: [
+                'Garante Privacy (Smartphone Handbook)',
+                'Official Apple/Google support',
+                'Digital security expert',
+            ],
+            checklist: [
+                'Monthly permission audit',
+                'Official stores only',
+                'Revoke microphone/GPS',
+                'Delete useless apps',
+            ],
+            sources: [
+                {
+                    title: 'Handbook: Smartphones and Privacy',
+                    organization: 'Garante per la protezione dei dati personali',
+                    usedFor: 'Advice on app permissions and protecting data on mobile devices.',
+                },
+            ],
+            faqs: [
+                {
+                    q: '“App Permissions: Who Is Spying on You?”: what is the commonest mistake to avoid?',
+                    a: 'Do not install apps (.APK files on Android) from outside the official stores.',
+                },
+                {
+                    q: '“App Permissions: Who Is Spying on You?”: who can I ask for help?',
+                    a: 'You can turn to: the Garante Privacy (Smartphone Handbook); official Apple/Google support; a digital security expert — especially if you notice that permissions you revoked turn themselves back on (a possible sign of compromise).',
+                },
+                {
+                    q: '“App Permissions: Who Is Spying on You?”: what is the first step?',
+                    a: 'Go to Settings -> Privacy -> Permission manager.',
+                },
+            ],
         },
-    },
-    lessons: {
         'public-private-choice': {
             id: 'public-private-choice',
             title: 'Public or Private Profile: What Changes',

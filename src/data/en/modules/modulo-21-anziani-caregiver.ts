@@ -17,43 +17,6 @@ export const EN_MODULO_21: EnglishModuleTranslation = {
         'Organising documents for a frail relative',
         'Town social services and helplines',
     ],
-    italianOnlyLessons: {
-        'delega-digitale': {
-            id: 'delega-digitale',
-            title: 'Digital Delegation',
-            summary:
-                'Currently available only in Italian while the INPS page referenced in the lesson (HTTP 404) is replaced with a working official link.',
-            reason: 'Source https://www.inps.it/it/it/dettaglio-approfondimento.schede-informative.55214.delega-dell-identit-digitale.html returns HTTP 404.',
-        },
-        'invalidita-civile-base': {
-            id: 'invalidita-civile-base',
-            title: 'Civil Disability: Basic Claim',
-            summary:
-                'Currently available only in Italian while the INPS page referenced in the lesson (HTTP 404) is replaced with a working official link.',
-            reason: 'Source https://www.inps.it/it/it/dettaglio-approfondimento.schede-informative.50022.invalidit-civile.html returns HTTP 404.',
-        },
-        'accompagnamento-orientamento': {
-            id: 'accompagnamento-orientamento',
-            title: 'Attendance Allowance: Orientation',
-            summary:
-                'Currently available only in Italian while the INPS page referenced in the lesson (HTTP 404) is replaced with a working official link.',
-            reason: 'Source https://www.inps.it/it/it/dettaglio-approfondimento.schede-informative.50021.indennit-di-accompagnamento.html returns HTTP 404.',
-        },
-        'legge-104-orientamento': {
-            id: 'legge-104-orientamento',
-            title: 'Law 104: Orientation',
-            summary:
-                'Currently available only in Italian while the INPS page referenced in the lesson (HTTP 404) is replaced with a working official link.',
-            reason: 'Source https://www.inps.it/it/it/dettaglio-approfondimento.schede-informative.49964.permessi-legge-104.html returns HTTP 404.',
-        },
-        'truffe-anziani-protezione': {
-            id: 'truffe-anziani-protezione',
-            title: 'Scams Against Older Adults',
-            summary:
-                'Currently available only in Italian while the Polizia di Stato page referenced in the lesson (HTTP 404) is replaced with a working official link.',
-            reason: 'Source https://www.poliziadistato.it/articolo/16574f9d2a632a6111116632 returns HTTP 404.',
-        },
-    },
     lessons: {
         'spid-cie-anziani': {
             id: 'spid-cie-anziani',
@@ -529,6 +492,418 @@ export const EN_MODULO_21: EnglishModuleTranslation = {
                     title: 'Citizens’ social security file',
                     organization: 'INPS',
                     usedFor: 'Pension slip and pensioner services',
+                },
+            ],
+        },
+        'delega-digitale': {
+            id: 'delega-digitale',
+            title: 'Digital delegation',
+            seoTitle: 'Digital delegation for INPS and Agenzia delle Entrate: helping a relative',
+            seoDescription:
+                'How a caregiver can legally manage an older relative’s INPS and tax services with their own SPID or CIE through the official digital identity delegation.',
+            audience: ['caregiver', 'anziani'],
+            mainEntity: 'INPS',
+            summary:
+                'Legally managing online services on behalf of a family member through the “digital identity delegation”.',
+            synthesis:
+                'Digital delegation lets a caregiver access public administration portals (INPS, Agenzia delle Entrate) using their OWN SPID or CIE on behalf of the family member who grants it. It is the correct legal tool for someone who cannot use technology.',
+            prerequisites: [
+                'SPID/CIE for both the delegating person and the delegate (or physical presence at the desk)',
+            ],
+            whenToDo:
+                'When an older person wants a son or daughter to manage their pension or taxes online in an official way.',
+            doNow: [
+                'Download the delegation form from the INPS website or from the website of the body concerned.',
+                'Fill in the form with the details of both parties (delegating person and delegate).',
+                'If the delegating person has SPID, they can create the delegation online from the MyINPS area.',
+                'If the delegating person does not have SPID, they must go to the desk in person with the delegate (or send the form by PEC if unable to do so for health reasons).',
+                'Once active, the delegate can choose “Accedi come delegato” (sign in as delegate) at login.',
+            ],
+            steps: [
+                'Download the delegation form from the INPS website or from the website of the body concerned.',
+                'Fill in the form with the details of both parties (delegating person and delegate).',
+                'If the delegating person has SPID, they can create the delegation online from the MyINPS area.',
+                'If the delegating person does not have SPID, they must go to the desk in person with the delegate (or send the form by PEC if unable to do so for health reasons).',
+                'Once active, the delegate can choose “Accedi come delegato” (sign in as delegate) at login.',
+            ],
+            dontDo: [
+                'Do not use your parent’s passwords to sign in: use the official delegation for traceability and security.',
+                'Do not think that one delegation covers every body: INPS and Agenzia delle Entrate have separate procedures.',
+                'Do not force the issue: the delegating person can revoke the delegation at any time.',
+            ],
+            commonErrors: [
+                'Forgetting to attach the identity documents to the paper form.',
+                'Thinking that digital delegation replaces a legal power of attorney (they serve different purposes).',
+                'Not stating an expiry date (if you want the delegation to be temporary).',
+            ],
+            askHelpWhen: [
+                'If the family member lacks legal capacity (a support administrator is needed).',
+                'If the delegation is not accepted by the system.',
+            ],
+            whoCanHelp: ['INPS desks', 'Agenzia delle Entrate (online services)', 'Patronati'],
+            whereToDo: 'MyINPS portals, Agenzia delle Entrate or physical desks.',
+            timeToComplete: '20 minutes online, 1 hour at the desk.',
+            practicalDisclaimer: 'You can be a delegate for a maximum of 5 people (for INPS).',
+            sources: [
+                {
+                    title: 'Digital identity delegation',
+                    organization: 'INPS',
+                    usedFor: 'Official INPS guide to delegation.',
+                },
+            ],
+            checklist: [
+                'Form downloaded',
+                'Identity documents photocopied',
+                'Delegating person’s MyINPS access checked',
+                'Delegation sent or submitted',
+                'Activation confirmation received',
+            ],
+            faqs: [
+                {
+                    q: '“Digital delegation”: when do I need this?',
+                    a: 'When an older person wants a son or daughter to manage their pension or taxes online in an official way.',
+                },
+                {
+                    q: '“Digital delegation”: where do I do it?',
+                    a: 'MyINPS portals, Agenzia delle Entrate or physical desks.',
+                },
+                {
+                    q: '“Digital delegation”: how long does it take?',
+                    a: 'Indicative time: 20 minutes online, 1 hour at the desk.',
+                },
+                {
+                    q: '“Digital delegation”: what is the most common mistake to avoid?',
+                    a: 'Forgetting to attach the identity documents to the paper form.',
+                },
+            ],
+        },
+        'invalidita-civile-base': {
+            id: 'invalidita-civile-base',
+            title: 'Civil disability: basic application',
+            seoTitle: 'Civil disability in Italy: how to file the basic application',
+            seoDescription:
+                'First steps to obtain recognition of civil disability in Italy and the related benefits: GP certificate with unique code, INPS application within 90 days and the medical commission visit.',
+            audience: ['caregiver', 'anziani', 'disabili'],
+            mainEntity: 'INPS',
+            summary:
+                'The first steps to obtain recognition of disability and the related benefits.',
+            synthesis:
+                'Civil disability is the official recognition of difficulty in carrying out everyday activities. It is the precondition for benefits such as the attendance allowance, exemption from health-service co-payments (ticket) and Law 104 permits.',
+            prerequisites: ['Electronic medical certificate (issued by the GP)'],
+            whenToDo: 'When health conditions significantly reduce a person’s independence.',
+            doNow: [
+                'Go to your GP to obtain the “certificato medico introduttivo” (introductory medical certificate), which is subject to a fee.',
+                'Ask the doctor for the certificate’s unique code (essential!).',
+                'Within 90 days, submit the application to INPS (online with SPID or through a Patronato).',
+                'Wait for the summons to the examination by the Integrated Medical Commission (ASL/INPS).',
+                'Receive the report (verbale) at home by post or in your social security inbox.',
+            ],
+            steps: [
+                'Go to your GP to obtain the “certificato medico introduttivo” (introductory medical certificate), which is subject to a fee.',
+                'Ask the doctor for the certificate’s unique code (essential!).',
+                'Within 90 days, submit the application to INPS (online with SPID or through a Patronato).',
+                'Wait for the summons to the examination by the Integrated Medical Commission (ASL/INPS).',
+                'Receive the report (verbale) at home by post or in your social security inbox.',
+            ],
+            dontDo: [
+                'Do not go to the examination without all the original and recent medical documentation.',
+                'Do not wait until your health deteriorates too far: the bureaucracy is slow (several months).',
+                'Do not forget to request recognition of disabled status (Law 104) at the same time.',
+            ],
+            commonErrors: [
+                'Submitting the application before you have the doctor’s certificate.',
+                'Not taking up-to-date specialist reports to the examination.',
+                'Getting the IBAN wrong for the payment of any financial benefits.',
+            ],
+            askHelpWhen: [
+                'If disability is denied or recognised at a lower percentage than expected (an appeal is possible).',
+                'If the person cannot be transported to the examination (request for a home visit).',
+            ],
+            whoCanHelp: [
+                'Patronati (recommended given the complexity)',
+                'Disability associations (ANMIC, UIC, etc.)',
+                'The GP (medico di medicina generale)',
+            ],
+            whereToDo: 'GP first, then a Patronato or the INPS website.',
+            timeToComplete: '1 hour for the paperwork, 3-6 months for the outcome.',
+            practicalDisclaimer:
+                'The GP’s certificate is valid only for a limited time: if you do not apply within 90 days, it expires.',
+            sources: [
+                {
+                    title: 'Civil disability',
+                    organization: 'INPS',
+                    usedFor: 'Procedure and benefits.',
+                },
+            ],
+            checklist: [
+                'Introductory medical certificate obtained',
+                'Certificate code obtained',
+                'Application submitted to INPS',
+                'Medical file organised for the examination',
+                'Report received and checked',
+            ],
+            faqs: [
+                {
+                    q: '“Civil disability: basic application”: when do I need this?',
+                    a: 'When health conditions significantly reduce a person’s independence.',
+                },
+                {
+                    q: '“Civil disability: basic application”: where do I do it?',
+                    a: 'GP first, then a Patronato or the INPS website.',
+                },
+                {
+                    q: '“Civil disability: basic application”: how long does it take?',
+                    a: 'Indicative time: 1 hour for the paperwork, 3-6 months for the outcome.',
+                },
+                {
+                    q: '“Civil disability: basic application”: what is the most common mistake to avoid?',
+                    a: 'Submitting the application before you have the doctor’s certificate.',
+                },
+            ],
+        },
+        'accompagnamento-orientamento': {
+            id: 'accompagnamento-orientamento',
+            title: 'Attendance allowance (indennità di accompagnamento): orientation',
+            seoTitle: 'Attendance allowance in Italy: requirements and how to apply',
+            seoDescription:
+                'What Italy’s indennità di accompagnamento is and how to claim it for someone who is not self-sufficient: requirements, INPS application, AP70 form and the Prestazione Universale top-up.',
+            audience: ['caregiver', 'anziani', 'disabili'],
+            mainEntity: 'INPS',
+            summary:
+                'What the attendance allowance is and how to claim it for someone who is not self-sufficient.',
+            synthesis:
+                'The attendance allowance is a financial support paid by INPS (around €531 per month) to people who are unable to walk without the help of an attendant or cannot carry out everyday acts. It does not depend on income. Under the new “Prestazione Universale” (D.Lgs. 29/2024), for people over 80 who are severely non-self-sufficient with a social-health ISEE of up to €6,000, a supplementary allowance of up to €850 per month is added to pay carers or home services.',
+            prerequisites: ['Electronic medical certificate requesting the attendance allowance'],
+            whenToDo: 'When an older person loses basic physical or cognitive independence.',
+            doNow: [
+                'Check with the doctor whether the grounds for the claim are stated in the introductory certificate.',
+                'Submit the application to INPS (together with the disability application if it has not been made yet).',
+                'Prepare the documentation showing the need for continuous assistance.',
+                'After the examination, if the outcome is positive, submit form AP70 on the INPS website for the payment details.',
+                'Check the monthly credit (a fixed annual amount, revalued each year).',
+            ],
+            steps: [
+                'Check with the doctor whether the grounds for the claim are stated in the introductory certificate.',
+                'Submit the application to INPS (together with the disability application if it has not been made yet).',
+                'Prepare the documentation showing the need for continuous assistance.',
+                'After the examination, if the outcome is positive, submit form AP70 on the INPS website for the payment details.',
+                'Check the monthly credit (a fixed annual amount, revalued each year).',
+            ],
+            dontDo: [
+                'Do not think that being “old” is enough: a certified disabling condition is required.',
+                'Do not forget that the allowance is suspended during free admission to an institution for more than 29 days.',
+            ],
+            commonErrors: [
+                'Confusing the attendance allowance with the disability pension (which does have income limits).',
+                'Not reporting periods of hospital or institutional admission to INPS, risking having to repay the sums.',
+            ],
+            askHelpWhen: [
+                'If the application is rejected despite obvious non-self-sufficiency.',
+                'If you have doubts about completing form AP70.',
+            ],
+            whoCanHelp: [
+                'Patronati',
+                'Older people’s associations',
+                'A private medico legale (for advice before the examination)',
+            ],
+            whereToDo: 'Online (INPS website) or through a Patronato.',
+            timeToComplete: '30 minutes for the application, 3-6 months to wait for the report.',
+            practicalDisclaimer:
+                'The allowance amount is the same for everyone and is exempt from IRPEF.',
+            sources: [
+                {
+                    title: 'Attendance allowance',
+                    organization: 'INPS',
+                    usedFor: 'Requirements and how to apply.',
+                },
+            ],
+            checklist: [
+                'Medical certificate with the attendance allowance box ticked',
+                'INPS application sent',
+                'Examination attended',
+                'Positive report received',
+                'Form AP70 submitted',
+            ],
+            faqs: [
+                {
+                    q: '“Attendance allowance (indennità di accompagnamento): orientation”: when do I need this?',
+                    a: 'When an older person loses basic physical or cognitive independence.',
+                },
+                {
+                    q: '“Attendance allowance (indennità di accompagnamento): orientation”: where do I do it?',
+                    a: 'Online (INPS website) or through a Patronato.',
+                },
+                {
+                    q: '“Attendance allowance (indennità di accompagnamento): orientation”: how long does it take?',
+                    a: 'Indicative time: 30 minutes for the application, 3-6 months to wait for the report.',
+                },
+                {
+                    q: '“Attendance allowance (indennità di accompagnamento): orientation”: what is the most common mistake to avoid?',
+                    a: 'Confusing the attendance allowance with the disability pension (which does have income limits).',
+                },
+            ],
+        },
+        'legge-104-orientamento': {
+            id: 'legge-104-orientamento',
+            title: 'Law 104: orientation',
+            seoTitle: 'Law 104 in Italy: paid leave and tax relief for caregivers',
+            seoDescription:
+                'How Law 104/92 works for people caring for a relative with severe disability: 3 days of paid monthly leave, extraordinary leave up to 2 years, reduced VAT and INPS application.',
+            audience: ['caregiver', 'lavoratori', 'disabili'],
+            mainEntity: 'INPS',
+            summary:
+                'How paid work leave and tax relief work for people caring for a relative with severe disability.',
+            synthesis:
+                'Law 104/92 protects people with disabilities and those who care for them. Article 3, paragraph 3 (severe disability) gives the right to 3 days of paid monthly leave and to extraordinary leave of up to 2 years for the employed caregiver.',
+            prerequisites: ['Disability report recognising art. 3, paragraph 3'],
+            whenToDo: 'As soon as you obtain the report recognising the severity of the disability.',
+            doNow: [
+                'Submit the “Permessi Legge 104” (paid caregiver leave) application to INPS through the online portal or a Patronato.',
+                'Tell your employer that you intend to use the leave (attaching the INPS receipt).',
+                'Check the tax reliefs (4% VAT on cars and technical aids, IRPEF deductions).',
+                'If necessary, request extraordinary leave (to care for the family member you live with).',
+                'Keep a copy of the report for buying goods with reduced VAT.',
+            ],
+            steps: [
+                'Submit the “Permessi Legge 104” (paid caregiver leave) application to INPS through the online portal or a Patronato.',
+                'Tell your employer that you intend to use the leave (attaching the INPS receipt).',
+                'Check the tax reliefs (4% VAT on cars and technical aids, IRPEF deductions).',
+                'If necessary, request extraordinary leave (to care for the family member you live with).',
+                'Keep a copy of the report for buying goods with reduced VAT.',
+            ],
+            dontDo: [
+                'Do not use Law 104 leave for personal purposes other than assistance: it is grounds for dismissal for just cause.',
+                'Do not think that civil disability and Law 104 are the same thing: two separate recognitions are needed (even if requested at the same examination).',
+            ],
+            commonErrors: [
+                'Not submitting the application to INPS in the belief that giving the report to the employer is enough.',
+                'Forgetting that extraordinary leave requires cohabitation (living in the same property).',
+                'Getting the reduced VAT calculation wrong on online purchases.',
+            ],
+            askHelpWhen: [
+                'If your employer obstructs the use of the leave.',
+                'If you need to change the family member being cared for (single reference person).',
+            ],
+            whoCanHelp: ['HR / personnel office', 'Patronati', 'Disability rights associations'],
+            whereToDo: 'INPS website and notification to your employer.',
+            timeToComplete: '20 minutes for the online application.',
+            practicalDisclaimer:
+                'Since 2022 the “single reference person” (referente unico) has been abolished: several family members can care for the same person, but the total remains 3 days per month.',
+            sources: [
+                {
+                    title: 'Law 104 leave',
+                    organization: 'INPS',
+                    usedFor: 'Guide to employment leave.',
+                },
+            ],
+            checklist: [
+                'Art. 3, paragraph 3 report obtained',
+                'Leave application submitted to INPS',
+                'Employer notified',
+                'Reduced VAT checked for purchases',
+                'Residence checked (for extraordinary leave)',
+            ],
+            faqs: [
+                {
+                    q: '“Law 104: orientation”: when do I need this?',
+                    a: 'As soon as you obtain the report recognising the severity of the disability.',
+                },
+                {
+                    q: '“Law 104: orientation”: where do I do it?',
+                    a: 'INPS website and notification to your employer.',
+                },
+                {
+                    q: '“Law 104: orientation”: how long does it take?',
+                    a: 'Indicative time: 20 minutes for the online application.',
+                },
+                {
+                    q: '“Law 104: orientation”: what is the most common mistake to avoid?',
+                    a: 'Not submitting the application to INPS in the belief that giving the report to the employer is enough.',
+                },
+            ],
+        },
+        'truffe-anziani-protezione': {
+            id: 'truffe-anziani-protezione',
+            title: 'Scams against older adults',
+            seoTitle: 'Scams against older people in Italy: how to recognise and prevent them',
+            seoDescription:
+                'How to recognise and prevent the most common scams against older people in Italy, both in person and by phone: fake technicians, fake accidents and fake grandchildren, and when to call 112.',
+            audience: ['anziani', 'caregiver'],
+            mainEntity: 'Polizia di Stato',
+            summary:
+                'How to recognise and prevent the most common scams, both in person and by telephone.',
+            synthesis:
+                'Scams against older people often exploit emotion or kindness. Knowing the scammers’ techniques (fake utility technician, fake accident, fake grandchild) is the first line of defence. The golden rule is: be suspicious and always check with a trusted person.',
+            prerequisites: ['Suspicion of an unusual request'],
+            whenToDo:
+                'Always, as prevention, or immediately if you receive a suspicious visit or call.',
+            doNow: [
+                'Do not open the door to strangers claiming they need to check meters or refund money.',
+                'If you receive a call about a relative in difficulty, hang up and call the relative yourself on their usual number.',
+                'Never hand over money or jewellery to anyone who turns up at your home, even if they say they were sent by official bodies or by your children.',
+                'Install a caller-display system on your landline (if available).',
+                'If in doubt, call 112 straight away to check.',
+            ],
+            steps: [
+                'Do not open the door to strangers claiming they need to check meters or refund money.',
+                'If you receive a call about a relative in difficulty, hang up and call the relative yourself on their usual number.',
+                'Never hand over money or jewellery to anyone who turns up at your home, even if they say they were sent by official bodies or by your children.',
+                'Install a caller-display system on your landline (if available).',
+                'If in doubt, call 112 straight away to check.',
+            ],
+            dontDo: [
+                'Do not give sensitive information over the phone (bank codes, whether you live alone, the times you go out).',
+                'Do not feel guilty about seeming “rude” by closing the door or hanging up: your safety comes first.',
+                'Do not be ashamed if you have been scammed: report it immediately to help others avoid the same mistake.',
+            ],
+            commonErrors: [
+                'Believing the uniform: sometimes scammers wear fake police clothing.',
+                'Thinking that utility company technicians (electricity or gas) turn up unannounced asking for money (they never do).',
+                'Acting on impulse because of the anxiety caused by a false piece of news.',
+            ],
+            askHelpWhen: [
+                'If someone insists on coming into your home.',
+                'If you have handed over money or data and realise the mistake.',
+            ],
+            whoCanHelp: [
+                'Carabinieri / Polizia di Stato (112)',
+                'Relatives and neighbours',
+                'Local older people’s associations',
+            ],
+            whereToDo: 'At home.',
+            timeToComplete: 'Ongoing (prevention).',
+            practicalDisclaimer:
+                'The police never ask for money to resolve paperwork or accidents.',
+            sources: [
+                {
+                    title: 'Scams against older people: police advice',
+                    organization: 'Polizia di Stato',
+                    usedFor: 'Anti-scam handbook.',
+                },
+            ],
+            checklist: [
+                'Peephole used',
+                'Grandchild’s number called to verify',
+                'No data given over the phone',
+                'Unknown technicians not let in',
+                '112 number memorised',
+            ],
+            faqs: [
+                {
+                    q: '“Scams against older adults”: when do I need this?',
+                    a: 'Always, as prevention, or immediately if you receive a suspicious visit or call.',
+                },
+                {
+                    q: '“Scams against older adults”: where do I do it?',
+                    a: 'At home.',
+                },
+                {
+                    q: '“Scams against older adults”: how long does it take?',
+                    a: 'Indicative time: ongoing (prevention).',
+                },
+                {
+                    q: '“Scams against older adults”: what is the most common mistake to avoid?',
+                    a: 'Believing the uniform: sometimes scammers wear fake police clothing.',
                 },
             ],
         },

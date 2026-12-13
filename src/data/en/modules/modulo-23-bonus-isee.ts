@@ -19,36 +19,6 @@ export const EN_MODULO_23: EnglishModuleTranslation = {
         'Current ISEE (ISEE corrente): when to file it',
     ],
     relatedTemplateSlugs: ['isee-dsu-mini', 'assegno-unico', 'bonus-sociali'],
-    italianOnlyLessons: {
-        'bonus-nido': {
-            id: 'bonus-nido',
-            title: 'Nursery fee bonus (Bonus Asilo Nido)',
-            summary:
-                'Currently available only in Italian while the broken INPS information sheet link (HTTP 404) referenced in the guide is updated.',
-            reason: 'Primary INPS source URL (dettaglio-scheda/29207.html) returns HTTP 404.',
-        },
-        'carta-acquisti-guida': {
-            id: 'carta-acquisti-guida',
-            title: 'Carta Acquisti prepaid shopping card',
-            summary:
-                'Currently available only in Italian while the broken INPS form link (HTTP 404) and approximate ISEE threshold (€8,230.81 in 2026) are verified.',
-            reason: 'Primary official CTA button (inpsCartaAcquisti) returns HTTP 404.',
-        },
-        'adi-sfl-orientamento': {
-            id: 'adi-sfl-orientamento',
-            title: 'Assegno di Inclusione (ADI) and SFL: first steps',
-            summary:
-                'Currently available only in Italian while outdated thresholds (€9,360 ISEE and €350/month SFL instead of €10,140 ISEE and €500/month SFL) and 404 INPS links are updated.',
-            reason: 'Outdated ADI/SFL thresholds (9,360€ / 350€ vs 10,140€ / 500€) and HTTP 404 INPS links.',
-        },
-        'differenze-tipi-isee': {
-            id: 'differenze-tipi-isee',
-            title: 'Types of ISEE: which version do you need?',
-            summary:
-                'Currently available only in Italian while the broken INPS source URL (dettaglio-scheda/21760.html, HTTP 404) and 2026 family-benefit ISEE notes are updated.',
-            reason: 'Sole INPS source URL (dettaglio-scheda/21760.html) returns HTTP 404.',
-        },
-    },
     lessons: {
         'isee-cose-serve': {
             id: 'isee-cose-serve',
@@ -599,6 +569,248 @@ export const EN_MODULO_23: EnglishModuleTranslation = {
                     organization: 'Ministry of Labour and Social Policies',
                     usedFor: 'ISEE legal framework',
                 },
+            ],
+        },
+        'bonus-nido': {
+            id: 'bonus-nido',
+            title: 'Nursery Fee Bonus (Bonus Asilo Nido)',
+            audience: ['Families', 'Parents'],
+            mainEntity: 'INPS',
+            summary:
+                'The Bonus Asilo Nido is a contribution for working parents towards the cost of attending nurseries and similar services.',
+            prerequisites: [
+                'Residence in Italy',
+                'Child aged between 0 and 3',
+                'An employment contract for at least one parent',
+            ],
+            whatToPrepare: [
+                'Codice Fiscale of parent and child',
+                'ISEE',
+                'Nursery enrolment documents',
+            ],
+            estimatedCosts: 'Free',
+            timeToComplete: '15 minutes',
+            steps: [
+                'Log in to the INPS portal with SPID or CIE',
+                'Search for the “Bonus Asilo Nido” service',
+                'Fill in the child’s and nursery’s details',
+                'Upload the required documents',
+                'Submit the application and wait for the payment',
+            ],
+            commonErrors: [
+                'Applying after the deadline',
+                'Forgetting to attach the nursery enrolment contract',
+            ],
+            dontDo: [
+                'DO NOT enter false information about the nursery',
+                'DO NOT request the bonus if the child is not enrolled at a nursery',
+            ],
+            ifYouHaveProblems: [
+                'Contact the INPS helpline',
+                'Consult an approved patronato or a CAF',
+            ],
+            checklist: [
+                'I have prepared the child’s documents',
+                'I entered the nursery’s details',
+                'I submitted the application on time',
+                'I received confirmation',
+            ],
+            sources: [
+                {
+                    title: 'Bonus Asilo Nido (in Italian)',
+                    organization: 'INPS',
+                    usedFor: 'Information on the Bonus Asilo Nido',
+                },
+            ],
+            faqs: [
+                {
+                    q: '“Nursery Fee Bonus”: how long does it take?',
+                    a: 'Approximate time: 15 minutes.',
+                },
+                {
+                    q: '“Nursery Fee Bonus”: how much does it cost?',
+                    a: 'Free.',
+                },
+                {
+                    q: '“Nursery Fee Bonus”: what is the commonest mistake to avoid?',
+                    a: 'Applying after the deadline.',
+                },
+                {
+                    q: '“Nursery Fee Bonus”: what should I have to hand?',
+                    a: 'Codice Fiscale of parent and child; ISEE; nursery enrolment documents; residence in Italy.',
+                },
+            ],
+        },
+        'carta-acquisti-guida': {
+            id: 'carta-acquisti-guida',
+            title: 'Carta Acquisti Shopping Card',
+            audience: ['Families', 'Older Adults'],
+            mainEntity: 'Ministry of Economy and Finance',
+            summary:
+                'A prepaid card with 80€ every two months for food shopping, healthcare and paying bills.',
+            prerequisites: [
+                'Italian or EU citizenship (or a long-term residence permit)',
+                'Having children under 3 OR being over 65',
+                'ISEE below the annual threshold (about 8.000€)',
+            ],
+            steps: [
+                'Download the application form from the Ministry or Poste Italiane website',
+                'Fill in the form for your category (children under 3 or over 65)',
+                'Go to a Post Office with the form and a valid ISEE',
+                'If the application is accepted, you will receive the card already loaded',
+            ],
+            sources: [
+                {
+                    title: 'Carta Acquisti (in Italian)',
+                    organization: 'MEF',
+                    usedFor: 'Requirements and forms',
+                },
+            ],
+            faqs: [
+                {
+                    q: '“Carta Acquisti”: what is the commonest mistake to avoid?',
+                    a: 'Applying with an expired ISEE or one above the threshold.',
+                },
+                {
+                    q: '“Carta Acquisti”: what should I have to hand?',
+                    a: 'Italian or EU citizenship (or a long-term residence permit); having children under 3 OR being over 65; ISEE below the annual threshold (about 8.000€).',
+                },
+                {
+                    q: '“Carta Acquisti”: what is the first step?',
+                    a: 'Download the application form from the Ministry or Poste Italiane website.',
+                },
+            ],
+            checklist: [
+                'Download the application form from the Ministry or Poste Italiane website',
+                'Fill in the form for your category (children under 3 or over 65)',
+                'Go to a Post Office with the form and a valid ISEE',
+                'If the application is accepted, you will receive the card already loaded',
+            ],
+            commonErrors: [
+                'Applying with an expired ISEE or one above the threshold.',
+                'Using the card for purchases that are not allowed: it is valid only for groceries, medicines and bills covered by the rules.',
+                'Not reporting that you no longer meet the requirements: amounts not due must be repaid.',
+            ],
+        },
+        'adi-sfl-orientamento': {
+            id: 'adi-sfl-orientamento',
+            title: 'ADI and SFL: Basic Orientation',
+            audience: ['Citizens', 'Families'],
+            mainEntity: 'INPS',
+            summary:
+                'The new measures that replaced the Reddito di Cittadinanza: who is entitled to the Assegno di Inclusione and who to the Support for Training and Employment.',
+            synthesis:
+                'ADI is for households with fragilities (minors, disabled people, people over 60); SFL is for single employable people aged between 18 and 59.',
+            steps: [
+                'Check your ISEE (ADI threshold 10.140€)',
+                'Check whether the household includes minors, disabled people or people over 60 (ADI entitlement)',
+                'If you are employable with no fragilities in the family, consider SFL (500€ per month, ISEE up to 10.140€, for max 12 months)',
+                'Submit the application online on the INPS website',
+                'Register on the SIISL portal and sign the PAD (Patto di Attivazione Digitale — digital activation agreement)',
+            ],
+            commonErrors: [
+                'Not completing the PAD immediately after the application (payments do not start without the PAD)',
+                'Forgetting to update the ISEE every year',
+            ],
+            officialLinksV2: [
+                {
+                    useWhen: 'To apply for the Assegno di Inclusione',
+                    beforeOpening: ['Check that you have an up-to-date ISEE'],
+                },
+                {
+                    useWhen: 'To apply for Support for Training and Employment',
+                    beforeOpening: [
+                        'Required if you are aged 18 to 59 and have no fragilities in your household',
+                    ],
+                },
+            ],
+            sources: [
+                {
+                    title: 'Assegno di Inclusione (in Italian)',
+                    organization: 'INPS',
+                    usedFor: 'ADI details',
+                },
+            ],
+            faqs: [
+                {
+                    q: '“ADI and SFL: basic orientation”: what is the commonest mistake to avoid?',
+                    a: 'Not completing the PAD immediately after the application (payments do not start without the PAD).',
+                },
+                {
+                    q: '“ADI and SFL: basic orientation”: what is the first step?',
+                    a: 'Check your ISEE (ADI threshold 10.140€).',
+                },
+            ],
+            checklist: [
+                'Check your ISEE (ADI threshold 10.140€)',
+                'Check whether the household includes minors, disabled people or people over 60 (ADI entitlement)',
+                'If you are employable with no fragilities in the family, consider SFL (500€ per month, ISEE up to 10.140€, for max 12 months)',
+                'Submit the application online on the INPS website',
+                'Register on the SIISL portal and sign the PAD (Patto di Attivazione Digitale — digital activation agreement)',
+            ],
+        },
+        'differenze-tipi-isee': {
+            id: 'differenze-tipi-isee',
+            title: 'Types of ISEE: Which One Do You Need?',
+            audience: ['Citizens', 'Families'],
+            mainEntity: 'INPS',
+            summary:
+                'A short guide to the different versions of the ISEE and when you need to request the specific ones.',
+            synthesis:
+                'There are several ISEEs depending on the benefit requested: the ordinary one is not always enough.',
+            scenario:
+                'You want to apply for a discounted bus pass, university tuition or a bonus for your children.',
+            whatToPrepare: [
+                '**ISEE Ordinario** (ordinary): for most social bonuses.',
+                '**ISEE Universitario** (university): for tuition fees and study grants.',
+                '**ISEE Minorenni** (minors): for benefits aimed at children of unmarried parents who do not live together.',
+                '**ISEE Socio-Sanitario** (socio-health): for home care or nursing-home stays.',
+                '**ISEE Corrente** (current): requested if your income has dropped sharply in recent months (e.g. job loss), to reflect the current situation rather than the one 2 years ago.',
+            ],
+            checklist: [
+                'I checked which ISEE the call requires',
+                'I checked whether I qualify for the ISEE Corrente (job loss > 25% of income)',
+                'I correctly entered non-cohabiting parents for the ISEE Minorenni',
+            ],
+            sources: [
+                {
+                    title: 'Types of ISEE (in Italian)',
+                    organization: 'INPS',
+                    usedFor: 'ISEE classification',
+                },
+            ],
+            faqs: [
+                {
+                    q: '“Types of ISEE: which one do you need?”: what is the commonest mistake to avoid?',
+                    a: 'Using the ordinary ISEE for university or socio-health benefits that require a specific ISEE.',
+                },
+                {
+                    q: '“Types of ISEE: which one do you need?”: what should I have to hand?',
+                    a: '**ISEE Ordinario** (ordinary): for most social bonuses.; **ISEE Universitario** (university): for tuition fees and study grants.; **ISEE Minorenni** (minors): for benefits aimed at children of unmarried parents who do not live together.; **ISEE Socio-Sanitario** (socio-health): for home care or nursing-home stays.',
+                },
+                {
+                    q: '“Types of ISEE: which one do you need?”: what is the first step?',
+                    a: 'Check the call or the benefit page to see which ISEE is required (ordinary, minors, university, socio-health, current).',
+                },
+            ],
+            commonErrors: [
+                'Using the ordinary ISEE for university or socio-health benefits that require a specific ISEE.',
+                'Not requesting the ISEE Corrente after a job loss or a sharp income drop.',
+                'Letting the ISEE expire: from 1 January it must be renewed to avoid losing or reducing benefits.',
+            ],
+            doNow: [
+                'Check the call or the benefit page to see which ISEE is required (ordinary, minors, university, socio-health, current).',
+                'If the benefit is for a university student, request the ISEE for university study-right benefits.',
+                'If it concerns children with unmarried and non-cohabiting parents, check whether the ISEE for benefits for minors is required.',
+                'If you have lost your job or your income has dropped sharply, consider the ISEE Corrente starting from a valid ordinary ISEE.',
+                'Submit a single DSU online on the INPS portal or at a CAF: the same DSU produces the different certificates.',
+            ],
+            steps: [
+                'Check the call or the benefit page to see which ISEE is required (ordinary, minors, university, socio-health, current).',
+                'If the benefit is for a university student, request the ISEE for university study-right benefits.',
+                'If it concerns children with unmarried and non-cohabiting parents, check whether the ISEE for benefits for minors is required.',
+                'If you have lost your job or your income has dropped sharply, consider the ISEE Corrente starting from a valid ordinary ISEE.',
+                'Submit a single DSU online on the INPS portal or at a CAF: the same DSU produces the different certificates.',
             ],
         },
     },

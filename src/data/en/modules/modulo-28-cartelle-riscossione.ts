@@ -19,15 +19,6 @@ export const EN_MODULO_28: EnglishModuleTranslation = {
         'Rottamazione-quinquies and 30 November payment tolerances',
     ],
     relatedTemplateSlugs: ['cartelle-ader'],
-    italianOnlyLessons: {
-        'rateizzare-cartelle-ader': {
-            id: 'rateizzare-cartelle-ader',
-            title: 'How to split an AdeR tax bill into instalments',
-            summary:
-                'Currently available only in Italian while the form name indicated for debts above €120,000 is updated to reflect the D.Lgs. 110/2024 rules (Modello RDF / RDG rather than Modello RS).',
-            reason: 'Step 4 specifies Modello RS for debts above €120,000 (Modello RS is only for simple requests <= €120,000; documented plans require Modello RDF or RDG under D.Lgs. 110/2024).',
-        },
-    },
     lessons: {
         'consultare-cartelle-ader': {
             id: 'consultare-cartelle-ader',
@@ -475,6 +466,74 @@ export const EN_MODULO_28: EnglishModuleTranslation = {
                     title: 'FiscoOggi — 30 November Deadline for Quinquies, Quater and Readmitted Plans (in Italian)',
                     organization: 'Agenzia delle Entrate',
                     usedFor: 'Procedure and requirements on the official portal',
+                },
+            ],
+        },
+        'rateizzare-cartelle-ader': {
+            id: 'rateizzare-cartelle-ader',
+            title: 'How to Split a Tax Bill into Instalments',
+            audience: ['Citizens'],
+            mainEntity: 'Agenzia delle entrate-Riscossione',
+            summary:
+                'For debts up to 120 thousand euro you can request up to 84 instalments (extended to 96 from 2027) with «Rateizza adesso» in the reserved area without ISEE or documents. Forfeiture is triggered by the 8th unpaid instalment.',
+            steps: [
+                'Check the AdE page “Come chiedere la rateizzazione” and the AdeR “Rateizza il debito” services.',
+                'For amounts up to 120 thousand euro (limit including instalment plans already under way) use “Rateizza adesso” with SPID/CIE/CNS, including via the Equiclick app.',
+                'Select the documents that can be paid in instalments, check the plan simulation (up to 84 ordinary instalments, 96 from 2027) and activate the plan.',
+                'For amounts over 120.000€ documentation is always required: form RDF (individuals and simplified sole traders) or RDG (other entities), up to 120 instalments.',
+                'Pay the instalments with a pagoPA slip: forfeiture is triggered only by non-payment of 8 instalments, even non-consecutive.',
+            ],
+            commonErrors: [
+                'Splitting into instalments a debt you do not recognise without first requesting sgravio or suspension',
+                'Reaching 8 unpaid instalments: this means definitive forfeiture of the benefit of the term after the 8th missed payment',
+            ],
+            dontDo: [
+                'Do not use undelegated intermediaries who ask for cash advances to “sort out” the tax bill, and do not miss 8 instalments, even non-consecutive',
+            ],
+            checklist: [
+                'Total amount checked and within 120.000€',
+                'Plan simulated and downloaded',
+                'pagoPA slips saved; 8-instalment forfeiture rule checked',
+            ],
+            faqs: [
+                {
+                    q: 'Is the ISEE required?',
+                    a: 'For the “on simple request” instalment plan up to 120 thousand euro (D.Lgs. 110/2024), AdeR grants up to 84 instalments in 2025-2026 and 96 from 2027 without economic documentation. The ISEE is required for debts over 120.000€ or if you request from 85 to 120 instalments (from 97 in 2027).',
+                },
+                {
+                    q: 'What happens if I miss an instalment?',
+                    a: 'In ordinary AdER plans you do not lose the benefit for a single instalment: forfeiture is triggered by the 8th unpaid instalment. However, late-payment interest accrues on instalments paid late.',
+                },
+                {
+                    q: 'Can I delegate my accountant?',
+                    a: 'Yes: AdE specifies that a trusted person or a delegated tax intermediary can use “Rateizza adesso” on your behalf.',
+                },
+            ],
+            officialLinksV2: [
+                {
+                    useWhen: 'Rules and channels for instalment plans',
+                    beforeOpening: [],
+                },
+                {
+                    useWhen: '“Rateizza adesso” and plans in the reserved area',
+                    beforeOpening: [],
+                },
+            ],
+            sources: [
+                {
+                    title: 'How to request an instalment plan (in Italian)',
+                    organization: 'Agenzia delle Entrate',
+                    usedFor: 'Procedure and requirements on the official website',
+                },
+                {
+                    title: 'AdeR services — pay your debt in instalments (in Italian)',
+                    organization: 'Agenzia delle Entrate',
+                    usedFor: 'Procedure and requirements on the official website',
+                },
+                {
+                    title: 'Instalment reform — D.Lgs. 110/2024 (in Italian)',
+                    organization: 'Agenzia delle entrate-Riscossione',
+                    usedFor: 'Procedure and requirements on the official website',
                 },
             ],
         },

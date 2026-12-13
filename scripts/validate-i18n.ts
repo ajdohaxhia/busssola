@@ -31,6 +31,7 @@ import { EN_TEMPLATES_MAP } from '../src/data/en/templates'
 import { EN_TRUST_PAGES } from '../src/data/en/pages/trust'
 import { getPublishedEnglishTips } from '../src/data/en/tips'
 import { TIP_ROUTE_CONFIG } from '../src/data/en/tips/routeConfig'
+import { TIP_BADGE_LABELS_EN, TIP_CATEGORY_LABELS_EN } from '../src/data/en/tips/ui'
 import { SITE_URL } from '../src/lib/seo-core'
 
 const OUT_DIR = path.join(process.cwd(), 'out')
@@ -172,9 +173,9 @@ const INTENTIONAL_HEADING_DIFFS: Record<string, IntentionalHeadingDiff> = {
         reason: 'Catalogue displays only translated EN modules and linked EN templates rather than all untranslated IT module h2 cards.',
     },
     '/en/guides/identity-documents/': {
-        h2Delta: 2,
+        h2Delta: 1,
         h3Delta: 3,
-        reason: 'Separates 3 IT-only held-back lessons (+1 h2) and adds 3 Related Document Kits (+1 h2, +3 h3).',
+        reason: 'Adds 3 Related Document Kits (+1 h2, +3 h3).',
     },
     '/en/guides/electronic-id-card-cie/': {
         h2Delta: 1,
@@ -187,19 +188,19 @@ const INTENTIONAL_HEADING_DIFFS: Record<string, IntentionalHeadingDiff> = {
         reason: 'Adds Related Document Kits section (+1 h2, +1 h3 for cambio-residenza kit).',
     },
     '/en/guides/identity-documents-advanced/': {
-        h2Delta: 2,
+        h2Delta: 1,
         h3Delta: 3,
-        reason: 'Separates 5 IT-only held-back lessons (+1 h2) and adds 3 Related Document Kits (+1 h2, +3 h3).',
+        reason: 'Adds 3 Related Document Kits (+1 h2, +3 h3).',
     },
     '/en/guides/immigration-and-permits/': {
-        h2Delta: 2,
+        h2Delta: 1,
         h3Delta: 3,
-        reason: 'Separates 2 IT-only held-back lessons (+1 h2) and adds 3 Related Document Kits (+1 h2, +3 h3).',
+        reason: 'Adds 3 Related Document Kits (+1 h2, +3 h3).',
     },
     '/en/guides/housing-and-residence/': {
-        h2Delta: 2,
+        h2Delta: 1,
         h3Delta: 3,
-        reason: 'Separates 1 IT-only held-back lesson (+1 h2) and adds 3 Related Document Kits (+1 h2, +3 h3 for cambio-residenza, contratto-affitto, volture-utenze).',
+        reason: 'Adds 3 Related Document Kits (+1 h2, +3 h3 for cambio-residenza, contratto-affitto, volture-utenze).',
     },
     '/en/guides/healthcare-and-ssn/': {
         h2Delta: 2,
@@ -207,32 +208,32 @@ const INTENTIONAL_HEADING_DIFFS: Record<string, IntentionalHeadingDiff> = {
         reason: 'Separates 1 IT-only held-back lesson (+1 h2) and adds 1 Related Document Kit (+1 h2, +1 h3 for fse-scelta-medico).',
     },
     '/en/guides/work-and-unemployment/': {
-        h2Delta: 2,
+        h2Delta: 1,
         h3Delta: 2,
-        reason: 'Separates 6 IT-only held-back lessons (+1 h2) and adds 2 Related Document Kits (+1 h2, +2 h3 for naspi-com, dimissioni-telematiche).',
+        reason: 'Adds 2 Related Document Kits (+1 h2, +2 h3 for naspi-com, dimissioni-telematiche).',
     },
     '/en/guides/workers-rights/': {
         h2Delta: 1,
         h3Delta: 0,
-        reason: 'Separates 4 IT-only held-back lessons (+1 h2).',
+        reason: 'Separates 1 IT-only held-back lesson (+1 h2).',
     },
     '/en/guides/account-security/': {
-        h2Delta: 1,
+        h2Delta: 0,
         h3Delta: 0,
         reason: 'Separates 1 IT-only held-back lesson (+1 h2).',
     },
     '/en/guides/privacy-and-security-checkup/': {
-        h2Delta: 1,
+        h2Delta: 0,
         h3Delta: 0,
         reason: 'Separates 1 IT-only held-back lesson (+1 h2).',
     },
     '/en/guides/sextortion-and-blackmail/': {
-        h2Delta: 1,
+        h2Delta: 0,
         h3Delta: 0,
         reason: 'Separates 2 IT-only held-back lessons (+1 h2).',
     },
     '/en/guides/sextortion-advanced-protocols/': {
-        h2Delta: 1,
+        h2Delta: 0,
         h3Delta: 0,
         reason: 'Separates 1 IT-only held-back lesson (+1 h2).',
     },
@@ -242,44 +243,44 @@ const INTENTIONAL_HEADING_DIFFS: Record<string, IntentionalHeadingDiff> = {
         reason: 'Separates 1 IT-only held-back lesson (+1 h2).',
     },
     '/en/guides/cyberstalking-legal-protection-and-spyware/': {
-        h2Delta: 1,
+        h2Delta: 0,
         h3Delta: 0,
         reason: 'Separates 1 IT-only held-back lesson (+1 h2).',
     },
     '/en/guides/smartphone-privacy/': {
-        h2Delta: 1,
+        h2Delta: 0,
         h3Delta: 0,
         reason: 'Separates 1 IT-only held-back lesson (+1 h2).',
     },
     '/en/guides/advanced-digital-security/': {
-        h2Delta: 1,
+        h2Delta: 0,
         h3Delta: 0,
         reason: 'Separates 3 IT-only held-back lessons (+1 h2).',
     },
     '/en/guides/school-and-digital-family/': {
-        h2Delta: 1,
+        h2Delta: 0,
         h3Delta: 0,
         reason: 'Separates 3 IT-only held-back lessons (+1 h2).',
     },
     '/en/guides/school-and-family-deep-dive/': {
-        h2Delta: 1,
+        h2Delta: 0,
         h3Delta: 0,
         reason: 'Separates 1 IT-only held-back lesson (+1 h2).',
     },
     '/en/guides/family-and-minors/': {
-        h2Delta: 1,
+        h2Delta: 0,
         h3Delta: 0,
         reason: 'Separates 1 IT-only held-back lesson (+1 h2).',
     },
     '/en/guides/older-adults-and-caregivers/': {
-        h2Delta: 1,
+        h2Delta: 0,
         h3Delta: 0,
         reason: 'Separates 5 IT-only held-back lessons (+1 h2).',
     },
     '/en/guides/disability-and-law-104/': {
-        h2Delta: 1,
+        h2Delta: 0,
         h3Delta: 0,
-        reason: 'Separates 4 IT-only held-back lessons (+1 h2).',
+        reason: 'Separates 1 IT-only held-back lesson (+1 h2).',
     },
     '/en/guides/consumer-rights/': {
         h2Delta: 1,
@@ -289,12 +290,32 @@ const INTENTIONAL_HEADING_DIFFS: Record<string, IntentionalHeadingDiff> = {
     '/en/guides/mobility-and-vehicles/': {
         h2Delta: 1,
         h3Delta: 0,
-        reason: 'Separates 2 IT-only held-back lessons (+1 h2).',
+        reason: 'Separates 1 IT-only held-back lesson (+1 h2).',
     },
     '/en/guides/university-and-students/': {
         h2Delta: 1,
         h3Delta: 0,
-        reason: 'Separates 6 IT-only held-back lessons (+1 h2).',
+        reason: 'Separates 1 IT-only held-back lesson (+1 h2).',
+    },
+    '/en/tools/procedure-finder/': {
+        h2Delta: 1,
+        h3Delta: 4,
+        reason: 'Adds a visible FAQ section (+1 h2, +4 h3) required by the EN tool page.',
+    },
+    '/en/tools/benefits-finder/': {
+        h2Delta: 1,
+        h3Delta: 5,
+        reason: 'Adds a visible FAQ section (+1 h2, +5 h3) required by the EN tool page.',
+    },
+    '/en/tools/net-salary-calculator/': {
+        h2Delta: 1,
+        h3Delta: 5,
+        reason: 'Adds a visible FAQ section (+1 h2, +5 h3) required by the EN tool page.',
+    },
+    '/en/tools/thirteenth-month-pay-calculator/': {
+        h2Delta: 1,
+        h3Delta: 5,
+        reason: 'Adds a visible FAQ section (+1 h2, +5 h3) required by the EN tool page.',
     },
     '/en/tips/': {
         h2Delta: 1,
@@ -302,19 +323,19 @@ const INTENTIONAL_HEADING_DIFFS: Record<string, IntentionalHeadingDiff> = {
         reason: 'Separates the tips still available in Italian only (+1 h2).',
     },
     '/en/guides/money-banking-and-scams/': {
-        h2Delta: 1,
+        h2Delta: 0,
         h3Delta: 0,
         reason: 'Separates 3 IT-only held-back lessons (+1 h2).',
     },
     '/en/guides/benefits-and-isee/': {
-        h2Delta: 2,
+        h2Delta: 1,
         h3Delta: 3,
-        reason: 'Separates 4 IT-only held-back lessons (+1 h2) and adds 3 Related Document Kits (+1 h2, +3 h3).',
+        reason: 'Adds 3 Related Document Kits (+1 h2, +3 h3).',
     },
     '/en/guides/taxes-and-citizens/': {
-        h2Delta: 2,
+        h2Delta: 1,
         h3Delta: 4,
-        reason: 'Separates 2 IT-only held-back lessons (+1 h2) and adds 4 Related Document Kits (+1 h2, +4 h3).',
+        reason: 'Adds 4 Related Document Kits (+1 h2, +4 h3).',
     },
     '/en/guides/pensions-and-social-security/': {
         h2Delta: 1,
@@ -322,14 +343,14 @@ const INTENTIONAL_HEADING_DIFFS: Record<string, IntentionalHeadingDiff> = {
         reason: 'Adds Related Document Kits section (+1 h2, +4 h3).',
     },
     '/en/guides/tax-bills-and-collections/': {
-        h2Delta: 2,
+        h2Delta: 1,
         h3Delta: 1,
-        reason: 'Separates 1 IT-only held-back lesson (+1 h2) and adds 1 Related Document Kit (+1 h2, +1 h3).',
+        reason: 'Adds 1 Related Document Kit (+1 h2, +1 h3).',
     },
     '/en/guides/self-employment-and-vat/': {
-        h2Delta: 2,
+        h2Delta: 1,
         h3Delta: 1,
-        reason: 'Separates 1 IT-only held-back lesson (+1 h2) and adds 1 Related Document Kit (+1 h2, +1 h3).',
+        reason: 'Adds 1 Related Document Kit (+1 h2, +1 h3).',
     },
     '/en/guides/property-cadastre-imu-and-inheritance/': {
         h2Delta: 1,
@@ -382,9 +403,9 @@ const INTENTIONAL_HEADING_DIFFS: Record<string, IntentionalHeadingDiff> = {
         reason: 'English sitemap lists currently translated English guides, kits and hubs plus a single "More in Italian" link.',
     },
     '/en/tools/': {
-        h2Delta: -3,
+        h2Delta: -4,
         h3Delta: 5,
-        reason: 'Separates "Available in English" (1 calculator h3) and "Available only in Italian for now" (4 held-back tool h3 cards) rather than 5 flat h2 cards.',
+        reason: 'EN hub shows five available tools (one h3 per card) instead of the Italian directory h2 sections.',
     },
 }
 
@@ -839,6 +860,37 @@ function main() {
                 if (/\bfreephone\b/i.test(visibleText)) {
                     fail(`Inaccurate "freephone" claim found on EN page out/${rel}`)
                 }
+
+                // No untranslated Italian UI labels in /en/: tip badges, tip category
+                // breadcrumbs/filters and the tips catalogue chrome must be English.
+                // Cheap regex on the rendered HTML (no second DOM traversal) and no
+                // false positives from long Italian titles in the "Italian only" cards.
+                const italianUiLabels = new Set<string>([
+                    'Tutti i temi',
+                    'Cerca un tip',
+                    'Leggi tip',
+                    'Tipo di beneficio',
+                    'Nessun trucco trovato',
+                    'Tutti i Life Hacks',
+                    'Reset Filtri',
+                    'Argomento',
+                    ...Object.keys(TIP_BADGE_LABELS_EN).filter((label) => label !== 'Privacy'),
+                    ...Object.keys(TIP_CATEGORY_LABELS_EN).filter(
+                        (id) => id !== 'privacy' && id !== 'bonus',
+                    ),
+                ])
+                const flaggedItalianLabels: string[] = []
+                for (const label of italianUiLabels) {
+                    const escaped = label.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+                    if (new RegExp(`>\\s*${escaped}\\s*<`).test(html)) flaggedItalianLabels.push(label)
+                }
+                if (flaggedItalianLabels.length > 0) {
+                    fail(
+                        `Untranslated Italian UI labels in out/${rel}: ${Array.from(new Set(flaggedItalianLabels))
+                            .sort()
+                            .join(', ')}`,
+                    )
+                }
                 if (rel.startsWith('en/guides/') && !rel.endsWith('en/guides/index.html') && rel.split('/').length >= 4) {
                     const hasHowToOrCourse = jsonLdNodes.some((node) => {
                         const t = node.textContent ?? ''
@@ -850,7 +902,11 @@ function main() {
                     if (!visibleText.toLowerCase().includes('courtesy translation')) {
                         fail(`Missing courtesy translation notice in out/${rel}`)
                     }
-                    if (rel.startsWith('en/guides/healthcare-and-ssn/') && rel.split('/').length >= 5 && !visibleText.includes('199 284 284')) {
+                    if (
+                        rel.startsWith('en/guides/healthcare-and-ssn/') &&
+                        rel.split('/').length >= 5 &&
+                        !(visibleText.includes('112') && visibleText.includes('Telefono Amico'))
+                    ) {
                         fail(`Missing mandatory SSN Health disclaimer in out/${rel}`)
                     }
                     if (

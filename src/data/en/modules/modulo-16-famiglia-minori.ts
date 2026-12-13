@@ -16,15 +16,6 @@ export const EN_MODULO_16: EnglishModuleTranslation = {
         'Gaming and voice chat safeguards',
         'Reporting harmful content: 114, 1522 and Polizia Postale',
     ],
-    italianOnlyLessons: {
-        'parental-control-realistico': {
-            id: 'parental-control-realistico',
-            title: 'Realistic Parental Controls',
-            summary:
-                'Currently available only in Italian while the AGCOM parental control page referenced in the lesson (HTTP 404) is replaced with a working official link.',
-            reason: 'Source https://www.agcom.it/sistemi-di-parental-control returns HTTP 404.',
-        },
-    },
     lessons: {
         'cyberbullismo-24-ore': {
             id: 'cyberbullismo-24-ore',
@@ -276,6 +267,90 @@ export const EN_MODULO_16: EnglishModuleTranslation = {
                     title: 'PEGI — Game age ratings',
                     organization: 'PEGI S.A.',
                     usedFor: 'Checking content suitable for the child’s age',
+                },
+            ],
+        },
+        'parental-control-realistico': {
+            id: 'parental-control-realistico',
+            title: 'Realistic Parental Controls',
+            seoTitle: 'Realistic Parental Controls: Family Link and Screen Time',
+            seoDescription:
+                'How to use Google Family Link and Apple Screen Time to filter explicit content, set daily limits and protect a child without reading their private messages.',
+            audience: ['parents'],
+            mainEntity: 'AGCOM',
+            summary:
+                'How to use technical tools (Family Link, Apple Screen Time) without destroying the relationship of trust.',
+            synthesis:
+                'Technical controls are only an aid: real safety comes through education and dialogue.',
+            whenToDo: 'When you give a child their first smartphone or tablet.',
+            scenario:
+                'You want to protect your child from pornographic or violent content, but you do not want to look like a spy checking every message.',
+            steps: [
+                'Set up Google Family Link (Android) or Family Sharing (Apple)',
+                'Set explicit-content filters on Google and YouTube',
+                'Set a “pause” time for devices',
+                'Explain to your child why you are using these tools',
+            ],
+            doNow: ['Turn on the explicit-content filters', 'Agree a daily time limit'],
+            dontDo: [
+                'Do not read private messages in secret (it destroys trust)',
+                'Do not use parental controls as your only form of protection',
+                'Do not set overly strict limits without talking about them together',
+            ],
+            whatToPrepare: [
+                'The parent’s and the child’s smartphone',
+                'A Google account or Apple ID for both',
+                'A few minutes for set-up',
+            ],
+            commonErrors: [
+                'Forgetting to filter image search results too',
+                'Thinking the filter blocks 100% of content (nothing is perfect)',
+                'Not updating the filters as the child grows',
+            ],
+            askHelpWhen: [
+                'If the child manages to bypass the blocks systematically',
+                'If technology use becomes a daily source of violent conflict',
+            ],
+            whoCanHelp: [
+                'Media education specialists',
+                'Parenting support services',
+                'The manufacturers’ official websites (Apple/Google)',
+            ],
+            checklist: [
+                'Child account created correctly',
+                'Web filters activated',
+                'Screen-time limit set',
+                'App approval active',
+                'Digital educational agreement signed',
+            ],
+            sources: [
+                {
+                    title: 'Parental Control Handbook',
+                    organization: 'Autorità per le Garanzie nelle Comunicazioni (AGCOM)',
+                    usedFor: 'Technical and regulatory guidelines',
+                },
+                {
+                    title: 'A safer internet for minors',
+                    organization: 'ACN',
+                    usedFor: 'Cybersecurity in the family',
+                },
+            ],
+            faqs: [
+                {
+                    q: '“Realistic Parental Controls”: when is it needed?',
+                    a: 'When you give a child their first smartphone or tablet.',
+                },
+                {
+                    q: '“Realistic Parental Controls”: what is the commonest mistake to avoid?',
+                    a: 'Forgetting to filter image search results too.',
+                },
+                {
+                    q: '“Realistic Parental Controls”: who can I ask for help?',
+                    a: 'You can turn to: media education specialists; parenting support services; the manufacturers’ official websites (Apple/Google) — especially if the child manages to bypass the blocks systematically.',
+                },
+                {
+                    q: '“Realistic Parental Controls”: what should I have to hand?',
+                    a: 'The parent’s and the child’s smartphone; a Google account or Apple ID for both; a few minutes for set-up.',
                 },
             ],
         },

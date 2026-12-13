@@ -10,6 +10,7 @@ import { Search, Filter, ArrowRight, Zap, Info, RotateCcw } from 'lucide-react'
 import Link from 'next/link'
 import { cn } from '@/lib/utils'
 import { CategoryID, LifeHack } from '@/types'
+import { TIP_BADGES, translateTipBadge, translateTipCategory } from '@/data/en/tips/ui'
 import { PageHeader } from '@/components/ui/PageHeader'
 import { SearchBox } from '@/components/ui/SearchBox'
 import * as Icons from 'lucide-react'
@@ -31,22 +32,7 @@ const CATEGORIES: { id: CategoryID | 'all'; label: string; labelEn: string }[] =
     { id: 'famiglia', label: 'Famiglia', labelEn: 'Family' },
 ]
 
-const BADGES = [
-    'Risparmia tempo', 'Evita errore', 'Privacy', 'Soldi', 'Documenti', 'Sicurezza', 'Scuola', 'Casa', 'Lavoro', 'Urgente',
-]
-
-const BADGE_LABELS_EN: Record<string, string> = {
-    'Risparmia tempo': 'Saves time',
-    'Evita errore': 'Avoids errors',
-    Privacy: 'Privacy',
-    Soldi: 'Money',
-    Documenti: 'Documents',
-    Sicurezza: 'Security',
-    Scuola: 'School',
-    Casa: 'Home',
-    Lavoro: 'Work',
-    Urgente: 'Urgent',
-}
+const BADGES = TIP_BADGES
 
 const COPY = {
     it: {
@@ -127,7 +113,7 @@ export function TipsCatalogClient({ locale = 'it', tips, italianOnlyTips = [] }:
         setSelectedBadge('all')
     }
 
-    const badgeLabel = (badge: string) => (locale === 'en' ? BADGE_LABELS_EN[badge] ?? badge : badge)
+    const badgeLabel = (badge: string) => translateTipBadge(badge, locale)
 
     return (
         <Container size="lg" className="py-12 space-y-12 min-h-screen">
@@ -164,7 +150,7 @@ export function TipsCatalogClient({ locale = 'it', tips, italianOnlyTips = [] }:
                             className="w-full bg-background border-2 border-border rounded-2xl h-14 px-5 text-sm font-bold text-foreground focus:outline-none focus:border-primary shadow-sm appearance-none cursor-pointer"
                         >
                             {CATEGORIES.map((cat) => (
-                                <option key={cat.id} value={cat.id}>{locale === 'en' ? cat.labelEn : cat.label}</option>
+                                <option key={cat.id} value={cat.id}>{locale === 'en' ? translateTipCategory(cat.id, 'en') : cat.label}</option>
                             ))}
                         </select>
                     </div>
@@ -250,7 +236,7 @@ export function TipsCatalogClient({ locale = 'it', tips, italianOnlyTips = [] }:
                                     </div>
                                     <div className="pt-8 flex items-center justify-between mt-auto relative z-10 border-t border-border/40">
                                         <div className="text-[10px] font-black text-secondary/40 uppercase tracking-[0.2em]">
-                                            {hack.category.replace('-', ' ')}
+                                            {translateTipCategory(hack.category, locale)}
                                         </div>
                                         <div className="flex items-center gap-1 text-[10px] font-black uppercase tracking-widest text-primary">
                                             {copy.read} <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />

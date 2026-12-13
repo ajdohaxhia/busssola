@@ -16,29 +16,6 @@ export const EN_MODULO_15: EnglishModuleTranslation = {
         'Stolen phone, SIM swap and spyware response',
         'Doxxing, data breach checks and secure document sharing',
     ],
-    italianOnlyLessons: {
-        'backup-3-2-1': {
-            id: 'backup-3-2-1',
-            title: 'The 3-2-1 Backup Rule Explained',
-            summary:
-                'Currently available only in Italian while the CERT-AGID backup page referenced in the lesson is replaced with a working official link.',
-            reason: 'Source https://www.cert.agid.gov.it/news/perche-e-importante-fare-il-backup/ no longer resolves to a live page.',
-        },
-        'pulizia-sessioni-digitale': {
-            id: 'pulizia-sessioni-digitale',
-            title: 'Google, Apple and Meta Session Clean-Up',
-            summary:
-                'Currently available only in Italian while the Garante Privacy page referenced in the lesson is replaced with a working official link.',
-            reason: 'Source https://www.garanteprivacy.it/home/doveri/sicurezza returns HTTP 404.',
-        },
-        'verifica-mail-falsa': {
-            id: 'verifica-mail-falsa',
-            title: 'Spotting a Fake Email',
-            summary:
-                'Currently available only in Italian while the Polizia di Stato phishing page referenced in the lesson is replaced with a working official link.',
-            reason: 'Source https://www.poliziadistato.it/articolo/phishing--come-difendersi returns HTTP 404.',
-        },
-    },
     lessons: {
         'password-manager': {
             id: 'password-manager',
@@ -617,6 +594,88 @@ export const EN_MODULO_15: EnglishModuleTranslation = {
                 },
             ],
         },
+        'backup-3-2-1': {
+            id: 'backup-3-2-1',
+            title: 'The 3-2-1 Backup Rule Explained',
+            seoTitle: 'The 3-2-1 Backup Rule: Never Lose Important Files',
+            seoDescription:
+                'The golden backup strategy: 3 copies of your data on 2 different media, with 1 copy off-site. How to set up an external drive and cloud backup and test it.',
+            audience: ['adults', 'prevention'],
+            mainEntity: 'ACN / AgID',
+            summary:
+                'The golden strategy for never losing your important files, photos and documents.',
+            synthesis: '3 copies of your data, on 2 different media, 1 of which is off-site (cloud).',
+            whenToDo:
+                'Straight away, to prevent losses caused by failures, theft or viruses (ransomware).',
+            scenario:
+                'Your computer breaks or your smartphone is stolen. Without a backup, you lose years of memories and work documents.',
+            steps: [
+                'Identify the files you absolutely do not want to lose',
+                'Copy the files to an external hard drive or USB stick',
+                'Upload a copy to a secure cloud service (Google Drive, iCloud, OneDrive)',
+                'Schedule automatic synchronisation',
+            ],
+            doNow: [
+                'Copy the most important files to an external drive',
+                'Start a cloud backup',
+            ],
+            dontDo: [
+                'Do not keep the backup drive permanently connected to the computer (risk of lightning or viruses)',
+                'Do not rely on a single medium (even clouds can have problems)',
+                'Do not forget to test the backup (try reopening the copied files)',
+            ],
+            whatToPrepare: [
+                'External hard drive or NAS',
+                'Cloud account with enough space',
+                'Stable internet connection',
+            ],
+            commonErrors: [
+                'Thinking that “synchronisation” is a backup (if you delete a file on the PC, it also disappears from the cloud)',
+                'Using cheap and unreliable media',
+                'Forgetting to encrypt backups that contain sensitive data',
+            ],
+            askHelpWhen: [
+                'If the amount of data is enormous and you do not know how to manage it',
+                'If you need to recover data from a drive that is already broken',
+            ],
+            whoCanHelp: [
+                'IT experts',
+                'Technical support services',
+                'Official cloud service guides',
+            ],
+            checklist: [
+                'Priority files identified',
+                'Copy to external drive completed',
+                'Cloud copy completed',
+                'File integrity checked',
+                'Automatic schedule set',
+            ],
+            sources: [
+                {
+                    title: 'The importance of backups',
+                    organization: 'AgID — CERT-AGID',
+                    usedFor: 'Data protection guidelines',
+                },
+            ],
+            faqs: [
+                {
+                    q: '“The 3-2-1 Backup Rule Explained”: when is it needed?',
+                    a: 'Straight away, to prevent losses caused by failures, theft or viruses (ransomware).',
+                },
+                {
+                    q: '“The 3-2-1 Backup Rule Explained”: what is the commonest mistake to avoid?',
+                    a: 'Thinking that “synchronisation” is a backup (if you delete a file on the PC, it also disappears from the cloud).',
+                },
+                {
+                    q: '“The 3-2-1 Backup Rule Explained”: who can I ask for help?',
+                    a: 'You can turn to: IT experts; technical support services; official cloud service guides — especially if the amount of data is enormous and you do not know how to manage it.',
+                },
+                {
+                    q: '“The 3-2-1 Backup Rule Explained”: what should I have ready?',
+                    a: 'An external hard drive or NAS; a cloud account with enough space; a stable internet connection.',
+                },
+            ],
+        },
         'privacy-smartphone-impostazioni': {
             id: 'privacy-smartphone-impostazioni',
             title: 'Smartphone Privacy: Essential Settings',
@@ -781,6 +840,86 @@ export const EN_MODULO_15: EnglishModuleTranslation = {
                 },
             ],
         },
+        'pulizia-sessioni-digitale': {
+            id: 'pulizia-sessioni-digitale',
+            title: 'Google, Apple and Meta Session Clean-Up',
+            seoTitle: 'Google, Apple and Meta Sessions: Check and Remove Devices',
+            seoDescription:
+                'How to review active devices, sign out old phones and remove unknown sessions from Google, Facebook or Instagram, and what to do if you spot an intrusion.',
+            audience: ['adults', 'prevention'],
+            mainEntity: 'Garante Privacy',
+            summary:
+                'How to check and close access to your accounts from old phones or unknown devices.',
+            synthesis:
+                'Monitoring “active devices” in security settings to prevent unauthorised access.',
+            whenToDo: 'Every 3-6 months, or if you suspect someone has your password.',
+            scenario:
+                'You sold your old phone or signed in from a hotel computer and are not sure you logged out.',
+            steps: [
+                'Open the security settings of the account (Google, Facebook, Instagram, etc.)',
+                'Look for “Your devices” or “Where you’re signed in”',
+                'Identify the devices you currently use',
+                'Click “Sign out” or “Remove” for all the others',
+            ],
+            doNow: [
+                'Check the devices connected to your account',
+                'Remove unknown active sessions',
+            ],
+            dontDo: [
+                'Do not ignore devices with generic names or approximate geographic locations (they are often real, but must be checked)',
+                'Do not forget to change your password if you find a suspicious device',
+                'Do not click “Sign out of all sessions” if you do not remember your current password (you risk being locked out everywhere)',
+            ],
+            whatToPrepare: [
+                'Your current smartphone to confirm your identity (2FA)',
+                'A list of the devices you actually own',
+            ],
+            commonErrors: [
+                'Confusing a browser sign-in (Chrome/Safari) with a new device',
+                'Underestimating sessions opened years ago',
+                'Not noticing sign-ins from different cities (they may be due to the mobile network or a VPN)',
+            ],
+            askHelpWhen: [
+                'If a device you removed keeps reappearing',
+                'If you find an active sign-in on a date when you were not online',
+            ],
+            whoCanHelp: [
+                'Help centre of the specific account',
+                'Polizia Postale (if you find a real intrusion)',
+            ],
+            checklist: [
+                'Accessed the security settings',
+                'Device list checked',
+                'Old sessions closed',
+                'Unknown devices removed',
+                'Password updated (if necessary)',
+            ],
+            sources: [
+                {
+                    title: 'Security management',
+                    organization: 'Garante per la protezione dei dati personali',
+                    usedFor: 'Access control principles',
+                },
+            ],
+            faqs: [
+                {
+                    q: '“Google, Apple and Meta Session Clean-Up”: when is it needed?',
+                    a: 'Every 3-6 months, or if you suspect someone has your password.',
+                },
+                {
+                    q: '“Google, Apple and Meta Session Clean-Up”: what is the commonest mistake to avoid?',
+                    a: 'Confusing a browser sign-in (Chrome/Safari) with a new device.',
+                },
+                {
+                    q: '“Google, Apple and Meta Session Clean-Up”: who can I ask for help?',
+                    a: 'You can turn to: the help centre of the specific account; Polizia Postale (if you find a real intrusion) — especially if a device you removed keeps reappearing.',
+                },
+                {
+                    q: '“Google, Apple and Meta Session Clean-Up”: what should I have ready?',
+                    a: 'Your current smartphone to confirm your identity (2FA); a list of the devices you actually own.',
+                },
+            ],
+        },
         'controllo-app-collegate': {
             id: 'controllo-app-collegate',
             title: 'Reviewing Connected Apps',
@@ -848,6 +987,86 @@ export const EN_MODULO_15: EnglishModuleTranslation = {
                     title: 'Third-party apps and sites with access to your account',
                     organization: 'Google Safety Center',
                     usedFor: 'Revocation procedure',
+                },
+            ],
+        },
+        'verifica-mail-falsa': {
+            id: 'verifica-mail-falsa',
+            title: 'Spotting a Fake Email',
+            seoTitle: 'How to Spot a Fake Email: Phishing Checks Before Clicking',
+            seoDescription:
+                'Quick techniques to unmask phishing: inspect the real sender address, hover over links, check grammar and greetings, and never open suspicious attachments.',
+            audience: ['adults', 'prevention'],
+            mainEntity: 'Polizia Postale',
+            summary:
+                'Quick techniques to unmask phishing attempts before you click on any link.',
+            synthesis: 'Analysing the real sender, language errors and hidden links.',
+            whenToDo:
+                'Every time you receive an unexpected email asking you to act urgently.',
+            scenario:
+                'You receive an email from “Poste Italiane” (or so it seems) saying: “Your account is suspended, click here to reactivate it”.',
+            steps: [
+                'Check the sender’s email address (click on the name to see the full address)',
+                'Hover the mouse over the button or link without clicking: look at the real address at the bottom left of the browser',
+                'Check whether there are grammatical errors or threatening tones',
+                'Check whether the email addresses you by name or uses a generic “Dear customer”',
+            ],
+            doNow: [
+                'Analyse the sender’s email address',
+                'Hover over the links without clicking',
+            ],
+            dontDo: [
+                'Do not click any button or link if you have doubts',
+                'Do not download attachments (especially .zip, .html, .exe, .pdf)',
+                'Do not reply to the email to “ask for explanations”',
+            ],
+            whatToPrepare: [
+                'Digital magnifying glass (your critical eye)',
+                'Knowledge of the official website of the alleged sender',
+            ],
+            commonErrors: [
+                'Trusting the logo (it is very easy to copy)',
+                'Thinking that an email is safe just because it arrives in your inbox',
+                'Believing that phishing emails are always badly written (they now use AI to write well)',
+            ],
+            askHelpWhen: [
+                'If you have already clicked and entered data (change your password immediately!)',
+                'If you receive dozens of similar emails every day',
+            ],
+            whoCanHelp: [
+                'Polizia Postale',
+                'Customer service of the company named in the email',
+            ],
+            checklist: [
+                'Sender verified (correct domain)',
+                'Link analysed (hover)',
+                'Content assessed critically',
+                'Attachments NOT opened',
+                'Email reported as phishing/spam',
+            ],
+            sources: [
+                {
+                    title: 'Phishing — How to defend yourself',
+                    organization: 'Polizia di Stato',
+                    usedFor: 'Defence techniques',
+                },
+            ],
+            faqs: [
+                {
+                    q: '“Spotting a Fake Email”: when is it needed?',
+                    a: 'Every time you receive an unexpected email asking you to act urgently.',
+                },
+                {
+                    q: '“Spotting a Fake Email”: what is the commonest mistake to avoid?',
+                    a: 'Trusting the logo (it is very easy to copy).',
+                },
+                {
+                    q: '“Spotting a Fake Email”: who can I ask for help?',
+                    a: 'You can turn to: Polizia Postale; the customer service of the company named in the email — especially if you have already clicked and entered data (change your password immediately!).',
+                },
+                {
+                    q: '“Spotting a Fake Email”: what should I have ready?',
+                    a: 'A digital magnifying glass (your critical eye); knowledge of the official website of the alleged sender.',
                 },
             ],
         },

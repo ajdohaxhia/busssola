@@ -295,14 +295,14 @@ export const EN_TIPS_MONEY: Record<string, EnglishTipTranslation> = {
     },
     'secondo-acconto-f24-imposte-dilazione': {
         slug: 'second-tax-instalment-f24',
-        title: 'Pay or split the second tax instalment by 30 November',
-        summary: 'How to work out the second IRPEF, flat-rate tax or substitute tax instalment and use the payment plan for self-employed people below €170,000.',
-        benefit: 'Plan your November payments and avoid 30% penalties for a missing or late F24',
-        whyUseful: 'The second tax instalment is due on 30 November for most taxpayers; self-employed people can split it into 5 monthly instalments.',
+        title: 'Pay the second tax instalment by 30 November (and regularise a late payment)',
+        summary: 'How to work out the second IRPEF, flat-rate tax or substitute tax instalment and regularise a late payment with voluntary correction.',
+        benefit: 'Plan your November payment and avoid 25% penalties for a missing or late F24',
+        whyUseful: 'The second tax instalment is due on 30 November for most taxpayers. It must be paid in one go: the January deferral and the 5 instalments applied only in 2023 and 2024.',
         steps: [
             'Check your 730/2026 or Personal Income Tax Return to find the exact second or single instalment due',
             'Choose the historical method (standard percentage on last year’s tax) or the forecast method (if you expect lower income for 2026)',
-            'If you are a self-employed individual with 2025 revenue up to 170,000 euro, you can pay in 5 equal monthly instalments (January to May 2027)',
+            'Pay the full amount in one go: the 16 January deferral and the 5 instalments are not available for 2026',
             'Prepare Form F24 in the Erario section with the correct tax codes (for example 4034 for IRPEF, 1791 for flat-rate, 1841 for the substitute tax on rents, reference year 2026)',
             'Send the electronic F24 through the Revenue Agency online services (F24 Web) or your bank’s home banking by 30 November 2026',
             'Keep the electronic receipt issued by the bank or by Entratel/Fisconline as proof of payment',
@@ -312,7 +312,9 @@ export const EN_TIPS_MONEY: Record<string, EnglishTipTranslation> = {
             'Using the paper form at the bank if you have a VAT number (electronic F24 is mandatory for professionals)',
             'Underestimating income with the forecast method (penalties apply for an insufficient advance)',
         ],
-        limitations: ['The 5-instalment plan is reserved for individuals running a business or profession with income up to 170,000 euro'],
+        limitations: [
+            'If you missed 30 November, voluntary correction costs: 0.0833% per day up to 14 December 2026, 1.25% up to 30 December, 1.39% up to 28 February 2027, plus statutory interest at 1.6% a year',
+        ],
     },
     'rottamazione-quater-recupero-bollettini-tolleranza': {
         slug: 'rottamazione-recover-receipts',
@@ -334,5 +336,30 @@ export const EN_TIPS_MONEY: Record<string, EnglishTipTranslation> = {
             'Paying after the 5-day grace period: you lose the settlement irrevocably and partial payments count only as a down payment on the total debt',
         ],
         limitations: ['The statutory grace period is strict and the office cannot extend it for one taxpayer'],
+    },
+    'richiesta-bonus-natale-autocertificazione': {
+        slug: 'christmas-bonus-self-certification',
+        title: '€100 Christmas Bonus: the measure is over, it applied only in 2024',
+        summary: 'Measure closed: the €100 Christmas Bonus was paid only in 2024 and was not proposed again for 2025 or 2026. The tip remains as an archive of the D.L. 167/2024 procedure.',
+        benefit: 'Understand why the bonus no longer applies and how to check a 2024 Modello 730 that included it',
+        whyUseful: 'It saves you time: many sites still present it as available, but the employer can no longer pay it or recover it in the 730.',
+        steps: [
+            'Check that you have an estimated yearly income within €28,000, at least one dependent child and sufficient gross IRPEF capacity',
+            'Get the tax code of the child (or children) financially dependent and of your spouse or cohabiting partner',
+            'If you work in the private sector: fill in the written declaration stating that you are entitled to the allowance and give it to your employer before the December payroll is closed',
+            'If you are a public employee: sign in to the NoiPA reserved area > Servizi Stipendiali > Richiesta indennità D.L. 113/2024 and confirm your details',
+            'If you do not make it before December, keep the documents: you can claim the €100 in the Modello 730 as a tax credit',
+        ],
+        whatYouNeed: ['Your tax code and those of your dependent children', 'Tax code of your spouse or cohabiting partner', 'Estimate of your total yearly income'],
+        commonErrors: [
+            'Claiming the bonus twice if both parents work (it is due to only one parent per household)',
+            'Forgetting to file the written application before the thirteenth-month pay is processed',
+            'Claiming it when gross tax is wiped out by deductions (no IRPEF capacity)',
+        ],
+        limitations: [
+            'Measure closed: it applied only to the 2024 tax year and was not proposed again for 2025 or 2026',
+            'It is not due to VAT-registered self-employed workers or pensioners (it is reserved for employees)',
+            'The €100 amount is pro-rated on the days of employment in the year',
+        ],
     },
 }

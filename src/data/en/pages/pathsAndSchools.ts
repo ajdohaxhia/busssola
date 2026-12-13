@@ -1248,7 +1248,7 @@ export const EN_PARENTS_GUIDE = {
         },
     ],
     footerText:
-        'Informative and educational content, updated on 6 December 2026 (courtesy translation; the official Italian sources prevail). It does not replace advice from paediatricians, psychologists or law enforcement. In the event of acute psychological distress or emergencies, contact 112, Telefono Amico (02 2327 2327) or the national helpline 199 284 284.',
+        'Informative and educational content, updated on 6 December 2026 (courtesy translation; the official Italian sources prevail). It does not replace advice from paediatricians, psychologists or law enforcement. In the event of acute psychological distress or emergencies, contact 112 or Telefono Amico (02 2327 2327).',
 }
 
 export const EN_IT_ONLY_LESSON_SUMMARIES: Record<string, { title: string; summary: string }> = {

@@ -17,50 +17,6 @@ export const EN_MODULO_10: EnglishModuleTranslation = {
         'Checking employment contracts, CCNL terms & undeclared work protections',
     ],
     relatedTemplateSlugs: ['naspi-com', 'dimissioni-telematiche'],
-    italianOnlyLessons: {
-        'naspi-domanda': {
-            id: 'naspi-domanda',
-            title: 'How to apply for NASpI unemployment benefit',
-            summary:
-                'Currently available only in Italian while the 2025 Budget Law restriction (Law 207/2024 / INPS Circular No. 98/2025 requiring 13 weeks of contributions after voluntary resignation from a permanent job in the prior 12 months) and SIISL activation flow are updated.',
-            reason: 'Pending update for Law 207/2024 post-resignation 13-week contribution rule and SIISL onboarding flow.',
-        },
-        'cpi-iscrizione-guida': {
-            id: 'cpi-iscrizione-guida',
-            title: 'How to register at the Centro per l’Impiego (Job Centre)',
-            summary:
-                'Currently available only in Italian because the primary job-centre directory button points to the closed anpal.gov.it portal (HTTP 502) following ANPAL’s abolition.',
-            reason: 'Primary official action button points to abolished ANPAL portal (HTTP 502).',
-        },
-        'did-procedura-online': {
-            id: 'did-procedura-online',
-            title: 'How to file DID (Declaration of Immediate Availability)',
-            summary:
-                'Currently available only in Italian while instructions referencing the shut-down MyANPAL portal (HTTP 502) are replaced with Italy’s SIISL platform and regional job portals.',
-            reason: 'Primary MyANPAL portal URLs return HTTP 502 Bad Gateway after ANPAL’s abolition.',
-        },
-        'tfr-orientamento': {
-            id: 'tfr-orientamento',
-            title: 'Severance pay (TFR): basics and early withdrawals',
-            summary:
-                'Currently available only in Italian while the TFR pension-fund election rule updated by the 2026 Budget Law (Law 199/2025: reduced from 6 months to 60 days for new private-sector hires from 1 July 2026) is integrated.',
-            reason: 'Pending update for the 60-day automatic TFR enrolment deadline in force from 1 July 2026.',
-        },
-        'malattia-certificato-telematico': {
-            id: 'malattia-certificato-telematico',
-            title: 'Sick leave and electronic INPS medical certificate',
-            summary:
-                'Currently available only in Italian while the broken INPS sick-certificate consultation link (HTTP 404) is updated.',
-            reason: 'Primary INPS service action link returns HTTP 404.',
-        },
-        'dis-coll-domanda': {
-            id: 'dis-coll-domanda',
-            title: 'How to apply for DIS-COLL (collaborator unemployment benefit)',
-            summary:
-                'Currently available only in Italian while the archived INPS DIS-COLL service sheet URL (HTTP 404) cited as the sole source for requirements and deadlines is replaced.',
-            reason: 'Primary INPS DIS-COLL reference sheet returns HTTP 404.',
-        },
-    },
     lessons: {
         'naspi-stato-controllo': {
             id: 'naspi-stato-controllo',
@@ -634,6 +590,406 @@ export const EN_MODULO_10: EnglishModuleTranslation = {
                     title: 'INPS — Message No. 3649 of 10 November 2026 (in Italian)',
                     organization: 'INPS',
                     usedFor: 'Tax rules on non-pension benefits and opt-out procedure',
+                },
+            ],
+        },
+        'naspi-domanda': {
+            id: 'naspi-domanda',
+            title: 'How to apply for NASpI unemployment benefit',
+            seoTitle: 'How to apply for NASpI: INPS unemployment benefit in Italy',
+            seoDescription:
+                'Step-by-step guide to claiming NASpI from INPS after losing your job: 13 weeks of contributions, the 68-day deadline, IBAN details and the DID declaration.',
+            audience: ['workers'],
+            mainEntity: 'INPS',
+            summary: 'A step-by-step guide to claiming unemployment benefit from INPS after losing your job.',
+            prerequisites: [
+                'Involuntary loss of employment (dismissal or contract expiry)',
+                'At least 13 weeks of contributions in the last 4 years',
+                'SPID, CIE or CNS credentials',
+            ],
+            whatToPrepare: [
+                'Codice Fiscale (Italian tax code)',
+                'IBAN for the payment (in your name or jointly held)',
+                'Your last employment contract or dismissal letter',
+                'Payslips from the last few months (just in case)',
+            ],
+            estimatedCosts: 'Free',
+            timeToComplete: '20-30 minutes',
+            steps: [
+                'Log in to the INPS website with SPID, CIE or CNS',
+                'Search for the “NASpI: indennità mensile di disoccupazione” service',
+                'Select “Nuova domanda” (New application) and check your personal details',
+                'Fill in the fields about your last employment relationship',
+                'Enter the IBAN to receive the payment',
+                'Declare whether you receive other benefits or income',
+                'Submit the application and download the protocol receipt. From 2026, if you request the advance for starting a business, payment is made in two instalments (70% and 30%) under the 2026 Budget Law.',
+            ],
+            officialLinksV2: [
+                {
+                    useWhen: 'To start filling in the online application straight away',
+                    beforeOpening: ['Make sure you have your SPID to hand', 'Keep your IBAN ready'],
+                },
+                {
+                    useWhen: 'To read all the legal details and the full requirements',
+                    beforeOpening: ['Useful if you are unsure about the contribution requirements'],
+                },
+            ],
+            commonErrors: [
+                'Sending the application before your last day of work (it must be done AFTER)',
+                'Getting the IBAN wrong (the payment will fail)',
+                'Forgetting to enter expected income if you have an open Partita IVA (VAT number)',
+            ],
+            dontDo: [
+                'Do not wait more than 68 days from the end of your job: you would lose the right',
+                'Do not close the bank account you entered before you have received the payments',
+            ],
+            ifYouHaveProblems: [
+                'Contact the INPS Contact Centre on 803 164',
+                'Go to a Patronato for free help filling in the form',
+            ],
+            checklist: [
+                'I checked that I have at least 13 weeks of contributions; if I resigned in the 12 months before the dismissal, I have 13 weeks paid after the resignation',
+                'I entered the IBAN correctly',
+                'I downloaded the receipt with the protocol number',
+                'I know I will have to file the DID within 15 days',
+            ],
+            faqs: [
+                {
+                    q: 'When must the NASpI application be filed?',
+                    a: 'You have 68 days from the date the employment relationship ended. If you file within 8 days, unemployment benefit starts immediately; otherwise it starts the day after the application.',
+                },
+                {
+                    q: 'What happens if I find a new job?',
+                    a: 'If the job is short (under 6 months) NASpI is suspended. If you exceed certain income or duration limits, it lapses. It must always be reported to INPS through NASpI-COM.',
+                },
+                {
+                    q: 'Does NASpI apply to public-sector employees?',
+                    a: 'No, NASpI is for private-sector employees on subordinate contracts. Permanent public-sector employees are not entitled to it.',
+                },
+                {
+                    q: 'I resigned and was then dismissed: am I entitled to NASpI?',
+                    a: 'It depends. If you resigned from a permanent contract in the 12 months before the dismissal, you need at least 13 weeks of contributions accrued after that resignation. The rule does not apply, for example, to resignation for just cause or during the protected maternity and paternity period (L. 207/2024, INPS Circular No. 98/2025).',
+                },
+            ],
+            sources: [
+                {
+                    title: 'NASpI — monthly unemployment benefit',
+                    organization: 'INPS',
+                    usedFor: 'Requirements, 13 weeks, 68 days, DID',
+                },
+                {
+                    title: 'NASpI — institutional fact sheet',
+                    organization: 'Ministry of Labour',
+                    usedFor: 'Requirements and amount of the benefit',
+                },
+            ],
+        },
+        'cpi-iscrizione-guida': {
+            id: 'cpi-iscrizione-guida',
+            title: 'How to register at the Centro per l’Impiego (Job Centre)',
+            seoTitle: 'How to register with Italy’s Centro per l’Impiego (Job Centre)',
+            seoDescription:
+                'How to register with Italy’s public employment services to access job offers and training: competent job centre, regional portal, SPID or CIE login and the DID.',
+            audience: ['workers'],
+            mainEntity: 'Ministry of Labour',
+            summary:
+                'How to register with the public employment services to access job offers and training courses.',
+            prerequisites: [
+                'Be unemployed or looking for your first job',
+                'Live or be domiciled in the area covered by the job centre',
+            ],
+            whatToPrepare: [
+                'Valid identity document',
+                'Codice Fiscale (Italian tax code)',
+                'Up-to-date CV',
+                'Educational qualifications (diplomas, degrees, certificates)',
+            ],
+            estimatedCosts: 'Free',
+            timeToComplete: '20 minutes (online) + interview',
+            steps: [
+                'Find the Centro per l’Impiego (CPI — job centre) competent for your domicile',
+                'Register on your region’s employment portal',
+                'Sign in with SPID or CIE',
+                'Complete your professional profile and upload your CV',
+                'File the DID (Dichiarazione Immediata Disponibilità — declaration of immediate availability)',
+                'Book your first appointment to sign the Personalised Service Pact',
+            ],
+            officialLinksV2: [
+                {
+                    useWhen: 'To find the address and contact details of the nearest centre',
+                    beforeOpening: ['Check the opening hours'],
+                },
+            ],
+            commonErrors: [
+                'Thinking that registration is automatic with NASpI (it must be completed with the interview)',
+                'Not updating your phone contact details (you will not be called about job offers)',
+            ],
+            dontDo: [
+                'Do not miss scheduled appointments: you risk losing your unemployed status and NASpI',
+                'Do not provide false information about your work experience',
+            ],
+            ifYouHaveProblems: [
+                'If the regional portal is not working, call your job centre’s switchboard',
+                'If you have a disability, ask to speak to the “Collocamento Mirato” (targeted placement) office (Law 68/99)',
+            ],
+            checklist: [
+                'I found my job centre',
+                'I uploaded a CV in PDF format',
+                'I filed the DID online',
+                'I have an appointment for the Personalised Service Pact',
+            ],
+            sources: [
+                {
+                    title: 'Public employment services',
+                    organization: 'Ministry of Labour',
+                    usedFor: 'Description of services',
+                },
+            ],
+            faqs: [
+                {
+                    q: '“How to register at the Centro per l’Impiego (Job Centre)”: how long does it take?',
+                    a: 'Indicative time: 20 minutes (online) + interview.',
+                },
+                {
+                    q: '“How to register at the Centro per l’Impiego (Job Centre)”: how much does it cost?',
+                    a: 'Free.',
+                },
+                {
+                    q: '“How to register at the Centro per l’Impiego (Job Centre)”: what is the most common mistake to avoid?',
+                    a: 'Thinking that registration is automatic with NASpI (it must be completed with the interview).',
+                },
+                {
+                    q: '“How to register at the Centro per l’Impiego (Job Centre)”: what should I have ready?',
+                    a: 'Valid identity document; Codice Fiscale; up-to-date CV; educational qualifications (diplomas, degrees, certificates).',
+                },
+            ],
+        },
+        'did-procedura-online': {
+            id: 'did-procedura-online',
+            title: 'How to file the DID (Declaration of Immediate Availability)',
+            seoTitle: 'Filing the DID online in Italy: declaration of immediate availability',
+            seoDescription:
+                'How to declare officially that you are available for work in Italy: the SIISL or regional portal, SPID or CIE access, the receipt and the job-centre appointment.',
+            audience: ['workers'],
+            mainEntity: 'Ministry of Labour',
+            summary:
+                'The procedure to declare officially that you are available for work and obtain unemployed status.',
+            prerequisites: [
+                'Be without employment',
+                'SPID or CIE credentials',
+            ],
+            whatToPrepare: [
+                'Details of your last employment relationship',
+                'Educational qualification',
+                'Login credentials',
+            ],
+            estimatedCosts: 'Free',
+            timeToComplete: '10 minutes',
+            steps: [
+                'Log in to the SIISL portal (siisl.lavoro.gov.it) or your regional employment portal',
+                'Select the “Dichiarazione di Immediata Disponibilità” service',
+                'Enter the information about your last work experience',
+                'Confirm your availability to take part in active labour-market measures',
+                'Submit the declaration and save the receipt',
+                'Remember that if you apply for NASpI, that application already counts as filing the DID',
+            ],
+            officialLinksV2: [
+                {
+                    useWhen: 'To file the DID at national level',
+                    beforeOpening: ['Use SPID to sign in'],
+                },
+            ],
+            commonErrors: [
+                'Forgetting to confirm the DID with the job centre within the deadline',
+                'Not knowing that a NASpI application filed with INPS “counts” as the DID',
+            ],
+            dontDo: [
+                'Do not file the DID if you are working on a full-time contract',
+                'Do not ignore a summons from the Centro per l’Impiego after filing the DID',
+            ],
+            ifYouHaveProblems: [
+                'If you are a foreign national and have doubts about your residence permit, contact an immigration office or a Patronato',
+                'If you hit technical errors on SIISL, contact the portal’s technical support',
+            ],
+            checklist: [
+                'I filed the DID online or through the NASpI application',
+                'I kept the receipt document',
+                'I checked the date for the job-centre appointment',
+            ],
+            sources: [
+                {
+                    title: 'Guide to the SIISL portal',
+                    organization: 'Ministry of Labour',
+                    usedFor: 'Operational instructions',
+                },
+            ],
+            faqs: [
+                {
+                    q: '“How to file the DID (Declaration of Immediate Availability)”: how long does it take?',
+                    a: 'Indicative time: 10 minutes.',
+                },
+                {
+                    q: '“How to file the DID (Declaration of Immediate Availability)”: how much does it cost?',
+                    a: 'Free.',
+                },
+                {
+                    q: '“How to file the DID (Declaration of Immediate Availability)”: what is the most common mistake to avoid?',
+                    a: 'Forgetting to confirm the DID with the job centre within the deadline.',
+                },
+                {
+                    q: '“How to file the DID (Declaration of Immediate Availability)”: what should I have ready?',
+                    a: 'Details of your last employment relationship; educational qualification; login credentials; no current employment.',
+                },
+            ],
+        },
+        'tfr-orientamento': {
+            id: 'tfr-orientamento',
+            title: 'TFR (severance pay): basic orientation',
+            seoTitle: 'TFR in Italy: how severance pay accrues and when to request an advance',
+            seoDescription:
+                'What Italy’s TFR severance pay is, how it is set aside, the 60-day choice for contracts from 1 July 2026 and the 70% advance after 8 years with the same employer.',
+            audience: ['workers'],
+            mainEntity: 'INPS',
+            summary:
+                'What the “liquidazione” is, how it is set aside and when you can request an advance.',
+            steps: [
+                'If the contract is signed on or after 1 July 2026, choose within 60 days of hiring whether to leave the TFR in the company or pay it into a pension fund: without a choice, automatic enrolment applies',
+                'Check the amount set aside each year on your December payslip or in your Certificazione Unica',
+                'If needed (documented medical expenses, buying a first home) and after at least 8 years with the same employer, you can request an advance of up to 70% of the accrued amount',
+                'Receive the whole remaining amount when the employment relationship ends, according to the timescales in your CCNL',
+            ],
+            commonErrors: [
+                'Letting the 60 days from hiring lapse (contracts from 1 July 2026) without communicating your choice: the TFR goes to the fund set by the contract',
+                'Requesting a TFR advance without 8 years of seniority or without one of the grounds provided by art. 2120 c.c.',
+            ],
+            checklist: [
+                'TFR2 form choice saved',
+                'Accrued share checked on the payslip',
+                'Choose whether to leave the TFR in the company or pay it into a pension fund: for contracts from 1 July 2026 you have 60 days from hiring',
+                'Check the amount set aside each year on the December payslip or in the Certificazione Unica',
+                'If needed (documented medical expenses, buying a first home) and after at least 8 years with the same employer, you can request an advance of up to 70% of the accrued amount',
+            ],
+            faqs: [
+                {
+                    q: 'Is TFR due even in the case of resignation or dismissal?',
+                    a: 'Yes, severance pay accrues for every month of subordinate work and is paid out whatever the reason for the end of the relationship.',
+                },
+                {
+                    q: 'How many times can I request an advance on my TFR?',
+                    a: 'An advance under art. 2120 c.c. can be obtained only once during the same employment relationship, unless the CCNL provides better conditions.',
+                },
+            ],
+            sources: [
+                {
+                    title: 'Severance pay (Trattamento di fine rapporto)',
+                    organization: 'INPS',
+                    usedFor: 'TFR rules',
+                },
+            ],
+        },
+        'malattia-certificato-telematico': {
+            id: 'malattia-certificato-telematico',
+            title: 'Sick leave and electronic medical certificate',
+            seoTitle: 'Sick leave in Italy: electronic INPS certificate and employer notice',
+            seoDescription:
+                'What to do when you fall ill in Italy: medical certificate from the first day, the electronic INPS transmission with the PUC code and notifying your employer.',
+            audience: ['workers'],
+            mainEntity: 'INPS',
+            summary: 'What to do if you fall ill: from the doctor to notifying your employer.',
+            steps: [
+                'Go to your GP (or to A&E in the case of hospital admission) from the very first day of sickness',
+                'The doctor sends the electronic certificate to INPS and gives you the protocol number (PUC)',
+                'Promptly notify your employer of the absence and the PUC, following your company’s or CCNL’s procedures',
+                'Respect the availability time windows for medical inspections (for private and public employees, check the INPS circulars in force)',
+            ],
+            commonErrors: [
+                'Being seen days later and asking for retroactive cover beyond the permitted limits (at most the previous day, and only for a home visit)',
+                'Giving the wrong availability address or forgetting to report it if you are temporarily away from your residence',
+            ],
+            faqs: [
+                {
+                    q: 'Do I have to send the paper certificate to my company?',
+                    a: 'As a rule no: the certificate is electronic and the employer sees the statement without the diagnosis through the PUC code on the INPS portal.',
+                },
+                {
+                    q: 'Can I go out while on sick leave?',
+                    a: 'Only outside the availability time windows, or for documented medical visits and treatments or justified urgent reasons.',
+                },
+            ],
+            officialLinksV2: [
+                {
+                    useWhen: 'To check the certificates you have submitted',
+                    beforeOpening: ['Have your Codice Fiscale to hand'],
+                },
+            ],
+            sources: [
+                {
+                    title: 'Electronic sick-leave certificates',
+                    organization: 'INPS',
+                    usedFor: 'Sick-leave procedure',
+                },
+            ],
+            checklist: [
+                'Go to your GP (or to A&E in the case of hospital admission) from the very first day of sickness',
+                'The doctor sends the electronic certificate to INPS and gives you the protocol number (PUC)',
+                'Promptly notify your employer of the absence and the PUC, following your company’s or CCNL’s procedures',
+                'Respect the availability time windows for medical inspections (for private and public employees, check the INPS circulars in force)',
+            ],
+        },
+        'dis-coll-domanda': {
+            id: 'dis-coll-domanda',
+            title: 'How to apply for DIS-COLL (collaborator unemployment benefit)',
+            seoTitle: 'How to apply for DIS-COLL in Italy: collaborator unemployment benefit',
+            seoDescription:
+                'DIS-COLL is the unemployment benefit for collaborators in Italy: check the INPS fact sheet, file through the correct service with SPID, CIE or CNS and track the claim.',
+            audience: ['workers'],
+            mainEntity: 'INPS',
+            summary:
+                'DIS-COLL is the unemployment benefit for collaborators. Requirements, deadlines and the application are on the INPS fact sheet: do not copy the NASpI rules.',
+            steps: [
+                'Open the INPS DIS-COLL fact sheet and check that you fall within the eligible groups (collaborations, not subordinate employment).',
+                'Do not use the NASpI application: it is a different service.',
+                'File the online application with SPID, CIE or CNS, or through a Patronato.',
+                'Report changes in income or new relationships according to the instructions in the fact sheet.',
+                'Check the status in your social security file (Fascicolo previdenziale).',
+            ],
+            commonErrors: [
+                'Sending a NASpI application as a collaborator',
+                'Copying the NASpI 68 days without reading the DIS-COLL rules',
+            ],
+            dontDo: [
+                'Do not invent weeks of contributions: only those set out in the INPS fact sheet count',
+            ],
+            checklist: [
+                'DIS-COLL fact sheet read',
+                'Application sent through the correct service',
+                'IBAN checked',
+            ],
+            faqs: [
+                {
+                    q: 'Is it the NASpI for co.co.co. collaborators?',
+                    a: 'It is the benefit for collaborators, with its own requirements. Read only the DIS-COLL fact sheet.',
+                },
+                {
+                    q: 'Can I apply for both?',
+                    a: 'It depends on the relationships that have ended. INPS pays the benefit that is due: do not send double applications “to be safe” without reading the fact sheets.',
+                },
+            ],
+            officialLinksV2: [
+                {
+                    useWhen: 'DIS-COLL fact sheet and application',
+                    beforeOpening: ['SPID, CIE or CNS'],
+                },
+                {
+                    useWhen: 'Claim status',
+                    beforeOpening: ['SPID, CIE or CNS'],
+                },
+            ],
+            sources: [
+                {
+                    title: 'DIS-COLL — unemployment benefit for collaborators',
+                    organization: 'INPS',
+                    usedFor: 'Eligible groups and application',
                 },
             ],
         },

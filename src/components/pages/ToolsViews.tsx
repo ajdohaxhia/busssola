@@ -1,9 +1,19 @@
-import { ArrowLeft, ArrowRight, Calculator, Gift, Lock, Search, Sparkles, Zap } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Calculator, ExternalLink, Gift, Lock, Search, Sparkles, Zap } from 'lucide-react'
 import { PageHeader } from '@/components/ui/PageHeader'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { LocalizedLink } from '@/components/ui/LocalizedLink'
 import { ConsumoElettricoClient } from '@/app/(it)/tool/calcolo-consumo-elettrico/ConsumoElettricoClient'
+import { StipendioNettoClient } from '@/app/(it)/tool/calcolo-stipendio-netto/StipendioNettoClient'
+import { TredicesimaClient } from '@/app/(it)/tool/calcolo-tredicesima/TredicesimaClient'
+import { TrovaBonusClient } from '@/app/(it)/tool/trova-bonus/TrovaBonusClient'
+import { TrovaProceduraClient } from '@/app/(it)/tool/trova-procedura/TrovaProceduraClient'
 import { EN_ELECTRICITY_CALCULATOR, EN_TOOLS_HUB } from '@/data/en/pages/tools'
+import {
+    EN_BENEFITS_TOOL,
+    EN_NET_SALARY_TOOL,
+    EN_PROCEDURE_TOOL,
+    EN_THIRTEENTH_MONTH_TOOL,
+} from '@/data/en/tools'
 import type { Locale } from '@/i18n/locales'
 import { STATIC_ROUTES } from '@/i18n/routes'
 import { absoluteUrl, breadcrumbStructuredData } from '@/lib/seo-core'
@@ -151,9 +161,50 @@ export function ToolsDirectoryPageView({ locale = 'it' }: { locale?: Locale }) {
                                 </LocalizedLink>
                             </div>
                         </article>
+
+                        {en.availableTools.map((t) => (
+                            <article
+                                key={t.id}
+                                className="bg-surface border border-border rounded-xl p-6 md:p-8 flex flex-col justify-between hover:border-primary/60 transition-all shadow-sm hover:shadow-md group"
+                            >
+                                <div className="space-y-4">
+                                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/50 pb-3">
+                                        <div className="flex items-center gap-2">
+                                            <div className="p-2 rounded-lg bg-surface-muted border border-border/60 text-primary">
+                                                <Calculator className="w-5 h-5" />
+                                            </div>
+                                            <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-surface-muted text-secondary border border-border">
+                                                {t.category}
+                                            </span>
+                                        </div>
+                                        <span className="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-primary/10 text-primary border border-primary/20">
+                                            {t.badge}
+                                        </span>
+                                    </div>
+                                    <h3 className="text-xl md:text-2xl font-display font-semibold text-foreground group-hover:text-primary transition-colors">
+                                        {t.title}
+                                    </h3>
+                                    <p className="text-xs md:text-sm text-secondary leading-relaxed">{t.summary}</p>
+                                </div>
+                                <div className="pt-6 mt-6 border-t border-border/40 flex items-center justify-between">
+                                    <span className="text-xs text-muted">
+                                        {en.estimatedTimePrefix} {t.time}
+                                    </span>
+                                    <LocalizedLink
+                                        href={t.href}
+                                        locale="en"
+                                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-primary text-primary-foreground text-xs font-semibold hover:bg-primary-hover transition-colors shadow-sm"
+                                    >
+                                        {en.openToolCta}
+                                        <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+                                    </LocalizedLink>
+                                </div>
+                            </article>
+                        ))}
                     </div>
                 </section>
 
+                {en.heldBackTools.length > 0 && (
                 <section className="space-y-4">
                     <div>
                         <h2 className="text-xl md:text-2xl font-display font-semibold text-foreground">{en.itOnlyHeading}</h2>
@@ -189,6 +240,7 @@ export function ToolsDirectoryPageView({ locale = 'it' }: { locale?: Locale }) {
                         ))}
                     </div>
                 </section>
+                )}
 
                 <div className="p-6 rounded-xl bg-surface border border-border space-y-3">
                     <div className="flex items-center gap-2 text-foreground font-semibold text-base">
@@ -376,6 +428,292 @@ export function ElectricityCalculatorPageView({ locale = 'it' }: { locale?: Loca
             )}
 
             <ConsumoElettricoClient locale={locale} />
+        </div>
+    )
+}
+
+type ToolFaq = { readonly question: string; readonly answer: string }
+
+function toolFaqSchema(faqs: readonly ToolFaq[]) {
+    return {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        inLanguage: 'en-GB',
+        mainEntity: faqs.map((faq) => ({
+            '@type': 'Question',
+            name: faq.question,
+            acceptedAnswer: {
+                '@type': 'Answer',
+                text: faq.answer,
+            },
+        })),
+    }
+}
+
+function ToolFaqSection({ heading, faqs }: { heading: string; faqs: readonly ToolFaq[] }) {
+    return (
+        <section className="space-y-4" aria-labelledby="tool-faq-heading">
+            <h2 id="tool-faq-heading" className="text-xl md:text-2xl font-display font-semibold text-foreground">
+                {heading}
+            </h2>
+            <div className="grid gap-3">
+                {faqs.map((faq) => (
+                    <article
+                        key={faq.question}
+                        className="p-4 rounded-xl border border-border/70 bg-surface space-y-1.5"
+                    >
+                        <h3 className="font-semibold text-foreground text-sm md:text-base">{faq.question}</h3>
+                        <p className="text-xs md:text-sm text-secondary leading-relaxed">{faq.answer}</p>
+                    </article>
+                ))}
+            </div>
+        </section>
+    )
+}
+
+export function NetSalaryCalculatorPageView({ locale = 'en' }: { locale?: Locale }) {
+    const en = EN_NET_SALARY_TOOL
+    const pageUrl = STATIC_ROUTES.toolNetSalary.en
+
+    const appSchema = {
+        '@context': 'https://schema.org',
+        '@type': 'SoftwareApplication',
+        name: en.appName,
+        applicationCategory: 'FinanceApplication',
+        operatingSystem: 'All',
+        inLanguage: 'en-GB',
+        url: absoluteUrl(pageUrl),
+        description: en.appDescription,
+        offers: {
+            '@type': 'Offer',
+            price: '0',
+            priceCurrency: 'EUR',
+        },
+    }
+
+    return (
+        <div className="space-y-10 py-8">
+            <JsonLd data={appSchema} />
+            <JsonLd data={toolFaqSchema(en.faqs)} />
+            <JsonLd
+                data={breadcrumbStructuredData([
+                    { name: 'Home', path: STATIC_ROUTES.home.en },
+                    { name: 'Tools', path: STATIC_ROUTES.tools.en },
+                    { name: en.breadcrumbCurrent, path: pageUrl },
+                ])}
+            />
+
+            <div className="flex items-center gap-2 text-xs text-muted">
+                <LocalizedLink routeKey="tools" locale={locale} className="inline-flex items-center gap-1 hover:text-foreground">
+                    <ArrowLeft className="w-3.5 h-3.5" />
+                    All tools
+                </LocalizedLink>
+                <span>/</span>
+                <span className="text-foreground font-medium">{en.breadcrumbCurrent}</span>
+            </div>
+
+            <PageHeader badge={en.badge} icon={Calculator} title={en.title} description={en.description} />
+
+            <p className="text-xs text-secondary rounded-xl border border-border bg-surface p-4">
+                {en.courtesyNotice}
+            </p>
+
+            <StipendioNettoClient locale={locale} />
+
+            <ToolFaqSection heading={en.faqHeading} faqs={en.faqs} />
+        </div>
+    )
+}
+
+export function ThirteenthMonthCalculatorPageView({ locale = 'en' }: { locale?: Locale }) {
+    const en = EN_THIRTEENTH_MONTH_TOOL
+    const pageUrl = STATIC_ROUTES.toolThirteenthMonth.en
+
+    const appSchema = {
+        '@context': 'https://schema.org',
+        '@type': 'SoftwareApplication',
+        name: en.appName,
+        applicationCategory: 'FinanceApplication',
+        operatingSystem: 'All',
+        inLanguage: 'en-GB',
+        url: absoluteUrl(pageUrl),
+        description: en.appDescription,
+        offers: {
+            '@type': 'Offer',
+            price: '0',
+            priceCurrency: 'EUR',
+        },
+    }
+
+    return (
+        <div className="space-y-10 py-8">
+            <JsonLd data={appSchema} />
+            <JsonLd data={toolFaqSchema(en.faqs)} />
+            <JsonLd
+                data={breadcrumbStructuredData([
+                    { name: 'Home', path: STATIC_ROUTES.home.en },
+                    { name: 'Tools', path: STATIC_ROUTES.tools.en },
+                    { name: en.breadcrumbCurrent, path: pageUrl },
+                ])}
+            />
+
+            <div className="flex items-center gap-2 text-xs text-muted">
+                <LocalizedLink routeKey="tools" locale={locale} className="inline-flex items-center gap-1 hover:text-foreground">
+                    <ArrowLeft className="w-3.5 h-3.5" />
+                    All tools
+                </LocalizedLink>
+                <span>/</span>
+                <span className="text-foreground font-medium">{en.breadcrumbCurrent}</span>
+            </div>
+
+            <PageHeader badge={en.badge} icon={Calculator} title={en.title} description={en.description} />
+
+            <p className="text-xs text-secondary rounded-xl border border-border bg-surface p-4">
+                {en.courtesyNotice}
+            </p>
+
+            <TredicesimaClient locale={locale} />
+
+            <ToolFaqSection heading={en.faqHeading} faqs={en.faqs} />
+
+            <section className="space-y-4 pt-8 border-t border-border">
+                <div className="flex items-center gap-2">
+                    <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" />
+                    <h2 className="text-xl font-display font-semibold text-foreground">{en.sourcesHeading}</h2>
+                </div>
+                <p className="text-xs md:text-sm text-secondary leading-relaxed">{en.sourcesIntro}</p>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    {en.sources.map((source) => (
+                        <a
+                            key={source.href}
+                            href={source.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="p-4 rounded-xl border border-border bg-surface hover:border-primary/60 transition-all flex items-start justify-between gap-3 group"
+                        >
+                            <div>
+                                <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded">
+                                    {source.badge}
+                                </span>
+                                <p className="font-semibold text-foreground text-sm group-hover:text-primary mt-1">
+                                    {source.title}
+                                </p>
+                                <p className="text-xs text-muted">{source.note}</p>
+                            </div>
+                            <ExternalLink className="w-4 h-4 text-primary shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                        </a>
+                    ))}
+                </div>
+            </section>
+        </div>
+    )
+}
+
+export function BenefitsFinderPageView({ locale = 'en' }: { locale?: Locale }) {
+    const en = EN_BENEFITS_TOOL
+    const pageUrl = STATIC_ROUTES.toolBenefitsFinder.en
+
+    const appSchema = {
+        '@context': 'https://schema.org',
+        '@type': 'SoftwareApplication',
+        name: en.appName,
+        applicationCategory: 'FinanceApplication',
+        operatingSystem: 'All',
+        inLanguage: 'en-GB',
+        url: absoluteUrl(pageUrl),
+        description: en.appDescription,
+        offers: {
+            '@type': 'Offer',
+            price: '0',
+            priceCurrency: 'EUR',
+        },
+    }
+
+    return (
+        <div className="space-y-10 py-8">
+            <JsonLd data={appSchema} />
+            <JsonLd data={toolFaqSchema(en.faqs)} />
+            <JsonLd
+                data={breadcrumbStructuredData([
+                    { name: 'Home', path: STATIC_ROUTES.home.en },
+                    { name: 'Tools', path: STATIC_ROUTES.tools.en },
+                    { name: en.breadcrumbCurrent, path: pageUrl },
+                ])}
+            />
+
+            <div className="flex items-center gap-2 text-xs text-muted">
+                <LocalizedLink routeKey="tools" locale={locale} className="inline-flex items-center gap-1 hover:text-foreground">
+                    <ArrowLeft className="w-3.5 h-3.5" />
+                    All tools
+                </LocalizedLink>
+                <span>/</span>
+                <span className="text-foreground font-medium">{en.breadcrumbCurrent}</span>
+            </div>
+
+            <PageHeader badge={en.badge} icon={Gift} title={en.title} description={en.description} />
+
+            <p className="text-xs text-secondary rounded-xl border border-border bg-surface p-4">
+                {en.courtesyNotice}
+            </p>
+
+            <TrovaBonusClient locale={locale} />
+
+            <ToolFaqSection heading={en.faqHeading} faqs={en.faqs} />
+        </div>
+    )
+}
+
+export function ProcedureFinderPageView({ locale = 'en' }: { locale?: Locale }) {
+    const en = EN_PROCEDURE_TOOL
+    const pageUrl = STATIC_ROUTES.toolProcedureFinder.en
+
+    const appSchema = {
+        '@context': 'https://schema.org',
+        '@type': 'SoftwareApplication',
+        name: en.appName,
+        applicationCategory: 'UtilityApplication',
+        operatingSystem: 'All',
+        inLanguage: 'en-GB',
+        url: absoluteUrl(pageUrl),
+        description: en.appDescription,
+        offers: {
+            '@type': 'Offer',
+            price: '0',
+            priceCurrency: 'EUR',
+        },
+    }
+
+    return (
+        <div className="space-y-10 py-8">
+            <JsonLd data={appSchema} />
+            <JsonLd data={toolFaqSchema(en.faqs)} />
+            <JsonLd
+                data={breadcrumbStructuredData([
+                    { name: 'Home', path: STATIC_ROUTES.home.en },
+                    { name: 'Tools', path: STATIC_ROUTES.tools.en },
+                    { name: en.breadcrumbCurrent, path: pageUrl },
+                ])}
+            />
+
+            <div className="flex items-center gap-2 text-xs text-muted">
+                <LocalizedLink routeKey="tools" locale={locale} className="inline-flex items-center gap-1 hover:text-foreground">
+                    <ArrowLeft className="w-3.5 h-3.5" />
+                    All tools
+                </LocalizedLink>
+                <span>/</span>
+                <span className="text-foreground font-medium">{en.breadcrumbCurrent}</span>
+            </div>
+
+            <PageHeader badge={en.badge} icon={Search} title={en.title} description={en.description} />
+
+            <p className="text-xs text-secondary rounded-xl border border-border bg-surface p-4">
+                {en.courtesyNotice}
+            </p>
+
+            <TrovaProceduraClient locale={locale} />
+
+            <ToolFaqSection heading={en.faqHeading} faqs={en.faqs} />
         </div>
     )
 }

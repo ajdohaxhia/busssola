@@ -17,23 +17,147 @@ export const EN_MODULO_17: EnglishModuleTranslation = {
         'EU long-term residence permit & Italian citizenship overview',
     ],
     relatedTemplateSlugs: ['permesso-soggiorno', 'cittadinanza', 'fse-scelta-medico'],
-    italianOnlyLessons: {
+    lessons: {
         'rinnovo-permesso-documenti': {
             id: 'rinnovo-permesso-documenti',
             title: 'Renewing your residence permit: required documents',
+            seoTitle: 'Renewing an Italian residence permit: documents',
+            seoDescription:
+                'Documents needed to renew your Permesso di soggiorno in Italy: payslips or CUD, residence certificate, passport copies and the 90-day deadline.',
+            audience: ['foreign citizens'],
+            mainEntity: 'Ministry of the Interior',
             summary:
-                'Currently available only in Italian while statutory renewal deadlines updated by Legislative Decree No. 83/2026 (at least 90 days before expiry) and broken Polizia di Stato links are updated.',
-            reason: 'Pending update of the statutory 90-day renewal deadline introduced by D.Lgs. 83/2026 and broken 404 link.',
+                'List of the documents required to renew your residence permit before it expires.',
+            synthesis:
+                'Renewing a permit requires proof that the requirements (work, income, housing) are still met. From 2026 the application must be submitted at least 90 days before expiry: the deadline used to be 60 days (D.Lgs. 83/2026).',
+            prerequisites: [
+                'Residence permit nearing expiry',
+                'Income documentation (CUD, payslips)',
+            ],
+            whenToDo: 'At least 90 days before your current permit expires.',
+            doNow: [
+                'Check the expiry date on your current permit.',
+                'Collect your last 3 payslips or your latest CUD/Unico.',
+                'Obtain your residence certificate or a hospitality declaration.',
+                'Photocopy your expiring residence permit and your passport.',
+                'Put everything in the postal kit and send it.',
+            ],
+            steps: [
+                'Check the expiry date on your current permit.',
+                'Collect your last 3 payslips or your latest CUD/Unico.',
+                'Obtain your residence certificate or a hospitality declaration.',
+                'Photocopy your expiring residence permit and your passport.',
+                'Put everything in the postal kit and send it.',
+            ],
+            dontDo: [
+                'Do not let your permit expire without submitting the renewal application.',
+                'Do not submit false or incomplete documentation.',
+                'Do not travel outside Italy if you only have the receipt (check the rules for transit countries).',
+            ],
+            commonErrors: [
+                'Submitting the application too late.',
+                'Failing to prove sufficient income for your maintenance.',
+                'Residence address not up to date.',
+            ],
+            askHelpWhen: [
+                'If you lost your job shortly before renewal.',
+                'If your marital status has changed (marriage, divorce).',
+            ],
+            whoCanHelp: [
+                'Patronati (state-recognised welfare advice centres)',
+                'Trade associations',
+                'Trade unions (Foreigners’ Office)',
+            ],
+            whereToDo: 'Post Office and then an appointment at the Questura.',
+            timeToComplete: '2 hours to prepare the documents.',
+            practicalDisclaimer:
+                'The renewal receipt allows you to continue working legally in Italy.',
+            sources: [
+                {
+                    title: 'Renewal of the residence permit (in Italian)',
+                    organization: 'Polizia di Stato',
+                    usedFor: 'Renewal timing and requirements.',
+                },
+                {
+                    title: 'Renewal guidelines (in Italian)',
+                    organization: 'Patronato ACLI',
+                    usedFor: 'Details of the required documents.',
+                },
+            ],
+            checklist: [
+                'Original permit and copy',
+                'Passport and copy',
+                'Income documents',
+                'Residence certificate',
+                'Revenue stamp (marca da bollo)',
+            ],
+            faqs: [
+                {
+                    q: '“Renewing your residence permit: required documents”: when is this needed?',
+                    a: 'At least 90 days before your current permit expires.',
+                },
+                {
+                    q: '“Renewing your residence permit: required documents”: where is it done?',
+                    a: 'Post Office and then an appointment at the Questura.',
+                },
+                {
+                    q: '“Renewing your residence permit: required documents”: how long does it take?',
+                    a: 'Indicative time: 2 hours to prepare the documents.',
+                },
+                {
+                    q: '“Renewing your residence permit: required documents”: what is the most common mistake to avoid?',
+                    a: 'Submitting the application too late.',
+                },
+            ],
         },
         'ricongiungimento-familiare': {
             id: 'ricongiungimento-familiare',
             title: 'Family reunification overview',
+            seoTitle: 'Family reunification in Italy: requirements overview',
+            seoDescription:
+                'How to bring your spouse, children or parents to Italy: income requirements, 2 years of legal residence, suitable housing and Nulla Osta.',
+            audience: ['foreign citizens'],
+            mainEntity: 'Sportello Unico per l’Immigrazione (Prefettura)',
             summary:
-                'Currently available only in Italian while the mandatory two-year continuous legal stay requirement introduced by D.L. 145/2024 (Law 187/2024) is integrated into the guide.',
-            reason: 'Pending update to reflect the 2-year continuous legal residence rule under Law 187/2024.',
+                'The procedure for bringing your family members (spouse, children, parents) to Italy.',
+            synthesis:
+                'Requires the Prefettura’s Nulla Osta (clearance), proving sufficient income and suitable housing.',
+            steps: [
+                'Check that you meet the annual income requirements (based on the social allowance threshold)',
+                'Check how long you have been legally resident in Italy: to apply for reunification with a spouse, dependent adult children and parents, you need at least 2 years of uninterrupted legal residence. The requirement does not apply to minor children or if you hold international protection (art. 28, comma 1-bis, D.Lgs. 286/1998)',
+                'Obtain the housing suitability certificate (certificato di idoneità alloggiativa) from your Comune',
+                'Submit the application online to the Sportello Unico (Nulla Osta)',
+                'Once the Nulla Osta is granted, your family member can apply for a visa at the Italian consulate abroad',
+            ],
+            checklist: [
+                'Minimum income verified',
+                '2 years of legal residence verified, where required',
+                'Housing suitability certificate obtained',
+                'Family documents translated and legalised',
+            ],
+            sources: [
+                {
+                    title: 'Family reunification (in Italian)',
+                    organization: 'Ministry of the Interior',
+                    usedFor: 'Nulla Osta procedure',
+                },
+            ],
+            faqs: [
+                {
+                    q: '“Family reunification overview”: what is the most common mistake to avoid?',
+                    a: 'Submitting the application without the housing suitability certificate or with an income below the required threshold.',
+                },
+                {
+                    q: '“Family reunification overview”: what is the first step?',
+                    a: 'Check that you meet the annual income requirements (based on the social allowance threshold).',
+                },
+            ],
+            commonErrors: [
+                'Submitting the application without the housing suitability certificate or with an income below the required threshold.',
+                'Sending foreign documents that have not been translated and legalised as required by the consulate.',
+                'Letting the Nulla Osta expire without your family member applying for the visa within the deadline.',
+            ],
         },
-    },
-    lessons: {
         'permesso-soggiorno-base': {
             id: 'permesso-soggiorno-base',
             title: 'Residence permit (Permesso di soggiorno): basics',
@@ -50,7 +174,7 @@ export const EN_MODULO_17: EnglishModuleTranslation = {
                 'Entry visa (where required)',
                 'Valid passport',
             ],
-            whenToDo: 'When entering Italy with a long-stay visa or regularising your residence status.',
+            whenToDo: 'When entering Italy with a long-stay visa or regularising your residence status. To renew, apply at least 90 days before expiry (art. 5, comma 4, D.Lgs. 286/1998, as amended by D.Lgs. 83/2026).',
             whereToDo: 'Enabled Post Offices (Sportello Amico) and Questura (provincial police headquarters, Immigration Office).',
             timeToComplete: '1–2 hours to prepare forms, several months for final card issuance.',
             practicalDisclaimer:
@@ -78,6 +202,7 @@ export const EN_MODULO_17: EnglishModuleTranslation = {
                 'Do not wait longer than 8 working days after arriving in Italy.',
                 'Do not rely on unofficial intermediaries demanding extra fees.',
                 'Do not lose the postal kit submission receipt: it serves as your provisional permit document.',
+                'Do not wait until expiry to renew: apply at least 90 days in advance.',
             ],
             askHelpWhen: [
                 'If you are unsure which permit category you should request.',

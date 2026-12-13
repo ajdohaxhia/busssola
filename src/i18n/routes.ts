@@ -102,20 +102,20 @@ export const STATIC_ROUTES: Record<StaticRouteKey, StaticRouteEntry> = {
     },
 
     tools: { key: 'tools', it: '/tool/', en: '/en/tools/', publishedEn: true, phase: 3 },
-    toolProcedureFinder: { key: 'toolProcedureFinder', it: '/tool/trova-procedura/', en: '/en/tools/procedure-finder/', publishedEn: false, phase: 3 },
-    toolBenefitsFinder: { key: 'toolBenefitsFinder', it: '/tool/trova-bonus/', en: '/en/tools/benefits-finder/', publishedEn: false, phase: 3 },
-    toolNetSalary: { key: 'toolNetSalary', it: '/tool/calcolo-stipendio-netto/', en: '/en/tools/net-salary-calculator/', publishedEn: false, phase: 3 },
-    toolThirteenthMonth: { key: 'toolThirteenthMonth', it: '/tool/calcolo-tredicesima/', en: '/en/tools/thirteenth-month-pay-calculator/', publishedEn: false, phase: 3 },
+    toolProcedureFinder: { key: 'toolProcedureFinder', it: '/tool/trova-procedura/', en: '/en/tools/procedure-finder/', publishedEn: true, phase: 3 },
+    toolBenefitsFinder: { key: 'toolBenefitsFinder', it: '/tool/trova-bonus/', en: '/en/tools/benefits-finder/', publishedEn: true, phase: 3 },
+    toolNetSalary: { key: 'toolNetSalary', it: '/tool/calcolo-stipendio-netto/', en: '/en/tools/net-salary-calculator/', publishedEn: true, phase: 3 },
+    toolThirteenthMonth: { key: 'toolThirteenthMonth', it: '/tool/calcolo-tredicesima/', en: '/en/tools/thirteenth-month-pay-calculator/', publishedEn: true, phase: 3 },
     toolElectricity: { key: 'toolElectricity', it: '/tool/calcolo-consumo-elettrico/', en: '/en/tools/electricity-cost-calculator/', publishedEn: true, phase: 3 },
 
-    deadlines: { key: 'deadlines', it: '/scadenze/', en: '/en/deadlines/', publishedEn: false, phase: 3 },
-    deadlinesAnnual: { key: 'deadlinesAnnual', it: '/scadenze/2027/', en: '/en/deadlines/annual-calendar/', publishedEn: false, phase: 3 },
-    benefitsGuide: { key: 'benefitsGuide', it: '/bonus-2027/', en: '/en/benefits-guide/', publishedEn: false, phase: 3 },
-    iseeGuide: { key: 'iseeGuide', it: '/isee-2027/', en: '/en/isee-guide/', publishedEn: false, phase: 3 },
-    pensionsGuide: { key: 'pensionsGuide', it: '/pensioni-2027/', en: '/en/pensions-guide/', publishedEn: false, phase: 3 },
-    taxGuides: { key: 'taxGuides', it: '/guide/', en: '/en/tax-guides/', publishedEn: false, phase: 3 },
-    taxGuideF24: { key: 'taxGuideF24', it: '/guide/f24-acconti/', en: '/en/tax-guides/f24-tax-payments/', publishedEn: false, phase: 3 },
-    taxGuideInstalments: { key: 'taxGuideInstalments', it: '/guide/rateizzazione-cartelle/', en: '/en/tax-guides/tax-bill-instalments/', publishedEn: false, phase: 3 },
+    deadlines: { key: 'deadlines', it: '/scadenze/', en: '/en/deadlines/', publishedEn: true, phase: 3 },
+    deadlinesAnnual: { key: 'deadlinesAnnual', it: '/scadenze/2027/', en: '/en/deadlines/annual-calendar/', publishedEn: true, phase: 3 },
+    benefitsGuide: { key: 'benefitsGuide', it: '/bonus-2027/', en: '/en/benefits-guide/', publishedEn: true, phase: 3 },
+    iseeGuide: { key: 'iseeGuide', it: '/isee-2027/', en: '/en/isee-guide/', publishedEn: true, phase: 3 },
+    pensionsGuide: { key: 'pensionsGuide', it: '/pensioni-2027/', en: '/en/pensions-guide/', publishedEn: true, phase: 3 },
+    taxGuides: { key: 'taxGuides', it: '/guide/', en: '/en/tax-guides/', publishedEn: true, phase: 3 },
+    taxGuideF24: { key: 'taxGuideF24', it: '/guide/f24-acconti/', en: '/en/tax-guides/f24-tax-payments/', publishedEn: true, phase: 3 },
+    taxGuideInstalments: { key: 'taxGuideInstalments', it: '/guide/rateizzazione-cartelle/', en: '/en/tax-guides/tax-bill-instalments/', publishedEn: true, phase: 3 },
 
     schools: { key: 'schools', it: '/scuole/', en: '/en/schools/', publishedEn: true, phase: 3 },
     schoolsParents: { key: 'schoolsParents', it: '/scuole/genitori/', en: '/en/schools/parents/', publishedEn: true, phase: 3 },
@@ -154,15 +154,15 @@ export const CATEGORY_EN_SLUGS: Record<CategoryID, { slug: string; publishedEn: 
 
 export const MODULE_EN_SLUGS: Record<string, { slug: string; publishedEn: boolean }> = {
     'modulo-01-primo-soccorso': { slug: 'digital-first-aid', publishedEn: true },
-    'modulo-01b-primo-soccorso': { slug: 'digital-first-aid-cases', publishedEn: false },
+    'modulo-01b-primo-soccorso': { slug: 'digital-first-aid-cases', publishedEn: true },
     'modulo-02-account-security': { slug: 'account-security', publishedEn: true },
     'modulo-02b-account-security': { slug: 'privacy-and-security-checkup', publishedEn: true },
     'modulo-03-truffe-phishing': { slug: 'scams-and-phishing', publishedEn: true },
     'modulo-03b-truffe-phishing': { slug: 'specific-scam-cases', publishedEn: true },
     'modulo-04-sextortion-ricatti': { slug: 'sextortion-and-blackmail', publishedEn: true },
     'modulo-04b-sextortion-ricatti': { slug: 'sextortion-advanced-protocols', publishedEn: true },
-    'modulo-05-grooming-minori': { slug: 'grooming-and-child-safety', publishedEn: false },
-    'modulo-05b-grooming-minori': { slug: 'grooming-gaming-and-education', publishedEn: false },
+    'modulo-05-grooming-minori': { slug: 'grooming-and-child-safety', publishedEn: true },
+    'modulo-05b-grooming-minori': { slug: 'grooming-gaming-and-education', publishedEn: true },
     'modulo-06-stalking-doxxing': { slug: 'cyberstalking-and-doxxing', publishedEn: true },
     'modulo-06b-stalking-doxxing': { slug: 'cyberstalking-legal-protection-and-spyware', publishedEn: true },
     'modulo-07-privacy-smartphone': { slug: 'smartphone-privacy', publishedEn: true },
@@ -201,7 +201,7 @@ export const MODULE_EN_SLUGS: Record<string, { slug: string; publishedEn: boolea
     'modulo-99-kit-checklist': { slug: 'document-kits-and-checklists', publishedEn: true },
     'cambio-residenza': { slug: 'change-of-residence', publishedEn: true },
     'cie-richiesta': { slug: 'electronic-id-card-cie', publishedEn: true },
-    'telefono-rubato': { slug: 'stolen-or-lost-phone', publishedEn: false },
+    'telefono-rubato': { slug: 'stolen-or-lost-phone', publishedEn: true },
     'busta-paga': { slug: 'understanding-your-payslip', publishedEn: true },
     'phishing-bancario': { slug: 'bank-phishing-defence', publishedEn: true },
 }
@@ -245,7 +245,7 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
     'modulo-09-documenti-identita/spid-request': {
         itPath: '/moduli/modulo-09-documenti-identita/come-richiedere-lo-spid/',
         enPath: '/en/guides/identity-documents/how-to-get-spid/',
-        publishedEn: false,
+        publishedEn: true,
     },
     'modulo-09-documenti-identita/spid-recovery': {
         itPath: '/moduli/modulo-09-documenti-identita/come-recuperare-credenziali-spid/',
@@ -260,7 +260,7 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
     'modulo-09-documenti-identita/cie-puk-recovery': {
         itPath: '/moduli/modulo-09-documenti-identita/recuperare-pin-puk-cie/',
         enPath: '/en/guides/identity-documents/recover-cie-pin-puk/',
-        publishedEn: false,
+        publishedEn: true,
     },
     'modulo-09-documenti-identita/pagopa-payment': {
         itPath: '/moduli/modulo-09-documenti-identita/come-pagare-avviso-pagopa/',
@@ -270,7 +270,7 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
     'modulo-09-documenti-identita/it-wallet-documenti-digitali': {
         itPath: '/moduli/modulo-09-documenti-identita/come-usare-it-wallet-app-io/',
         enPath: '/en/guides/identity-documents/how-to-use-it-wallet-app-io/',
-        publishedEn: false,
+        publishedEn: true,
     },
     'cie-richiesta/cie-richiesta-rinnovo': {
         itPath: '/moduli/cie-richiesta/richiesta-rinnovo-cie/',
@@ -285,7 +285,7 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
     'modulo-11-documenti-identita-avanzata/passaporto-richiesta': {
         itPath: '/moduli/modulo-11-documenti-identita-avanzata/richiesta-rinnovo-passaporto/',
         enPath: '/en/guides/identity-documents-advanced/request-renew-passport/',
-        publishedEn: false,
+        publishedEn: true,
     },
     'modulo-11-documenti-identita-avanzata/cambio-residenza-online': {
         itPath: '/moduli/modulo-11-documenti-identita-avanzata/cambio-residenza-online-avanzata/',
@@ -310,7 +310,7 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
     'modulo-11-documenti-identita-avanzata/cie-pin-puk-smarriti': {
         itPath: '/moduli/modulo-11-documenti-identita-avanzata/recupero-pin-puk-cie-smarriti/',
         enPath: '/en/guides/identity-documents-advanced/lost-cie-pin-puk/',
-        publishedEn: false,
+        publishedEn: true,
     },
     'modulo-11-documenti-identita-avanzata/spid-recupero-credenziali': {
         itPath: '/moduli/modulo-11-documenti-identita-avanzata/recupero-credenziali-spid/',
@@ -330,7 +330,7 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
     'modulo-11-documenti-identita-avanzata/passaporto-minori': {
         itPath: '/moduli/modulo-11-documenti-identita-avanzata/passaporto-per-minori-come-richiederlo/',
         enPath: '/en/guides/identity-documents-advanced/passports-for-minors/',
-        publishedEn: false,
+        publishedEn: true,
     },
     'modulo-11-documenti-identita-avanzata/documento-smarrito-rubato': {
         itPath: '/moduli/modulo-11-documenti-identita-avanzata/cosa-fare-documento-identita-smarrito-rubato/',
@@ -345,12 +345,12 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
     'modulo-11-documenti-identita-avanzata/spid-scelta-provider': {
         itPath: '/moduli/modulo-11-documenti-identita-avanzata/come-scegliere-provider-spid/',
         enPath: '/en/guides/identity-documents-advanced/choosing-a-spid-provider/',
-        publishedEn: false,
+        publishedEn: true,
     },
     'modulo-11-documenti-identita-avanzata/it-wallet-documenti-digitali-app-io': {
         itPath: '/moduli/modulo-11-documenti-identita-avanzata/it-wallet-documenti-digitali-app-io/',
         enPath: '/en/guides/identity-documents-advanced/it-wallet-digital-documents-app-io/',
-        publishedEn: false,
+        publishedEn: true,
     },
     'modulo-17-immigrazione/permesso-soggiorno-base': {
         itPath: '/moduli/modulo-17-immigrazione/permesso-di-soggiorno-orientamento-base/',
@@ -360,7 +360,7 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
     'modulo-17-immigrazione/rinnovo-permesso-documenti': {
         itPath: '/moduli/modulo-17-immigrazione/rinnovo-permesso-documenti-comuni/',
         enPath: '/en/guides/immigration-and-permits/renewing-your-residence-permit/',
-        publishedEn: false,
+        publishedEn: true,
     },
     'modulo-17-immigrazione/kit-postale-guida': {
         itPath: '/moduli/modulo-17-immigrazione/kit-postale-permesso-soggiorno/',
@@ -385,7 +385,7 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
     'modulo-17-immigrazione/ricongiungimento-familiare': {
         itPath: '/moduli/modulo-17-immigrazione/ricongiungimento-familiare-orientamento/',
         enPath: '/en/guides/immigration-and-permits/family-reunification-overview/',
-        publishedEn: false,
+        publishedEn: true,
     },
     'modulo-17-immigrazione/permesso-ue-lungo-periodo': {
         itPath: '/moduli/modulo-17-immigrazione/permesso-soggiorno-ue-lungo-periodo-ex-carta/',
@@ -475,7 +475,7 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
     'modulo-13-casa-residenza/riscaldamento-zone-climatiche': {
         itPath: '/moduli/modulo-13-casa-residenza/accensione-riscaldamento-condominio-zone-climatiche/',
         enPath: '/en/guides/housing-and-residence/condominium-heating-climate-zones/',
-        publishedEn: false,
+        publishedEn: true,
     },
     'modulo-20-sanita-territoriale/scelta-revoca-medico': {
         itPath: '/moduli/modulo-20-sanita-territoriale/scelta-e-revoca-medico-di-base/',
@@ -545,7 +545,7 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
     'modulo-10-lavoro-disoccupazione/naspi-domanda': {
         itPath: '/moduli/modulo-10-lavoro-disoccupazione/come-fare-domanda-naspi/',
         enPath: '/en/guides/work-and-unemployment/how-to-apply-for-naspi/',
-        publishedEn: false,
+        publishedEn: true,
     },
     'modulo-10-lavoro-disoccupazione/naspi-stato-controllo': {
         itPath: '/moduli/modulo-10-lavoro-disoccupazione/come-controllare-stato-naspi/',
@@ -565,12 +565,12 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
     'modulo-10-lavoro-disoccupazione/cpi-iscrizione-guida': {
         itPath: '/moduli/modulo-10-lavoro-disoccupazione/come-iscriversi-centro-impiego/',
         enPath: '/en/guides/work-and-unemployment/registering-at-the-job-centre/',
-        publishedEn: false,
+        publishedEn: true,
     },
     'modulo-10-lavoro-disoccupazione/did-procedura-online': {
         itPath: '/moduli/modulo-10-lavoro-disoccupazione/come-fare-did-online/',
         enPath: '/en/guides/work-and-unemployment/online-availability-declaration-did/',
-        publishedEn: false,
+        publishedEn: true,
     },
     'modulo-10-lavoro-disoccupazione/patto-servizio-personalizzato': {
         itPath: '/moduli/modulo-10-lavoro-disoccupazione/patto-di-servizio-personalizzato-psp/',
@@ -585,7 +585,7 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
     'modulo-10-lavoro-disoccupazione/tfr-orientamento': {
         itPath: '/moduli/modulo-10-lavoro-disoccupazione/tfr-trattamento-fine-rapporto-come-funziona/',
         enPath: '/en/guides/work-and-unemployment/severance-pay-tfr-basics/',
-        publishedEn: false,
+        publishedEn: true,
     },
     'modulo-10-lavoro-disoccupazione/contratti-lavoro-tipologie': {
         itPath: '/moduli/modulo-10-lavoro-disoccupazione/differenza-contratto-determinato-indeterminato/',
@@ -595,7 +595,7 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
     'modulo-10-lavoro-disoccupazione/malattia-certificato-telematico': {
         itPath: '/moduli/modulo-10-lavoro-disoccupazione/malattia-lavoro-certificato-medico-inps/',
         enPath: '/en/guides/work-and-unemployment/sick-leave-and-electronic-certificate/',
-        publishedEn: false,
+        publishedEn: true,
     },
     'modulo-10-lavoro-disoccupazione/maternita-paternita-base': {
         itPath: '/moduli/modulo-10-lavoro-disoccupazione/congedo-maternita-paternita-guida-base/',
@@ -615,7 +615,7 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
     'modulo-10-lavoro-disoccupazione/dis-coll-domanda': {
         itPath: '/moduli/modulo-10-lavoro-disoccupazione/come-fare-domanda-dis-coll/',
         enPath: '/en/guides/work-and-unemployment/how-to-apply-for-dis-coll/',
-        publishedEn: false,
+        publishedEn: true,
     },
     'modulo-10-lavoro-disoccupazione/somma-non-imponibile-naspi-cig': {
         itPath: '/moduli/modulo-10-lavoro-disoccupazione/somma-non-imponibile-naspi-cig-rinuncia/',
@@ -630,7 +630,7 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
     'modulo-12-lavoro-diritti/tfr-controllo-guida': {
         itPath: '/moduli/modulo-12-lavoro-diritti/come-controllare-tfr/',
         enPath: '/en/guides/workers-rights/how-to-check-your-tfr/',
-        publishedEn: false,
+        publishedEn: true,
     },
     'modulo-12-lavoro-diritti/documenti-colloquio-preparazione': {
         itPath: '/moduli/modulo-12-lavoro-diritti/come-preparare-documenti-colloquio/',
@@ -640,7 +640,7 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
     'modulo-12-lavoro-diritti/scelta-caf-patronato-sindacato': {
         itPath: '/moduli/modulo-12-lavoro-diritti/come-capire-serve-caf-patronato-sindacato/',
         enPath: '/en/guides/workers-rights/caf-patronato-or-trade-union/',
-        publishedEn: false,
+        publishedEn: true,
     },
     'modulo-12-lavoro-diritti/contratto-lavoro-controllo-guida': {
         itPath: '/moduli/modulo-12-lavoro-diritti/cosa-controllare-contratto-lavoro/',
@@ -650,7 +650,7 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
     'modulo-12-lavoro-diritti/malattia-certificato-medico-guida': {
         itPath: '/moduli/modulo-12-lavoro-diritti/guida-malattia-lavoro/',
         enPath: '/en/guides/workers-rights/sick-leave-and-medical-certificate/',
-        publishedEn: false,
+        publishedEn: true,
     },
     'modulo-12-lavoro-diritti/stage-tirocinio-diritti-guida': {
         itPath: '/moduli/modulo-12-lavoro-diritti/diritti-stage-tirocinio/',
@@ -720,12 +720,12 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
     'modulo-14-soldi-banche-truffe/bloccare-carta-clonata': {
         itPath: '/moduli/modulo-14-soldi-banche-truffe/come-bloccare-una-carta-clonata/',
         enPath: '/en/guides/money-banking-and-scams/block-a-cloned-card/',
-        publishedEn: false,
+        publishedEn: true,
     },
     'modulo-14-soldi-banche-truffe/disconoscere-operazione-bancaria': {
         itPath: '/moduli/modulo-14-soldi-banche-truffe/come-disconoscere-operazione-bancaria-rimborso/',
         enPath: '/en/guides/money-banking-and-scams/dispute-an-unauthorised-bank-transaction/',
-        publishedEn: false,
+        publishedEn: true,
     },
     'modulo-14-soldi-banche-truffe/reagire-bonifico-truffa': {
         itPath: '/moduli/modulo-14-soldi-banche-truffe/reagire-bonifico-truffa-primi-10-minuti/',
@@ -755,7 +755,7 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
     'modulo-14-soldi-banche-truffe/salvare-prove-truffa-online': {
         itPath: '/moduli/modulo-14-soldi-banche-truffe/come-salvare-prove-di-una-truffa-online/',
         enPath: '/en/guides/money-banking-and-scams/preserve-evidence-of-an-online-scam/',
-        publishedEn: false,
+        publishedEn: true,
     },
     'modulo-14-soldi-banche-truffe/truffa-trading-online': {
         itPath: '/moduli/modulo-14-soldi-banche-truffe/truffa-trading-online-investimenti-falsi/',
@@ -779,9 +779,9 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
         publishedEn: true,
     },
     'modulo-23-bonus-isee/bonus-nido': {
-        itPath: '/moduli/modulo-23-bonus-isee/bonus-asilo-nido-domanda/',
+        itPath: '/moduli/modulo-23-bonus-isee/bonus-asilo-nido/',
         enPath: '/en/guides/benefits-and-isee/nursery-fee-bonus-asilo-nido/',
-        publishedEn: false,
+        publishedEn: true,
     },
     'modulo-23-bonus-isee/dsu-precompilata': {
         itPath: '/moduli/modulo-23-bonus-isee/come-preparare-dsu-precompilata-isee/',
@@ -801,12 +801,12 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
     'modulo-23-bonus-isee/carta-acquisti-guida': {
         itPath: '/moduli/modulo-23-bonus-isee/carta-acquisti-requisiti-domanda/',
         enPath: '/en/guides/benefits-and-isee/carta-acquisti-prepaid-card/',
-        publishedEn: false,
+        publishedEn: true,
     },
     'modulo-23-bonus-isee/adi-sfl-orientamento': {
-        itPath: '/moduli/modulo-23-bonus-isee/adi-assegno-di-inclusione-sfl/',
+        itPath: '/moduli/modulo-23-bonus-isee/assegno-inclusione-adi-sfl-differenze/',
         enPath: '/en/guides/benefits-and-isee/assegno-di-inclusione-adi-and-sfl/',
-        publishedEn: false,
+        publishedEn: true,
     },
     'modulo-23-bonus-isee/stato-domanda-inps-controllo': {
         itPath: '/moduli/modulo-23-bonus-isee/come-controllare-stato-domanda-inps/',
@@ -819,9 +819,9 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
         publishedEn: true,
     },
     'modulo-23-bonus-isee/differenze-tipi-isee': {
-        itPath: '/moduli/modulo-23-bonus-isee/tipi-di-isee-quale-ti-serve/',
+        itPath: '/moduli/modulo-23-bonus-isee/differenza-isee-ordinario-corrente-universitario/',
         enPath: '/en/guides/benefits-and-isee/types-of-isee-which-one-you-need/',
-        publishedEn: false,
+        publishedEn: true,
     },
     'modulo-23-bonus-isee/isee-corrente-quando-servire': {
         itPath: '/moduli/modulo-23-bonus-isee/isee-corrente-quando-farlo-e-come/',
@@ -862,7 +862,7 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
     'modulo-25-fisco-cittadini/appuntamento-agenzia-entrate': {
         itPath: '/moduli/modulo-25-fisco-cittadini/come-prenotare-appuntamento-agenzia-entrate/',
         enPath: '/en/guides/taxes-and-citizens/book-agenzia-entrate-appointment/',
-        publishedEn: false,
+        publishedEn: true,
     },
     'modulo-25-fisco-cittadini/servizi-fiscali-spid-cie': {
         itPath: '/moduli/modulo-25-fisco-cittadini/usare-spid-cie-per-servizi-fiscali/',
@@ -875,9 +875,9 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
         publishedEn: true,
     },
     'modulo-25-fisco-cittadini/secondo-acconto-imposte-f24': {
-        itPath: '/moduli/modulo-25-fisco-cittadini/secondo-acconto-imposte-scadenza-f24-rate/',
+        itPath: '/moduli/modulo-25-fisco-cittadini/secondo-acconto-imposte-f24-novembre/',
         enPath: '/en/guides/taxes-and-citizens/second-tax-instalment-f24/',
-        publishedEn: false,
+        publishedEn: true,
     },
     'modulo-25-fisco-cittadini/controlli-bancari-fisco-diritti': {
         itPath: '/moduli/modulo-25-fisco-cittadini/controlli-fisco-conti-correnti-autorizzazione-diritti/',
@@ -949,7 +949,7 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
     'modulo-28-cartelle-riscossione/rateizzare-cartelle-ader': {
         itPath: '/moduli/modulo-28-cartelle-riscossione/come-rateizzare-cartelle-agenzia-entrate-riscossione/',
         enPath: '/en/guides/tax-bills-and-collections/split-ader-tax-bill-instalments/',
-        publishedEn: false,
+        publishedEn: true,
     },
     'modulo-28-cartelle-riscossione/sgravio-autotutela-cartelle': {
         itPath: '/moduli/modulo-28-cartelle-riscossione/sgravio-autotutela-cartella-non-dovuta/',
@@ -1010,7 +1010,7 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
     'modulo-29-partita-iva-forfettario/concordato-preventivo-biennale-cpb': {
         itPath: '/moduli/modulo-29-partita-iva-forfettario/concordato-preventivo-biennale-cpb-regole-scadenze/',
         enPath: '/en/guides/self-employment-and-vat/two-year-tax-settlement-cpb/',
-        publishedEn: false,
+        publishedEn: true,
     },
     'modulo-29-partita-iva-forfettario/fatturazione-elettronica-specifiche-1-10': {
         itPath: '/moduli/modulo-29-partita-iva-forfettario/fatturazione-elettronica-2027-specifiche-1-10-codice-rf21/',
@@ -1057,23 +1057,23 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
     // --- FASE 4: Moduli trattenuti integralmente (Blocco 4B) ---
     'modulo-05-grooming-minori/grooming-phases': {
         itPath: '/moduli/modulo-05-grooming-minori/fasi-adescamento-online-grooming/',
-        enPath: '/en/guides/grooming-and-minor-protection/phases-of-online-grooming/',
-        publishedEn: false,
+        enPath: '/en/guides/grooming-and-child-safety/phases-of-online-grooming/',
+        publishedEn: true,
     },
     'modulo-05-grooming-minori/gaming-grooming-safety': {
         itPath: '/moduli/modulo-05-grooming-minori/grooming-nel-gaming-e-chat-vocali/',
-        enPath: '/en/guides/grooming-and-minor-protection/gaming-and-voice-chat-risks/',
-        publishedEn: false,
+        enPath: '/en/guides/grooming-and-child-safety/gaming-and-voice-chat-risks/',
+        publishedEn: true,
     },
     'modulo-05b-grooming-minori/grooming-indicators-kids': {
         itPath: '/moduli/modulo-05b-grooming-minori/grooming-regola-segreto-brutto-bambini/',
         enPath: '/en/guides/grooming-gaming-and-education/the-bad-secret-rule/',
-        publishedEn: false,
+        publishedEn: true,
     },
     'modulo-05b-grooming-minori/child-fear-silent-crisis': {
         itPath: '/moduli/modulo-05b-grooming-minori/cosa-fare-se-minore-ha-paura-e-tace/',
         enPath: '/en/guides/grooming-gaming-and-education/when-a-child-fears-and-stays-silent/',
-        publishedEn: false,
+        publishedEn: true,
     },
     // --- FASE 4: Modulo 08 (Scuola e famiglia digitale) ---
     'modulo-08-scuola-famiglia/digital-pact-family': {
@@ -1084,7 +1084,7 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
     'modulo-08-scuola-famiglia/parental-control-setup': {
         itPath: '/moduli/modulo-08-scuola-famiglia/come-impostare-parental-control-realistico/',
         enPath: '/en/guides/school-and-digital-family/parental-control-setup/',
-        publishedEn: false,
+        publishedEn: true,
     },
     'modulo-08-scuola-famiglia/iscrizione-scuola-online': {
         itPath: '/moduli/modulo-08-scuola-famiglia/iscrizione-scuola-online-guida/',
@@ -1119,7 +1119,7 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
     'modulo-08-scuola-famiglia/grooming-scuola': {
         itPath: '/moduli/modulo-08-scuola-famiglia/grooming-adescamento-online-minori/',
         enPath: '/en/guides/school-and-digital-family/grooming-at-school/',
-        publishedEn: false,
+        publishedEn: true,
     },
     'modulo-08-scuola-famiglia/privacy-foto-minori': {
         itPath: '/moduli/modulo-08-scuola-famiglia/privacy-e-condivisione-foto-minori-online/',
@@ -1134,7 +1134,7 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
     'modulo-08-scuola-famiglia/bullismo-protocollo-scuola': {
         itPath: '/moduli/modulo-08-scuola-famiglia/bullismo-protocollo-e-azioni-della-scuola/',
         enPath: '/en/guides/school-and-digital-family/bullying-school-protocol/',
-        publishedEn: false,
+        publishedEn: true,
     },
     'modulo-08-scuola-famiglia/dsa-bes-orientamento': {
         itPath: '/moduli/modulo-08-scuola-famiglia/dsa-bes-orientamento-base-per-famiglie/',
@@ -1150,7 +1150,7 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
     'modulo-08b-scuola-famiglia/family-digital-agreement': {
         itPath: '/moduli/modulo-08b-scuola-famiglia/patto-digitale-famiglia-regole-condivise/',
         enPath: '/en/guides/school-and-family-deep-dive/family-digital-agreement/',
-        publishedEn: false,
+        publishedEn: true,
     },
     // --- FASE 4: Modulo 16 (Famiglia e minori) ---
     'modulo-16-famiglia-minori/cyberbullismo-24-ore': {
@@ -1171,7 +1171,7 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
     'modulo-16-famiglia-minori/parental-control-realistico': {
         itPath: '/moduli/modulo-16-famiglia-minori/parental-control-realistico-guida/',
         enPath: '/en/guides/family-and-minors/realistic-parental-controls/',
-        publishedEn: false,
+        publishedEn: true,
     },
     'modulo-16-famiglia-minori/sharenting-rischi': {
         itPath: '/moduli/modulo-16-famiglia-minori/sharenting-e-foto-di-minori-online/',
@@ -1244,22 +1244,22 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
     'modulo-21-anziani-caregiver/delega-digitale': {
         itPath: '/moduli/modulo-21-anziani-caregiver/delega-digitale-inps-sanita/',
         enPath: '/en/guides/older-adults-and-caregivers/digital-delegation/',
-        publishedEn: false,
+        publishedEn: true,
     },
     'modulo-21-anziani-caregiver/invalidita-civile-base': {
         itPath: '/moduli/modulo-21-anziani-caregiver/invalidita-civile-domanda-base/',
         enPath: '/en/guides/older-adults-and-caregivers/civil-disability-claim/',
-        publishedEn: false,
+        publishedEn: true,
     },
     'modulo-21-anziani-caregiver/accompagnamento-orientamento': {
         itPath: '/moduli/modulo-21-anziani-caregiver/indennita-di-accompagnamento-guida/',
         enPath: '/en/guides/older-adults-and-caregivers/attendance-allowance/',
-        publishedEn: false,
+        publishedEn: true,
     },
     'modulo-21-anziani-caregiver/legge-104-orientamento': {
         itPath: '/moduli/modulo-21-anziani-caregiver/legge-104-permessi-e-agevolazioni/',
         enPath: '/en/guides/older-adults-and-caregivers/law-104-permits/',
-        publishedEn: false,
+        publishedEn: true,
     },
     'modulo-21-anziani-caregiver/amministratore-sostegno-orientamento': {
         itPath: '/moduli/modulo-21-anziani-caregiver/amministratore-di-sostegno-come-funziona/',
@@ -1269,7 +1269,7 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
     'modulo-21-anziani-caregiver/truffe-anziani-protezione': {
         itPath: '/moduli/modulo-21-anziani-caregiver/truffe-agli-anziani-prevenzione/',
         enPath: '/en/guides/older-adults-and-caregivers/scams-against-older-adults/',
-        publishedEn: false,
+        publishedEn: true,
     },
     'modulo-21-anziani-caregiver/farmaci-fascicolo-sanitario': {
         itPath: '/moduli/modulo-21-anziani-caregiver/fascicolo-sanitario-e-farmaci-anziani/',
@@ -1295,12 +1295,12 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
     'modulo-31-disabilita-legge-104/invalidita-civile-domanda-inps': {
         itPath: '/moduli/modulo-31-disabilita-legge-104/come-fare-domanda-invalidita-civile-inps/',
         enPath: '/en/guides/disability-and-law-104/civil-disability-application/',
-        publishedEn: false,
+        publishedEn: true,
     },
     'modulo-31-disabilita-legge-104/legge-104-permessi-orientamento': {
         itPath: '/moduli/modulo-31-disabilita-legge-104/legge-104-permessi-e-tutele-orientamento/',
         enPath: '/en/guides/disability-and-law-104/law-104-permits-and-protections/',
-        publishedEn: false,
+        publishedEn: true,
     },
     'modulo-31-disabilita-legge-104/carta-europea-disabilita-2026': {
         itPath: '/moduli/modulo-31-disabilita-legge-104/carta-europea-disabilita-domanda-inps/',
@@ -1315,12 +1315,12 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
     'modulo-31-disabilita-legge-104/agevolazioni-disabilita-orientamento': {
         itPath: '/moduli/modulo-31-disabilita-legge-104/agevolazioni-disabilita-dove-verificarle/',
         enPath: '/en/guides/disability-and-law-104/disability-benefits-where-to-check/',
-        publishedEn: false,
+        publishedEn: true,
     },
     'modulo-31-disabilita-legge-104/stato-domanda-invalidita': {
         itPath: '/moduli/modulo-31-disabilita-legge-104/controllare-stato-domanda-invalidita-e-104/',
         enPath: '/en/guides/disability-and-law-104/disability-application-status/',
-        publishedEn: false,
+        publishedEn: true,
     },
     // --- FASE 4: Modulo 18 (Diritti dei consumatori) ---
     'modulo-18-consumatori/reso-online': {
@@ -1397,7 +1397,7 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
     'modulo-19-mobilita/leggere-verbale-multa': {
         itPath: '/moduli/modulo-19-mobilita/multa-come-leggere-il-verbale/',
         enPath: '/en/guides/mobility-and-vehicles/reading-a-fine/',
-        publishedEn: false,
+        publishedEn: true,
     },
     'modulo-19-mobilita/pagare-multa-online': {
         itPath: '/moduli/modulo-19-mobilita/pagare-multa-online-guida/',
@@ -1458,12 +1458,12 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
     'modulo-22-universita-giovani/isee-universitario': {
         itPath: '/moduli/modulo-22-universita-giovani/isee-universitario-guida-pratica/',
         enPath: '/en/guides/university-and-students/university-isee/',
-        publishedEn: false,
+        publishedEn: true,
     },
     'modulo-22-universita-giovani/borse-studio-regionali': {
         itPath: '/moduli/modulo-22-universita-giovani/borse-di-studio-regionali-universita/',
         enPath: '/en/guides/university-and-students/regional-study-grants/',
-        publishedEn: false,
+        publishedEn: true,
     },
     'modulo-22-universita-giovani/alloggi-studenti-cerca': {
         itPath: '/moduli/modulo-22-universita-giovani/alloggi-studenti-cerca-casa/',
@@ -1473,7 +1473,7 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
     'modulo-22-universita-giovani/cv-primo-lavoro-giovani': {
         itPath: '/moduli/modulo-22-universita-giovani/cv-primo-lavoro-guida-giovani/',
         enPath: '/en/guides/university-and-students/first-job-cv/',
-        publishedEn: false,
+        publishedEn: true,
     },
     'modulo-22-universita-giovani/tasse-universitarie-guida': {
         itPath: '/moduli/modulo-22-universita-giovani/tasse-universitarie-scadenze-e-rate/',
@@ -1488,12 +1488,12 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
     'modulo-22-universita-giovani/stage-tirocini-guida': {
         itPath: '/moduli/modulo-22-universita-giovani/stage-e-tirocini-come-funzionano/',
         enPath: '/en/guides/university-and-students/internships/',
-        publishedEn: false,
+        publishedEn: true,
     },
     'modulo-22-universita-giovani/garanzia-giovani-orientamento': {
         itPath: '/moduli/modulo-22-universita-giovani/garanzia-giovani-come-iscriversi/',
         enPath: '/en/guides/university-and-students/youth-guarantee/',
-        publishedEn: false,
+        publishedEn: true,
     },
     'modulo-22-universita-giovani/erasmus-documenti-base': {
         itPath: '/moduli/modulo-22-universita-giovani/erasmus-documenti-e-preparazione/',
@@ -1655,28 +1655,28 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
     'modulo-01b-primo-soccorso/doxxing-sos': {
         itPath: '/moduli/modulo-01b-primo-soccorso/doxxing-rimuovere-indirizzo-telefono-online/',
         enPath: '/en/guides/digital-first-aid-cases/doxxing-remove-address-phone/',
-        publishedEn: false,
+        publishedEn: true,
     },
     'modulo-01b-primo-soccorso/sim-swap-sos': {
         itPath: '/moduli/modulo-01b-primo-soccorso/sim-swapping-cosa-fare-emergenza/',
         enPath: '/en/guides/digital-first-aid-cases/sim-swapping-emergency/',
-        publishedEn: false,
+        publishedEn: true,
     },
     'modulo-01b-primo-soccorso/email-hacked-sos': {
         itPath: '/moduli/modulo-01b-primo-soccorso/email-compromessa-cosa-fare-subito/',
         enPath: '/en/guides/digital-first-aid-cases/compromised-email-first-30-minutes/',
-        publishedEn: false,
+        publishedEn: true,
     },
     'telefono-rubato/telefono-rubato-primi-passi': {
         itPath: '/moduli/telefono-rubato/telefono-rubato-cosa-fare/',
         enPath: '/en/guides/stolen-or-lost-phone/first-10-minutes-stolen-phone/',
-        publishedEn: false,
+        publishedEn: true,
     },
     // --- FASE 4: Modulo 02 (Sicurezza Account e Password) ---
     'modulo-02-account-security/password-strategy': {
         itPath: '/moduli/modulo-02-account-security/creare-password-sicure-strategia/',
         enPath: '/en/guides/account-security/creating-strong-passwords/',
-        publishedEn: false,
+        publishedEn: true,
     },
     'modulo-02-account-security/2fa-activation': {
         itPath: '/moduli/modulo-02-account-security/come-attivare-autenticazione-due-fattori-2fa/',
@@ -1697,7 +1697,7 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
     'modulo-02b-account-security/data-breach-response': {
         itPath: '/moduli/modulo-02b-account-security/data-breach-violazione-dati-cosa-fare/',
         enPath: '/en/guides/privacy-and-security-checkup/data-breach-response/',
-        publishedEn: false,
+        publishedEn: true,
     },
     'modulo-02b-account-security/digital-inheritance-setup': {
         itPath: '/moduli/modulo-02b-account-security/eredita-digitale-contatto-erede-dati/',
@@ -1708,7 +1708,7 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
     'modulo-04-sextortion-ricatti/sextortion-what-is': {
         itPath: '/moduli/modulo-04-sextortion-ricatti/sextortion-riconoscere-il-ricatto/',
         enPath: '/en/guides/sextortion-and-blackmail/sextortion-recognising-blackmail/',
-        publishedEn: false,
+        publishedEn: true,
     },
     'modulo-04-sextortion-ricatti/revenge-porn-legal': {
         itPath: '/moduli/modulo-04-sextortion-ricatti/revenge-porn-diritti-legali-rimozione/',
@@ -1723,13 +1723,13 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
     'modulo-04-sextortion-ricatti/paying-blackmail-risks': {
         itPath: '/moduli/modulo-04-sextortion-ricatti/perche-non-pagare-mai-ricatto-sextortion/',
         enPath: '/en/guides/sextortion-and-blackmail/why-never-pay-blackmail/',
-        publishedEn: false,
+        publishedEn: true,
     },
     // --- FASE 4: Modulo 04b (Sextortion Avanzata) ---
     'modulo-04b-sextortion-ricatti/catfishing-indicators': {
         itPath: '/moduli/modulo-04b-sextortion-ricatti/catfishing-come-riconoscere-profili-falsi/',
         enPath: '/en/guides/sextortion-advanced-protocols/spotting-catfish-profiles/',
-        publishedEn: false,
+        publishedEn: true,
     },
     'modulo-04b-sextortion-ricatti/preserving-digital-evidence': {
         itPath: '/moduli/modulo-04b-sextortion-ricatti/come-salvare-prove-digitali-valore-legale/',
@@ -1766,7 +1766,7 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
     'modulo-06b-stalking-doxxing/unwanted-tracker-detection': {
         itPath: '/moduli/modulo-06b-stalking-doxxing/rilevamento-tracker-sconosciuti-airtag-stalking/',
         enPath: '/en/guides/cyberstalking-legal-protection-and-spyware/unknown-trackers-airtag/',
-        publishedEn: false,
+        publishedEn: true,
     },
     'modulo-06b-stalking-doxxing/spyware-check-guide': {
         itPath: '/moduli/modulo-06b-stalking-doxxing/come-capire-se-hai-virus-spia-spyware-smartphone/',
@@ -1777,7 +1777,7 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
     'modulo-07-privacy-smartphone/app-permissions-audit': {
         itPath: '/moduli/modulo-07-privacy-smartphone/permessi-app-privacy-smartphone/',
         enPath: '/en/guides/smartphone-privacy/app-permissions-audit/',
-        publishedEn: false,
+        publishedEn: true,
     },
     'modulo-07-privacy-smartphone/public-private-choice': {
         itPath: '/moduli/modulo-07-privacy-smartphone/profilo-pubblico-privato-differenze-sicurezza/',
@@ -1875,7 +1875,7 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
     'modulo-15-sicurezza-avanzata/backup-3-2-1': {
         itPath: '/moduli/modulo-15-sicurezza-avanzata/backup-3-2-1-spiegato-semplice/',
         enPath: '/en/guides/advanced-digital-security/backup-3-2-1-rule/',
-        publishedEn: false,
+        publishedEn: true,
     },
     'modulo-15-sicurezza-avanzata/privacy-smartphone-impostazioni': {
         itPath: '/moduli/modulo-15-sicurezza-avanzata/privacy-smartphone-impostazioni-essenziali/',
@@ -1895,7 +1895,7 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
     'modulo-15-sicurezza-avanzata/pulizia-sessioni-digitale': {
         itPath: '/moduli/modulo-15-sicurezza-avanzata/pulizia-sessioni-google-apple-meta/',
         enPath: '/en/guides/advanced-digital-security/session-cleanup-google-apple-meta/',
-        publishedEn: false,
+        publishedEn: true,
     },
     'modulo-15-sicurezza-avanzata/controllo-app-collegate': {
         itPath: '/moduli/modulo-15-sicurezza-avanzata/controllo-app-e-servizi-collegati/',
@@ -1905,7 +1905,7 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
     'modulo-15-sicurezza-avanzata/verifica-mail-falsa': {
         itPath: '/moduli/modulo-15-sicurezza-avanzata/come-verificare-una-mail-falsa/',
         enPath: '/en/guides/advanced-digital-security/spot-a-fake-email/',
-        publishedEn: false,
+        publishedEn: true,
     },
     'modulo-15-sicurezza-avanzata/dns-sicuro-vpn': {
         itPath: '/moduli/modulo-15-sicurezza-avanzata/dns-sicuro-e-vpn-quando-servono/',
@@ -2068,7 +2068,7 @@ export const TEMPLATE_ROUTES: Record<string, DynamicSlugMapping> = {
     'patente-crediti-cantieri': {
         itPath: '/modelli/patente-crediti-cantieri/',
         enPath: '/en/templates/construction-site-credit-licence/',
-        publishedEn: false,
+        publishedEn: true,
     },
     'disconoscimento-operazioni-bancarie-frode': {
         itPath: '/modelli/disconoscimento-operazioni-bancarie-frode/',
@@ -2164,12 +2164,12 @@ export const TEMPLATE_ROUTES: Record<string, DynamicSlugMapping> = {
     'assegno-inclusione': {
         itPath: '/modelli/assegno-inclusione/',
         enPath: '/en/templates/assegno-inclusione/',
-        publishedEn: false,
+        publishedEn: true,
     },
     'carta-dedicata-a-te': {
         itPath: '/modelli/carta-dedicata-a-te/',
         enPath: '/en/templates/carta-dedicata-a-te/',
-        publishedEn: false,
+        publishedEn: true,
     },
     'rateizzazione-ader': {
         itPath: '/modelli/rateizzazione-ader/',
@@ -2179,12 +2179,12 @@ export const TEMPLATE_ROUTES: Record<string, DynamicSlugMapping> = {
     'esenzione-canone-rai-non-detenzione': {
         itPath: '/modelli/esenzione-canone-rai-non-detenzione/',
         enPath: '/en/templates/tv-licence-exemption-declaration/',
-        publishedEn: false,
+        publishedEn: true,
     },
     'bonus-natale-100-euro': {
         itPath: '/modelli/bonus-natale-100-euro/',
         enPath: '/en/templates/christmas-bonus-allowance/',
-        publishedEn: false,
+        publishedEn: true,
     },
 }
 export const TIP_ROUTES: Record<string, DynamicSlugMapping> = Object.fromEntries(

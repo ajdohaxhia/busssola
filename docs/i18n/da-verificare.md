@@ -972,3 +972,44 @@ Audit delle fonti il 13/12/2026 sulle 69 URL uniche citate nelle 109 schede. Reg
 - **Controlli** (`scripts/validate-i18n.ts`): nuova verifica che le 98 schede EN pubblicate esistano in `out/en/tips/<slug>/index.html` e che il numero di trattenute coincida con quelle marcate `publishedEn: false` in `routeConfig.ts` (oggi **11**); il controllo disclaimers TUF copre anche le lezioni di `en/guides/sole-traders-and-chamber-of-commerce/` (modulo `soldi`).
 - *Nota (Bassa)*: `da-verificare.md` §32 segnala `carta-dedicata-a-te` e `esenzione-canone-rai-non-detenzione` come template trattenuti per fonte 404, mentre le omonime life hack sono pubblicate in EN. Sono contenuti diversi (kit vs scheda): nessuna incoerenza nei dati, ma il doppio stato va ricordato in Phase 5.
 - *Nota (Bassa)*: le card Home puntano a percorsi italiani (`/moduli/...`, `/tips/`) e `LocalizedLink` le risolve verso `/en/...`; se una route EN manca, il link resta italiano come fallback dichiarato.
+
+---
+
+## 36. Allineamento a `main` 032e2d9 — link ufficiali, lezioni e modelli (13 dicembre 2026)
+
+Dopo il merge di `origin/main` (`032e2d9`) in `feat/english` (`e438686`), le correzioni italiane sono state riportate nei file nuovi (`src/app/(it)/...`, `src/components/pages/...`) e confrontate con il sito live: le pagine italiane generate risultano identiche a `https://busssola.com` (a parte testata e footer) per home, bonus-2027, confronti, guide, ISEE, pensioni, scadenze, glossario, scuola genitori, tool e per un campione di lezioni, modelli, trucchi e notizie.
+
+### 36.1 Link italiani corretti (commit separato)
+
+- **Minori e famiglia**: link specifici a Save the Children (`adescamento-online-che-cos-e-come-riconoscerlo`, `educazione-digitale-e-la-guida-con-consigli-genitori-e-adulti`), Polizia di Stato (`articolo/247` pedofilia online, `articolo/232` bullismo), Garante Privacy (`/temi/cyberbullismo`, `/it/home/doveri`), AGCOM (`/parental-control`). Rimossi i link Azzurro e MIM non più attivi.
+- **Emergenze e sicurezza**: Polizia di Stato `articolo/10309` (computer sicuro) per phishing e SIM swap; `myaccount.google.com/security` per email compromessa; Garante `/it/home/doveri` per backup, sessioni e permessi app; Apple Support `102146` per i tracker (rimossa la fonte Google Android 404).
+- **INPS**: nuove schede `dettaglio-scheda` per NASpI (`50593`), DIS-COLL (`50183`), ADI, SFL, Assegno Unico (`55984`), Bonus Asilo Nido (`51105`), invalidità civile (`50004`), certificato introduttivo, permessi 104 (`50098`), delega identità digitale, patronati, certificati di malattia, TFS/TFR, Portale unico ISEE, tipologie ISEE (`49936`), pensione di vecchiaia. Rimossa la scheda Carta Acquisti (nessuna pagina INPS attiva).
+- **Polizia di Stato**: `articolo/1087` (passaporto), `articolo/191` (minori), `articolo/15002` (permesso di soggiorno), `articolo/356` (truffe agli anziani), `articolo/10340` (truffe), `articolo/46` (stradale), oltre ai link su minori/emergenze.
+- **Altri enti**: Banca d'Italia (`compiti/sispaga-mercati/index.html`, `pubblicazioni/guide-bi/index.html`), AGID (firma elettronica qualificata e prestatori fiduciari), ARERA (`consumatori`, `consumatori/bonus-sociale`), Agenzia delle Entrate (`prenota-un-appuntamento`, `schede/pagamenti/f24`), MUR (`aree-tematiche/universita`), RAI (`canone.rai.it` home), Gazzetta Ufficiale per il D.P.R. 74/2013 sul riscaldamento.
+
+### 36.2 Link ancora non raggiungibili (audit `check_external_links.py`)
+
+Audit finale `python3 scripts/check_external_links.py`: **447 URL su 495 rispondono 200**; restano 29 risposte 404, 5 403, 5 000, 3 400, 1 503 e 1 509. La maggior parte dei 404 è in `src/data/news.ts` (Fase 5 non iniziata) e in `officialSources.ts` per voci non più referenziate. Restano poi le lezioni/modelli trattenuti:
+
+- `modulo-18-consumatori/garanzia-legale`: pagina AGCM `garanzia-legale` 404.
+- `modulo-18-consumatori/recesso-14-giorni`: `consumatori.it/recesso-ripensamento/` 404.
+- `modulo-19-mobilita/bollo-auto-guida`: `iservizi.aci.it/VisualizzaBollo/` 503.
+- `modulo-22-universita-giovani/alloggi-studenti-cerca`: scheda Agenzia Entrate sulle detrazioni affitto studenti 404.
+- `modulo-12-lavoro-diritti/stage-tirocinio-diritti-guida`: pagina Tirocini del Ministero del Lavoro 404.
+- `modulo-06-stalking-doxxing/ex-partner-shared-accounts`: `ssd.eff.org` 404.
+- `modulo-20-sanita-territoriale/invalidita-civile-orientamento`: testo italiano ancora basato sulla doppia procedura con domanda entro 90 giorni, superata dal D.Lgs. 62/2024 e dal Messaggio INPS n. 4115/2026.
+- `src/data/life-hacks.ts`: restano trattenuti `scaricare-ricevuta-prima-chiudere` (AGID Difensore civico digitale 404) e `screenshot-con-data-ora` (`informaticaforense.it` non raggiungibile).
+
+### 36.3 Errori italiani trovati e non corretti (da decidere)
+
+1. **Life hack IMU** (`calcolo-f24-saldo-imu-senza-errori`): il testo italiano parla ancora di «sanzioni del 30%», mentre dal 1° settembre 2024 la sanzione ordinaria per omesso versamento è il **25%** (D.Lgs. 87/2024; 12,5% entro 90 giorni; ravvedimento 0,0833%/1,25%/1,39%). Fonte: Agenzia delle Entrate, «Ravvedimento operoso». La versione EN del trucco resta allineata all'italiano (30%) per non introdurre un dato divergente; da correggere in italiano.
+2. **Modello IT-Wallet** (`it-wallet`): i documenti e i passi italiani citano ancora «SPID (livello 2) o CIE 3.0» senza il requisito **CIE fisica + smartphone NFC** per aggiungere i documenti su App IO. La lezione `come-usare-it-wallet-app-io` è stata corretta da `main`, il modello no. Fonte: `https://wallet.gov.it/come-iniziare/`. Il modello resta `publishedEn: false`.
+3. **Modello cedolare secca**: la fonte primaria `agenziaentrate.gov.it/.../infogen-cedolare-secca-affitti-agevolazioni` è 404; il modello resta `publishedEn: false`.
+4. **ALCUNE voci di `officialSources.ts`** (fringe benefit, bonus psicologo, cedolare, Carta Acquisti rimossa) restano 404 ma non sono più referenziate dalle pagine pubblicate; vanno ripulite in una revisione successiva.
+
+### 36.4 Lezioni e modelli EN pubblicati in questo allineamento
+
+- **Lezioni**: 69 lezioni trattenute sono state tradotte e pubblicate (moduli 01b, 02, 02b, 04, 04b, 05, 05b, 06b, 07, 08, 08b, 09, 10, 11, 12, 13, 14, 15, 16, 17, 19, 21, 22, 23, 25, 28, 29, 31, telefono-rubato). Restano 7 lezioni in italiano per fonte morta o testo superato (elenco §36.2). Totale EN: 321 lezioni su 328.
+- **Modelli**: pubblicati `assegno-inclusione`, `carta-dedicata-a-te`, `patente-crediti-cantieri`, `esenzione-canone-rai-non-detenzione`, `bonus-natale-100-euro`. Restano trattenuti `it-wallet` (testo superato) e `cedolare-secca` (fonte 404). Totale EN: 51 kit.
+- **Trucchi**: 9 schede trattenute sono state pubblicate; restano 2 (elenco §36.2). Totale EN: 107 trucchi. Le etichette italiane sono state tradotte anche nei badge e nel percorso dei trucchi.
+- **Pagine**: pubblicate `/en/deadlines/`, `/en/deadlines/annual-calendar/`, `/en/benefits-guide/`, `/en/isee-guide/`, `/en/pensions-guide/`, `/en/tax-guides/`, `/en/tax-guides/f24-tax-payments/`, `/en/tax-guides/tax-bill-instalments/`, i 4 strumenti EN.

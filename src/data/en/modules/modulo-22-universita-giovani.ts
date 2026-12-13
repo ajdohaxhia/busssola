@@ -20,35 +20,10 @@ export const EN_MODULO_22: EnglishModuleTranslation = {
     mainEntity: 'Università / Commissione Europea',
     topProcedures: ['Paying university tuition', 'Suspending or withdrawing from studies', 'Erasmus paperwork'],
     italianOnlyLessons: {
-        'isee-universitario': held(
-            'isee-universitario',
-            'University ISEE',
-            'Source https://www.inps.it/it/it/dettaglio-approfondimento.schede-informative.50088.isee-precompilato.html returns HTTP 404.',
-        ),
-        'borse-studio-regionali': held(
-            'borse-studio-regionali',
-            'Regional Study Grants',
-            'Source https://www.mur.gov.it/it/aree-tematiche/universita/studenti/diritto-allo-studio-universitario returns HTTP 404.',
-        ),
         'alloggi-studenti-cerca': held(
             'alloggi-studenti-cerca',
             'Student Housing',
             'Source https://www.agenziaentrate.gov.it/portale/web/guest/schede/agevolazioni/detrazioni-spese-affitto-studenti-fuori-sede returns HTTP 404.',
-        ),
-        'cv-primo-lavoro-giovani': held(
-            'cv-primo-lavoro-giovani',
-            'First-Job CV',
-            'Source https://www.anpal.gov.it/ is unreachable (no HTTP response on repeated attempts).',
-        ),
-        'stage-tirocini-guida': held(
-            'stage-tirocini-guida',
-            'Internships and Traineeships',
-            'Source https://www.lavoro.gov.it/temi-e-priorita/politiche-attive-del-lavoro/Pagine/Tirocini.aspx returns HTTP 404.',
-        ),
-        'garanzia-giovani-orientamento': held(
-            'garanzia-giovani-orientamento',
-            'Youth Guarantee',
-            'Source https://www.anpal.gov.it/garanzia-giovani is unreachable (no HTTP response on repeated attempts).',
         ),
     },
     lessons: {
@@ -285,6 +260,440 @@ export const EN_MODULO_22: EnglishModuleTranslation = {
                     title: 'Erasmus+ programme',
                     organization: 'Commissione Europea',
                     usedFor: 'General programme rules',
+                },
+            ],
+        },
+        'isee-universitario': {
+            id: 'isee-universitario',
+            title: 'University ISEE',
+            audience: ['studenti'],
+            mainEntity: 'INPS',
+            summary:
+                'The income indicator needed to reduce university tuition fees and access services.',
+            synthesis:
+                'The University ISEE is a variant of the standard ISEE model specific to study-right benefits. It determines your contribution band (tuition fees) and access to study grants and student collaborations (150 hours).',
+            prerequisites: [
+                'DSU (Single Substitute Declaration) completed',
+                'Codice Fiscale of every household member',
+            ],
+            whenToDo:
+                'Usually between January and October each year, for enrolment in the following academic year.',
+            doNow: [
+                'Collect your household’s documents (income and assets from two years earlier).',
+                'Go to the INPS website and use the “ISEE Precompilato” service to speed things up.',
+                'Make sure you tick the box for “prestazioni agevolate per il diritto allo studio universitario” (subsidised benefits for university study rights).',
+                'State which student the ISEE is for (the student’s Codice Fiscale).',
+                'Once you have the certificate, check that the university acquires it automatically (usually via consent on the student portal).',
+            ],
+            steps: [
+                'Collect your household’s documents (income and assets from two years earlier).',
+                'Go to the INPS website and use the “ISEE Precompilato” service to speed things up.',
+                'Make sure you tick the box for “prestazioni agevolate per il diritto allo studio universitario” (subsidised benefits for university study rights).',
+                'State which student the ISEE is for (the student’s Codice Fiscale).',
+                'Once you have the certificate, check that the university acquires it automatically (usually via consent on the student portal).',
+            ],
+            dontDo: [
+                'Do not wait until the last day before the tuition deadline: issuing the ISEE takes about 10-15 days.',
+                'Do not get the household composition wrong (especially if the student lives away from home but is not “independent” for tax purposes).',
+                'Do not submit the ordinary ISEE if the university specifically requires the one “for university benefits”.',
+            ],
+            commonErrors: [
+                'Forgetting to enter the closing balances and average balances of all current accounts and prepaid cards.',
+                'Getting the university student’s details wrong in section C of the DSU.',
+                'Not updating the ISEE after significant income changes (the ISEE Corrente may be available).',
+            ],
+            askHelpWhen: [
+                'If your parents are separated or divorced (specific household rules apply).',
+                'If you are a foreign student with family abroad (you need the ISEE Parificato).',
+            ],
+            whoCanHelp: [
+                'CAF (free ISEE service)',
+                'University student registry',
+                'Study Rights Office',
+            ],
+            whereToDo: 'Online on the INPS website or at a CAF.',
+            timeToComplete: '1 hour to collect the data, 15 minutes to submit online.',
+            practicalDisclaimer:
+                'For university purposes the ISEE usually expires on 31 December, but tuition deadlines vary from university to university.',
+            sources: [
+                {
+                    title: 'ISEE Precompilato (in Italian)',
+                    organization: 'INPS',
+                    usedFor: 'Online application procedure.',
+                },
+                {
+                    title: 'Guide to the University ISEE (in Italian)',
+                    organization: 'Andisu',
+                    usedFor: 'Regulatory details on study rights.',
+                },
+            ],
+            checklist: [
+                'Average account balances collected',
+                'Household income entered',
+                '“Diritto allo studio” box ticked',
+                'Student’s Codice Fiscale entered',
+                'University authorisation checked',
+            ],
+            faqs: [
+                {
+                    q: '“University ISEE”: when is it needed?',
+                    a: 'Usually between January and October each year, for enrolment in the following academic year.',
+                },
+                {
+                    q: '“University ISEE”: where do I do it?',
+                    a: 'Online on the INPS website or at a CAF.',
+                },
+                {
+                    q: '“University ISEE”: how long does it take?',
+                    a: 'Approximate time: 1 hour to collect the data, 15 minutes to submit online.',
+                },
+                {
+                    q: '“University ISEE”: what is the commonest mistake to avoid?',
+                    a: 'Forgetting to enter the closing balances and average balances of all current accounts and prepaid cards.',
+                },
+            ],
+        },
+        'borse-studio-regionali': {
+            id: 'borse-studio-regionali',
+            title: 'Regional Study Grants',
+            audience: ['studenti'],
+            mainEntity: 'Regional study-right agencies',
+            summary:
+                'How to obtain financial contributions, bed places and free meals through the regional agencies.',
+            synthesis:
+                'Each Region has an agency (e.g. EDiSU, ER.GO, DiSCo) that manages study grants based on income (ISEE) and merit (CFU). Benefits include a cash sum, tuition exemption and subsidised access to canteens and halls of residence.',
+            prerequisites: [
+                'Enrolment at an Italian university',
+                'University ISEE below the required threshold (usually 24-26k)',
+            ],
+            whenToDo:
+                'Between July and September (dates vary by Region and student type: first-year or later years).',
+            doNow: [
+                'Find the regional study-right agency for your university.',
+                'Read the current academic year’s “Bando Unico” (single call) carefully.',
+                'Fill in the online application on the regional agency’s website.',
+                'Attach the university ISEE (or authorise the agency to retrieve it from the INPS database).',
+                'Check the provisional and final rankings regularly.',
+            ],
+            steps: [
+                'Find the regional study-right agency for your university.',
+                'Read the current academic year’s “Bando Unico” (single call) carefully.',
+                'Fill in the online application on the regional agency’s website.',
+                'Attach the university ISEE (or authorise the agency to retrieve it from the INPS database).',
+                'Check the provisional and final rankings regularly.',
+            ],
+            dontDo: [
+                'Do not forget to upload the matriculation number as soon as you receive it.',
+                'Do not miss the deadlines: even one day late means exclusion.',
+                'Do not give false information: checks are strict and require full repayment of the benefit with penalties.',
+            ],
+            commonErrors: [
+                'Forgetting to confirm the online application (a final click is often needed after uploading).',
+                'Not reaching the minimum number of CFU by the summer deadline to keep the grant.',
+                'Getting the student status wrong (in sede, pendolare, fuori sede — living at home, commuting or living away).',
+            ],
+            askHelpWhen: [
+                'If you have problems calculating the required CFU.',
+                'If you are “idoneo non beneficiario” (eligible but not funded because the budget ran out).',
+            ],
+            whoCanHelp: [
+                'Public Relations Office of the regional agency',
+                'Student representatives',
+                'University associations',
+            ],
+            whereToDo: 'The regional study-right agency’s web portal.',
+            timeToComplete: '45 minutes.',
+            practicalDisclaimer:
+                'If you drop out or fail to earn the minimum credits within the year, you will have to repay the grant money.',
+            sources: [
+                {
+                    title: 'University study rights (in Italian)',
+                    organization: 'Ministry of University and Research',
+                    usedFor: 'National legal framework.',
+                },
+                {
+                    title: 'Official regional agency website (e.g. EDISU, in Italian)',
+                    organization: 'Regional DSU Agencies',
+                    usedFor: 'Details of calls and deadlines.',
+                },
+            ],
+            checklist: [
+                'Regional call read',
+                'University ISEE obtained',
+                'Online application submitted',
+                'Required CFU checked',
+                'Rankings checked',
+            ],
+            faqs: [
+                {
+                    q: '“Regional study grants”: when is it needed?',
+                    a: 'Between July and September (dates vary by Region and student type: first-year or later years).',
+                },
+                {
+                    q: '“Regional study grants”: where do I do it?',
+                    a: 'The regional study-right agency’s web portal.',
+                },
+                {
+                    q: '“Regional study grants”: how long does it take?',
+                    a: 'Approximate time: 45 minutes.',
+                },
+                {
+                    q: '“Regional study grants”: what is the commonest mistake to avoid?',
+                    a: 'Forgetting to confirm the online application (a final click is often needed after uploading).',
+                },
+            ],
+        },
+        'cv-primo-lavoro-giovani': {
+            id: 'cv-primo-lavoro-giovani',
+            title: 'First-Job CV',
+            audience: ['studenti'],
+            mainEntity: 'Ministero del Lavoro',
+            summary:
+                'How to make the most of your skills even if you have no specific work experience yet.',
+            synthesis:
+                'Your first CV should focus on education, soft skills and extracurricular experience (volunteering, sport, small jobs). It must be clean, clear and tailored to the company you send it to.',
+            prerequisites: ['A professional email address (e.g. name.surname@mail.com)'],
+            whenToDo:
+                'Already during your final year of study or immediately after graduating.',
+            doNow: [
+                'Choose a readable format (Europass or a modern template on Canva).',
+                'Put your contact details prominently at the top.',
+                'Write a short 3-line “Profile” summarising who you are and what you are looking for.',
+                'Describe your education in detail, highlighting relevant theses or projects.',
+                'Add digital skills, languages (with certifications) and meaningful hobbies.',
+            ],
+            steps: [
+                'Choose a readable format (Europass or a modern template on Canva).',
+                'Put your contact details prominently at the top.',
+                'Write a short 3-line “Profile” summarising who you are and what you are looking for.',
+                'Describe your education in detail, highlighting relevant theses or projects.',
+                'Add digital skills, languages (with certifications) and meaningful hobbies.',
+            ],
+            dontDo: [
+                'Do not lie: lies are easily exposed in an interview.',
+                'Do not send the same identical CV to 100 different companies: always tailor it.',
+                'Do not go beyond 1-2 pages: recruiters have little time.',
+            ],
+            commonErrors: [
+                'Spelling or grammar mistakes (always have someone proofread).',
+                'Including an unprofessional photo (e.g. cropped from a party).',
+                'Forgetting the personal-data processing consent (GDPR).',
+            ],
+            askHelpWhen: [
+                'If you get no replies after many applications (your CV may need rewriting).',
+                'If you are unsure how to describe a particular experience.',
+            ],
+            whoCanHelp: [
+                'University Career Service',
+                'Centri per l’Impiego (public employment centres, orientation service)',
+                'The municipal Informagiovani (youth information desk)',
+            ],
+            whereToDo: 'On a computer.',
+            timeToComplete: '2-3 hours for a good first version.',
+            practicalDisclaimer:
+                'Always accompany the CV with a short cover letter in the body of the email.',
+            sources: [
+                {
+                    title: 'Europass: Create your CV',
+                    organization: 'European Union',
+                    usedFor: 'Official CV creation tool.',
+                },
+                {
+                    title: 'Job orientation (in Italian)',
+                    organization: 'Ministry of Labour',
+                    usedFor: 'Tips for active job searching.',
+                },
+            ],
+            checklist: [
+                'Professional email used',
+                'Education described well',
+                'Soft skills included',
+                'Spell check done',
+                'GDPR clause included',
+            ],
+            faqs: [
+                {
+                    q: '“First-job CV”: when is it needed?',
+                    a: 'Already during your final year of study or immediately after graduating.',
+                },
+                {
+                    q: '“First-job CV”: where do I do it?',
+                    a: 'On a computer.',
+                },
+                {
+                    q: '“First-job CV”: how long does it take?',
+                    a: 'Approximate time: 2-3 hours for a good first version.',
+                },
+                {
+                    q: '“First-job CV”: what is the commonest mistake to avoid?',
+                    a: 'Spelling or grammar mistakes (always have someone proofread).',
+                },
+            ],
+        },
+        'stage-tirocini-guida': {
+            id: 'stage-tirocini-guida',
+            title: 'Internships and Traineeships',
+            audience: ['studenti', 'lavoratori'],
+            mainEntity: 'Ministero del Lavoro',
+            summary:
+                'Rights, duties and differences between a curricular internship (for university) and an extracurricular one (for work).',
+            synthesis:
+                'An internship is not an employment contract but a training pathway. A curricular traineeship is part of the study plan and is often unpaid. The extracurricular one is for recent graduates or unemployed people and always requires a minimum expense reimbursement.',
+            prerequisites: [
+                'Agreement between the promoting body (e.g. university) and the host company',
+            ],
+            whenToDo:
+                'During your studies to earn CFU or after graduation to enter the job market.',
+            doNow: [
+                'Check that there is a “Progetto Formativo” (training project) signed by you, the company and the tutor.',
+                'Check the maximum weekly hours (usually 40).',
+                'Make sure you are covered by INAIL insurance (paid by the promoting body).',
+                'Request the skills certificate at the end of the internship.',
+                'If it is extracurricular, check that the expense reimbursement meets the regional minimum (e.g. 600-800€).',
+            ],
+            steps: [
+                'Check that there is a “Progetto Formativo” (training project) signed by you, the company and the tutor.',
+                'Check the maximum weekly hours (usually 40).',
+                'Make sure you are covered by INAIL insurance (paid by the promoting body).',
+                'Request the skills certificate at the end of the internship.',
+                'If it is extracurricular, check that the expense reimbursement meets the regional minimum (e.g. 600-800€).',
+            ],
+            dontDo: [
+                'Do not let yourself replace an employee: an intern must learn, not cover staffing shortages.',
+                'Do not accept extracurricular internships with no expense reimbursement at all: it is illegal.',
+            ],
+            commonErrors: [
+                'Not having a company tutor as a reference point.',
+                'Carrying out dangerous tasks or tasks not included in the training project.',
+                'Thinking an internship entitles you to paid holidays or sick leave (only agreed permits exist).',
+            ],
+            askHelpWhen: [
+                'If the company asks you to work alone or with excessive responsibility.',
+                'If the expense reimbursement is not paid.',
+            ],
+            whoCanHelp: [
+                'University internship office',
+                'Centro per l’Impiego (public employment centre)',
+                'National Labour Inspectorate (for abuses)',
+            ],
+            whereToDo: 'Companies, public bodies or professional firms.',
+            timeToComplete: 'From 2 to 6 months.',
+            practicalDisclaimer:
+                'An internship does not accrue pension contributions, but it counts as experience on your CV.',
+            sources: [
+                {
+                    title: 'Internship guidelines (in Italian)',
+                    organization: 'Ministry of Labour',
+                    usedFor: 'National internship rules.',
+                },
+            ],
+            checklist: [
+                'Training project signed',
+                'Tutor identified',
+                'INAIL cover active',
+                'Expense reimbursement agreed',
+                'Attendance register completed',
+            ],
+            faqs: [
+                {
+                    q: '“Internships and traineeships”: when is it needed?',
+                    a: 'During your studies to earn CFU or after graduation to enter the job market.',
+                },
+                {
+                    q: '“Internships and traineeships”: where do I do it?',
+                    a: 'Companies, public bodies or professional firms.',
+                },
+                {
+                    q: '“Internships and traineeships”: how long does it take?',
+                    a: 'Approximate time: from 2 to 6 months.',
+                },
+                {
+                    q: '“Internships and traineeships”: what is the commonest mistake to avoid?',
+                    a: 'Not having a company tutor as a reference point.',
+                },
+            ],
+        },
+        'garanzia-giovani-orientamento': {
+            id: 'garanzia-giovani-orientamento',
+            title: 'Youth Guarantee',
+            audience: ['studenti', 'lavoratori'],
+            mainEntity: 'Ministero del Lavoro',
+            summary:
+                'The European programme to boost employment among young people under 30 (or 35).',
+            synthesis:
+                'Garanzia Giovani (Youth Guarantee) offers training courses, paid internships and hiring incentives. It targets NEETs (young people not in education, employment or training).',
+            prerequisites: [
+                'Aged between 15 and 29 (extended to 34 in some regions)',
+                'Being unemployed or not attending a course of study',
+            ],
+            whenToDo:
+                'Immediately after finishing your studies if you cannot find work.',
+            doNow: [
+                'Register online on the SIISL portal (siisl.lavoro.gov.it) or on the dedicated regional website.',
+                'Go to the Centro per l’Impiego for the “profiling interview”.',
+                'Sign the “Patto di Servizio Personalizzato” (personalised service agreement).',
+                'Choose among the available measures: training, internship, support for self-employment.',
+                'Monitor the dedicated job offers on the portal.',
+            ],
+            steps: [
+                'Register online on the SIISL portal (siisl.lavoro.gov.it) or on the dedicated regional website.',
+                'Go to the Centro per l’Impiego for the “profiling interview”.',
+                'Sign the “Patto di Servizio Personalizzato” (personalised service agreement).',
+                'Choose among the available measures: training, internship, support for self-employment.',
+                'Monitor the dedicated job offers on the portal.',
+            ],
+            dontDo: [
+                'Do not refuse more than one suitable offer: you could lose your beneficiary status.',
+                'Do not forget to update your contact details on the portal.',
+            ],
+            commonErrors: [
+                'Thinking it is a direct cash benefit (it is a package of services, not a cheque).',
+                'Registering while still a student (you would be automatically rejected by the checks).',
+            ],
+            askHelpWhen: [
+                'If 4 months after registering you have not yet been contacted for the first interview.',
+                'If you have problems accessing the SIISL portal.',
+            ],
+            whoCanHelp: [
+                'Centro per l’Impiego (CPI)',
+                'Accredited employment agencies',
+                'Informagiovani',
+            ],
+            whereToDo:
+                'Online (SIISL) and at the local Centro per l’Impiego.',
+            timeToComplete: '15 minutes to register online.',
+            practicalDisclaimer:
+                'The programme is funded by the European Union and managed by the individual Regions.',
+            sources: [
+                {
+                    title: 'Garanzia Giovani Italia (in Italian)',
+                    organization: 'Ministry of Labour',
+                    usedFor: 'Programme access and rules.',
+                },
+            ],
+            checklist: [
+                'SIISL registration done',
+                'CPI interview completed',
+                'Service agreement signed',
+                'Profiling obtained',
+                'Course or internship chosen',
+            ],
+            faqs: [
+                {
+                    q: '“Youth Guarantee”: when is it needed?',
+                    a: 'Immediately after finishing your studies if you cannot find work.',
+                },
+                {
+                    q: '“Youth Guarantee”: where do I do it?',
+                    a: 'Online (SIISL) and at the local Centro per l’Impiego.',
+                },
+                {
+                    q: '“Youth Guarantee”: how long does it take?',
+                    a: 'Approximate time: 15 minutes to register online.',
+                },
+                {
+                    q: '“Youth Guarantee”: what is the commonest mistake to avoid?',
+                    a: 'Thinking it is a direct cash benefit (it is a package of services, not a cheque).',
                 },
             ],
         },

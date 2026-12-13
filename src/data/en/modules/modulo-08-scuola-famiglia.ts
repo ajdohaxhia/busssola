@@ -16,29 +16,6 @@ export const EN_MODULO_08: EnglishModuleTranslation = {
         'Paying school fees with PagoInRete',
         'Reacting to cyberbullying and protecting children’s photos',
     ],
-    italianOnlyLessons: {
-        'parental-control-setup': {
-            id: 'parental-control-setup',
-            title: 'How to Set Up Parental Controls',
-            summary:
-                'Currently available only in Italian while the Polizia Postale parents page referenced in the lesson (HTTP 404) is replaced with a working official link.',
-            reason: 'Source https://www.commissariatodips.it/consigli/per-i-genitori/index.html returns HTTP 404.',
-        },
-        'grooming-scuola': {
-            id: 'grooming-scuola',
-            title: 'Grooming',
-            summary:
-                'Currently available only in Italian while the Polizia Postale grooming page referenced in the lesson (HTTP 404) is replaced with a working official link.',
-            reason: 'Source https://www.commissariatodips.it/consigli/per-i-genitori/adescamento-online-grooming/index.html returns HTTP 404.',
-        },
-        'bullismo-protocollo-scuola': {
-            id: 'bullismo-protocollo-scuola',
-            title: 'Bullying: The School Protocol',
-            summary:
-                'Currently available only in Italian while the Ministry of Education bullying page referenced in the lesson (HTTP 404) is replaced with a working official link.',
-            reason: 'Source https://www.miur.gov.it/bullismo-e-cyberbullismo returns HTTP 404.',
-        },
-    },
     lessons: {
         'digital-pact-family': {
             id: 'digital-pact-family',
@@ -106,6 +83,77 @@ export const EN_MODULO_08: EnglishModuleTranslation = {
                     title: 'Handbook for parents',
                     organization: 'Generazioni Connesse',
                     usedFor: 'Digital pact templates',
+                },
+            ],
+        },
+        'parental-control-setup': {
+            id: 'parental-control-setup',
+            title: 'How to Set Up Parental Controls',
+            seoTitle: 'Parental Controls on iPhone, Android and Game Consoles',
+            seoDescription:
+                'How to set daily time limits, explicit-content filters, in-app purchase blocking and bedtime on iPhone, Android and game consoles without turning protection into spying.',
+            audience: ['parents'],
+            mainEntity: 'Google / Apple / Amazon',
+            summary:
+                'A technical guide to setting time limits and content filters on iPhone, Android and game consoles.',
+            prerequisites: ['Parent’s smartphone', 'Child’s smartphone'],
+            whatToPrepare: ['Access to the child’s accounts (Google or Apple)'],
+            estimatedCosts: 'Free (using the built-in system features)',
+            timeToComplete: '20 minutes',
+            steps: [
+                'For Android: download and use the “Google Family Link” app',
+                'For iPhone: use “Family Sharing” and “Screen Time”',
+                'Turn on the explicit-content filter on Google Search and YouTube',
+                'Set up automatic blocking of in-app purchases (to avoid runaway spending)',
+                'Set the daily time limit and the “bedtime” hour',
+                'Explain to your child why you are doing it: it is protection, not spying',
+            ],
+            officialLinksV2: [
+                {
+                    useWhen: 'If you suspect that the child is viewing dangerous content despite the filters',
+                    beforeOpening: [],
+                },
+            ],
+            commonErrors: [
+                'Thinking that parental controls can replace dialogue',
+                'Using unlock passwords that are too easy (for example a date of birth)',
+                'Not checking location permissions',
+            ],
+            dontDo: [
+                'Do not spy on every single message: respect the child’s privacy if there are no danger signs',
+            ],
+            ifYouHaveProblems: [
+                'Check the official Apple Support or Google Help guides for the technical steps specific to your model',
+            ],
+            checklist: [
+                'Family Link or Screen Time set up',
+                'Purchase blocking active',
+                'Explicit-content filter active',
+                'Switch-off time set',
+            ],
+            sources: [
+                {
+                    title: 'Guide to minors’ online safety',
+                    organization: 'Polizia Postale',
+                    usedFor: 'Technical and educational advice',
+                },
+            ],
+            faqs: [
+                {
+                    q: '“How to Set Up Parental Controls”: how long does it take?',
+                    a: 'Approximate time: 20 minutes.',
+                },
+                {
+                    q: '“How to Set Up Parental Controls”: how much does it cost?',
+                    a: 'Free (using the built-in system features).',
+                },
+                {
+                    q: '“How to Set Up Parental Controls”: what is the commonest mistake to avoid?',
+                    a: 'Thinking that parental controls can replace dialogue.',
+                },
+                {
+                    q: '“How to Set Up Parental Controls”: what should I have to hand?',
+                    a: 'Access to the child’s accounts (Google or Apple); the parent’s smartphone; the child’s smartphone.',
                 },
             ],
         },
@@ -527,6 +575,90 @@ export const EN_MODULO_08: EnglishModuleTranslation = {
                 },
             ],
         },
+        'bullismo-protocollo-scuola': {
+            id: 'bullismo-protocollo-scuola',
+            title: 'Bullying: The School Protocol',
+            seoTitle: 'Bullying and Cyberbullying: What the School Must Do',
+            seoDescription:
+                'How to file a formal report with the headteacher, what the school must activate for the victim and the bully, and how to escalate to the Regional School Office or the GIT.',
+            audience: ['parents', 'teachers'],
+            mainEntity: 'Ministero dell’Istruzione e del Merito',
+            summary:
+                'What the school is legally required to do when a case of bullying is reported.',
+            synthesis:
+                'Every school must have an internal protocol for handling bullying. It requires appointing a designated officer, activating support measures for both the victim and the bully, and mandatory communication with families and, in serious cases, with the authorities.',
+            prerequisites: ['A written or verbal report to the headteacher (Dirigente Scolastico)'],
+            whenToDo:
+                'When you learn of bullying that has taken place inside the school or that affects school life.',
+            doNow: [
+                'Send a formal report (email or PEC) to the headteacher and the school’s anti-bullying officer.',
+                'Request a meeting with the class council (Consiglio di Classe) to review the relational climate.',
+                'The school must activate supervision measures and, where necessary, disciplinary sanctions with an educational purpose.',
+                'Check whether the school has activated prevention projects or psychological support.',
+                'In extreme cases, request intervention from the GIT (Gruppo d’Intervento Territoriale, the local intervention group).',
+            ],
+            steps: [
+                'Send a formal report (email or PEC) to the headteacher and the school’s anti-bullying officer.',
+                'Request a meeting with the class council (Consiglio di Classe) to review the relational climate.',
+                'The school must activate supervision measures and, where necessary, disciplinary sanctions with an educational purpose.',
+                'Check whether the school has activated prevention projects or psychological support.',
+                'In extreme cases, request intervention from the GIT (Gruppo d’Intervento Territoriale, the local intervention group).',
+            ],
+            dontDo: [
+                'Do not accept the school minimising it by saying it is “just a joke”.',
+                'Do not try to resolve the matter by speaking directly to the bullying student: always go through the institution or the parents.',
+            ],
+            commonErrors: [
+                'Thinking the school is not responsible if the bullying happens just outside the gates or via chat (its educational responsibility remains).',
+                'Not putting reports in writing.',
+            ],
+            askHelpWhen: [
+                'If the school does nothing after the report.',
+                'If the sanctions make the situation worse for the victim.',
+            ],
+            whoCanHelp: [
+                'The headteacher (Dirigente Scolastico)',
+                'The school’s anti-bullying officer',
+                'The Regional School Office (USR)',
+                'Parents’ associations',
+            ],
+            whereToDo: 'At the school.',
+            timeToComplete: 'Variable, depending on severity.',
+            practicalDisclaimer:
+                'The school has civil liability for “culpa in vigilando” (failure to supervise) if it does not intervene adequately.',
+            sources: [
+                {
+                    title: 'National bullying guidelines',
+                    organization: 'Ministero dell’Istruzione',
+                    usedFor: 'National guidelines.',
+                },
+            ],
+            checklist: [
+                'Written report sent',
+                'Meeting with the headteacher held',
+                'Anti-bullying officer contacted',
+                'Action plan agreed',
+                'Regular monitoring scheduled',
+            ],
+            faqs: [
+                {
+                    q: '“Bullying: The School Protocol”: when is it needed?',
+                    a: 'When you learn of bullying that has taken place inside the school or that affects school life.',
+                },
+                {
+                    q: '“Bullying: The School Protocol”: where do I do it?',
+                    a: 'At the school.',
+                },
+                {
+                    q: '“Bullying: The School Protocol”: how long does it take?',
+                    a: 'Approximate time: variable, depending on severity.',
+                },
+                {
+                    q: '“Bullying: The School Protocol”: what is the commonest mistake to avoid?',
+                    a: 'Thinking the school is not responsible if the bullying happens just outside the gates or via chat (its educational responsibility remains).',
+                },
+            ],
+        },
         'sexting-minori-orientamento': {
             id: 'sexting-minori-orientamento',
             title: 'Sexting Between Minors',
@@ -603,6 +735,90 @@ export const EN_MODULO_08: EnglishModuleTranslation = {
                     title: 'Sexting and online risks',
                     organization: 'Generazioni Connesse',
                     usedFor: 'Educational material for families',
+                },
+            ],
+        },
+        'grooming-scuola': {
+            id: 'grooming-scuola',
+            title: 'Grooming: Online Solicitation of Minors',
+            seoTitle: 'Grooming: Recognising Online Solicitation of Minors',
+            seoDescription:
+                'How an adult builds a fake friendship, what signs should alert parents and teachers, and how to save the evidence and report grooming to the Polizia Postale.',
+            audience: ['parents', 'minors'],
+            mainEntity: 'Polizia Postale',
+            summary:
+                'Recognising online grooming techniques and protecting children from offenders.',
+            synthesis:
+                'Grooming is the online solicitation of minors through psychological manipulation. The adult pretends to be a peer or a friend to gain the child’s trust and then obtain intimate material or a real-life meeting.',
+            prerequisites: ['A child who uses online games, social media or chat'],
+            whenToDo:
+                'Always, as prevention, or if the child shows suspicious behaviour (secrecy, gifts from strangers).',
+            doNow: [
+                'Monitor unusual contacts on social media and in games (for example Roblox, Fortnite, Discord).',
+                'Explain to the child that they must never accept “friendships” from people they do not know in person.',
+                'Teach them never to turn on the webcam with strangers.',
+                'If you suspect grooming, do not confront the offender: go straight to the Polizia Postale.',
+                'Save every conversation, user ID and chat timestamp.',
+            ],
+            steps: [
+                'Monitor unusual contacts on social media and in games (for example Roblox, Fortnite, Discord).',
+                'Explain to the child that they must never accept “friendships” from people they do not know in person.',
+                'Teach them never to turn on the webcam with strangers.',
+                'If you suspect grooming, do not confront the offender: go straight to the Polizia Postale.',
+                'Save every conversation, user ID and chat timestamp.',
+            ],
+            dontDo: [
+                'Do not leave children alone in chats for hours with no supervision.',
+                'Do not think that a “verified profile” or a photo of a young boy guarantees identity.',
+            ],
+            commonErrors: [
+                'Underrating digital “gifts” (game skins, virtual currency) used to groom.',
+                'Thinking it only happens to children with public profiles (grooming often happens in private chats).',
+                'Deleting the chat in anger: it is essential evidence for an arrest.',
+            ],
+            askHelpWhen: [
+                'If the child has already sent photos or arranged a meeting.',
+                'If the adult threatens the child with spreading secrets.',
+            ],
+            whoCanHelp: [
+                'Polizia Postale',
+                'Specialised associations (for example Meter)',
+                '114 Childhood Emergency number',
+            ],
+            whereToDo: 'Online, and by filing a report with the authorities.',
+            timeToComplete: 'Constant monitoring.',
+            practicalDisclaimer:
+                'The grooming of minors is an offence even when no physical meeting takes place.',
+            sources: [
+                {
+                    title: 'Online grooming',
+                    organization: 'Polizia di Stato',
+                    usedFor: 'Security handbook.',
+                },
+            ],
+            checklist: [
+                'Privacy settings checked',
+                'Webcam covered when not in use',
+                'Conversation about strangers held',
+                'Game history monitored',
+                'Police reporting app downloaded',
+            ],
+            faqs: [
+                {
+                    q: '“Grooming: Online Solicitation of Minors”: when is it needed?',
+                    a: 'Always, as prevention, or if the child shows suspicious behaviour (secrecy, gifts from strangers).',
+                },
+                {
+                    q: '“Grooming: Online Solicitation of Minors”: where do I do it?',
+                    a: 'Online, and by filing a report with the authorities.',
+                },
+                {
+                    q: '“Grooming: Online Solicitation of Minors”: how long does it take?',
+                    a: 'Approximate time: constant monitoring.',
+                },
+                {
+                    q: '“Grooming: Online Solicitation of Minors”: what is the commonest mistake to avoid?',
+                    a: 'Underrating digital “gifts” (game skins, virtual currency) used to groom.',
                 },
             ],
         },

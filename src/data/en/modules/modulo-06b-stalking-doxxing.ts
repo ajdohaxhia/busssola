@@ -15,16 +15,81 @@ export const EN_MODULO_06B: EnglishModuleTranslation = {
         'Reacting to an unknown AirTag or GPS tracker',
         'Checking a phone for spyware and stalkerware',
     ],
-    italianOnlyLessons: {
+    lessons: {
         'unwanted-tracker-detection': {
             id: 'unwanted-tracker-detection',
             title: 'AirTag and Unknown Trackers',
+            seoTitle: 'AirTag and Unknown Trackers: What to Do If You Are Being Followed',
+            seoDescription:
+                'How to notice a hidden AirTag or GPS tracker, make it sound, scan its serial number, disable it and preserve evidence for the police.',
+            audience: ['adults', 'victims'],
+            mainEntity: 'Apple Support',
             summary:
-                'Currently available only in Italian while the Android source page referenced in the lesson (HTTP 404) is replaced with a working official link.',
-            reason: 'Source https://support.google.com/android/answer/13659628 returns HTTP 404.',
+                'How to notice whether someone has hidden an AirTag or GPS tracker among your belongings or in your car to follow you.',
+            scenario:
+                'You receive a notification on your smartphone: “An unknown accessory has been detected moving with you”. Or you find a small round object (an AirTag) in a bag pocket or under your car that does not belong to you.',
+            question: 'What should I do if I find an AirTag following me?',
+            whatIsHappening:
+                'Location trackers (such as Apple AirTags) are useful for finding your keys, but they can be used for stalking. iOS and Android now warn you if a tracker that is not yours moves with you for a certain period of time.',
+            warningSigns: [
+                'A “Tracker detected” notification on your phone.',
+                'A faint acoustic signal coming from your belongings or your car.',
+                'Your smartphone shows a map of the movements made together with the unknown tracker.',
+            ],
+            steps: [
+                'Locate the tracker by sound.',
+                'Disable the tracker by removing the battery.',
+            ],
+            doNow: [
+                'Use the “Find My” app (iPhone) or the system settings (Android) to make the tracker sound and locate it physically.',
+                'If you find the tracker, do not destroy it: scan it with your phone’s NFC (holding it close) to see the serial number and the last 4 digits of the owner’s phone number.',
+                'Disable the tracker by removing the battery (for AirTags, turn the back cover anticlockwise).',
+                'If you feel in immediate danger, go to a public place or straight to a police station.',
+            ],
+            dontDo: [
+                'Do not go to your home or to private places if you have found the tracker and have not yet disabled it: the stalker would see the address on the map.',
+                'Do not throw the tracker away: it is essential evidence for the police to trace the culprit through its serial number.',
+            ],
+            preserveEvidence: [
+                'Take a screenshot of the notification and of the movement map shown by your phone.',
+                'Photograph the serial number that appears when you scan the tracker with your smartphone.',
+            ],
+            askHelpWhen: [
+                'Always, if the tracker was found in a hidden place (car, bag lining): it indicates a clear persecutory intent.',
+            ],
+            whoCanHelp: [
+                'Polizia Postale / Carabinieri',
+                'Apple Support (for AirTags)',
+                'Google Support (for Android alerts)',
+            ],
+            checklist: [
+                'Locate it by sound',
+                'Scan for the serial number',
+                'Disable the battery',
+                'Hand it to the police',
+            ],
+            sources: [
+                {
+                    title: 'What to do if you get an alert that an AirTag is with you',
+                    organization: 'Apple Support',
+                    usedFor: 'Official detection and safety-disabling procedures.',
+                },
+            ],
+            faqs: [
+                {
+                    q: '“AirTag and Unknown Trackers”: what is the commonest mistake to avoid?',
+                    a: 'Do not go to your home or to private places if you have found the tracker and have not yet disabled it: the stalker would see the address on the map.',
+                },
+                {
+                    q: '“AirTag and Unknown Trackers”: who can I ask for help?',
+                    a: 'You can turn to: Polizia Postale / Carabinieri; Apple Support (for AirTags); Google Support (for Android alerts) — especially always, if the tracker was found in a hidden place (car, bag lining): it indicates a clear persecutory intent.',
+                },
+                {
+                    q: '“AirTag and Unknown Trackers”: what is the first step?',
+                    a: 'Use the “Find My” app (iPhone) or the system settings (Android) to make the tracker sound and locate it physically.',
+                },
+            ],
         },
-    },
-    lessons: {
         'cyberstalking-legal-steps': {
             id: 'cyberstalking-legal-steps',
             title: 'The Questore Warning Order',

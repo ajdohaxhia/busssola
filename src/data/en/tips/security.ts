@@ -549,4 +549,25 @@ export const EN_TIPS_SECURITY: Record<string, EnglishTipTranslation> = {
         commonErrors: ['Trusting Ministry of the Interior or Revenue Agency logos shown on a domain outside .gov.it', 'Running commands in the Windows terminal that were copied automatically from the browser'],
         limitations: ['If you already entered your CIE number and password on a suspicious site, change the CIE password immediately on the official CieID portal and inform the Postal Police'],
     },
+    'difesa-smishing-pacchi-falsi-corrieri': {
+        slug: 'smishing-fake-parcels',
+        title: 'How to recognise fake SMS about blocked parcels or missed deliveries during Black Friday',
+        summary: 'Verification protocol for SMS that imitate Poste Italiane, GLS or DHL asking for a few cents to release a shipment.',
+        benefit: 'Avoid credit card credential theft for recurring charges disguised as customs fees',
+        whyUseful: 'Ahead of Black Friday, smishing attacks that imitate courier notifications multiply in order to steal credit card numbers.',
+        steps: [
+            'Never click the link in SMS claiming that “your parcel is being held because the address is incomplete” or that there are “customs fees of €1.99”',
+            'Check whether you actually ordered something and track the shipment only inside the seller’s app (for example Amazon, eBay)',
+            'If you are waiting for a delivery, find the tracking code in the original shipping confirmation email and paste it manually on the courier’s official site',
+            'Note the warning signs: senders with foreign prefixes, strange shortened links (for example bit.ly, tinyurl or domains ending in .top, .xyz, .cc)',
+            'Genuine couriers never ask you to release parcels through credit cards on web pages that are not linked to the official tracking',
+            'Block the sender’s number and forward the report to the Postal Police through commissariatodips.it',
+        ],
+        whatYouNeed: ['Authentic tracking number', 'Official app of the shop or courier'],
+        commonErrors: [
+            'Entering the card CVV/CVC thinking you are only confirming the address',
+            'Replying to the SMS to ask for explanations (this confirms that the number is active)',
+        ],
+        limitations: ['Scammers can disguise the sender name so that it appears in the same thread as genuine SMS (SMS spoofing)'],
+    },
 }

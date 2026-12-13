@@ -39,13 +39,26 @@ interface LessonReaderClientProps {
 }
 
 const EN_CATEGORY_NAMES: Record<string, string> = {
-    documenti: 'documents',
-    casa: 'housing',
-    lavoro: 'work',
-    soldi: 'money & tax',
-    bonus: 'benefits',
-    immigrazione: 'immigration',
-    sanita: 'healthcare',
+    documenti: 'Documents',
+    casa: 'Housing',
+    lavoro: 'Work',
+    soldi: 'Money & tax',
+    bonus: 'Benefits',
+    immigrazione: 'Immigration',
+    sanita: 'Healthcare',
+    famiglia: 'Family',
+    scuola: 'School',
+    sicurezza: 'Security',
+    truffe: 'Scams',
+    privacy: 'Privacy',
+    emergenze: 'Emergencies',
+    consumatori: 'Consumers',
+    mobilita: 'Mobility',
+    universita: 'University',
+    anziani: 'Older adults',
+    disabilita: 'Disability',
+    'casa-digitale': 'Smart home',
+    giustizia: 'Justice',
 }
 
 export default function LessonReaderClient({
@@ -291,8 +304,8 @@ export default function LessonReaderClient({
                                     const source = OFFICIAL_SOURCES[ol.sourceId]
                                     if (!source) return null
                                     const enLabels = isEn ? EN_OFFICIAL_SOURCE_LABELS[ol.sourceId] : undefined
-                                    const label = ol.label || enLabels?.name || source.name
-                                    const ente = ol.ente || enLabels?.ente || source.ente
+                                    const label = enLabels?.name || ol.label || source.name
+                                    const ente = enLabels?.ente || ol.ente || source.ente
                                     return (
                                         <Card key={i} className="p-8 border-2 border-primary/10 bg-primary/[0.01] hover:bg-primary/[0.03] transition-all rounded-[2.5rem] relative overflow-hidden print:border-border print:p-4 text-left">
                                             <div className="flex justify-between items-start mb-6 print:mb-2 text-left">
@@ -466,7 +479,7 @@ export default function LessonReaderClient({
                             <>
                                 {currentLesson.category === 'sanita' && (
                                     <p>
-                                        Purely educational and informational content. It does not constitute a medical diagnosis or psychotherapeutic treatment. In the event of acute psychological distress or emergencies, contact 112, Telefono Amico (02 2327 2327) or the national helpline 199 284 284.
+                                        Purely educational and informational content. It does not constitute a medical diagnosis or psychotherapeutic treatment. In the event of acute psychological distress or emergencies, contact 112 or Telefono Amico (02 2327 2327).
                                     </p>
                                 )}
                                 {currentLesson.category === 'soldi' && (

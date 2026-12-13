@@ -19,22 +19,6 @@ export const EN_MODULO_25: EnglishModuleTranslation = {
         'Tax inspections on bank accounts: prior authorisation rules',
     ],
     relatedTemplateSlugs: ['730-precompilato', '730-1-otto-cinque-due', 'redditi-pf', 'certificazione-unica'],
-    italianOnlyLessons: {
-        'appuntamento-agenzia-entrate': {
-            id: 'appuntamento-agenzia-entrate',
-            title: 'How to book an Agenzia delle Entrate appointment',
-            summary:
-                'Currently available only in Italian while the direct booking URL referenced in the guide (HTTP 404) is updated.',
-            reason: 'Primary booking source URL and official CTA (adePrenotazione) return HTTP 404.',
-        },
-        'secondo-acconto-imposte-f24': {
-            id: 'secondo-acconto-imposte-f24',
-            title: 'Second tax instalment: 30 November deadline and F24 payments',
-            summary:
-                'Currently available only in Italian while the expired five-instalment deferral option (January–May 2027, not renewed beyond 2024) is removed.',
-            reason: 'Promotes expired 5-instalment Jan–May deferral (<= €170,000) not renewed for 2025/2026.',
-        },
-    },
     lessons: {
         '730-precompilato-base': {
             id: '730-precompilato-base',
@@ -543,6 +527,145 @@ export const EN_MODULO_25: EnglishModuleTranslation = {
             ],
             newcomersNote:
                 'For newcomers to Italy: Under Art. 32 D.P.R. 600/1973, unexplained bank credits (or cash withdrawals for businesses) can trigger a tax presumption unless documented—keeping clear written explanations and transfers for savings sent from abroad helps respond promptly.',
+        },
+        'appuntamento-agenzia-entrate': {
+            id: 'appuntamento-agenzia-entrate',
+            title: 'How to Book an Agenzia delle Entrate Appointment',
+            audience: ['Citizens'],
+            mainEntity: 'Agenzia delle Entrate',
+            summary:
+                'Avoid the queues: how to book an in-office appointment or a video call with an official.',
+            steps: [
+                'Go to the official Agenzia delle Entrate website',
+                'Select “Contatti e assistenza” > “Prenota appuntamento” (Contact and assistance > Book an appointment)',
+                'Choose the nearest local office',
+                'Choose the required service and time',
+                'Alternatively, select “Web Ticket” for the same day or a video-call appointment',
+            ],
+            officialLinksV2: [
+                {
+                    useWhen: 'To book directly online',
+                    beforeOpening: [
+                        'Choose the appointment reason carefully so you do not end up at the wrong office',
+                    ],
+                },
+            ],
+            sources: [
+                {
+                    title: 'In-office assistance (in Italian)',
+                    organization: 'Agenzia delle Entrate',
+                    usedFor: 'Booking',
+                },
+            ],
+            faqs: [
+                {
+                    q: '“How to book an Agenzia delle Entrate appointment”: what is the commonest mistake to avoid?',
+                    a: 'Turning up without the documents or delegations required for your case.',
+                },
+                {
+                    q: '“How to book an Agenzia delle Entrate appointment”: what is the first step?',
+                    a: 'Go to the official Agenzia delle Entrate website.',
+                },
+            ],
+            checklist: [
+                'Go to the official Agenzia delle Entrate website',
+                'Select “Contatti e assistenza” > “Prenota appuntamento” (Contact and assistance > Book an appointment)',
+                'Choose the nearest local office',
+                'Choose the required service and time',
+                'Alternatively, select “Web Ticket” for the same day or a video-call appointment',
+            ],
+            commonErrors: [
+                'Turning up without the documents or delegations required for your case.',
+                'Booking an office appointment for services that are available online or by video call.',
+                'Not cancelling an appointment you cannot attend, taking the slot away from someone else.',
+            ],
+        },
+        'secondo-acconto-imposte-f24': {
+            id: 'secondo-acconto-imposte-f24',
+            title: 'Second Tax Instalment: 30 November Deadline and F24 Correction',
+            audience: ['Citizens', 'Workers'],
+            mainEntity: 'Agenzia delle Entrate',
+            summary:
+                'Rules and payment methods for the second IRPEF advance payment, cedolare secca and substitute tax, in a single instalment by 30 November. Ravvedimento operoso (voluntary correction) if the deadline has passed.',
+            synthesis:
+                '30 November is the ordinary deadline for the second or only advance payment of income taxes and cedolare secca. Payment must be made in a single instalment: the January deferral and the 5 instalments applied only to 2023 and 2024.',
+            whenToDo:
+                'In November, before the 30 November deadline. If the deadline has passed, immediately with ravvedimento operoso.',
+            scenario:
+                'You have to settle the second tax advance payment resulting from the 2026 income tax return, or you have passed 30 November and want to understand how to regularise the payment.',
+            steps: [
+                'Check the second advance payment amount on your Modello 730 or Modello Redditi 2026',
+                'Choose between the historical method (full amount from the return) and the forecast method (if you expect an income drop in 2026)',
+                'Prepare payment in a single instalment by 30 November: the January deferral and payment in 5 instalments are not available for 2026',
+                'Complete the Modello F24 with the correct tax codes and reference year 2026',
+                'Send the F24 electronically from the Agenzia delle Entrate reserved area or through your home banking',
+            ],
+            doNow: [
+                'Check the tax due statement calculated by your accountant or tax software',
+                'Check that there are sufficient funds in your bank account for the F24 direct debit',
+            ],
+            dontDo: [
+                'Do not use payment slips or third-party websites: use only the official Agenzia delle Entrate channels or your bank',
+                'Do not forget that non-payment carries an ordinary penalty of 25%, which can be reduced with ravvedimento operoso',
+            ],
+            whatToPrepare: [
+                'Completed Modello F24',
+                'SPID or CIE credentials',
+                'IBAN of your current account',
+            ],
+            commonErrors: [
+                'Using the wrong tax code (e.g. confusing advance payment with balance)',
+                'Trying to pay with a paper form if you hold a Partita IVA',
+            ],
+            askHelpWhen: [
+                'If you expect a sharp drop in revenue and want to apply the forecast method without risking penalties',
+                'If you have tax credits to offset in the F24 form',
+            ],
+            whoCanHelp: [
+                'Agenzia delle Entrate (online assistance or by appointment)',
+                'Commercialista or authorised intermediary',
+                'Your reference CAF for employees',
+            ],
+            officialLinksV2: [
+                {
+                    useWhen: 'To consult the rules on the second advance payment',
+                    beforeOpening: [],
+                },
+                {
+                    useWhen: 'For F24 payment instructions',
+                    beforeOpening: [],
+                },
+            ],
+            checklist: [
+                'I checked the second advance payment amount',
+                'I sent the electronic F24 in a single instalment by 30 November',
+                'I saved the electronic receipt',
+            ],
+            sources: [
+                {
+                    title: 'Agenzia delle Entrate — Income taxes (IRPEF, IRES): what they are (in Italian)',
+                    organization: 'Agenzia delle Entrate',
+                    usedFor: '30 November deadline and single-instalment payment',
+                },
+            ],
+            faqs: [
+                {
+                    q: '“Second tax instalment: 30 November deadline and F24 instalments”: when is it needed?',
+                    a: 'In November, before the final 30 November deadline.',
+                },
+                {
+                    q: '“Second tax instalment: 30 November deadline and F24 instalments”: what is the commonest mistake to avoid?',
+                    a: 'Using the wrong tax code (e.g. confusing advance payment with balance).',
+                },
+                {
+                    q: '“Second tax instalment: 30 November deadline and F24 instalments”: who can I ask for help?',
+                    a: 'You can turn to: Agenzia delle Entrate (online assistance or by appointment); a commercialista or authorised intermediary; your reference CAF for employees. Ask especially if you expect a sharp drop in revenue and want to apply the forecast method without risking penalties.',
+                },
+                {
+                    q: '“Second tax instalment: 30 November deadline and F24 instalments”: what should I have to hand?',
+                    a: 'Completed F24 form; SPID or CIE credentials; IBAN of your current account.',
+                },
+            ],
         },
     },
 }

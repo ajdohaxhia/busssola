@@ -863,7 +863,7 @@ export const EN_TEMPLATES_MAP: Record<string, EnglishTemplateTranslation> = {
         ],
         dontForget: [
             'If your Comune raised the rate via a valid resolution published by 28 October, the December balance settles the difference for the first half-year as well',
-            'If late or forgotten, do not wait for an assessment notice with full penalty: use sprint voluntary regularisation (ravvedimento sprint: 0.1% daily penalty in the first 14 days) plus statutory interest',
+            'If late or forgotten, do not wait for an assessment notice with full penalty: use sprint voluntary regularisation (ravvedimento sprint: 0.0833% daily penalty in the first 14 days) plus statutory interest at 1.6%',
         ],
         sources: [
             {
@@ -1093,7 +1093,13 @@ export const EN_TEMPLATES_MAP: Record<string, EnglishTemplateTranslation> = {
         officialEntity: 'INPS',
         disclaimer: EN_TEMPLATE_DISCLAIMER,
         documents: ['Introductory medical certificate', 'SPID', 'Clinical documents', 'Delegation if someone else files it'],
-        steps: ['The doctor sends the certificate', 'INPS application', 'Medical visit or records', 'Outcome and appeals within the deadlines'],
+        steps: [
+            'The doctor sends the introductory certificate',
+            'By 31/12/2026 link the application to the old certificate',
+            'From 1/1/2027 the new online certificate is enough',
+            'Medical visit or records',
+            'Outcome and appeals within the deadlines',
+        ],
         dontForget: ['This is not an emergency procedure: if there is danger call 112'],
         sources: [{ title: 'Civil disability (in Italian)', organization: 'INPS' }],
         courtesyOfficeNote:
@@ -1121,13 +1127,14 @@ export const EN_TEMPLATES_MAP: Record<string, EnglishTemplateTranslation> = {
         slug: 'naspi',
         title: 'NASpI Application Kit',
         shortTitle: 'NASpI',
-        summary: 'Requirements and documents for the unemployment benefit: 13 weeks, 68 days.',
+        summary: 'Requirements and documents for the unemployment benefit: 13 weeks, 68 days, plus the rule after voluntary resignation.',
         whenToUse: 'You lost an employed job involuntarily.',
         officialEntity: 'INPS / Ministero del Lavoro',
         disclaimer: EN_TEMPLATE_DISCLAIMER,
         documents: ['SPID or CIE', 'IBAN', 'Details of your last employment', 'Termination letter if you have it'],
         steps: [
             'Check 13 weeks of contributions in the last 4 years.',
+            'If you resigned from a permanent contract in the 12 months before the dismissal, you also need 13 weeks of contributions paid after that resignation, unless an exception applies such as just cause (L. 207/2024).',
             'Send the INPS application within 68 days of termination.',
             'The application counts as DID; go to the job centre for the service agreement.',
             'From 2026 the self-employment advance is paid in two instalments (70% and 30%), under the 2026 budget law.',
@@ -1221,16 +1228,181 @@ export const EN_TEMPLATES_MAP: Record<string, EnglishTemplateTranslation> = {
         slug: 'rateizzazione-ader',
         title: 'AdeR Instalment Plan Kit',
         shortTitle: 'AdeR Instalments',
-        summary: 'Up to 120 thousand euro: “Rateizza adesso”, up to 84 instalments. Above that: a documented request on the AdeR forms.',
+        summary: 'Up to 120 thousand euro: “Rateizza adesso”, up to 84 instalments in 2025–2026 and 96 from 2027. Above 120 thousand euro, or for longer plans: a documented request with form RDF or RDG.',
         whenToUse: 'You cannot pay an AdeR debt in one go.',
         officialEntity: 'Agenzia delle entrate-Riscossione',
         disclaimer: EN_TEMPLATE_DISCLAIMER,
-        documents: ['SPID or CIE', 'List of bills to include', 'Form RS if you use PEC or the counter'],
+        documents: ['SPID or CIE', 'List of bills to include', 'Form RDF (individuals) or RDG (companies) for documented plans'],
         steps: ['Reserved area > Rateizza adesso', 'Select the documents', 'Pay the first instalment if required', 'Download the plan'],
         dontForget: ['The 120 thousand limit includes plans already running, according to AdeR'],
         sources: [{ title: 'How to request an instalment plan (in Italian)', organization: 'Agenzia delle Entrate' }],
         courtesyOfficeNote:
             'Missing one instalment can cancel the whole plan. If you cannot pay, ask for a renegotiation before the missed payment, not after.',
+    },
+    'assegno-inclusione': {
+        slug: 'assegno-inclusione',
+        title: 'Assegno di Inclusione (ADI) and Renewal Kit',
+        shortTitle: 'ADI',
+        summary: 'Online application, Digital Activation Pact on SIISL, social-services appointment and renewal rules after 18 months.',
+        whenToUse:
+            'Households with minor children, people over 60, people with disabilities or certified disadvantage (and household ISEE within the threshold).',
+        officialEntity: 'INPS / Ministry of Labour',
+        disclaimer: EN_TEMPLATE_DISCLAIMER,
+        documents: [
+            'SPID, CIE or CNS',
+            'DSU and ISEE 2026 for family benefits',
+            'Medical certificates for disability or disadvantage',
+            'Identity document and residence permit for foreign nationals',
+        ],
+        steps: [
+            'Submit the application online on the INPS website or through a patronato.',
+            'Register on the SIISL platform and sign the household Digital Activation Pact (PAD).',
+            'Attend the first meeting at your municipality’s social services within 120 days.',
+            'Collect the Inclusion Card at a post office after the acceptance confirmation.',
+            'For renewal (after 18 months paid), submit the new application in the month after the last payment.',
+        ],
+        dontForget: ['Missing the social-services appointment within the deadline suspends the benefit'],
+        sources: [
+            { title: 'Assegno di Inclusione — INPS (in Italian)', organization: 'INPS' },
+            { title: 'INPS Message No. 2437/2026 (in Italian)', organization: 'INPS' },
+        ],
+        courtesyOfficeNote:
+            'INPS and SIISL screens are in Italian. The Digital Activation Pact is mandatory: keep the receipt and the appointment notice.',
+    },
+    'carta-dedicata-a-te': {
+        slug: 'carta-dedicata-a-te',
+        title: 'Carta Dedicata a Te 2026 Kit',
+        shortTitle: 'Dedicata a Te',
+        summary: 'Requirements (ISEE up to 15,000 euro), automatic assignment, collection of the 500 euro card and the strict first-purchase deadline in mid-December.',
+        whenToUse: 'Your household has an ISEE up to 15,000 euro and does not receive other subsidies (ADI, NASpI, CIG).',
+        officialEntity: 'MASAF / INPS / Municipalities',
+        disclaimer: EN_TEMPLATE_DISCLAIMER,
+        documents: [
+            'Valid ordinary ISEE 2026 certificate',
+            'Identity document and tax code of the beneficiary',
+            'Municipality letter/notice with the card identification code',
+        ],
+        steps: [
+            'Check that you have a valid 2026 DSU with ISEE below 15,000 euro.',
+            'Do not submit any application: INPS draws up the rankings and sends them to the municipalities of residence.',
+            'Check whether you are in the ranking published on your municipality’s website (with the DSU protocol number) and wait for the municipal letter.',
+            'Go to any post office with your identity document, tax code and the municipality letter to collect the Postepay preloaded with 500 euro (or have it reloaded if you already had one last year).',
+            'Key deadline: make the first payment by 16 December 2026, otherwise the card is deactivated and the contribution revoked.',
+            'Use the card to buy basic foodstuffs, excluding alcoholic drinks, at participating shops. In 2026 it does not cover fuel or transport.',
+        ],
+        dontForget: [
+            'Missing the first purchase by the December deadline means losing the 500 euro benefit permanently',
+            'Do not click on SMS or links asking for bank details or payments to unlock the card: it is phishing',
+        ],
+        sources: [
+            { title: 'Carta Dedicata a Te — MASAF focus (in Italian)', organization: 'MASAF' },
+            { title: 'Card use deadlines — MASAF (in Italian)', organization: 'MASAF' },
+            { title: 'ISEE sheet — INPS (in Italian)', organization: 'INPS' },
+        ],
+        courtesyOfficeNote:
+            'The benefit is assigned automatically: never pay an intermediary to “apply”. The 2026 card covers food only, not fuel or transport.',
+    },
+    'patente-crediti-cantieri': {
+        slug: 'patente-crediti-cantieri',
+        title: 'INL Construction-Site Credit Licence Kit',
+        shortTitle: 'Site Licence',
+        summary: 'How to obtain the licence, check the 30 initial credits and manage delegations on the National Labour Inspectorate services portal.',
+        whenToUse:
+            'You own a company or work as a self-employed person physically on temporary or mobile construction sites.',
+        officialEntity: 'Ispettorato Nazionale del Lavoro',
+        disclaimer: EN_TEMPLATE_DISCLAIMER,
+        documents: [
+            'SPID level 2 or CIE of the legal representative',
+            'Chamber of Commerce registration (CCIAA)',
+            'Valid online DURC',
+            'DURF (where required)',
+            'DVR and RSPP appointment (for employers)',
+        ],
+        steps: [
+            'Log in to the INL Services Portal (servizi.ispettorato.gov.it) with SPID or CIE.',
+            'Certify yourself as legal representative or self-employed worker.',
+            'Declare that you meet the safety and contribution/tax regularity requirements.',
+            'Obtain the licence identification code with the 30 initial credits.',
+            'Give the licence code to the client or safety coordinator before entering the site.',
+            'Monitor the credit balance regularly (you must stay above the minimum threshold of 15 credits to work).',
+        ],
+        dontForget: ['Working with fewer than 15 credits means removal from the site and administrative penalties'],
+        sources: [
+            { title: 'Credit licence — INL services portal (in Italian)', organization: 'Ispettorato Nazionale del Lavoro' },
+            { title: 'INL Services Portal (in Italian)', organization: 'Ispettorato Nazionale del Lavoro' },
+        ],
+    },
+    'esenzione-canone-rai-non-detenzione': {
+        slug: 'esenzione-canone-rai-non-detenzione',
+        title: 'RAI TV Licence Non-Ownership Exemption Kit (Quadro A)',
+        shortTitle: 'RAI Licence Exemption',
+        summary:
+            'Self-declaration (Quadro A) to the Revenue Agency to avoid the TV licence charge on your electricity bill when no member of the household owns a television.',
+        whenToUse:
+            'You hold a residential electricity supply and none of your homes (main or second) contains a device able to receive television broadcasts.',
+        officialEntity: 'Agenzia delle Entrate / RAI',
+        disclaimer: EN_TEMPLATE_DISCLAIMER,
+        documents: [
+            'Tax code and personal details of the residential electricity account holder',
+            'Electricity supply identification number or POD code (on the first page of the bill)',
+            'SPID, CIE or CNS credentials for the Revenue Agency online portal',
+            'For PEC or post: front-and-back copy of a valid identity document',
+        ],
+        steps: [
+            'Check the essential requirement: no member of your household must own a television or a screen with a TV tuner in any home. Computers, tablets and smartphones without a digital TV tuner do not pay the licence.',
+            'Watch the deadline: for a full-year exemption, file the declaration by 31 January. If filed between 1 February and 30 June, the exemption applies only to the second half of the year (July–December).',
+            'Direct online channel (recommended): log in to the agenziaentrate.gov.it reserved area with SPID or CIE, open “Dichiarazione sostitutiva canone TV” and complete Quadro A, ticking the non-ownership box.',
+            'PEC channel (free): complete the official Revenue Agency PDF form, sign it with a qualified electronic signature and send it from a PEC mailbox to cp22.canonetv@postacertificata.rai.it with a scan of your identity document.',
+            'Registered post: send the signed paper form with a copy of your identity document in a registered envelope (no outer envelope) to: Agenzia delle Entrate – Ufficio Torino 1 S.A.T. – Sportello abbonamenti TV – Casella Postale 22 – 10121 Torino.',
+            'Download and keep the online receipt with the Revenue Agency protocol number to challenge any incorrect charge by your electricity supplier.',
+        ],
+        dontForget: [
+            'The non-ownership declaration is valid for one year only: renew it by 31 January each year',
+            'Beware of scams: do not pay private intermediaries; filing through the Revenue Agency or PEC is free',
+            'False declarations are punished under articles 75 and 76 of D.P.R. 445/2000',
+        ],
+        sources: [
+            { title: 'TV licence self-declaration — Revenue Agency (in Italian)', organization: 'Agenzia delle Entrate' },
+            { title: 'RAI TV licence exemption procedures (in Italian)', organization: 'RAI' },
+        ],
+    },
+    'bonus-natale-100-euro': {
+        slug: 'bonus-natale-100-euro',
+        title: 'Christmas Bonus 100€: the 2024 kit, now closed',
+        shortTitle: 'Christmas Bonus 2024',
+        summary:
+            'Measure closed: the 100 euro Christmas Bonus applied only in 2024 (D.L. 113/2024 and D.L. 167/2024) and was not renewed for 2025 or 2026. The kit remains as an archive: requirements, the private-employer request and the NoiPA procedure of the time.',
+        whenToUse:
+            'It is no longer used to claim the bonus: the measure is over. Use the kit only to understand how it worked or to check a 730/2024 tax return.',
+        officialEntity: 'Ministry of Economy and Finance / Revenue Agency / NoiPA',
+        disclaimer: EN_TEMPLATE_DISCLAIMER,
+        documents: [
+            'Tax code of the applicant employee',
+            'Tax code of at least one dependent child (including adopted, fostered or born outside marriage)',
+            'Tax code of the spouse or cohabitant/other parent (to certify that both are not claiming the allowance)',
+            'Written self-certification to the employer declaring estimated income not above 28,000 euro',
+        ],
+        steps: [
+            'Check the joint requirements: total annual income not above 28,000 euro (excluding the main home), sufficient gross IRPEF capacity on employment income and at least one dependent child.',
+            'Note: after D.L. 167/2024 a dependent spouse is no longer required; the measure also covered single, separated, divorced or cohabiting parents.',
+            'For private-sector employees: complete the written self-certification for your employer (withholding agent) with the personal details and tax codes of your children and cohabitant before the December payslip is processed.',
+            'For public employees (NoiPA): log in with SPID or CIE on noipa.mef.gov.it, open Services > Payroll > Request D.L. 113/2024 allowance and submit the request online.',
+            'If you changed employer during the year or had several part-time contracts: file the request with the last employer, attaching the previous Certificazione Unica (CU) forms so the working days are counted correctly.',
+            'If you could not file the request with your employer in time: you did not lose the amount; you could recover it as a credit in the 730/2027 or Redditi PF return.',
+        ],
+        dontForget: [
+            'The measure is closed: do not file requests for 2025 or 2026, the employer cannot pay it',
+            'The bonus went to one household member only: if both parents work, only one could apply',
+            'The maximum 100 euro net amount was prorated by the days of employment in the year',
+            'If final income exceeded 28,000 euro or IRPEF capacity was missing, the bonus had to be returned in the year-end adjustment or 730',
+        ],
+        sources: [
+            { title: 'D.L. 167/2024 and Christmas Bonus rules (in Italian)', organization: 'MEF' },
+            { title: 'Revenue Agency circulars No. 19/E and 22/E (in Italian)', organization: 'Agenzia delle Entrate' },
+            { title: 'NoiPA request procedure of the time (in Italian)', organization: 'NoiPA' },
+        ],
+        courtesyOfficeNote:
+            'The measure is over: many websites still present it as available. The employer can no longer pay it and it cannot be recovered in a current tax return.',
     },
 }
 

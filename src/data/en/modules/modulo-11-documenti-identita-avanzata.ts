@@ -17,44 +17,356 @@ export const EN_MODULO_11: EnglishModuleTranslation = {
         'Activate PEC certified email and register on INAD',
     ],
     relatedTemplateSlugs: ['passaporto', 'pec', 'cambio-residenza'],
-    italianOnlyLessons: {
+    lessons: {
         'passaporto-richiesta': {
             id: 'passaporto-richiesta',
-            title: 'Italian passport: application and renewal',
+            title: 'Passport: application and renewal',
+            seoTitle: 'Italian passport: how to apply and renew it',
+            seoDescription:
+                'Book a passport appointment with the Polizia di Stato, pay the €42.70 pagoPA fee and prepare the €73.50 revenue stamp and photos.',
+            audience: ['residents & citizens'],
+            mainEntity: 'Polizia di Stato',
             summary:
-                'Currently available only in Italian while outdated payment steps (€42.50 postal slip replaced by €42.70 via pagoPA) and broken Polizia di Stato URLs are updated.',
-            reason: 'Pending update of €42.70 pagoPA fee and payment channel rules in the Italian source.',
+                'How to obtain or renew your electronic passport through the Polizia di Stato’s online appointment system.',
+            synthesis:
+                'Booking an appointment online and preparing the paper documents for the Questura.',
+            whenToDo:
+                'When you need to travel outside the European Union or your passport has expired/is about to expire.',
+            scenario:
+                'You have a trip outside the EU planned and need a passport, or yours expires in less than 6 months.',
+            steps: [
+                'Access the Passport Appointment service (Agenda Passaporto) with SPID or CIE',
+                'Book an appointment at the Questura or a police station (Commissariato)',
+                'Pay €42.70 via pagoPA',
+                'Buy the €73.50 revenue stamp (marca da bollo)',
+            ],
+            doNow: [
+                'Access the Passport Appointment service (Agenda Passaporto) with SPID or CIE',
+                'Book an appointment at the Questura or a police station (Commissariato)',
+            ],
+            dontDo: [
+                'Do not turn up without an appointment',
+                'Do not use photos that fail ICAO standards',
+                'Do not forget your old passport if you are renewing',
+            ],
+            whatToPrepare: [
+                'Printed application form',
+                'Valid identity document and a photocopy',
+                '2 identical recent passport photos',
+                'pagoPA payment receipt for €42.70',
+                'Administrative fee (marca da bollo)',
+                'Booking receipt',
+            ],
+            commonErrors: [
+                'Underestimating appointment waiting times',
+                'Bringing only one passport photo',
+                'Paying with the old €42.50 postal slip instead of pagoPA',
+            ],
+            askHelpWhen: [
+                'If you have a documented emergency (health, work, study)',
+                'If the booking system shows no available dates',
+            ],
+            whoCanHelp: [
+                'Questura Passport Office',
+                'Commissariato di Pubblica Sicurezza (local police station)',
+            ],
+            checklist: [
+                'Booking made online',
+                '€42.70 pagoPA payment made',
+                'Revenue stamp purchased',
+                'Compliant passport photos',
+                'Application form completed',
+                'Original identity document and copy',
+            ],
+            sources: [
+                {
+                    title: 'Electronic Passport (in Italian)',
+                    organization: 'Polizia di Stato',
+                    usedFor: 'Official procedure, required documents and appointment booking',
+                },
+            ],
+            faqs: [
+                {
+                    q: '“Passport: application and renewal”: when do you need it?',
+                    a: 'When you need to travel outside the European Union or your passport has expired or is about to expire.',
+                },
+                {
+                    q: '“Passport: application and renewal”: what is the most common mistake to avoid?',
+                    a: 'Underestimating appointment waiting times.',
+                },
+                {
+                    q: '“Passport: application and renewal”: who can I ask for help?',
+                    a: 'You can contact the Questura Passport Office or a Commissariato di Pubblica Sicurezza, especially if you have a documented emergency (health, work, study).',
+                },
+                {
+                    q: '“Passport: application and renewal”: what should I have ready?',
+                    a: 'Printed application form; valid identity document and photocopy; 2 identical recent passport photos; pagoPA payment receipt for €42.70.',
+                },
+            ],
         },
         'cie-pin-puk-smarriti': {
             id: 'cie-pin-puk-smarriti',
             title: 'CIE: lost PIN and PUK codes',
+            seoTitle: 'CIE: how to recover lost PIN and PUK codes',
+            seoDescription:
+                'Recover or regenerate the PIN and PUK codes for your Italian Electronic Identity Card via the CieID app or your Comune.',
+            audience: ['residents & citizens'],
+            mainEntity: 'Ministry of the Interior',
             summary:
-                'Currently available only in Italian while recovery details (mandatory 48-hour wait via the CieID NFC app) and the broken ministerial link are updated.',
-            reason: 'Pending update of CieID NFC recovery conditions, 48-hour wait and official link.',
+                'How to recover or regenerate the PIN and PUK codes needed to use your Electronic Identity Card online.',
+            synthesis:
+                'Recovering the second half of the codes through the CieID app or at your Comune.',
+            whenToDo:
+                'When you have lost the sheets you received when applying for or collecting your CIE.',
+            scenario:
+                'You want to log in to a public website with your CIE but can no longer find the 8-digit codes.',
+            steps: [
+                'Check the paper receipt issued by your Comune (it contains the first half)',
+                'Check the covering letter you received by post (it contains the second half)',
+                'If you have neither, recover the PUK from the CieID app using an NFC phone: you need the contact details given to your Comune and a 48-hour wait. With the PUK you can create a new PIN',
+            ],
+            doNow: [
+                'Check the paper receipt issued by your Comune',
+                'Check the covering letter received by post',
+            ],
+            dontDo: [
+                'Do not try random codes (the PIN locks after 3 attempts)',
+                'Do not throw away the Comune receipt',
+            ],
+            whatToPrepare: [
+                'The physical Electronic Identity Card',
+                'Smartphone with NFC',
+                'Email address or mobile phone number provided when you applied',
+            ],
+            commonErrors: [
+                'Confusing the PIN (for access) with the PUK (to unlock the PIN)',
+                'Not knowing that the codes are split into two parts delivered at different times',
+            ],
+            askHelpWhen: [
+                'If you cannot recover the codes through the app',
+                'If the card is permanently blocked',
+            ],
+            whoCanHelp: ['Comune Anagrafe office', 'CIE portal support'],
+            checklist: [
+                'Comune receipt checked',
+                'Postal letter checked',
+                'CieID app installed',
+                'Recovery function tried',
+                'Comune appointment booked (if nothing works)',
+            ],
+            sources: [
+                {
+                    title: 'PIN and PUK — Electronic Identity Card (in Italian)',
+                    organization: 'Ministry of the Interior',
+                    usedFor: 'Information on the codes',
+                },
+                {
+                    title: 'CieID App Manual (in Italian)',
+                    organization: 'Istituto Poligrafico e Zecca dello Stato',
+                    usedFor: 'App recovery instructions',
+                },
+            ],
+            faqs: [
+                {
+                    q: '“CIE: lost PIN and PUK codes”: when do you need it?',
+                    a: 'When you have lost the sheets you received when applying for or collecting your CIE.',
+                },
+                {
+                    q: '“CIE: lost PIN and PUK codes”: what is the most common mistake to avoid?',
+                    a: 'Confusing the PIN (for access) with the PUK (to unlock the PIN).',
+                },
+                {
+                    q: '“CIE: lost PIN and PUK codes”: who can I ask for help?',
+                    a: 'You can contact your Comune’s Anagrafe office or CIE portal support, especially if you cannot recover the codes through the app.',
+                },
+                {
+                    q: '“CIE: lost PIN and PUK codes”: what should I have ready?',
+                    a: 'The physical Electronic Identity Card; a smartphone with NFC; and the email address or mobile phone number provided when you applied.',
+                },
+            ],
         },
         'passaporto-minori': {
             id: 'passaporto-minori',
             title: 'Passports for minors',
+            seoTitle: 'Italian passports for minors: consent and documents',
+            seoDescription:
+                'How to apply for an Italian passport for a minor: both parents’ consent, fingerprint appointment from age 12, fees and photos.',
+            audience: ['parents'],
+            mainEntity: 'Polizia di Stato',
             summary:
-                'Currently available only in Italian while payment details (€42.70 via pagoPA) and absent-parent ID copy rules are verified against Polizia di Stato sources.',
-            reason: 'Pending update of pagoPA fee and absent-parent identification rules.',
+                'All minors must have their own individual passport. Here is how to apply and why both parents’ consent matters.',
+            prerequisites: [
+                'Consent from both parents (signed before a public official or with a copy of the identity document)',
+            ],
+            steps: [
+                'Book the appointment online in the minor’s name',
+                'Prepare the consent form signed by the other parent (if they are not present)',
+                'Take the minor to the Questura (mandatory for fingerprints from age 12 upwards)',
+                'Hand in 2 compliant passport photos and the payment receipts (same amounts as for an adult)',
+            ],
+            dontDo: [
+                'Do not assume that being listed on a parent’s passport is enough (this is no longer valid)',
+                'If the other parent is not present, do not forget their signed original consent and a signed photocopy of their identity document',
+            ],
+            checklist: [
+                'Signed consent form',
+                '€42.70 pagoPA payment in the minor’s name',
+                '€73.50 revenue stamp',
+                'Recent passport photos of the minor',
+            ],
+            sources: [
+                {
+                    title: 'Passport for Minors (in Italian)',
+                    organization: 'Polizia di Stato',
+                    usedFor: 'Procedure for minors',
+                },
+            ],
+            faqs: [
+                {
+                    q: '“Passports for minors”: what is the most common mistake to avoid?',
+                    a: 'Assuming that being listed on a parent’s passport is enough (this is no longer valid).',
+                },
+                {
+                    q: '“Passports for minors”: what should I have ready?',
+                    a: 'Consent from both parents (signed before a public official or with a copy of the identity document).',
+                },
+                {
+                    q: '“Passports for minors”: what is the first step?',
+                    a: 'Book the appointment online in the minor’s name.',
+                },
+            ],
         },
         'spid-scelta-provider': {
             id: 'spid-scelta-provider',
             title: 'SPID: choosing an Identity Provider',
+            seoTitle: 'How to choose a SPID Identity Provider',
+            seoDescription:
+                'Compare Italian SPID providers: free and paid options, annual fees from the second year and webcam or in-person verification.',
+            audience: ['residents & citizens'],
+            mainEntity: 'AgID',
             summary:
-                'Currently available only in Italian while provider fee examples (PosteID in-person verification and annual renewal charges) are corrected in the Italian source.',
-            reason: 'Pending correction of PosteID in-person verification and annual renewal fees.',
+                'Not all SPID providers are the same. Here is how to choose the one that best suits your needs (free, paid, with webcam identification).',
+            steps: [
+                'Go to the official spid.gov.it website and compare the “Identity Providers”',
+                'Check which ones are genuinely free: some providers, such as PosteID and Aruba, charge an annual fee from the second year',
+                'Check the cost of webcam identification if you do not want to leave home',
+                'Choose based on how easy the app is to use (read reviews in the app stores)',
+            ],
+            checklist: [
+                'I checked whether I have a CIE for free online identification',
+                'I checked whether there is a nearby office for in-person identification',
+                'I compared the security levels offered (1, 2 and 3)',
+            ],
+            sources: [
+                {
+                    title: 'Choose your Identity Provider (in Italian)',
+                    organization: 'AgID',
+                    usedFor: 'Provider comparison',
+                },
+            ],
+            faqs: [
+                {
+                    q: '“SPID: choosing an Identity Provider”: what is the most common mistake to avoid?',
+                    a: 'Choosing a provider with paid webcam identification without checking the free alternatives.',
+                },
+                {
+                    q: '“SPID: choosing an Identity Provider”: what is the first step?',
+                    a: 'Go to the official spid.gov.it website and compare the “Identity Providers”.',
+                },
+            ],
+            commonErrors: [
+                'Choosing a provider with paid webcam identification without checking the free alternatives.',
+                'Registering with a phone number or email address you no longer control: this makes credential recovery difficult.',
+                'Believing you need a new SPID for every service: one identity works for all public administrations.',
+            ],
         },
         'it-wallet-documenti-digitali-app-io': {
             id: 'it-wallet-documenti-digitali-app-io',
             title: 'IT-Wallet on App IO: digital driving licence and health card',
+            seoTitle: 'IT-Wallet on the IO app: driving licence and health card',
+            seoDescription:
+                'How to activate IT-Wallet in the IO app and show your digital driving licence, health card (TEAM) and Disability Card with legal validity.',
+            audience: ['residents & citizens', 'workers'],
+            mainEntity: 'Department for Digital Transformation',
             summary:
-                'Currently available only in Italian while the broken ministerial portal link and mandatory CIE + NFC activation requirement are updated.',
-            reason: 'Pending replacement of broken 404 ministerial link and CIE + NFC prerequisite.',
+                'How to activate and use IT-Wallet in the IO app: driving licence, health card (TEAM) and Disability Card directly on your smartphone with legal validity for police checks and healthcare.',
+            synthesis:
+                'IT-Wallet is Italy’s public digital wallet built into the IO app (D.L. 19/2024). It lets you store the digital version of your driving licence and health card with full legal validity, verifiable offline via a dynamic QR code by law enforcement.',
+            whenToDo:
+                'When you want to keep your documents available on your smartphone with legal validity, or during police checks.',
+            scenario:
+                'You are driving and have left your wallet at home, or you need your health card at the doctor’s or pharmacy.',
+            steps: [
+                'Update the IO app from your smartphone’s official app store (iOS or Android)',
+                'Sign in to the IO app using your SPID (level 2) or CIE credentials and set up biometric unlock',
+                'Open the “Wallet” section of the app and select “Documents on IT-Wallet”',
+                'Select the document to add: Driving Licence, Health Card / TEAM or Disability Card',
+                'Confirm the request: the system checks the data with the Ministry of Infrastructure and Transport or Sogei',
+                'During a police check, open the document in the IO app and show the dynamic cryptographic QR code for scanning',
+            ],
+            doNow: [
+                'Check that your smartphone has a secure lock screen (PIN or biometrics)',
+                'Open the IO app and check that it is enabled in the Wallet section',
+            ],
+            dontDo: [
+                'Do not show screenshots: they have no legal value and are rejected by patrols',
+                'Never share your SPID credentials or unlock code with strangers',
+            ],
+            whatToPrepare: [
+                'SPID digital identity or Electronic Identity Card (CIE) with PIN/PUK',
+                'Smartphone with an updated operating system and active camera/biometrics',
+                'Driving licence number or Codice Fiscale',
+            ],
+            commonErrors: [
+                'Believing that saving a photo of your driving licence in your phone gallery is enough',
+                'Forgetting to enable biometrics (required to store the keys in the hardware security enclave)',
+            ],
+            askHelpWhen: [
+                'If the document details do not match your physical driving licence',
+                'If signing in to the IO app reports anomalies in your SPID/CIE profile',
+            ],
+            whoCanHelp: [
+                'IO app in-app support (PagoPA S.p.A.)',
+                'Motorizzazione Civile (for driving licence discrepancies)',
+                'Agenzia delle Entrate / Sogei (for health card anomalies)',
+            ],
+            checklist: [
+                'I updated the IO app to the latest version',
+                'I signed in with SPID or CIE',
+                'I uploaded my driving licence to the digital wallet',
+                'I uploaded my health card / TEAM',
+            ],
+            sources: [
+                {
+                    title: 'Department for Digital Transformation — IT-Wallet on the IO App (in Italian)',
+                    organization: 'Presidency of the Council of Ministers',
+                    usedFor: 'IT-Wallet legislation and legal validity',
+                },
+                {
+                    title: 'IO App — Wallet and Digital Documents (in Italian)',
+                    organization: 'PagoPA S.p.A.',
+                    usedFor: 'Activation guide and technical requirements',
+                },
+            ],
+            faqs: [
+                {
+                    q: '“IT-Wallet on App IO: digital driving licence and health card”: when do you need it?',
+                    a: 'When you want to keep your documents available on your smartphone with legal validity, or during police checks.',
+                },
+                {
+                    q: '“IT-Wallet on App IO: digital driving licence and health card”: what is the most common mistake to avoid?',
+                    a: 'Believing that saving a photo of your driving licence in your phone gallery is enough.',
+                },
+                {
+                    q: '“IT-Wallet on App IO: digital driving licence and health card”: who can I ask for help?',
+                    a: 'You can contact IO app in-app support (PagoPA S.p.A.), the Motorizzazione Civile for driving licence discrepancies, or Agenzia delle Entrate / Sogei for health card anomalies, especially if the document details do not match your physical driving licence.',
+                },
+                {
+                    q: '“IT-Wallet on App IO: digital driving licence and health card”: what should I have ready?',
+                    a: 'SPID digital identity or Electronic Identity Card (CIE) with PIN/PUK; a smartphone with an updated operating system and active camera/biometrics; and your driving licence number or Codice Fiscale.',
+                },
+            ],
         },
-    },
-    lessons: {
         'cambio-residenza-online': {
             id: 'cambio-residenza-online',
             title: 'Online change of residence (ANPR)',
