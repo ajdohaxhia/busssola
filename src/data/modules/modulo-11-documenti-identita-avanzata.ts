@@ -74,15 +74,7 @@ export const modulo_11_documenti_identita_avanzata: Module = {
                     organization: 'Polizia di Stato',
                     url: 'https://passaportonline.poliziadistato.it/',
                     type: 'official',
-                    usedFor: 'Procedura ufficiale e documenti necessari',
-                    lastCheckedAt: '2026-05-14'
-                },
-                {
-                    title: 'Agenda Passaporto',
-                    organization: 'Ministero dell\'Interno',
-                    url: 'https://passaportonline.poliziadistato.it/',
-                    type: 'official',
-                    usedFor: 'Prenotazione appuntamenti',
+                    usedFor: 'Procedura ufficiale, documenti necessari e prenotazione appuntamenti',
                     lastCheckedAt: '2026-05-14'
                 }
             ]
