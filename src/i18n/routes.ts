@@ -189,7 +189,7 @@ export const MODULE_EN_SLUGS: Record<string, { slug: string; publishedEn: boolea
     'modulo-28-cartelle-riscossione': { slug: 'tax-bills-and-collections', publishedEn: true },
     'modulo-29-partita-iva-forfettario': { slug: 'self-employment-and-vat', publishedEn: true },
     'modulo-30-catasto-imu-successioni': { slug: 'property-cadastre-imu-and-inheritance', publishedEn: true },
-    'modulo-31-disabilita-legge-104': { slug: 'disability-and-law-104', publishedEn: false },
+    'modulo-31-disabilita-legge-104': { slug: 'disability-and-law-104', publishedEn: true },
     'modulo-32-famiglia-avanzata': { slug: 'family-leave-living-wills-and-separation', publishedEn: true },
     'modulo-33-concorsi-pa': { slug: 'public-sector-competitions', publishedEn: false },
     'modulo-34-aire-esteri': { slug: 'aire-and-italians-abroad', publishedEn: false },
@@ -1288,6 +1288,37 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
         itPath: '/moduli/modulo-21-anziani-caregiver/come-leggere-il-cedolino-pensione-inps/',
         enPath: '/en/guides/older-adults-and-caregivers/reading-the-inps-pension-slip/',
         publishedEn: true,
+    },
+    // --- FASE 4: Modulo 31 (Disabilità e legge 104) ---
+    'modulo-31-disabilita-legge-104/invalidita-civile-domanda-inps': {
+        itPath: '/moduli/modulo-31-disabilita-legge-104/come-fare-domanda-invalidita-civile-inps/',
+        enPath: '/en/guides/disability-and-law-104/civil-disability-application/',
+        publishedEn: false,
+    },
+    'modulo-31-disabilita-legge-104/legge-104-permessi-orientamento': {
+        itPath: '/moduli/modulo-31-disabilita-legge-104/legge-104-permessi-e-tutele-orientamento/',
+        enPath: '/en/guides/disability-and-law-104/law-104-permits-and-protections/',
+        publishedEn: false,
+    },
+    'modulo-31-disabilita-legge-104/carta-europea-disabilita-2026': {
+        itPath: '/moduli/modulo-31-disabilita-legge-104/carta-europea-disabilita-domanda-inps/',
+        enPath: '/en/guides/disability-and-law-104/european-disability-card/',
+        publishedEn: true,
+    },
+    'modulo-31-disabilita-legge-104/caregiver-deleghe-inps-disabilita': {
+        itPath: '/moduli/modulo-31-disabilita-legge-104/deleghe-inps-per-caregiver-e-disabilita/',
+        enPath: '/en/guides/disability-and-law-104/inps-delegations-for-caregivers/',
+        publishedEn: true,
+    },
+    'modulo-31-disabilita-legge-104/agevolazioni-disabilita-orientamento': {
+        itPath: '/moduli/modulo-31-disabilita-legge-104/agevolazioni-disabilita-dove-verificarle/',
+        enPath: '/en/guides/disability-and-law-104/disability-benefits-where-to-check/',
+        publishedEn: false,
+    },
+    'modulo-31-disabilita-legge-104/stato-domanda-invalidita': {
+        itPath: '/moduli/modulo-31-disabilita-legge-104/controllare-stato-domanda-invalidita-e-104/',
+        enPath: '/en/guides/disability-and-law-104/disability-application-status/',
+        publishedEn: false,
     },
     // --- FASE 4: Moduli trattenuti integralmente (Blocco 4A) ---
     'modulo-01b-primo-soccorso/doxxing-sos': {

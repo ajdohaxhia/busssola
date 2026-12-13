@@ -856,3 +856,13 @@ Tutti gli URL esterni presenti in `src/data/deadlines.ts` (21 URL) sono stati ve
 - *Le 6 lezioni pubblicate sono tradotte*. Fonti verificate **HTTP 200**: `spid.gov.it`, `pensionati.cisl.it`, `giustizia.it`, `fascicolosanitario.gov.it`, `salute.gov.it`, `lavoro.gov.it`, scheda INPS «Fascicolo previdenziale del cittadino» (`dettaglio-scheda...50865`).
 - *Nota non bloccante (Bassa)*: le 5 lezioni trattenute usano URL INPS con schema `dettaglio-approfondimento`. Le schede `dettaglio-scheda` restano valide. Se INPS pubblica le nuove schede `dettaglio-scheda`, si possono tradurre senza modificare i testi italiani.
 - *Nota non bloccante (Bassa)*: poiché il modulo ha lezioni trattenute, la pagina hub EN ha una heading delta `+1 h2` (`/en/guides/older-adults-and-caregivers/`).
+
+### 22. `modulo-31-disabilita-legge-104` (2/6 lezioni pubblicate; 4 trattenute `publishedEn: false`)
+
+1. **`invalidita-civile-domanda-inps` — Gravità Alta**: la fonte primaria e il link ufficiale `invaliditaInps` (`inps.it/.../dettaglio-scheda.../schede-servizi.invalidita-civile.html`) restituiscono **HTTP 404**.
+2. **`legge-104-permessi-orientamento` — Gravità Alta**: una delle due fonti è la stessa scheda `invaliditaInps`, che dà **HTTP 404**.
+3. **`agevolazioni-disabilita-orientamento` — Gravità Alta**: una delle due fonti è la scheda `invaliditaInps`, che dà **HTTP 404**.
+4. **`stato-domanda-invalidita` — Gravità Alta**: una delle due fonti è la scheda `invaliditaInps`, che dà **HTTP 404** (la fonte Fascicolo previdenziale resta 200).
+- *Le 2 lezioni pubblicate sono tradotte*. Fonti verificate **HTTP 200**: scheda INPS «Carta europea della disabilità» (58828), pagina INPS «Disabilità e Disability Card», home `inps.it` e scheda del Fascicolo previdenziale.
+- *Nota non bloccante (Bassa)*: `invaliditaInps` non ha ancora un'etichetta EN in `EN_OFFICIAL_SOURCE_LABELS`; serve aggiungerla quando INPS pubblica una scheda valida e le 4 lezioni vengono tradotte.
+- *Nota sulla verifica*: il primo run di `npm run validate:seo` è terminato con `JavaScript heap out of memory` sul secondo script (`validate-i18n`). Il secondo run con `NODE_OPTIONS=--max-old-space-size=6144` è passato. Non è un errore di contenuto.
