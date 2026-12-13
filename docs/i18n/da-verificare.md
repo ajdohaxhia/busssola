@@ -989,7 +989,7 @@ Dopo il merge di `origin/main` (`032e2d9`) in `feat/english` (`e438686`), le cor
 
 ### 36.2 Link ancora non raggiungibili (audit `check_external_links.py`)
 
-Audit finale `python3 scripts/check_external_links.py`: **447 URL su 495 rispondono 200**; restano 29 risposte 404, 5 403, 5 000, 3 400, 1 503 e 1 509. La maggior parte dei 404 è in `src/data/news.ts` (Fase 5 non iniziata) e in `officialSources.ts` per voci non più referenziate. Restano poi le lezioni/modelli trattenuti:
+Audit finale `python3 scripts/check_external_links.py`: **448 URL su 494 rispondono 200**; restano 28 risposte 404, 5 403, 4 000, 3 400, 1 503 e 1 509. La maggior parte dei 404 è in `src/data/news.ts` (Fase 5 non iniziata) e in `officialSources.ts` per voci non più referenziate. Restano poi le lezioni/modelli trattenuti:
 
 - `modulo-18-consumatori/garanzia-legale`: pagina AGCM `garanzia-legale` 404.
 - `modulo-18-consumatori/recesso-14-giorni`: `consumatori.it/recesso-ripensamento/` 404.
