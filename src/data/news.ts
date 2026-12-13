@@ -22,6 +22,40 @@ const src = (title: string, organization: string, url: string, usedFor = 'Allert
 
 export const CIVIC_NEWS: NewsItem[] = [
     {
+        slug: 'invalidita-civile-certificato-domanda-31-dicembre-2026-nuova-procedura-2027',
+        title: 'Invalidità civile: entro il 31 dicembre 2026 abbina il certificato alla domanda, o dal 2027 riparti dal nuovo certificato',
+        date: '2026-12-13',
+        summary: 'Il Messaggio INPS n. 4115 del 9 dicembre 2026 fissa il passaggio alla riforma della disabilità. Nelle province fuori dalla sperimentazione i certificati medici redatti con le vecchie regole vanno abbinati alla domanda amministrativa entro il 31 dicembre 2026, anche se i 90 giorni scadono dopo. Altrimenti non si possono più usare. Dal 1° gennaio 2027 il nuovo procedimento parte in tutta Italia con il solo certificato medico introduttivo inviato online.',
+        body: [
+            'Il 9 dicembre 2026 l’INPS ha pubblicato il Messaggio n. 4115 con le istruzioni operative per il passaggio alla riforma della disabilità (D.Lgs. 62/2024). La novità riguarda chi deve avviare l’accertamento di invalidità civile, cecità, sordità, legge 104/1992 o legge 68/1999.',
+            'Nelle province non coinvolte dalla sperimentazione, i certificati medici introduttivi redatti secondo le modalità vigenti fino al 31 dicembre 2026 devono essere abbinati alla domanda amministrativa di accertamento sanitario entro il 31 dicembre 2026. Il termine vale anche se i 90 giorni dal rilascio del certificato scadono più tardi. Se la domanda non arriva entro quella data, il certificato non può più essere utilizzato.',
+            'Dal 1° gennaio 2027 il nuovo procedimento di valutazione di base si applica in tutta Italia. Per avviarlo basta trasmettere online all’INPS il nuovo certificato medico introduttivo: non serve più presentare una domanda amministrativa separata, né dal cittadino né tramite patronato o intermediario autorizzato. Il certificato avvia gli accertamenti che la riforma riunisce.',
+            'Chi presenta la domanda entro il 31 dicembre 2026 resta soggetto alle disposizioni previgenti (art. 35 del D.Lgs. 62/2024). Le prestazioni già riconosciute o accertate non vengono messe in discussione.',
+            'La riforma è già attiva nelle province della sperimentazione, tra cui Milano, Roma, Torino, Napoli e Bari. Chi vive lì segue già la valutazione di base e non ha il termine del 31 dicembre per abbinare il vecchio certificato.',
+        ],
+        whatChanged: [
+            'Messaggio INPS n. 4115 del 9 dicembre 2026: istruzioni per il passaggio alla riforma della disabilità',
+            'Nelle province fuori dalla sperimentazione i vecchi certificati vanno abbinati alla domanda entro il 31 dicembre 2026, anche se i 90 giorni scadono dopo',
+            'Dal 1° gennaio 2027 il nuovo procedimento parte in tutta Italia: basta il nuovo certificato medico introduttivo telematico, senza domanda amministrativa separata',
+            'Le domande presentate entro il 31 dicembre 2026 restano con le regole previgenti (art. 35 D.Lgs. 62/2024)',
+        ],
+        whoIsAffected: 'Chi deve presentare domanda di invalidità civile, cecità, sordità, legge 104 o legge 68/1999 e vive in una provincia non coinvolta dalla sperimentazione della riforma.',
+        whatToDo: [
+            'Controlla la data del certificato medico introduttivo e se hai già presentato la domanda amministrativa all’INPS',
+            'Se il certificato è stato rilasciato con le vecchie regole e la domanda manca, presentala entro il 31 dicembre 2026, anche tramite patronato o intermediario autorizzato',
+            'Conserva il protocollo della domanda: serve a dimostrare che il certificato è stato abbinato in tempo',
+            'Dal 1° gennaio 2027 non usare i vecchi certificati: chiedi al medico il nuovo certificato medico introduttivo e trasmettilo online',
+        ],
+        sourceIds: ['inpsMsg4115', 'invaliditaInps'],
+        sources: [
+            src('INPS — Messaggio n. 4115 del 9 dicembre 2026: riforma della disabilità, prime istruzioni operative per il 2027', 'INPS', 'https://www.inps.it/it/it/inps-comunica/atti/circolari-messaggi-e-normativa/dettaglio.circolari-e-messaggi.2026.12.messaggio-numero-4115-del-09-12-2026_16436.html', 'Termine del 31 dicembre 2026 per abbinare il certificato alla domanda e nuovo procedimento dal 1° gennaio 2027', DEC13),
+            src('INPS — Comunicato «Riforma della disabilità: prime istruzioni operative per il 2027», 10 dicembre 2026', 'INPS', 'https://www.inps.it/it/it/inps-comunica/notizie/dettaglio-news-page.news.2026.12.riforma-della-disabilit-prime-istruzioni-operative-per-il-2027.html', 'Sintesi delle istruzioni operative e delle province interessate', DEC13),
+        ],
+        relatedGuides: ['/moduli/modulo-31-disabilita-legge-104', '/modelli/invalidita-caregiver'],
+        relatedTemplates: ['invalidita-caregiver'],
+        lastReviewedAt: DEC13,
+    },
+    {
         slug: 'rettifica-secondo-acconto-2026-nessun-rinvio-gennaio-ravvedimento',
         title: 'Rettifica: il secondo acconto 2026 non era rinviabile a gennaio. Come regolarizzarlo con il ravvedimento',
         date: '2026-12-13',

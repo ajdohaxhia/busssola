@@ -30,6 +30,24 @@ const src = (title: string, organization: string, url: string): Source => ({
 
 export const CIVIC_DEADLINES: CivicDeadline[] = [
     {
+        id: 'invalidita-civile-certificato-domanda-2026',
+        date: '2026-12-31',
+        title: 'Invalidità civile: abbina il certificato medico alla domanda (province fuori dalla sperimentazione)',
+        category: 'inps',
+        entity: 'INPS',
+        summary: 'Il Messaggio INPS n. 4115 del 9 dicembre 2026 fissa al 31 dicembre 2026 il termine per abbinare alla domanda amministrativa i certificati medici introduttivi redatti con le vecchie regole, nelle province non coinvolte dalla sperimentazione. Dal 1° gennaio 2027 il nuovo procedimento parte in tutta Italia con il solo nuovo certificato telematico.',
+        whoIsAffected: 'Chi deve presentare domanda di invalidità civile, cecità, sordità, legge 104 o legge 68/1999 in una provincia fuori dalla sperimentazione.',
+        whatToDo: 'Controlla la data del certificato e se la domanda è già stata protocollata. Se manca, presentala entro il 31 dicembre 2026 anche tramite patronato. Dal 1° gennaio 2027 serve il nuovo certificato medico introduttivo.',
+        whatHappensIfNot: 'Il vecchio certificato non può più essere usato. Dal 1° gennaio 2027 l’accertamento riparte dal nuovo certificato medico introduttivo trasmesso online.',
+        modelLink: '/modelli/invalidita-caregiver',
+        guideLink: '/moduli/modulo-31-disabilita-legge-104',
+        newsLink: '/novita/invalidita-civile-certificato-domanda-31-dicembre-2026-nuova-procedura-2027',
+        sources: [
+            src('INPS — Messaggio n. 4115 del 9 dicembre 2026: riforma della disabilità, istruzioni operative', 'INPS', 'https://www.inps.it/it/it/inps-comunica/atti/circolari-messaggi-e-normativa/dettaglio.circolari-e-messaggi.2026.12.messaggio-numero-4115-del-09-12-2026_16436.html'),
+        ],
+        lastReviewedAt: '2026-12-13',
+    },
+    {
         id: 'secondo-acconto-imposte-2026',
         date: '2026-11-30',
         title: 'Secondo o unico acconto imposte sui redditi (IRPEF, IRES, forfettari, cedolare)',

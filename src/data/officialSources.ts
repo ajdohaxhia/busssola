@@ -855,6 +855,14 @@ export const OFFICIAL_SOURCES: Record<string, OfficialSource> = {
     category: "disabilita",
     type: "servizio ufficiale"
   },
+  inpsMsg4115: {
+    id: 'inpsMsg4115',
+    name: "INPS — Messaggio n. 4115 del 9 dicembre 2026: riforma della disabilità, istruzioni operative per il 2027",
+    ente: "INPS",
+    url: "https://www.inps.it/it/it/inps-comunica/atti/circolari-messaggi-e-normativa/dettaglio.circolari-e-messaggi.2026.12.messaggio-numero-4115-del-09-12-2026_16436.html",
+    category: "disabilita",
+    type: "ente istituzionale"
+  },
 
   inpsPensioneVecchiaia: {
     id: 'inpsPensioneVecchiaia',

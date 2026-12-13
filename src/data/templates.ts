@@ -662,7 +662,7 @@ export const CIVIC_TEMPLATES: CivicTemplate[] = [
         estimatedMinutes: 30,
         officialEntity: 'INPS',
         documents: ['Certificato medico introduttivo', 'SPID', 'Documentazione clinica', 'Delega se presentata da altri'],
-        steps: ['Medico invia certificato', 'Domanda INPS', 'Visita / atti', 'Esito e ricorsi nei termini'],
+        steps: ['Medico invia il certificato introduttivo', 'Entro il 31/12/2026 abbina la domanda al vecchio certificato', 'Dal 1/1/2027 basta il nuovo certificato online', 'Visita / atti', 'Esito e ricorsi nei termini'],
         dontForget: ['Non è una procedura d’emergenza: se c’è pericolo chiama 112'],
         officialLinks: ['invaliditaInps'],
         relatedGuide: '/moduli/modulo-21-anziani-caregiver',
