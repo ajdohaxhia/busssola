@@ -11,8 +11,8 @@ import { JsonLd } from '@/components/seo/JsonLd'
 import { buildSeoMetadata } from '@/lib/seo'
 
 export const metadata = buildSeoMetadata({
-    title: 'Modello F24 acconti: codici tributo e rate',
-    description: 'Guida pratica alla compilazione del Modello F24 per gli acconti IRPEF, forfettari e cedolare secca: codici 4034, 1791, metodo storico vs previsionale e rateizzazione.',
+    title: 'Modello F24 acconti: codici tributo e ravvedimento',
+    description: 'Guida pratica alla compilazione del Modello F24 per gli acconti IRPEF, forfettari e cedolare secca: codici 4034, 1791, metodo storico vs previsionale e ravvedimento operoso.',
     path: '/guide/f24-acconti/',
     keywords: [
         'modello f24 acconti',
@@ -20,8 +20,8 @@ export const metadata = buildSeoMetadata({
         'codice tributo 1791',
         'compilazione f24 sezione erario',
         'metodo storico vs previsionale acconto',
-        'rateizzazione secondo acconto f24',
-        'ravvedimento operoso f24 sanzioni',
+        'ravvedimento operoso secondo acconto',
+        'sanzioni ravvedimento f24 2026',
     ],
 })
 
@@ -64,12 +64,12 @@ const FAQS = [
         answer: 'Con il metodo storico, l’acconto è calcolato al 100% dell’imposta netta dovuta per l’anno precedente (riportata al rigo Differenza del modello dichiarativo). È il metodo più sicuro perché azzera il rischio di sanzioni anche se nell’anno in corso si guadagna di più. Con il metodo previsionale, si calcola l’acconto sulla base del reddito che si presume di conseguire nell’anno in corso: è vantaggioso se i ricavi sono crollati, ma se a consuntivo l’acconto versato risulta inferiore al dovuto scattano sanzioni e interessi sulla differenza.',
     },
     {
-        question: 'Come funziona la rateizzazione del secondo acconto in 5 rate mensili?',
-        answer: 'I soggetti persone fisiche titolari di partita IVA con ricavi o compensi fino a 170.000 euro possono scegliere di versare il secondo acconto in 5 rate mensili di pari importo, a decorrere da gennaio fino a maggio dell’anno successivo. Sulle rate successive alla prima si applica un interesse forfettario annuo del 4%. Non è necessaria alcuna comunicazione preventiva: basta compilare il primo F24 a gennaio con il codice di rateazione appropriato.',
+        question: 'Posso rateizzare il secondo acconto di novembre?',
+        answer: 'No. La rateizzazione mensile riguarda il saldo e la prima rata di acconto; il secondo acconto di novembre va pagato in unica soluzione. Il rinvio al 16 gennaio con 5 rate mensili ha valso solo per il periodo d’imposta 2023 (art. 4 D.L. 145/2023) e per il 2024 (art. 7-quater D.L. 155/2024) e non è stato riproposto per il 2026.',
     },
     {
         question: 'Quanto costa il ravvedimento operoso se pago l’F24 dopo il termine del 30 novembre?',
-        answer: 'Se ti accorgi del ritardo entro i primi 14 giorni, applichi il "ravvedimento sprint": sanzione ridotta dello 0,1% per ogni giorno di ritardo. Dal 15° al 30° giorno la sanzione è dell’1,5% fisso (ravvedimento breve). Dal 31° al 90° giorno sale all’1,67% (ravvedimento medio). Oltre alla sanzione, si versano gli interessi legali giornalieri (codice tributo 1989).',
+        answer: 'Per le violazioni commesse dal 1° settembre 2024 la sanzione ordinaria è il 25% e scende al 12,5% entro 90 giorni. Con il ravvedimento: 0,0833% per ogni giorno di ritardo fino al 14 dicembre 2026 (1,16% al 14° giorno), 1,25% dal 15 al 30 dicembre 2026, 1,39% dal 31 dicembre 2026 al 28 febbraio 2027, 3,125% dopo fino al termine della dichiarazione. Si aggiungono gli interessi legali all’1,6% annuo (codice tributo 1989).',
     },
 ]
 
@@ -134,7 +134,7 @@ export default function F24AccontiGuidePage() {
                 badge="Guida Operativa Tributi"
                 icon={FileText}
                 title="Modello F24 Acconti: Codici Tributo, Compilazione e Rateizzazione"
-                description="Come compilare la Sezione Erario del Modello F24 per versare il secondo acconto di imposte, forfettari e cedolare secca. Differenza tra metodo storico e previsionale, possibilità di rateizzazione in 5 rate e calcolo del ravvedimento operoso."
+                description="Come compilare la Sezione Erario del Modello F24 per versare il secondo acconto di imposte, forfettari e cedolare secca. Differenza tra metodo storico e previsionale, versamento in unica soluzione e calcolo del ravvedimento operoso."
             />
 
             {/* Quick summary alert */}
@@ -229,7 +229,7 @@ export default function F24AccontiGuidePage() {
                             </span>
                         </div>
                         <p className="text-secondary leading-relaxed">
-                            Utile solo se sai con certezza che il tuo reddito è calato drasticamente (es. cessazione attività o chiusura contratti). Se versi un acconto ridotto e poi a consuntivo si rivela inferiore all&apos;imposta effettivamente dovuta, l&apos;Agenzia delle Entrate applicherà <strong>la sanzione del 30%</strong> sulla quota mancante.
+                            Utile solo se sai con certezza che il tuo reddito è calato drasticamente (es. cessazione attività o chiusura contratti). Se versi un acconto ridotto e poi a consuntivo si rivela inferiore all&apos;imposta effettivamente dovuta, l&apos;Agenzia delle Entrate applicherà <strong>la sanzione del 25%</strong> sulla quota mancante (12,5% entro 90 giorni), riducibile con il ravvedimento operoso.
                         </p>
                     </div>
                 </div>

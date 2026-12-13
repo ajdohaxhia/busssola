@@ -1093,7 +1093,7 @@ export const CIVIC_TEMPLATES: CivicTemplate[] = [
         ],
         dontForget: [
             'Se il Comune ha aumentato l\'aliquota con delibera valida entro il 28 ottobre, il saldo assorbe il conguaglio anche per il primo semestre',
-            'In caso di ritardo o dimenticanza, non attendere l\'avviso di accertamento con sanzione piena: usa subito il ravvedimento operoso sprint (0,1% al giorno di sanzione nei primi 14 giorni) + interessi legali'
+            'In caso di ritardo o dimenticanza, non attendere l\'avviso di accertamento con sanzione piena: usa subito il ravvedimento operoso sprint (0,0833% al giorno di sanzione nei primi 14 giorni) + interessi legali all\'1,6% annuo'
         ],
         officialLinks: ['mefImu', 'mefFederalismoFiscaleImu2026', 'adeF24Versamenti'],
         relatedGuide: '/moduli/modulo-30-catasto-imu-successioni',

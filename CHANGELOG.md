@@ -1,5 +1,11 @@
 # Changelog
 
+## [Correzioni dei dati — Priorità 1: secondo acconto] - 2026-12-13
+### Fixed
+- **Secondo acconto 2026 non rinviabile a gennaio**: il rinvio al 16 gennaio e la rateizzazione in 5 rate hanno valso solo per il 2023 (D.L. 145/2023) e il 2024 (D.L. 155/2024). La scadenza era il 30 novembre 2026, in unica soluzione. Corretti notizie, scadenzario, FAQ di `/scadenze/`, guida `/guide/f24-acconti/`, scheda `/guide/`, lezione del modulo 25, trucco, `sourceOfTruth`, `officialSources` e keyword map.
+- **Sanzioni**: 25% ordinaria (12,5% entro 90 giorni), ravvedimento 0,0833% al giorno fino al 14 dicembre 2026, 1,25% dal 15 al 30 dicembre, 1,39% dal 31 dicembre al 28 febbraio 2027, interessi legali all'1,6% annuo. Sostituiscono il 30%, lo 0,1%, l'1,5%, l'1,67% e il 4% annuo.
+- Nuova notizia di rettifica con le scuse e le istruzioni per il ravvedimento.
+
 ## [Aggiornamento routine 12 Dicembre 2026 + solo film completo] - 2026-12-12
 ### Added
 - Novità: falsa PEC BancoPosta «bonifico in attesa di conferma» (CERT-AgID, 9 dicembre).

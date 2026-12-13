@@ -9,6 +9,7 @@ const DEC4 = '2026-12-04'
 const DEC6 = '2026-12-06'
 const DEC10 = '2026-12-10'
 const DEC12 = '2026-12-12'
+const DEC13 = '2026-12-13'
 
 const src = (title: string, organization: string, url: string, usedFor = 'Allerta e sicurezza 2026', checkedAt = D): Source => ({
     title,
@@ -20,6 +21,43 @@ const src = (title: string, organization: string, url: string, usedFor = 'Allert
 })
 
 export const CIVIC_NEWS: NewsItem[] = [
+    {
+        slug: 'rettifica-secondo-acconto-2026-nessun-rinvio-gennaio-ravvedimento',
+        title: 'Rettifica: il secondo acconto 2026 non era rinviabile a gennaio. Come regolarizzarlo con il ravvedimento',
+        date: '2026-12-13',
+        summary: 'Correzione del 13 dicembre 2026: nelle nostre notizie di novembre avevamo scritto che le partite IVA sotto i 170.000 euro potevano rinviare il secondo acconto 2026 al 16 gennaio 2027 o pagarlo in 5 rate. Non è vero. Il rinvio e le 5 rate hanno valso solo per il 2023 e il 2024. La scadenza era lunedì 30 novembre 2026, in unica soluzione. Chi non ha pagato può usare il ravvedimento operoso: 0,0833% al giorno fino al 14 dicembre, 1,25% dal 15 al 30 dicembre, 1,39% dal 31 dicembre al 28 febbraio 2027, più gli interessi legali all’1,6%.',
+        body: [
+            'Correzione del 13 dicembre 2026: ci scusiamo. Le nostre notizie dell’8 e del 21 novembre 2026 indicavano un rinvio del secondo acconto al 16 gennaio 2027 e una rateizzazione in 5 rate per le persone fisiche con partita IVA e ricavi fino a 170.000 euro. Quel rinvio non esiste per il 2026. Chi ha seguito le nostre indicazioni ha saltato la scadenza del 30 novembre 2026 e deve regolarizzare la posizione.',
+            'La regola ordinaria è scritta nella scheda dell’Agenzia delle Entrate «Imposte sui redditi (Irpef, Ires) – Che cos’è», aggiornata il 30 settembre 2026: la seconda o unica rata di acconto scade il 30 novembre e «l’acconto di novembre deve essere pagato in unica soluzione». Solo il saldo e la prima rata si possono versare in rate mensili.',
+            'Il rinvio al 16 gennaio con 5 rate mensili è stato introdotto due volte, sempre «per il solo periodo d’imposta»: nel 2023 dall’art. 4 del D.L. 145/2023 e nel 2024 dall’art. 7-quater del D.L. 155/2024. La legge di bilancio 2026 (L. 199/2025) non ha riproposto la misura e nessun decreto pubblicato in Gazzetta Ufficiale l’ha estesa al 2026.',
+            'Per il ravvedimento operoso valgono le sanzioni ridotte per le violazioni commesse dal 1° settembre 2024 (D.Lgs. 87/2024): 0,0833% per ogni giorno di ritardo fino al 14 dicembre 2026; 1,25% dal 15 al 30 dicembre 2026; 1,39% dal 31 dicembre 2026 al 28 febbraio 2027; 3,125% dopo, fino al termine della dichiarazione. La sanzione ordinaria è il 25%, che scende al 12,5% se il versamento avviene entro 90 giorni. Si aggiungono gli interessi legali all’1,6% annuo (D.M. 10 dicembre 2025).',
+            'Il pagamento si fa con un F24 di ravvedimento: codice tributo 4034 per l’IRPEF, 1791 per il forfettario o 1841 per la cedolare secca, con anno di riferimento 2026, più la sanzione ridotta e gli interessi legali con i codici indicati nelle istruzioni dell’Agenzia. Chi ha versato con il metodo previsionale un acconto troppo basso regolarizza la differenza con gli stessi codici.',
+        ],
+        whatChanged: [
+            'Rettifica del 13 dicembre 2026: il rinvio al 16 gennaio 2027 e la rateizzazione in 5 rate non esistono per il secondo acconto 2026',
+            'Scadenza effettiva: lunedì 30 novembre 2026, in unica soluzione',
+            'Ravvedimento: 0,0833% al giorno fino al 14 dicembre 2026; 1,25% dal 15 al 30 dicembre 2026; 1,39% dal 31 dicembre 2026 al 28 febbraio 2027',
+            'Sanzione ordinaria 25% (12,5% entro 90 giorni) e interessi legali all’1,6% annuo',
+        ],
+        whoIsAffected: 'Persone fisiche con partita IVA, forfettari e professionisti che hanno letto le nostre notizie di novembre e non hanno versato il secondo acconto 2026 entro il 30 novembre.',
+        whatToDo: [
+            'Calcola l’imposta dovuta sulla dichiarazione 2026 e verifica se il secondo acconto è già stato pagato',
+            'Prepara l’F24 con il codice 4034 (IRPEF), 1791 (forfettario) o 1841 (cedolare secca), anno 2026, più sanzione ridotta e interessi',
+            'Paga entro il 14 dicembre 2026 per la sanzione minima dello 0,0833% al giorno; fino al 30 dicembre 2026 resta l’1,25%',
+            'Conserva la quietanza telematica e, se hai dubbi sul calcolo, chiedi a un commercialista o a un CAF',
+        ],
+        sourceIds: ['adeSecondoAcconto2026', 'adeF24Versamenti'],
+        sources: [
+            src('Agenzia delle Entrate — Imposte sui redditi (Irpef, Ires): che cos’è (aggiornata al 30 settembre 2026)', 'Agenzia delle Entrate', 'https://www.agenziaentrate.gov.it/portale/schede/pagamenti/imposte-sui-redditi/cosa-imposte-sui-redditi', 'Scadenza 30 novembre e versamento in unica soluzione', DEC13),
+            src('Agenzia delle Entrate — Ravvedimento operoso: come regolarizzare', 'Agenzia delle Entrate', 'https://www.agenziaentrate.gov.it/portale/it/schede/accertamenti/ravvedimento-operoso/come-regolarizzare-versimpo', 'Sanzioni ridotte e tasso legale 2026', DEC13),
+            src('Gazzetta Ufficiale — D.M. 10 dicembre 2025: saggio degli interessi legali per il 2026', 'Ministero dell’Economia e delle Finanze', 'https://www.gazzettaufficiale.it/atto/vediMenuHTML?atto.codiceRedazionale=25A06705&atto.dataPubblicazioneGazzetta=2025-12-13&tipoSerie=serie_generale&tipoVigenza=originario', 'Interessi legali all’1,6% dal 1° gennaio 2026', DEC13),
+            src('Agenzia delle Entrate — Circolare n. 31/E del 9 novembre 2023: rinvio del secondo acconto solo per il 2023', 'Agenzia delle Entrate', 'https://www.agenziaentrate.gov.it/portale/documents/20143/5671393/Circolare_n_31_del_09_11_2023.pdf', 'Rinvio al 16 gennaio 2024 e 5 rate solo per il periodo d’imposta 2023', DEC13),
+            src('MEF — Comunicato stampa n. 136 del 27 novembre 2024: rinvio del secondo acconto al 16 gennaio 2025 solo per il 2024', 'Ministero dell’Economia e delle Finanze', 'https://www.mef.gov.it/ufficio-stampa/comunicati/2024/Rinvio-del-termine-per-il-versamento-del-secondo-acconto-delle-imposte-sui-redditi', 'Rinvio e 5 rate solo per il periodo d’imposta 2024', DEC13),
+        ],
+        relatedGuides: ['/guide/f24-acconti', '/moduli/modulo-25-fisco-cittadini', '/scadenze'],
+        relatedTemplates: [],
+        lastReviewedAt: DEC13,
+    },
     {
         slug: 'falsa-pec-bancoposta-bonifico-in-attesa-di-conferma-phishing-dicembre-2026',
         title: 'Falsa PEC BancoPosta «bonifico in attesa di conferma»: come riconoscere la truffa che ruba l’accesso a Poste',
@@ -935,19 +973,20 @@ export const CIVIC_NEWS: NewsItem[] = [
     },
     {
         slug: 'secondo-acconto-imposte-novembre-2026-istruzioni-ravvedimento-cpb-agenzia-entrate',
-        title: 'Secondo acconto imposte al 30 novembre 2026: istruzioni F24, differimento festivo e ravvedimento per il Concordato Biennale',
+        title: 'Secondo acconto imposte al 30 novembre 2026: istruzioni F24, versamento in unica soluzione e ravvedimento',
         date: '2026-11-21',
-        summary: 'L’Agenzia delle Entrate pubblica i chiarimenti per il versamento del secondo o unico acconto per IRPEF, IRES, forfettari e cedolare secca. Poiché il 30 novembre cade di lunedì, il termine resta perentorio. Istruzioni dettagliate sul calcolo con metodo storico vs previsionale, sulla facoltà di rateizzazione in 5 rate (gennaio-maggio) per le partite IVA fino a 170.000 euro e sulle maggiorazioni collegate al Concordato Preventivo Biennale.',
+        summary: 'L’Agenzia delle Entrate pubblica i chiarimenti per il versamento del secondo o unico acconto per IRPEF, IRES, forfettari e cedolare secca. Poiché il 30 novembre cade di lunedì, il termine resta perentorio. Istruzioni sul calcolo con metodo storico vs previsionale, sull’obbligo di versare in unica soluzione e sulle maggiorazioni collegate al Concordato Preventivo Biennale.',
         body: [
+            'Correzione del 13 dicembre 2026: questa notizia indicava un rinvio al 16 gennaio 2027 e una rateizzazione in 5 rate per le partite IVA fino a 170.000 euro. La misura non è stata prorogata al 2026: il secondo acconto andava versato in unica soluzione entro il 30 novembre 2026. Il testo è stato corretto.',
             'Con l’avvicinarsi della scadenza del 30 novembre 2026, l’Agenzia delle Entrate ha diffuso una circolare di riepilogo con le istruzioni operative per il versamento del secondo acconto delle imposte sui redditi, dell’imposta sostitutiva per i forfettari e della cedolare secca sulle locazioni immobiliari. Trattandosi di un giorno feriale (lunedì), il termine non subisce alcun differimento automatico.',
-            'I contribuenti persone fisiche e le imprese possono scegliere tra il metodo storico (100% dell’imposta netta dovuta per l’anno precedente al rigo Differenza) e il metodo previsionale. L’Agenzia richiama espressamente l’attenzione sui profili di responsabilità legati al metodo previsionale: se a consuntivo l’acconto versato dovesse risultare inferiore all’imposta effettivamente dovuta in dichiarazione 2027, scatterà la sanzione tributaria per insufficiente versamento (30%), sanabile solo con ravvedimento operoso spontaneo.',
-            'Viene confermata per i soggetti persone fisiche titolari di partita IVA (che abbiano registrato nel periodo d’imposta precedente ricavi o compensi non superiori a 170.000 euro) la facoltà di rateizzare il secondo acconto in cinque rate mensili di pari importo, scadenti il giorno 16 di ciascun mese da gennaio a maggio 2027. Sulle rate successive alla prima si applica l’interesse forfettario del 4% annuo, senza applicazione di sanzioni e senza necessità di comunicazioni preventive all’Agenzia.',
+            'I contribuenti persone fisiche e le imprese possono scegliere tra il metodo storico (100% dell’imposta netta dovuta per l’anno precedente al rigo Differenza) e il metodo previsionale. L’Agenzia richiama espressamente l’attenzione sui profili di responsabilità legati al metodo previsionale: se a consuntivo l’acconto versato dovesse risultare inferiore all’imposta effettivamente dovuta in dichiarazione 2027, scatterà la sanzione tributaria per insufficiente versamento (25%), sanabile con ravvedimento operoso spontaneo.',
+            'Il secondo acconto non si rateizza: saldo e prima rata possono essere versati in rate mensili, mentre l’acconto di novembre va pagato in unica soluzione. Il rinvio al 16 gennaio con 5 rate mensili ha valso solo per il periodo d’imposta 2023 (art. 4 D.L. 145/2023) e per il 2024 (art. 7-quater D.L. 155/2024). Per il 2026 non è stato riproposto.',
             'Per i contribuenti che hanno aderito alla proposta di Concordato Preventivo Biennale (CPB), l’Amministrazione ha confermato le modalità di determinazione della maggiorazione di acconto e le modalità per l’eventuale adesione al ravvedimento speciale collegato per sanare con imposta sostitutiva ridotta i periodi d’imposta 2018-2022.',
         ],
         whatChanged: [
-            'Conferma perentoria della scadenza del 30 novembre 2026 per il Modello F24 del secondo acconto',
-            'Istruzioni di sicurezza sul calcolo con metodo storico vs previsionale per prevenire sanzioni del 30%',
-            'Facoltà di dilazione in 5 rate mensili (gennaio-maggio 2027) per persone fisiche P.IVA sotto i 170.000€',
+            'Correzione del 13 dicembre 2026: nessun rinvio al 16 gennaio 2027 e nessuna rateizzazione in 5 rate per il secondo acconto 2026',
+            'Conferma della scadenza del 30 novembre 2026 per il Modello F24 del secondo acconto, in unica soluzione',
+            'Istruzioni sul calcolo con metodo storico vs previsionale per prevenire sanzioni del 25%',
             'Coordinate operative per il versamento della maggiorazione di acconto per gli aderenti al Concordato Biennale',
         ],
         whoIsAffected: 'Lavoratori autonomi, ditte individuali, professionisti con partita IVA forfettaria o ordinaria e proprietari di immobili concessi in locazione con cedolare secca.',
@@ -955,7 +994,7 @@ export const CIVIC_NEWS: NewsItem[] = [
             'Verifica l’importo del secondo acconto sul prospetto rilasciato dal commercialista o sulla dichiarazione dei redditi trasmessa',
             'Predisponi il Modello F24 telematico utilizzando i codici tributo corretti (4034 per IRPEF, 1791 per forfettari, 1841 per cedolare secca)',
             'Invia il pagamento tramite F24 Web/Online di Agenzia delle Entrate o tramite l’home banking entro lunedì 30 novembre',
-            'Se hai ricavi fino a 170.000 euro e desideri rateizzare in 5 rate, predisponi il primo versamento per il 16 gennaio 2027',
+            'Se non hai pagato entro il 30 novembre, regolarizza con il ravvedimento operoso: entro il 14 dicembre 2026 la sanzione è dello 0,0833% al giorno, fino al 30 dicembre è dell’1,25%',
         ],
         sourceIds: ['adeIstruzioniSecondoAcconto2026'],
         sources: [
@@ -964,7 +1003,7 @@ export const CIVIC_NEWS: NewsItem[] = [
         ],
         relatedGuides: ['/guide/f24-acconti', '/moduli/modulo-25-fisco-cittadini', '/moduli/modulo-29-partita-iva-forfettario'],
         relatedTemplates: [],
-        lastReviewedAt: TODAY,
+        lastReviewedAt: DEC13,
     },
     {
         slug: 'prestazione-universale-anziani-non-autosufficienti-fondo-sanitario-2026-2027',
@@ -1306,7 +1345,7 @@ export const CIVIC_NEWS: NewsItem[] = [
         body: [
             'Lunedì 30 novembre 2026 è il giorno dell’appuntamento fiscale più rilevante dell’autunno: il versamento della seconda rata o dell’unica rata di acconto delle imposte sui redditi e dei contributi previdenziali per il periodo d’imposta 2026. L’adempimento riguarda tutte le persone fisiche con partita IVA, i professionisti iscritti alla Gestione Separata INPS o a casse ordinistiche, i titolari di redditi d’impresa e di capitale e i proprietari immobiliari soggetti a cedolare secca.',
             'A differenza delle somme dovute a saldo e primo acconto tra giugno e luglio, il secondo acconto non può essere rateizzato e deve essere versato per intero in un’unica soluzione tramite Modello F24. L’importo da versare corrisponde al 40% del totale acconto per i soggetti non ISA, e al 50% per i soggetti sottoposti agli Indici Sintetici di Affidabilità (ISA) e per i contribuenti che applicano il regime forfettario (art. 1 commi 54-89 L. 190/2014). Se l’acconto complessivo calcolato a giugno era inferiore a 257,52 euro, non si è versata la prima rata e l’intero debito deve essere corrisposto adesso al 100%.',
-            'I contribuenti possono determinare la quota dovuta con due criteri: il metodo storico, che calcola l’acconto parametrato all’imposta netta dichiarata nel Modello Redditi 2026 (anno d’imposta 2025), garantendo l’assoluta immunità da sanzioni; oppure il metodo previsionale, applicabile se per il 2026 si prevede un reddito imponibile inferiore rispetto all’anno precedente. Quest’ultimo metodo richiede cautela: qualora a consuntivo nel 2027 il reddito effettivo risulti superiore alla previsione, sull’acconto versato in difetto si applicano le sanzioni amministrative del 30% (ridotte a 1/8 con ravvedimento operoso) e gli interessi legali.',
+            'I contribuenti possono determinare la quota dovuta con due criteri: il metodo storico, che calcola l’acconto parametrato all’imposta netta dichiarata nel Modello Redditi 2026 (anno d’imposta 2025), garantendo l’assoluta immunità da sanzioni; oppure il metodo previsionale, applicabile se per il 2026 si prevede un reddito imponibile inferiore rispetto all’anno precedente. Quest’ultimo metodo richiede cautela: qualora a consuntivo nel 2027 il reddito effettivo risulti superiore alla previsione, sull’acconto versato in difetto si applicano la sanzione del 25% (12,5% entro 90 giorni, con le riduzioni del ravvedimento operoso) e gli interessi legali.',
             'Il versamento va effettuato tramite modello F24 con modalità telematica obbligatoria per le Partite IVA (F24 Web, F24 Online dell’Agenzia delle Entrate o home banking aziendale). I codici tributo principali comprendono 4034 per il secondo acconto IRPEF, 1795 per l’imposta sostitutiva forfettari, 1841 per la cedolare secca locazioni e i codici matricola INPS per la Gestione Separata.',
         ],
         whatChanged: [
@@ -1803,25 +1842,26 @@ export const CIVIC_NEWS: NewsItem[] = [
     },
     {
         slug: 'secondo-acconto-imposte-novembre-2026',
-        title: 'Secondo acconto imposte 2026 in scadenza il 30 novembre: regole IRPEF, cedolare secca e rate per partite IVA',
+        title: 'Secondo acconto imposte 2026 in scadenza il 30 novembre: regole IRPEF, cedolare secca e unica soluzione',
         date: '2026-11-08',
-        summary: 'L’Agenzia delle Entrate ricorda la scadenza del 30 novembre per il versamento del secondo o unico acconto di IRPEF, IRES, IRAP, imposta sostitutiva e cedolare secca. Per i titolari di partita IVA persone fisiche con ricavi fino a 170.000 euro resta confermata la facoltà di rateizzazione in 5 rate mensili da gennaio a maggio.',
+        summary: 'L’Agenzia delle Entrate ricorda la scadenza del 30 novembre per il versamento del secondo o unico acconto di IRPEF, IRES, IRAP, imposta sostitutiva e cedolare secca. Il versamento va fatto in unica soluzione: il rinvio a gennaio e le 5 rate hanno valso solo per il 2023 e il 2024.',
         body: [
+            'Correzione del 13 dicembre 2026: questa notizia annunciava per il 2026 la facoltà di rinviare il secondo acconto al 16 gennaio 2027 o di pagarlo in 5 rate. La facoltà non è stata prorogata: la scadenza era il 30 novembre 2026, in unica soluzione. Il testo è stato corretto e la notizia di rettifica spiega come usare il ravvedimento operoso.',
             'L’Agenzia delle Entrate ha pubblicato le istruzioni operative per il versamento del secondo o unico acconto delle imposte sui redditi relative al periodo d’imposta 2026. La scadenza ordinaria è fissata per lunedì 30 novembre 2026 e riguarda persone fisiche, società di persone, società di capitali ed enti non commerciali.',
             'Il versamento del secondo acconto interessa l’IRPEF, l’IRES, l’IRAP, l’imposta sostitutiva per i contribuenti in regime forfetario (15% o 5%), l’IVIE, l’IVAFE, la cedolare secca sulle locazioni abitative e i contributi previdenziali IVS e Gestione Separata INPS. Per determinare l’importo dovuto, i contribuenti possono scegliere tra il metodo storico (basato sulle imposte liquidate per l’anno precedente) o il metodo previsionale (qualora si stimi un reddito inferiore nel 2026, assumendosi la responsabilità di eventuali scostamenti superiori al margine di tolleranza).',
-            'Per le persone fisiche titolari di partita IVA che nel 2025 hanno dichiarato ricavi o compensi di ammontare non superiore a 170.000 euro (inclusi i forfettari), è confermata la facoltà di differire il versamento del secondo acconto: è possibile pagare in unica soluzione entro il 16 gennaio 2027 oppure in 5 rate mensili di pari importo da gennaio a maggio 2027, con applicazione degli interessi legali ma senza sanzioni.',
-            'I pagamenti devono essere eseguiti tramite Modello F24, esclusivamente in via telematica per i titolari di partita IVA (utilizzando i servizi F24 Web/F24 Online dell’Agenzia delle Entrate o i canali di home banking convenzionati). Chi non rientra nelle condizioni di differimento deve completare il pagamento entro il 30 novembre per evitare la sanzione ordinaria del 30% (riducibile con ravvedimento operoso).',
+            'Il secondo acconto non si può rateizzare: solo il saldo e la prima rata di acconto ammettono il versamento in rate mensili. Il rinvio al 16 gennaio con 5 rate mensili è stato previsto solo per il periodo d’imposta 2023 (art. 4 D.L. 145/2023) e per il 2024 (art. 7-quater D.L. 155/2024) e non è stato riproposto per il 2026.',
+            'I pagamenti devono essere eseguiti tramite Modello F24, esclusivamente in via telematica per i titolari di partita IVA (utilizzando i servizi F24 Web/F24 Online dell’Agenzia delle Entrate o i canali di home banking convenzionati). Chi non ha pagato entro il 30 novembre deve regolarizzare con il ravvedimento operoso: la sanzione ordinaria è il 25% e scende allo 0,0833% al giorno entro il 14 dicembre 2026.',
         ],
         whatChanged: [
-            'Scadenza confermata a lunedì 30 novembre 2026 per il secondo o unico acconto imposte e contributi',
-            'Possibilità di rateizzazione in 5 rate mensili (da gennaio a maggio 2027) per le partite IVA persone fisiche con ricavi fino a 170.000 euro',
+            'Correzione del 13 dicembre 2026: nessun rinvio al 16 gennaio 2027 e nessuna rateizzazione in 5 rate per il secondo acconto 2026',
+            'Scadenza confermata a lunedì 30 novembre 2026, con versamento in unica soluzione',
             'Applicazione del metodo storico o previsionale per il calcolo di IRPEF, forfettario e cedolare secca',
             'Versamento obbligatorio con F24 telematico per tutti i titolari di partita IVA',
         ],
         whoIsAffected: 'Tutti i contribuenti persone fisiche e imprese con debito d’imposta per il 2026, lavoratori autonomi e titolari di contratti di locazione con cedolare secca.',
         whatToDo: [
             'Verifica il rigo del Modello Redditi o 730/2026 relativo al secondo acconto dovuto per IRPEF, imposta sostitutiva o cedolare secca',
-            'Se sei titolare di partita IVA con ricavi sotto i 170.000 euro, valuta con il tuo commercialista l’opzione di rateizzazione da gennaio a maggio',
+            'Se non hai pagato entro il 30 novembre, calcola subito sanzione ridotta e interessi con il ravvedimento operoso e versa entro il 14 dicembre 2026',
             'Compila il Modello F24 con i codici tributo corretti (es. 4034 per IRPEF, 1791 per forfettari, 1841 per cedolare secca)',
             'Invia l’F24 telematico entro il 30 novembre 2026 dall’area riservata dell’Agenzia delle Entrate o tramite home banking',
         ],
@@ -1832,7 +1872,7 @@ export const CIVIC_NEWS: NewsItem[] = [
         ],
         relatedGuides: ['/moduli/modulo-25-fisco-cittadini', '/moduli/modulo-29-partita-iva-forfettario'],
         relatedTemplates: [],
-        lastReviewedAt: CHECKED,
+        lastReviewedAt: DEC13,
     },
     {
         slug: 'riscaldamento-zona-d-accensione-8-novembre-2026',

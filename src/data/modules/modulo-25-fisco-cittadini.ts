@@ -388,23 +388,23 @@ export const modulo_25_fisco_cittadini: Module = {
         {
             id: 'secondo-acconto-imposte-f24',
             slug: 'secondo-acconto-imposte-f24-novembre',
-            title: 'Secondo acconto imposte: scadenza 30 novembre e rate F24',
+            title: 'Secondo acconto imposte: scadenza 30 novembre e ravvedimento F24',
             category: 'soldi',
             audience: ['cittadini', 'lavoratori'],
             level: 'base',
             estimatedMinutes: 15,
             mainEntity: 'Agenzia delle Entrate',
-            summary: 'Regole e modalità di versamento per il secondo acconto IRPEF, cedolare secca e imposta sostitutiva. Condizioni di rateizzazione per partite IVA sotto i 170.000€.',
+            summary: 'Regole e modalità di versamento per il secondo acconto IRPEF, cedolare secca e imposta sostitutiva, in unica soluzione entro il 30 novembre. Ravvedimento operoso se il termine è passato.',
             status: 'published',
             qualityGatePassed: true,
-            lastReviewedAt: '2026-11-22',
-            synthesis: 'Il 30 novembre è la scadenza ordinaria per il secondo o unico acconto delle imposte sui redditi e della cedolare secca. Per le partite IVA persone fisiche con ricavi sotto i 170.000€ è possibile dilazionare in 5 rate mensili da gennaio a maggio 2027.',
-            whenToDo: 'Nel mese di novembre, prima del termine perentorio del 30 novembre.',
-            scenario: 'Devi saldare il secondo acconto d’imposta risultante dalla dichiarazione dei redditi 2026 e vuoi capire se puoi dilazionare il pagamento o come applicare il metodo storico o previsionale.',
+            lastReviewedAt: '2026-12-13',
+            synthesis: 'Il 30 novembre è la scadenza ordinaria per il secondo o unico acconto delle imposte sui redditi e della cedolare secca. Il versamento va fatto in unica soluzione: il rinvio a gennaio e le 5 rate hanno valso solo per il 2023 e il 2024.',
+            whenToDo: 'Nel mese di novembre, prima del termine del 30 novembre. Se il termine è passato, subito con il ravvedimento operoso.',
+            scenario: 'Devi saldare il secondo acconto d’imposta risultante dalla dichiarazione dei redditi 2026, oppure hai superato il 30 novembre e vuoi capire come regolarizzare il versamento.',
             steps: [
                 'Verifica l’importo del secondo acconto sul Modello 730 o Modello Redditi 2026',
                 'Scegli tra metodo storico (importo pieno da dichiarazione) o previsionale (se prevedi un calo di reddito nel 2026)',
-                'Se hai partita IVA e ricavi fino a 170.000€, decidi se pagare al 30 novembre oppure dilazionare in 5 rate da gennaio a maggio 2027',
+                'Prepara il versamento in unica soluzione entro il 30 novembre: il rinvio a gennaio e la rateizzazione in 5 rate non sono previsti per il 2026',
                 'Compila il Modello F24 con i codici tributo corretti e anno di riferimento 2026',
                 'Invia l’F24 in modalità telematica dall’area riservata dell’Agenzia delle Entrate o tramite home banking'
             ],
@@ -414,7 +414,7 @@ export const modulo_25_fisco_cittadini: Module = {
             ],
             dontDo: [
                 'Non utilizzare bollettini o siti di terze parti: usa solo i canali ufficiali dell’Agenzia delle Entrate o la tua banca',
-                'Non dimenticare che il mancato versamento comporta una sanzione ordinaria del 30%'
+                'Non dimenticare che il mancato versamento comporta una sanzione ordinaria del 25%, riducibile con il ravvedimento operoso'
             ],
             whatToPrepare: [
                 'Modello F24 compilato',
@@ -435,7 +435,7 @@ export const modulo_25_fisco_cittadini: Module = {
                 'CAF di riferimento per i lavoratori dipendenti'
             ],
             officialLinks: [
-                'https://www.agenziaentrate.gov.it/portale/come-si-paga-l-irpef6'
+                'https://www.agenziaentrate.gov.it/portale/schede/pagamenti/imposte-sui-redditi/cosa-imposte-sui-redditi'
             ],
             officialLinksV2: [
                 { sourceId: 'adeSecondoAcconto2026', useWhen: 'Per consultare le regole sul secondo acconto', beforeOpening: [] },
@@ -443,18 +443,17 @@ export const modulo_25_fisco_cittadini: Module = {
             ],
             checklist: [
                 'Ho verificato l’importo del secondo acconto',
-                'Ho controllato se ho diritto alla rateizzazione in 5 rate',
-                'Ho inviato il modello F24 telematico entro il 30 novembre',
+                'Ho inviato il modello F24 telematico in unica soluzione entro il 30 novembre',
                 'Ho salvato la quietanza telematica'
             ],
             sources: [
                 {
-                    title: 'Agenzia delle Entrate — Scadenza e rateizzazione secondo acconto imposte sui redditi',
+                    title: 'Agenzia delle Entrate — Imposte sui redditi (Irpef, Ires): che cos’è',
                     organization: 'Agenzia delle Entrate',
-                    url: 'https://www.agenziaentrate.gov.it/portale/come-si-paga-l-irpef6',
+                    url: 'https://www.agenziaentrate.gov.it/portale/schede/pagamenti/imposte-sui-redditi/cosa-imposte-sui-redditi',
                     type: 'official',
-                    usedFor: 'Regole acconto, scadenze e canali F24',
-                    lastCheckedAt: '2026-11-25'
+                    usedFor: 'Scadenza del 30 novembre e versamento in unica soluzione',
+                    lastCheckedAt: '2026-12-13'
                 }
             ]
         },

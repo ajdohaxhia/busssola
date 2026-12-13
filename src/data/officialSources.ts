@@ -1587,9 +1587,9 @@ export const OFFICIAL_SOURCES: Record<string, OfficialSource> = {
   },
   adeSecondoAcconto2026: {
     id: 'adeSecondoAcconto2026',
-    name: "Agenzia delle Entrate — Scadenza e rateizzazione secondo acconto imposte sui redditi",
+    name: "Agenzia delle Entrate — Imposte sui redditi (Irpef, Ires): che cos'è",
     ente: "Agenzia delle Entrate",
-    url: "https://www.agenziaentrate.gov.it/portale/come-si-paga-l-irpef6",
+    url: "https://www.agenziaentrate.gov.it/portale/schede/pagamenti/imposte-sui-redditi/cosa-imposte-sui-redditi",
     category: "soldi",
     type: "servizio ufficiale"
   },

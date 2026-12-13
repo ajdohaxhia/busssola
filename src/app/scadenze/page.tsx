@@ -9,7 +9,7 @@ import { absoluteUrl } from '@/lib/seo-core'
 const FAQS = [
     {
         question: 'Cosa succede se pago il secondo acconto delle imposte in ritardo?',
-        answer: 'Se il versamento viene effettuato con pochi giorni di ritardo, è possibile usufruire del "ravvedimento operoso sprint": la sanzione ordinaria del 30% si riduce allo 0,1% per ogni giorno di ritardo fino al 14° giorno, oltre agli interessi legali. Dal 15° al 30° giorno la sanzione passa all’1,5%. Se il ritardo supera l’anno, l’Agenzia delle Entrate notifica l’avviso bonario con sanzione piena.',
+        answer: 'Per le violazioni commesse dal 1° settembre 2024 la sanzione ordinaria è il 25% e scende al 12,5% se il versamento avviene entro 90 giorni. Con il ravvedimento operoso la sanzione è dello 0,0833% per ogni giorno di ritardo fino al 14 dicembre 2026, dell’1,25% dal 15 al 30 dicembre 2026 e dell’1,39% dal 31 dicembre 2026 al 28 febbraio 2027. Si aggiungono gli interessi legali all’1,6% annuo. Dopo il termine della dichiarazione la sanzione ridotta sale al 3,125%.',
     },
     {
         question: 'Come verificare se devo pagare il saldo IMU entro il 16 dicembre?',
@@ -20,8 +20,8 @@ const FAQS = [
         answer: 'Tutte le attestazioni ISEE ordinarie e correnti scadono inderogabilmente il 31 dicembre di ogni anno solare. Dal 1° gennaio 2027 è possibile presentare la nuova Dichiarazione Sostitutiva Unica (DSU) per ottenere l’ISEE 2027, basato su redditi e patrimoni dell’anno 2025. Per non subire la sospensione o il ricalcolo al minimo dell’Assegno Unico da marzo 2027, la DSU va rinnovata entro la fine di febbraio 2027.',
     },
     {
-        question: 'Chi può rateizzare il secondo acconto di novembre in 5 rate nel 2027?',
-        answer: 'Possono usufruire della rateizzazione in 5 rate mensili di pari importo (da gennaio a maggio dell’anno successivo con interesse del 4% annuo) le persone fisiche titolari di partita IVA che nell’anno d’imposta precedente hanno dichiarato ricavi o compensi di ammontare non superiore a 170.000 euro.',
+        question: 'Posso rateizzare il secondo acconto di novembre?',
+        answer: 'No. La rateizzazione mensile riguarda il saldo e la prima rata di acconto; il secondo acconto di novembre va pagato in unica soluzione. Il rinvio al 16 gennaio con 5 rate mensili ha valso solo per il periodo d’imposta 2023 (art. 4 D.L. 145/2023) e per il 2024 (art. 7-quater D.L. 155/2024) e non è stato riproposto. Se il termine è passato, si usa il ravvedimento operoso.',
     },
     {
         question: 'Come posso consultare la mia situazione debitoria con il Fisco online?',

@@ -3967,19 +3967,19 @@ export const LIFE_HACKS: LifeHack[] = [
         badges: ["Risparmia tempo", "Evita errore"]
     },
     {
-        title: "Come versare o rateizzare il secondo acconto delle imposte entro il 30 novembre",
+        title: "Come versare il secondo acconto delle imposte entro il 30 novembre (e regolarizzare un ritardo)",
         slug: "secondo-acconto-f24-imposte-dilazione",
         category: "soldi",
         target: ["cittadini", "lavoratori"],
         difficulty: "media",
         time: "15 minuti",
-        benefit: "Pianificare i versamenti di novembre ed evitare sanzioni del 30% per mancato o tardivo pagamento F24",
-        summary: "Istruzioni per calcolare il secondo acconto IRPEF, cedolare secca o imposta sostitutiva e fruire della rateizzazione per partite IVA sotto i 170.000€.",
-        whyUseful: "Il 30 novembre scade il secondo acconto d'imposta per la maggior parte dei contribuenti; per le partite IVA persone fisiche è possibile dilazionare in 5 rate mensili.",
+        benefit: "Pianificare il versamento di novembre ed evitare sanzioni del 25% per mancato o tardivo pagamento F24",
+        summary: "Istruzioni per calcolare il secondo acconto IRPEF, cedolare secca o imposta sostitutiva e per regolarizzare un ritardo con il ravvedimento operoso.",
+        whyUseful: "Il 30 novembre scade il secondo acconto d'imposta per la maggior parte dei contribuenti. Il versamento è in unica soluzione: il rinvio a gennaio e le 5 rate hanno valso solo per il 2023 e il 2024.",
         steps: [
             "Controlla il Modello 730/2026 o il Modello Redditi Persone Fisiche per individuare l'importo esatto del secondo o unico acconto dovuto.",
             "Scegli tra metodo storico (percentuale standard su imposte anno precedente) o previsionale (se prevedi un reddito 2026 inferiore).",
-            "Se sei partita IVA persona fisica con ricavi 2025 fino a 170.000 euro, puoi optare per il versamento in 5 rate mensili di pari importo (da gennaio a maggio 2027).",
+            "Versa l'intero importo in unica soluzione: il rinvio al 16 gennaio e la rateizzazione in 5 rate non sono previsti per il 2026.",
             "Prepara il Modello F24 compilando la sezione Erario con i codici tributo corretti (es. 4034 per IRPEF, 1791 per forfettario, 1841 per cedolare secca, anno di riferimento 2026).",
             "Invia l'F24 telematico tramite i servizi online dell'Agenzia delle Entrate (F24 Web) o l'home banking del tuo istituto bancario entro il 30 novembre 2026.",
             "Conserva la quietanza telematica rilasciata dal sistema bancario o da Entratel/Fisconline come prova liberatoria del pagamento."
@@ -3991,19 +3991,19 @@ export const LIFE_HACKS: LifeHack[] = [
             "Sottostimare il reddito con il metodo previsionale (scattano sanzioni per acconto insufficiente)"
         ],
         limitations: [
-            "La rateizzazione in 5 rate è riservata alle persone fisiche esercenti attività d'impresa o professione con compensi fino a 170.000 euro"
+            "Se hai superato il 30 novembre, il ravvedimento costa: 0,0833% al giorno fino al 14 dicembre 2026, 1,25% fino al 30 dicembre, 1,39% fino al 28 febbraio 2027, più gli interessi legali all'1,6% annuo"
         ],
         sources: [
             {
-                title: "Agenzia delle Entrate — Scadenza e rateizzazione secondo acconto imposte sui redditi",
+                title: "Agenzia delle Entrate — Imposte sui redditi (Irpef, Ires): che cos'è",
                 organization: "Agenzia delle Entrate",
-                url: "https://www.agenziaentrate.gov.it/portale/come-si-paga-l-irpef6",
+                url: "https://www.agenziaentrate.gov.it/portale/schede/pagamenti/imposte-sui-redditi/cosa-imposte-sui-redditi",
                 type: "official",
-                usedFor: "Scadenze e codici tributo F24",
-                lastCheckedAt: "2026-11-25"
+                usedFor: "Scadenza 30 novembre e versamento in unica soluzione",
+                lastCheckedAt: "2026-12-13"
             }
         ],
-        lastReviewedAt: "2026-11-25",
+        lastReviewedAt: "2026-12-13",
         badges: ["Soldi", "Evita errore", "Lavoro"]
     },
     {
