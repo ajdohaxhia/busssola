@@ -177,7 +177,7 @@ export const MODULE_EN_SLUGS: Record<string, { slug: string; publishedEn: boolea
     'modulo-16-famiglia-minori': { slug: 'family-and-minors', publishedEn: true },
     'modulo-17-immigrazione': { slug: 'immigration-and-permits', publishedEn: true },
     'modulo-18-consumatori': { slug: 'consumer-rights', publishedEn: true },
-    'modulo-19-mobilita': { slug: 'mobility-and-vehicles', publishedEn: false },
+    'modulo-19-mobilita': { slug: 'mobility-and-vehicles', publishedEn: true },
     'modulo-20-sanita-territoriale': { slug: 'healthcare-and-ssn', publishedEn: true },
     'modulo-21-anziani-caregiver': { slug: 'older-adults-and-caregivers', publishedEn: true },
     'modulo-22-universita-giovani': { slug: 'university-and-students', publishedEn: false },
@@ -1389,6 +1389,67 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
     'modulo-18-consumatori/reclamo-conciliazione-arera': {
         itPath: '/moduli/modulo-18-consumatori/reclamo-e-conciliazione-arera/',
         enPath: '/en/guides/consumer-rights/arera-complaint-and-conciliation/',
+        publishedEn: true,
+    },
+    // --- FASE 4: Modulo 19 (Mobilità e veicoli) ---
+    'modulo-19-mobilita/leggere-verbale-multa': {
+        itPath: '/moduli/modulo-19-mobilita/multa-come-leggere-il-verbale/',
+        enPath: '/en/guides/mobility-and-vehicles/reading-a-fine/',
+        publishedEn: false,
+    },
+    'modulo-19-mobilita/pagare-multa-online': {
+        itPath: '/moduli/modulo-19-mobilita/pagare-multa-online-guida/',
+        enPath: '/en/guides/mobility-and-vehicles/pay-a-fine-online/',
+        publishedEn: true,
+    },
+    'modulo-19-mobilita/multa-ricorso': {
+        itPath: '/moduli/modulo-19-mobilita/multe-pagare-o-fare-ricorso/',
+        enPath: '/en/guides/mobility-and-vehicles/fine-appeal/',
+        publishedEn: true,
+    },
+    'modulo-19-mobilita/patente-rinnovo': {
+        itPath: '/moduli/modulo-19-mobilita/patente-rinnovo-procedura/',
+        enPath: '/en/guides/mobility-and-vehicles/licence-renewal/',
+        publishedEn: true,
+    },
+    'modulo-19-mobilita/patente-punti-verifica': {
+        itPath: '/moduli/modulo-19-mobilita/patente-punti-e-verifica/',
+        enPath: '/en/guides/mobility-and-vehicles/licence-points/',
+        publishedEn: true,
+    },
+    'modulo-19-mobilita/bollo-auto-guida': {
+        itPath: '/moduli/modulo-19-mobilita/bollo-auto-pagamento-scadenze/',
+        enPath: '/en/guides/mobility-and-vehicles/car-tax/',
+        publishedEn: false,
+    },
+    'modulo-19-mobilita/cambio-residenza-patente': {
+        itPath: '/moduli/modulo-19-mobilita/cambio-residenza-su-patente-libretto/',
+        enPath: '/en/guides/mobility-and-vehicles/address-change-on-licence/',
+        publishedEn: true,
+    },
+    'modulo-19-mobilita/pass-disabili-richiesta': {
+        itPath: '/moduli/modulo-19-mobilita/pass-disabili-guida-richiesta/',
+        enPath: '/en/guides/mobility-and-vehicles/disabled-parking-permit/',
+        publishedEn: true,
+    },
+    'modulo-19-mobilita/passaggio-proprieta-veicolo': {
+        itPath: '/moduli/modulo-19-mobilita/veicolo-venduto-passaggio-proprieta/',
+        enPath: '/en/guides/mobility-and-vehicles/vehicle-ownership-transfer/',
+        publishedEn: true,
+    },
+    'modulo-19-mobilita/assicurazione-rca-controlli': {
+        itPath: '/moduli/modulo-19-mobilita/assicurazione-rca-cosa-controllare/',
+        enPath: '/en/guides/mobility-and-vehicles/car-insurance-checks/',
+        publishedEn: true,
+    },
+    'modulo-19-mobilita/ztl-notifiche-guida': {
+        itPath: '/moduli/modulo-19-mobilita/ztl-e-notifiche-multe/',
+        enPath: '/en/guides/mobility-and-vehicles/ztl-cameras-and-notices/',
+        publishedEn: true,
+    },
+    'modulo-19-mobilita/portale-automobilista-servizi': {
+        itPath: '/moduli/modulo-19-mobilita/portale-dell-automobilista-guida-servizi/',
+        enPath: '/en/guides/mobility-and-vehicles/motorist-portal-services/',
         publishedEn: true,
     },
     // --- FASE 4: Moduli trattenuti integralmente (Blocco 4A) ---

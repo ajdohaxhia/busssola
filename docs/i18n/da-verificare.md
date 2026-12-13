@@ -874,3 +874,11 @@ Tutti gli URL esterni presenti in `src/data/deadlines.ts` (21 URL) sono stati ve
 - *Le 12 lezioni pubblicate sono tradotte*. Fonti verificate **HTTP 200**: `mimit.gov.it` (diritto di recesso), `altroconsumo.it`, `europa.eu`/`ec.europa.eu`, `consumatori.it`, `paypal.it`, `commissariatodips.it`, `conciliaweb.agcom.it`, `arera.it` (home, single digital gateway elettricità e gas, pagina conciliazione), `agcom.it`.
 - *Nota non bloccante (Bassa)*: 8 delle 12 lezioni pubblicate ricevono i `commonErrors` dal completamento del sito (`LESSON_COMPLETIONS`), non dal file sorgente. Le traduzioni EN includono gli stessi 3 errori per lezione.
 - *Nota non bloccante (Bassa)*: `switching-fornitore-arera` e `reclamo-conciliazione-arera` hanno `officialLinksV2` ARERA; le etichette EN esistono già in `EN_OFFICIAL_SOURCE_LABELS`.
+
+### 24. `modulo-19-mobilita` (10/12 lezioni pubblicate; 2 trattenute `publishedEn: false`)
+
+1. **`leggere-verbale-multa` — Gravità Media**: la fonte `https://www.poliziadistato.it/articolo/13` restituisce **HTTP 404** (la fonte ACI sul Codice della Strada risponde 200).
+2. **`bollo-auto-guida` — Gravità Media/Alta**: l'unica fonte `https://iservizi.aci.it/VisualizzaBollo/` restituisce **HTTP 503** su due tentativi. Da riprovare: se il servizio ACI torna attivo, la lezione si può tradurre senza modificare i testi italiani.
+- *Le 10 lezioni pubblicate sono tradotte*. Fonti verificate **HTTP 200**: `aci.it` (Codice della Strada, disabili, passaggio di proprietà), `pagopa.gov.it`, `io.italia.it`, `prefettura.it` (primo tentativo 000, poi 200 su due tentativi), `ilportaledellautomobilista.it`, `preventivass.it`, `comune.roma.it`.
+- *Nota (Media, risolta)*: il controllo `validate:seo` ha bloccato la pagina `address-change-on-licence` per la parola «freephone» accanto a `800 23 23 23`. Il testo EN ora cita solo il numero, senza l'etichetta. Il controllo funziona come previsto.
+- *Nota non bloccante (Bassa)*: il numero `06 45775962` (punti patente) e il numero `800 23 23 23` sono uguali all'italiano; i token numerici sono verificati dal parity check.
