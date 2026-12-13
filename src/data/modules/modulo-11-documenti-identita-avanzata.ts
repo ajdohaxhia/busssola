@@ -145,7 +145,7 @@ export const modulo_11_documenti_identita_avanzata: Module = {
                 {
                     title: 'Linee guida cambio residenza',
                     organization: 'PagoPA / ANPR',
-                    url: 'https://www.anagrafenazionale.interno.gov.it/guida-ai-servizi-anagrafici-online/',
+                    url: 'https://www.anagrafenazionale.interno.it/area-cittadino/cambio-di-residenza/',
                     type: 'official',
                     usedFor: 'Istruzioni operative',
                     lastCheckedAt: '2026-05-14'
@@ -276,7 +276,7 @@ export const modulo_11_documenti_identita_avanzata: Module = {
                 {
                     title: 'Codice fiscale - Servizi online',
                     organization: 'Agenzia delle Entrate',
-                    url: 'https://www.agenziaentrate.gov.it/portale/web/guest/schede/istanze/richiesta-ts-o-cf/duplicato-ts-cf-online',
+                    url: 'https://telematici.agenziaentrate.gov.it/RichiestaDuplicatoWeb/ScegliModalita.jsp',
                     type: 'official',
                     usedFor: 'Procedura duplicato e attribuzione',
                     lastCheckedAt: '2026-05-14'
@@ -414,7 +414,7 @@ export const modulo_11_documenti_identita_avanzata: Module = {
                 {
                     title: 'PIN e PUK Carta Identità Elettronica',
                     organization: 'Ministero dell\'Interno',
-                    url: 'https://www.cartaidentita.interno.gov.it/info-utili/pin-e-puk/',
+                    url: 'https://www.cartaidentita.interno.gov.it/info-utili/recupero-puk/',
                     type: 'official',
                     usedFor: 'Informazioni sui codici',
                     lastCheckedAt: '2026-05-14'
@@ -546,7 +546,7 @@ export const modulo_11_documenti_identita_avanzata: Module = {
                 'Se il destinatario nega di aver ricevuto il messaggio nonostante la ricevuta'
             ],
             whoCanHelp: ['Gestore del servizio PEC', 'AgID (per regole generali)'],
-            officialLinks: ['https://www.agid.gov.it/it/piattaforme/posta-elettronica-certificata', 'https://domiciliodigitale.gov.it/'],
+            officialLinks: ['https://www.agid.gov.it/it/piattaforme/posta-elettronica-certificata', 'https://www.agid.gov.it/it/piattaforme'],
             checklist: [
                 'PEC attivata',
                 'Password salvata in modo sicuro',
@@ -565,7 +565,7 @@ export const modulo_11_documenti_identita_avanzata: Module = {
                 {
                     title: 'Indice Nazionale dei Domicili Digitali',
                     organization: 'Dipartimento per la trasformazione digitale',
-                    url: 'https://domiciliodigitale.gov.it/',
+                    url: 'https://www.agid.gov.it/it/piattaforme',
                     type: 'official',
                     usedFor: 'Registrazione domicilio digitale',
                     lastCheckedAt: '2026-05-14'
@@ -630,7 +630,7 @@ export const modulo_11_documenti_identita_avanzata: Module = {
                 {
                     title: 'Firme elettroniche',
                     organization: 'AgID',
-                    url: 'https://www.agid.gov.it/it/piattaforme/firme-elettroniche',
+                    url: 'https://www.agid.gov.it/it/piattaforme/firma-elettronica-qualificata',
                     type: 'official',
                     usedFor: 'Tipi di firma e validità',
                     lastCheckedAt: '2026-05-14'
@@ -638,7 +638,7 @@ export const modulo_11_documenti_identita_avanzata: Module = {
                 {
                     title: 'Elenco prestatori servizi fiduciari',
                     organization: 'AgID',
-                    url: 'https://www.agid.gov.it/it/piattaforme/firma-elettronica-qualificata/prestatori-servizi-fiduciari-attivi-italia',
+                    url: 'https://www.agid.gov.it/it/piattaforme/firma-elettronica-qualificata/prestatori-di-servizi-fiduciari-attivi-in-italia',
                     type: 'official',
                     usedFor: 'Scelta del fornitore',
                     lastCheckedAt: '2026-05-14'
@@ -753,7 +753,7 @@ export const modulo_11_documenti_identita_avanzata: Module = {
                 {
                     title: 'Codice fiscale per cittadini stranieri',
                     organization: 'Agenzia delle Entrate',
-                    url: 'https://www.agenziaentrate.gov.it/portale/web/guest/schede/istanze/richiesta-ts-o-cf/cf-per-cittadini-stranieri',
+                    url: 'https://www.agenziaentrate.gov.it/portale/codice-fiscale-tessera-sanitaria-partita-iva',
                     type: 'official',
                     usedFor: 'Procedura stranieri',
                     lastCheckedAt: '2026-05-16'
@@ -846,7 +846,7 @@ export const modulo_11_documenti_identita_avanzata: Module = {
                 'Agenzia delle Entrate / Sogei (per anomalie sulla tessera sanitaria)'
             ],
             officialLinks: [
-                'https://innovazione.gov.it/notizie/articoli/it-wallet-il-portafoglio-digitale-degli-italiani/',
+                'https://wallet.gov.it/come-iniziare/',
                 'https://io.italia.it/'
             ],
             checklist: [
@@ -859,7 +859,7 @@ export const modulo_11_documenti_identita_avanzata: Module = {
                 {
                     title: 'Dipartimento per la trasformazione digitale — IT-Wallet su App IO',
                     organization: 'Presidenza del Consiglio dei Ministri',
-                    url: 'https://innovazione.gov.it/notizie/articoli/it-wallet-il-portafoglio-digitale-degli-italiani/',
+                    url: 'https://wallet.gov.it/come-iniziare/',
                     type: 'official',
                     usedFor: 'Normativa e valore legale IT-Wallet',
                     lastCheckedAt: '2026-10-26'

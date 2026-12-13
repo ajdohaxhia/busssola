@@ -145,7 +145,7 @@ export const modulo_21_anziani_caregiver: Module = {
                 {
                     title: 'Delega dell\'identità digitale',
                     organization: 'INPS',
-                    url: 'https://www.inps.it/it/it/dettaglio-approfondimento.schede-informative.55214.delega-dell-identit-digitale.html',
+                    url: 'https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.delega-dell-identit-digitale-per-accedere-ai-servizi-online.html',
                     type: 'official',
                     usedFor: 'Guida ufficiale INPS alla delega.',
                     lastCheckedAt: '2026-05-16'
@@ -216,7 +216,7 @@ export const modulo_21_anziani_caregiver: Module = {
                 {
                     title: 'Invalidità Civile',
                     organization: 'INPS',
-                    url: 'https://www.inps.it/it/it/dettaglio-approfondimento.schede-informative.50022.invalidit-civile.html',
+                    url: 'https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.domanda-invalidita-civile-e-accertamento-sanitario-50004.accertamento-sanitario.html',
                     type: 'official',
                     usedFor: 'Iter procedurale e benefici.',
                     lastCheckedAt: '2026-05-16'
@@ -285,7 +285,7 @@ export const modulo_21_anziani_caregiver: Module = {
                 {
                     title: 'Indennità di accompagnamento',
                     organization: 'INPS',
-                    url: 'https://www.inps.it/it/it/dettaglio-approfondimento.schede-informative.50021.indennit-di-accompagnamento.html',
+                    url: 'https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.domanda-invalidita-civile-e-accertamento-sanitario-50004.accertamento-sanitario.html',
                     type: 'official',
                     usedFor: 'Requisiti e modalità di domanda.',
                     lastCheckedAt: '2026-05-16'
@@ -355,7 +355,7 @@ export const modulo_21_anziani_caregiver: Module = {
                 {
                     title: 'Permessi Legge 104',
                     organization: 'INPS',
-                    url: 'https://www.inps.it/it/it/dettaglio-approfondimento.schede-informative.49964.permessi-legge-104.html',
+                    url: 'https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.50098.indennit-per-permessi-fruiti-dai-lavoratori-per-assistere-familiari-disabili-in-situazione-di-gravit-o-fruiti-dai-lavoratori-disabili.html',
                     type: 'official',
                     usedFor: 'Guida ai permessi lavorativi.',
                     lastCheckedAt: '2026-05-16'
@@ -497,7 +497,7 @@ export const modulo_21_anziani_caregiver: Module = {
                 {
                     title: 'Truffe agli anziani: consigli della Polizia',
                     organization: 'Polizia di Stato',
-                    url: 'https://www.poliziadistato.it/articolo/16574f9d2a632a6111116632',
+                    url: 'https://www.poliziadistato.it/articolo/356',
                     type: 'official',
                     usedFor: 'Vademecum antitruffa.',
                     lastCheckedAt: '2026-05-16'

@@ -70,7 +70,7 @@ export const modulo_05b_grooming_minori: Module = {
                 {
                     title: 'Guida per genitori: Grooming',
                     organization: 'Save the Children Italia',
-                    url: 'https://www.savethechildren.it/',
+                    url: 'https://www.savethechildren.it/blog-notizie/adescamento-online-che-cos-e-come-riconoscerlo',
                     type: 'nonprofit',
                     usedFor: 'Definizione pedagogica e consigli pratici per famiglie.',
                     lastCheckedAt: '2026-05-14'
@@ -137,7 +137,7 @@ export const modulo_05b_grooming_minori: Module = {
                 {
                     title: 'Cosa fare se un minore è vittima di abusi online',
                     organization: 'Telefono Azzurro',
-                    url: 'https://azzurro.it/cyberbullismo-e-pericoli-online/',
+                    url: 'https://www.poliziadistato.it/articolo/247',
                     type: 'nonprofit',
                     usedFor: 'Supporto psicologico e protocolli di intervento per famiglie.',
                     lastCheckedAt: '2026-05-14'

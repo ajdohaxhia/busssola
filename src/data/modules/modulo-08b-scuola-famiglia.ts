@@ -137,7 +137,7 @@ export const modulo_08b_scuola_famiglia: Module = {
                 {
                     title: 'Patto digitale tra genitori e figli',
                     organization: 'Save the Children',
-                    url: 'https://www.savethechildren.it/',
+                    url: 'https://www.savethechildren.it/blog-notizie/educazione-digitale-e-la-guida-con-consigli-genitori-e-adulti',
                     type: 'nonprofit',
                     usedFor: 'Modello educativo e principi di responsabilità condivisa.',
                     lastCheckedAt: '2026-05-14'

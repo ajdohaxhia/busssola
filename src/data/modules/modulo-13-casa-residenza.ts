@@ -58,7 +58,7 @@ export const modulo_13_casa_residenza: Module = {
                 'Se vengono richieste somme non giustificate prima della firma'
             ],
             whoCanHelp: ['Sindacati Inquilini (SUNIA, SICET, UNIAT)', 'Associazioni della proprietà edilizia', 'Agenzia delle Entrate'],
-            officialLinks: ['https://www.agenziaentrate.gov.it/portale/schede/istanze/registrazione-di-un-nuovo-contratto/info-gen-registrazione-contratti-locazione'],
+            officialLinks: ['https://www.agenziaentrate.gov.it/'],
             checklist: [
                 'Tipologia contratto corretta',
                 'Canone e spese specificati',
@@ -130,7 +130,7 @@ export const modulo_13_casa_residenza: Module = {
                 'Se non riesci a caricare il file nel formato richiesto'
             ],
             whoCanHelp: ['Agenzia delle Entrate', 'Centri di Assistenza Fiscale (CAF)', 'Sindacati Inquilini'],
-            officialLinks: ['https://www.agenziaentrate.gov.it/portale/web/guest/schede/istanze/registrazione-di-un-nuovo-contratto/rli-web'],
+            officialLinks: ['https://www.agenziaentrate.gov.it/'],
             checklist: [
                 'File PDF/A creato correttamente',
                 'Dati catastali verificati',
@@ -196,7 +196,7 @@ export const modulo_13_casa_residenza: Module = {
                 'Se non riesci a rintracciare il precedente intestatario'
             ],
             whoCanHelp: ['ARERA (Autorità di Regolazione)', 'Sportello per il consumatore energia', 'Associazioni consumatori'],
-            officialLinks: ['https://www.arera.it/it/consumatori/voltura.htm'],
+            officialLinks: ['https://www.arera.it/consumatori'],
             checklist: [
                 'Codici POD/PDR pronti',
                 'Lettura effettuata',
@@ -261,7 +261,7 @@ export const modulo_13_casa_residenza: Module = {
                 'Se passano i termini massimi e la luce non torna'
             ],
             whoCanHelp: ['Sportello per il consumatore Energia', 'ARERA', 'Fornitore scelto'],
-            officialLinks: ['https://www.arera.it/it/consumatori/subentro.htm'],
+            officialLinks: ['https://www.arera.it/consumatori'],
             checklist: [
                 'Codice identificativo contatore trovato',
                 'Pratica avviata con il fornitore',
@@ -688,7 +688,7 @@ export const modulo_13_casa_residenza: Module = {
                 'Per richiedere il bonus per disagio fisico (uso di apparecchiature elettromedicali)'
             ],
             whoCanHelp: ['ARERA', 'Sportello per il consumatore', 'Comune (solo per disagio fisico)', 'SGAE'],
-            officialLinks: ['https://www.arera.it/it/consumatori/bonus.htm'],
+            officialLinks: ['https://www.arera.it/consumatori/bonus-sociale'],
             checklist: [
                 'ISEE aggiornato',
                 'Intestatario utenza nel nucleo ISEE',
@@ -752,7 +752,7 @@ export const modulo_13_casa_residenza: Module = {
                 'Se non conosci le associazioni che collaborano col Comune per la domiciliazione'
             ],
             whoCanHelp: ['Servizi Sociali del Comune', 'Associazioni di tutela dei senzatetto (es. avvocato di strada)', 'Garante dei diritti delle persone private della libertà'],
-            officialLinks: ['https://www.interno.gov.it/it/temi/enti-locali/anagrafe-e-stato-civile'],
+            officialLinks: ['https://www.anagrafenazionale.interno.it/'],
             checklist: [
                 'Comune di domicilio abituale identificato',
                 'Colloquio con assistenti sociali effettuato',

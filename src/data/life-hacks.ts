@@ -36,7 +36,7 @@ export const LIFE_HACKS: LifeHack[] = [
             {
                 title: "MEF — Disposizioni Bonus Natale e D.L. 167/2024",
                 organization: "MEF",
-                url: "https://www.mef.gov.it/focus/Bonus-Natale-lavoratori-dipendenti/",
+                url: "https://www.agenziaentrate.gov.it/portale/-/bonus-natale-2024-con-piu-beneficiari-in-una-circolare-i-chiarimenti-sulle-nuove-regole",
                 type: "official",
                 usedFor: "Requisiti della misura 2024, conclusa",
                 lastCheckedAt: "2026-12-13"
@@ -201,7 +201,7 @@ export const LIFE_HACKS: LifeHack[] = [
             {
                 title: "Dipartimento per la trasformazione digitale — IT-Wallet",
                 organization: "Presidenza del Consiglio dei Ministri",
-                url: "https://innovazione.gov.it/notizie/articoli/it-wallet-seconda-fase-pilota-un-milione-italiani-novembre-2026/",
+                url: "https://wallet.gov.it/come-iniziare/",
                 type: "official",
                 usedFor: "Istruzioni abilitazione documenti",
                 lastCheckedAt: "2026-11-08"
@@ -481,7 +481,7 @@ export const LIFE_HACKS: LifeHack[] = [
             {
                 title: "CIE - Identità Digitale",
                 organization: "Ministero dell'Interno",
-                url: "https://www.cartaidentita.interno.gov.it/identifica-online/entra-con-cie/",
+                url: "https://www.cartaidentita.interno.gov.it/",
                 type: "official",
                 usedFor: "Guida all'uso",
                 lastCheckedAt: "2024-05-20"
@@ -3187,7 +3187,7 @@ export const LIFE_HACKS: LifeHack[] = [
             {
                 title: "Glossario bolletta",
                 organization: "ARERA",
-                url: "https://www.arera.it/it/glossario.htm",
+                url: "https://www.arera.it/it/consumatori/",
                 type: "official",
                 usedFor: "Definizioni",
                 lastCheckedAt: "2024-05-20"
@@ -3603,7 +3603,7 @@ export const LIFE_HACKS: LifeHack[] = [
             {
                 title: "IT-Wallet su App IO",
                 organization: "Dipartimento per la trasformazione digitale",
-                url: "https://innovazione.gov.it/notizie/articoli/it-wallet-il-portafoglio-digitale-degli-italiani/",
+                url: "https://wallet.gov.it/come-iniziare/",
                 type: "official",
                 usedFor: "Guida attivazione e valore legale",
                 lastCheckedAt: "2026-08-27"
@@ -3878,7 +3878,7 @@ export const LIFE_HACKS: LifeHack[] = [
             {
                 title: "Dipartimento per la trasformazione digitale — IT-Wallet su App IO",
                 organization: "Presidenza del Consiglio dei Ministri",
-                url: "https://innovazione.gov.it/notizie/articoli/it-wallet-il-portafoglio-digitale-degli-italiani/",
+                url: "https://wallet.gov.it/come-iniziare/",
                 type: "official",
                 usedFor: "Normativa e valore legale documenti",
                 lastCheckedAt: "2026-10-26"
@@ -4118,7 +4118,7 @@ export const LIFE_HACKS: LifeHack[] = [
             {
                 title: "ENEA — Guida all'uso efficiente del riscaldamento invernale",
                 organization: "ENEA",
-                url: "https://www.efficienzaenergetica.enea.it/per-i-cittadini/guida-riscaldamento-invernale.html",
+                url: "https://www.efficienzaenergetica.enea.it/",
                 type: "official",
                 usedFor: "Regole termostato ed efficienza energetica",
                 lastCheckedAt: "2026-11-08"

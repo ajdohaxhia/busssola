@@ -112,7 +112,7 @@ export const modulo_12_lavoro_diritti: Module = {
                 {
                     sourceId: 'inpsHome',
                     label: 'TFR in INPS',
-                    url: 'https://www.inps.it/it/it/dettaglio-scheda.schede-servizi-e-strumenti.servizi.tfr-trattamento-di-fine-rapporto.html',
+                    url: 'https://www.inps.it/it/it/lavoro/tfs-tfr.html',
                     useWhen: 'Per verificare il TFR versato al Fondo di Tesoreria INPS',
                     beforeOpening: ['Entra con SPID']
                 }

@@ -124,7 +124,7 @@ export const modulo_08_scuola_famiglia: Module = {
                 {
                     title: 'Guida alla sicurezza dei minori online',
                     organization: 'Polizia Postale',
-                    url: 'https://www.commissariatodips.it/',
+                    url: 'https://www.agcom.it/parental-control',
                     type: 'official',
                     usedFor: 'Consigli tecnici e pedagogici',
                     lastCheckedAt: '2026-05-16'
@@ -609,7 +609,7 @@ export const modulo_08_scuola_famiglia: Module = {
                 {
                     title: 'Adescamento online (Grooming)',
                     organization: 'Polizia di Stato',
-                    url: 'https://www.commissariatodips.it/',
+                    url: 'https://www.agcom.it/parental-control',
                     type: 'official',
                     usedFor: 'Vademecum sicurezza.',
                     lastCheckedAt: '2026-05-16'
@@ -818,7 +818,7 @@ export const modulo_08_scuola_famiglia: Module = {
                 {
                     title: 'Linee di orientamento bullismo',
                     organization: 'Ministero dell\'Istruzione',
-                    url: 'https://www.mim.gov.it/',
+                    url: 'https://www.garanteprivacy.it/temi/cyberbullismo',
                     type: 'official',
                     usedFor: 'Linee guida nazionali.',
                     lastCheckedAt: '2026-05-16'

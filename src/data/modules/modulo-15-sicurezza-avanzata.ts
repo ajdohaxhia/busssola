@@ -501,7 +501,7 @@ export const modulo_15_sicurezza_avanzata: Module = {
                 {
                     title: 'Guida ai Data Breach',
                     organization: 'Garante Privacy',
-                    url: 'https://www.garanteprivacy.it/data-breach',
+                    url: 'https://www.garanteprivacy.it/it/home/doveri',
                     type: 'official',
                     usedFor: 'Definizione e diritti',
                     lastCheckedAt: '2026-05-16'
@@ -554,7 +554,7 @@ export const modulo_15_sicurezza_avanzata: Module = {
                 'Se devi recuperare dati da un disco già rotto'
             ],
             whoCanHelp: ['Esperti IT', 'Servizi di assistenza tecnica', 'Guide ufficiali dei servizi cloud'],
-            officialLinks: ['https://www.cert.agid.gov.it/news/perche-e-importante-fare-il-backup/'],
+            officialLinks: ['https://www.garanteprivacy.it/it/home/doveri'],
             checklist: [
                 'File prioritari identificati',
                 'Copia su disco esterno effettuata',
@@ -566,7 +566,7 @@ export const modulo_15_sicurezza_avanzata: Module = {
                 {
                     title: 'Importanza del backup',
                     organization: 'AgID - CERT-AGID',
-                    url: 'https://www.cert.agid.gov.it/',
+                    url: 'https://www.garanteprivacy.it/it/home/doveri',
                     type: 'official',
                     usedFor: 'Linee guida protezione dati',
                     lastCheckedAt: '2026-05-16'
@@ -763,7 +763,7 @@ export const modulo_15_sicurezza_avanzata: Module = {
                 {
                     title: 'Gestione della sicurezza',
                     organization: 'Garante per la protezione dei dati personali',
-                    url: 'https://www.garanteprivacy.it/home/doveri/sicurezza',
+                    url: 'https://www.garanteprivacy.it/it/home/doveri',
                     type: 'official',
                     usedFor: 'Principi di controllo accessi',
                     lastCheckedAt: '2026-05-16'
@@ -879,7 +879,7 @@ export const modulo_15_sicurezza_avanzata: Module = {
                 'Se ricevi decine di email simili ogni giorno'
             ],
             whoCanHelp: ['Polizia Postale', 'Servizio Clienti dell\'azienda citata nella mail'],
-            officialLinks: ['https://www.commissariatodips.it/consigli/per-i-cittadini/phishing/index.html'],
+            officialLinks: ['https://www.poliziadistato.it/articolo/10309'],
             checklist: [
                 'Mittente verificato (dominio corretto)',
                 'Link analizzato (hover)',
@@ -891,7 +891,7 @@ export const modulo_15_sicurezza_avanzata: Module = {
                 {
                     title: 'Phishing - Come difendersi',
                     organization: 'Polizia di Stato',
-                    url: 'https://www.poliziadistato.it/articolo/phishing--come-difendersi',
+                    url: 'https://www.poliziadistato.it/articolo/10309',
                     type: 'official',
                     usedFor: 'Tecniche di difesa',
                     lastCheckedAt: '2026-05-16'

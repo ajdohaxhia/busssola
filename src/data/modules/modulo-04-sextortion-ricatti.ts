@@ -73,7 +73,7 @@ export const modulo_04_sextortion_ricatti: Module = {
                 {
                     title: 'Sextortion: I consigli della Polizia',
                     organization: 'Polizia di Stato',
-                    url: 'https://www.poliziadistato.it/',
+                    url: 'https://www.commissariatodips.it/consigli/per-i-cittadini-e-i-ragazzi/truffe-romantiche-romance-scam/index.html',
                     type: 'official',
                     usedFor: 'Protocollo di emergenza e indicazioni sul non pagamento.',
                     lastCheckedAt: '2026-05-14'
@@ -301,7 +301,7 @@ export const modulo_04_sextortion_ricatti: Module = {
                 {
                     title: 'Sextortion: Non pagare mai e denunciare',
                     organization: 'Polizia di Stato',
-                    url: 'https://www.commissariatodips.it/',
+                    url: 'https://www.commissariatodips.it/consigli/per-i-cittadini-e-i-ragazzi/truffe-romantiche-romance-scam/index.html',
                     type: 'official',
                     usedFor: 'Indicazione categorica sul divieto di pagamento e gestione psicologica della minaccia.',
                     lastCheckedAt: '2026-05-14'

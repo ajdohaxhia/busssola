@@ -69,7 +69,7 @@ export const modulo_04b_sextortion_ricatti: Module = {
                 {
                     title: 'Identità Digitale e Catfishing',
                     organization: 'Commissariato di PS Online',
-                    url: 'https://www.commissariatodips.it/approfondimenti/identita-digitale/index.html',
+                    url: 'https://www.commissariatodips.it/consigli/per-i-cittadini-e-i-ragazzi/truffe-romantiche-romance-scam/index.html',
                     type: 'official',
                     usedFor: 'Indicatori di falsità dei profili e protocolli di verifica.',
                     lastCheckedAt: '2026-05-14'

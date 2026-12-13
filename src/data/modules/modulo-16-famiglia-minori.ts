@@ -56,7 +56,7 @@ export const modulo_16_famiglia_minori: Module = {
                 'Se gli atti di bullismo includono minacce fisiche o diffusione di materiale intimo'
             ],
             whoCanHelp: ['Referente Cyberbullismo della scuola', 'Polizia Postale', 'Telefono Azzurro (1.96.96)', 'Centri antiviolenza'],
-            officialLinks: ['https://www.mim.gov.it/', 'https://www.azzurro.it/'],
+            officialLinks: ['https://www.poliziadistato.it/articolo/232', 'https://www.garanteprivacy.it/temi/cyberbullismo'],
             checklist: [
                 'Vittima rassicurata',
                 'Prove salvate (screenshot)',
@@ -68,7 +68,7 @@ export const modulo_16_famiglia_minori: Module = {
                 {
                     title: 'Linee Guida Bullismo e Cyberbullismo',
                     organization: 'Ministero dell\'Istruzione e del Merito',
-                    url: 'https://www.miur.gov.it/',
+                    url: 'https://www.garanteprivacy.it/temi/cyberbullismo',
                     type: 'official',
                     usedFor: 'Procedure scolastiche',
                     lastCheckedAt: '2026-05-14'
@@ -129,7 +129,7 @@ export const modulo_16_famiglia_minori: Module = {
                 'Se il minore manifesta ansia estrema o panico'
             ],
             whoCanHelp: ['Polizia Postale (SOS Sextortion)', 'Telefono Azzurro', 'Servizi di psicologia clinica'],
-            officialLinks: ['https://www.commissariatodips.it/'],
+            officialLinks: ['https://www.poliziadistato.it/articolo/247'],
             checklist: [
                 'Minore messo in sicurezza emotiva',
                 'Dialogo aperto senza colpevolizzazione',
@@ -141,7 +141,7 @@ export const modulo_16_famiglia_minori: Module = {
                 {
                     title: 'Sextortion: i consigli della Polizia',
                     organization: 'Polizia Postale',
-                    url: 'https://www.commissariatodips.it/',
+                    url: 'https://www.poliziadistato.it/articolo/247',
                     type: 'official',
                     usedFor: 'Gestione tecnica emergenza',
                     lastCheckedAt: '2026-05-14'
@@ -366,7 +366,7 @@ export const modulo_16_famiglia_minori: Module = {
                 {
                     title: 'Polizia Postale - Sharenting',
                     organization: 'Commissariato PS Online',
-                    url: 'https://www.commissariatodips.it/',
+                    url: 'https://www.poliziadistato.it/articolo/247',
                     type: 'official',
                     usedFor: 'Rischi di sicurezza',
                     lastCheckedAt: '2026-05-14'
@@ -430,7 +430,7 @@ export const modulo_16_famiglia_minori: Module = {
                 {
                     title: 'Segnalazioni online',
                     organization: 'Polizia di Stato',
-                    url: 'https://www.commissariatodips.it/',
+                    url: 'https://www.poliziadistato.it/articolo/247',
                     type: 'official',
                     usedFor: 'Canale ufficiale segnalazione',
                     lastCheckedAt: '2026-11-27'

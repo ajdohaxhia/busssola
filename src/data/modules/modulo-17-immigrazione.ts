@@ -67,7 +67,7 @@ export const modulo_17_immigrazione: Module = {
                 {
                     title: 'Il rilascio del permesso di soggiorno',
                     organization: 'Polizia di Stato',
-                    url: 'https://www.poliziadistato.it/articolo/rilascio-del-permesso-di-soggiorno',
+                    url: 'https://www.poliziadistato.it/articolo/15002',
                     type: 'official',
                     usedFor: 'Procedure ufficiali e scadenze.',
                     lastCheckedAt: '2026-05-14'
@@ -146,7 +146,7 @@ export const modulo_17_immigrazione: Module = {
                 {
                     title: 'Rinnovo del permesso di soggiorno',
                     organization: 'Polizia di Stato',
-                    url: 'https://www.poliziadistato.it/articolo/rinnovo-del-permesso-di-soggiorno',
+                    url: 'https://www.poliziadistato.it/articolo/15002',
                     type: 'official',
                     usedFor: 'Tempistiche e requisiti di rinnovo.',
                     lastCheckedAt: '2026-05-16'
@@ -225,7 +225,7 @@ export const modulo_17_immigrazione: Module = {
                 {
                     title: 'Istruzioni compilazione moduli',
                     organization: 'Poste Italiane',
-                    url: 'https://www.poste.it/prodotti/permesso-di-soggiorno.html',
+                    url: 'https://www.portaleimmigrazione.it/',
                     type: 'official',
                     usedFor: 'Specifiche tecniche di spedizione.',
                     lastCheckedAt: '2026-05-16'
@@ -303,7 +303,7 @@ export const modulo_17_immigrazione: Module = {
                 {
                     title: 'Codice fiscale per cittadini stranieri',
                     organization: 'Agenzia delle Entrate',
-                    url: 'https://www.agenziaentrate.gov.it/portale/web/guest/schede/istanze/richiesta-ts_cf/cf-cittadini-stranieri',
+                    url: 'https://www.agenziaentrate.gov.it/portale/codice-fiscale-tessera-sanitaria-partita-iva',
                     type: 'official',
                     usedFor: 'Modalità di richiesta e modulistica.',
                     lastCheckedAt: '2026-05-16'
@@ -540,7 +540,7 @@ export const modulo_17_immigrazione: Module = {
                 {
                     title: 'Cittadinanza italiana',
                     organization: 'Ministero dell\'Interno',
-                    url: 'https://www.interno.gov.it/it/temi/cittadinanza',
+                    url: 'https://www.interno.gov.it/it/temi/cittadinanza-e-altri-diritti-civili/cittadinanza',
                     type: 'official',
                     usedFor: 'Requisiti e portale domande',
                     lastCheckedAt: '2026-05-16'

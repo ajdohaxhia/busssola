@@ -148,7 +148,7 @@ export const modulo_01b_primo_soccorso: Module = {
                 {
                     title: 'SIM Swap: La truffa dello scambio della SIM',
                     organization: 'Commissariato di PS Online',
-                    url: 'https://www.commissariatodips.it/',
+                    url: 'https://www.poliziadistato.it/articolo/10309',
                     type: 'official',
                     usedFor: 'Spiegazione del fenomeno e consigli di prevenzione e reazione.',
                     lastCheckedAt: '2026-05-14'
@@ -219,7 +219,7 @@ export const modulo_01b_primo_soccorso: Module = {
                 {
                     title: 'Proteggere un account Google violato o compromesso',
                     organization: 'Google Account Help',
-                    url: 'https://support.google.com/accounts/answer/6294827',
+                    url: 'https://myaccount.google.com/security',
                     type: 'platform',
                     usedFor: 'Protocollo di sicurezza e controllo attività sospette.',
                     lastCheckedAt: '2026-05-14'

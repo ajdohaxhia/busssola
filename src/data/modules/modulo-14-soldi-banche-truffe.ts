@@ -68,7 +68,7 @@ export const modulo_14_soldi_banche_truffe: Module = {
                 {
                     title: 'Guida ai pagamenti elettronici',
                     organization: 'Banca d\'Italia',
-                    url: 'https://www.bancaditalia.it/pubblicazioni/guide-bi/guida-pagamenti-elettronici/index.html',
+                    url: 'https://www.bancaditalia.it/pubblicazioni/guide-bi/index.html',
                     type: 'official',
                     usedFor: 'Procedure di sicurezza',
                     lastCheckedAt: '2026-05-14'
@@ -397,7 +397,7 @@ export const modulo_14_soldi_banche_truffe: Module = {
                 {
                     title: 'Acquisti online sicuri',
                     organization: 'Polizia di Stato',
-                    url: 'https://www.commissariatodips.it/consigli/per-i-cittadini/acquisti-online/index.html',
+                    url: 'https://www.commissariatodips.it/consigli/per-i-cittadini-e-i-ragazzi/utilizzo-della-carta-sulla-rete-internet/index.html',
                     type: 'official',
                     usedFor: 'Prevenzione e denuncia',
                     lastCheckedAt: '2026-05-14'

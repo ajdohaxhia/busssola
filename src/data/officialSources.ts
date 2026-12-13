@@ -133,7 +133,7 @@ export const OFFICIAL_SOURCES: Record<string, OfficialSource> = {
     id: 'adePrenotazione',
     name: "Prenotazione appuntamenti Agenzia Entrate",
     ente: "Agenzia delle Entrate",
-    url: "https://www.agenziaentrate.gov.it/portale/contatti/assistenza-fiscale/in-ufficio/prenotazione-appuntamenti",
+    url: "https://www.agenziaentrate.gov.it/portale/prenota-un-appuntamento",
     category: "soldi",
     type: "servizio ufficiale"
   },
@@ -159,7 +159,7 @@ export const OFFICIAL_SOURCES: Record<string, OfficialSource> = {
     id: 'inpsAdi',
     name: "Assegno di Inclusione (ADI)",
     ente: "INPS",
-    url: "https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.56942.assegno-di-inclusione-adi.html",
+    url: "https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.assegno-di-inclusione-adi.html",
     category: "bonus",
     type: "servizio ufficiale"
   },
@@ -167,16 +167,8 @@ export const OFFICIAL_SOURCES: Record<string, OfficialSource> = {
     id: 'inpsSfl',
     name: "Supporto per la Formazione e il Lavoro (SFL)",
     ente: "INPS",
-    url: "https://www.inps.it/it/it/dettaglio-scheda.schede-servizio-strumento.schede-servizi.56846.supporto-per-la-formazione-e-il-lavoro-sfl.html",
+    url: "https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.supporto-per-la-formazione-e-il-lavoro-sfl-.html",
     category: "lavoro",
-    type: "servizio ufficiale"
-  },
-  inpsCartaAcquisti: {
-    id: 'inpsCartaAcquisti',
-    name: "Carta Acquisti",
-    ente: "INPS / Ministero dell'Economia",
-    url: "https://www.inps.it/it/it/dettaglio-scheda.schede-servizio-strumento.schede-servizi.49714.carta-acquisti.html",
-    category: "bonus",
     type: "servizio ufficiale"
   },
   naspiServizio: {
@@ -207,7 +199,7 @@ export const OFFICIAL_SOURCES: Record<string, OfficialSource> = {
     id: 'inpsElencoPatronati',
     name: "INPS - Elenco Patronati convenzionati",
     ente: "INPS",
-    url: "https://www.inps.it/it/it/dettaglio-scheda.schede-servizi-e-strumenti.servizi.elenco-dei-patronati.html",
+    url: "https://www.inps.it/it/it/sedi-e-contatti/sedi/patronati.html",
     category: "lavoro",
     type: "servizio ufficiale"
   },
@@ -215,7 +207,7 @@ export const OFFICIAL_SOURCES: Record<string, OfficialSource> = {
     id: 'inpsCertificatiMalattia',
     name: "INPS - Consultazione certificati di malattia",
     ente: "INPS",
-    url: "https://www.inps.it/it/it/dettaglio-scheda.schede-servizi-e-strumenti.servizi.certificati-di-malattia-telematici-consultazione-per-i-lavoratori.html",
+    url: "https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.consultazione-dei-certificati-di-malattia-telematici.html",
     category: "lavoro",
     type: "servizio ufficiale"
   },
@@ -623,7 +615,7 @@ export const OFFICIAL_SOURCES: Record<string, OfficialSource> = {
     id: 'bancaItaliaSicurezza',
     name: "Banca d'Italia - Sicurezza dei pagamenti",
     ente: "Banca d'Italia",
-    url: "https://www.bancaditalia.it/compiti/sispaga-mercati/sicurezza-pagamenti/index.html",
+    url: "https://www.bancaditalia.it/compiti/sispaga-mercati/index.html",
     category: "soldi",
     type: "ente istituzionale"
   },
@@ -843,7 +835,7 @@ export const OFFICIAL_SOURCES: Record<string, OfficialSource> = {
     id: 'delegaInps',
     name: "Delega identità digitale INPS",
     ente: "INPS",
-    url: "https://www.inps.it/",
+    url: "https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.delega-dell-identit-digitale-per-accedere-ai-servizi-online.html",
     category: "altro",
     type: "servizio ufficiale"
   },
@@ -851,9 +843,41 @@ export const OFFICIAL_SOURCES: Record<string, OfficialSource> = {
     id: 'invaliditaInps',
     name: "Invalidità civile — prestazioni INPS",
     ente: "INPS",
-    url: "https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.invalidita-civile.html",
+    url: "https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.domanda-invalidita-civile-e-accertamento-sanitario-50004.accertamento-sanitario.html",
     category: "disabilita",
     type: "servizio ufficiale"
+  },
+  inpsPermessi104: {
+    id: 'inpsPermessi104',
+    name: "INPS — Permessi legge 104/1992",
+    ente: "INPS",
+    url: "https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.50098.indennit-per-permessi-fruiti-dai-lavoratori-per-assistere-familiari-disabili-in-situazione-di-gravit-o-fruiti-dai-lavoratori-disabili.html",
+    category: "disabilita",
+    type: "servizio ufficiale"
+  },
+  inpsTipiIsee: {
+    id: 'inpsTipiIsee',
+    name: "INPS — Tipologie di ISEE",
+    ente: "INPS",
+    url: "https://www.inps.it/it/it/dettaglio-approfondimento.schede-informative.49936.tipologie-di-isee.html",
+    category: "bonus",
+    type: "ente istituzionale"
+  },
+  inpsPortaleIsee: {
+    id: 'inpsPortaleIsee',
+    name: "INPS — Portale unico ISEE",
+    ente: "INPS",
+    url: "https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.Portale-unico-ISEE.html",
+    category: "bonus",
+    type: "servizio ufficiale"
+  },
+  inpsTfr: {
+    id: 'inpsTfr',
+    name: "INPS — TFS/TFR",
+    ente: "INPS",
+    url: "https://www.inps.it/it/it/lavoro/tfs-tfr.html",
+    category: "lavoro",
+    type: "ente istituzionale"
   },
   inpsMsg4115: {
     id: 'inpsMsg4115',
@@ -1236,7 +1260,7 @@ export const OFFICIAL_SOURCES: Record<string, OfficialSource> = {
     id: 'inpsDisColl',
     name: "DIS-COLL — indennità di disoccupazione per collaboratori",
     ente: "INPS",
-    url: "https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.dis-coll-indennit-mensile-di-disoccupazione.html",
+    url: "https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.dis-coll-indennit-mensile-di-disoccupazione-50183.dis-coll-indennit-mensile-di-disoccupazione.html",
     category: "lavoro",
     type: "servizio ufficiale"
   },
@@ -1453,7 +1477,7 @@ export const OFFICIAL_SOURCES: Record<string, OfficialSource> = {
     id: 'inpsAdiScheda',
     name: "INPS — Assegno di Inclusione (ADI)",
     ente: "INPS",
-    url: "https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.assegno-di-inclusione-adi-58474.assegno-di-inclusione-adi.html",
+    url: "https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.assegno-di-inclusione-adi.html",
     category: "bonus",
     type: "servizio ufficiale"
   },
@@ -1509,7 +1533,7 @@ export const OFFICIAL_SOURCES: Record<string, OfficialSource> = {
     id: 'murBorseStudio2026',
     name: "MUR — Diritto allo Studio Universitario e limiti ISEE/ISPE",
     ente: "Ministero dell'Università e della Ricerca",
-    url: "https://www.mur.gov.it/it/aree-tematiche/universita/diritto-allo-studio-universitario",
+    url: "https://www.mur.gov.it/it/aree-tematiche/universita",
     category: "universita",
     type: "ente istituzionale"
   },
@@ -1645,7 +1669,7 @@ export const OFFICIAL_SOURCES: Record<string, OfficialSource> = {
     id: 'mefBonusNatale2026',
     name: "Ministero dell'Economia e delle Finanze — D.L. 167/2024, Bonus Natale 2024 (misura conclusa)",
     ente: "MEF",
-    url: "https://noipa.mef.gov.it/cl/bonus-natale",
+    url: "https://www.agenziaentrate.gov.it/portale/-/bonus-natale-2024-con-piu-beneficiari-in-una-circolare-i-chiarimenti-sulle-nuove-regole",
     category: "soldi",
     type: "ente istituzionale"
   },
@@ -1661,7 +1685,7 @@ export const OFFICIAL_SOURCES: Record<string, OfficialSource> = {
     id: 'noipaBonusNatale2026',
     name: "NoiPA — Bonus Natale 2024 per il personale pubblico: procedura di allora (misura conclusa)",
     ente: "NoiPA / MEF",
-    url: "https://noipa.mef.gov.it/cl/servizi/indennita-bonus-natale",
+    url: "https://www.agenziaentrate.gov.it/portale/-/bonus-natale-2024-con-piu-beneficiari-in-una-circolare-i-chiarimenti-sulle-nuove-regole",
     category: "lavoro",
     type: "servizio ufficiale"
   },
@@ -1677,7 +1701,7 @@ export const OFFICIAL_SOURCES: Record<string, OfficialSource> = {
     id: 'raiCanoneUfficiale',
     name: "RAI — Abbonamenti TV: modulistica ufficiale, esoneri e recapiti PEC e casella postale",
     ente: "RAI Radiotelevisione Italiana",
-    url: "https://www.canone.rai.it/Ordinari/Esonero.aspx",
+    url: "https://www.canone.rai.it/",
     category: "casa",
     type: "servizio ufficiale"
   },

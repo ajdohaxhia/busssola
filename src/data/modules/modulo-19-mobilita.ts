@@ -74,7 +74,7 @@ export const modulo_19_mobilita: Module = {
                 {
                     title: 'Guida alle multe',
                     organization: 'Polizia di Stato',
-                    url: 'https://www.poliziadistato.it/articolo/13',
+                    url: 'https://www.poliziadistato.it/articolo/46',
                     type: 'official',
                     usedFor: 'Modalità di notifica e pagamento.',
                     lastCheckedAt: '2026-05-14'

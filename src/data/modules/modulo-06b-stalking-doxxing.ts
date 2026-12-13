@@ -138,14 +138,6 @@ export const modulo_06b_stalking_doxxing: Module = {
                     type: 'platform',
                     usedFor: 'Procedure ufficiali di rilevamento e disattivazione sicurezza.',
                     lastCheckedAt: '2026-05-14'
-                },
-                {
-                    title: 'Rilevamento di tracker sconosciuti su Android',
-                    organization: 'Google Help',
-                    url: 'https://support.google.com/android/answer/13659628',
-                    type: 'platform',
-                    usedFor: 'Guida tecnica per utenti Android sugli avvisi di tracciamento.',
-                    lastCheckedAt: '2026-05-14'
                 }
             ],
             lastReviewedAt: '2026-11-08',

@@ -131,7 +131,7 @@ export const CIVIC_PROCEDURES: CivicProcedureItem[] = [
         ],
         whatNeverToDo: 'Non aspettare l’ultimo dei 68 giorni: se presenti la domanda entro 8 giorni dalla cessazione, la NASpI decorre dall’ottavo giorno senza perdere nemmeno una mensilità.',
         officialPortalName: 'INPS — Servizio Domanda NASpI',
-        officialPortalUrl: 'https://www.inps.it/it/it/dettaglio-scheda.schede-servizio-strumento.schede-servizi.50585.naspi-indennita-mensile-di-disoccupazione.html',
+        officialPortalUrl: 'https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.50593.naspi-indennit-mensile-di-disoccupazione.html',
         busssolaGuideUrl: '/modelli/naspi',
         alternativeProcedures: [
             { title: 'Come calcolare il TFR maturato', url: '/moduli/modulo-10-lavoro-disoccupazione' },

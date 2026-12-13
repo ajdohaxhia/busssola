@@ -783,7 +783,7 @@ export const modulo_10_lavoro_disoccupazione: Module = {
                 {
                     title: 'DIS-COLL — indennità di disoccupazione per collaboratori',
                     organization: 'INPS',
-                    url: 'https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.dis-coll-indennit-mensile-di-disoccupazione.html',
+                    url: 'https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.dis-coll-indennit-mensile-di-disoccupazione-50183.dis-coll-indennit-mensile-di-disoccupazione.html',
                     type: 'official',
                     usedFor: 'Destinatari e domanda',
                     lastCheckedAt: '2026-08-14',

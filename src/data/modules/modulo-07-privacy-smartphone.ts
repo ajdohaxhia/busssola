@@ -69,7 +69,7 @@ export const modulo_07_privacy_smartphone: Module = {
                 {
                     title: 'Vademecum: Smartphone e Privacy',
                     organization: 'Garante per la protezione dei dati personali',
-                    url: 'https://www.gpdp.it/temi/smartphone-e-tablet',
+                    url: 'https://www.garanteprivacy.it/it/home/doveri',
                     type: 'official',
                     usedFor: 'Consigli sui permessi delle app e sulla protezione dei dati in mobilità.',
                     lastCheckedAt: '2026-05-14'

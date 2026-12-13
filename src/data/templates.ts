@@ -109,7 +109,7 @@ export const CIVIC_TEMPLATES: CivicTemplate[] = [
         relatedGuide: '/moduli/modulo-09-documenti-identita',
         relatedNews: ['it-wallet-app-io-2026'],
         sources: [
-            src('IT-Wallet su App IO', 'Dipartimento per la trasformazione digitale', 'https://innovazione.gov.it/notizie/articoli/it-wallet-il-portafoglio-digitale-degli-italiani/'),
+            src('IT-Wallet su App IO', 'Dipartimento per la trasformazione digitale', 'https://wallet.gov.it/come-iniziare/'),
             src('Documenti digitali App IO', 'PagoPA', 'https://io.italia.it/'),
         ],
     }),
@@ -141,7 +141,7 @@ export const CIVIC_TEMPLATES: CivicTemplate[] = [
         sources: [
             src('Focus Carta Dedicata a Te', 'MASAF', 'https://www.masaf.gov.it/focus-carta-dedicata-a-te'),
             src('Scadenze utilizzo carta', 'MASAF', 'https://www.masaf.gov.it/focus-carta-dedicata-a-te-scadenze-utilizzo'),
-            src('Scheda ISEE', 'INPS', 'https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.come-compilare-dsu-e-richiedere-isee-50125.come-compilare-la-dsu-e-richiedere-l-isee.html'),
+            src('Scheda ISEE', 'INPS', 'https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.Portale-unico-ISEE.html'),
         ],
     }),
     pack({
@@ -193,7 +193,7 @@ export const CIVIC_TEMPLATES: CivicTemplate[] = [
         relatedGuide: '/moduli/modulo-12-lavoro-diritti',
         relatedNews: ['patente-crediti-cantieri-2026'],
         sources: [
-            src('Focus Patente a crediti', 'Ispettorato Nazionale del Lavoro', 'https://www.ispettorato.gov.it/focus-patente-a-crediti/'),
+            src('Focus Patente a crediti', 'Ispettorato Nazionale del Lavoro', 'https://servizi.ispettorato.gov.it/'),
             src('Portale Servizi INL', 'Ispettorato Nazionale del Lavoro', 'https://servizi.ispettorato.gov.it/'),
         ],
     }),
@@ -1029,9 +1029,9 @@ export const CIVIC_TEMPLATES: CivicTemplate[] = [
         relatedGuide: '/moduli/modulo-25-fisco-cittadini',
         relatedNews: ['bonus-natale-100-euro-guida-modulo-noipa-2026'],
         sources: [
-            src('D.L. 167/2024 e disposizioni Bonus Natale', 'MEF', 'https://noipa.mef.gov.it/cl/bonus-natale'),
+            src('D.L. 167/2024 e disposizioni Bonus Natale', 'MEF', 'https://www.agenziaentrate.gov.it/portale/-/bonus-natale-2024-con-piu-beneficiari-in-una-circolare-i-chiarimenti-sulle-nuove-regole'),
             src('Circolari applicative n. 19/E e 22/E Bonus Natale', 'Agenzia delle Entrate', 'https://www.agenziaentrate.gov.it/portale/-/bonus-natale-2024-con-piu-beneficiari-in-una-circolare-i-chiarimenti-sulle-nuove-regole'),
-            src('Procedura richiesta indennità', 'NoiPA', 'https://noipa.mef.gov.it/cl/servizi/indennita-bonus-natale'),
+            src('Procedura richiesta indennità', 'NoiPA', 'https://www.agenziaentrate.gov.it/portale/-/bonus-natale-2024-con-piu-beneficiari-in-una-circolare-i-chiarimenti-sulle-nuove-regole'),
         ],
     }),
     pack({
@@ -1067,7 +1067,7 @@ export const CIVIC_TEMPLATES: CivicTemplate[] = [
         relatedNews: ['canone-rai-2027-esenzione-non-detenzione-scadenza-31-gennaio'],
         sources: [
             src('Dichiarazione sostitutiva canone TV', 'Agenzia delle Entrate', 'https://www.agenziaentrate.gov.it/portale/schede/agevolazioni/canone-tv/dichiarazione-sostitutiva-canone-tv'),
-            src('Modalità di esonero abbonamento TV', 'RAI', 'https://www.canone.rai.it/Ordinari/Esonero.aspx'),
+            src('Modalità di esonero abbonamento TV', 'RAI', 'https://www.canone.rai.it/'),
         ],
     }),
     pack({

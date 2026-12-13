@@ -241,7 +241,7 @@ export const modulo_23_bonus_isee: Module = {
                 {
                     title: 'Bonus Asilo Nido',
                     organization: 'INPS',
-                    url: 'https://www.inps.it/it/it/dettaglio-scheda/29207.html',
+                    url: 'https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.bonus-asilo-nido-e-forme-di-supporto-presso-la-propria-abitazione-51105.bonus-asilo-nido-e-forme-di-supporto-presso-la-propria-abitazione.html',
                     type: 'official',
                     usedFor: 'Informazioni sul Bonus Asilo Nido',
                     lastCheckedAt: '2026-05-16'
@@ -415,13 +415,7 @@ export const modulo_23_bonus_isee: Module = {
                 'Recati presso un Ufficio Postale con il modulo e l\'ISEE valido',
                 'Se la domanda è accolta, riceverai la carta già caricata'
             ],
-            officialLinksV2: [
-                {
-                    sourceId: 'inpsCartaAcquisti',
-                    useWhen: 'Per scaricare i moduli aggiornati',
-                    beforeOpening: ['Controlla i limiti ISEE aggiornati all\'anno in corso']
-                }
-            ],
+            officialLinksV2: [],
             sources: [
                 {
                     title: 'Carta Acquisti',
@@ -474,7 +468,7 @@ export const modulo_23_bonus_isee: Module = {
                 {
                     title: 'Assegno di Inclusione',
                     organization: 'INPS',
-                    url: 'https://www.inps.it/it/it/dettaglio-scheda/56942.html',
+                    url: 'https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.assegno-di-inclusione-adi.html',
                     type: 'official',
                     usedFor: 'Dettagli ADI',
                     lastCheckedAt: '2026-05-16'
@@ -588,7 +582,7 @@ export const modulo_23_bonus_isee: Module = {
                 {
                     title: 'Tipi di ISEE',
                     organization: 'INPS',
-                    url: 'https://www.inps.it/it/it/dettaglio-scheda/21760.html',
+                    url: 'https://www.inps.it/it/it/dettaglio-approfondimento.schede-informative.49936.tipologie-di-isee.html',
                     type: 'official',
                     usedFor: 'Classificazione ISEE',
                     lastCheckedAt: '2026-05-16'

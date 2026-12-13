@@ -291,7 +291,7 @@ export const modulo_25_fisco_cittadini: Module = {
                 {
                     title: 'Assistenza in ufficio',
                     organization: 'Agenzia delle Entrate',
-                    url: 'https://www.agenziaentrate.gov.it/portale/contatti/assistenza-fiscale/in-ufficio/prenotazione-appuntamenti',
+                    url: 'https://www.agenziaentrate.gov.it/portale/prenota-un-appuntamento',
                     type: 'official',
                     usedFor: 'Prenotazione',
                     lastCheckedAt: '2026-05-16'

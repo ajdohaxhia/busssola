@@ -149,7 +149,7 @@ export const modulo_02b_account_security: Module = {
                 {
                     title: 'Cos\'è un data breach e cosa fare',
                     organization: 'Garante Privacy',
-                    url: 'https://www.garanteprivacy.it/temi/data-breach',
+                    url: 'https://www.garanteprivacy.it/it/home/doveri',
                     type: 'official',
                     usedFor: 'Definizione legale e obblighi di tutela dell\'interessato.',
                     lastCheckedAt: '2026-05-14'

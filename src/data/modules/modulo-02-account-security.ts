@@ -62,7 +62,7 @@ export const modulo_02_account_security: Module = {
                 {
                     title: 'Consigli per i cittadini: Password sicure',
                     organization: 'Agenzia per la Cybersicurezza Nazionale',
-                    url: 'https://www.acn.gov.it/cittadini/consigli-utili',
+                    url: 'https://www.acn.gov.it/',
                     type: 'official',
                     usedFor: 'Standard di sicurezza',
                     lastCheckedAt: '2026-05-14'

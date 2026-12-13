@@ -45,7 +45,7 @@ export const modulo_31_disabilita_legge_104: Module = {
                 ol('inpsElencoPatronati', 'Patronati per la domanda', []),
             ],
             sources: [
-                src('Invalidità civile', 'INPS', 'https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.invalidita-civile.html'),
+                src('Invalidità civile', 'INPS', 'https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.domanda-invalidita-civile-e-accertamento-sanitario-50004.accertamento-sanitario.html'),
                 src('Messaggio INPS n. 4115 del 9 dicembre 2026 — Riforma della disabilità', 'INPS', 'https://www.inps.it/it/it/inps-comunica/atti/circolari-messaggi-e-normativa/dettaglio.circolari-e-messaggi.2026.12.messaggio-numero-4115-del-09-12-2026_16436.html'),
             ],
         }),
@@ -78,7 +78,7 @@ export const modulo_31_disabilita_legge_104: Module = {
                 ol('inpsHome', 'Cerca permessi 104 e congedo straordinario', []),
             ],
             sources: [
-                src('Invalidità civile e accertamenti collegati', 'INPS', 'https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.invalidita-civile.html'),
+                src('Invalidità civile e accertamenti collegati', 'INPS', 'https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.domanda-invalidita-civile-e-accertamento-sanitario-50004.accertamento-sanitario.html'),
                 src('INPS Home', 'INPS', 'https://www.inps.it/'),
             ],
         }),
@@ -178,7 +178,7 @@ export const modulo_31_disabilita_legge_104: Module = {
             ],
             sources: [
                 src('Carta europea della disabilità', 'INPS', 'https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.carta-europea-della-disabilit---disability-card-58828.carta-europea-della-disabilit---disability-card.html'),
-                src('Invalidità civile', 'INPS', 'https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.invalidita-civile.html'),
+                src('Invalidità civile', 'INPS', 'https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.domanda-invalidita-civile-e-accertamento-sanitario-50004.accertamento-sanitario.html'),
             ],
         }),
         published({
@@ -210,7 +210,7 @@ export const modulo_31_disabilita_legge_104: Module = {
             ],
             sources: [
                 src('Fascicolo previdenziale', 'INPS', 'https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.fascicolo-previdenziale-del-cittadino-50865.fascicolo-previdenziale-del-cittadino.html'),
-                src('Invalidità civile', 'INPS', 'https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.invalidita-civile.html'),
+                src('Invalidità civile', 'INPS', 'https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.domanda-invalidita-civile-e-accertamento-sanitario-50004.accertamento-sanitario.html'),
             ],
         }),
     ],

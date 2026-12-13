@@ -65,7 +65,7 @@ export const modulo_22_universita_giovani: Module = {
                 {
                     title: 'ISEE Precompilato',
                     organization: 'INPS',
-                    url: 'https://www.inps.it/it/it/dettaglio-approfondimento.schede-informative.50088.isee-precompilato.html',
+                    url: 'https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.Portale-unico-ISEE.html',
                     type: 'official',
                     usedFor: 'Procedura di richiesta online.',
                     lastCheckedAt: '2026-05-14'
@@ -73,7 +73,7 @@ export const modulo_22_universita_giovani: Module = {
                 {
                     title: 'Guida all\'ISEE Università',
                     organization: 'Andisu',
-                    url: 'https://www.andisu.it/',
+                    url: 'https://www.mur.gov.it/it/aree-tematiche/universita',
                     type: 'nonprofit',
                     usedFor: 'Dettagli normativi sul diritto allo studio.',
                     lastCheckedAt: '2026-05-14'
@@ -144,7 +144,7 @@ export const modulo_22_universita_giovani: Module = {
                 {
                     title: 'Diritto allo studio universitario',
                     organization: 'Ministero dell\'Università e della Ricerca',
-                    url: 'https://www.mur.gov.it/it/aree-tematiche/universita/studenti/diritto-allo-studio-universitario',
+                    url: 'https://www.mur.gov.it/it/aree-tematiche/universita',
                     type: 'official',
                     usedFor: 'Quadro normativo nazionale.',
                     lastCheckedAt: '2026-05-14'
@@ -518,7 +518,7 @@ export const modulo_22_universita_giovani: Module = {
                 {
                     title: 'Linee guida tirocini',
                     organization: 'Ministero del Lavoro',
-                    url: 'https://www.lavoro.gov.it/temi-e-priorita/politiche-attive-del-lavoro/Pagine/Tirocini.aspx',
+                    url: 'https://www.lavoro.gov.it/',
                     type: 'official',
                     usedFor: 'Normativa nazionale stage.',
                     lastCheckedAt: '2026-05-16'

@@ -409,7 +409,7 @@ export const modulo_09_documenti_identita: Module = {
                 {
                     title: 'IT-Wallet su App IO',
                     organization: 'Dipartimento per la trasformazione digitale',
-                    url: 'https://innovazione.gov.it/notizie/articoli/it-wallet-il-portafoglio-digitale-degli-italiani/',
+                    url: 'https://wallet.gov.it/come-iniziare/',
                     type: 'official',
                     usedFor: 'Quadro normativo e valore legale',
                     lastCheckedAt: '2026-08-27'
