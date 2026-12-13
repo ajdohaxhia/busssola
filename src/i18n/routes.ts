@@ -180,7 +180,7 @@ export const MODULE_EN_SLUGS: Record<string, { slug: string; publishedEn: boolea
     'modulo-19-mobilita': { slug: 'mobility-and-vehicles', publishedEn: true },
     'modulo-20-sanita-territoriale': { slug: 'healthcare-and-ssn', publishedEn: true },
     'modulo-21-anziani-caregiver': { slug: 'older-adults-and-caregivers', publishedEn: true },
-    'modulo-22-universita-giovani': { slug: 'university-and-students', publishedEn: false },
+    'modulo-22-universita-giovani': { slug: 'university-and-students', publishedEn: true },
     'modulo-23-bonus-isee': { slug: 'benefits-and-isee', publishedEn: true },
     'modulo-24-casa-digitale': { slug: 'smart-home-security', publishedEn: true },
     'modulo-25-fisco-cittadini': { slug: 'taxes-and-citizens', publishedEn: true },
@@ -1450,6 +1450,52 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
     'modulo-19-mobilita/portale-automobilista-servizi': {
         itPath: '/moduli/modulo-19-mobilita/portale-dell-automobilista-guida-servizi/',
         enPath: '/en/guides/mobility-and-vehicles/motorist-portal-services/',
+        publishedEn: true,
+    },
+    // --- FASE 4: Modulo 22 (Università e giovani) ---
+    'modulo-22-universita-giovani/isee-universitario': {
+        itPath: '/moduli/modulo-22-universita-giovani/isee-universitario/',
+        enPath: '/en/guides/university-and-students/university-isee/',
+        publishedEn: false,
+    },
+    'modulo-22-universita-giovani/borse-studio-regionali': {
+        itPath: '/moduli/modulo-22-universita-giovani/borse-di-studio-regionali/',
+        enPath: '/en/guides/university-and-students/regional-study-grants/',
+        publishedEn: false,
+    },
+    'modulo-22-universita-giovani/alloggi-studenti-cerca': {
+        itPath: '/moduli/modulo-22-universita-giovani/alloggi-studenti/',
+        enPath: '/en/guides/university-and-students/student-housing/',
+        publishedEn: false,
+    },
+    'modulo-22-universita-giovani/cv-primo-lavoro-giovani': {
+        itPath: '/moduli/modulo-22-universita-giovani/cv-primo-lavoro/',
+        enPath: '/en/guides/university-and-students/first-job-cv/',
+        publishedEn: false,
+    },
+    'modulo-22-universita-giovani/tasse-universitarie-guida': {
+        itPath: '/moduli/modulo-22-universita-giovani/tasse-universitarie-guida/',
+        enPath: '/en/guides/university-and-students/university-tuition-fees/',
+        publishedEn: true,
+    },
+    'modulo-22-universita-giovani/rinuncia-sospensione-studi': {
+        itPath: '/moduli/modulo-22-universita-giovani/rinuncia-sospensione-studi/',
+        enPath: '/en/guides/university-and-students/withdrawing-or-suspending/',
+        publishedEn: true,
+    },
+    'modulo-22-universita-giovani/stage-tirocini-guida': {
+        itPath: '/moduli/modulo-22-universita-giovani/stage-tirocini-guida/',
+        enPath: '/en/guides/university-and-students/internships/',
+        publishedEn: false,
+    },
+    'modulo-22-universita-giovani/garanzia-giovani-orientamento': {
+        itPath: '/moduli/modulo-22-universita-giovani/garanzia-giovani/',
+        enPath: '/en/guides/university-and-students/youth-guarantee/',
+        publishedEn: false,
+    },
+    'modulo-22-universita-giovani/erasmus-documenti-base': {
+        itPath: '/moduli/modulo-22-universita-giovani/erasmus-documenti-base/',
+        enPath: '/en/guides/university-and-students/erasmus-documents/',
         publishedEn: true,
     },
     // --- FASE 4: Moduli trattenuti integralmente (Blocco 4A) ---

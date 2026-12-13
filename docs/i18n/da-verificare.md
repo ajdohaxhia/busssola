@@ -882,3 +882,13 @@ Tutti gli URL esterni presenti in `src/data/deadlines.ts` (21 URL) sono stati ve
 - *Le 10 lezioni pubblicate sono tradotte*. Fonti verificate **HTTP 200**: `aci.it` (Codice della Strada, disabili, passaggio di proprietà), `pagopa.gov.it`, `io.italia.it`, `prefettura.it` (primo tentativo 000, poi 200 su due tentativi), `ilportaledellautomobilista.it`, `preventivass.it`, `comune.roma.it`.
 - *Nota (Media, risolta)*: il controllo `validate:seo` ha bloccato la pagina `address-change-on-licence` per la parola «freephone» accanto a `800 23 23 23`. Il testo EN ora cita solo il numero, senza l'etichetta. Il controllo funziona come previsto.
 - *Nota non bloccante (Bassa)*: il numero `06 45775962` (punti patente) e il numero `800 23 23 23` sono uguali all'italiano; i token numerici sono verificati dal parity check.
+
+### 25. `modulo-22-universita-giovani` (3/9 lezioni pubblicate; 6 trattenute `publishedEn: false`)
+
+1. **`isee-universitario` — Gravità Media**: la scheda INPS `https://www.inps.it/it/it/dettaglio-approfondimento.schede-informative.50088.isee-precompilato.html` restituisce **HTTP 404** (ANDISU risponde 200).
+2. **`borse-studio-regionali` — Gravità Media**: la pagina MUR sul diritto allo studio restituisce **HTTP 404** (home MUR e istruzione.it rispondono 200).
+3. **`alloggi-studenti-cerca` — Gravità Media**: la scheda Agenzia delle Entrate sulle detrazioni affitto studenti restituisce **HTTP 404** (home MUR 200).
+4. **`cv-primo-lavoro-giovani` — Gravità Media**: `anpal.gov.it` non risponde (**000** su due tentativi con due user agent); Europass risponde 200.
+5. **`stage-tirocini-guida` — Gravità Media**: la pagina Tirocini di lavoro.gov.it restituisce **HTTP 404**.
+6. **`garanzia-giovani-orientamento` — Gravità Media**: `anpal.gov.it/garanzia-giovani` non risponde (**000** su due tentativi); è l'unica fonte.
+- *Le 3 lezioni pubblicate* (`tasse-universitarie-guida`, `rinuncia-sospensione-studi`, `erasmus-documenti-base`) hanno fonti **HTTP 200** (`mur.gov.it`, `istruzione.it`, `erasmus-plus.ec.europa.eu`).

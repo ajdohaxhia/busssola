@@ -19,6 +19,7 @@ import { EN_MODULO_21 } from './modulo-21-anziani-caregiver'
 import { EN_MODULO_31 } from './modulo-31-disabilita-legge-104'
 import { EN_MODULO_18 } from './modulo-18-consumatori'
 import { EN_MODULO_19 } from './modulo-19-mobilita'
+import { EN_MODULO_22 } from './modulo-22-universita-giovani'
 import { EN_MODULO_09 } from './modulo-09-documenti-identita'
 import { EN_CIE_RICHIESTA } from './cie-richiesta'
 import { EN_CAMBIO_RESIDENZA } from './cambio-residenza'
@@ -61,6 +62,7 @@ export const EN_MODULES_MAP: Record<string, EnglishModuleTranslation> = {
     'modulo-31-disabilita-legge-104': EN_MODULO_31,
     'modulo-18-consumatori': EN_MODULO_18,
     'modulo-19-mobilita': EN_MODULO_19,
+    'modulo-22-universita-giovani': EN_MODULO_22,
     'modulo-09-documenti-identita': EN_MODULO_09,
     'cie-richiesta': EN_CIE_RICHIESTA,
     'cambio-residenza': EN_CAMBIO_RESIDENZA,
