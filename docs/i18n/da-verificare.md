@@ -922,3 +922,10 @@ Tutti gli URL esterni presenti in `src/data/deadlines.ts` (21 URL) sono stati ve
 
 - Nessuna lezione trattenuta. **HTTP 200** su `anagrafenazionale.interno.it`, `acn.gov.it`, `commissariatodips.it`.
 - Fine del Blocco 4C: nessuna fonte morta in questo modulo.
+
+### 32. Template Fase 4 (11 nuovi kit pubblicati)
+
+- Pubblicati 11 template EN nuovi: `disability-card`, `parental-leave`, `inpa-competition`, `aire-registration`, `legal-aid`, `company-report`, `switching-energy-supplier`, `privacy-complaint-deepfake`, `violence-support-1522`, `telemarketing-opt-out`, `civil-disability-caregiver`.
+- Fonti verificate **HTTP 200** il 13/12/2026: `inps.it` (CED e congedo), `inpa.gov.it`, `esteri.it` (302 con redirect), `giustizia.it` (civile e penale), `registroimprese.infocamere.it`, `arera.it`, `garanteprivacy.it`, `gpdp.it`, `1522.eu`, `pariopportunita.gov.it`, `interno.gov.it`, `registrodelleopposizioni.it`.
+- *Nota (Bassa)*: `blocco-telemarketing...` era segnalato con timeout `gpdp.it`; oggi risponde 200. `invalidita-caregiver` usa la home INPS (200), non la scheda 404.
+- *Nota (Media)*: i limiti di reddito del patrocinio a spese dello Stato non sono indicati nel kit EN, come nel kit IT; resta il rinvio alla fonte ufficiale aggiornata.

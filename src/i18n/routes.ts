@@ -1454,47 +1454,47 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
     },
     // --- FASE 4: Modulo 22 (Università e giovani) ---
     'modulo-22-universita-giovani/isee-universitario': {
-        itPath: '/moduli/modulo-22-universita-giovani/isee-universitario/',
+        itPath: '/moduli/modulo-22-universita-giovani/isee-universitario-guida-pratica/',
         enPath: '/en/guides/university-and-students/university-isee/',
         publishedEn: false,
     },
     'modulo-22-universita-giovani/borse-studio-regionali': {
-        itPath: '/moduli/modulo-22-universita-giovani/borse-di-studio-regionali/',
+        itPath: '/moduli/modulo-22-universita-giovani/borse-di-studio-regionali-universita/',
         enPath: '/en/guides/university-and-students/regional-study-grants/',
         publishedEn: false,
     },
     'modulo-22-universita-giovani/alloggi-studenti-cerca': {
-        itPath: '/moduli/modulo-22-universita-giovani/alloggi-studenti/',
+        itPath: '/moduli/modulo-22-universita-giovani/alloggi-studenti-cerca-casa/',
         enPath: '/en/guides/university-and-students/student-housing/',
         publishedEn: false,
     },
     'modulo-22-universita-giovani/cv-primo-lavoro-giovani': {
-        itPath: '/moduli/modulo-22-universita-giovani/cv-primo-lavoro/',
+        itPath: '/moduli/modulo-22-universita-giovani/cv-primo-lavoro-guida-giovani/',
         enPath: '/en/guides/university-and-students/first-job-cv/',
         publishedEn: false,
     },
     'modulo-22-universita-giovani/tasse-universitarie-guida': {
-        itPath: '/moduli/modulo-22-universita-giovani/tasse-universitarie-guida/',
+        itPath: '/moduli/modulo-22-universita-giovani/tasse-universitarie-scadenze-e-rate/',
         enPath: '/en/guides/university-and-students/university-tuition-fees/',
         publishedEn: true,
     },
     'modulo-22-universita-giovani/rinuncia-sospensione-studi': {
-        itPath: '/moduli/modulo-22-universita-giovani/rinuncia-sospensione-studi/',
+        itPath: '/moduli/modulo-22-universita-giovani/rinuncia-o-sospensione-studi-universitari/',
         enPath: '/en/guides/university-and-students/withdrawing-or-suspending/',
         publishedEn: true,
     },
     'modulo-22-universita-giovani/stage-tirocini-guida': {
-        itPath: '/moduli/modulo-22-universita-giovani/stage-tirocini-guida/',
+        itPath: '/moduli/modulo-22-universita-giovani/stage-e-tirocini-come-funzionano/',
         enPath: '/en/guides/university-and-students/internships/',
         publishedEn: false,
     },
     'modulo-22-universita-giovani/garanzia-giovani-orientamento': {
-        itPath: '/moduli/modulo-22-universita-giovani/garanzia-giovani/',
+        itPath: '/moduli/modulo-22-universita-giovani/garanzia-giovani-come-iscriversi/',
         enPath: '/en/guides/university-and-students/youth-guarantee/',
         publishedEn: false,
     },
     'modulo-22-universita-giovani/erasmus-documenti-base': {
-        itPath: '/moduli/modulo-22-universita-giovani/erasmus-documenti-base/',
+        itPath: '/moduli/modulo-22-universita-giovani/erasmus-documenti-e-preparazione/',
         enPath: '/en/guides/university-and-students/erasmus-documents/',
         publishedEn: true,
     },
@@ -1917,6 +1917,62 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
     },
 }
 export const TEMPLATE_ROUTES: Record<string, DynamicSlugMapping> = {
+    // --- FASE 4: nuovi template ---
+    'carta-europea-disabilita': {
+        itPath: '/modelli/carta-europea-disabilita/',
+        enPath: '/en/templates/disability-card/',
+        publishedEn: true,
+    },
+    'congedo-parentale': {
+        itPath: '/modelli/congedo-parentale/',
+        enPath: '/en/templates/parental-leave/',
+        publishedEn: true,
+    },
+    'inpa-concorso': {
+        itPath: '/modelli/inpa-concorso/',
+        enPath: '/en/templates/inpa-competition/',
+        publishedEn: true,
+    },
+    'iscrizione-aire': {
+        itPath: '/modelli/iscrizione-aire/',
+        enPath: '/en/templates/aire-registration/',
+        publishedEn: true,
+    },
+    'patrocinio-a-spese-dello-stato': {
+        itPath: '/modelli/patrocinio-a-spese-dello-stato/',
+        enPath: '/en/templates/legal-aid/',
+        publishedEn: true,
+    },
+    'visura-camerale': {
+        itPath: '/modelli/visura-camerale/',
+        enPath: '/en/templates/company-report/',
+        publishedEn: true,
+    },
+    'cambio-fornitore-energia': {
+        itPath: '/modelli/cambio-fornitore-energia/',
+        enPath: '/en/templates/switching-energy-supplier/',
+        publishedEn: true,
+    },
+    'reclamo-garante-privacy-deepfake': {
+        itPath: '/modelli/reclamo-garante-privacy-deepfake/',
+        enPath: '/en/templates/privacy-complaint-deepfake/',
+        publishedEn: true,
+    },
+    'tutela-violenza-1522-reddito-liberta': {
+        itPath: '/modelli/tutela-violenza-1522-reddito-liberta/',
+        enPath: '/en/templates/violence-support-1522/',
+        publishedEn: true,
+    },
+    'blocco-telemarketing-registro-opposizioni': {
+        itPath: '/modelli/blocco-telemarketing-registro-opposizioni/',
+        enPath: '/en/templates/telemarketing-opt-out/',
+        publishedEn: true,
+    },
+    'invalidita-caregiver': {
+        itPath: '/modelli/invalidita-caregiver/',
+        enPath: '/en/templates/civil-disability-caregiver/',
+        publishedEn: true,
+    },
     spid: {
         itPath: '/modelli/spid/',
         enPath: '/en/templates/spid/',
