@@ -936,7 +936,7 @@ Verifica fonti il 13/12/2026 (**HTTP 200**): `denuncia-furto` (112 + `commissari
 
 Restano trattenuti e registrati sopra: `it-wallet` (404), `cedolare-secca` (404), `patente-crediti-cantieri` (404 `ispettorato.gov.it`), `assegno-inclusione` (scheda INPS 404), `carta-dedicata-a-te` (scheda ISEE INPS 404), `esenzione-canone-rai-non-detenzione` (`canone.rai.it` 404), `bonus-natale-100-euro` (`noipa.mef.gov.it/cl/servizi/...` 404).
 
-### 34. Life hacks `/en/tips/` (56/109 schede pubblicate; 11 trattenute, 42 da tradurre)
+### 34. Life hacks `/en/tips/` (98/109 schede pubblicate; 11 trattenute per fonte morta)
 
 Audit delle fonti il 13/12/2026 sulle 69 URL uniche citate nelle 109 schede. Regola applicata: una scheda si traduce solo se **tutte** le fonti `sources` rese in pagina rispondono **HTTP 200**; un `officialLinks` legacy morto non blocca.
 
@@ -954,10 +954,11 @@ Audit delle fonti il 13/12/2026 sulle 69 URL uniche citate nelle 109 schede. Reg
 10. `difesa-smishing-pacchi-falsi-corrieri` (`smishing-fake-parcels`) — `https://www.commissariatodips.it/notizie/articolo/allerta-falsi-rimborsi-agenzia-entrate-e-truffe-pacchi-novembre/index.html` → **404**. Gravità Media.
 11. `riscaldamento-zona-d-orari-termostato` (`heating-zones-and-thermostat`) — `https://www.efficienzaenergetica.enea.it/per-i-cittadini/guida-riscaldamento-invernale.html` → **404**. Gravità Media.
 
-**Schede pubblicate (56):** 21 documenti, 14 sicurezza/privacy, 12 soldi/lavoro, 9 casa/emergenza. Fonti verificate 200: `inps.it`, `agenziaentrate.gov.it`, `anpr.interno.it`, `cartaidentita.interno.gov.it`, `spid.gov.it`, `pagopa.gov.it`, `io.italia.it`, `agid.gov.it`, `garanteprivacy.it`, `commissariatodips.it`, `poliziadistato.it`, `salute.gov.it`, `aci.it`, `arera.it`, `mimit.gov.it`, `1522.eu`, `112` (numero, non URL), `europa.eu`.
+**Schede pubblicate (98):** 30 documenti, 34 sicurezza/privacy, 20 soldi/bonus/fisco, 14 casa/emergenza. Stesse URL uniche dell'audit del 13/12/2026, tutte 200: `inps.it`, `agenziaentrate.gov.it`, `anpr.interno.it`, `cartaidentita.interno.gov.it`, `spid.gov.it`, `pagopa.gov.it`, `io.italia.it`, `agid.gov.it`, `garanteprivacy.it`, `commissariatodips.it`, `poliziadistato.it`, `salute.gov.it`, `aci.it`, `arera.it` (+ `conciliaweb.arera.it`), `mimit.gov.it`, `servizi.ispettorato.gov.it`, `agenziaentrateriscossione.gov.it`, `inipec.gov.it`, `1522.eu`, `112` (numero, non URL), `europa.eu`.
 
-**Da tradurre (42):** restano in italiano e compaiono nella sezione “Italian only” di `/en/tips/`. Nessuna è trattenuta per fonte morta: la traduzione è il solo lavoro mancante. Il file `src/data/en/tips/routeConfig.ts` le tiene `live(...)` e la route EN si attiva da sola quando compare l'overlay in `EN_TIPS_MAP` (`publishedEn: cfg.publishedEn && Boolean(EN_TIPS_MAP[itSlug])`).
+**Non pubblicate (11):** solo le schede trattenute elencate sopra, tutte per fonte morta. Non restano traduzioni mancanti: il blocco `/en/tips/` è completo al massimo consentito dall'audit fonti.
 
-- *Nota (Media)*: il parity check token numerici/dates/telefoni/euro è passato su tutte le 56 schede pubblicate, con 0 errori. Numeri, telefoni (`112`, `1522`), euro e riferimenti normativi (`art. 24 D.Lgs. 80/2015`) sono identici all'italiano.
-- *Nota (Bassa)*: `/en/tips/` ha un `h2` in più (sezione “Italian only”) e gli stessi 109 `h3` dell'italiano; delta registrato in `INTENTIONAL_HEADING_DIFFS`.
-- *Nota (Bassa)*: le 42 schede non tradotte sono link IT con `data-it-only="true"` e `hreflang="it"`, come richiesto da `validate:seo`.
+- *Nota (Media)*: il parity check token numerici/date/telefoni/euro/leggi è passato su tutte le 98 schede pubblicate, con 0 errori. Numeri, telefoni (`112`, `1522`), euro e riferimenti normativi (`art. 24 D.Lgs. 80/2015`, `D.P.R. 445/2000`, `art. 612-quater c.p.`) sono identici all'italiano.
+- *Nota (Bassa)*: `/en/tips/` ha un `h2` in più (sezione “Italian only”, ora con le sole 11 trattenute) e gli stessi 109 `h3` dell'italiano; delta registrato in `INTENTIONAL_HEADING_DIFFS`.
+- *Nota (Bassa)*: le 11 schede trattenute sono link IT con `data-it-only="true"` e `hreflang="it"`, come richiesto da `validate:seo`.
+- *Nota (Bassa)*: due schede quishing (`difesa-truffe-qr-code-quishing` e `difesa-truffe-quishing-qr-code`) restano distinte come in italiano: la prima spiega i segnali fisici, la seconda il protocollo di pagamento su parcometri e multe.
