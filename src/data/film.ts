@@ -42,7 +42,7 @@ export const IL_POSTO_VUOTO = {
         durationLabel: '12:28',
         durationSeconds: 748,
     },
-    channel: { name: 'ademusic', url: 'https://www.youtube.com/@ademusicVEVO' },
+    channel: { name: 'ademusic', url: 'https://www.youtube.com/@itsademusic' },
     helpline: { number: '1522', url: 'https://www.1522.eu/' },
 } as const
 
