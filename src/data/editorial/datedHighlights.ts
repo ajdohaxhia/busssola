@@ -35,35 +35,11 @@ export const DECEMBER_HIGHLIGHT_BOX = {
     },
     items: [
         {
-            isoDate: '2026-12-15',
-            dateLabel: { it: '15 dic', en: '15 Dec' },
+            isoDate: '2026-12-18',
+            dateLabel: { it: '18 dic', en: '18 Dec' },
             text: {
-                it: 'Domande Rottamazione enti locali e prima tranche ADI',
-                en: 'Local-authority tax settlement applications and first ADI (Inclusion Allowance) tranche',
-            },
-        },
-        {
-            isoDate: '2026-12-16',
-            dateLabel: { it: '16 dic', en: '16 Dec' },
-            text: {
-                it: 'Saldo IMU 2026',
-                en: '2026 IMU property tax balance',
-            },
-        },
-        {
-            isoDate: '2026-12-16',
-            dateLabel: { it: '16 dic', en: '16 Dec' },
-            text: {
-                it: 'Primo acquisto con la Carta «Dedicata a te»',
-                en: 'First purchase with the Carta «Dedicata a te»',
-            },
-        },
-        {
-            isoDate: '2026-12-16/17',
-            dateLabel: { it: '16-17 dic', en: '16–17 Dec' },
-            text: {
-                it: 'Assegno unico, domande senza variazioni',
-                en: 'Assegno unico (Universal Child Allowance), applications with no changes',
+                it: 'Sciopero nazionale della scuola: controlla l’avviso del tuo istituto',
+                en: 'National school strike: check your school’s notice',
             },
         },
         {
@@ -80,6 +56,30 @@ export const DECEMBER_HIGHLIGHT_BOX = {
             text: {
                 it: 'Acconto IVA (il 27 è domenica)',
                 en: 'VAT advance payment (the 27th falls on a Sunday)',
+            },
+        },
+        {
+            isoDate: '2026-12-31',
+            dateLabel: { it: '31 dic', en: '31 Dec' },
+            text: {
+                it: 'Invalidità civile: abbina il vecchio certificato alla domanda',
+                en: 'Civil disability: link the old certificate to the application',
+            },
+        },
+        {
+            isoDate: '2026-12-31',
+            dateLabel: { it: '31 dic', en: '31 Dec' },
+            text: {
+                it: 'Scadono tutti gli ISEE 2026',
+                en: 'All 2026 ISEE certificates expire',
+            },
+        },
+        {
+            isoDate: '2026-12-31',
+            dateLabel: { it: '31 dic', en: '31 Dec' },
+            text: {
+                it: 'Contributi volontari INPS di luglio–settembre',
+                en: 'INPS voluntary contributions for July–September',
             },
         },
     ] satisfies readonly DatedHighlightBullet[],
@@ -100,18 +100,18 @@ export const DECEMBER_HIGHLIGHT_BOX = {
 } as const
 
 export const SECURITY_ALERTS_BOX = {
-    updatedIsoDate: '2026-11-29',
+    updatedIsoDate: '2026-12-17',
     regionAriaLabel: {
         it: 'Allerte di sicurezza informatica e truffe in corso',
         en: 'Ongoing cybersecurity and scam alerts',
     },
     activeBadge: {
-        it: 'Allerta attiva · 29 Novembre 2026',
-        en: 'Active alert · 29 November 2026',
+        it: 'Allerta attiva · 17 dicembre 2026',
+        en: 'Active alert · 17 December 2026',
     },
     sourcesNote: {
-        it: 'Fonti: CERT-AgID, Agenzia Entrate & Polizia Postale',
-        en: 'Sources: CERT-AgID, Agenzia delle Entrate & Polizia Postale',
+        it: 'Fonti: CERT-AGID ed Europol',
+        en: 'Sources: CERT-AGID and Europol',
     },
     title: {
         it: 'Campagne di frode e sicurezza in corso in Italia',
@@ -129,63 +129,63 @@ export const SECURITY_ALERTS_BOX = {
     },
     alerts: [
         {
-            itPath: '/novita/allerta-phishing-cie-rimborsi-irpef-agenzia-entrate-cert-agid-novembre-2026',
-            isoDateRange: '2026-11-26/27',
+            itPath: '/novita/falsa-convocazione-polizia-postale-europol-72-ore-email-dicembre-2026',
+            isoDateRange: '2026-12-16',
             tag: {
-                it: 'Phishing CIE & Rimborsi IRPEF · 26-27 Nov',
-                en: 'CIE Phishing & IRPEF Refunds · 26–27 Nov',
+                it: 'Falsa convocazione via email · 16 dic',
+                en: 'Fake summons by email · 16 Dec',
             },
             headline: {
-                it: 'Falsa schermata CIE livello 2 e finti rimborsi su carte',
-                en: 'Fake CIE level-2 screen and fake card refunds',
+                it: 'Finta lettera di Polizia Postale ed Europol: «rispondi entro 72 ore»',
+                en: 'Fake letter from Polizia Postale and Europol: “reply within 72 hours”',
             },
             summary: {
-                it: 'Avvisi Agenzia delle Entrate e CERT-AgID: siti clone rubano numero CIE e password con pannello live e chiedono CVV carta per falsi rimborsi IRPEF.',
-                en: 'Agenzia delle Entrate and CERT-AgID warnings: clone sites steal CIE numbers and passwords via a live panel and ask for card CVVs for fake IRPEF refunds.',
+                it: 'Un PDF accusa di reati gravissimi e minaccia l’arresto. È falso: non rispondere, non pagare e segnalalo su commissariatodips.it.',
+                en: 'A PDF accuses you of very serious crimes and threatens arrest. It is fake: do not reply, do not pay, and report it at commissariatodips.it.',
             },
             cta: {
-                it: 'Cosa fare e verifica domini',
-                en: 'What to do and domain check',
+                it: 'Cosa fare se l’hai ricevuta',
+                en: 'What to do if you received it',
             },
         },
         {
-            itPath: '/novita/allerta-cert-agid-clickfix-cloudflare-infocamere-campagne-novembre-2026',
-            isoDateRange: '2026-11',
+            itPath: '/novita/mintsloader-pec-falsi-solleciti-2026',
+            isoDateRange: '2026-12-14/15',
             tag: {
-                it: 'ClickFix, InfoCamere & APK · Bollettino CERT-AgID',
-                en: 'ClickFix, InfoCamere & APK · CERT-AgID Bulletin',
+                it: 'Malware via PEC · 14 dic',
+                en: 'Malware by PEC · 14 Dec',
             },
             headline: {
-                it: 'Finti CAPTCHA Cloudflare, InfoCamere e finta App IO',
-                en: 'Fake Cloudflare CAPTCHAs, InfoCamere and fake App IO',
+                it: 'Falsi solleciti di pagamento con «Scarica Fattura»',
+                en: 'Fake payment reminders with a “Scarica Fattura” button',
             },
             summary: {
-                it: '129 campagne settimanali: popup “ClickFix” chiedono di incollare comandi PowerShell (RAT Olympic), falso portale InfoCamere e falsi .apk Android.',
-                en: '129 weekly campaigns: “ClickFix” popups ask users to paste PowerShell commands (RAT Olympic), alongside a fake InfoCamere portal and fake Android .apk files.',
+                it: 'Centinaia di PEC violate inviano uno ZIP che installa MintsLoader sui computer Windows. La PEC non garantisce che l’allegato sia sicuro.',
+                en: 'Hundreds of hacked PEC mailboxes send a ZIP file that installs MintsLoader on Windows computers. PEC does not guarantee that an attachment is safe.',
             },
             cta: {
-                it: 'Leggi il bollettino e contromisure',
-                en: 'Read bulletin and countermeasures',
+                it: 'Come riconoscere il messaggio',
+                en: 'How to spot the message',
             },
         },
         {
-            itPath: '/novita/allerta-black-friday-polizia-postale-false-pec-rimborsi-irap-agenzia-entrate',
-            isoDateRange: '2026-11',
+            itPath: '/novita/falsa-pec-bancoposta-bonifico-in-attesa-di-conferma-phishing-dicembre-2026',
+            isoDateRange: '2026-11-30/2026-12-09',
             tag: {
-                it: 'False PEC IRAP, Black Friday & Quishing',
-                en: 'Fake IRAP PECs, Black Friday & Quishing',
+                it: 'Phishing via PEC · BancoPosta',
+                en: 'Phishing by PEC · BancoPosta',
             },
             headline: {
-                it: 'False PEC fiscali, store clone e adesivi QR truffa',
-                en: 'Fake tax PEC emails, clone stores and scam QR stickers',
+                it: '«Bonifico in attesa di conferma»: ruba l’accesso a Poste',
+                en: '“Transfer awaiting confirmation”: it steals your Poste login',
             },
             summary: {
-                it: 'Ondate di PEC con finti rimborsi IRAP, negozi clone di fine novembre e adesivi QR manomessi su parcometri e finte multe PagoPA o SEND.',
-                en: 'Waves of PEC emails with fake IRAP refunds, late-November clone stores, and tampered QR stickers on parking meters or fake PagoPA or SEND fines.',
+                it: 'Una finta PEC di BancoPosta porta a una copia della pagina di accesso di Poste Italiane. Entra solo dall’app o digitando tu l’indirizzo.',
+                en: 'A fake BancoPosta PEC leads to a copy of the Poste Italiane login page. Log in only from the app or by typing the address yourself.',
             },
             cta: {
-                it: 'Regole anti-frode',
-                en: 'Anti-fraud rules',
+                it: 'Controlla i segnali',
+                en: 'Check the warning signs',
             },
         },
     ] satisfies readonly SecurityAlertEntry[],

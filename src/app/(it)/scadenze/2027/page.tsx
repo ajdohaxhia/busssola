@@ -32,6 +32,10 @@ const FAQS_2027 = [
         answer: 'I cittadini che non possiedono alcun apparecchio televisivo nella propria abitazione di residenza anagrafica devono inviare la dichiarazione sostitutiva di non detenzione telematicamente all’Agenzia delle Entrate entro il 31 gennaio 2027 per ottenere l’esenzione totale per l’intero anno. Se presentata dal 1° febbraio al 30 giugno, l’esonero varrà solo per il secondo semestre.',
     },
     {
+        question: 'Quando aprono le iscrizioni a scuola per il 2027/2028?',
+        answer: 'Al 17 dicembre 2026 il Ministero non ha ancora pubblicato le date. Per il 2026/2027 le domande sono state aperte dal 13 gennaio al 21 febbraio 2026. Controlla unica.istruzione.gov.it prima di fidarti di una data trovata online.',
+    },
+    {
         question: 'Quali sono le scadenze della Rottamazione-quater nel 2027?',
         answer: 'Per i piani ordinari la rata del 28 febbraio 2027 è la 15ª; per i piani riammessi è la 7ª. Il 28 febbraio 2027 è domenica: con la tolleranza di 5 giorni il pagamento arriva all’8 marzo 2027. Seguono le rate del 31 maggio, 31 luglio e 30 novembre 2027. La tolleranza è di 5 giorni, non «lavorativi».',
     },

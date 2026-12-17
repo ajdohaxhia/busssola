@@ -4,6 +4,11 @@
  * Kept free of article text because routes.ts is bundled for the browser.
  */
 export const NEWS_EN_SLUGS: Record<string, string> = {
+    'falsa-convocazione-polizia-postale-europol-72-ore-email-dicembre-2026': 'fake-summons-polizia-postale-europol-72-hours',
+    'congedo-malattie-gravi-contributi-volontari-inps-circolare-121-2026': 'serious-illness-leave-voluntary-contributions-inps',
+    'contributi-figurativi-maternita-fuori-rapporto-lavoro-domanda-online-inps-2026': 'maternity-while-not-employed-inps-credited-contributions',
+    'assegno-ordinario-invalidita-lavoro-dipendente-riduzione-trattenuta-te10-v-2026': 'assegno-ordinario-invalidita-and-work-cuts-te10-v',
+    'borse-studio-inps-its-academy-fuori-sede-2026-2027-4000-euro': 'inps-its-academy-scholarships-2026-2027',
     'invalidita-civile-certificato-domanda-31-dicembre-2026-nuova-procedura-2027': 'civil-disability-link-certificate-by-31-december-2026',
     'rettifica-secondo-acconto-2026-nessun-rinvio-gennaio-ravvedimento': 'correction-second-tax-advance-2026-no-january-deferral',
     'falsa-pec-bancoposta-bonifico-in-attesa-di-conferma-phishing-dicembre-2026': 'fake-bancoposta-pec-transfer-awaiting-confirmation',

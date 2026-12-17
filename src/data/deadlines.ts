@@ -19,13 +19,13 @@ export interface CivicDeadline {
 
 const D = '2026-12-02'
 
-const src = (title: string, organization: string, url: string): Source => ({
+const src = (title: string, organization: string, url: string, checkedAt = D): Source => ({
     title,
     organization,
     url,
     type: 'official',
     usedFor: 'Scadenza e adempimento ufficiale',
-    lastCheckedAt: D,
+    lastCheckedAt: checkedAt,
 })
 
 export const CIVIC_DEADLINES: CivicDeadline[] = [
@@ -276,21 +276,22 @@ export const CIVIC_DEADLINES: CivicDeadline[] = [
         lastReviewedAt: D,
     },
     {
-        id: 'iscrizioni-scuola-2027-2028',
-        date: '2027-02-10',
-        title: 'Iscrizioni scolastiche anno 2027/2028: domanda online su Piattaforma Unica',
+        id: 'borse-inps-its-academy-2027',
+        date: '2027-02-24',
+        title: 'Borse INPS per ITS Academy fuori sede: ultimo giorno per la domanda (ore 12)',
         category: 'scuola',
-        entity: 'Ministero dell’Istruzione e del Merito (MIM)',
-        summary: 'Chiusura delle iscrizioni online alle prime classi delle scuole primarie, secondarie di I e II grado e percorsi di istruzione e formazione professionale (IeFP).',
-        whoIsAffected: 'Famiglie con figli all’ultimo anno di asilo, scuola elementare o scuola media.',
-        whatToDo: 'Accedi con SPID o CIE su unica.istruzione.gov.it, compila il modulo e inoltra la domanda.',
-        whatHappensIfNot: 'Assegnazione d’ufficio in base alla disponibilità residua dei posti negli istituti scolastici.',
-        guideLink: '/moduli/modulo-08-scuola-famiglia',
-        newsLink: '/novita/iscrizioni-scuola-anno-scolastico-piattaforma-unica-mim-guida-2026-2027',
+        entity: 'INPS',
+        summary: '120 borse da 4.000 euro per chi frequenta un ITS Academy ad almeno 100 km da casa nel 2026/2027. Domande online dalle 12 del 27 gennaio alle 12 del 24 febbraio 2027.',
+        whoIsAffected: 'Figli maggiorenni e orfani di iscritti, in servizio o in pensione, alla Gestione unitaria delle prestazioni creditizie e sociali.',
+        whatToDo: 'Presenta prima la DSU per l’ISEE 2027, poi invia la domanda dal Portale prestazioni welfare dell’INPS con SPID, CIE o CNS.',
+        whatHappensIfNot: 'La domanda non viene accettata. Senza DSU 2027 si può partecipare, ma con il punteggio ISEE più basso.',
+        modelLink: '/modelli/isee-dsu-mini',
+        guideLink: '/moduli/modulo-22-universita-giovani',
+        newsLink: '/novita/borse-studio-inps-its-academy-fuori-sede-2026-2027-4000-euro',
         sources: [
-            src('Iscrizioni online', 'MIM', 'https://unica.istruzione.gov.it/portale/it/orientamento/iscrizioni'),
+            src('INPS — Bando borse di studio ITS Academy, anno 2026/2027', 'INPS', 'https://www.inps.it/content/dam/inps-site/it/scorporati/welfare-bandi/2026/12/Bando_178/Allegati/1183_bando-borse-di-studio-its-a-a-2026-2027.pdf', '2026-12-17'),
         ],
-        lastReviewedAt: D,
+        lastReviewedAt: '2026-12-17',
     },
     {
         id: 'rinnovo-isee-2027-assegno-unico',

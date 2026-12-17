@@ -46,7 +46,7 @@ export default function EnglishNewsPage() {
                 badge="News"
                 icon={Newspaper}
                 title="What has changed in 2026"
-                description="Only facts verified against official Italian sources: ministries, INPS, Agenzia delle Entrate, Polizia Postale, CERT-AgID, Garante Privacy and ARERA. Last editorial update: 13 December 2026."
+                description="Only facts verified against official Italian sources: ministries, INPS, Agenzia delle Entrate, Polizia Postale, CERT-AgID, Garante Privacy and ARERA. Last editorial update: 17 December 2026."
             />
             <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border bg-surface px-5 py-4">
                 <p className="text-sm text-secondary max-w-3xl">

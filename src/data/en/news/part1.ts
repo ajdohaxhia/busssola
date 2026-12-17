@@ -1,6 +1,120 @@
 import type { EnglishNewsTranslation } from './types'
 
 export const EN_NEWS_PART1: Record<string, EnglishNewsTranslation> = {
+    'falsa-convocazione-polizia-postale-europol-72-ore-email-dicembre-2026': {
+        title: 'Fake summons from Polizia Postale and Europol: the email with serious accusations and a 72-hour limit is a scam',
+        summary: 'Since 16 December 2026 CERT-AGID has been receiving many reports of emails with the subject “LETTERA UFFICIALE – RISPOSTA RICHIESTA” (official letter, reply required) and a PDF that imitates a court summons. It accuses the recipient of crimes linked to child sexual abuse material, asks for an explanation within 72 hours and threatens arrest. It is fake: do not reply, do not pay, keep the message and report it.',
+        body: [
+            'On 16 December 2026 CERT-AGID, the Italian government’s cyber incident team, warned about emails that use the names of the Polizia Postale (postal and cybercrime police) and Europol. The subject is “LETTERA UFFICIALE – RISPOSTA RICHIESTA” and the attached PDF imitates a court summons, with names of police officers and magistrates and references to laws.',
+            'The document describes supposed investigations into crimes linked to child sexual abuse material, asks you to justify yourself within 72 hours and threatens an arrest warrant and public disclosure of the accusations. Fear and shame are meant to make you reply quickly, without talking to anyone.',
+            'The reply address, poltel.pa@ccprotezione-minori[.]com, does not belong to a public body: the domain was registered on 6 December 2026. CERT-AGID had already documented the same scheme in February 2022: after the first contact came demands for money to avoid supposed legal consequences.',
+            'CERT-AGID recalls Europol’s notice of July 2024: the agency does not contact members of the public directly, does not issue fines, does not accept payments and does not discuss ongoing investigations.',
+        ],
+        whatChanged: [
+            'Many reports to CERT-AGID since the early hours of 16 December 2026',
+            'Email subject: “LETTERA UFFICIALE – RISPOSTA RICHIESTA”, with a PDF attached',
+            'Threats of arrest and public disclosure if you do not reply within 72 hours',
+            'Reply address on a non-institutional domain registered on 6 December 2026',
+        ],
+        whoIsAffected: 'Anyone who receives an email about investigations, summonses or arrest warrants in the name of Polizia Postale, Europol or the courts.',
+        whatToDo: [
+            'Do not reply, do not pay and do not send documents or explanations',
+            'Keep the email with its attachment and any other message: you need them to report it',
+            'Report it to the Polizia Postale at commissariatodips.it, typing the address into your browser',
+            'If you have already replied, stop all contact; if you have paid, call your bank at once and file a police report',
+            'If in doubt, go to a police station or call it on a number you found yourself, never the one in the message',
+        ],
+    },
+    'congedo-malattie-gravi-contributi-volontari-inps-circolare-121-2026': {
+        title: '24-month leave for serious illness: how to pay voluntary contributions and protect your pension',
+        summary: 'Leave of up to 24 months for cancer, disabling or chronic illness (Law 106/2025) keeps your job but does not count towards your pension. INPS Circular No. 121 of 11 December 2026 explains how to cover that period with voluntary contributions: apply online only and during the leave, with 3 years of contributions in the last 5 or 5 years in total, and pay by fixed quarterly deadlines.',
+        body: [
+            'Law 106/2025 lets public and private employees with cancer, or with a disabling or chronic illness, including rare ones, and a disability of 74% or more, ask for up to 24 months of leave, in one block or split. The job is kept, but there is no pay, you cannot do other work and the period does not count towards seniority or pension. It is used after other justified absences have run out.',
+            'There are two alternative ways to avoid a gap in contributions: riscatto (buying back the period), covered by INPS Circular No. 108 of 22 October 2026, or voluntary contributions, explained in Circular No. 121 of 11 December 2026. Only periods from 9 August 2025 can be covered, for up to 24 months over your working life and only if no other contributions cover them.',
+            'For voluntary contributions you need 3 years of actual contributions in the 5 years before the application, or 5 years in total. Apply online during the leave, with documents that prove it, and apply again for each new period. If accepted, cover normally starts from the first Saturday after the application; uncovered periods in the previous 6 months can also be included. The public sector, Poste and railway funds follow their own rules.',
+            'The amount is the pension contribution rate, employer and worker shares together, applied to your average pay in the previous year. Late payments are not valid and are refunded, unless they can be assigned to the previous quarter, so note the dates straight away.',
+        ],
+        whatChanged: [
+            'INPS Circular No. 121 of 11 December 2026: instructions on voluntary contributions during leave for serious illness',
+            'Online application only, during the leave; a new application for each new period',
+            'Only periods from 9 August 2025 are covered, up to 24 months over a working life',
+            'Deadlines: 30 June (January–March), 30 September (April–June), 31 December (July–September), 31 March of the next year (October–December)',
+        ],
+        whoIsAffected: 'Public and private employees with cancer, a disabling or chronic illness and a disability of at least 74%, on unpaid leave under Law 106/2025.',
+        whatToDo: [
+            'Check your contribution record (estratto conto contributivo) for 3 years of contributions in the last 5, or 5 years in total',
+            'Compare the cost of voluntary contributions with riscatto: you cannot use both for the same period. A patronato (free welfare advice centre) can help',
+            'Apply on inps.it with SPID, CIE or CNS while you are on leave and attach the documents that prove it',
+            'Once authorised, pay by the end of the quarter after the one you are covering and keep the receipts',
+        ],
+    },
+    'contributi-figurativi-maternita-fuori-rapporto-lavoro-domanda-online-inps-2026': {
+        title: 'Maternity while not employed: one online INPS application for credited pension contributions',
+        summary: 'Months of compulsory maternity leave that fell outside an employment contract can count towards your pension if you have at least 5 years of contributions as an employee. With Circular No. 120 of 9 December 2026 INPS brings the application into one online service, with a single request for several children. Applications sent any other way are not processed.',
+        body: [
+            'If you had a child while you were not working, you can ask INPS to credit the period corresponding to maternity leave towards your pension anyway (art. 25, paragraph 2, D.Lgs. 151/2001). These are contributi figurativi (credited contributions): you pay nothing. In the cases set by law, fathers are entitled too.',
+            'You need at least 5 years of contributions as an employee when you apply. Contributions as a craftsperson, shopkeeper or farmer do not count towards this requirement. The INPS page also says the right concerns people who were registered and in service on 27 April 2001 (art. 2, paragraph 504, Law 244/2007): if your first job came later, ask a patronato (free welfare advice centre) to confirm before you apply.',
+            'INPS Circular No. 120 of 9 December 2026 presents the new service: a single access point for private and public employees. You can see your contribution record, report errors, choose the type of leave and list several children in the same application. A surviving family member can also apply. The receipt stays under “Consultazione domande”.',
+            'The only channel is electronic: the INPS website, the Contact Center or a patronato. Applications submitted any other way are not accepted.',
+        ],
+        whatChanged: [
+            'INPS Circular No. 120 of 9 December 2026: a single online form to ask for the credit',
+            'One application can cover several periods of leave and several children',
+            'Requests not sent electronically are not processed',
+        ],
+        whoIsAffected: 'Mothers, and fathers in the cases set by law, with at least 5 years of contributions as employees who had children while not working; also surviving family members.',
+        whatToDo: [
+            'Download your contribution record and check the 5 years as an employee',
+            'Log in to inps.it with SPID, CIE or CNS and search for “Accredito dei contributi figurativi per maternità al di fuori di un rapporto di lavoro”; public employees have a separate entry',
+            'Or call the INPS Contact Center (803164 from a landline, 06164164 from a mobile) or go to a patronato',
+            'Download the receipt and check that the periods appear in your contribution record',
+        ],
+    },
+    'assegno-ordinario-invalidita-lavoro-dipendente-riduzione-trattenuta-te10-v-2026': {
+        title: 'Assegno ordinario di invalidità and work: how much your pay reduces it and when to tell your employer',
+        summary: 'INPS Message No. 4111 of 9 December 2026 explains what happens if you receive the assegno ordinario di invalidità (contribution-based disability allowance, Law 222/1984) and work as an employee. Above 4 times the minimum pension the allowance is cut by 25%, above 5 times by 50%. Then, with less than 40 years of contributions, the employer may have to withhold half of the part above the minimum. You must tell your employer in writing and hand over the TE10-V form.',
+        body: [
+            'The assegno ordinario di invalidità is not the same as invalidità civile (civil disability): it depends on the contributions you have paid. You can receive it while working, but your pay may reduce it. INPS Message No. 4111 of 9 December 2026 explains that there are two rules, applied one after the other.',
+            'First rule (Table G, Law 335/1995): no cut if income from work is not more than 4 times the yearly minimum pension; a 25% cut above 4 and up to 5 times; a 50% cut above 5 times. A safeguard clause stops people just over a threshold from ending up with less than those at the limit of the previous band.',
+            'Second rule (art. 10, D.Lgs. 503/1992): if the allowance is still above the minimum pension after the first cut and was calculated on less than 40 years of contributions, 50% of the excess cannot be combined with your pay. The employer, including a public body, withholds it from your payslip and pays it to INPS.',
+            'The two cuts do not always apply together: your employer may have to withhold money even if your income is below 4 times the minimum. That is why employees must declare in writing to their employer that they receive the allowance and hand over the TE10-V form, which shows the amount to withhold. People on fixed-term contracts must also declare the fixed-term work already done that year.',
+        ],
+        whatChanged: [
+            'INPS Message No. 4111 of 9 December 2026: the order of the two rules on combining the allowance with pay is made clear',
+            'First cut: 0% up to 4 times the minimum, 25% up to 5 times, 50% above',
+            'Second step: the employer withholds 50% of the part above the minimum, if contributions are less than 40 years',
+        ],
+        whoIsAffected: 'People who receive the INPS assegno ordinario di invalidità and work, or start working, as private or public employees; employers who must withhold the amount.',
+        whatToDo: [
+            'Check in your INPS decision letter that your benefit is the assegno ordinario di invalidità (Law 222/1984) and not invalidità civile',
+            'Tell your employer in writing that you receive it and hand over the TE10-V form; keep a dated copy',
+            'Compare your income from work with the thresholds of 4 and 5 times the minimum pension and report changes to INPS',
+            'If the amounts do not add up, ask for a recalculation through a patronato (free welfare advice centre)',
+        ],
+    },
+    'borse-studio-inps-its-academy-fuori-sede-2026-2027-4000-euro': {
+        title: 'ITS Academy away from home: 120 INPS scholarships of 4,000 euros, apply from 27 January to 24 February 2027',
+        summary: 'INPS offers 120 scholarships of 4,000 euros to children and orphans of members of its Gestione unitaria delle prestazioni creditizie e sociali (credit and welfare fund) who attend an ITS Academy away from home in 2026/2027. The school must be at least 100 km from home. Apply online only, from 12:00 on 27 January to 12:00 on 24 February 2027, after submitting the DSU for the ISEE 2027.',
+        body: [
+            'The call is for students at an ITS Academy (higher technical institute) in 2026/2027 who are adult children or orphans of a member, working or retired, of the INPS Gestione unitaria delle prestazioni creditizie e sociali, the fund linked mainly to public employment. Membership must have lasted at least one year, even with gaps, and stay active at least until 24 February 2027.',
+            'To count as living away from home, the ITS must be in a different Comune and province from your registered residence, at least 100 km away. You need a rental or hospitality contract for 2026/2027 in the ITS’s Comune or a neighbouring one. Your diploma must be from 2023/24, 2024/25 or 2025/26; a four-year IeFP vocational diploma with an IFTS course of at least 800 hours also counts. You cannot receive similar aid worth more than half the scholarship.',
+            'The student applies on the INPS Portale prestazioni welfare. The ranking adds the diploma mark out of 100 and ISEE points: 1 up to 16,000 euros, 0.9 up to 32,000, 0.8 above that. Without a 2027 DSU submitted before the application, you get the lowest ISEE score. Orphans and people with disabilities have priority.',
+            'The ranking is due by 26 March 2027; successful applicants complete the paperwork by 21 April. Half the money is paid by 28 May 2027 and the rest by 30 December 2027, after checks on the declarations to be sent by 17 November 2027.',
+        ],
+        whatChanged: [
+            '120 scholarships of 4,000 euros for ITS Academy students living away from home, 2026/2027',
+            'Applications from 12:00 on 27 January to 12:00 on 24 February 2027, online only',
+            'Ranking by 26 March 2027; review requests by 3 March',
+            'Paid in two parts: 50% by 28 May and 50% by 30 December 2027',
+        ],
+        whoIsAffected: 'Adult ITS students who are children or orphans of employees and pensioners in the INPS Gestione unitaria delle prestazioni creditizie e sociali and study at least 100 km from home.',
+        whatToDo: [
+            'Check with INPS or the personnel office that your parent has been a member of the Gestione unitaria for at least one year',
+            'In January submit the DSU for the ISEE 2027, before you apply',
+            'Prepare your accommodation contract, ITS enrolment and diploma details',
+            'Apply on the Portale prestazioni welfare with SPID, CIE or CNS by 12:00 on 24 February 2027, without waiting for the last day',
+        ],
+    },
     'invalidita-civile-certificato-domanda-31-dicembre-2026-nuova-procedura-2027': {
         title: 'Civil disability: link your certificate to the application by 31 December 2026, or start again in 2027 with a new one',
         summary: 'INPS Message No. 4115 of 9 December 2026 sets out the move to the disability reform. In provinces outside the pilot scheme, medical certificates drawn up under the old rules must be linked to the administrative application by 31 December 2026, even if their 90 days expire later. Otherwise they can no longer be used. From 1 January 2027 the new procedure starts throughout Italy with only the introductory medical certificate sent online.',
@@ -249,11 +363,13 @@ export const EN_NEWS_PART1: Record<string, EnglishNewsTranslation> = {
             'On Tuesday 1 December INPS pays pensions with the thirteenth month, the second-half fourteenth month and the additional amount of €154.94 (Message No. 3923/2026). From the same day, for new hires with contribution incentives, publishing the vacancy on SIISL becomes compulsory (Message No. 3661/2026). Monday 7 December is the last useful day, thanks to the 5-day grace period, for the November instalment of Rottamazione-quater and readmitted plans.',
             'On Tuesday 15 December the window closes for Rottamazione-quinquies applications on debts entrusted by participating local authorities (IMU, TARI, fines, car tax 2000–2023), and the first payments and arrears of Assegno di Inclusione arrive. On Wednesday 16 December the 2026 IMU balance and ordinary mid-month F24 payments are due; on Wednesday 23 December the early ADI top-up is scheduled for renewals.',
             'The annual VAT advance is due by law on 27 December: in 2026 that is a Sunday, so payment moves to the next working day, Monday 28 December. Finally, on Thursday 31 December all ISEE certificates issued in 2026 expire: to avoid the minimum Assegno Unico amount from March, submit the new DSU in January.',
+            'Update of 17 December 2026: on Friday 18 December there is a national school strike for the whole day, called by the union La voce dei giusti. Schools do not close automatically: check your school’s notice. By 31 December, in provinces outside the pilot scheme, a medical certificate issued under the old rules must also be linked to the civil disability application.',
         ],
         whatChanged: [
             '1 December 2026: pensions with the thirteenth month and additional sums (INPS Message 3923/2026) and compulsory SIISL vacancy for hiring incentives (Message 3661/2026)',
             '7 December 2026: last day of the grace period for the 30 November instalments of Rottamazione-quater and readmitted plans',
             '15-16 December 2026: local authority Rottamazione-quinquies applications, first ADI payments and IMU balance',
+            '18 December 2026: national school strike for the whole day',
             '23 and 28 December 2026: early ADI top-up and VAT advance (moved from the 27th, a Sunday)',
         ],
         whoIsAffected: 'Pensioners, households on Assegno di Inclusione, owners of property subject to IMU, taxpayers with tax bills or settlement plans, Partita IVA holders and employers hiring with incentives.',

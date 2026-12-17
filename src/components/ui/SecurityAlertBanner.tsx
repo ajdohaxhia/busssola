@@ -1,4 +1,4 @@
-import { AlertTriangle, ArrowRight, KeyRound, QrCode, ShieldCheck, Terminal } from 'lucide-react'
+import { AlertTriangle, ArrowRight, KeyRound, Mail, ShieldCheck, Terminal } from 'lucide-react'
 import type { Locale } from '@/i18n/locales'
 import { SECURITY_ALERTS_BOX } from '@/data/editorial/datedHighlights'
 import { LocalizedLink } from '@/components/ui/LocalizedLink'
@@ -8,7 +8,7 @@ interface SecurityAlertBannerProps {
     locale?: Locale
 }
 
-const ALERT_ICONS = [KeyRound, Terminal, QrCode] as const
+const ALERT_ICONS = [Mail, Terminal, KeyRound] as const
 
 export function SecurityAlertBanner({ variant = 'home', locale = 'it' }: SecurityAlertBannerProps) {
     const box = SECURITY_ALERTS_BOX

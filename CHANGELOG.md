@@ -1,5 +1,18 @@
 # Changelog
 
+## [Aggiornamento del 17 dicembre] - 2026-12-17
+### Added
+- Cinque notizie in italiano e in inglese, con fonti ufficiali: falsa convocazione di Polizia Postale ed Europol; contributi volontari per il congedo da malattie gravi (Circolare INPS 121); contributi figurativi per maternità fuori dal lavoro (Circolare INPS 120); assegno ordinario di invalidità e stipendio (Messaggio INPS 4111); borse INPS per ITS Academy.
+- Scadenza del 24 febbraio 2027 per le borse ITS Academy e domanda frequente sulle iscrizioni a scuola 2027/2028.
+
+### Changed
+- MintsLoader via PEC: aggiunta l'ondata del 14 dicembre nella notizia esistente.
+- Home: avvisi di sicurezza e riquadro di dicembre aggiornati al 17 dicembre, con lo sciopero della scuola del 18.
+
+### Fixed
+- Iscrizioni a scuola 2027/2028: tolta la data del 10 febbraio 2027, senza fonte ufficiale. Il Ministero non ha ancora pubblicato le date.
+- Manovra 2027: le misure sono proposte, non legge. Corretti Bonus mamme, esoneri per le assunzioni, scaglione IRPEF (solo 2027) e soglia dei forfettari (non per l'IVA) con il dossier della Camera.
+
 ## [Versione inglese completa] - 2026-12-13
 ### Added
 - `/en/news/`: tradotte anche le 73 notizie superate, 125 su 125. Dove scadenze o prezzi sono passati compare una nota.

@@ -593,6 +593,22 @@ export const OFFICIAL_SOURCES: Record<string, OfficialSource> = {
     category: "sicurezza",
     type: "servizio ufficiale"
   },
+  certAgidFalsaConvocazioneEuropol2026: {
+    id: 'certAgidFalsaConvocazioneEuropol2026',
+    name: "CERT-AGID - False convocazioni giudiziarie a nome di Polizia Postale ed Europol (16 dicembre 2026)",
+    ente: "AgID",
+    url: "https://cert-agid.gov.it/news/false-convocazioni-giudiziarie-a-nome-della-polizia-postale-e-di-europol/",
+    category: "sicurezza",
+    type: "servizio ufficiale"
+  },
+  certAgidMintsloaderPecDicembre2026: {
+    id: 'certAgidMintsloaderPecDicembre2026',
+    name: "CERT-AGID - Falsi solleciti via PEC con allegati HTML per MintsLoader (15 dicembre 2026)",
+    ente: "AgID",
+    url: "https://cert-agid.gov.it/news/falsi-solleciti-di-pagamento-via-pec-allegati-html-per-distribuire-il-malware-mintsloader-su-windows/",
+    category: "sicurezza",
+    type: "servizio ufficiale"
+  },
   certAgidMintsloaderPec2026: {
     id: 'certAgidMintsloaderPec2026',
     name: "CERT-AGID - Allerta malware MintsLoader tramite PEC compromesse",
@@ -877,6 +893,46 @@ export const OFFICIAL_SOURCES: Record<string, OfficialSource> = {
     ente: "INPS",
     url: "https://www.inps.it/it/it/lavoro/tfs-tfr.html",
     category: "lavoro",
+    type: "ente istituzionale"
+  },
+  inpsCirc120MaternitaFigurativi2026: {
+    id: 'inpsCirc120MaternitaFigurativi2026',
+    name: "INPS — Circolare n. 120 del 9 dicembre 2026: contributi figurativi per maternità fuori dal rapporto di lavoro",
+    ente: "INPS",
+    url: "https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2026/12/Circolare_16434/Allegati/18094_Circolare-numero-120-del-09-12-2026.pdf",
+    category: "lavoro",
+    type: "ente istituzionale"
+  },
+  inpsSchedaMaternitaFuoriLavoro: {
+    id: 'inpsSchedaMaternitaFuoriLavoro',
+    name: "INPS — Scheda: accredito figurativo per maternità al di fuori di un rapporto di lavoro",
+    ente: "INPS",
+    url: "https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.50011.accredito-dei-contributi-figurativi-per-maternit--al-di-fuori-di-un-rapporto-di-lavoro.html",
+    category: "lavoro",
+    type: "ente istituzionale"
+  },
+  inpsCirc121CongedoMalattie2026: {
+    id: 'inpsCirc121CongedoMalattie2026',
+    name: "INPS — Circolare n. 121 dell’11 dicembre 2026: contributi volontari e congedo per malattie gravi",
+    ente: "INPS",
+    url: "https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2026/12/Circolare_16438/Allegati/18100_Circolare-numero-121-del-11-12-2026.pdf",
+    category: "lavoro",
+    type: "ente istituzionale"
+  },
+  inpsMsg4111AssegnoInvalidita2026: {
+    id: 'inpsMsg4111AssegnoInvalidita2026',
+    name: "INPS — Messaggio n. 4111 del 9 dicembre 2026: assegno ordinario di invalidità e redditi da lavoro",
+    ente: "INPS",
+    url: "https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2026/12/Circolare_16435/Allegati/18095_Messaggio-numero-4111-del-09-12-2026.pdf",
+    category: "disabilita",
+    type: "ente istituzionale"
+  },
+  inpsBandoItsAcademy2027: {
+    id: 'inpsBandoItsAcademy2027',
+    name: "INPS — Bando borse di studio ITS Academy 2026/2027",
+    ente: "INPS",
+    url: "https://www.inps.it/content/dam/inps-site/it/scorporati/welfare-bandi/2026/12/Bando_178/Allegati/1183_bando-borse-di-studio-its-a-a-2026-2027.pdf",
+    category: "scuola",
     type: "ente istituzionale"
   },
   inpsMsg4115: {
@@ -1793,6 +1849,14 @@ export const OFFICIAL_SOURCES: Record<string, OfficialSource> = {
     category: "soldi",
     type: "servizio ufficiale"
   },
+  cameraDossierManovra2027: {
+    id: 'cameraDossierManovra2027',
+    name: "Camera dei deputati — Dossier n. 543 sulla legge di bilancio 2027 (A.C. 3174-bis)",
+    ente: "Camera dei deputati",
+    url: "https://documenti.camera.it/leg19/dossier/Pdf/VQ3174_1.pdf",
+    category: "soldi",
+    type: "ente istituzionale"
+  },
   mefManovra2027Ddl: {
     id: 'mefManovra2027Ddl',
     name: "Ministero dell'Economia e delle Finanze — Comunicati e documenti Disegno di Legge di Bilancio 2027",
@@ -1873,9 +1937,17 @@ export const OFFICIAL_SOURCES: Record<string, OfficialSource> = {
     category: "famiglia",
     type: "servizio ufficiale"
   },
+  mimSciopero18Dicembre2026: {
+    id: 'mimSciopero18Dicembre2026',
+    name: "MIM — Sciopero nazionale della scuola del 18 dicembre 2026",
+    ente: "MIM",
+    url: "https://www.mim.gov.it/web/guest/-/comparto-istruzione-e-ricerca-settore-scuola-sciopero-nazionale-proclamato-per-l-intera-giornata-del-18-dicembre-2026",
+    category: "scuola",
+    type: "servizio ufficiale"
+  },
   mimIscrizioniScuolaOnline2026: {
     id: 'mimIscrizioniScuolaOnline2026',
-    name: "Ministero dell'Istruzione e del Merito — Piattaforma Unica e Circolare iscrizioni scolastiche",
+    name: "Ministero dell'Istruzione e del Merito — Piattaforma Unica: iscrizioni scolastiche",
     ente: "MIM",
     url: "https://unica.istruzione.gov.it/portale/it/orientamento/iscrizioni",
     category: "scuola",

@@ -3,13 +3,13 @@ import type { Source } from '@/types'
 
 const D = '2026-12-02'
 
-const src = (title: string, organization: string, url: string): Source => ({
+const src = (title: string, organization: string, url: string, checkedAt = D): Source => ({
     title,
     organization,
     url,
     type: 'official',
     usedFor: 'Official deadline and compliance requirement',
-    lastCheckedAt: D,
+    lastCheckedAt: checkedAt,
 })
 
 export const EN_DEADLINES: CivicDeadline[] = [
@@ -260,21 +260,22 @@ export const EN_DEADLINES: CivicDeadline[] = [
         lastReviewedAt: D,
     },
     {
-        id: 'iscrizioni-scuola-2027-2028',
-        date: '2027-02-10',
-        title: 'School enrolment 2027/2028: online application on the Piattaforma Unica',
+        id: 'borse-inps-its-academy-2027',
+        date: '2027-02-24',
+        title: 'INPS scholarships for ITS Academy students living away from home: last day to apply (12:00 noon)',
         category: 'scuola',
-        entity: 'Ministry of Education and Merit (MIM)',
-        summary: 'Closing of online enrolment in the first classes of primary and lower/upper secondary schools and vocational education and training courses (IeFP).',
-        whoIsAffected: 'Families with children in the final year of nursery, primary or lower secondary school.',
-        whatToDo: 'Log in with SPID or CIE at unica.istruzione.gov.it, complete the form and submit the application.',
-        whatHappensIfNot: 'Office assignment based on the remaining places available in schools.',
-        guideLink: '/moduli/modulo-08-scuola-famiglia',
-        newsLink: '/novita/iscrizioni-scuola-anno-scolastico-piattaforma-unica-mim-guida-2026-2027',
+        entity: 'INPS',
+        summary: '120 scholarships of 4,000 euros for students attending an ITS Academy (higher technical institute) at least 100 km from home in 2026/2027. Online applications from 12:00 on 27 January to 12:00 on 24 February 2027.',
+        whoIsAffected: 'Adult children and orphans of members, working or retired, of the Gestione unitaria delle prestazioni creditizie e sociali (INPS credit and welfare fund).',
+        whatToDo: 'First submit the DSU for the ISEE 2027, then apply on the INPS Portale prestazioni welfare with SPID, CIE or CNS.',
+        whatHappensIfNot: 'The application is not accepted. Without a 2027 DSU you can still take part, but with the lowest ISEE score.',
+        modelLink: '/modelli/isee-dsu-mini',
+        guideLink: '/moduli/modulo-22-universita-giovani',
+        newsLink: '/novita/borse-studio-inps-its-academy-fuori-sede-2026-2027-4000-euro',
         sources: [
-            src('Online enrolment', 'MIM', 'https://unica.istruzione.gov.it/portale/it/orientamento/iscrizioni'),
+            src('INPS — Call for ITS Academy scholarships, 2026/2027 (in Italian)', 'INPS', 'https://www.inps.it/content/dam/inps-site/it/scorporati/welfare-bandi/2026/12/Bando_178/Allegati/1183_bando-borse-di-studio-its-a-a-2026-2027.pdf', '2026-12-17'),
         ],
-        lastReviewedAt: D,
+        lastReviewedAt: '2026-12-17',
     },
     {
         id: 'rinnovo-isee-2027-assegno-unico',
@@ -523,6 +524,10 @@ export const EN_DEADLINES_ANNUAL = {
         {
             question: 'How do I apply for the Canone RAI 2027 exemption?',
             answer: 'Citizens who do not possess any television set in their residence of registered abode must send the substitute declaration of non-possession electronically to the Agenzia delle Entrate by 31 January 2027 to obtain full exemption for the entire year. If submitted from 1 February to 30 June, the exemption applies only to the second half of the year.',
+        },
+        {
+            question: 'When does school enrolment for 2027/2028 open?',
+            answer: 'As of 17 December 2026 the Ministry has not yet published the dates. For 2026/2027 applications ran from 13 January to 21 February 2026. Check unica.istruzione.gov.it before relying on any date you find online.',
         },
         {
             question: 'What are the Rottamazione-quater deadlines in 2027?',

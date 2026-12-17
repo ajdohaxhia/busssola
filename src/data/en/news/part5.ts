@@ -351,14 +351,17 @@ export const EN_NEWS_PART5: Record<string, EnglishNewsTranslation> = {
         ],
     },
     'mintsloader-pec-falsi-solleciti-2026': {
-        title: 'MintsLoader by PEC: CERT-AgID alert on fake payment reminders from compromised mailboxes',
-        summary: 'CERT-AgID reports the massive spread of MintsLoader malware sent from hacked certified email (PEC) mailboxes, with ZIP attachments posing as invoices or overdue reminders.',
+        title: 'MintsLoader by PEC: new wave of fake payment reminders on 14 December 2026',
+        summary: 'After the September campaign, since the evening of 14 December 2026 MintsLoader malware has been spreading by PEC (certified email) again: hundreds of hacked mailboxes send fake payment reminders with a ZIP file. Inside is an HTML page that pretends to download an invoice and targets Windows computers. PEC guarantees sending and delivery, not that an attachment is safe.',
         body: [
+            'Update of 17 December 2026: at 23:21 on 14 December CERT-AGID detected a new campaign sent from hundreds of compromised PEC mailboxes, with more than 250 IP addresses and 21 different subjects, for example “Avviso: fattura ancora in attesa di pagamento” (notice: invoice still awaiting payment).',
+            'The ZIP attachment contains an HTML page that imitates an electronic invoice download. The “Scarica Fattura” (download invoice) button appears only on Windows and downloads a JavaScript file: if you open it, it secretly runs PowerShell commands that install the malware.',
             'On 24 September 2026 CERT-AgID warned about the spread of MintsLoader malware through PEC mailboxes that are legally registered but were previously compromised by criminals.',
             'Because the messages come from genuine PEC addresses, they get past conventional anti-spam defences and lead companies and professionals to open compressed attachments (.zip), believing they are ordinary invoices or payment reminders.',
             'Once the attachment is run, the malicious MintsLoader program opens an encrypted connection with command and control (C2) servers and loads further components (such as ransomware and tools for stealing company data).',
         ],
         whatChanged: [
+            '14 December 2026: new wave from hundreds of hacked PEC mailboxes, with 21 different subjects',
             'Real PEC mailboxes used to bypass email reputation checks',
             'Campaign aimed at professional firms, small businesses and local authorities',
             'Spread of the MintsLoader downloader, designed to steal credentials',
@@ -368,6 +371,7 @@ export const EN_NEWS_PART5: Record<string, EnglishNewsTranslation> = {
             'Do not open compressed files (.zip, .7z) received by PEC if they claim to contain invoices: official electronic invoices travel only in XML/p7m format through the SDI system',
             'Turn on two-factor authentication on all company PEC mailboxes and change passwords regularly',
             'If in doubt, contact the sender on a verified phone number before opening attachments',
+            'If you opened the downloaded file, disconnect the computer from the network, tell whoever manages your security, keep the original PEC and report it to CERT-AGID',
         ],
     },
     'phishing-bollo-auto-aci-2026': {
