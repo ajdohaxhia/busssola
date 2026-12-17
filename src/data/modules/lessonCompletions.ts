@@ -3578,7 +3578,7 @@ export const LESSON_COMPLETIONS: Record<string, Completion> = {
             },
             {
                 "q": "«Invalidità civile: domanda base»: dove si fa?",
-                "a": "Medico di base, poi Patronato o Sito INPS."
+                "a": "Dal medico di base. Se serve anche la domanda, sul sito INPS o da un patronato."
             },
             {
                 "q": "«Invalidità civile: domanda base»: quanto tempo serve?",
@@ -3586,7 +3586,7 @@ export const LESSON_COMPLETIONS: Record<string, Completion> = {
             },
             {
                 "q": "«Invalidità civile: domanda base»: qual è l’errore più comune da evitare?",
-                "a": "Presentare la domanda prima di avere il certificato del medico."
+                "a": "Lasciar passare il 31 dicembre 2026 con un vecchio certificato e senza domanda: il certificato non si può più usare."
             }
         ]
     },
@@ -4285,22 +4285,26 @@ export const LESSON_COMPLETIONS: Record<string, Completion> = {
     },
     "canone-tv-esonero": {
         "checklist": [
-            "Verifica se rientri nei casi: non detenzione di TV, over 75 con reddito basso (sotto 8.000€), diplomatici e militari stranieri",
-            "Scarica il modulo di dichiarazione sostitutiva dal sito dell'Agenzia delle Entrate",
-            "Invia il modulo online tramite l'area riservata, via PEC o tramite raccomandata senza busta"
+            "Verifica se rientri nei casi: nessuna TV in casa; almeno 75 anni e reddito fino a 8.000 € l'anno, coniuge compreso, senza conviventi con redditi propri (colf e badanti non contano); diplomatici e militari stranieri",
+            "Scarica il modulo giusto dal sito dell'Agenzia delle Entrate: quello per chi non ha la TV è diverso da quello per gli over 75",
+            "Invia la dichiarazione: con raccomandata senza busta o con PEC e firma digitale. Chi non ha la TV può farlo anche online dall'area riservata; gli over 75 possono consegnarla in un ufficio dell'Agenzia"
         ],
         "faqs": [
             {
-                "q": "«Canone TV: casi di esonero»: in quali casi serve?",
-                "a": "La domanda di esonero va presentata ogni anno (entro il 31 gennaio per l'intero anno, o entro il 30 giugno per il secondo semestre)."
+                "q": "Devo ripetere la dichiarazione ogni anno?",
+                "a": "Sì, se non hai la TV. No, se hai almeno 75 anni e un reddito basso: vale anche per gli anni successivi, finché restano i requisiti."
             },
             {
                 "q": "«Canone TV: casi di esonero»: qual è l’errore più comune da evitare?",
-                "a": "Dimenticare che l'esonero vale solo per un anno e va rinnovato."
+                "a": "Non rinnovare ogni anno la dichiarazione di chi non ha la TV: se non la ripeti, il canone torna in bolletta."
+            },
+            {
+                "q": "Compio 75 anni quest'anno: da quando sono esonerato?",
+                "a": "Per l'intero anno se li compi entro il 31 gennaio. Per il secondo semestre se li compi dal 1° febbraio al 31 luglio."
             },
             {
                 "q": "«Canone TV: casi di esonero»: qual è il primo passo?",
-                "a": "Verifica se rientri nei casi: non detenzione di TV, over 75 con reddito basso (sotto 8.000€), diplomatici e militari stranieri."
+                "a": "Verifica se rientri nei casi: nessuna TV in casa; almeno 75 anni e reddito fino a 8.000 € l'anno, coniuge compreso, senza conviventi con redditi propri (colf e badanti non contano); diplomatici e militari stranieri."
             }
         ]
     },

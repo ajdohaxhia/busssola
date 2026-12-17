@@ -25,7 +25,7 @@ export const modulo_31_disabilita_legge_104: Module = {
             steps: [
                 'Il medico abilitato compila e invia all’INPS il certificato medico introduttivo.',
                 'Se vivi in una provincia fuori dalla sperimentazione e il certificato è stato redatto con le vecchie regole, presenta la domanda amministrativa entro il 31 dicembre 2026, anche tramite patronato o associazioni abilitate. Dopo quella data il certificato non è più utilizzabile.',
-                'Dal 1° gennaio 2027 il nuovo certificato medico introduttivo trasmesso online avvia da solo il procedimento di valutazione di base: non serve più la domanda separata.',
+                'Dal 1° gennaio 2027 il nuovo certificato medico introduttivo trasmesso online avvia da solo il procedimento di valutazione di base: non serve più la domanda separata. Eccezione dai 70 anni in su: se il medico attesta una malattia cronica e una perdita progressiva di autonomia legata all’età, serve ancora la domanda entro 90 giorni.',
                 'Conserva protocollo e date di visita o di accertamento sugli atti, secondo quanto comunica l’Istituto.',
                 'All’esito leggi il verbale: da esso dipendono prestazioni e tutele. I ricorsi hanno termini indicati nel provvedimento e sulla scheda.',
                 'Se c’è pericolo di vita in corso chiama 112: questa domanda non sostituisce l’emergenza sanitaria.',
@@ -37,7 +37,7 @@ export const modulo_31_disabilita_legge_104: Module = {
                 { q: 'Invalidità e legge 104 sono la stessa cosa?', a: 'No. L’invalidità civile riguarda le prestazioni economiche e indennità collegate al verbale. La 104 (handicap) è un accertamento distinto, spesso chiesto insieme. Segui le voci del servizio INPS.' },
                 { q: 'Quanto tempo ci vuole?', a: 'I tempi dipendono dalla commissione e dal territorio. Controlla lo stato della domanda sui servizi INPS; Busssola non fissa giorni non scritti sulla scheda.' },
                 { q: 'Ho un certificato vecchio: entro quando devo presentare la domanda?', a: 'Nelle province fuori dalla sperimentazione, i certificati redatti con le modalità vigenti fino al 31 dicembre 2026 vanno abbinati alla domanda amministrativa entro il 31 dicembre 2026, anche se i 90 giorni scadono dopo. Altrimenti il certificato non è più utilizzabile (Messaggio INPS n. 4115 del 9 dicembre 2026).' },
-                { q: 'Cosa cambia dal 1° gennaio 2027?', a: 'Il nuovo procedimento di valutazione di base parte in tutta Italia con il nuovo certificato medico introduttivo trasmesso online all’INPS. Non serve più una domanda amministrativa separata.' },
+                { q: 'Cosa cambia dal 1° gennaio 2027?', a: 'Il nuovo procedimento di valutazione di base parte in tutta Italia con il nuovo certificato medico introduttivo trasmesso online all’INPS. Non serve più una domanda amministrativa separata, tranne che per alcune persone dai 70 anni in su: chiedi al medico.' },
             ],
             officialLinksV2: [
                 ol('invaliditaInps', 'Scheda invalidità civile INPS', []),

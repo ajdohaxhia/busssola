@@ -693,7 +693,7 @@ export const EN_MODULO_20: EnglishModuleTranslation = {
                 'Go to your GP for the electronic “certificato medico introduttivo” (introductory medical certificate)',
                 'Ask for the receipt showing the certificate number',
                 'If the certificate follows the old rules and you live in a province outside the pilot scheme, submit the INPS application by 31 December 2026, including through a patronato (welfare advice centre)',
-                'From 1 January 2027 the new certificate sent online by the doctor is enough: a separate application is no longer needed',
+                'From 1 January 2027 the new certificate sent online by the doctor is normally enough, with no separate application. If you are 70 or over, ask your doctor whether you also need the application',
                 'Wait for the assessment appointment',
                 'Receive the final report at home or by PEC (certified email)',
             ],

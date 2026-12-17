@@ -123,7 +123,9 @@ export const EN_NEWS_PART1: Record<string, EnglishNewsTranslation> = {
             'In provinces not covered by the pilot scheme, introductory medical certificates drawn up under the rules in force until 31 December 2026 must be linked to the administrative application for a health assessment by 31 December 2026. This applies even if the 90 days from the issue of the certificate expire later. If the application does not arrive by that date, the certificate can no longer be used.',
             'From 1 January 2027 the new basic assessment procedure applies throughout Italy. To start it, the new introductory medical certificate only has to be sent to INPS online: a separate administrative application is no longer needed, either from the citizen or through a patronato (welfare advice centre) or authorised intermediary. The certificate starts the assessments that the reform brings together.',
             'Applications submitted by 31 December 2026 remain under the previous rules (art. 35 of D.Lgs. 62/2024). Benefits already granted or recognised are not called into question.',
-            'The reform is already active in the pilot provinces, including Milan, Rome, Turin, Naples and Bari. People living there already follow the basic assessment and do not have the 31 December deadline for linking the old certificate.',
+            'One exception remains from age 70, also in 2027: if the doctor certifies a chronic illness and a progressive, age-related loss of independence, you need the administrative application within 90 days as well as the certificate. In that case the doctor issues the certificate under the previous procedure.',
+            'The reform is already active in the pilot provinces, including Milan, Rome and Turin: there the procedure already starts from the new certificate. Naples and Bari are not on the INPS list, so the 31 December deadline applies to old certificates there.',
+            'Correction of 17 December 2026: an earlier version of this news item listed Naples and Bari among the provinces already covered by the reform. That is wrong. If you live there and have an old certificate without an application, submit it by 31 December 2026.',
         ],
         whatChanged: [
             'INPS Message No. 4115 of 9 December 2026: instructions for the move to the disability reform',
@@ -133,10 +135,12 @@ export const EN_NEWS_PART1: Record<string, EnglishNewsTranslation> = {
         ],
         whoIsAffected: 'Anyone who needs to apply for civil disability, blindness, deafness, Law 104 or Law 68/1999 and lives in a province not covered by the reform’s pilot scheme.',
         whatToDo: [
+            'Check the INPS list to see whether your province has already moved to the reform: Naples and Bari, for example, have not',
             'Check the date of your introductory medical certificate and whether you have already sent the administrative application to INPS',
             'If the certificate was issued under the old rules and the application is missing, submit it by 31 December 2026, including through a patronato or authorised intermediary',
             'Keep the application’s protocol number: it proves the certificate was linked in time',
-            'From 1 January 2027 do not use old certificates: ask your doctor for the new introductory medical certificate, sent online',
+            'From 1 January 2027 do not use old certificates: ask your doctor for the new introductory medical certificate, which the doctor sends online',
+            'If you are 70 or over, ask your doctor whether you also need the administrative application',
         ],
     },
     'rettifica-secondo-acconto-2026-nessun-rinvio-gennaio-ravvedimento': {
@@ -296,7 +300,7 @@ export const EN_NEWS_PART1: Record<string, EnglishNewsTranslation> = {
         title: 'Open a Partita IVA online as an artist or professional: new Agenzia delle Entrate service now active',
         summary: 'Anyone starting an artistic or professional activity as an individual can file the declaration of start of activity and open a Partita IVA (VAT number) directly from the reserved area of the Agenzia delle Entrate website. The service, governed by the measure of 5 November 2026, works alongside existing channels.',
         body: [
-            'In early December 2026 Agenzia delle Entrate activated the online service “Apertura della partita IVA di persone fisiche che esercitano arti o professioni”. It lets artists and freelance professionals file the declaration of start of activity themselves, by signing in to the reserved area of the Agenzia’s website with their own credentials (SPID, CIE or CNS).',
+            'The Agenzia delle Entrate online service “Apertura della partita IVA di persone fisiche che esercitano arti o professioni” has been active since 2 December 2026. It lets artists and freelance professionals file the declaration of start of activity themselves, by signing in to the reserved area of the Agenzia’s website with their own credentials (SPID, CIE or CNS).',
             'The rules are in the Agenzia Director’s measure of 5 November 2026, announced the following day. The website also has an operating guide and the information page on opening, changing and closing a Partita IVA for individuals.',
             'The new channel does not replace existing ones: you can still file form AA9 through an authorised intermediary or by the other permitted methods. Anyone who has to enrol in the Business Register, such as those starting a commercial or craft activity, still uses the Comunicazione Unica.',
             'Before opening a Partita IVA, choose the ATECO activity code and the tax scheme carefully, for example the flat-rate scheme, and check whether you must join the INPS Gestione Separata or a professional fund: these choices affect taxes and contributions from the first year.',

@@ -249,20 +249,21 @@ export const EN_MODULO_25: EnglishModuleTranslation = {
             title: 'Italian TV Licence (Canone TV): Exemption Cases',
             seoTitle: 'Canone RAI TV Tax Exemption in Italy: Who Qualifies',
             seoDescription:
-                'How to claim exemption from Italy’s Canone TV fee on electricity bills if you own no television (by 31 January) or qualify over age 75.',
+                'How to claim exemption from Italy’s Canone TV fee: every year if you own no television, once only if you are 75 or over with a low income.',
             audience: ['Citizens', 'Older Adults'],
             mainEntity: 'Agenzia delle Entrate',
             summary:
-                'Who is exempt from paying the Canone RAI television fee on their electricity bill and how to submit the non-possession declaration.',
+                'Who does not have to pay the Canone RAI television fee on their electricity bill: people with no TV, people aged 75 or over on a low income and other cases. When the declaration must be repeated and when it need not be.',
             whenToDo:
-                'The exemption declaration must be filed each year (by 31 January for full-year exemption, or by 30 June for the second half-year).',
+                'If you have no TV: every year, from 1 July of the previous year to 31 January for the full year, or from 1 February to 30 June for the second half-year only. If you are 75 or over with a low income: once only and with no deadline, as long as you still meet the requirements.',
             steps: [
-                'Check whether you qualify: no household member owns a television, residents aged over 75 with low income (under €8,000), or exempt diplomats and foreign military personnel',
-                'Download the self-declaration form from agenziaentrate.gov.it',
-                'Submit online through the reserved area, via PEC (certified email) or by registered post without an envelope (raccomandata senza busta)',
+                'Check whether you qualify: no TV in the home; aged 75 or over with an income of up to €8,000 a year, including your spouse’s, and nobody else in the home with their own income (domestic workers and carers do not count); diplomats and foreign military personnel',
+                'Download the right form from agenziaentrate.gov.it: the one for people with no TV is different from the one for people aged 75 or over',
+                'Submit the declaration by registered post without an envelope (raccomandata senza busta) or by PEC (certified email) with a digital signature. People with no TV can also do it online in the reserved area; people aged 75 or over can hand it in at an Agenzia office',
             ],
             commonErrors: [
-                'Forgetting that non-possession exemption lasts only one year and must be renewed annually',
+                'Not renewing the no-TV declaration every year: if you do not repeat it, the fee goes back on your bill',
+                'Repeating the over-75 declaration every year: there is no need. You only have to notify the Agenzia if you stop meeting the requirements, for example if your income goes over the limit',
                 'Thinking not watching RAI channels avoids the charge (the tax is triggered by owning any TV-tuner apparatus)',
             ],
             sources: [
@@ -271,25 +272,39 @@ export const EN_MODULO_25: EnglishModuleTranslation = {
                     organization: 'Agenzia delle Entrate',
                     usedFor: 'Exemption rules and forms',
                 },
+                {
+                    title: 'Canone TV: exemption for older people (in Italian)',
+                    organization: 'Agenzia delle Entrate',
+                    usedFor: 'Requirements and duration of the over-75 exemption',
+                },
+                {
+                    title: 'Canone TV: frequently asked questions (in Italian)',
+                    organization: 'Agenzia delle Entrate',
+                    usedFor: 'Deadlines for people with no TV',
+                },
             ],
             faqs: [
                 {
-                    q: '“Canone TV exemption”: when must it be filed?',
-                    a: 'Each year (by 31 January for the entire year, or by 30 June for the second six months).',
+                    q: 'Do I have to repeat the declaration every year?',
+                    a: 'Yes, if you have no TV. No, if you are 75 or over with a low income: it stays valid for the following years as long as you meet the requirements.',
                 },
                 {
                     q: '“Canone TV exemption”: what is the commonest mistake to avoid?',
-                    a: 'Forgetting that the non-possession declaration covers only one calendar year and must be renewed.',
+                    a: 'Not renewing the no-TV declaration every year: if you do not repeat it, the fee goes back on your bill.',
+                },
+                {
+                    q: 'I turn 75 this year: when does my exemption start?',
+                    a: 'For the full year if your birthday is by 31 January. For the second half-year if it falls between 1 February and 31 July.',
                 },
                 {
                     q: '“Canone TV exemption”: what is the first step?',
-                    a: 'Check eligibility: no TV set owned, residents aged over 75 on low income (under €8,000), or exempt diplomatic/military status.',
+                    a: 'Check whether you qualify: no TV in the home; aged 75 or over with an income of up to €8,000 a year, including your spouse’s, and nobody else in the home with their own income (domestic workers and carers do not count); diplomats and foreign military personnel.',
                 },
             ],
             checklist: [
-                'Check eligibility: no TV owned, over 75 under €8,000 income, or exempt diplomats/foreign military',
-                'Download the self-declaration form from agenziaentrate.gov.it',
-                'Submit via reserved area, PEC or registered letter without an envelope',
+                'Check whether you qualify: no TV in the home; aged 75 or over with an income of up to €8,000 a year, including your spouse’s, and nobody else in the home with their own income (domestic workers and carers do not count); diplomats and foreign military personnel',
+                'Download the right form from agenziaentrate.gov.it: the one for people with no TV is different from the one for people aged 75 or over',
+                'Submit the declaration by registered post without an envelope (raccomandata senza busta) or by PEC (certified email) with a digital signature. People with no TV can also do it online in the reserved area; people aged 75 or over can hand it in at an Agenzia office',
             ],
             newcomersNote:
                 'For newcomers to Italy: The TV licence fee (€90/year for ordinary domestic resident contracts) is added automatically to domestic electricity bills unless a non-possession form (Quadro A) is filed. A computer monitor, laptop or tablet with no DTT/satellite tuner does not trigger the charge.',

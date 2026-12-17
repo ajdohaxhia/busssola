@@ -21,7 +21,7 @@ export const EN_DEADLINES: CivicDeadline[] = [
         entity: 'INPS',
         summary: 'INPS Message No. 4115 of 9 December 2026 sets 31 December 2026 as the deadline for linking the introductory medical certificates drawn up under the old rules to the administrative application, in the provinces not involved in the pilot scheme. From 1 January 2027 the new procedure starts across Italy with only the new electronic medical certificate.',
         whoIsAffected: 'Anyone who must submit an application for civil disability, blindness, deafness, Law 104 or Law 68/1999 in a province outside the pilot scheme.',
-        whatToDo: 'Check the date of the certificate and whether the application has already been filed. If it has not, submit it by 31 December 2026, including through a patronato. From 1 January 2027 the new introductory medical certificate is required.',
+        whatToDo: 'Check the date of the certificate and whether the application has already been filed. If it has not, submit it by 31 December 2026, including through a patronato. From 1 January 2027 the new introductory medical certificate is required. If you are 70 or over, ask your doctor whether you also need the application.',
         whatHappensIfNot: 'The old certificate can no longer be used. From 1 January 2027 the assessment restarts from the new introductory medical certificate transmitted online.',
         modelLink: '/modelli/invalidita-caregiver',
         guideLink: '/moduli/modulo-31-disabilita-legge-104',
@@ -29,7 +29,7 @@ export const EN_DEADLINES: CivicDeadline[] = [
         sources: [
             src('INPS — Message No. 4115 of 9 December 2026: disability reform, operational instructions', 'INPS', 'https://www.inps.it/it/it/inps-comunica/atti/circolari-messaggi-e-normativa/dettaglio.circolari-e-messaggi.2026.12.messaggio-numero-4115-del-09-12-2026_16436.html'),
         ],
-        lastReviewedAt: '2026-12-13',
+        lastReviewedAt: '2026-12-17',
     },
     {
         id: 'secondo-acconto-imposte-2026',

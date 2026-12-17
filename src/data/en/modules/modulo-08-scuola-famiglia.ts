@@ -39,12 +39,6 @@ export const EN_MODULO_08: EnglishModuleTranslation = {
                 'Include commitments for the parents too (for example, setting a good example)',
                 'Sign the pact and hang it somewhere visible',
             ],
-            officialLinksV2: [
-                {
-                    useWhen: 'If the digital rules turn family life into conflict',
-                    beforeOpening: [],
-                },
-            ],
             commonErrors: [
                 'Imposing the pact from above without listening to the children',
                 'Setting only bans and no opportunities',
@@ -52,7 +46,7 @@ export const EN_MODULO_08: EnglishModuleTranslation = {
             ],
             dontDo: ['Do not use confiscating the phone as the only answer to every problem'],
             ifYouHaveProblems: [
-                'If the relationship with digital media becomes an obsession, contact a family counselling centre or a child psychologist',
+                'If arguments about the phone become constant or the relationship with digital media becomes an obsession, contact a family counselling centre (consultorio familiare) or a child psychologist',
             ],
             checklist: [
                 'Written rules on times',

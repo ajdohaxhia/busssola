@@ -582,27 +582,31 @@ export const EN_MODULO_21: EnglishModuleTranslation = {
             title: 'Civil disability: basic application',
             seoTitle: 'Civil disability in Italy: how to file the basic application',
             seoDescription:
-                'First steps to obtain recognition of civil disability in Italy and the related benefits: GP certificate with unique code, INPS application within 90 days and the medical commission visit.',
+                'How to apply for civil disability in Italy: the GP certificate, the 31 December 2026 deadline for old certificates and the new INPS procedure from 2027.',
             audience: ['caregiver', 'anziani', 'disabili'],
             mainEntity: 'INPS',
             summary:
-                'The first steps to obtain recognition of disability and the related benefits.',
+                'How to ask INPS to recognise a civil disability: what to do by 31 December 2026 and what changes from 1 January 2027.',
             synthesis:
                 'Civil disability is the official recognition of difficulty in carrying out everyday activities. It is the precondition for benefits such as the attendance allowance, exemption from health-service co-payments (ticket) and Law 104 permits.',
             prerequisites: ['Electronic medical certificate (issued by the GP)'],
             whenToDo: 'When health conditions significantly reduce a person’s independence.',
             doNow: [
-                'Go to your GP to obtain the “certificato medico introduttivo” (introductory medical certificate), which is subject to a fee.',
-                'Ask the doctor for the certificate’s unique code (essential!).',
-                'Within 90 days, submit the application to INPS (online with SPID or through a Patronato).',
-                'Wait for the summons to the examination by the Integrated Medical Commission (ASL/INPS).',
+                'Go to your GP and ask for the “certificato medico introduttivo” (introductory medical certificate), which is subject to a fee. The doctor sends it to INPS online.',
+                'Before you leave, ask the doctor whether that certificate already starts the request or whether you must also submit an application to INPS. Get the receipt with the certificate number.',
+                'Do you have a certificate issued under the old rules, in a province that has not yet moved to the reform (for example Naples or Bari)? Submit the application to INPS by 31 December 2026, online with SPID or through a Patronato. After that date the certificate is no longer valid, even if the 90 days have not run out.',
+                'From 1 January 2027 the new certificate sent by the doctor is normally enough throughout Italy: a separate application is no longer needed.',
+                'Exception from age 70: if the doctor certifies a chronic illness and a progressive, age-related loss of independence, you still need to submit the application to INPS too, within 90 days of the certificate.',
+                'Wait for the appointment for the examination and take all recent medical documents with you.',
                 'Receive the report (verbale) at home by post or in your social security inbox.',
             ],
             steps: [
-                'Go to your GP to obtain the “certificato medico introduttivo” (introductory medical certificate), which is subject to a fee.',
-                'Ask the doctor for the certificate’s unique code (essential!).',
-                'Within 90 days, submit the application to INPS (online with SPID or through a Patronato).',
-                'Wait for the summons to the examination by the Integrated Medical Commission (ASL/INPS).',
+                'Go to your GP and ask for the “certificato medico introduttivo” (introductory medical certificate), which is subject to a fee. The doctor sends it to INPS online.',
+                'Before you leave, ask the doctor whether that certificate already starts the request or whether you must also submit an application to INPS. Get the receipt with the certificate number.',
+                'Do you have a certificate issued under the old rules, in a province that has not yet moved to the reform (for example Naples or Bari)? Submit the application to INPS by 31 December 2026, online with SPID or through a Patronato. After that date the certificate is no longer valid, even if the 90 days have not run out.',
+                'From 1 January 2027 the new certificate sent by the doctor is normally enough throughout Italy: a separate application is no longer needed.',
+                'Exception from age 70: if the doctor certifies a chronic illness and a progressive, age-related loss of independence, you still need to submit the application to INPS too, within 90 days of the certificate.',
+                'Wait for the appointment for the examination and take all recent medical documents with you.',
                 'Receive the report (verbale) at home by post or in your social security inbox.',
             ],
             dontDo: [
@@ -611,6 +615,7 @@ export const EN_MODULO_21: EnglishModuleTranslation = {
                 'Do not forget to request recognition of disabled status (Law 104) at the same time.',
             ],
             commonErrors: [
+                'Letting 31 December 2026 pass with an old certificate and no application: the certificate can no longer be used.',
                 'Submitting the application before you have the doctor’s certificate.',
                 'Not taking up-to-date specialist reports to the examination.',
                 'Getting the IBAN wrong for the payment of any financial benefits.',
@@ -624,21 +629,36 @@ export const EN_MODULO_21: EnglishModuleTranslation = {
                 'Disability associations (ANMIC, UIC, etc.)',
                 'The GP (medico di medicina generale)',
             ],
-            whereToDo: 'GP first, then a Patronato or the INPS website.',
+            whereToDo: 'At your GP. If you also need the application, on the INPS website or through a Patronato.',
             timeToComplete: '1 hour for the paperwork, 3-6 months for the outcome.',
             practicalDisclaimer:
-                'The GP’s certificate is valid only for a limited time: if you do not apply within 90 days, it expires.',
+                'Watch 31 December 2026: in provinces that have not yet moved to the reform, old certificates without an application are no longer valid after that date, even if 90 days have not passed.',
             sources: [
                 {
                     title: 'Civil disability',
                     organization: 'INPS',
                     usedFor: 'Procedure and benefits.',
                 },
+                {
+                    title: 'INPS Message No. 4115 of 9 December 2026 — Disability reform',
+                    organization: 'INPS',
+                    usedFor: 'Deadline of 31 December 2026 and new procedure from 2027',
+                },
+                {
+                    title: 'Disability reform: list of provinces already covered',
+                    organization: 'INPS',
+                    usedFor: 'To check whether your province has already moved to the reform',
+                },
+                {
+                    title: 'Disability over 70: INPS instructions',
+                    organization: 'INPS',
+                    usedFor: 'Rule for people aged 70 or over',
+                },
             ],
             checklist: [
                 'Introductory medical certificate obtained',
                 'Certificate code obtained',
-                'Application submitted to INPS',
+                'Application submitted to INPS, if required',
                 'Medical file organised for the examination',
                 'Report received and checked',
             ],
@@ -649,7 +669,7 @@ export const EN_MODULO_21: EnglishModuleTranslation = {
                 },
                 {
                     q: '“Civil disability: basic application”: where do I do it?',
-                    a: 'GP first, then a Patronato or the INPS website.',
+                    a: 'At your GP. If you also need the application, on the INPS website or through a Patronato.',
                 },
                 {
                     q: '“Civil disability: basic application”: how long does it take?',
@@ -657,7 +677,7 @@ export const EN_MODULO_21: EnglishModuleTranslation = {
                 },
                 {
                     q: '“Civil disability: basic application”: what is the most common mistake to avoid?',
-                    a: 'Submitting the application before you have the doctor’s certificate.',
+                    a: 'Letting 31 December 2026 pass with an old certificate and no application: the certificate can no longer be used.',
                 },
             ],
         },

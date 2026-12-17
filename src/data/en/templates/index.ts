@@ -1138,7 +1138,7 @@ export const EN_TEMPLATES_MAP: Record<string, EnglishTemplateTranslation> = {
         steps: [
             'The doctor sends the introductory certificate',
             'By 31/12/2026 link the application to the old certificate',
-            'From 1/1/2027 the new online certificate is enough',
+            'From 1/1/2027 the new online certificate is normally enough; from age 70 ask your doctor whether you also need the application',
             'Medical visit or records',
             'Outcome and appeals within the deadlines',
         ],

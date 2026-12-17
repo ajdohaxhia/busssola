@@ -182,7 +182,7 @@ export const MODULES_MAP: ModuleMetadata[] = [
     "difficulty": "base",
     "icon": "GraduationCap",
     "category": "famiglia",
-    "lastUpdated": "2026-11-22",
+    "lastUpdated": "2026-12-17",
     "featuredType": "none"
   },
   {
@@ -361,7 +361,7 @@ export const MODULES_MAP: ModuleMetadata[] = [
     "difficulty": "base",
     "icon": "HeartHandshake",
     "category": "anziani",
-    "lastUpdated": "2026-11-22",
+    "lastUpdated": "2026-12-17",
     "featuredType": "none"
   },
   {
@@ -408,7 +408,7 @@ export const MODULES_MAP: ModuleMetadata[] = [
     "difficulty": "base",
     "icon": "Receipt",
     "category": "soldi",
-    "lastUpdated": "2026-11-25",
+    "lastUpdated": "2026-12-17",
     "featuredType": "none"
   },
   {

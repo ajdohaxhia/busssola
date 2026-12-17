@@ -141,7 +141,7 @@ export const EN_MODULO_31: EnglishModuleTranslation = {
             steps: [
                 'The authorised doctor fills in and sends the introductory medical certificate to INPS.',
                 'If you live in a province outside the pilot scheme and the certificate was drawn up under the old rules, submit the administrative application by 31 December 2026, including through a patronato or an approved association. After that date the certificate can no longer be used.',
-                'From 1 January 2027 the new introductory medical certificate transmitted online starts the basic assessment procedure by itself: a separate application is no longer required.',
+                'From 1 January 2027 the new introductory medical certificate transmitted online starts the basic assessment procedure by itself: a separate application is no longer required. Exception from age 70: if the doctor certifies a chronic illness and a progressive, age-related loss of independence, the application is still needed within 90 days.',
                 'Keep the protocol number and the dates of the visit or assessment on the documents, as the Institute communicates.',
                 'Read the report when it arrives: benefits and protections depend on it. Appeals have the deadlines stated in the measure and on the sheet.',
                 'If there is a life-threatening emergency call 112: this application does not replace health emergencies.',
@@ -173,7 +173,7 @@ export const EN_MODULO_31: EnglishModuleTranslation = {
                 },
                 {
                     q: 'What changes from 1 January 2027?',
-                    a: 'The new basic assessment procedure starts throughout Italy with the new introductory medical certificate transmitted online to INPS. A separate administrative application is no longer required.',
+                    a: 'The new basic assessment procedure starts throughout Italy with the new introductory medical certificate transmitted online to INPS. A separate administrative application is no longer required, except for some people aged 70 or over: ask your doctor.',
                 },
             ],
             officialLinksV2: [

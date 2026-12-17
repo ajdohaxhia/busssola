@@ -2,7 +2,7 @@ import { Module } from '@/types';
 
 export const modulo_25_fisco_cittadini: Module = {
     id: 'modulo-25-fisco-cittadini',
-    lastUpdated: '2026-11-25',
+    lastUpdated: '2026-12-17',
     title: 'Fisco e Cittadini',
     description: 'Guida ai servizi dell\'Agenzia delle Entrate, dichiarazione dei redditi e gestione delle scadenze fiscali.',
     category: 'soldi',
@@ -198,19 +198,20 @@ export const modulo_25_fisco_cittadini: Module = {
             audience: ['cittadini', 'anziani'],
             level: 'base',
             estimatedMinutes: 10,
-            summary: 'Chi non deve pagare il canone RAI in bolletta e come presentare la dichiarazione di non detenzione dell\'apparecchio.',
+            summary: 'Chi non deve pagare il canone RAI in bolletta: chi non ha la TV, gli over 75 con reddito basso e altri casi. Quando la dichiarazione va ripetuta e quando no.',
             status: 'published',
             qualityGatePassed: true,
-            lastReviewedAt: '2026-05-16',
+            lastReviewedAt: '2026-12-17',
             mainEntity: 'Agenzia delle Entrate',
-            whenToDo: 'La domanda di esonero va presentata ogni anno (entro il 31 gennaio per l\'intero anno, o entro il 30 giugno per il secondo semestre).',
+            whenToDo: 'Se non hai la TV: ogni anno, dal 1° luglio dell\'anno prima al 31 gennaio per l\'intero anno, oppure dal 1° febbraio al 30 giugno per il solo secondo semestre. Se hai almeno 75 anni e un reddito basso: una volta sola e senza scadenza, finché restano i requisiti.',
             steps: [
-                'Verifica se rientri nei casi: non detenzione di TV, over 75 con reddito basso (sotto 8.000€), diplomatici e militari stranieri',
-                'Scarica il modulo di dichiarazione sostitutiva dal sito dell\'Agenzia delle Entrate',
-                'Invia il modulo online tramite l\'area riservata, via PEC o tramite raccomandata senza busta'
+                'Verifica se rientri nei casi: nessuna TV in casa; almeno 75 anni e reddito fino a 8.000 € l\'anno, coniuge compreso, senza conviventi con redditi propri (colf e badanti non contano); diplomatici e militari stranieri',
+                'Scarica il modulo giusto dal sito dell\'Agenzia delle Entrate: quello per chi non ha la TV è diverso da quello per gli over 75',
+                'Invia la dichiarazione: con raccomandata senza busta o con PEC e firma digitale. Chi non ha la TV può farlo anche online dall\'area riservata; gli over 75 possono consegnarla in un ufficio dell\'Agenzia'
             ],
             commonErrors: [
-                'Dimenticare che l\'esonero vale solo per un anno e va rinnovato',
+                'Non rinnovare ogni anno la dichiarazione di chi non ha la TV: se non la ripeti, il canone torna in bolletta',
+                'Ripetere ogni anno la dichiarazione per gli over 75: non serve. Va inviata una comunicazione solo se perdi i requisiti, per esempio se il reddito supera il limite',
                 'Pensare che basti non guardare i canali RAI (il canone è sulla detenzione dell\'apparecchio)'
             ],
             sources: [
@@ -220,7 +221,23 @@ export const modulo_25_fisco_cittadini: Module = {
                     url: 'https://www.agenziaentrate.gov.it/portale/aree-tematiche/canone-tv',
                     type: 'official',
                     usedFor: 'Regole e moduli',
-                    lastCheckedAt: '2026-05-16'
+                    lastCheckedAt: '2026-12-17'
+                },
+                {
+                    title: 'Canone TV: cittadini ultrasettantacinquenni',
+                    organization: 'Agenzia delle Entrate',
+                    url: 'https://www.agenziaentrate.gov.it/portale/schede/agevolazioni/canone-tv/casi-particolari-di-esonero-tv/cittadini-ultrasettantacinquenni',
+                    type: 'official',
+                    usedFor: 'Requisiti e durata dell\'esonero per gli over 75',
+                    lastCheckedAt: '2026-12-17'
+                },
+                {
+                    title: 'Canone TV: domande frequenti',
+                    organization: 'Agenzia delle Entrate',
+                    url: 'https://www.agenziaentrate.gov.it/portale/schede/agevolazioni/canone-tv/faq-canone-tv',
+                    type: 'official',
+                    usedFor: 'Termini per chi non ha la TV',
+                    lastCheckedAt: '2026-12-17'
                 }
             ]
         },

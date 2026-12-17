@@ -1,5 +1,13 @@
 # Changelog
 
+## [Correzioni ai testi] - 2026-12-17
+### Fixed
+- Invalidità civile: Napoli e Bari non sono tra le province già passate alla riforma. La notizia diceva il contrario: corretta in italiano e in inglese, con una nota di correzione.
+- Invalidità civile, guida per caregiver: aggiunti il termine del 31 dicembre 2026, la nuova procedura dal 2027 e la regola per chi ha almeno 70 anni. La stessa regola è ora in guide, kit, scadenza e notizia.
+- Canone RAI: la dichiarazione per gli over 75 non va ripetuta ogni anno, quella di chi non ha la TV sì. Corretti termini, requisiti e modalità di invio.
+- Patto digitale di famiglia: tolto il 1522, numero antiviolenza, come contatto per i litigi sull'uso del telefono.
+- Partita IVA online: il servizio è attivo dal 2 dicembre 2026, non dal 13 novembre, e serve solo per l'apertura.
+
 ## [Aggiornamento del 17 dicembre] - 2026-12-17
 ### Added
 - Cinque notizie in italiano e in inglese, con fonti ufficiali: falsa convocazione di Polizia Postale ed Europol; contributi volontari per il congedo da malattie gravi (Circolare INPS 121); contributi figurativi per maternità fuori dal lavoro (Circolare INPS 120); assegno ordinario di invalidità e stipendio (Messaggio INPS 4111); borse INPS per ITS Academy.

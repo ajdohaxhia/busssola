@@ -2,7 +2,7 @@ import { Module } from '@/types';
 
 export const modulo_08_scuola_famiglia: Module = {
     id: 'modulo-08-scuola-famiglia',
-    lastUpdated: '2026-11-22',
+    lastUpdated: '2026-12-17',
     title: 'Scuola e Famiglia Digitale',
     description: 'Strumenti per genitori ed educatori per gestire la vita digitale dei minori in modo consapevole e sicuro.',
     category: 'famiglia',
@@ -22,7 +22,7 @@ export const modulo_08_scuola_famiglia: Module = {
             summary: 'Un accordo scritto tra genitori e figli per stabilire regole chiare e condivise sull\'uso di smartphone e social.',
             status: 'published',
             qualityGatePassed: true,
-            lastReviewedAt: '2026-05-16',
+            lastReviewedAt: '2026-12-17',
             prerequisites: ['Figli che usano o iniziano a usare dispositivi digitali'],
             whatToPrepare: ['Un foglio di carta o un documento digitale', 'Tempo per parlarne insieme'],
             estimatedCosts: 'Gratis',
@@ -35,14 +35,6 @@ export const modulo_08_scuola_famiglia: Module = {
                 'Prevedi anche degli impegni per i genitori (es: dare il buon esempio)',
                 'Firmate il patto e appendetelo in un luogo visibile'
             ],
-            officialLinksV2: [
-                {
-                    sourceId: 'antiviolenza1522',
-                    label: 'Supporto Famiglie',
-                    useWhen: 'Se la situazione in famiglia diventa conflittuale a causa del digitale',
-                    beforeOpening: []
-                }
-            ],
             commonErrors: [
                 'Imporre il patto dall\'alto senza ascoltare i figli',
                 'Prevedere solo divieti e nessuna opportunità',
@@ -52,7 +44,7 @@ export const modulo_08_scuola_famiglia: Module = {
                 'Non usare il sequestro del telefono come unica soluzione a ogni problema'
             ],
             ifYouHaveProblems: [
-                'Se il rapporto col digitale diventa un\'ossessione, contatta un consultorio o uno psicologo dell\'età evolutiva'
+                'Se i litigi sul telefono diventano continui o il rapporto col digitale diventa un\'ossessione, contatta un consultorio familiare o uno psicologo dell\'età evolutiva'
             ],
             checklist: [
                 'Regole sui tempi scritte',

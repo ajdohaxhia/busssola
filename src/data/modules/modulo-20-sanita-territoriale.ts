@@ -558,14 +558,14 @@ export const modulo_20_sanita_territoriale: Module = {
             summary: 'Primi passi per il riconoscimento dell\'invalidità civile e dei benefici sanitari correlati.',
             status: 'published',
             qualityGatePassed: true,
-            lastReviewedAt: '2026-12-13',
+            lastReviewedAt: '2026-12-17',
             mainEntity: 'INPS',
             synthesis: 'Percorso per il riconoscimento dello stato di invalido civile, cieco o sordo.',
             steps: [
                 'Recati dal tuo medico curante per il "certificato medico introduttivo" telematico',
                 'Fatti consegnare la ricevuta con il numero di certificato',
                 'Se il certificato segue le vecchie regole e vivi in una provincia fuori dalla sperimentazione, presenta la domanda INPS entro il 31 dicembre 2026, anche tramite patronato',
-                'Dal 1° gennaio 2027 basta il nuovo certificato inviato online dal medico: non serve più una domanda separata',
+                'Dal 1° gennaio 2027 di regola basta il nuovo certificato inviato online dal medico, senza domanda separata. Dai 70 anni in su chiedi al medico se serve anche la domanda',
                 'Attendi la convocazione per la valutazione',
                 'Ricevi il verbale definitivo a casa o via PEC'
             ],

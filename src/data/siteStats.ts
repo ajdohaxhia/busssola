@@ -1,6 +1,6 @@
 /**
  * AUTO-GENERATED FILE - DO NOT EDIT MANUALLY
- * Generated on: 2026-12-17T15:03:35.352Z
+ * Generated on: 2026-12-17T16:09:43.084Z
  */
 export const siteStats = {
   "totalModules": 51,
@@ -12,7 +12,7 @@ export const siteStats = {
   "needsReviewLessons": 0,
   "learningPaths": 8,
   "categories": 19,
-  "totalSources": 435,
+  "totalSources": 440,
   "uniqueOrganizations": 115,
   "totalChecklistItems": 1363,
   "lastUpdatedAt": "2026-12-17",

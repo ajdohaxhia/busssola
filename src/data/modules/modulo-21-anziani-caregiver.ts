@@ -2,7 +2,7 @@ import { Module } from '@/types';
 
 export const modulo_21_anziani_caregiver: Module = {
     id: 'modulo-21-anziani-caregiver',
-    lastUpdated: '2026-11-22',
+    lastUpdated: '2026-12-17',
     title: 'Modulo 21: Anziani e Caregiver',
     description: 'Strumenti e tutele per assistere i propri cari anziani: supporto digitale, deleghe e protezione dalle truffe.',
     category: 'anziani',
@@ -169,25 +169,29 @@ export const modulo_21_anziani_caregiver: Module = {
             audience: ['caregiver', 'anziani', 'disabili'],
             level: 'base',
             estimatedMinutes: 8,
-            summary: 'I primi passi per ottenere il riconoscimento dell\'invalidità e le relative agevolazioni.',
+            summary: 'Come chiedere il riconoscimento dell\'invalidità civile all\'INPS: cosa fare entro il 31 dicembre 2026 e cosa cambia dal 1° gennaio 2027.',
             status: 'published',
             qualityGatePassed: true,
-            lastReviewedAt: '2026-05-16',
+            lastReviewedAt: '2026-12-17',
             synthesis: 'L\'invalidità civile è il riconoscimento di una difficoltà nello svolgere le attività della vita quotidiana. È il presupposto per ottenere benefici come l\'indennità di accompagnamento, le esenzioni ticket e i permessi Legge 104.',
             prerequisites: ['Certificato medico telematico (rilasciato dal medico di base)'],
             whenToDo: 'Quando le condizioni di salute riducono sensibilmente l\'autonomia della persona.',
             doNow: [
-                'Vai dal medico di base per farti rilasciare il "certificato medico introduttivo" (a pagamento).',
-                'Fatti dare dal medico il codice univoco del certificato (fondamentale!).',
-                'Entro 90 giorni, presenta la domanda all\'INPS (online con SPID o tramite patronato).',
-                'Attendi la convocazione per la visita presso la Commissione Medica Integrata (ASL/INPS).',
+                'Vai dal medico di base e chiedi il "certificato medico introduttivo" (a pagamento). È il medico a inviarlo online all\'INPS.',
+                'Prima di uscire chiedi al medico se con quel certificato la richiesta è già partita o se devi presentare anche la domanda all\'INPS. Fatti dare la ricevuta con il numero del certificato.',
+                'Hai un certificato fatto con le vecchie regole e la tua provincia non è ancora passata alla riforma (per esempio Napoli o Bari)? Presenta la domanda all\'INPS entro il 31 dicembre 2026, online con SPID o tramite patronato. Dopo quella data il certificato non vale più, anche se i 90 giorni non sono finiti.',
+                'Dal 1° gennaio 2027 in tutta Italia basta, di regola, il nuovo certificato inviato dal medico: non serve più una domanda separata.',
+                'Eccezione dai 70 anni in su: se il medico attesta una malattia cronica e una perdita progressiva di autonomia legata all\'età, serve ancora anche la domanda all\'INPS, entro 90 giorni dal certificato.',
+                'Attendi la convocazione alla visita e porta tutta la documentazione medica recente.',
                 'Ricevi il verbale a casa tramite posta o nel cassetto previdenziale.'
             ],
             steps: [
-                'Vai dal medico di base per farti rilasciare il "certificato medico introduttivo" (a pagamento).',
-                'Fatti dare dal medico il codice univoco del certificato (fondamentale!).',
-                'Entro 90 giorni, presenta la domanda all\'INPS (online con SPID o tramite patronato).',
-                'Attendi la convocazione per la visita presso la Commissione Medica Integrata (ASL/INPS).',
+                'Vai dal medico di base e chiedi il "certificato medico introduttivo" (a pagamento). È il medico a inviarlo online all\'INPS.',
+                'Prima di uscire chiedi al medico se con quel certificato la richiesta è già partita o se devi presentare anche la domanda all\'INPS. Fatti dare la ricevuta con il numero del certificato.',
+                'Hai un certificato fatto con le vecchie regole e la tua provincia non è ancora passata alla riforma (per esempio Napoli o Bari)? Presenta la domanda all\'INPS entro il 31 dicembre 2026, online con SPID o tramite patronato. Dopo quella data il certificato non vale più, anche se i 90 giorni non sono finiti.',
+                'Dal 1° gennaio 2027 in tutta Italia basta, di regola, il nuovo certificato inviato dal medico: non serve più una domanda separata.',
+                'Eccezione dai 70 anni in su: se il medico attesta una malattia cronica e una perdita progressiva di autonomia legata all\'età, serve ancora anche la domanda all\'INPS, entro 90 giorni dal certificato.',
+                'Attendi la convocazione alla visita e porta tutta la documentazione medica recente.',
                 'Ricevi il verbale a casa tramite posta o nel cassetto previdenziale.'
             ],
             dontDo: [
@@ -196,6 +200,7 @@ export const modulo_21_anziani_caregiver: Module = {
                 'Non dimenticare di richiedere anche il riconoscimento dello stato di handicap (Legge 104) contestualmente.'
             ],
             commonErrors: [
+                'Lasciar passare il 31 dicembre 2026 con un vecchio certificato e senza domanda: il certificato non si può più usare.',
                 'Presentare la domanda prima di avere il certificato del medico.',
                 'Non portare alla visita referti specialistici aggiornati.',
                 'Sbagliare l\'IBAN per l\'eventuale accredito dei benefici economici.'
@@ -209,9 +214,9 @@ export const modulo_21_anziani_caregiver: Module = {
                 'Associazioni di categoria (ANMIC, UIC, ecc.)',
                 'Medico di Medicina Generale'
             ],
-            whereToDo: 'Medico di base, poi Patronato o Sito INPS.',
+            whereToDo: 'Dal medico di base. Se serve anche la domanda, sul sito INPS o da un patronato.',
             timeToComplete: '1 ora per la parte burocratica, 3-6 mesi per l\'esito.',
-            practicalDisclaimer: 'Il certificato del medico di base ha una validità limitata: se non fai la domanda entro 90 giorni, scade.',
+            practicalDisclaimer: 'Attenzione al 31 dicembre 2026: nelle province non ancora passate alla riforma, i vecchi certificati senza domanda non valgono più dopo quella data, anche se non sono trascorsi 90 giorni.',
             sources: [
                 {
                     title: 'Invalidità Civile',
@@ -219,13 +224,37 @@ export const modulo_21_anziani_caregiver: Module = {
                     url: 'https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.domanda-invalidita-civile-e-accertamento-sanitario-50004.accertamento-sanitario.html',
                     type: 'official',
                     usedFor: 'Iter procedurale e benefici.',
-                    lastCheckedAt: '2026-05-16'
+                    lastCheckedAt: '2026-12-17'
+                },
+                {
+                    title: 'Messaggio INPS n. 4115 del 9 dicembre 2026 — Riforma della disabilità',
+                    organization: 'INPS',
+                    url: 'https://www.inps.it/it/it/inps-comunica/atti/circolari-messaggi-e-normativa/dettaglio.circolari-e-messaggi.2026.12.messaggio-numero-4115-del-09-12-2026_16436.html',
+                    type: 'official',
+                    usedFor: 'Termine del 31 dicembre 2026 e nuova procedura dal 2027',
+                    lastCheckedAt: '2026-12-17'
+                },
+                {
+                    title: 'Riforma della disabilità: elenco delle province già coinvolte',
+                    organization: 'INPS',
+                    url: 'https://www.inps.it/it/it/inps-comunica/notizie/dettaglio-news-page.news.2026.02.riforma-della-disabilit-al-via-la-terza-fase-sperimentale.html',
+                    type: 'official',
+                    usedFor: 'Per controllare se la tua provincia è già passata alla riforma',
+                    lastCheckedAt: '2026-12-17'
+                },
+                {
+                    title: 'Disabilità over 70: le istruzioni INPS',
+                    organization: 'INPS',
+                    url: 'https://www.inps.it/it/it/inps-comunica/notizie/dettaglio-news-page.news.2026.05.disabilit-over-70-le-novit-dal-1-giugno.html',
+                    type: 'official',
+                    usedFor: 'Regola per chi ha almeno 70 anni',
+                    lastCheckedAt: '2026-12-17'
                 }
             ],
             checklist: [
                 'Certificato medico introduttivo fatto',
                 'Codice certificato ottenuto',
-                'Domanda presentata all\'INPS',
+                'Domanda presentata all\'INPS, se serve',
                 'Cartella clinica organizzata per la visita',
                 'Verbale ricevuto e controllato'
             ],
