@@ -2,7 +2,7 @@ import { Module } from '@/types';
 
 export const modulo_07_privacy_smartphone: Module = {
     id: 'modulo-07-privacy-smartphone',
-    lastUpdated: '2024-05-13',
+    lastUpdated: '2026-12-13',
     title: 'Modulo 7: Privacy e Smartphone',
     description: 'Gestisci i permessi delle applicazioni, proteggi i tuoi dati in mobilità e segui il protocollo di emergenza in caso di furto o smarrimento del dispositivo.',
     category: 'privacy',

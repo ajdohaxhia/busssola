@@ -25,6 +25,7 @@ import { LocalizedLink } from '@/components/ui/LocalizedLink'
 import { PageHeader } from '@/components/ui/PageHeader'
 import { FaqAccordionClient } from '@/components/faq/FaqAccordionClient'
 import { JsonLd } from '@/components/seo/JsonLd'
+import { CONTACT_EMAIL } from '@/lib/seo-core'
 import { ALL_MODULES } from '@/data/modules/index'
 import { LIFE_HACKS } from '@/data/life-hacks'
 import { CIVIC_TEMPLATES } from '@/data/templates'
@@ -156,34 +157,43 @@ export function FaqPageView({ locale = 'it' }: { locale?: Locale }) {
     )
 }
 
-const IT_CREATOR_HIGHLIGHTS = [
-    {
-        icon: Compass,
-        title: 'Creatore di Busssola',
-        text: 'Adelajdo Haxhiaj ha creato Busssola per rendere la sicurezza online più chiara, pratica e accessibile.',
-    },
-    {
-        icon: ShieldCheck,
-        title: 'Educazione digitale concreta',
-        text: 'Il progetto raccoglie moduli su privacy, phishing, grooming, cyberbullismo, sextortion, reputazione digitale e supporto SOS.',
-    },
-    {
-        icon: Sparkles,
-        title: 'Credito e trasparenza',
-        text: 'Questa pagina collega il nome del creatore al progetto in modo esplicito, verificabile e leggibile anche dai motori di ricerca.',
-    },
-]
+const IT_CREATOR_PAGE = {
+    badge: 'Creatore del progetto',
+    name: 'Adelajdo Haxhiaj',
+    intro: 'Adelajdo Haxhiaj è il creatore di Busssola, una piattaforma gratuita e indipendente che aiuta cittadini, famiglie e scuole a orientarsi tra pratiche e diritti in Italia (fisco, lavoro, documenti, bonus) e sicurezza online (privacy, truffe, cyberbullismo).',
+    visitCta: 'Visita Busssola',
+    methodCta: 'Leggi il metodo editoriale',
+    highlights: [
+        {
+            title: 'Chi risponde dei contenuti',
+            text: 'Adelajdo Haxhiaj ha creato Busssola e ne risponde: ogni guida, kit e notizia viene pubblicata sotto la sua responsabilità, seguendo il metodo editoriale.',
+        },
+        {
+            title: 'Guide pratiche e gratuite',
+            text: 'Il sito raccoglie guide passo passo, kit per le pratiche, trucchi e notizie su fisco, INPS, lavoro, documenti, privacy, truffe e sicurezza online. Tutto è gratuito e senza registrazione.',
+        },
+        {
+            title: 'Progetto indipendente',
+            text: 'Busssola non è un ente pubblico, non ospita pubblicità e non riceve finanziamenti da aziende. Va avanti grazie al lavoro volontario del suo creatore e dei contributori su GitHub.',
+        },
+    ],
+    howHeading: 'Come lavora',
+    howBody:
+        'Le guide partono dalle fonti ufficiali: leggi, circolari e FAQ di Agenzia delle Entrate e INPS, pagine di ministeri, Regioni e Comuni, avvisi di autorità come Garante Privacy e Polizia Postale. Guide, kit e notizie elencano le fonti usate e la data dell’ultimo controllo. Le regole complete su verifiche, aggiornamenti e correzioni sono nel metodo editoriale.',
+    correctionsHeading: 'Correzioni e segnalazioni',
+    correctionsBefore:
+        'Quando un’informazione è sbagliata, Busssola la corregge e lo dice, con la data: è successo, per esempio, con la rettifica del 13 dicembre 2026 sul secondo acconto. Per segnalare un errore scrivi a ',
+    correctionsAfter: '.',
+    whyHeading: 'Perché questa pagina esiste',
+    whyP1: 'Per fidarti di una guida devi sapere chi c’è dietro. Questa pagina dice chi ha creato Busssola, come lavora e come contattarlo.',
+    whyP2: 'Il sito resta centrato sulla sua missione: offrire strumenti gratuiti, leggibili e senza allarmismi per capire regole, pratiche e rischi digitali e agire con più calma.',
+}
 
-const EN_CREATOR_HIGHLIGHT_ICONS = [Compass, ShieldCheck, Sparkles] as const
+const CREATOR_HIGHLIGHT_ICONS = [Compass, ShieldCheck, Sparkles] as const
 
 export function CreatorPageView({ locale = 'it' }: { locale?: Locale }) {
     const isEn = locale === 'en'
-    const highlights = isEn
-        ? EN_CREATOR_PAGE.highlights.map((item, idx) => ({
-              ...item,
-              icon: EN_CREATOR_HIGHLIGHT_ICONS[idx],
-          }))
-        : IT_CREATOR_HIGHLIGHTS
+    const t = isEn ? EN_CREATOR_PAGE : IT_CREATOR_PAGE
 
     return (
         <Container size="md" className="py-16 md:py-24 space-y-16">
@@ -192,18 +202,14 @@ export function CreatorPageView({ locale = 'it' }: { locale?: Locale }) {
             <header className="space-y-8">
                 <div className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-4 py-2 text-sm font-bold text-primary">
                     <UserRound className="h-4 w-4" />
-                    {isEn ? EN_CREATOR_PAGE.badge : 'Creatore del progetto'}
+                    {t.badge}
                 </div>
 
                 <div className="space-y-6 max-w-3xl">
                     <h1 className="text-5xl md:text-7xl font-display font-semibold tracking-tight text-foreground leading-tight">
-                        {isEn ? EN_CREATOR_PAGE.name : 'Adelajdo Haxhiaj'}
+                        {t.name}
                     </h1>
-                    <p className="text-xl md:text-2xl leading-relaxed text-secondary">
-                        {isEn
-                            ? EN_CREATOR_PAGE.intro
-                            : 'Adelajdo Haxhiaj è il creatore di Busssola, una piattaforma gratuita di educazione civica digitale per aiutare ragazzi, famiglie e scuole a orientarsi tra sicurezza online, privacy, truffe, cyberbullismo e benessere digitale.'}
-                    </p>
+                    <p className="text-xl md:text-2xl leading-relaxed text-secondary">{t.intro}</p>
                 </div>
 
                 <div className="flex flex-col sm:flex-row gap-3">
@@ -212,7 +218,7 @@ export function CreatorPageView({ locale = 'it' }: { locale?: Locale }) {
                         locale={locale}
                         className="inline-flex h-12 items-center justify-center rounded-xl bg-primary px-6 text-sm font-bold text-primary-foreground shadow-sm transition-colors hover:bg-primary-hover"
                     >
-                        {isEn ? EN_CREATOR_PAGE.visitCta : 'Visita Busssola'}
+                        {t.visitCta}
                         <ArrowRight className="ml-2 h-4 w-4" />
                     </LocalizedLink>
                     <LocalizedLink
@@ -220,39 +226,48 @@ export function CreatorPageView({ locale = 'it' }: { locale?: Locale }) {
                         locale={locale}
                         className="inline-flex h-12 items-center justify-center rounded-xl border border-border bg-surface px-6 text-sm font-bold text-foreground transition-colors hover:bg-surface-muted"
                     >
-                        {isEn ? EN_CREATOR_PAGE.methodCta : 'Leggi il metodo editoriale'}
+                        {t.methodCta}
                     </LocalizedLink>
                 </div>
             </header>
 
             <section className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                {highlights.map((item) => (
-                    <div key={item.title} className="rounded-2xl border border-border bg-surface p-6 space-y-4">
-                        <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                            <item.icon className="h-6 w-6" />
+                {t.highlights.map((item, idx) => {
+                    const Icon = CREATOR_HIGHLIGHT_ICONS[idx]
+                    return (
+                        <div key={item.title} className="rounded-2xl border border-border bg-surface p-6 space-y-4">
+                            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                                <Icon className="h-6 w-6" />
+                            </div>
+                            <div className="space-y-2">
+                                <h2 className="text-xl font-semibold tracking-tight text-foreground">{item.title}</h2>
+                                <p className="text-sm leading-relaxed text-secondary">{item.text}</p>
+                            </div>
                         </div>
-                        <div className="space-y-2">
-                            <h2 className="text-xl font-semibold tracking-tight text-foreground">{item.title}</h2>
-                            <p className="text-sm leading-relaxed text-secondary">{item.text}</p>
-                        </div>
-                    </div>
-                ))}
+                    )
+                })}
+            </section>
+
+            <section className="space-y-4 max-w-3xl">
+                <h2 className="text-2xl md:text-3xl font-display font-semibold tracking-tight text-foreground">{t.howHeading}</h2>
+                <p className="text-secondary leading-relaxed">{t.howBody}</p>
+            </section>
+
+            <section className="space-y-4 max-w-3xl">
+                <h2 className="text-2xl md:text-3xl font-display font-semibold tracking-tight text-foreground">{t.correctionsHeading}</h2>
+                <p className="text-secondary leading-relaxed">
+                    {t.correctionsBefore}
+                    <a href={`mailto:${CONTACT_EMAIL}`} className="font-semibold text-primary underline-offset-4 hover:underline">
+                        {CONTACT_EMAIL}
+                    </a>
+                    {t.correctionsAfter}
+                </p>
             </section>
 
             <section className="rounded-[2rem] border border-border bg-surface-muted p-8 md:p-10 space-y-4">
-                <h2 className="text-2xl md:text-3xl font-display font-semibold tracking-tight text-foreground">
-                    {isEn ? EN_CREATOR_PAGE.whyHeading : 'Perché questa pagina esiste'}
-                </h2>
-                <p className="text-secondary leading-relaxed">
-                    {isEn
-                        ? EN_CREATOR_PAGE.whyP1
-                        : 'Busssola dà credito in modo trasparente al suo creatore. Se cerchi “Adelajdo Haxhiaj” o “Adelajdo Haxhiaj Busssola”, questa pagina aiuta a collegare il nome della persona al progetto educativo pubblico su busssola.com.'}
-                </p>
-                <p className="text-secondary leading-relaxed">
-                    {isEn
-                        ? EN_CREATOR_PAGE.whyP2
-                        : 'Il sito resta centrato sulla sua missione: offrire strumenti gratuiti, leggibili e senza allarmismi per capire i rischi digitali e agire con più calma.'}
-                </p>
+                <h2 className="text-2xl md:text-3xl font-display font-semibold tracking-tight text-foreground">{t.whyHeading}</h2>
+                <p className="text-secondary leading-relaxed">{t.whyP1}</p>
+                <p className="text-secondary leading-relaxed">{t.whyP2}</p>
             </section>
 
             {isEn && <p className="text-xs text-muted">{EN_CREATOR_PAGE.courtesyNotice}</p>}

@@ -1415,7 +1415,7 @@ export const EN_TEMPLATES_MAP: Record<string, EnglishTemplateTranslation> = {
         summary:
             'Measure closed: the 100 euro Christmas Bonus applied only in 2024 (D.L. 113/2024 and D.L. 167/2024) and was not renewed for 2025 or 2026. The kit remains as an archive: requirements, the private-employer request and the NoiPA procedure of the time.',
         whenToUse:
-            'It is no longer used to claim the bonus: the measure is over. Use the kit only to understand how it worked or to check a 730/2024 tax return.',
+            'It is no longer used to claim the bonus: the measure is over. Use the kit only to understand how it worked or to check the tax return filed in 2025.',
         officialEntity: 'Ministry of Economy and Finance / Revenue Agency / NoiPA',
         disclaimer: EN_TEMPLATE_DISCLAIMER,
         documents: [
@@ -1425,23 +1425,23 @@ export const EN_TEMPLATES_MAP: Record<string, EnglishTemplateTranslation> = {
             'Written self-certification to the employer declaring estimated income not above 28,000 euro',
         ],
         steps: [
-            'Check the joint requirements: total annual income not above 28,000 euro (excluding the main home), sufficient gross IRPEF capacity on employment income and at least one dependent child.',
-            'Note: after D.L. 167/2024 a dependent spouse is no longer required; the measure also covered single, separated, divorced or cohabiting parents.',
-            'For private-sector employees: complete the written self-certification for your employer (withholding agent) with the personal details and tax codes of your children and cohabitant before the December payslip is processed.',
-            'For public employees (NoiPA): log in with SPID or CIE on noipa.mef.gov.it, open Services > Payroll > Request D.L. 113/2024 allowance and submit the request online.',
-            'If you changed employer during the year or had several part-time contracts: file the request with the last employer, attaching the previous Certificazione Unica (CU) forms so the working days are counted correctly.',
-            'If you could not file the request with your employer in time: you did not lose the amount; you could recover it as a credit in the 730/2027 or Redditi PF return.',
+            'There is nothing to claim today: the bonus applied only to 2024 and was not offered again for 2025 or 2026.',
+            'How it worked: it went to employees with total income of up to 28,000 euro (excluding the main home), at least one dependent child and gross tax on employment income higher than the deductions. After D.L. 167/2024 a dependent spouse was no longer required: it also covered single, separated, divorced or cohabiting parents.',
+            'In the private sector you asked your employer with a self-certification, and the employer paid the bonus with the December 2024 thirteenth-month salary. Public employees applied in the NoiPA private area.',
+            'If you had not asked your employer, you could claim it in the tax return filed in 2025: line C14 of the 730/2025 or line RC14 of the Redditi PF 2025 return. The ordinary deadlines ended on 30 September 2025 (730) and 31 October 2025 (Redditi PF).',
+            'If you received it without meeting the requirements, you paid it back in the same return (line C14, column 7, of the 730/2025).',
+            'If you think you were entitled to it and never received it, ask a CAF or an accountant whether you can still recover it with an amended return.',
         ],
         dontForget: [
-            'The measure is closed: do not file requests for 2025 or 2026, the employer cannot pay it',
-            'The bonus went to one household member only: if both parents work, only one could apply',
-            'The maximum 100 euro net amount was prorated by the days of employment in the year',
-            'If final income exceeded 28,000 euro or IRPEF capacity was missing, the bonus had to be returned in the year-end adjustment or 730',
+            'The measure is closed: for 2025 and 2026 the employer cannot pay it and there is nothing to claim in the tax return',
+            'It went to only one parent per household: if both worked, only one of them could receive it',
+            'The maximum amount of 100 euro was reduced in proportion to the days worked as an employee in 2024',
+            'If a website or a message presents it as still available, the information is out of date: do not send personal data to claim it',
         ],
         sources: [
-            { title: 'D.L. 167/2024 and Christmas Bonus rules (in Italian)', organization: 'MEF' },
-            { title: 'Revenue Agency circulars No. 19/E and 22/E (in Italian)', organization: 'Agenzia delle Entrate' },
-            { title: 'NoiPA request procedure of the time (in Italian)', organization: 'NoiPA' },
+            { title: 'Art. 2-bis of D.L. 113/2024: allowance of up to 100 euro for 2024 (in Italian)', organization: 'Normattiva' },
+            { title: 'Circular 22/E: Christmas Bonus 2024 with more beneficiaries (in Italian)', organization: 'Agenzia delle Entrate' },
+            { title: '730/2025 FAQ: the thirteenth-month bonus in the tax return (in Italian)', organization: 'Agenzia delle Entrate' },
         ],
         courtesyOfficeNote:
             'The measure is over: many websites still present it as available. The employer can no longer pay it and it cannot be recovered in a current tax return.',

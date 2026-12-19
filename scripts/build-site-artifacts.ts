@@ -7,7 +7,8 @@
  *  - public/feed.xml              → feed RSS delle novità verificate (IT)
  *  - public/en/feed.xml           → feed RSS delle novità inglesi (EN)
  *  - public/_redirects            → redirect 301 dai vecchi URL numerici delle lezioni IT
- *                                   (/moduli/{id}/lezione/{n}/) ai nuovi URL parlanti
+ *                                   (/moduli/{id}/lezione/{n}/) ai nuovi URL parlanti, e dalle
+ *                                   pagine tolte (src/data/seo/redirects.ts)
  *
  * Viene eseguito da `prebuild` e `predev` (vedi package.json) e scrive solo
  * dentro `public/`. Nessuna chiamata di rete, nessun dato personale.
@@ -33,6 +34,7 @@ import { getPublishedEnglishNews } from '../src/data/en/news'
 import { CATEGORY_LABELS, getCategoryLabel } from '../src/lib/categories'
 import { SITE_URL } from '../src/lib/seo-core'
 import { legacyLessonPath, lessonPath } from '../src/lib/lessonPath'
+import { RETIRED_PAGE_REDIRECTS } from '../src/data/seo/redirects'
 import {
     getPublishedEnModuleIds,
     getPublishedEnTemplateSlugs,
@@ -1161,7 +1163,8 @@ function buildEnglishFeed() {
 }
 
 /**
- * Redirect 301 dai vecchi URL numerici delle lezioni ai nuovi URL con slug.
+ * Redirect 301 dai vecchi URL numerici delle lezioni ai nuovi URL con slug,
+ * poi dalle pagine tolte e dai vecchi indirizzi senza pagina.
  * Formato compatibile con Cloudflare Pages e Netlify (max 2.000 regole statiche su Pages).
  */
 function buildRedirects() {
@@ -1169,15 +1172,29 @@ function buildRedirects() {
         '# AUTO-GENERATO da scripts/build-site-artifacts.ts — non modificare a mano.',
         '# Vecchi URL numerici delle lezioni -> URL parlanti (301 permanente).',
     ]
+    const sources = new Set<string>()
+    const add = (from: string, to: string) => {
+        if (sources.has(from)) throw new Error(`_redirects: sorgente duplicata ${from}`)
+        sources.add(from)
+        lines.push(`${from} ${to} 301`)
+    }
     for (const module of ALL_MODULES) {
         module.lessons.forEach((lesson, index) => {
             const from = legacyLessonPath(module.id, index + 1)
             const to = lessonPath(module.id, lesson)
-            lines.push(`${from} ${to} 301`)
-            lines.push(`${from.slice(0, -1)} ${to} 301`)
+            add(from, to)
+            add(from.slice(0, -1), to)
         })
     }
-    return { content: `${lines.join('\n')}\n`, count: lines.length - 2 }
+    lines.push('# Pagine tolte e vecchi indirizzi senza pagina (src/data/seo/redirects.ts).')
+    for (const { from, to } of RETIRED_PAGE_REDIRECTS) {
+        if (!from.endsWith('/') || !to.endsWith('/')) {
+            throw new Error(`_redirects: usa lo slash finale in ${from} -> ${to}`)
+        }
+        add(from, to)
+        add(from.slice(0, -1), to)
+    }
+    return { content: `${lines.join('\n')}\n`, count: sources.size }
 }
 
 function main() {
@@ -1216,7 +1233,7 @@ function main() {
     console.log(`✅ en/search-index.json: ${enItems.length} items (~${enSizeKb} KB)`)
     console.log(`✅ feed.xml: ${Math.min(CIVIC_NEWS.length, 50)} novità`)
     console.log(`✅ en/feed.xml: ready (en-GB)`)
-    console.log(`✅ _redirects: ${redirects.count} redirect 301 delle lezioni`)
+    console.log(`✅ _redirects: ${redirects.count} redirect 301`)
 }
 
 main()

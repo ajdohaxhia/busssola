@@ -836,7 +836,6 @@ out/novita/cassazione-controlli-fisco-conto-corrente-autorizzazione-obbligatoria
 out/novita/cie-aire-cartacea-2026/index.html
 out/novita/codice-della-strada-novita-multe-patenti-it-wallet-minicar-2026/index.html
 out/novita/comuni-accensione-riscaldamento-ottobre-2026/index.html
-out/novita/comuni-area-b-area-c-milano-divieti-ottobre-2026/index.html
 out/novita/comuni-bando-affitto-morosita-incolpevole-2026/index.html
 out/novita/comuni-tari-saldo-conguaglio-ottobre-2026/index.html
 out/novita/concordato-preventivo-biennale-codici-tributo-ravvedimento-fisco-2026/index.html
@@ -849,7 +848,6 @@ out/novita/disability-card-2026/index.html
 out/novita/falsa-pec-bancoposta-bonifico-in-attesa-di-conferma-phishing-dicembre-2026/index.html
 out/novita/false-multe-pagopa-send-sms-finte-app-banca-dicembre-2026/index.html
 out/novita/false-pec-procura-roma-polizia-postale-richiesta-documenti-hotel-immobiliari/index.html
-out/novita/falsi-allarmi-bomba-scuole-11-novembre-2026-polizia-postale-mim/index.html
 out/novita/falsi-premi-calendari-avvento-coop-conad-sanzioni-tributarie-zip-dicembre-2026/index.html
 out/novita/falsi-sms-nexi-carta-bloccata-truffe-acquisti-natale-2026/index.html
 out/novita/falso-badge-blu-meta-violazione-copyright-phishing-pagine-dicembre-2026/index.html
@@ -876,19 +874,12 @@ out/novita/isee-dsu-2026/index.html
 out/novita/it-wallet-app-io-2026/index.html
 out/novita/it-wallet-app-io-estensione-sperimentazione-nazionale-ottobre-2026/index.html
 out/novita/it-wallet-fase-pilota-novembre-2026-un-milione-cittadini/index.html
-out/novita/lodi-daspo-willy-rissa-valera-fratta-2026/index.html
-out/novita/lodi-rissa-minorenni-terminal-bus-2026/index.html
 out/novita/maggior-tutela-elettricita-2026-q3/index.html
-out/novita/manifestazioni-milano-italia-in-piazza-ottobre-2026/index.html
-out/novita/manifestazioni-ottobre-2026-viminale/index.html
 out/novita/manovra-bilancio-2027-novita-novembre-famiglie-lavoro-imprese/index.html
-out/novita/milano-zone-rosse-controlli-locali-2026/index.html
 out/novita/mintsloader-pec-falsi-solleciti-2026/index.html
-out/novita/mobilitazioni-scioperi-fine-ottobre-2026-trasporti-scuola/index.html
 out/novita/naspi-2026/index.html
 out/novita/negozi-auto-danneggiati-cortei-denunce-risarcimenti-2026/index.html
 out/novita/nuovo-codice-strada-2026/index.html
-out/novita/omicidi-2025-gang-giovanili-dati-viminale/index.html
 out/novita/partita-iva-online-artisti-professionisti-nuovo-servizio-agenzia-entrate/index.html
 out/novita/partita-iva-professionisti-servizio-online-agenzia-entrate-aa9-12/index.html
 out/novita/patente-crediti-cantieri-2026/index.html
@@ -917,8 +908,6 @@ out/novita/sanita-liste-attesa-report-agenas-pnla-fse-ricetta-elettronica-2026/i
 out/novita/scadenza-30-novembre-2026-rottamazione-quinquies-quater-riammessi-ader/index.html
 out/novita/scadenze-30-novembre-e-rottamazione-enti-locali-15-dicembre-2026/index.html
 out/novita/scadenze-fiscali-secondo-acconto-imposte-30-novembre-2026-guida-f24/index.html
-out/novita/sciopero-generale-31-ottobre-2026-scuola-servizi-pubblici/index.html
-out/novita/scuola-governo-ritira-tagli-organico-docenti-ata-manovra-2027/index.html
 out/novita/secondo-acconto-imposte-novembre-2026-istruzioni-ravvedimento-cpb-agenzia-entrate/index.html
 out/novita/secondo-acconto-imposte-novembre-2026/index.html
 out/novita/siisl-obbligo-pubblicazione-vacancy-incentivi-assunzioni-1-dicembre-2026/index.html
@@ -927,7 +916,6 @@ out/novita/spid-convenzioni-2027/index.html
 out/novita/successione-12-mesi-telematica/index.html
 out/novita/tregua-fiscale-dicembre-2026-stop-avvisi-bonari-agenzia-entrate/index.html
 out/novita/valutazione-base-disabilita-2026/index.html
-out/novita/violenze-milano-ottobre-2026-prefetture-lombarde/index.html
 out/novita/voltura-catastale-web-2026/index.html
 out/novita/whatsapp-furto-account-falsi-concorsi-2026/index.html
 out/pensioni-2027/index.html

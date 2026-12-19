@@ -11,6 +11,7 @@ import { lessonPath } from '@/lib/lessonPath'
 import { IL_POSTO_VUOTO } from '@/data/film'
 import { EDUCATION_REVIEWED_AT, TEACHER_PLANS } from '@/data/education'
 import { getAllRoutePairs, getAlternateLanguagesForPath, getPublishedEnStaticRoutes, STATIC_ROUTES } from '@/i18n/routes'
+import { isHeldFromIndex } from '@/lib/indexing'
 
 export const dynamic = 'force-static'
 
@@ -247,5 +248,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
         ...tips,
         ...templates,
         ...news,
-    ]
+    ].filter((item) => !isHeldFromIndex(item.url.slice(SITE_URL.length) || '/'))
 }

@@ -2,7 +2,7 @@ import { Module } from '@/types';
 
 export const modulo_05_grooming_minori: Module = {
     id: 'modulo-05-grooming-minori',
-    lastUpdated: '2024-05-13',
+    lastUpdated: '2026-12-13',
     title: 'Modulo 5: Grooming e Protezione Minori',
     description: 'Riconosci le fasi dell\'adescamento online, i segnali di allarme nei minori e i protocolli di intervento di Polizia Postale e Save the Children.',
     category: 'famiglia',
@@ -87,7 +87,7 @@ export const modulo_05_grooming_minori: Module = {
                     lastCheckedAt: '2026-05-14'
                 }
             ],
-            lastReviewedAt: '2024-05-13',
+            lastReviewedAt: '2026-11-12',
             qualityGatePassed: true
         },
         {
@@ -156,7 +156,7 @@ export const modulo_05_grooming_minori: Module = {
                     lastCheckedAt: '2026-05-14'
                 }
             ],
-            lastReviewedAt: '2024-05-13',
+            lastReviewedAt: '2026-12-06',
             qualityGatePassed: true
         }
     ]

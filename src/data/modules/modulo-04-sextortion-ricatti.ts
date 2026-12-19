@@ -87,7 +87,7 @@ export const modulo_04_sextortion_ricatti: Module = {
                     lastCheckedAt: '2026-05-14'
                 }
             ],
-            lastReviewedAt: '2024-05-13',
+            lastReviewedAt: '2026-12-06',
             qualityGatePassed: true
         },
         {
@@ -165,7 +165,7 @@ export const modulo_04_sextortion_ricatti: Module = {
                     lastCheckedAt: '2026-05-14'
                 }
             ],
-            lastReviewedAt: '2024-05-13',
+            lastReviewedAt: '2026-12-06',
             qualityGatePassed: true
         },
         {
@@ -240,7 +240,7 @@ export const modulo_04_sextortion_ricatti: Module = {
                     lastCheckedAt: '2026-11-27'
                 }
             ],
-            lastReviewedAt: '2024-05-13',
+            lastReviewedAt: '2026-12-06',
             qualityGatePassed: true
         },
         {
@@ -307,7 +307,7 @@ export const modulo_04_sextortion_ricatti: Module = {
                     lastCheckedAt: '2026-05-14'
                 }
             ],
-            lastReviewedAt: '2024-05-13',
+            lastReviewedAt: '2026-12-06',
             qualityGatePassed: true
         }
     ]

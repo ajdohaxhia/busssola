@@ -110,7 +110,7 @@ export const MODULES_MAP: ModuleMetadata[] = [
     "difficulty": "intermedia",
     "icon": "UserCheck",
     "category": "famiglia",
-    "lastUpdated": "2024-05-13",
+    "lastUpdated": "2026-12-13",
     "featuredType": "none"
   },
   {
@@ -158,7 +158,7 @@ export const MODULES_MAP: ModuleMetadata[] = [
     "difficulty": "base",
     "icon": "Smartphone",
     "category": "privacy",
-    "lastUpdated": "2024-05-13",
+    "lastUpdated": "2026-12-13",
     "featuredType": "none"
   },
   {

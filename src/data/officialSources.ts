@@ -1723,9 +1723,9 @@ export const OFFICIAL_SOURCES: Record<string, OfficialSource> = {
   },
   mefBonusNatale2026: {
     id: 'mefBonusNatale2026',
-    name: "Ministero dell'Economia e delle Finanze — D.L. 167/2024, Bonus Natale 2024 (misura conclusa)",
-    ente: "MEF",
-    url: "https://www.agenziaentrate.gov.it/portale/-/bonus-natale-2024-con-piu-beneficiari-in-una-circolare-i-chiarimenti-sulle-nuove-regole",
+    name: "Normattiva — D.L. 113/2024, art. 2-bis: Bonus Natale 2024 (misura conclusa)",
+    ente: "Normattiva",
+    url: "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:2024-08-09;113",
     category: "soldi",
     type: "ente istituzionale"
   },
@@ -1739,9 +1739,9 @@ export const OFFICIAL_SOURCES: Record<string, OfficialSource> = {
   },
   noipaBonusNatale2026: {
     id: 'noipaBonusNatale2026',
-    name: "NoiPA — Bonus Natale 2024 per il personale pubblico: procedura di allora (misura conclusa)",
+    name: "NoiPA — FAQ Bonus Natale 2024 per il personale pubblico (misura conclusa)",
     ente: "NoiPA / MEF",
-    url: "https://www.agenziaentrate.gov.it/portale/-/bonus-natale-2024-con-piu-beneficiari-in-una-circolare-i-chiarimenti-sulle-nuove-regole",
+    url: "https://noipa.mef.gov.it/cl/bonus-natale",
     category: "lavoro",
     type: "servizio ufficiale"
   },

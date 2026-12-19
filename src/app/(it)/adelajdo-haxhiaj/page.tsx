@@ -4,7 +4,7 @@ import { buildSeoMetadata, CREATOR_NAME, SITE_NAME } from '@/lib/seo'
 
 export const metadata: Metadata = buildSeoMetadata({
     title: `${CREATOR_NAME}, creatore di ${SITE_NAME}`,
-    description: `${CREATOR_NAME} è il creatore di ${SITE_NAME}, piattaforma gratuita di educazione civica digitale per sicurezza online, privacy, cyberbullismo, truffe e benessere digitale.`,
+    description: `${CREATOR_NAME} ha creato ${SITE_NAME}, guida gratuita e indipendente su pratiche, diritti e sicurezza online in Italia. Come lavora e come segnalare un errore.`,
     path: '/adelajdo-haxhiaj/',
     keywords: [
         CREATOR_NAME,

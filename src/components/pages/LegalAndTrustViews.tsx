@@ -4,6 +4,7 @@ import { LocalizedLink } from '@/components/ui/LocalizedLink'
 import { siteStats } from '@/config/siteStats'
 import type { Locale } from '@/i18n/locales'
 import { EN_TRUST_PAGES } from '@/data/en/pages/trust'
+import { CONTACT_EMAIL } from '@/lib/seo-core'
 
 export function PrivacyPageView({ locale = 'it' }: { locale?: Locale }) {
     if (locale === 'en') {
@@ -315,105 +316,128 @@ export function AccessibilityPageView({ locale = 'it' }: { locale?: Locale }) {
     )
 }
 
-export function EditorialMethodPageView({ locale = 'it' }: { locale?: Locale }) {
-    if (locale === 'en') {
-        const en = EN_TRUST_PAGES.editorialMethod
-        const cardMeta = [
-            { icon: BookOpen, cls: 'bg-primary/10 text-primary' },
-            { icon: Heart, cls: 'bg-sos/10 text-sos' },
-        ]
-        return (
-            <Container size="md" className="py-16 space-y-12">
-                <header className="space-y-4">
-                    <h1 className="text-4xl md:text-5xl font-display font-bold text-foreground tracking-tight">{en.title}</h1>
-                    <p className="text-xl text-secondary leading-relaxed">{en.subtitle}</p>
-                </header>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                    {en.cards.map((c, idx) => {
-                        const Icon = cardMeta[idx].icon
-                        return (
-                            <div key={c.title} className="p-8 rounded-2xl bg-surface border border-border space-y-4">
-                                <div className={`w-12 h-12 rounded-xl flex items-center justify-center ${cardMeta[idx].cls}`}>
-                                    <Icon size={24} />
-                                </div>
-                                <h3 className="text-xl font-bold text-foreground">{c.title}</h3>
-                                <p className="text-secondary text-sm leading-relaxed">{c.body}</p>
-                            </div>
-                        )
-                    })}
-                </div>
-                <article className="prose prose-slate max-w-none space-y-8 text-secondary leading-relaxed">
-                    <section className="space-y-4">
-                        <h2 className="text-2xl font-bold text-foreground">{en.processHeading}</h2>
-                        <p>{en.processIntro}</p>
-                        <ol className="list-decimal pl-5 space-y-2">
-                            {en.steps.map((s) => (
-                                <li key={s.title}>
-                                    <strong>{s.title}</strong> {s.text}
-                                </li>
-                            ))}
-                        </ol>
-                    </section>
-                    <section className="space-y-4">
-                        <h2 className="text-2xl font-bold text-foreground">{en.updatesHeading}</h2>
-                        <p>{en.updatesBody}</p>
-                    </section>
-                    <section className="space-y-4 border-t border-border pt-8">
-                        <h2 className="text-2xl font-bold text-foreground">{en.translationHeading}</h2>
-                        <p>{en.translationBody}</p>
-                    </section>
-                </article>
-            </Container>
-        )
-    }
+const IT_EDITORIAL_METHOD = {
+    title: 'Metodo editoriale',
+    subtitle: 'Come nascono, si verificano, si aggiornano e si correggono le guide di Busssola.',
+    cards: [
+        {
+            title: 'Semplicità, non banalità',
+            body: 'Evitiamo il gergo tecnico non necessario. Se dobbiamo spiegare la 2FA, non parliamo di “algoritmi TOTP” se non è utile a chi legge per proteggersi. Puntiamo alla chiarezza pratica.',
+        },
+        {
+            title: 'Sicurezza emotiva',
+            body: 'Molte minacce digitali puntano sulla paura, come sextortion e phishing. I nostri testi sono pensati per abbassare il battito cardiaco, non per alzarlo. Informiamo senza terrorizzare.',
+        },
+    ],
+    sourcesHeading: 'Da dove partono le guide',
+    sourcesBody:
+        'Ogni guida parte dalle fonti primarie: leggi su Normattiva e Gazzetta Ufficiale, circolari, messaggi e FAQ di INPS e Agenzia delle Entrate, pagine di ministeri, Regioni e Comuni, avvisi di autorità come Garante Privacy, ARERA e Polizia Postale. Giornali e blog possono segnalarci una novità, ma non bastano per scrivere una regola, un importo o una scadenza.',
+    processHeading: 'Come verifichiamo',
+    processIntro: 'Prima di pubblicare, e a ogni aggiornamento, ogni pagina passa da questi controlli:',
+    steps: [
+        {
+            title: 'Fonti visibili.',
+            text: 'Guide, kit e notizie elencano le fonti ufficiali usate e la data dell’ultimo controllo. Una guida, un kit o una notizia senza fonti ufficiali non va online: un controllo automatico blocca la pubblicazione.',
+        },
+        {
+            title: 'Numeri dalla fonte.',
+            text: 'Importi, soglie, percentuali e scadenze si prendono dal testo ufficiale, non da altri siti. Se due fonti ufficiali dicono cose diverse, lo scriviamo.',
+        },
+        {
+            title: 'Una sola versione.',
+            text: 'Quando un tema compare in più pagine (una guida, un kit, una notizia), le informazioni devono coincidere: se una cambia, si aggiornano anche le altre.',
+        },
+        {
+            title: 'Cosa fare adesso.',
+            text: 'Ogni guida risponde alla domanda «cosa devo fare adesso?» con passi concreti, in un linguaggio comprensibile anche a chi non è del mestiere.',
+        },
+    ],
+    updatesHeading: 'Ogni quanto ricontrolliamo',
+    updatesBody:
+        'Guide, kit, trucchi e notizie mostrano la data dell’ultimo controllo. Le guide su scadenze, importi e requisiti (fisco, INPS, bonus, lavoro) si ricontrollano quando cambia una norma, una circolare o una scadenza, e comunque almeno una volta l’anno. Le notizie tengono la loro data: quando una scadenza è passata o una misura è finita, lo scriviamo in cima alla pagina.',
+    correctionsHeading: 'Come correggiamo gli errori',
+    correctionsBody:
+        'Quando troviamo un errore lo correggiamo e lo diciamo. Nelle notizie scriviamo in cima cosa è cambiato e in che data, per esempio «Correzione del 13 dicembre 2026». Se l’errore riguardava una scadenza, un importo o un requisito importante, pubblichiamo anche una rettifica tra le novità, come abbiamo fatto per il secondo acconto 2026. Nelle guide e nei kit correggiamo il testo e aggiorniamo la data di controllo. Non cambiamo mai quella data senza aver davvero ricontrollato la pagina.',
+    reportHeading: 'Segnalare un errore',
+    reportBefore: 'Se trovi un errore o un’informazione superata, scrivi a ',
+    reportAfter:
+        ' indicando la pagina e cosa non torna, se puoi con il link alla fonte ufficiale. Leggiamo ogni segnalazione e, se l’errore c’è, correggiamo la pagina con la nota di correzione.',
+    limitsHeading: 'Cosa non facciamo',
+    limitsBody:
+        'Busssola non è un ente pubblico e non dà consulenza personalizzata: per il tuo caso rivolgiti all’ufficio competente, a un CAF, a un patronato o a un professionista. Non ospitiamo pubblicità e non riceviamo compensi per citare prodotti o servizi.',
+}
 
+export function EditorialMethodPageView({ locale = 'it' }: { locale?: Locale }) {
+    const isEn = locale === 'en'
+    const t = isEn ? EN_TRUST_PAGES.editorialMethod : IT_EDITORIAL_METHOD
+    const cardMeta = [
+        { icon: BookOpen, cls: 'bg-primary/10 text-primary' },
+        { icon: Heart, cls: 'bg-sos/10 text-sos' },
+    ]
     return (
         <Container size="md" className="py-16 space-y-12">
             <header className="space-y-4">
-                <h1 className="text-4xl md:text-5xl font-display font-bold text-foreground tracking-tight">Metodo Editoriale</h1>
-                <p className="text-xl text-secondary leading-relaxed">
-                    Come costruiamo i contenuti di Busssola: tra rigore tecnico e calma emotiva.
-                </p>
+                <h1 className="text-4xl md:text-5xl font-display font-bold text-foreground tracking-tight">{t.title}</h1>
+                <p className="text-xl text-secondary leading-relaxed">{t.subtitle}</p>
             </header>
-
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                <div className="p-8 rounded-2xl bg-surface border border-border space-y-4">
-                    <div className="w-12 h-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center">
-                        <BookOpen size={24} />
-                    </div>
-                    <h3 className="text-xl font-bold text-foreground">Semplicità, non banalità</h3>
-                    <p className="text-secondary text-sm leading-relaxed">
-                        Evitiamo il gergo tecnico non necessario. Se dobbiamo spiegare la 2FA, non parliamo di &quot;algoritmi TOTP&quot; se non è utile all&apos;utente per proteggersi. Puntiamo alla chiarezza pratica.
-                    </p>
-                </div>
-                <div className="p-8 rounded-2xl bg-surface border border-border space-y-4">
-                    <div className="w-12 h-12 rounded-xl bg-sos/10 text-sos flex items-center justify-center">
-                        <Heart size={24} />
-                    </div>
-                    <h3 className="text-xl font-bold text-foreground">Sicurezza Emotiva</h3>
-                    <p className="text-secondary text-sm leading-relaxed">
-                        Molte minacce digitali puntano sulla paura, come sextortion e phishing. Il nostro copy è progettato per abbassare il battito cardiaco, non per alzarlo. Informiamo senza terrorizzare.
-                    </p>
-                </div>
+                {t.cards.map((c, idx) => {
+                    const Icon = cardMeta[idx].icon
+                    return (
+                        <div key={c.title} className="p-8 rounded-2xl bg-surface border border-border space-y-4">
+                            <div className={`w-12 h-12 rounded-xl flex items-center justify-center ${cardMeta[idx].cls}`}>
+                                <Icon size={24} />
+                            </div>
+                            <h3 className="text-xl font-bold text-foreground">{c.title}</h3>
+                            <p className="text-secondary text-sm leading-relaxed">{c.body}</p>
+                        </div>
+                    )
+                })}
             </div>
-
             <article className="prose prose-slate max-w-none space-y-8 text-secondary leading-relaxed">
                 <section className="space-y-4">
-                    <h2 className="text-2xl font-bold text-foreground">Il nostro processo di verifica</h2>
-                    <p>Ogni modulo formativo attraversa tre fasi di revisione:</p>
+                    <h2 className="text-2xl font-bold text-foreground">{t.sourcesHeading}</h2>
+                    <p>{t.sourcesBody}</p>
+                </section>
+                <section className="space-y-4">
+                    <h2 className="text-2xl font-bold text-foreground">{t.processHeading}</h2>
+                    <p>{t.processIntro}</p>
                     <ol className="list-decimal pl-5 space-y-2">
-                        <li><strong>Accuratezza Tecnica:</strong> Le procedure descritte devono essere realmente efficaci contro le minacce dichiarate.</li>
-                        <li><strong>Accessibilità Linguistica:</strong> Il testo viene testato per essere comprensibile da un pubblico non specialista (ragazzi e genitori).</li>
-                        <li><strong>Orientamento all&apos;Azione:</strong> Ogni lezione deve rispondere alla domanda: &quot;Cosa devo fare adesso?&quot;.</li>
+                        {t.steps.map((s) => (
+                            <li key={s.title}>
+                                <strong>{s.title}</strong> {s.text}
+                            </li>
+                        ))}
                     </ol>
                 </section>
-
                 <section className="space-y-4">
-                    <h2 className="text-2xl font-bold text-foreground">Aggiornamenti</h2>
+                    <h2 className="text-2xl font-bold text-foreground">{t.updatesHeading}</h2>
+                    <p>{t.updatesBody}</p>
+                </section>
+                <section className="space-y-4">
+                    <h2 className="text-2xl font-bold text-foreground">{t.correctionsHeading}</h2>
+                    <p>{t.correctionsBody}</p>
+                </section>
+                <section className="space-y-4">
+                    <h2 className="text-2xl font-bold text-foreground">{t.reportHeading}</h2>
                     <p>
-                        Il mondo digitale cambia ogni mese. Revisioniamo ciclicamente i nostri moduli per assicurarci che gli screenshot (ove presenti) e le procedure siano ancora validi per le ultime versioni dei software e dei social media più diffusi.
+                        {t.reportBefore}
+                        <a href={`mailto:${CONTACT_EMAIL}`} className="font-semibold text-primary underline-offset-4 hover:underline">
+                            {CONTACT_EMAIL}
+                        </a>
+                        {t.reportAfter}
                     </p>
                 </section>
+                <section className="space-y-4">
+                    <h2 className="text-2xl font-bold text-foreground">{t.limitsHeading}</h2>
+                    <p>{t.limitsBody}</p>
+                </section>
+                {isEn && (
+                    <section className="space-y-4 border-t border-border pt-8">
+                        <h2 className="text-2xl font-bold text-foreground">{EN_TRUST_PAGES.editorialMethod.translationHeading}</h2>
+                        <p>{EN_TRUST_PAGES.editorialMethod.translationBody}</p>
+                    </section>
+                )}
             </article>
         </Container>
     )

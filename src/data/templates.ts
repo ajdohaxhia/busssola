@@ -13,8 +13,8 @@ const src = (title: string, organization: string, url: string): Source => ({
     lastCheckedAt: D,
 })
 
-function pack(partial: Omit<CivicTemplate, 'disclaimer' | 'lastReviewedAt'>): CivicTemplate {
-    return { ...partial, disclaimer: DISCLAIMER, lastReviewedAt: D }
+function pack(partial: Omit<CivicTemplate, 'disclaimer' | 'lastReviewedAt'> & { lastReviewedAt?: string }): CivicTemplate {
+    return { ...partial, disclaimer: DISCLAIMER, lastReviewedAt: partial.lastReviewedAt ?? D }
 }
 
 export const CIVIC_TEMPLATES: CivicTemplate[] = [
@@ -1002,7 +1002,7 @@ export const CIVIC_TEMPLATES: CivicTemplate[] = [
         shortTitle: 'Bonus Natale 2024',
         category: 'soldi',
         summary: 'Misura conclusa: il Bonus Natale da 100 euro valeva solo per il 2024 (D.L. 113/2024 e D.L. 167/2024) e non è stato riproposto per il 2025 né per il 2026. Il kit resta come archivio: requisiti, fac-simile per il datore privato e procedura NoiPA di allora.',
-        whenToUse: 'Non serve più per richiedere il bonus: la misura è finita. Usa il kit solo per capire come funzionava o per controllare un 730 del 2024.',
+        whenToUse: 'Non serve più per richiedere il bonus: la misura è finita. Usa il kit solo per capire come funzionava o per controllare la dichiarazione dei redditi presentata nel 2025.',
         estimatedMinutes: 15,
         officialEntity: 'Ministero dell\'Economia e delle Finanze / Agenzia delle Entrate / NoiPA',
         documents: [
@@ -1012,27 +1012,29 @@ export const CIVIC_TEMPLATES: CivicTemplate[] = [
             'Autocertificazione scritta al datore di lavoro con dichiarazione di reddito presunto non superiore a 28.000 euro'
         ],
         steps: [
-            'Verifica il possesso congiunto dei requisiti: reddito complessivo annuo non superiore a 28.000 euro (esclusa abitazione principale), capienza IRPEF lorda sui redditi di lavoro dipendente e almeno un figlio fiscalmente a carico.',
-            'Nota bene: a seguito del D.L. 167/2024 non è più richiesto avere il coniuge a carico; la misura spetta anche a genitori single, separati, divorziati o conviventi.',
-            'Per dipendenti del settore privato: compila l\'autocertificazione scritta indirizzata al tuo datore di lavoro (sostituto d\'imposta) indicando i dati anagrafici e i codici fiscali di figli e convivente prima dell\'elaborazione del cedolino di dicembre.',
-            'Per dipendenti pubblici (NoiPA): accedi con SPID o CIE su noipa.mef.gov.it, entra nella sezione Servizi -> Stipendiali -> Richiesta indennità D.L. 113/2024 e inoltra la richiesta online.',
-            'Se cambi datore di lavoro nel corso dell\'anno o hai più contratti part-time: presenta la richiesta all\'ultimo datore allegando le Certificazioni Uniche (CU) precedenti per il corretto conteggio dei giorni lavorati.',
-            'Se non riesci a presentare la richiesta in tempo al datore di lavoro: non perdi l\'importo; potrai recuperarlo direttamente a credito nel Modello 730/2027 o Redditi PF.'
+            'Oggi non c’è nulla da richiedere: il bonus valeva solo per il 2024 e non è stato riproposto per il 2025 né per il 2026.',
+            'Come funzionava: spettava ai lavoratori dipendenti con reddito complessivo fino a 28.000 euro (esclusa l’abitazione principale), almeno un figlio fiscalmente a carico e imposta lorda sui redditi di lavoro dipendente superiore alle detrazioni. Dopo il D.L. 167/2024 non serviva più il coniuge a carico: valeva anche per genitori soli, separati, divorziati o conviventi.',
+            'Nel settore privato si chiedeva con un’autocertificazione al datore di lavoro, che pagava il bonus con la tredicesima di dicembre 2024. I dipendenti pubblici facevano la richiesta nell’area riservata NoiPA.',
+            'Chi non l’aveva chiesto al datore di lavoro poteva ottenerlo nella dichiarazione dei redditi presentata nel 2025: rigo C14 del 730/2025 o rigo RC14 del Modello Redditi PF 2025. I termini ordinari sono scaduti il 30 settembre 2025 (730) e il 31 ottobre 2025 (Redditi PF).',
+            'Chi l’aveva ricevuto senza averne diritto lo ha restituito nella stessa dichiarazione (rigo C14, colonna 7, del 730/2025).',
+            'Se pensi di averne avuto diritto e non l’hai mai ricevuto, chiedi a un CAF o a un commercialista se puoi ancora recuperarlo con una dichiarazione integrativa.'
         ],
         dontForget: [
-            'La misura è conclusa: non presentare richieste per il 2025 o il 2026, il datore non può erogarla',
-            'Il bonus spetta a un solo componente del nucleo familiare: se entrambi i genitori lavorano, uno solo può fare richiesta',
-            'L\'importo massimo di 100 euro netti è riparametrato in base ai giorni di lavoro dipendente effettuati nell\'anno',
-            'Se a consuntivo il reddito supera i 28.000 euro o manca la capienza, il bonus dovrà essere restituito in sede di conguaglio o 730'
+            'La misura è conclusa: per il 2025 e il 2026 il datore di lavoro non può erogarla e non c’è nulla da chiedere nella dichiarazione dei redditi',
+            'Spettava a un solo genitore per nucleo: se lavoravano entrambi, poteva riceverlo solo uno dei due',
+            'L’importo massimo di 100 euro era ridotto in proporzione ai giorni di lavoro dipendente del 2024',
+            'Se un sito o un messaggio te lo propone come ancora attivo, l’informazione è superata: non inviare dati personali per richiederlo'
         ],
         officialLinks: ['mefBonusNatale2026', 'adeBonusNataleCirc19', 'noipaBonusNatale2026'],
         relatedGuide: '/moduli/modulo-25-fisco-cittadini',
         relatedNews: ['bonus-natale-100-euro-guida-modulo-noipa-2026'],
         sources: [
-            src('D.L. 167/2024 e disposizioni Bonus Natale', 'MEF', 'https://www.agenziaentrate.gov.it/portale/-/bonus-natale-2024-con-piu-beneficiari-in-una-circolare-i-chiarimenti-sulle-nuove-regole'),
-            src('Circolari applicative n. 19/E e 22/E Bonus Natale', 'Agenzia delle Entrate', 'https://www.agenziaentrate.gov.it/portale/-/bonus-natale-2024-con-piu-beneficiari-in-una-circolare-i-chiarimenti-sulle-nuove-regole'),
-            src('Procedura richiesta indennità', 'NoiPA', 'https://www.agenziaentrate.gov.it/portale/-/bonus-natale-2024-con-piu-beneficiari-in-una-circolare-i-chiarimenti-sulle-nuove-regole'),
+            { ...src('Art. 2-bis D.L. 113/2024: indennità fino a 100 euro per il 2024', 'Normattiva', 'https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:2024-08-09;113'), usedFor: 'Norma e requisiti', lastCheckedAt: '2026-12-19' },
+            { ...src('Circolare 22/E: Bonus Natale 2024 con più beneficiari', 'Agenzia delle Entrate', 'https://www.agenziaentrate.gov.it/portale/-/bonus-natale-2024-con-piu-beneficiari-in-una-circolare-i-chiarimenti-sulle-nuove-regole'), usedFor: 'Requisiti dopo il D.L. 167/2024', lastCheckedAt: '2026-12-19' },
+            { ...src('FAQ 730/2025: il bonus tredicesima nella dichiarazione dei redditi', 'Agenzia delle Entrate', 'https://www.agenziaentrate.gov.it/portale/le-risposte-alle-domande-piu-frequenti-730-2025'), usedFor: 'Recupero e restituzione nel 730/2025', lastCheckedAt: '2026-12-19' },
         ],
+        // Ricontrollato sulle fonti ufficiali il 19 dicembre 2026 (audit dei contenuti, fase 1).
+        lastReviewedAt: '2026-12-19',
     }),
     pack({
         slug: 'esenzione-canone-rai-non-detenzione',

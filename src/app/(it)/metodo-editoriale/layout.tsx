@@ -2,9 +2,9 @@ import { buildSeoMetadata } from '@/lib/seo'
 
 export const metadata = buildSeoMetadata({
     title: 'Metodo editoriale',
-    description: 'Il metodo editoriale di Busssola: rigore tecnico, linguaggio chiaro, sicurezza emotiva e contenuti verificati per la cittadinanza digitale.',
+    description: 'Come lavora Busssola: fonti ufficiali, controlli prima di pubblicare, revisioni periodiche e correzioni dichiarate con la data. E come segnalare un errore.',
     path: '/metodo-editoriale/',
-    keywords: ['metodo editoriale Busssola', 'contenuti sicurezza digitale verificati', 'educazione digitale senza allarmismi'],
+    keywords: ['metodo editoriale Busssola', 'fonti ufficiali Busssola', 'come correggiamo gli errori', 'segnalare un errore Busssola'],
 })
 
 export default function MetodoEditorialeLayout({ children }: { children: React.ReactNode }) {

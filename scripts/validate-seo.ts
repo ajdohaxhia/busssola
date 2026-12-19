@@ -1,4 +1,7 @@
 import fs from 'fs'
+import { NOINDEX_IT_PATHS } from '../src/data/seo/indexing'
+import { RETIRED_PAGE_REDIRECTS } from '../src/data/seo/redirects'
+import { getAlternateLanguagesForPath } from '../src/i18n/routes'
 
 function attr(html: string, pattern: RegExp) {
     return html.match(pattern)?.[1] ?? null
@@ -119,6 +122,50 @@ function main() {
         } else {
             console.log('  ✅ out/sitemap.xml excludes noindex routes')
         }
+    }
+
+    // Pagine fuori dall'indice per scelta editoriale (src/data/seo/indexing.ts):
+    // noindex nella pagina italiana e nel suo gemello inglese, e nessuna delle due in sitemap.
+    // Le pagine tolte (src/data/seo/redirects.ts) non devono più esistere in out/.
+    if (fs.existsSync('./out/sitemap.xml')) {
+        const sitemap = fs.readFileSync('./out/sitemap.xml', 'utf-8')
+        const inSitemap = new Set([...sitemap.matchAll(/<loc>https:\/\/busssola\.com(.*?)<\/loc>/g)].map((m) => m[1] || '/'))
+        const held: string[] = []
+        for (const itPath of NOINDEX_IT_PATHS) {
+            held.push(itPath)
+            const en = getAlternateLanguagesForPath(itPath)?.en
+            if (en) held.push(en.replace('https://busssola.com', ''))
+        }
+        let heldErrors = 0
+        for (const p of held) {
+            const file = `./out${p}index.html`
+            if (!fs.existsSync(file)) {
+                console.error(`  ❌ Noindex page missing in out/: ${p}`)
+                heldErrors++
+                continue
+            }
+            const robots = attr(fs.readFileSync(file, 'utf-8'), /<meta name="robots" content="(.*?)"/i) ?? ''
+            if (!robots.includes('noindex')) {
+                console.error(`  ❌ ${p} should be noindex (src/data/seo/indexing.ts), robots="${robots}"`)
+                heldErrors++
+            }
+            if (inSitemap.has(p)) {
+                console.error(`  ❌ out/sitemap.xml lists noindex page ${p}`)
+                heldErrors++
+            }
+        }
+        for (const { from } of RETIRED_PAGE_REDIRECTS) {
+            if (fs.existsSync(`./out${from}index.html`)) {
+                console.error(`  ❌ ${from} still exists in out/ but has a redirect in src/data/seo/redirects.ts`)
+                heldErrors++
+            }
+            if (inSitemap.has(from)) {
+                console.error(`  ❌ out/sitemap.xml lists redirected page ${from}`)
+                heldErrors++
+            }
+        }
+        if (heldErrors) failed = true
+        else console.log(`  ✅ ${held.length} pages held from the index, ${RETIRED_PAGE_REDIRECTS.length} retired pages redirected`)
     }
 
     if (failed) process.exit(1)

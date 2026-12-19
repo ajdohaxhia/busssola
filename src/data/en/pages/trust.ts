@@ -204,37 +204,54 @@ export const EN_TRUST_PAGES = {
         reportBodyAfter: '. Your experience helps us improve.',
     },
     editorialMethod: {
-        title: 'Editorial Method',
-        subtitle: 'How we build Busssola content: balancing technical rigour with emotional calm.',
+        title: 'Editorial method',
+        subtitle: 'How Busssola guides are written, checked, updated and corrected.',
         cards: [
             {
                 title: 'Simplicity, not oversimplification',
-                body: 'We avoid unnecessary technical jargon. If we need to explain 2FA, we do not talk about “TOTP algorithms” unless that helps the user protect themselves. We aim for practical clarity.',
+                body: 'We avoid unnecessary technical jargon. If we need to explain 2FA, we do not talk about “TOTP algorithms” unless that helps the reader protect themselves. We aim for practical clarity.',
             },
             {
-                title: 'Emotional Safety',
-                body: 'Many digital threats rely on fear, such as sextortion and phishing. Our copy is designed to lower your heart rate, not raise it. We inform without causing panic.',
+                title: 'Emotional safety',
+                body: 'Many digital threats rely on fear, such as sextortion and phishing. Our texts are written to lower your heart rate, not raise it. We inform without causing panic.',
             },
         ],
-        processHeading: 'Our verification process',
-        processIntro: 'Each training module goes through three review stages:',
+        sourcesHeading: 'Where the guides start',
+        sourcesBody:
+            'Every guide starts from primary sources: laws on Normattiva and in the Gazzetta Ufficiale, circulars, notices and FAQs from INPS and the Revenue Agency (Agenzia delle Entrate), pages of ministries, regions and municipalities, and notices from authorities such as the Data Protection Authority (Garante Privacy), ARERA and the Postal Police. Newspapers and blogs may point us to news, but they are not enough to state a rule, an amount or a deadline.',
+        processHeading: 'How we check',
+        processIntro: 'Before publishing, and at every update, each page goes through these checks:',
         steps: [
             {
-                title: 'Technical Accuracy:',
-                text: 'The procedures described must be genuinely effective against the stated threats.',
+                title: 'Visible sources.',
+                text: 'Guides, kits and news list the official sources used and the date of the last check. A guide, kit or news item without official sources does not go online: an automatic check blocks publication.',
             },
             {
-                title: 'Linguistic Accessibility:',
-                text: 'The text is tested so it is understandable by a non-specialist audience (young people and parents).',
+                title: 'Figures from the source.',
+                text: 'Amounts, thresholds, percentages and deadlines are taken from the official text, not from other websites. If two official sources say different things, we say so.',
             },
             {
-                title: 'Action Orientation:',
-                text: 'Every lesson must answer the question: “What do I need to do right now?”.',
+                title: 'One version only.',
+                text: 'When a topic appears on several pages (a guide, a kit, a news item), the information must match: if one changes, the others are updated too.',
+            },
+            {
+                title: 'What to do now.',
+                text: 'Every guide answers the question “what do I need to do now?” with concrete steps, in language that non-specialists can follow.',
             },
         ],
-        updatesHeading: 'Updates',
+        updatesHeading: 'How often we recheck',
         updatesBody:
-            'The digital world changes every month. We periodically review our modules to ensure that screenshots (where present) and procedures remain valid for the latest versions of the most widely used software and social media.',
+            'Guides, kits, tips and news show the date of the last check. Guides on deadlines, amounts and requirements (tax, INPS, bonuses, work) are rechecked when a law, a circular or a deadline changes, and in any case at least once a year. News items keep their date: when a deadline has passed or a measure has ended, we say so at the top of the page.',
+        correctionsHeading: 'How we correct mistakes',
+        correctionsBody:
+            'When we find a mistake, we fix it and say so. In news items we write at the top what changed and when, for example “Correction of 13 December 2026”. If the mistake concerned an important deadline, amount or requirement, we also publish a correction in the news section, as we did for the second 2026 tax advance. In guides and kits we fix the text and update the date of the last check. We never change that date without actually rechecking the page.',
+        reportHeading: 'Report a mistake',
+        reportBefore: 'If you find a mistake or out-of-date information, write to ',
+        reportAfter:
+            ' with the page and what is wrong, and if you can a link to the official source. We read every report and, if the mistake is real, we fix the page and add the correction note.',
+        limitsHeading: 'What we do not do',
+        limitsBody:
+            'Busssola is not a public body and does not give personal advice: for your own case, contact the competent office, a CAF, a patronato or a professional. We do not carry advertising and we are not paid to mention products or services.',
         translationHeading: 'Note on English translations',
         translationBody:
             'English pages are courtesy translations of the Italian original. Official Italian sources always prevail, dates and links come from a single shared source of truth.',

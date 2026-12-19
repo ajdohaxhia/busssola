@@ -299,7 +299,7 @@ export const EN_PROFILE_PAGE = {
 export const EN_CREATOR_PAGE = {
     seoTitle: 'Adelajdo Haxhiaj, creator of Busssola',
     seoDescription:
-        'Adelajdo Haxhiaj is the creator of Busssola, a free civic and digital-education platform covering Italian public procedures, online safety, privacy and consumer rights.',
+        'Adelajdo Haxhiaj created Busssola, a free and independent guide to Italian procedures, rights and online safety. How the work is done and how to report a mistake.',
     keywords: [
         'Adelajdo Haxhiaj',
         'Adelajdo Haxhiaj Busssola',
@@ -309,28 +309,34 @@ export const EN_CREATOR_PAGE = {
     badge: 'Project Creator',
     name: 'Adelajdo Haxhiaj',
     intro:
-        'Adelajdo Haxhiaj is the creator of Busssola, a free digital civic-education platform helping residents, students, families and schools navigate Italian public procedures, online safety, privacy and scams.',
+        'Adelajdo Haxhiaj is the creator of Busssola, a free and independent platform that helps residents, families and schools find their way through procedures and rights in Italy (tax, work, documents, bonuses) and online safety (privacy, scams, cyberbullying).',
     visitCta: 'Visit Busssola',
     methodCta: 'Read our editorial method',
     highlights: [
         {
-            title: 'Creator of Busssola',
-            text: 'Adelajdo Haxhiaj created Busssola to make Italian civic procedures and online safety clearer, more practical and accessible to everyone.',
+            title: 'Accountable for the content',
+            text: 'Adelajdo Haxhiaj created Busssola and is accountable for it: every guide, kit and news item is published under that responsibility, following the editorial method.',
         },
         {
-            title: 'Practical Digital Education',
-            text: 'The project brings together step-by-step guides on privacy, phishing, identity documents, workplace rights, online scams and SOS emergency support.',
+            title: 'Practical, free guides',
+            text: 'The site brings together step-by-step guides, kits for procedures, tips and news on tax, INPS, work, documents, privacy, scams and online safety. Everything is free and needs no sign-up.',
         },
         {
-            title: 'Credit and Transparency',
-            text: 'This page openly links the creator’s name to the project in a transparent, verifiable way for readers and search engines alike.',
+            title: 'Independent project',
+            text: 'Busssola is not a public body, carries no advertising and receives no corporate funding. It runs on the volunteer work of its creator and of contributors on GitHub.',
         },
     ],
+    howHeading: 'How the work is done',
+    howBody:
+        'Guides start from official sources: laws, circulars and FAQs from the Revenue Agency (Agenzia delle Entrate) and INPS, pages of ministries, regions and municipalities, and notices from authorities such as the Data Protection Authority (Garante Privacy) and the Postal Police. Guides, kits and news list the sources used and the date of the last check. The full rules on checks, updates and corrections are in the editorial method.',
+    correctionsHeading: 'Corrections and reports',
+    correctionsBefore:
+        'When information is wrong, Busssola fixes it and says so, with the date: this happened, for example, with the correction of 13 December 2026 on the second tax advance. To report a mistake, write to ',
+    correctionsAfter: '.',
     whyHeading: 'Why this page exists',
-    whyP1:
-        'Busssola gives transparent credit to its creator. If you search for “Adelajdo Haxhiaj” or “Adelajdo Haxhiaj Busssola”, this page connects his name clearly with the public educational platform on busssola.com.',
+    whyP1: 'To trust a guide, you need to know who is behind it. This page says who created Busssola, how the work is done and how to get in touch.',
     whyP2:
-        'The website stays focused on its core mission: offering free, readable, alarm-free tools so people understand administrative rules and digital risks calmly.',
+        'The website stays focused on its core mission: offering free, readable, alarm-free tools so people understand rules, procedures and digital risks and act more calmly.',
     courtesyNotice: 'This is a courtesy translation. The official Italian sources prevail.',
 }
 

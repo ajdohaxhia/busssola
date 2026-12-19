@@ -8,41 +8,48 @@ export const LIFE_HACKS: LifeHack[] = [
         target: ["lavoratori", "famiglie", "cittadini"],
         difficulty: "facile",
         time: "10 minuti",
-        benefit: "Capire perché il bonus non spetta più e come controllare un 730 del 2024 che lo ha incluso",
-        summary: "Misura conclusa: il Bonus Natale da 100 euro è stato pagato solo nel 2024 e non è stato riproposto per il 2025 e il 2026. Il trucco resta come archivio della procedura D.L. 167/2024.",
-        whyUseful: "Serve a non perdere tempo: molti siti lo presentano ancora come disponibile, ma il datore di lavoro non può più erogarlo né recuperarlo nel 730.",
+        benefit: "Capire perché il bonus non spetta più e dove trovarlo nella dichiarazione dei redditi presentata nel 2025",
+        summary: "Misura conclusa: il Bonus Natale da 100 euro valeva solo per il 2024 e non è stato riproposto per il 2025 e il 2026. Il trucco resta come archivio della procedura D.L. 167/2024.",
+        whyUseful: "Serve a non perdere tempo: alcune pagine lo presentano ancora come disponibile, ma per il 2025 e il 2026 non spetta e non si può chiedere né al datore di lavoro né nella dichiarazione dei redditi.",
         steps: [
-            "Verifica di avere reddito annuo stimato entro i 28.000€, almeno un figlio a carico e capienza IRPEF lorda.",
-            "Recupera il codice fiscale del figlio (o figli) fiscalmente a carico e del coniuge o convivente.",
-            "Se lavori nel privato: compila la dichiarazione scritta indicando di aver diritto all'indennità e consegnala al datore prima della chiusura buste paga di dicembre.",
-            "Se sei dipendente pubblico: accedi all'area riservata NoiPA > Servizi Stipendiali > Richiesta indennità D.L. 113/2024 e conferma i dati.",
-            "Se non fai in tempo prima di dicembre, conserva i documenti: potrai richiedere i 100 euro nel Modello 730 a credito d'imposta."
+            "Oggi non c'è nulla da richiedere: il bonus valeva solo per il 2024 e non è stato riproposto per il 2025 né per il 2026.",
+            "Nel 2024 spettava ai dipendenti con reddito fino a 28.000 euro, almeno un figlio a carico e imposta lorda superiore alle detrazioni.",
+            "Si chiedeva al datore di lavoro con un'autocertificazione, o nell'area riservata NoiPA per i dipendenti pubblici, e arrivava con la tredicesima di dicembre 2024.",
+            "Chi non l'aveva chiesto poteva ottenerlo nella dichiarazione dei redditi presentata nel 2025: rigo C14 del 730/2025 o rigo RC14 del Modello Redditi PF 2025.",
+            "Per controllare se l'hai ricevuto, guarda la Certificazione Unica 2025 e il rigo C14 del tuo 730/2025."
         ],
-        whatYouNeed: ["Codice fiscale tuo e dei figli a carico", "Codice fiscale del coniuge/convivente", "Stima del reddito complessivo annuo"],
+        whatYouNeed: ["Certificazione Unica 2025", "Dichiarazione dei redditi presentata nel 2025 (730 o Redditi PF)"],
         officialLinks: ["mefBonusNatale2026", "adeBonusNataleCirc19", "noipaBonusNatale2026"],
         commonErrors: [
-            "Richiedere il bonus due volte se entrambi i genitori lavorano (spetta a un solo genitore per nucleo)",
-            "Dimenticare di presentare la domanda scritta prima dell'elaborazione della tredicesima",
-            "Richiederlo se l'imposta lorda è azzerata dalle detrazioni (mancanza di capienza fiscale)"
+            "Cercare di richiederlo per il 2025 o il 2026: la misura non esiste più",
+            "Fidarsi di pagine o messaggi che lo presentano ancora come attivo"
         ],
         limitations: [
             "Misura conclusa: valeva solo per il periodo d'imposta 2024 e non è stata riproposta per il 2025 né per il 2026",
-            "Non spetta ai titolari di partita IVA o ai pensionati (riservato al lavoro dipendente)",
-            "L'importo di 100€ è riparametrato sui giorni di detrazione da lavoro prestati nell'anno"
+            "Non spettava ai titolari di partita IVA né ai pensionati: era riservato al lavoro dipendente",
+            "L'importo di 100€ era ridotto in proporzione ai giorni di lavoro dipendente del 2024"
         ],
         relatedGuides: ["/moduli/modulo-25-fisco-cittadini"],
         relatedChecklists: ["Bonus fiscali e detrazioni"],
         sources: [
             {
-                title: "MEF — Disposizioni Bonus Natale e D.L. 167/2024",
-                organization: "MEF",
+                title: "Agenzia delle Entrate — FAQ 730/2025: il bonus tredicesima nella dichiarazione dei redditi",
+                organization: "Agenzia delle Entrate",
+                url: "https://www.agenziaentrate.gov.it/portale/le-risposte-alle-domande-piu-frequenti-730-2025",
+                type: "official",
+                usedFor: "Recupero e restituzione nel 730/2025",
+                lastCheckedAt: "2026-12-19"
+            },
+            {
+                title: "Agenzia delle Entrate — Circolare 22/E: Bonus Natale 2024 con più beneficiari",
+                organization: "Agenzia delle Entrate",
                 url: "https://www.agenziaentrate.gov.it/portale/-/bonus-natale-2024-con-piu-beneficiari-in-una-circolare-i-chiarimenti-sulle-nuove-regole",
                 type: "official",
                 usedFor: "Requisiti della misura 2024, conclusa",
-                lastCheckedAt: "2026-12-13"
+                lastCheckedAt: "2026-12-19"
             }
         ],
-        lastReviewedAt: "2026-12-13",
+        lastReviewedAt: "2026-12-19",
         badges: ["Soldi", "Lavoro", "Risparmia tempo"]
     },
     {
@@ -365,10 +372,10 @@ export const LIFE_HACKS: LifeHack[] = [
                 url: "https://www.anagrafenazionale.interno.it/",
                 type: "official",
                 usedFor: "Erogazione servizi",
-                lastCheckedAt: "2024-05-20"
+                lastCheckedAt: "2026-05-15"
             }
         ],
-        lastReviewedAt: "2024-05-20",
+        lastReviewedAt: "2026-05-15",
         badges: ["Risparmia tempo", "Documenti"]
     },
     {
@@ -406,10 +413,10 @@ export const LIFE_HACKS: LifeHack[] = [
                 url: "https://www.anagrafenazionale.interno.it/area-cittadino/cambio-di-residenza/",
                 type: "official",
                 usedFor: "Procedura online",
-                lastCheckedAt: "2024-05-20"
+                lastCheckedAt: "2026-05-15"
             }
         ],
-        lastReviewedAt: "2024-05-20",
+        lastReviewedAt: "2026-05-15",
         badges: ["Risparmia tempo", "Documenti"]
     },
     {
@@ -445,10 +452,10 @@ export const LIFE_HACKS: LifeHack[] = [
                 url: "https://www.cartaidentita.interno.gov.it/",
                 type: "official",
                 usedFor: "Procedura di recupero",
-                lastCheckedAt: "2024-05-20"
+                lastCheckedAt: "2026-05-15"
             }
         ],
-        lastReviewedAt: "2024-05-20",
+        lastReviewedAt: "2026-12-13",
         badges: ["Evita errore", "Sicurezza"]
     },
     {
@@ -484,10 +491,10 @@ export const LIFE_HACKS: LifeHack[] = [
                 url: "https://www.cartaidentita.interno.gov.it/",
                 type: "official",
                 usedFor: "Guida all'uso",
-                lastCheckedAt: "2024-05-20"
+                lastCheckedAt: "2026-12-13"
             }
         ],
-        lastReviewedAt: "2024-05-20",
+        lastReviewedAt: "2026-05-15",
         badges: ["Sicurezza", "Documenti"]
     },
     {
@@ -523,10 +530,10 @@ export const LIFE_HACKS: LifeHack[] = [
                 url: "https://www.cartaidentita.interno.gov.it/",
                 type: "official",
                 usedFor: "Gestione codici",
-                lastCheckedAt: "2024-05-20"
+                lastCheckedAt: "2026-05-15"
             }
         ],
-        lastReviewedAt: "2024-05-20",
+        lastReviewedAt: "2026-05-15",
         badges: ["Sicurezza", "Evita errore"]
     },
     {
@@ -562,10 +569,10 @@ export const LIFE_HACKS: LifeHack[] = [
                 url: "https://passaportonline.poliziadistato.it/",
                 type: "official",
                 usedFor: "Prenotazioni",
-                lastCheckedAt: "2024-05-20"
+                lastCheckedAt: "2026-12-13"
             }
         ],
-        lastReviewedAt: "2024-05-20",
+        lastReviewedAt: "2026-05-15",
         badges: ["Evita errore", "Urgente"]
     },
     {
@@ -601,10 +608,10 @@ export const LIFE_HACKS: LifeHack[] = [
                 url: "https://www.garanteprivacy.it/",
                 type: "official",
                 usedFor: "Best practices",
-                lastCheckedAt: "2024-05-20"
+                lastCheckedAt: "2026-05-15"
             }
         ],
-        lastReviewedAt: "2024-05-20",
+        lastReviewedAt: "2026-05-15",
         badges: ["Risparmia tempo", "Privacy"]
     },
     {
@@ -639,10 +646,10 @@ export const LIFE_HACKS: LifeHack[] = [
                 url: "https://sistemats1.sanita.finanze.it/",
                 type: "official",
                 usedFor: "Servizi sanitari",
-                lastCheckedAt: "2024-05-20"
+                lastCheckedAt: "2026-05-15"
             }
         ],
-        lastReviewedAt: "2024-05-20",
+        lastReviewedAt: "2026-05-15",
         badges: ["Documenti", "Risparmia tempo"]
     },
     {
@@ -678,10 +685,10 @@ export const LIFE_HACKS: LifeHack[] = [
                 url: "https://io.italia.it/",
                 type: "official",
                 usedFor: "App ufficiale",
-                lastCheckedAt: "2024-05-20"
+                lastCheckedAt: "2026-05-15"
             }
         ],
-        lastReviewedAt: "2024-05-20",
+        lastReviewedAt: "2026-05-15",
         badges: ["Risparmia tempo", "Documenti"]
     },
     {
@@ -717,10 +724,10 @@ export const LIFE_HACKS: LifeHack[] = [
                 url: "https://www.pagopa.gov.it/",
                 type: "official",
                 usedFor: "Linee guida sicurezza",
-                lastCheckedAt: "2024-05-20"
+                lastCheckedAt: "2026-05-15"
             }
         ],
-        lastReviewedAt: "2024-05-20",
+        lastReviewedAt: "2026-05-15",
         badges: ["Sicurezza", "Soldi"]
     },
     {
@@ -755,10 +762,10 @@ export const LIFE_HACKS: LifeHack[] = [
                 url: "https://www.agid.gov.it/",
                 type: "official",
                 usedFor: "Regole ufficiali",
-                lastCheckedAt: "2024-05-20"
+                lastCheckedAt: "2026-05-15"
             }
         ],
-        lastReviewedAt: "2024-05-20",
+        lastReviewedAt: "2026-05-15",
         badges: ["Sicurezza", "Privacy"]
     },
     {
@@ -794,10 +801,10 @@ export const LIFE_HACKS: LifeHack[] = [
                 url: "https://innovazione.gov.it/",
                 type: "official",
                 usedFor: "Best practices",
-                lastCheckedAt: "2024-05-20"
+                lastCheckedAt: "2026-05-15"
             }
         ],
-        lastReviewedAt: "2024-05-20",
+        lastReviewedAt: "2026-05-15",
         badges: ["Risparmia tempo", "Documenti"]
     },
     {
@@ -832,10 +839,10 @@ export const LIFE_HACKS: LifeHack[] = [
                 url: "https://www.agid.gov.it/",
                 type: "official",
                 usedFor: "Supporto utenti",
-                lastCheckedAt: "2024-05-20"
+                lastCheckedAt: "2026-05-15"
             }
         ],
-        lastReviewedAt: "2024-05-20",
+        lastReviewedAt: "2026-05-15",
         badges: ["Evita errore", "Documenti"]
     },
     {
@@ -870,10 +877,10 @@ export const LIFE_HACKS: LifeHack[] = [
                 url: "https://www.inps.it/",
                 type: "official",
                 usedFor: "Esempio protocollo",
-                lastCheckedAt: "2024-05-20"
+                lastCheckedAt: "2026-05-15"
             }
         ],
-        lastReviewedAt: "2024-05-20",
+        lastReviewedAt: "2026-05-15",
         badges: ["Risparmia tempo", "Documenti"]
     },
     {
@@ -910,10 +917,10 @@ export const LIFE_HACKS: LifeHack[] = [
                 url: "https://www.inipec.gov.it/",
                 type: "official",
                 usedFor: "Ricerca indirizzi",
-                lastCheckedAt: "2024-05-20"
+                lastCheckedAt: "2026-05-15"
             }
         ],
-        lastReviewedAt: "2024-05-20",
+        lastReviewedAt: "2026-05-15",
         badges: ["Documenti", "Urgente"]
     },
     {
@@ -949,10 +956,10 @@ export const LIFE_HACKS: LifeHack[] = [
                 url: "https://www.agid.gov.it/",
                 type: "official",
                 usedFor: "Standard consigliati",
-                lastCheckedAt: "2024-05-20"
+                lastCheckedAt: "2026-05-15"
             }
         ],
-        lastReviewedAt: "2024-05-20",
+        lastReviewedAt: "2026-05-15",
         badges: ["Risparmia tempo", "Documenti"]
     },
     {
@@ -987,10 +994,10 @@ export const LIFE_HACKS: LifeHack[] = [
                 url: "https://www.commissariatodips.it/",
                 type: "official",
                 usedFor: "Prevenzione",
-                lastCheckedAt: "2024-05-20"
+                lastCheckedAt: "2026-05-15"
             }
         ],
-        lastReviewedAt: "2024-05-20",
+        lastReviewedAt: "2026-05-15",
         badges: ["Sicurezza", "Evita errore"]
     },
     {
@@ -1025,10 +1032,10 @@ export const LIFE_HACKS: LifeHack[] = [
                 url: "https://support.google.com/websearch/answer/2466433",
                 type: "platform",
                 usedFor: "Comandi di ricerca",
-                lastCheckedAt: "2024-05-20"
+                lastCheckedAt: "2026-05-15"
             }
         ],
-        lastReviewedAt: "2024-05-20",
+        lastReviewedAt: "2026-05-15",
         badges: ["Documenti", "Risparmia tempo"]
     },
     {
@@ -1063,10 +1070,10 @@ export const LIFE_HACKS: LifeHack[] = [
                 url: "https://www.agid.gov.it/",
                 type: "official",
                 usedFor: "Standard di trasparenza",
-                lastCheckedAt: "2024-05-20"
+                lastCheckedAt: "2026-05-15"
             }
         ],
-        lastReviewedAt: "2024-05-20",
+        lastReviewedAt: "2026-05-15",
         badges: ["Evita errore", "Documenti"]
     },
     {
@@ -1101,10 +1108,10 @@ export const LIFE_HACKS: LifeHack[] = [
                 url: "https://www.acn.gov.it/",
                 type: "official",
                 usedFor: "Sicurezza browser",
-                lastCheckedAt: "2024-05-20"
+                lastCheckedAt: "2026-05-15"
             }
         ],
-        lastReviewedAt: "2024-05-20",
+        lastReviewedAt: "2026-05-15",
         badges: ["Sicurezza", "Privacy"]
     },
     {
@@ -1139,10 +1146,10 @@ export const LIFE_HACKS: LifeHack[] = [
                 url: "https://www.funzionepubblica.gov.it/",
                 type: "official",
                 usedFor: "Standard modulistica",
-                lastCheckedAt: "2024-05-20"
+                lastCheckedAt: "2026-05-15"
             }
         ],
-        lastReviewedAt: "2024-05-20",
+        lastReviewedAt: "2026-05-15",
         badges: ["Evita errore", "Documenti"]
     },
     {
@@ -1177,10 +1184,10 @@ export const LIFE_HACKS: LifeHack[] = [
                 url: "https://www.agid.gov.it/",
                 type: "official",
                 usedFor: "Consigli tecnici",
-                lastCheckedAt: "2024-05-20"
+                lastCheckedAt: "2026-05-15"
             }
         ],
-        lastReviewedAt: "2024-05-20",
+        lastReviewedAt: "2026-05-15",
         badges: ["Risparmia tempo", "Documenti"]
     },
     {
@@ -1215,10 +1222,10 @@ export const LIFE_HACKS: LifeHack[] = [
                 url: "https://innovazione.gov.it/",
                 type: "official",
                 usedFor: "Statistiche e trend",
-                lastCheckedAt: "2024-05-20"
+                lastCheckedAt: "2026-05-15"
             }
         ],
-        lastReviewedAt: "2024-05-20",
+        lastReviewedAt: "2026-05-15",
         badges: ["Risparmia tempo", "Documenti"]
     },
     {
@@ -1253,10 +1260,10 @@ export const LIFE_HACKS: LifeHack[] = [
                 url: "https://www.agenziaentrate.gov.it/",
                 type: "official",
                 usedFor: "Specifiche tecniche",
-                lastCheckedAt: "2024-05-20"
+                lastCheckedAt: "2026-05-15"
             }
         ],
-        lastReviewedAt: "2024-05-20",
+        lastReviewedAt: "2026-05-15",
         badges: ["Evita errore", "Documenti"]
     },
     {
@@ -1291,10 +1298,10 @@ export const LIFE_HACKS: LifeHack[] = [
                 url: "https://www.agid.gov.it/",
                 type: "official",
                 usedFor: "Best practices tecniche",
-                lastCheckedAt: "2024-05-20"
+                lastCheckedAt: "2026-05-15"
             }
         ],
-        lastReviewedAt: "2024-05-20",
+        lastReviewedAt: "2026-05-15",
         badges: ["Evita errore", "Risparmia tempo"]
     },
     {
@@ -1329,10 +1336,10 @@ export const LIFE_HACKS: LifeHack[] = [
                 url: "https://www.agid.gov.it/it/agenzia/difensore-civico-il-digitale",
                 type: "official",
                 usedFor: "Tutela",
-                lastCheckedAt: "2024-05-20"
+                lastCheckedAt: "2026-12-13"
             }
         ],
-        lastReviewedAt: "2024-05-20",
+        lastReviewedAt: "2026-05-15",
         badges: ["Evita errore", "Documenti"]
     },
     {
@@ -1367,10 +1374,10 @@ export const LIFE_HACKS: LifeHack[] = [
                 url: "https://www.acn.gov.it/",
                 type: "official",
                 usedFor: "Igiene digitale",
-                lastCheckedAt: "2024-05-20"
+                lastCheckedAt: "2026-05-15"
             }
         ],
-        lastReviewedAt: "2024-05-20",
+        lastReviewedAt: "2026-05-15",
         badges: ["Sicurezza", "Evita errore"]
     },
     {
@@ -1405,10 +1412,10 @@ export const LIFE_HACKS: LifeHack[] = [
                 url: "https://busssola.com/",
                 type: "expert",
                 usedFor: "Metodologia",
-                lastCheckedAt: "2024-05-20"
+                lastCheckedAt: "2026-08-14"
             }
         ],
-        lastReviewedAt: "2024-05-20",
+        lastReviewedAt: "2026-05-15",
         badges: ["Risparmia tempo", "Documenti"]
     },
     {
@@ -1443,10 +1450,10 @@ export const LIFE_HACKS: LifeHack[] = [
                 url: "https://www.bancaditalia.it/",
                 type: "official",
                 usedFor: "Educazione finanziaria",
-                lastCheckedAt: "2024-05-20"
+                lastCheckedAt: "2026-05-15"
             }
         ],
-        lastReviewedAt: "2024-05-20",
+        lastReviewedAt: "2026-05-15",
         badges: ["Sicurezza", "Urgente"]
     },
     {
@@ -1481,10 +1488,10 @@ export const LIFE_HACKS: LifeHack[] = [
                 url: "https://www.abi.it/",
                 type: "institutional",
                 usedFor: "Linee guida",
-                lastCheckedAt: "2024-05-20"
+                lastCheckedAt: "2026-05-15"
             }
         ],
-        lastReviewedAt: "2024-05-20",
+        lastReviewedAt: "2026-05-15",
         badges: ["Sicurezza", "Soldi"]
     },
     {
@@ -1519,10 +1526,10 @@ export const LIFE_HACKS: LifeHack[] = [
                 url: "https://www.certfin.it/",
                 type: "official",
                 usedFor: "Cybersecurity finanziaria",
-                lastCheckedAt: "2024-05-20"
+                lastCheckedAt: "2026-05-15"
             }
         ],
-        lastReviewedAt: "2024-05-20",
+        lastReviewedAt: "2026-05-15",
         badges: ["Sicurezza", "Privacy"]
     },
     {
@@ -1557,10 +1564,10 @@ export const LIFE_HACKS: LifeHack[] = [
                 url: "https://www.bancaditalia.it/",
                 type: "official",
                 usedFor: "Best practices",
-                lastCheckedAt: "2024-05-20"
+                lastCheckedAt: "2026-05-15"
             }
         ],
-        lastReviewedAt: "2024-05-20",
+        lastReviewedAt: "2026-05-15",
         badges: ["Sicurezza", "Soldi"]
     },
     {
@@ -1596,10 +1603,10 @@ export const LIFE_HACKS: LifeHack[] = [
                 url: "https://www.commissariatodips.it/",
                 type: "official",
                 usedFor: "Consigli acquisti",
-                lastCheckedAt: "2024-05-20"
+                lastCheckedAt: "2026-05-15"
             }
         ],
-        lastReviewedAt: "2024-05-20",
+        lastReviewedAt: "2026-05-15",
         badges: ["Sicurezza", "Privacy"]
     },
     {
@@ -1634,10 +1641,10 @@ export const LIFE_HACKS: LifeHack[] = [
                 url: "https://www.garanteprivacy.it/",
                 type: "official",
                 usedFor: "Linee guida privacy",
-                lastCheckedAt: "2024-05-20"
+                lastCheckedAt: "2026-05-15"
             }
         ],
-        lastReviewedAt: "2024-05-20",
+        lastReviewedAt: "2026-05-15",
         badges: ["Sicurezza", "Privacy"]
     },
     {
@@ -1673,10 +1680,10 @@ export const LIFE_HACKS: LifeHack[] = [
                 url: "https://www.certfin.it/",
                 type: "official",
                 usedFor: "Allerta malware",
-                lastCheckedAt: "2024-05-20"
+                lastCheckedAt: "2026-05-15"
             }
         ],
-        lastReviewedAt: "2024-05-20",
+        lastReviewedAt: "2026-05-15",
         badges: ["Sicurezza", "Soldi"]
     },
     {
@@ -1711,10 +1718,10 @@ export const LIFE_HACKS: LifeHack[] = [
                 url: "https://www.commissariatodips.it/",
                 type: "official",
                 usedFor: "Prevenzione frodi",
-                lastCheckedAt: "2024-05-20"
+                lastCheckedAt: "2026-05-15"
             }
         ],
-        lastReviewedAt: "2024-05-20",
+        lastReviewedAt: "2026-05-15",
         badges: ["Sicurezza", "Soldi"]
     },
     {
@@ -1749,10 +1756,10 @@ export const LIFE_HACKS: LifeHack[] = [
                 url: "https://www.abi.it/",
                 type: "institutional",
                 usedFor: "Allerta truffe",
-                lastCheckedAt: "2024-05-20"
+                lastCheckedAt: "2026-05-15"
             }
         ],
-        lastReviewedAt: "2024-05-20",
+        lastReviewedAt: "2026-05-15",
         badges: ["Sicurezza", "Urgente"]
     },
     {
@@ -1787,10 +1794,10 @@ export const LIFE_HACKS: LifeHack[] = [
                 url: "https://www.bancaditalia.it/",
                 type: "official",
                 usedFor: "Educazione",
-                lastCheckedAt: "2024-05-20"
+                lastCheckedAt: "2026-05-15"
             }
         ],
-        lastReviewedAt: "2024-05-20",
+        lastReviewedAt: "2026-05-15",
         badges: ["Sicurezza", "Evita errore"]
     },
     {
@@ -1825,10 +1832,10 @@ export const LIFE_HACKS: LifeHack[] = [
                 url: "https://www.mimit.gov.it/",
                 type: "official",
                 usedFor: "Normativa",
-                lastCheckedAt: "2024-05-20"
+                lastCheckedAt: "2026-05-15"
             }
         ],
-        lastReviewedAt: "2024-05-20",
+        lastReviewedAt: "2026-05-15",
         badges: ["Soldi", "Documenti"]
     },
     {
@@ -1863,10 +1870,10 @@ export const LIFE_HACKS: LifeHack[] = [
                 url: "https://www.agenziaentrate.gov.it/",
                 type: "official",
                 usedFor: "Norme fiscali",
-                lastCheckedAt: "2024-05-20"
+                lastCheckedAt: "2026-05-15"
             }
         ],
-        lastReviewedAt: "2024-05-20",
+        lastReviewedAt: "2026-05-15",
         badges: ["Evita errore", "Soldi"]
     },
     {
@@ -1901,10 +1908,10 @@ export const LIFE_HACKS: LifeHack[] = [
                 url: "https://www.altroconsumo.it/",
                 type: "nonprofit",
                 usedFor: "Consigli risparmio",
-                lastCheckedAt: "2024-05-20"
+                lastCheckedAt: "2026-05-15"
             }
         ],
-        lastReviewedAt: "2024-05-20",
+        lastReviewedAt: "2026-05-15",
         badges: ["Soldi", "Risparmia tempo"]
     },
     {
@@ -1939,10 +1946,10 @@ export const LIFE_HACKS: LifeHack[] = [
                 url: "https://www.commissariatodips.it/",
                 type: "official",
                 usedFor: "Consigli",
-                lastCheckedAt: "2024-05-20"
+                lastCheckedAt: "2026-05-15"
             }
         ],
-        lastReviewedAt: "2024-05-20",
+        lastReviewedAt: "2026-05-15",
         badges: ["Soldi", "Documenti"]
     },
     {
@@ -1977,10 +1984,10 @@ export const LIFE_HACKS: LifeHack[] = [
                 url: "https://www.acn.gov.it/",
                 type: "official",
                 usedFor: "Standard sicurezza",
-                lastCheckedAt: "2024-05-20"
+                lastCheckedAt: "2026-05-15"
             }
         ],
-        lastReviewedAt: "2024-05-20",
+        lastReviewedAt: "2026-05-15",
         badges: ["Sicurezza", "Privacy"]
     },
     {
@@ -2015,10 +2022,10 @@ export const LIFE_HACKS: LifeHack[] = [
                 url: "https://www.garanteprivacy.it/",
                 type: "official",
                 usedFor: "Consigli privacy",
-                lastCheckedAt: "2024-05-20"
+                lastCheckedAt: "2026-05-15"
             }
         ],
-        lastReviewedAt: "2024-05-20",
+        lastReviewedAt: "2026-05-15",
         badges: ["Sicurezza", "Risparmia tempo"]
     },
     {
@@ -2053,10 +2060,10 @@ export const LIFE_HACKS: LifeHack[] = [
                 url: "https://cert-agid.gov.it/",
                 type: "official",
                 usedFor: "Best practices",
-                lastCheckedAt: "2024-05-20"
+                lastCheckedAt: "2026-05-15"
             }
         ],
-        lastReviewedAt: "2024-05-20",
+        lastReviewedAt: "2026-05-15",
         badges: ["Sicurezza", "Evita errore"]
     },
     {
@@ -2091,10 +2098,10 @@ export const LIFE_HACKS: LifeHack[] = [
                 url: "https://www.garanteprivacy.it/temi/social-network",
                 type: "official",
                 usedFor: "Protezione dati",
-                lastCheckedAt: "2024-05-20"
+                lastCheckedAt: "2026-05-15"
             }
         ],
-        lastReviewedAt: "2024-05-20",
+        lastReviewedAt: "2026-05-15",
         badges: ["Privacy", "Sicurezza"]
     },
     {
@@ -2129,10 +2136,10 @@ export const LIFE_HACKS: LifeHack[] = [
                 url: "https://www.garanteprivacy.it/",
                 type: "official",
                 usedFor: "Consigli",
-                lastCheckedAt: "2024-05-20"
+                lastCheckedAt: "2026-05-15"
             }
         ],
-        lastReviewedAt: "2024-05-20",
+        lastReviewedAt: "2026-05-15",
         badges: ["Privacy", "Sicurezza"]
     },
     {
@@ -2167,10 +2174,10 @@ export const LIFE_HACKS: LifeHack[] = [
                 url: "https://www.garanteprivacy.it/",
                 type: "official",
                 usedFor: "Linee guida",
-                lastCheckedAt: "2024-05-20"
+                lastCheckedAt: "2026-05-15"
             }
         ],
-        lastReviewedAt: "2024-05-20",
+        lastReviewedAt: "2026-05-15",
         badges: ["Privacy", "Sicurezza"]
     },
     {
@@ -2205,10 +2212,10 @@ export const LIFE_HACKS: LifeHack[] = [
                 url: "https://www.garanteprivacy.it/",
                 type: "official",
                 usedFor: "Tutela dati",
-                lastCheckedAt: "2024-05-20"
+                lastCheckedAt: "2026-05-15"
             }
         ],
-        lastReviewedAt: "2024-05-20",
+        lastReviewedAt: "2026-05-15",
         badges: ["Privacy", "Risparmia tempo"]
     },
     {
@@ -2243,10 +2250,10 @@ export const LIFE_HACKS: LifeHack[] = [
                 url: "https://www.acn.gov.it/",
                 type: "official",
                 usedFor: "Consigli tecnici",
-                lastCheckedAt: "2024-05-20"
+                lastCheckedAt: "2026-05-15"
             }
         ],
-        lastReviewedAt: "2024-05-20",
+        lastReviewedAt: "2026-05-15",
         badges: ["Privacy", "Sicurezza"]
     },
     {
@@ -2281,10 +2288,10 @@ export const LIFE_HACKS: LifeHack[] = [
                 url: "https://fidoalliance.org/",
                 type: "expert",
                 usedFor: "Spiegazione tecnica",
-                lastCheckedAt: "2024-05-20"
+                lastCheckedAt: "2026-05-15"
             }
         ],
-        lastReviewedAt: "2024-05-20",
+        lastReviewedAt: "2026-05-15",
         badges: ["Sicurezza", "Privacy"]
     },
     {
@@ -2318,10 +2325,10 @@ export const LIFE_HACKS: LifeHack[] = [
                 url: "https://www.garanteprivacy.it/",
                 type: "official",
                 usedFor: "Prevenzione",
-                lastCheckedAt: "2024-05-20"
+                lastCheckedAt: "2026-05-15"
             }
         ],
-        lastReviewedAt: "2024-05-20",
+        lastReviewedAt: "2026-05-15",
         badges: ["Privacy", "Risparmia tempo"]
     },
     {
@@ -2356,10 +2363,10 @@ export const LIFE_HACKS: LifeHack[] = [
                 url: "https://www.eff.org/",
                 type: "nonprofit",
                 usedFor: "Best practices",
-                lastCheckedAt: "2024-05-20"
+                lastCheckedAt: "2026-05-15"
             }
         ],
-        lastReviewedAt: "2024-05-20",
+        lastReviewedAt: "2026-05-15",
         badges: ["Privacy", "Sicurezza"]
     },
     {
@@ -2394,10 +2401,10 @@ export const LIFE_HACKS: LifeHack[] = [
                 url: "https://haveibeenpwned.com/",
                 type: "expert",
                 usedFor: "Strumento di verifica",
-                lastCheckedAt: "2024-05-20"
+                lastCheckedAt: "2026-05-15"
             }
         ],
-        lastReviewedAt: "2024-05-20",
+        lastReviewedAt: "2026-05-15",
         badges: ["Sicurezza", "Privacy"]
     },
     {
@@ -2432,10 +2439,10 @@ export const LIFE_HACKS: LifeHack[] = [
                 url: "https://www.mef.gov.it/",
                 type: "official",
                 usedFor: "Prevenzione",
-                lastCheckedAt: "2024-05-20"
+                lastCheckedAt: "2026-05-15"
             }
         ],
-        lastReviewedAt: "2024-05-20",
+        lastReviewedAt: "2026-05-15",
         badges: ["Privacy", "Sicurezza"]
     },
     {
@@ -2470,10 +2477,10 @@ export const LIFE_HACKS: LifeHack[] = [
                 url: "https://www.garanteprivacy.it/",
                 type: "official",
                 usedFor: "Best practices",
-                lastCheckedAt: "2024-05-20"
+                lastCheckedAt: "2026-05-15"
             }
         ],
-        lastReviewedAt: "2024-05-20",
+        lastReviewedAt: "2026-05-15",
         badges: ["Privacy", "Sicurezza"]
     },
     {
@@ -2508,10 +2515,10 @@ export const LIFE_HACKS: LifeHack[] = [
                 url: "https://www.cartaidentita.interno.gov.it/",
                 type: "official",
                 usedFor: "Standard tecnici",
-                lastCheckedAt: "2024-05-20"
+                lastCheckedAt: "2026-05-15"
             }
         ],
-        lastReviewedAt: "2024-05-20",
+        lastReviewedAt: "2026-05-15",
         badges: ["Evita errore", "Documenti"]
     },
     {
@@ -2546,10 +2553,10 @@ export const LIFE_HACKS: LifeHack[] = [
                 url: "https://www.worldbackupday.com/",
                 type: "expert",
                 usedFor: "Metodologia",
-                lastCheckedAt: "2024-05-20"
+                lastCheckedAt: "2026-05-15"
             }
         ],
-        lastReviewedAt: "2024-05-20",
+        lastReviewedAt: "2026-05-15",
         badges: ["Sicurezza", "Evita errore"]
     },
     {
@@ -2584,10 +2591,10 @@ export const LIFE_HACKS: LifeHack[] = [
                 url: "https://www.commissariatodips.it/",
                 type: "official",
                 usedFor: "Guida emergenza",
-                lastCheckedAt: "2024-05-20"
+                lastCheckedAt: "2026-05-15"
             }
         ],
-        lastReviewedAt: "2024-05-20",
+        lastReviewedAt: "2026-05-15",
         badges: ["Sicurezza", "Urgente"]
     },
     {
@@ -2621,10 +2628,10 @@ export const LIFE_HACKS: LifeHack[] = [
                 url: "https://www.acn.gov.it/",
                 type: "official",
                 usedFor: "Best practices",
-                lastCheckedAt: "2024-05-20"
+                lastCheckedAt: "2026-05-15"
             }
         ],
-        lastReviewedAt: "2024-05-20",
+        lastReviewedAt: "2026-05-15",
         badges: ["Sicurezza", "Evita errore"]
     },
     {
@@ -2659,10 +2666,10 @@ export const LIFE_HACKS: LifeHack[] = [
                 url: "https://www.commissariatodips.it/",
                 type: "official",
                 usedFor: "Soccorso vittime",
-                lastCheckedAt: "2024-05-20"
+                lastCheckedAt: "2026-05-15"
             }
         ],
-        lastReviewedAt: "2024-05-20",
+        lastReviewedAt: "2026-05-15",
         badges: ["Sicurezza", "Urgente"]
     },
     {
@@ -2697,10 +2704,10 @@ export const LIFE_HACKS: LifeHack[] = [
                 url: "https://www.poliziadistato.it/",
                 type: "official",
                 usedFor: "Istruzioni denunce",
-                lastCheckedAt: "2024-05-20"
+                lastCheckedAt: "2026-05-15"
             }
         ],
-        lastReviewedAt: "2024-05-20",
+        lastReviewedAt: "2026-05-15",
         badges: ["Sicurezza", "Documenti"]
     },
     {
@@ -2735,10 +2742,10 @@ export const LIFE_HACKS: LifeHack[] = [
                 url: "https://www.generazioniconnesse.it/",
                 type: "institutional",
                 usedFor: "Supporto",
-                lastCheckedAt: "2024-05-20"
+                lastCheckedAt: "2026-05-15"
             }
         ],
-        lastReviewedAt: "2024-05-20",
+        lastReviewedAt: "2026-05-15",
         badges: ["Sicurezza", "Documenti"]
     },
     {
@@ -2773,10 +2780,10 @@ export const LIFE_HACKS: LifeHack[] = [
                 url: "https://www.commissariatodips.it/",
                 type: "official",
                 usedFor: "Consigli tecnici",
-                lastCheckedAt: "2024-05-20"
+                lastCheckedAt: "2026-12-13"
             }
         ],
-        lastReviewedAt: "2024-05-20",
+        lastReviewedAt: "2026-05-15",
         badges: ["Sicurezza", "Documenti"]
     },
     {
@@ -2811,10 +2818,10 @@ export const LIFE_HACKS: LifeHack[] = [
                 url: "https://www.commissariatodips.it/",
                 type: "official",
                 usedFor: "Prevenzione",
-                lastCheckedAt: "2024-05-20"
+                lastCheckedAt: "2026-05-15"
             }
         ],
-        lastReviewedAt: "2024-05-20",
+        lastReviewedAt: "2026-05-15",
         badges: ["Sicurezza", "Evita errore"]
     },
     {
@@ -2849,10 +2856,10 @@ export const LIFE_HACKS: LifeHack[] = [
                 url: "https://www.certfin.it/",
                 type: "official",
                 usedFor: "Allerta truffe",
-                lastCheckedAt: "2024-05-20"
+                lastCheckedAt: "2026-05-15"
             }
         ],
-        lastReviewedAt: "2024-05-20",
+        lastReviewedAt: "2026-05-15",
         badges: ["Sicurezza", "Soldi"]
     },
     {
@@ -2887,10 +2894,10 @@ export const LIFE_HACKS: LifeHack[] = [
                 url: "https://www.acn.gov.it/",
                 type: "official",
                 usedFor: "Educazione digitale",
-                lastCheckedAt: "2024-05-20"
+                lastCheckedAt: "2026-05-15"
             }
         ],
-        lastReviewedAt: "2024-05-20",
+        lastReviewedAt: "2026-05-15",
         badges: ["Sicurezza", "Evita errore"]
     },
     {
@@ -2925,10 +2932,10 @@ export const LIFE_HACKS: LifeHack[] = [
                 url: "https://www.commissariatodips.it/",
                 type: "official",
                 usedFor: "Prevenzione",
-                lastCheckedAt: "2024-05-20"
+                lastCheckedAt: "2026-05-15"
             }
         ],
-        lastReviewedAt: "2024-05-20",
+        lastReviewedAt: "2026-05-15",
         badges: ["Sicurezza", "Urgente"]
     },
     {
@@ -2963,10 +2970,10 @@ export const LIFE_HACKS: LifeHack[] = [
                 url: "https://www.truffa.net/",
                 type: "expert",
                 usedFor: "Ricerca segnalazioni",
-                lastCheckedAt: "2024-05-20"
+                lastCheckedAt: "2026-05-15"
             }
         ],
-        lastReviewedAt: "2024-05-20",
+        lastReviewedAt: "2026-05-15",
         badges: ["Sicurezza", "Risparmia tempo"]
     },
     {
@@ -3001,10 +3008,10 @@ export const LIFE_HACKS: LifeHack[] = [
                 url: "https://www.112.gov.it/",
                 type: "official",
                 usedFor: "Numeri emergenza",
-                lastCheckedAt: "2024-05-20"
+                lastCheckedAt: "2026-05-15"
             }
         ],
-        lastReviewedAt: "2024-05-20",
+        lastReviewedAt: "2026-11-27",
         badges: ["Urgente", "Sicurezza"]
     },
     {
@@ -3039,10 +3046,10 @@ export const LIFE_HACKS: LifeHack[] = [
                 url: "https://www.arera.it/",
                 type: "official",
                 usedFor: "Normativa energia",
-                lastCheckedAt: "2024-05-20"
+                lastCheckedAt: "2026-05-15"
             }
         ],
-        lastReviewedAt: "2024-05-20",
+        lastReviewedAt: "2026-05-15",
         badges: ["Casa", "Soldi"]
     },
     {
@@ -3077,10 +3084,10 @@ export const LIFE_HACKS: LifeHack[] = [
                 url: "https://www.uppi.it/",
                 type: "institutional",
                 usedFor: "Consigli legali",
-                lastCheckedAt: "2024-05-20"
+                lastCheckedAt: "2026-05-15"
             }
         ],
-        lastReviewedAt: "2024-05-20",
+        lastReviewedAt: "2026-05-15",
         badges: ["Casa", "Documenti"]
     },
     {
@@ -3114,10 +3121,10 @@ export const LIFE_HACKS: LifeHack[] = [
                 url: "https://www.normattiva.it/",
                 type: "official",
                 usedFor: "Riferimento normativo",
-                lastCheckedAt: "2024-05-20"
+                lastCheckedAt: "2026-05-15"
             }
         ],
-        lastReviewedAt: "2024-05-20",
+        lastReviewedAt: "2026-05-15",
         badges: ["Casa", "Soldi"]
     },
     {
@@ -3152,10 +3159,10 @@ export const LIFE_HACKS: LifeHack[] = [
                 url: "https://www.ilportaleofferte.it/",
                 type: "official",
                 usedFor: "Confronto prezzi",
-                lastCheckedAt: "2024-05-20"
+                lastCheckedAt: "2026-05-15"
             }
         ],
-        lastReviewedAt: "2024-05-20",
+        lastReviewedAt: "2026-05-15",
         badges: ["Casa", "Risparmia tempo"]
     },
     {
@@ -3190,10 +3197,10 @@ export const LIFE_HACKS: LifeHack[] = [
                 url: "https://www.arera.it/it/consumatori/",
                 type: "official",
                 usedFor: "Definizioni",
-                lastCheckedAt: "2024-05-20"
+                lastCheckedAt: "2026-12-13"
             }
         ],
-        lastReviewedAt: "2024-05-20",
+        lastReviewedAt: "2026-05-15",
         badges: ["Casa", "Documenti"]
     },
     {
@@ -3228,10 +3235,10 @@ export const LIFE_HACKS: LifeHack[] = [
                 url: "https://www.agenziaentrate.gov.it/",
                 type: "official",
                 usedFor: "Normativa",
-                lastCheckedAt: "2024-05-20"
+                lastCheckedAt: "2026-05-15"
             }
         ],
-        lastReviewedAt: "2024-05-20",
+        lastReviewedAt: "2026-05-15",
         badges: ["Casa", "Documenti"]
     },
     {
@@ -3266,10 +3273,10 @@ export const LIFE_HACKS: LifeHack[] = [
                 url: "https://www.agenziaentrate.gov.it/",
                 type: "official",
                 usedFor: "Verifica",
-                lastCheckedAt: "2024-05-20"
+                lastCheckedAt: "2026-05-15"
             }
         ],
-        lastReviewedAt: "2024-05-20",
+        lastReviewedAt: "2026-05-15",
         badges: ["Casa", "Soldi"]
     },
     {
@@ -3304,10 +3311,10 @@ export const LIFE_HACKS: LifeHack[] = [
                 url: "https://www.sunia.it/",
                 type: "nonprofit",
                 usedFor: "Consigli pratici",
-                lastCheckedAt: "2024-05-20"
+                lastCheckedAt: "2026-05-15"
             }
         ],
-        lastReviewedAt: "2024-05-20",
+        lastReviewedAt: "2026-05-15",
         badges: ["Casa", "Soldi"]
     },
     {
@@ -3342,10 +3349,10 @@ export const LIFE_HACKS: LifeHack[] = [
                 url: "https://www.poliziadistato.it/",
                 type: "official",
                 usedFor: "Prevenzione furti",
-                lastCheckedAt: "2024-05-20"
+                lastCheckedAt: "2026-05-15"
             }
         ],
-        lastReviewedAt: "2024-05-20",
+        lastReviewedAt: "2026-05-15",
         badges: ["Casa", "Sicurezza"]
     },
     {
@@ -3380,10 +3387,10 @@ export const LIFE_HACKS: LifeHack[] = [
                 url: "https://www.agid.gov.it/",
                 type: "official",
                 usedFor: "Riferimento tecnico",
-                lastCheckedAt: "2024-05-20"
+                lastCheckedAt: "2026-05-15"
             }
         ],
-        lastReviewedAt: "2024-05-20",
+        lastReviewedAt: "2026-05-15",
         badges: ["Documenti", "Evita errore"]
     },
     {
@@ -3418,10 +3425,10 @@ export const LIFE_HACKS: LifeHack[] = [
                 url: "https://www.inps.it/",
                 type: "official",
                 usedFor: "Procedura",
-                lastCheckedAt: "2024-05-20"
+                lastCheckedAt: "2026-05-15"
             }
         ],
-        lastReviewedAt: "2024-05-20",
+        lastReviewedAt: "2026-05-15",
         badges: ["Lavoro", "Soldi"]
     },
     {
@@ -3455,10 +3462,10 @@ export const LIFE_HACKS: LifeHack[] = [
                 url: "https://www.inps.it/",
                 type: "official",
                 usedFor: "Monitoraggio",
-                lastCheckedAt: "2024-05-20"
+                lastCheckedAt: "2026-05-15"
             }
         ],
-        lastReviewedAt: "2024-05-20",
+        lastReviewedAt: "2026-05-15",
         badges: ["Lavoro", "Risparmia tempo"]
     },
     {
@@ -3491,10 +3498,10 @@ export const LIFE_HACKS: LifeHack[] = [
                 url: "https://www.inps.it/",
                 type: "official",
                 usedFor: "Supporto",
-                lastCheckedAt: "2024-05-20"
+                lastCheckedAt: "2026-05-15"
             }
         ],
-        lastReviewedAt: "2024-05-20",
+        lastReviewedAt: "2026-05-15",
         badges: ["Lavoro", "Risparmia tempo"]
     },
     {
@@ -3529,10 +3536,10 @@ export const LIFE_HACKS: LifeHack[] = [
                 url: "https://www.lavoro.gov.it/",
                 type: "official",
                 usedFor: "Requisiti",
-                lastCheckedAt: "2024-05-20"
+                lastCheckedAt: "2026-05-15"
             }
         ],
-        lastReviewedAt: "2024-05-20",
+        lastReviewedAt: "2026-05-15",
         badges: ["Soldi", "Documenti"]
     },
     {
@@ -3567,10 +3574,10 @@ export const LIFE_HACKS: LifeHack[] = [
                 url: "https://www.consulentidellavoro.it/",
                 type: "expert",
                 usedFor: "Formazione",
-                lastCheckedAt: "2024-05-20"
+                lastCheckedAt: "2026-05-15"
             }
         ],
-        lastReviewedAt: "2024-05-20",
+        lastReviewedAt: "2026-08-27",
         badges: ["Lavoro", "Soldi"]
     },
     {

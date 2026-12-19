@@ -261,29 +261,6 @@ export const EN_NEWS_PART4: Record<string, EnglishNewsTranslation> = {
             'Check the online credits dashboard regularly for bonus credits awarded for additional training',
         ],
     },
-    'sciopero-generale-31-ottobre-2026-scuola-servizi-pubblici': {
-        title: 'General strike and schools on 30 October 2026: what is guaranteed and how families are told',
-        summary: 'The general strike took place on Friday 30 October 2026, not on the 31st. The Ministry of Education notice lists the unions that called it. The rules on notices to families, minimum services and supervision of children.',
-        body: [
-            'Correction of 13 December 2026: this item gave 31 October as the date and named FLC CGIL among the organisers. The official notice from the Ministry of Education (MIM) gives Friday 30 October 2026 and other unions.',
-            'The general strike was called by Confederazione USB, USI CIT, ADL Cobas, CLAP, Confederazione Cobas, SIAL Cobas and CIB Unicobas, with other unions joining. On the same day Cobas Scuola Sardegna and Cobas Scuola Emilia-Romagna called a regional strike of all school staff.',
-            'When there is a strike, the school tells families, through the electronic register or a circular, which services it expects to guarantee: opening of buildings, hours, meals, before- and after-school care.',
-            'Before leaving children at school it is worth checking that the building is open and staff are present, because it is not always known in advance which workers will join.',
-        ],
-        whatChanged: [
-            'Correct date of the strike: Friday 30 October 2026',
-            'General strike called by USB, USI CIT, ADL Cobas, CLAP, Confederazione Cobas, SIAL Cobas and CIB Unicobas',
-            'Regional school strike on the same day in Sardinia and Emilia-Romagna',
-        ],
-        archiveNote: 'The strike has already taken place. For future dates check the Ministry’s notices and your school’s electronic register.',
-        whoIsAffected: 'Families of nursery, primary and secondary school pupils, university students and school staff.',
-        whatToDo: [
-            'Check the notice board of the electronic register for the head teacher’s circular',
-            'On the morning of the strike, take your children to the entrance and check that the building is open',
-            'Check school bus and canteen services with the municipality or the operator',
-            'For urgent certificates, ask the school office about its minimum service hours',
-        ],
-    },
     'bonus-mamme-inps-apertura-domande-2026': {
         title: 'New Bonus Mamme 2026: INPS opens applications, up to 720 euros, also for self-employed women and professionals',
         summary: 'With Message No. 3343 of 20 October and Circular No. 106, INPS has launched the online service for the Bonus Mamme of 60 euros a month for working mothers with at least two children. Applications are open until 31 December 2026.',
@@ -376,29 +353,6 @@ export const EN_NEWS_PART4: Record<string, EnglishNewsTranslation> = {
             'Adjust the thermostatic valves on your radiators (position 3 is about 20°C on average) to control consumption and bills',
             'Bleed the radiators if you hear noises or the heat is uneven, so as not to waste energy',
             'Check your municipality’s website for extraordinary orders postponing or changing the rules because of the weather',
-        ],
-    },
-    'comuni-area-b-area-c-milano-divieti-ottobre-2026': {
-        title: 'Area B and Area C in Milan: the new autumn bans, automatic exemptions and camera checks',
-        summary: 'With autumn, camera checks on Area B and Area C begin: bans confirmed for Euro 3 petrol and polluting diesel vehicles. The municipality’s new rule on 5 days of automatic exemption with no prior registration.',
-        body: [
-            'In October, traffic in Milan and its metropolitan area enters the full phase of anti-smog restrictions. The Area B limited traffic zone (which covers almost the whole municipality from Monday to Friday, 7:30 to 19:30, public holidays excluded) continues automatic checks at more than 180 electronic gates.',
-            'The bans confirmed and monitored this season include Euro 3 petrol cars, as well as Euro 5 diesels and lower classes already banned. Coordinated bans also apply to the historic-centre limited traffic zone (Area C), where vehicles that do not meet the environmental standards are excluded even if they pay the entry ticket.',
-            'An important procedural change by the Municipality of Milan concerns exemptions for non-residents and commercial vehicles: the first 5 exempt entries each year are recognised automatically by the number-plate cameras, with no need to register on the website first. To use the 25 days granted to residents, or to monitor the kilometre limits of the Lombardy Region’s MoVe-In service, registration in the Fascicolo del Cittadino is still compulsory.',
-            'Beyond the city, if the daily fine-particle (PM10) limits are exceeded for 4 or more consecutive days according to ARPA stations, temporary level 1 measures apply automatically in band 1 and 2 municipalities, with a ban on Euro 4 diesel commercial vehicles and on outdoor burning.',
-        ],
-        whatChanged: [
-            'Checks at the Area B and Area C gates fully operational for Euro 3 petrol and Euro 5 diesel',
-            'First 5 exempt entries a year recognised automatically, with no online registration',
-            'Integration with the MoVe-In black box for monitoring kilometres',
-            'Automatic level 1 and level 2 smog alert mechanism coordinated between the region and municipalities',
-        ],
-        whoIsAffected: 'Resident drivers and commuters who travel through Milan and the municipalities of the first metropolitan band.',
-        whatToDo: [
-            'Check your vehicle’s environmental class under item V.9 of the registration certificate (or Documento Unico, DU)',
-            'Log in to the Municipality of Milan’s Area B portal with SPID or CIE to check your remaining entries and exemptions',
-            'If you drive few kilometres a year, consider joining the Lombardy Region’s MoVe-In service before replacing your vehicle',
-            'If you are fined, paying within 5 days of notification gives a 30% discount',
         ],
     },
     'comuni-tari-saldo-conguaglio-ottobre-2026': {

@@ -363,29 +363,6 @@ export const EN_NEWS_PART2: Record<string, EnglishNewsTranslation> = {
             'If you entered data or shared codes, call your bank’s emergency blocking number immediately and file a report with the Polizia Postale',
         ],
     },
-    'scuola-governo-ritira-tagli-organico-docenti-ata-manovra-2027': {
-        title: 'Schools, Government backs down on staff cuts: almost 7,000 teaching and ATA posts kept',
-        summary: 'After talks between the Government and the school unions, the executive withdraws the amendment that would have cut almost 7,000 teaching and ATA (administrative and support) posts in the 2027 budget. The measure had been justified by falling pupil numbers. Current staffing is confirmed, along with the resources for continuity in special-needs support and the start of the SIDI system update for contracts.',
-        body: [
-            'The talks at Palazzo Chigi between the Government (represented by the Ministry of Education and the Ministry of Economy) and the main school unions ended positively: the executive formally withdrew the provision in the 2027 Budget Bill that would have gradually cut almost 7,000 school staff (about 5,660 teaching posts and more than 1,300 school caretaker and ATA posts).',
-            'The original measure was based on projections of falling births and student numbers. The unions, however, argued that a linear cut would have had serious effects on school hours, on forming classes in mountain municipalities and inland areas at risk of depopulation, and on the supervision and safety of school buildings.',
-            'The Ministry of Economy and Finance found the funding needed by rearranging reserve funds, so current staffing is kept. The resources for pupils with disabilities are also confirmed in full, with additional support posts protected and families still able to request continuity of the specialised teacher.',
-            'In parallel, on Monday 16 November the Ministry started releasing the update of the SIDI platform (the education information system), unblocking the school offices’ procedures for new contracts and for rebuilding the career records of teachers and ATA staff.',
-        ],
-        whatChanged: [
-            'Formal withdrawal of the Government amendment cutting school staff in the 2027 budget',
-            '5,660 teaching posts and more than 1,300 ATA posts fully protected',
-            'Class-size parameters kept for mountain and outlying schools',
-            'SIDI update released to manage contracts and career records',
-        ],
-        archiveNote: 'This item describes the 2027 budget bill while it was still going through Parliament: check the final text of the law.',
-        whoIsAffected: 'Permanent and supply teachers (GPS/GI lists), ATA staff, head teachers and families of state school pupils.',
-        whatToDo: [
-            'School offices can go ahead with updating files and contracts on the SIDI platform',
-            'Supply teachers can count on the confirmed number of posts for annual contracts and those lasting until the end of lessons',
-            'Families of pupils with disabilities can contact their school office about the confirmed hours of support',
-        ],
-    },
     'rimborsi-irpef-modello-redditi-2026-tempi-accredito-controlli-agenzia-entrate': {
         title: 'IRPEF refunds with the Redditi 2026 return: payment calendar, preventive checks and giving your IBAN to the Revenue Agency',
         summary: 'For taxpayers who filed a Redditi 2026 return showing a refund and have no withholding employer, the Revenue Agency starts processing and checks. Refunds to a bank or postal account are paid in batches between November and early 2027: automatic preventive checks above 4,000 euros, and how to give your IBAN online.',

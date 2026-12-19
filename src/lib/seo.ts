@@ -9,6 +9,7 @@ import type { Lesson, Module, LifeHack, CategoryID, CivicTemplate, NewsItem } fr
 import { lessonPath } from '@/lib/lessonPath'
 import { LOCALE_CONFIG, type Locale } from '@/i18n/locales'
 import { CATEGORY_EN_SLUGS, getAlternateLanguagesForPath, LEARNING_PATH_EN_SLUGS, resolvePathForLocale, STATIC_ROUTES } from '@/i18n/routes'
+import { isHeldFromIndex } from '@/lib/indexing'
 import { EN_LEARNING_PATHS, EN_PATHS_HUB, EN_SCHOOLS_HUB } from '@/data/en/pages/pathsAndSchools'
 import {
     SITE_URL,
@@ -209,7 +210,8 @@ export function buildSeoMetadata({
         activeLocale === 'en'
             ? `${SITE_NAME}: free civic guides to Italian documents, rights and digital safety, created by ${CREATOR_NAME}`
             : `${SITE_NAME}: guide civiche gratuite per procedure italiane, create da ${CREATOR_NAME}`
-    const languages = noIndex ? undefined : getAlternateLanguagesForPath(path)
+    const heldFromIndex = noIndex || isHeldFromIndex(path)
+    const languages = heldFromIndex ? undefined : getAlternateLanguagesForPath(path)
     const resolvedTitle =
         activeLocale === 'en' && title.toLowerCase().includes(SITE_NAME.toLowerCase())
             ? { absolute: title }
@@ -232,7 +234,7 @@ export function buildSeoMetadata({
             : {
                 canonical: url,
             },
-        robots: noIndex
+        robots: heldFromIndex
             ? { index: false, follow: true }
             : {
                 index: true,
@@ -428,7 +430,7 @@ export function profilePageStructuredData(locale: Locale = 'it') {
             ? `${CREATOR_NAME} is the creator of ${SITE_NAME}, a free digital civic-education platform for citizens, families and schools.`
             : `${CREATOR_NAME} è il creatore di ${SITE_NAME}, piattaforma gratuita di educazione civica digitale per ragazzi, famiglie e scuole.`,
         dateCreated: '2025-01-01',
-        dateModified: '2026-08-14',
+        dateModified: '2026-12-19',
         inLanguage: LOCALE_CONFIG[locale].bcp47,
         isAccessibleForFree: true,
         mainEntity: creatorPerson,
