@@ -1,10 +1,20 @@
 import fs from 'fs'
-import { NOINDEX_IT_PATHS } from '../src/data/seo/indexing'
+import { HOLD_ENGLISH_FROM_INDEX, NOINDEX_IT_PATHS } from '../src/data/seo/indexing'
 import { RETIRED_PAGE_REDIRECTS } from '../src/data/seo/redirects'
 import { getAlternateLanguagesForPath } from '../src/i18n/routes'
 
 function attr(html: string, pattern: RegExp) {
     return html.match(pattern)?.[1] ?? null
+}
+
+function listHtmlFiles(dir: string): string[] {
+    const files: string[] = []
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+        const full = `${dir}/${entry.name}`
+        if (entry.isDirectory()) files.push(...listHtmlFiles(full))
+        else if (entry.name.endsWith('.html')) files.push(full)
+    }
+    return files
 }
 
 function validateSEO(filePath: string) {
@@ -166,6 +176,36 @@ function main() {
         }
         if (heldErrors) failed = true
         else console.log(`  ✅ ${held.length} pages held from the index, ${RETIRED_PAGE_REDIRECTS.length} retired pages redirected`)
+    }
+
+    // Versione inglese fuori dall'indice, per ora (HOLD_ENGLISH_FROM_INDEX in src/data/seo/indexing.ts):
+    // ogni pagina inglese ha noindex, la sitemap non elenca pagine inglesi
+    // e nessuna pagina dichiara hreflang, perché punterebbe a pagine con noindex.
+    if (HOLD_ENGLISH_FROM_INDEX && fs.existsSync('./out/sitemap.xml')) {
+        let enErrors = 0
+        const sitemap = fs.readFileSync('./out/sitemap.xml', 'utf-8')
+        if (sitemap.includes('<loc>https://busssola.com/en/') || /hreflang="en"/i.test(sitemap)) {
+            console.error('  ❌ out/sitemap.xml still lists English pages or hreflang="en"')
+            enErrors++
+        }
+        let enPages = 0
+        for (const file of listHtmlFiles('./out')) {
+            const html = fs.readFileSync(file, 'utf-8')
+            if (/<link rel="alternate" hreflang="/i.test(html)) {
+                console.error(`  ❌ ${file} declares hreflang, but the English version is held from the index`)
+                enErrors++
+            }
+            if (file.startsWith('./out/en/')) {
+                enPages++
+                const robots = attr(html, /<meta name="robots" content="(.*?)"/i) ?? ''
+                if (!robots.includes('noindex')) {
+                    console.error(`  ❌ ${file} should be noindex (HOLD_ENGLISH_FROM_INDEX), robots="${robots}"`)
+                    enErrors++
+                }
+            }
+        }
+        if (enErrors) failed = true
+        else console.log(`  ✅ English version held from the index: ${enPages} pages noindex, no hreflang, none in the sitemap`)
     }
 
     if (failed) process.exit(1)

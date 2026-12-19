@@ -112,3 +112,15 @@ export const NOINDEX_IT_PATHS: ReadonlySet<string> = new Set([
     '/novita/fringe-benefit-soglie-2026/',
     '/novita/fse-2-0-profilo-sintetico-2026/',
 ])
+
+/**
+ * Tutta la versione inglese fuori dall'indice, per ora (audit di dicembre 2026).
+ *
+ * Le pagine inglesi restano online e raggiungibili dal selettore della lingua,
+ * ma hanno noindex, follow, escono dalla sitemap e le pagine italiane non le
+ * indicano più come traduzione (hreflang), perché un hreflang non deve mai
+ * puntare a una pagina con noindex.
+ *
+ * Per rimettere la versione inglese nell'indice: metti false e ricompila.
+ */
+export const HOLD_ENGLISH_FROM_INDEX: boolean = true

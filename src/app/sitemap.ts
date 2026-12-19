@@ -10,8 +10,8 @@ import { siteStats } from '@/config/siteStats'
 import { lessonPath } from '@/lib/lessonPath'
 import { IL_POSTO_VUOTO } from '@/data/film'
 import { EDUCATION_REVIEWED_AT, TEACHER_PLANS } from '@/data/education'
-import { getAllRoutePairs, getAlternateLanguagesForPath, getPublishedEnStaticRoutes, STATIC_ROUTES } from '@/i18n/routes'
-import { isHeldFromIndex } from '@/lib/indexing'
+import { getAllRoutePairs, getPublishedEnStaticRoutes, STATIC_ROUTES } from '@/i18n/routes'
+import { getIndexedAlternateLanguages, isHeldFromIndex } from '@/lib/indexing'
 
 export const dynamic = 'force-static'
 
@@ -134,7 +134,7 @@ function entry(
     lastModified: Date = fallbackDate,
 ) {
     const normalizedPath = withTrailingSlash(path)
-    const languages = getAlternateLanguagesForPath(normalizedPath)
+    const languages = getIndexedAlternateLanguages(normalizedPath)
     return {
         url: `${SITE_URL}${normalizedPath}`,
         lastModified,

@@ -8,8 +8,8 @@ import { CATEGORY_SEO_PROFILES } from '@/lib/categorySeo'
 import type { Lesson, Module, LifeHack, CategoryID, CivicTemplate, NewsItem } from '@/types'
 import { lessonPath } from '@/lib/lessonPath'
 import { LOCALE_CONFIG, type Locale } from '@/i18n/locales'
-import { CATEGORY_EN_SLUGS, getAlternateLanguagesForPath, LEARNING_PATH_EN_SLUGS, resolvePathForLocale, STATIC_ROUTES } from '@/i18n/routes'
-import { isHeldFromIndex } from '@/lib/indexing'
+import { CATEGORY_EN_SLUGS, LEARNING_PATH_EN_SLUGS, resolvePathForLocale, STATIC_ROUTES } from '@/i18n/routes'
+import { getIndexedAlternateLanguages, isHeldFromIndex } from '@/lib/indexing'
 import { EN_LEARNING_PATHS, EN_PATHS_HUB, EN_SCHOOLS_HUB } from '@/data/en/pages/pathsAndSchools'
 import {
     SITE_URL,
@@ -211,7 +211,7 @@ export function buildSeoMetadata({
             ? `${SITE_NAME}: free civic guides to Italian documents, rights and digital safety, created by ${CREATOR_NAME}`
             : `${SITE_NAME}: guide civiche gratuite per procedure italiane, create da ${CREATOR_NAME}`
     const heldFromIndex = noIndex || isHeldFromIndex(path)
-    const languages = heldFromIndex ? undefined : getAlternateLanguagesForPath(path)
+    const languages = heldFromIndex ? undefined : getIndexedAlternateLanguages(path)
     const resolvedTitle =
         activeLocale === 'en' && title.toLowerCase().includes(SITE_NAME.toLowerCase())
             ? { absolute: title }

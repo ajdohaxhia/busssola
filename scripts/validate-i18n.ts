@@ -36,6 +36,7 @@ import { NEWS_EN_SLUGS } from '../src/data/en/news/routeConfig'
 import { TIP_ROUTE_CONFIG } from '../src/data/en/tips/routeConfig'
 import { TIP_BADGE_LABELS_EN, TIP_CATEGORY_LABELS_EN } from '../src/data/en/tips/ui'
 import { SITE_URL } from '../src/lib/seo-core'
+import { HOLD_ENGLISH_FROM_INDEX } from '../src/data/seo/indexing'
 
 const OUT_DIR = path.join(process.cwd(), 'out')
 const BASELINE_FILE = path.join(process.cwd(), 'scripts/baseline-it-urls.txt')
@@ -1020,7 +1021,7 @@ function main() {
     }
 
     console.log(
-        `  ✅ Checked ${htmlFiles.length} HTML files, ${hreflangPairsChecked} bilingual hreflang pages, ${headingPairsChecked} heading-parity pairs`,
+        `  ✅ Checked ${htmlFiles.length} HTML files, ${hreflangPairsChecked} bilingual hreflang pages${HOLD_ENGLISH_FROM_INDEX ? ' (English held from the index, none expected)' : ''}, ${headingPairsChecked} heading-parity pairs`,
     )
 
     if (errors.length > 0) {
