@@ -27,7 +27,7 @@ const GUIDES = [
         badge: 'Riforma 2026-2027',
         description: 'Come richiedere la dilazione ordinaria ad Agenzia delle Entrate-Riscossione (AdER). Limite fino a 120.000€ senza ISEE, simulatore online «Rateizza adesso», decadenza all’ottava rata insoluta e differenze con il piano straordinario.',
         updatedAt: '22 novembre 2026',
-        href: '/guide/rateizzazione-cartelle/',
+        href: '/moduli/modulo-28-cartelle-riscossione/come-rateizzare-cartelle-agenzia-entrate-riscossione/',
         entity: 'Agenzia delle Entrate-Riscossione',
     },
     {

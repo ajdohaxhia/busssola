@@ -511,16 +511,21 @@ export const EN_MODULO_18: EnglishModuleTranslation = {
             mainEntity: 'ARERA / Sportello Consumatore',
             summary: 'What to do if you get a very high energy bill or wrong estimated consumption.',
             synthesis: 'Procedure to dispute amounts you do not owe and ask for a correction.',
+            whatToPrepare: [
+                'POD code (electricity) or PDR code (gas), on the first page of the bill',
+                'Copy of the complaint you sent and proof of delivery',
+            ],
             steps: [
                 'Check your own meter reading and compare it with the bill',
-                'Send a written complaint to the supplier disputing the amount',
+                'Send a written complaint to the supplier disputing the amount (preferably by PEC or recorded delivery with return receipt): the seller must give you a reasoned reply within 30 calendar days; if it replies late, you are owed automatic compensation on your bill (from €25 to €75)',
                 'Do not stop payment (pay at least the undisputed part if possible)',
-                'If the complaint is not enough, start conciliation with the ARERA consumer desk',
+                'If the complaint is not enough, start conciliation with the ARERA consumer desk (after an unsatisfactory reply or 40 days without one): it is free, takes place online with a conciliator, and the agreement reached is enforceable like a court order (titolo esecutivo). Tax matters, such as duties and VAT, are excluded',
             ],
             commonErrors: [
                 'Paying nothing: the supplier can start arrears proceedings. Pay the undisputed part.',
                 'Disputing without your own meter reading or a dated photo of the meter.',
                 'Ignoring the deadlines for the complaint and for conciliation.',
+                'Complaining only by phone to the call centre, without leaving a written record.',
             ],
             checklist: ['Meter reading taken', 'Complaint sent', 'Correction request filed'],
             faqs: [
@@ -538,6 +543,11 @@ export const EN_MODULO_18: EnglishModuleTranslation = {
                     title: 'Complaints and conciliation',
                     organization: 'ARERA',
                     usedFor: 'Consumer protection in energy',
+                },
+                {
+                    title: 'ARERA — Energy Consumer Desk',
+                    organization: 'ARERA',
+                    usedFor: 'Complaint and conciliation procedure',
                 },
             ],
         },
@@ -632,6 +642,11 @@ export const EN_MODULO_18: EnglishModuleTranslation = {
             mainEntity: 'ARERA',
             summary:
                 'You sign the new contract: the incoming seller activates the switching and withdraws from the old one. For households ARERA says switching has no exit costs, apart from stamp duty and legal charges.',
+            whatToPrepare: [
+                'POD code (electricity) or PDR code (gas): you will find it on your bill',
+                'A recent bill',
+                'Identity document and tax code (codice fiscale)',
+            ],
             steps: [
                 'Open the ARERA “single digital gateway” pages for electricity and gas: they explain transfer and supplier switching.',
                 'Compare offers; when you choose, you sign only the new contract. The new seller handles withdrawal and switching.',
@@ -654,6 +669,10 @@ export const EN_MODULO_18: EnglishModuleTranslation = {
                     q: 'Do I lose the social bonus?',
                     a: 'Economic bonuses are automatic with the ISEE, not “requested” from the seller. After switching the DSU stays: see ARERA bonus.',
                 },
+                {
+                    q: 'I am a vulnerable customer: can I move to Maggior Tutela?',
+                    a: 'For electricity, yes: if you are a vulnerable customer on the free market, you can ask to move to Maggior Tutela (the regulated service), with prices updated by ARERA. Your bill shows whether you are already in it.',
+                },
             ],
             officialLinksV2: [
                 {
@@ -668,6 +687,10 @@ export const EN_MODULO_18: EnglishModuleTranslation = {
                     useWhen: 'Automatic social bonus with ISEE',
                     beforeOpening: [],
                 },
+                {
+                    useWhen: 'If your complaint to the seller does not solve the problem',
+                    beforeOpening: [],
+                },
             ],
             sources: [
                 {
@@ -679,6 +702,11 @@ export const EN_MODULO_18: EnglishModuleTranslation = {
                     title: 'ARERA — gas service, changing supplier',
                     organization: 'ARERA',
                     usedFor: 'Switching and transfer for gas',
+                },
+                {
+                    title: 'ARERA press release — Maggior Tutela, third quarter of 2026',
+                    organization: 'ARERA',
+                    usedFor: 'Maggior Tutela for vulnerable customers',
                 },
             ],
         },

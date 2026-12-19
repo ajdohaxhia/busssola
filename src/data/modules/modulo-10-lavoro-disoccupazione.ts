@@ -74,7 +74,7 @@ export const modulo_10_lavoro_disoccupazione: Module = {
                 'Ho controllato di avere almeno 13 settimane di contributi; se mi sono dimesso nei 12 mesi prima del licenziamento, ho 13 settimane versate dopo le dimissioni',
                 'Ho inserito l\'IBAN correttamente',
                 'Ho scaricato la ricevuta con il numero di protocollo',
-                'So che dovrò fare la DID entro 15 giorni'
+                'So che la domanda vale già come DID e che entro 15 giorni devo andare al Centro per l\'impiego per il patto di servizio'
             ],
             faqs: [
                 { q: 'Entro quando va fatta la domanda NASpI?', a: 'Hai 68 giorni di tempo dalla data di cessazione del rapporto di lavoro. Se la fai entro 8 giorni, la disoccupazione parte subito; altrimenti parte dal giorno dopo la domanda.' },
@@ -250,7 +250,7 @@ export const modulo_10_lavoro_disoccupazione: Module = {
             qualityGatePassed: true,
             lastReviewedAt: '2026-05-14',
             prerequisites: [
-                'Rapporto di lavoro subordinato attivo',
+                'Rapporto di lavoro subordinato attivo nel settore privato',
                 'Credenziali SPID o CIE'
             ],
             whatToPrepare: [
@@ -407,7 +407,7 @@ export const modulo_10_lavoro_disoccupazione: Module = {
                 'Inserisci le informazioni sulla tua ultima esperienza lavorativa',
                 'Conferma la disponibilità a partecipare a misure di politica attiva del lavoro',
                 'Invia la dichiarazione e salva la ricevuta',
-                'Ricorda che se fai domanda NASpI, questa equivale già a aver fatto la DID'
+                'Ricorda che se fai domanda NASpI, questa equivale già a aver fatto la DID: nei 15 giorni successivi alla domanda devi andare al Centro per l\'impiego per firmare il patto di servizio personalizzato, altrimenti è il CPI a convocarti'
             ],
             officialLinksV2: [
                 {
@@ -443,6 +443,14 @@ export const modulo_10_lavoro_disoccupazione: Module = {
                     type: 'official',
                     usedFor: 'Istruzioni operative',
                     lastCheckedAt: '2026-05-14'
+                },
+                {
+                    title: 'Scheda NASpI — DID',
+                    organization: 'INPS',
+                    url: 'https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.50593.naspi-indennit-mensile-di-disoccupazione.html',
+                    type: 'official',
+                    usedFor: 'Procedura e requisiti',
+                    lastCheckedAt: '2026-10-16'
                 }
             ]
         },
@@ -493,16 +501,46 @@ export const modulo_10_lavoro_disoccupazione: Module = {
             status: 'published',
             qualityGatePassed: true,
             lastReviewedAt: '2026-05-16',
+            whatToPrepare: [
+                'L\'ultima busta paga ricevuta',
+                'Il contratto di assunzione, per verificare livello e CCNL applicato'
+            ],
             steps: [
                 'Controlla la parte alta: dati anagrafici, inquadramento e CCNL',
-                'Analizza il corpo centrale: paga base, scatti di anzianità, ore lavorate, festività',
+                'Analizza il corpo centrale: paga base (confrontala con il minimo tabellare del tuo CCNL), scatti di anzianità, ore lavorate, straordinari, festività',
                 'Verifica le trattenute: contributi INPS (a carico lavoratore) e IRPEF (tasse)',
                 'Guarda il "piede" della busta: ferie e permessi maturati/goduti, TFR e netto in tasca'
+            ],
+            commonErrors: [
+                'Guardare solo il netto senza confrontare ore, livello e paga base con il CCNL applicato.',
+                'Ignorare il saldo di ferie e permessi: le ore non godute si perdono o si accumulano senza controllo.',
+                'Buttare le buste paga: servono per contestazioni, TFR, mutui e verifica dei contributi negli anni.'
+            ],
+            dontDo: [
+                'Non firmare la busta paga «per ricevuta» dei soldi se non hai ancora ricevuto il bonifico'
+            ],
+            ifYouHaveProblems: [
+                'Chiedi chiarimenti all\'ufficio del personale o al consulente del lavoro dell\'azienda',
+                'Per un controllo dei conteggi rivolgiti a un sindacato'
             ],
             checklist: [
                 'Il netto corrisponde a quanto ricevuto in banca',
                 'Le ferie maturate sono aggiornate',
                 'Il livello di inquadramento è corretto'
+            ],
+            faqs: [
+                {
+                    q: '«Busta paga: come leggerla»: qual è l’errore più comune da evitare?',
+                    a: 'Guardare solo il netto senza confrontare ore, livello e paga base con il CCNL applicato.'
+                },
+                {
+                    q: '«Busta paga: come leggerla»: qual è il primo passo?',
+                    a: 'Controlla la parte alta: dati anagrafici, inquadramento e CCNL.'
+                },
+                {
+                    q: 'Cos\'è la RAL?',
+                    a: 'È la Retribuzione Annua Lorda: quanto guadagni in un anno prima di tasse e contributi. Quello che ricevi davvero è il netto a pagare, in fondo alla busta.'
+                }
             ],
             sources: [
                 {
@@ -512,6 +550,14 @@ export const modulo_10_lavoro_disoccupazione: Module = {
                     type: 'official',
                     usedFor: 'Orientamento voci paga',
                     lastCheckedAt: '2026-05-16'
+                },
+                {
+                    title: 'Come leggere il cedolino',
+                    organization: 'Consulenti del Lavoro',
+                    url: 'https://www.consulentidellavoro.it/',
+                    type: 'expert',
+                    usedFor: 'Formazione',
+                    lastCheckedAt: '2026-05-15'
                 }
             ]
         },
@@ -584,51 +630,6 @@ export const modulo_10_lavoro_disoccupazione: Module = {
             ]
         },
         {
-            id: 'malattia-certificato-telematico',
-            slug: 'malattia-lavoro-certificato-medico-inps',
-            title: 'Malattia e certificato telematico',
-            category: 'lavoro',
-            audience: ['lavoratori'],
-            level: 'base',
-            estimatedMinutes: 8,
-            summary: 'Cosa fare se ti ammali: dal medico alla comunicazione al datore di lavoro.',
-            status: 'published',
-            qualityGatePassed: true,
-            lastReviewedAt: '2026-05-16',
-            mainEntity: 'INPS',
-            steps: [
-                'Vai dal medico di base (o pronto soccorso in caso di ricovero) già dal primo giorno di malattia',
-                'Il medico trasmette il certificato telematico all’INPS rilasciandoti il numero di protocollo (PUC)',
-                'Comunica tempestivamente l’assenza e il PUC al datore di lavoro secondo le modalità aziendali o del tuo CCNL',
-                'Rispetta le fasce di reperibilità per le visite fiscali (per privati e pubblici verificate sulle circolari INPS vigenti)'
-            ],
-            commonErrors: [
-                'Farsi visitare giorni dopo chiedendo retroattività oltre i limiti consentiti (max giorno precedente solo per visita domiciliare)',
-                'Sbagliare o dimenticare di comunicare l’indirizzo di reperibilità se ci si trova temporaneamente fuori residenza'
-            ],
-            faqs: [
-                { q: 'Devo spedire il certificato cartaceo all’azienda?', a: 'Di regola no: il certificato è telematico e il datore visualizza l’attestato privo di diagnosi tramite il codice PUC sul portale INPS.' },
-                { q: 'Posso uscire durante la malattia?', a: 'Solo fuori dalle fasce orarie di reperibilità o per visite mediche/terapie documentate o giustificati motivi urgenti.' }
-            ],
-            officialLinksV2: [
-                {
-                    sourceId: 'inpsCertificatiMalattia',
-                    useWhen: 'Per consultare i tuoi certificati inviati',
-                    beforeOpening: ['Tieni pronto il codice fiscale']
-                }
-            ],
-            sources: [
-                {
-                    title: 'Certificati di malattia telematici',
-                    organization: 'INPS',
-                    url: 'https://www.inps.it/',
-                    type: 'official',
-                    usedFor: 'Procedura malattia',
-                    lastCheckedAt: '2026-05-16'
-                }
-            ]
-        },
-        {
             id: 'maternita-paternita-base',
             slug: 'congedo-maternita-paternita-guida-base',
             title: 'Maternità/paternità base',
@@ -654,43 +655,6 @@ export const modulo_10_lavoro_disoccupazione: Module = {
                     url: 'https://www.inps.it/',
                     type: 'official',
                     usedFor: 'Dettagli congedi',
-                    lastCheckedAt: '2026-05-16'
-                }
-            ]
-        },
-        {
-            id: 'lavoro-nero-tutele',
-            slug: 'lavoro-nero-cosa-rischiano-aziende-tutele-lavoratori',
-            title: 'Lavoro nero: orientamento e tutele',
-            category: 'lavoro',
-            audience: ['lavoratori'],
-            level: 'intermedia',
-            estimatedMinutes: 15,
-            summary: 'Perché il lavoro "in nero" è un rischio per te e come puoi tutelarti o denunciare.',
-            status: 'published',
-            qualityGatePassed: true,
-            lastReviewedAt: '2026-05-16',
-            mainEntity: 'Ispettorato Nazionale del Lavoro',
-            steps: [
-                'Il lavoro nero non ti dà contributi pensione, assicurazione INAIL e tutele in caso di licenziamento',
-                'Se lavori in nero, puoi richiedere la regolarizzazione tramite i sindacati',
-                'Puoi inviare una segnalazione (esposto) all\'Ispettorato Nazionale del Lavoro (INL)',
-                'Conserva prove del lavoro svolto (messaggi, testimoni, foto)'
-            ],
-            officialLinksV2: [
-                {
-                    sourceId: 'inlRichiestaIntervento',
-                    useWhen: 'Per segnalare irregolarità lavorative',
-                    beforeOpening: ['Valuta di farti assistere da un sindacato']
-                }
-            ],
-            sources: [
-                {
-                    title: 'Tutela del lavoro',
-                    organization: 'INL',
-                    url: 'https://www.ispettorato.gov.it/',
-                    type: 'official',
-                    usedFor: 'Esposti e denunce',
                     lastCheckedAt: '2026-05-16'
                 }
             ]
@@ -807,18 +771,20 @@ export const modulo_10_lavoro_disoccupazione: Module = {
             steps: [
                 'Somma tutti i redditi dell’anno: stipendi (dalle buste paga), indennità INPS (dal Fascicolo previdenziale) e altri compensi',
                 'Confronta il totale con il limite del Messaggio INPS n. 3649/2026: 20.000 euro di reddito complessivo',
-                'Se resti sotto la soglia non devi fare nulla: l’accredito è automatico sullo stesso IBAN dell’indennità',
+                'Se resti sotto la soglia non devi fare nulla: l’accredito è automatico, separato dalla prestazione, sullo stesso IBAN dell’indennità, con gli arretrati dal 1° gennaio 2026 anche se la prestazione è già finita. Controlla che l’IBAN registrato all’INPS sia ancora attivo',
                 'Se prevedi di superarla, usa il servizio online INPS di rinuncia (o un patronato) entro il termine indicato nel servizio',
                 'Conserva la ricevuta e controlla la Certificazione Unica 2027 prima della dichiarazione dei redditi',
             ],
             commonErrors: [
                 'Considerare solo l’importo della NASpI e dimenticare gli stipendi percepiti prima o dopo nello stesso anno',
                 'Rinunciare «per prudenza» senza calcolare il reddito: il beneficio si recupera comunque in dichiarazione, ma con mesi di ritardo',
+                'Aspettarsi la somma anche su DIS-COLL, prestazioni dei lavoratori autonomi, prestazioni esenti o NASpI anticipata in unica soluzione: sono escluse',
             ],
             checklist: ['Reddito complessivo 2026 stimato', 'Scelta fatta (accredito o rinuncia)', 'Ricevuta di rinuncia salvata, se presentata'],
             faqs: [
                 { q: 'Se rinuncio perdo il beneficio per sempre?', a: 'No. Se a consuntivo i requisiti risultano rispettati, puoi recuperare l’importo nel Modello 730 o Redditi dell’anno successivo.' },
                 { q: 'Cosa succede se non rinuncio e supero la soglia?', a: 'Dovrai restituire quanto ricevuto in sede di dichiarazione dei redditi, sotto forma di conguaglio a debito.' },
+                { q: 'Quanto vale la somma non imponibile?', a: 'È una percentuale del reddito di lavoro dipendente, che cambia in base al suo importo: 7,1% fino a 8.500 euro, 5,3% oltre 8.500 e fino a 15.000 euro, 4,8% oltre 15.000 euro. Spetta solo se il reddito complessivo non supera 20.000 euro.' },
             ],
             officialLinksV2: [
                 {

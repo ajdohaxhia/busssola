@@ -16,7 +16,7 @@ export const EN_MODULO_13: EnglishModuleTranslation = {
         'How to declare TARI waste tax after moving home',
         'ISEE documents & automatic energy bill bonuses',
     ],
-    relatedTemplateSlugs: ['cambio-residenza', 'contratto-affitto', 'volture-utenze'],
+    relatedTemplateSlugs: ['contratto-affitto'],
     lessons: {
         'riscaldamento-zone-climatiche': {
             id: 'riscaldamento-zone-climatiche',
@@ -37,9 +37,9 @@ export const EN_MODULO_13: EnglishModuleTranslation = {
             steps: [
                 'Identify your Comune’s climate zone (from Zone A for the warm islands to Zone F for the Alpine areas)',
                 'Check the switch-on dates and maximum daily hours set by law or by mayoral ordinances',
-                'Do not exceed 20°C (+2°C tolerance), the legal limit: keeping 19°C also helps reduce your bill',
+                'Do not exceed 20°C (+2°C tolerance), the legal limit: keeping 19°C in living areas and 18°C in bedrooms also helps reduce your bill (according to ENEA, each extra degree can raise the gas bill by 7-8%)',
                 'Carry out routine maintenance and flue checks with a qualified technician who issues the green sticker (bollino verde)',
-                'Check the boiler pressure and bleed the radiators before the first switch-on',
+                'Check the boiler pressure and bleed the radiators before the first switch-on: with the system cold the ideal pressure is between 1.2 and 1.5 bar; bleed until only water comes out of the valve',
             ],
             doNow: [
                 'Check whether your Comune has issued a mayoral ordinance with reduced hours or dates',
@@ -88,6 +88,11 @@ export const EN_MODULO_13: EnglishModuleTranslation = {
                     title: 'D.P.R. 74/2013 — Rules for the operation of heating systems (in Italian)',
                     organization: 'Gazzetta Ufficiale',
                     usedFor: 'D.P.R. 74/2013 regulatory framework and climate zones',
+                },
+                {
+                    title: 'ENEA — Guide to efficient winter heating (in Italian)',
+                    organization: 'ENEA',
+                    usedFor: 'Thermostat settings and energy efficiency',
                 },
             ],
             faqs: [
@@ -294,7 +299,7 @@ export const EN_MODULO_13: EnglishModuleTranslation = {
             steps: [
                 'Obtain an older bill to read the POD (electricity) and PDR (gas) meter codes',
                 'Take up-to-date meter readings (photo recommended)',
-                'Contact the current energy supplier (or choose a new one where voltura with switch is available)',
+                'Contact the current energy supplier (or choose a new one where voltura with switch is available: compare offers on ARERA’s Portale Offerte)',
                 'Provide your personal details and occupancy title (for example tenancy contract registration details)',
                 'Receive and sign the new utility contract',
             ],
@@ -305,6 +310,7 @@ export const EN_MODULO_13: EnglishModuleTranslation = {
             dontDo: [
                 'Do not agree to pay unpaid arrears left by the previous tenant (ask for a “voltura senza accollo”, i.e. without assuming prior debt)',
                 'Do not delay: if the old tenant cancels the contract, you will need a slower, costlier subentro (reactivation)',
+                'Do not accept phone offers from unknown numbers (for example “your supplier is closing down”): arrange the voltura only on the website or through the official contacts of the supplier you have chosen',
             ],
             whatToPrepare: [
                 'POD and PDR meter codes',
@@ -356,6 +362,11 @@ export const EN_MODULO_13: EnglishModuleTranslation = {
                     title: 'Guide to utility transfers — Voltura (in Italian)',
                     organization: 'ARERA',
                     usedFor: 'Definitions, consumer protections and charges',
+                },
+                {
+                    title: 'ARERA Offers Portal (in Italian)',
+                    organization: 'ARERA',
+                    usedFor: 'Price comparison',
                 },
             ],
             newcomersNote:
@@ -839,13 +850,13 @@ export const EN_MODULO_13: EnglishModuleTranslation = {
                 'Full list of financial and household paperwork needed to apply for Italy’s ISEE (household income and assets indicator).',
             synthesis:
                 'Gathering income and asset records from two years earlier to qualify for reduced fees and social benefits.',
-            whenToDo: 'Every year, usually in January, to renew benefits such as Assegno Unico and utility social bonuses.',
+            whenToDo: 'Every year, usually in January, to renew benefits such as Assegno Unico and utility social bonuses. The ordinary ISEE expires on 31 December.',
             scenario:
                 'You want to claim energy bill discounts or nursery fee reductions and need an up-to-date ISEE certificate.',
             steps: [
-                'Retrieve the closing balance and average balance (giacenza media) of bank accounts as of 31/12 two years earlier',
+                'Retrieve the closing balance and average balance (giacenza media) of bank accounts as of 31/12 two years earlier (for the 2027 ISEE: as of 31/12/2025). Include every account held in the household, including joint ones and those of minor children: prepaid cards with an IBAN, postal savings books, deposit accounts and postal savings bonds. Many banks provide these figures ready to download in online banking',
                 'Gather your Certificazione Unica (CU) or Modello 730 from two years earlier',
-                'Collect vehicle registration plates and cadastral property records',
+                'Collect vehicle registration plates and cadastral property records: you need the plates of cars, motorbikes of 500 cc or more and boats registered to household members',
                 'Sign in to the INPS portal to file the pre-filled ISEE (ISEE Precompilato, much faster)',
             ],
             doNow: [
@@ -908,6 +919,11 @@ export const EN_MODULO_13: EnglishModuleTranslation = {
                     organization: 'INPS',
                     usedFor: 'Procedure and pre-filled DSU rules',
                 },
+                {
+                    title: 'INPS — Single pre-filled ISEE portal (in Italian)',
+                    organization: 'INPS',
+                    usedFor: 'DSU instructions and deadlines',
+                },
             ],
             newcomersNote:
                 'Foreign bank accounts and properties abroad must also be declared in the DSU if held by household members resident in Italy. Under Italian rules in force from 2025, Italian government bonds (BTP, BOT) and state-guaranteed postal savings up to €50,000 per household are excluded from ISEE movable wealth calculations.',
@@ -929,9 +945,9 @@ export const EN_MODULO_13: EnglishModuleTranslation = {
                 'You have a modest income or large family and want lower electricity, gas and water bills.',
             steps: [
                 'Obtain your ISEE certificate through a CAF or online',
-                'Check the current year’s eligible ISEE threshold',
+                'Check the current year’s eligible ISEE threshold: from 1 January 2026 it is 9,796 euro, or 20,000 euro with at least 4 dependent children',
                 'Make sure utility bills are registered under someone in your ISEE household',
-                'Check your utility bill for the line item “Bonus Sociale”',
+                'Check your utility bill for the line item “Bonus Sociale”: the discount lasts 12 months, then a new DSU is needed',
             ],
             doNow: [
                 'Get an updated ISEE certificate',
@@ -940,7 +956,8 @@ export const EN_MODULO_13: EnglishModuleTranslation = {
             dontDo: [
                 'Do not submit a separate application to the Comune or supplier for income-based bonuses (automatic since 2021)',
                 'Do not forget to renew your ISEE every year',
-                'Do not overlook the physical-hardship electricity bonus (which must be applied for through your ASL / Comune)',
+                'Do not overlook the physical-hardship electricity bonus for people who use life-saving medical equipment: it has no ISEE threshold and is requested from the Comune or an authorised CAF, with a certificate from the ASL',
+                'Do not pay intermediaries to “activate” a bonus that is automatic',
             ],
             whatToPrepare: [
                 'Valid ISEE certificate',
@@ -984,12 +1001,31 @@ export const EN_MODULO_13: EnglishModuleTranslation = {
                     q: '“Social energy, gas & water bonuses”: what should I have ready?',
                     a: 'Valid ISEE certificate; recent utility bill showing account holder details.',
                 },
+                {
+                    q: 'I have district heating: does the bonus apply to me too?',
+                    a: 'Yes. With ARERA Resolution 385/2026/R/tlr the economic-hardship bonus also covers household supplies served by district heating networks, with the same ISEE thresholds and the same automatic recognition through the DSU. The amounts for 2026 and 2027 will be paid out as compensation by October 2027.',
+                },
             ],
             sources: [
                 {
                     title: 'Social utility bonuses (in Italian)',
                     organization: 'ARERA',
                     usedFor: 'Automatic discount rules',
+                },
+                {
+                    title: 'ARERA — ISEE threshold for social bonuses on electricity, gas, water and waste (in Italian)',
+                    organization: 'ARERA',
+                    usedFor: 'ISEE thresholds €9,796 and €20,000',
+                },
+                {
+                    title: 'How the bonuses are obtained (in Italian)',
+                    organization: 'ARERA',
+                    usedFor: 'Automatic recognition through the DSU',
+                },
+                {
+                    title: 'ARERA — Resolution 385/2026/R/tlr on the district heating social bonus (in Italian)',
+                    organization: 'ARERA',
+                    usedFor: 'Rules for the district heating social bonus',
                 },
             ],
             newcomersNote:

@@ -79,7 +79,7 @@ export const modulo_09_documenti_identita: Module = {
                 { q: 'Serve lo SPID per vedere la pensione?', a: 'Sì, lo SPID è uno dei metodi principali (insieme a CIE e CNS) per accedere al portale INPS e consultare la propria situazione previdenziale.' },
                 { q: 'Posso avere due account SPID?', a: 'Sì, puoi avere più identità SPID fornite da provider diversi, ma sono tutte collegate alla tua persona fisica tramite il codice fiscale.' }
             ],
-            relatedLessons: ['spid-recovery', 'cie-puk-recovery'],
+            relatedLessons: ['spid-recupero-credenziali', 'cie-puk-recovery'],
             sources: [
                 {
                     title: 'Linee guida SPID',
@@ -87,68 +87,6 @@ export const modulo_09_documenti_identita: Module = {
                     url: 'https://www.spid.gov.it/',
                     type: 'official',
                     usedFor: 'Procedura standard e requisiti',
-                    lastCheckedAt: '2026-05-14'
-                }
-            ]
-        },
-        {
-            id: 'spid-recovery',
-            slug: 'come-recuperare-credenziali-spid',
-            title: 'Come recuperare lo SPID',
-            category: 'documenti',
-            audience: ['cittadini'],
-            level: 'base',
-            estimatedMinutes: 5,
-            mainEntity: 'Provider SPID',
-            summary: 'Se hai perso username o password del tuo SPID, puoi recuperarli in pochi minuti.',
-            status: 'published',
-            qualityGatePassed: true,
-            lastReviewedAt: '2026-05-14',
-            prerequisites: ['Accesso alla mail usata per la registrazione', 'Cellulare associato allo SPID'],
-            whatToPrepare: [
-                'Codice Fiscale',
-                'Nome del tuo provider SPID'
-            ],
-            estimatedCosts: 'Gratis',
-            timeToComplete: '5 minuti',
-            steps: [
-                'Vai sulla pagina di login del tuo provider SPID',
-                'Clicca su "Non ricordi le credenziali?" o "Password dimenticata"',
-                'Inserisci il tuo codice fiscale e la mail',
-                'Segui il link ricevuto via email',
-                'Imposta una nuova password sicura',
-                'Se hai perso lo username, controlla la mail di benvenuto ricevuta al momento dell\'attivazione'
-            ],
-            officialLinksV2: [
-                {
-                    sourceId: 'spidHelpdesk',
-                    useWhen: 'Se non ricordi nemmeno quale provider avevi scelto.',
-                    beforeOpening: ['Codice Fiscale']
-                }
-            ],
-            commonErrors: [
-                'Cercare di recuperare la password su un provider diverso',
-                'Non avere più accesso al numero di telefono associato'
-            ],
-            dontDo: [
-                'Non creare un secondo SPID se il primo è ancora attivo (recuperalo!)'
-            ],
-            ifYouHaveProblems: [
-                'Usa il servizio di assistenza del tuo Identity Provider'
-            ],
-            checklist: [
-                'Ho trovato il sito del mio provider',
-                'Ho inserito il codice fiscale',
-                'Ho ricevuto la mail di reset',
-                'Ho impostato la nuova password'
-            ],
-            sources: [
-                {
-                    title: 'Recupero credenziali SPID',
-                    organization: 'AgID',
-                    url: 'https://www.spid.gov.it/ottieni-assistenza-dagli-identity-provider/',
-                    type: 'official',
-                    usedFor: 'Procedure di assistenza',
                     lastCheckedAt: '2026-05-14'
                 }
             ]
@@ -178,7 +116,7 @@ export const modulo_09_documenti_identita: Module = {
                 'Accedi al portale ANPR con SPID o CIE',
                 'Seleziona "Servizi Anagrafici" e poi "Cambio di Residenza"',
                 'Scegli se ti trasferisci in un nuovo Comune o nello stesso',
-                'Inserisci i dati del nuovo indirizzo e il titolo di possesso (proprietà/affitto)',
+                'Inserisci i dati del nuovo indirizzo e il titolo di possesso (proprietà/affitto) e allega i documenti richiesti, come il contratto di affitto o l\'atto di proprietà',
                 'Aggiungi eventuali familiari che si spostano con te',
                 'Invia la dichiarazione e salva il numero di protocollo',
                 'Attendi l\'accertamento dei vigili urbani (entro 45 giorni)'
@@ -194,13 +132,15 @@ export const modulo_09_documenti_identita: Module = {
             commonErrors: [
                 'Dimenticare di inserire i dati catastali',
                 'Non inserire tutti i familiari coinvolti',
-                'Indirizzo incompleto (manca interno o scala)'
+                'Indirizzo incompleto (manca interno o scala)',
+                'Non farsi trovare in casa all\'accertamento dei vigili: la pratica può essere respinta e la residenza non confermata'
             ],
             dontDo: [
-                'Non fare la richiesta se non hai ancora le chiavi della nuova casa'
+                'Non fare la richiesta se non hai ancora le chiavi della nuova casa, ma non aspettare più di 20 giorni dal trasferimento',
+                'Non dichiarare una residenza dove non abiti abitualmente: una residenza fittizia è illecita e una dichiarazione falsa ha conseguenze penali'
             ],
             ifYouHaveProblems: [
-                'Contatta l\'ufficio anagrafe del Comune di destinazione'
+                'Contatta l\'ufficio anagrafe del Comune di destinazione, anche se dopo pochi giorni non hai ricevuto la conferma dell\'avvio della pratica'
             ],
             checklist: [
                 'Ho effettuato l\'accesso ad ANPR',
@@ -253,14 +193,21 @@ export const modulo_09_documenti_identita: Module = {
                     sourceId: 'cieRecuperoPuk',
                     useWhen: 'Per recuperare il codice PUK via web.',
                     beforeOpening: ['Numero carta CIE', 'Codice fiscale']
+                },
+                {
+                    sourceId: 'ciePinPuk',
+                    useWhen: 'Per capire come ricevi le due metà di PIN e PUK e quando il PIN si blocca.',
+                    beforeOpening: ['Nessuno']
                 }
             ],
             commonErrors: [
                 'Confondere il PIN con il PUK',
-                'Inserire troppe volte il PIN sbagliato bloccando la carta'
+                'Inserire troppe volte il PIN sbagliato bloccando la carta (bastano 3 tentativi errati di seguito; per sbloccarla serve il PUK)',
+                'Pensare di dover rifare la carta: se hai perso i codici, basta recuperare il PUK e impostare un nuovo PIN'
             ],
             dontDo: [
-                'Non buttare il foglio ricevuto con la CIE: lì ci sono le prime metà dei codici'
+                'Non buttare la ricevuta del Comune (prima metà di PIN e PUK) né la lettera arrivata con la CIE (seconda metà)',
+                'Non scrivere PIN e PUK sulla carta o su un foglio nel portafoglio: unisci le due metà e salvale in un password manager o in un file protetto da password'
             ],
             ifYouHaveProblems: [
                 'Vai all\'ufficio anagrafe del tuo Comune'
@@ -327,7 +274,7 @@ export const modulo_09_documenti_identita: Module = {
                 'Pagare due volte lo stesso avviso (pagoPA impedisce i doppi pagamenti se usi i canali digitali)'
             ],
             dontDo: [
-                'Non cliccare su link di pagamento ricevuti via SMS sospetti'
+                'Non cliccare su link di pagamento ricevuti via SMS sospetti: pagoPA non ti chiede la password dello SPID via SMS'
             ],
             ifYouHaveProblems: [
                 'Consulta l\'assistenza ufficiale pagoPA'
@@ -350,79 +297,5 @@ export const modulo_09_documenti_identita: Module = {
                 }
             ]
         },
-        {
-            id: 'it-wallet-documenti-digitali',
-            slug: 'come-usare-it-wallet-app-io',
-            title: 'Come usare IT-Wallet su App IO',
-            category: 'documenti',
-            audience: ['cittadini', 'lavoratori', 'studenti'],
-            level: 'base',
-            estimatedMinutes: 5,
-            mainEntity: 'Dipartimento per la trasformazione digitale / PagoPA S.p.A.',
-            summary: 'Come attivare e mostrare patente di guida e tessera sanitaria con valore legale dall’App IO. Per aggiungere i documenti servono la CIE e uno smartphone con NFC, anche se accedi con SPID.',
-            status: 'published',
-            qualityGatePassed: true,
-            lastReviewedAt: '2026-08-27',
-            prerequisites: ['CIE attiva', 'Smartphone con lettore NFC e App IO aggiornata'],
-            whatToPrepare: [
-                'CIE e PIN (anche se entri con SPID)',
-                'Smartphone con NFC connesso a internet'
-            ],
-            estimatedCosts: 'Gratuito',
-            timeToComplete: '3-5 minuti',
-            steps: [
-                'Apri l’App IO sul tuo smartphone ed esegui l’accesso con SPID o CIE. Per aggiungere i documenti serve comunque la CIE con il PIN su un telefono NFC',
-                'Tocca la voce "Portafoglio" nel menu in basso e seleziona "Aggiungi al Portafoglio"',
-                'Scegli "Documenti su IO" e seleziona la patente di guida o la tessera sanitaria',
-                'Attendi la sincronizzazione crittografata con le banche dati della PA',
-                'In caso di controllo, tocca il documento per mostrare il QR code ufficiale'
-            ],
-            officialLinksV2: [
-                {
-                    sourceId: 'innovazioneItWallet',
-                    useWhen: 'Per approfondire il quadro normativo e il valore legale dei documenti.',
-                    beforeOpening: ['Nessuno']
-                },
-                {
-                    sourceId: 'appIoDocumenti',
-                    useWhen: 'Per scaricare o aggiornare l’applicazione ufficiale.',
-                    beforeOpening: ['SPID o CIE']
-                }
-            ],
-            commonErrors: [
-                'Pensare che basti una foto o screenshot del documento fisico',
-                'Dimenticare di aggiornare l’app prima di mettersi in viaggio'
-            ],
-            dontDo: [
-                'Non utilizzare versioni non ufficiali dell’App IO o link ricevuti via SMS'
-            ],
-            ifYouHaveProblems: [
-                'Consulta l’assistenza integrata nell’App IO o il portale io.italia.it'
-            ],
-            checklist: [
-                'Ho aggiornato l’App IO',
-                'Ho effettuato l’accesso con SPID o CIE',
-                'Ho aggiunto la patente e la tessera sanitaria',
-                'Ho verificato la correttezza dei dati'
-            ],
-            sources: [
-                {
-                    title: 'IT-Wallet su App IO',
-                    organization: 'Dipartimento per la trasformazione digitale',
-                    url: 'https://wallet.gov.it/come-iniziare/',
-                    type: 'official',
-                    usedFor: 'Quadro normativo e valore legale',
-                    lastCheckedAt: '2026-08-27'
-                },
-                {
-                    title: 'Documenti digitali App IO',
-                    organization: 'PagoPA',
-                    url: 'https://io.italia.it/',
-                    type: 'official',
-                    usedFor: 'Funzionalità applicativa',
-                    lastCheckedAt: '2026-08-27'
-                }
-            ]
-        }
     ]
 };

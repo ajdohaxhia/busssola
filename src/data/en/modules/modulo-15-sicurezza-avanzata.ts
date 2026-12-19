@@ -30,7 +30,7 @@ export const EN_MODULO_15: EnglishModuleTranslation = {
             synthesis:
                 'An encrypted digital vault that stores all your passwords, unlocked by a single “Master Password”.',
             whenToDo:
-                'Straight away, especially if you reuse the same password on several sites or your passwords are easy to guess.',
+                'Straight away, especially if you reuse the same password on several sites (if one is breached, criminals try it on all the others) or your passwords are easy to guess.',
             steps: [
                 'Choose a reliable manager (for example Bitwarden, KeePass, or the ones built into Apple and Google)',
                 'Create a very strong Master Password (at least 14-16 characters, symbols, numbers)',
@@ -42,6 +42,9 @@ export const EN_MODULO_15: EnglishModuleTranslation = {
                 'Do not use the Master Password for other accounts',
                 'Do not write the Master Password on sticky notes or in unprotected files',
                 'Do not use free password managers of unknown origin',
+            ],
+            commonErrors: [
+                'Forgetting the Master Password: if you lose it, you can lose access to every saved password (that is what the recovery kit is for)',
             ],
             checklist: [
                 'Manager installed on every device',
@@ -88,7 +91,7 @@ export const EN_MODULO_15: EnglishModuleTranslation = {
             steps: [
                 'Open the security settings of your account',
                 'Look for “Two-step verification” or “2FA”',
-                'Choose the method: authenticator app (safer) or SMS (basic)',
+                'Choose the method: authenticator app (safer) or SMS (basic: text messages can be intercepted through SIM swapping)',
                 'Scan the QR code with the app you chose, or enter your phone number',
                 'Save the emergency backup codes',
             ],
@@ -558,13 +561,21 @@ export const EN_MODULO_15: EnglishModuleTranslation = {
                 'Go to the “Have I Been Pwned” website (a safe, recognised service)',
                 'Enter your email',
                 'Check the list of breached sites where you appear',
-                'If you find matches, change the password of those sites immediately, and of every site where you reused it',
+                'If you find matches, change the password of those sites immediately, and of every site where you reused it (even if the site says they were encrypted: they can sometimes be cracked)',
+                'If the breached site held your payment details, check your account and card transactions: if you find charges you do not recognise, alert your bank at once and contact the Polizia Postale',
+                'In the following days, be wary of emails and texts that seem to come from the breached service: whoever has your data uses it for targeted phishing. Do not click links even in the notification email: type the site address yourself',
             ],
             doNow: ['Check your email on haveibeenpwned.com', 'Change the passwords involved'],
+            warningSigns: [
+                'A service you use writes to tell you there has been a data breach',
+                'You suddenly get many more phishing texts or spam emails',
+                'You receive alerts about sign-in attempts on your accounts from other countries',
+            ],
             commonErrors: [
                 'Changing only the breached site password and not the others where you reused it.',
                 'Not turning on two-factor authentication after a breach.',
                 'Entering passwords on unreliable “check” sites: use only known services and check the email, not the password.',
+                'Ignoring the result because “I don’t use that site any more”: if you still use that password elsewhere, you are at risk.',
             ],
             checklist: [
                 'Have I Been Pwned check completed',
@@ -585,12 +596,21 @@ export const EN_MODULO_15: EnglishModuleTranslation = {
                     q: '“Data Breach: Have Your Data Been Stolen?”: what is the first step?',
                     a: 'Go to the “Have I Been Pwned” website (a safe, recognised service).',
                 },
+                {
+                    q: 'If Have I Been Pwned finds nothing, am I safe?',
+                    a: 'Not entirely: not every breach ends up in its database, although the main ones do. If a service tells you about a breach, change the password anyway.',
+                },
             ],
             sources: [
                 {
                     title: 'Data breach guide',
                     organization: 'Garante Privacy',
                     usedFor: 'Definition and rights',
+                },
+                {
+                    title: 'Have I Been Pwned',
+                    organization: 'Troy Hunt',
+                    usedFor: 'Checking tool',
                 },
             ],
         },
@@ -613,7 +633,7 @@ export const EN_MODULO_15: EnglishModuleTranslation = {
                 'Identify the files you absolutely do not want to lose',
                 'Copy the files to an external hard drive or USB stick',
                 'Upload a copy to a secure cloud service (Google Drive, iCloud, OneDrive)',
-                'Schedule automatic synchronisation',
+                'Schedule automatic synchronisation, and update your copies at least once a month anyway',
             ],
             doNow: [
                 'Copy the most important files to an external drive',
@@ -621,7 +641,7 @@ export const EN_MODULO_15: EnglishModuleTranslation = {
             ],
             dontDo: [
                 'Do not keep the backup drive permanently connected to the computer (risk of lightning or viruses)',
-                'Do not rely on a single medium (even clouds can have problems)',
+                'Do not rely on a single medium (even clouds can have problems: if you lose access to the account, you lose everything)',
                 'Do not forget to test the backup (try reopening the copied files)',
             ],
             whatToPrepare: [
@@ -655,6 +675,11 @@ export const EN_MODULO_15: EnglishModuleTranslation = {
                     title: 'The importance of backups',
                     organization: 'AgID — CERT-AGID',
                     usedFor: 'Data protection guidelines',
+                },
+                {
+                    title: 'World Backup Day',
+                    organization: 'World Backup Day',
+                    usedFor: 'Methodology',
                 },
             ],
             faqs: [
@@ -857,7 +882,7 @@ export const EN_MODULO_15: EnglishModuleTranslation = {
                 'You sold your old phone or signed in from a hotel computer and are not sure you logged out.',
             steps: [
                 'Open the security settings of the account (Google, Facebook, Instagram, etc.)',
-                'Look for “Your devices” or “Where you’re signed in”',
+                'Look for “Your devices” or “Where you’re signed in” (on Google: Manage your Google Account → Security → Your devices; on Facebook and Instagram: Accounts Center → Password and security → Where you’re logged in)',
                 'Identify the devices you currently use',
                 'Click “Sign out” or “Remove” for all the others',
             ],

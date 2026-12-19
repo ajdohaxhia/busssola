@@ -109,7 +109,7 @@ const FAQS = [
     {
         question: 'How does pension indexation (perequazione) to inflation work?',
         answer:
-            'Each year the Ministry of Economy and Finance issues a decree adjusting pension amounts to the change in the ISTAT consumer price index for blue-collar and white-collar households (FOI). Indexation applies at 100% for pensions up to 4 times the minimum INPS treatment, then at decreasing percentages for higher amounts.',
+            'Each year the Ministry of Economy and Finance issues a decree adjusting pension amounts to the change in the ISTAT consumer price index for blue-collar and white-collar households (FOI). Indexation applies at 100% for pensions up to 4 times the minimum INPS treatment, then at decreasing percentages for higher amounts. In 2026 the threshold of 4 times the minimum is about 2,447 euros gross a month. The increase is automatic, with no application, and comes with the January pension slip, which you can check at the end of December on inps.it in the “Cedolino della pensione” service, with SPID, CIE or CNS.',
     },
     {
         question: 'Can I combine contributions paid into different funds free of charge (e.g. INPS and Gestione Separata)?',

@@ -59,7 +59,7 @@ const BONUS_CATALOG: BonusEntry[] = [
         amount: '€500 in 2027, after €500 in 2026: €1,000 in total over the two years',
         channel: 'Assigned automatically by INPS and municipalities (no application form to complete)',
         summary: 'Prepaid card for buying basic foodstuffs, excluding alcohol. In 2026 and 2027 it does not cover fuel or transport.',
-        detailsLink: '/en/news/carta-dedicata-a-te-first-purchase-deadline-december-2026/',
+        detailsLink: '/en/templates/carta-dedicata-a-te/',
         detailsLabel: 'Read the update',
     },
     {
@@ -116,6 +116,10 @@ const FAQS = [
     {
         question: 'Are government securities (BTP, Buoni Fruttiferi) counted in the 2027 ISEE?',
         answer: 'The Budget Law established the exclusion of Italian government securities (BTP, BOT, CCT) and savings products with a repayment obligation backed by the State guarantee (such as Buoni Postali Fruttiferi) from the ISEE calculation, up to a total value of 50,000 euros.',
+    },
+    {
+        question: 'What does the 2027 budget package propose for families and workers?',
+        answer: 'As of 17 December 2026 the budget bill (A.C. 3174-bis) is still before the Chamber of Deputies and must be passed by 31 December. It proposes raising the Bonus mamme from 60 to 100 euros a month from 2027 for working mothers with at least two children and earned income up to 40,000 euros, and a “Valore nuovi nati” fund of 100 euros a year until age 18 for children born from 1 January 2027. For 2027 only, the 33% IRPEF bracket would extend to 55,000 euros. These are proposals: they apply only once published in the Gazzetta Ufficiale.',
     },
 ]
 
@@ -325,7 +329,7 @@ export default function EnglishBenefitsGuidePage() {
                     <ShieldCheck className="w-4 h-4 text-emerald-500" />
                     <span>Legal references: Budget Law, INPS circulars and ministerial implementing decrees. No sponsored content.</span>
                 </div>
-                <Link href="/en/templates/isee-dsu-mini/" className="font-semibold text-primary hover:underline">
+                <Link href="/en/guides/benefits-and-isee/what-is-isee-and-when-you-need-it/" className="font-semibold text-primary hover:underline">
                     Download the ISEE document kit ↗
                 </Link>
             </div>

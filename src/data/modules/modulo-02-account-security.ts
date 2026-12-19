@@ -149,7 +149,7 @@ export const modulo_02_account_security: Module = {
                 'Seleziona "Passkey" o "Chiavi di accesso"',
                 'Clicca su "Crea una passkey"',
                 'Segui le istruzioni del tuo smartphone per confermare con l\'impronta o il volto',
-                'Al prossimo accesso, non dovrai digitare la password: basterà sbloccare il telefono'
+                'Al prossimo accesso, non dovrai digitare la password: basterà sbloccare il telefono. Non essendo un codice da scrivere, la passkey non può esserti rubata con il phishing'
             ],
             officialLinksV2: [
                 {
@@ -160,13 +160,14 @@ export const modulo_02_account_security: Module = {
             ],
             commonErrors: [
                 'Pensare che se perdi il telefono perdi l\'account (le passkey si sincronizzano nel tuo cloud Google o Apple)',
-                'Confondere la passkey con lo sblocco schermo locale'
+                'Confondere la passkey con lo sblocco schermo locale',
+                'Disattivare la sincronizzazione e tenere la passkey su un solo dispositivo, senza un altro modo di accesso: se lo perdi, rischi di restare fuori'
             ],
             dontDo: [
                 'Non creare passkey su dispositivi pubblici o condivisi'
             ],
             ifYouHaveProblems: [
-                'Se il tuo dispositivo non supporta le passkey, continua a usare un Password Manager con 2FA app'
+                'Se il tuo dispositivo o il sito non supportano ancora le passkey, continua a usare un Password Manager con 2FA app'
             ],
             checklist: [
                 'Account principale protetto da Passkey',

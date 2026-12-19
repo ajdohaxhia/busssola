@@ -57,6 +57,10 @@ export const NOINDEX_IT_PATHS: ReadonlySet<string> = new Set([
     '/moduli/modulo-36-animali-affezione/',
     '/moduli/modulo-37-impresa-camerale/',
     '/moduli/modulo-99-kit-checklist/',
+    // Fase 2: moduli con una sola lezione, l’indice ripete la lezione
+    '/moduli/cie-richiesta/',
+    '/moduli/phishing-bancario/',
+    '/moduli/telefono-rubato/',
     // Lezioni brevi, senza impressioni in sei mesi
     '/moduli/modulo-10-lavoro-disoccupazione/congedo-maternita-paternita-guida-base/',
     '/moduli/modulo-10-lavoro-disoccupazione/differenza-contratto-determinato-indeterminato/',

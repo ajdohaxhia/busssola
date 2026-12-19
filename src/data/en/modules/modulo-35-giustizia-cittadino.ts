@@ -25,7 +25,7 @@ export const EN_MODULO_35: EnglishModuleTranslation = {
             steps: [
                 'Read the Ministry of Justice page “Legal aid at the State’s expense in civil and administrative proceedings”.',
                 'Check the income limit in DPR 115/2002 on the updated official source (Ministry or bar council): Busssola does not fix the amount because it is revalued periodically.',
-                'Choose a lawyer from the legal aid list and file the application with the bar council for the place of the judge or the merits court, as the Ministry says.',
+                'Choose a lawyer from the legal aid list and file the application with the bar council for the place of the judge or the merits court, as the Ministry says. Attach an identity document, proof of income and the act or fact to be protected.',
                 'Alternatively, the person concerned can ask the competent judge, who decides by decree.',
                 'Admission covers every instance and related procedures, under the institutional page. Some crime victims have an exception to the income limits: it is described on the same page.',
             ],
@@ -41,6 +41,10 @@ export const EN_MODULO_35: EnglishModuleTranslation = {
                     q: 'What if the bar council does not reply?',
                     a: 'The Ministry says you can write to the bar council and, for information, to the Department of Justice Affairs — Civil Justice Directorate — Office III.',
                 },
+                {
+                    q: 'I am a victim of violence: does the income limit apply?',
+                    a: 'In criminal proceedings, victims of domestic abuse, stalking and sexual violence can be admitted even above the income limits (art. 76, paragraph 4-ter, d.p.r. 115/2002). The rules are on the giustizia.it page on legal aid in criminal proceedings; for guidance you can call 1522.',
+                },
             ],
             officialLinksV2: [{ useWhen: 'Procedure and scope of legal aid', beforeOpening: [] }],
             sources: [
@@ -48,6 +52,11 @@ export const EN_MODULO_35: EnglishModuleTranslation = {
                     title: 'Legal aid at the State’s expense',
                     organization: 'Ministero della Giustizia',
                     usedFor: 'Procedure and requirements on the official site',
+                },
+                {
+                    title: 'Legal aid at the State’s expense in criminal proceedings (exception for victims)',
+                    organization: 'Ministero della Giustizia',
+                    usedFor: 'Procedure and requirements',
                 },
             ],
         },

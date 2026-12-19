@@ -35,6 +35,8 @@ import { CATEGORY_LABELS, getCategoryLabel } from '../src/lib/categories'
 import { SITE_URL } from '../src/lib/seo-core'
 import { legacyLessonPath, lessonPath } from '../src/lib/lessonPath'
 import { RETIRED_PAGE_REDIRECTS } from '../src/data/seo/redirects'
+import { LEGACY_LESSON_PATHS } from '../src/data/seo/legacyLessonPaths'
+import { resolveRetiredPath } from '../src/lib/retiredPages'
 import {
     getPublishedEnModuleIds,
     getPublishedEnTemplateSlugs,
@@ -128,16 +130,6 @@ const TOOLS: SearchItem[] = [
         meta: 'Calendario',
         keywords: 'scadenze fiscali f24 imu isee 730 calendario adempimenti',
     },
-    {
-        title: 'Scadenze 2027: calendario fiscale, ISEE e adempimenti',
-        summary:
-            'Tutte le scadenze civiche e fiscali del 2027: rinnovo ISEE, esenzione Canone RAI, iscrizioni scolastiche, Rottamazione-quater e Certificazione Unica.',
-        url: '/scadenze/2027/',
-        type: 'guida',
-        category: 'Scadenze',
-        meta: 'Calendario 2027',
-        keywords: 'scadenze 2027 isee canone rai rottamazione quater cu',
-    },
 ]
 
 const HUB_PAGES: SearchItem[] = [
@@ -154,15 +146,6 @@ const HUB_PAGES: SearchItem[] = [
         url: '/guide/',
         type: 'sezione',
         keywords: 'guide operative f24 rateizzazione cartelle',
-    },
-    {
-        title: 'Rateizzazione cartelle esattoriali AdER (84 e 96 rate)',
-        summary: 'Come chiedere online la dilazione ordinaria fino a 84 rate senza ISEE fino a 120.000€, piano straordinario 120 rate e regole di decadenza.',
-        url: '/guide/rateizzazione-cartelle/',
-        type: 'guida',
-        category: 'Soldi e Fisco',
-        meta: 'Guida operativa',
-        keywords: 'rateizzazione cartelle esattoriali ader rateizza adesso 84 rate 96 rate',
     },
     {
         title: 'Modello F24 acconti imposte: codici tributo e ravvedimento',
@@ -729,16 +712,16 @@ function buildEnglishSearchItems(): SearchItem[] {
                     ...(enLesson.whatToPrepare ?? []),
                     ...(enLesson.prerequisites ?? []),
                     ...(baseLesson.tags ?? []),
-                    ...(baseLesson.id === 'anpr-residenza' || baseLesson.id === 'cambio-residenza-online' || baseLesson.id === 'cambio-residenza-procedura' || baseLesson.id === 'residenza-stranieri'
+                    ...(baseLesson.id === 'anpr-residenza' || baseLesson.id === 'residenza-stranieri'
                         ? ['cambio residenza', 'cambio di residenza', 'registered residence', 'change of address', 'residenza', 'permesso di soggiorno', 'residence permit', 'dati catastali']
                         : []),
-                    ...(baseLesson.id === 'spid-recovery' || baseLesson.id === 'spid-recupero-credenziali'
+                    ...(baseLesson.id === 'spid-recupero-credenziali'
                         ? ['spid', 'codice fiscale', 'tax code', 'identity provider', 'digital identity']
                         : []),
                     ...(baseLesson.id === 'cie-richiesta-rinnovo'
                         ? ['cie', 'carta identita', 'carta d identita', 'id card', 'identity card', 'electronic id card', 'codice fiscale', 'tax code', 'tessera sanitaria', 'health card']
                         : []),
-                    ...(baseLesson.id === 'codice-fiscale-richiesta' || baseLesson.id === 'codice-fiscale-stranieri' || baseLesson.id === 'codice-fiscale-stranieri-immigrazione'
+                    ...(baseLesson.id === 'codice-fiscale-richiesta' || baseLesson.id === 'codice-fiscale-stranieri'
                         ? ['codice fiscale', 'tax code', 'fiscal code', 'modello aa4/8', 'agenzia delle entrate', 'tessera sanitaria', 'health card']
                         : []),
                     ...(baseLesson.id === 'tessera-sanitaria-europea' || baseLesson.id === 'tessera-sanitaria-ssn'
@@ -810,7 +793,7 @@ function buildEnglishSearchItems(): SearchItem[] {
                               'vaccinazione',
                           ]
                         : []),
-                    ...(moduleId === 'modulo-10-lavoro-disoccupazione' || moduleId === 'modulo-12-lavoro-diritti' || moduleId === 'busta-paga'
+                    ...(moduleId === 'modulo-10-lavoro-disoccupazione' || moduleId === 'modulo-12-lavoro-diritti'
                         ? [
                               'naspi',
                               'naspi-com',
@@ -1178,10 +1161,12 @@ function buildRedirects() {
         sources.add(from)
         lines.push(`${from} ${to} 301`)
     }
-    for (const module of ALL_MODULES) {
-        module.lessons.forEach((lesson, index) => {
-            const from = legacyLessonPath(module.id, index + 1)
-            const to = lessonPath(module.id, lesson)
+    // Elenco congelato il 19 dicembre 2026 (src/data/seo/legacyLessonPaths.ts): togliere una
+    // lezione non sposta i vecchi numeri. Le lezioni tolte portano alla pagina che le sostituisce.
+    for (const [moduleId, paths] of Object.entries(LEGACY_LESSON_PATHS)) {
+        paths.forEach((path, index) => {
+            const from = legacyLessonPath(moduleId, index + 1)
+            const to = resolveRetiredPath(path)
             add(from, to)
             add(from.slice(0, -1), to)
         })
@@ -1191,8 +1176,9 @@ function buildRedirects() {
         if (!from.endsWith('/') || !to.endsWith('/')) {
             throw new Error(`_redirects: usa lo slash finale in ${from} -> ${to}`)
         }
-        add(from, to)
-        add(from.slice(0, -1), to)
+        const target = resolveRetiredPath(to)
+        add(from, target)
+        add(from.slice(0, -1), target)
     }
     return { content: `${lines.join('\n')}\n`, count: sources.size }
 }

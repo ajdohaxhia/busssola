@@ -29,12 +29,17 @@ export const EN_MODULO_32: EnglishModuleTranslation = {
             mainEntity: 'INPS',
             summary:
                 'Employees apply through the “Maternity and paternity applications” service. The INPS sheet (updated 16 June 2026) states 14 years, ten months per couple and 80% within the limits described.',
+            whatToPrepare: [
+                'SPID or CIE for the INPS service',
+                'The child’s details',
+                'The periods you want (start and end dates)',
+            ],
             steps: [
                 'Open the INPS sheet “Parental leave allowance for employed mothers and fathers” (shown as last updated on 16 June 2026).',
-                'The sheet covers leave within the child’s first 14 years, for a total period between the two parents of no more than ten months (11 if the father abstains for at least three months).',
+                'The sheet covers leave within the child’s first 14 years, for a total period between the two parents of no more than ten months (11 if the father abstains for at least three months). The two parents’ periods can overlap. For adoption and fostering the 14 years run from the child’s entry into the family, and in any case not beyond the age of majority.',
                 'Apply online through the “Maternity and paternity applications” service before the period starts: if you apply later, INPS pays only the days after the application.',
                 'Inform your employer as required by the CCNL and the law; for most employees the employer advances the payment on behalf of INPS.',
-                'The increased allowance at 80% covers at most three months per couple, within the limits of the sheet (not transferable to the other parent). Do not copy percentages from third-party sites.',
+                'The increased allowance at 80% covers at most three months per couple, within the limits of the sheet (not transferable to the other parent); it also applies to a single parent. The 2023, 2024 and 2025 budget laws do not add months of leave: they raise the allowance for those three months from 30% to 80%. Do not copy percentages from third-party sites.',
             ],
             commonErrors: [
                 'Starting leave without an INPS application',
@@ -43,7 +48,7 @@ export const EN_MODULO_32: EnglishModuleTranslation = {
             dontDo: [
                 'Do not trust a post that quotes “14 years” or “80%” without opening the updated INPS sheet',
             ],
-            checklist: ['INPS sheet read today', 'Application submitted', 'Employer informed'],
+            checklist: ['INPS sheet read today', 'Application submitted', 'Employer informed', 'Application protocol number kept'],
             faqs: [
                 {
                     q: 'Does it apply to Gestione Separata and self-employed workers?',
@@ -321,7 +326,7 @@ export const EN_MODULO_32: EnglishModuleTranslation = {
                 'Check the personal requirements: being a working mother with at least 2 children (up to year 10 of the youngest, or year 18 for 3 or more children), employed, self-employed or enrolled in Gestione Separata or a professional fund.',
                 'Access the inps.it online portal with your SPID level 2, CIE or CNS credentials.',
                 'Look for the service “Bonus lavoratrici madri 2026”, activated by INPS message no. 3343 of 20 October 2026.',
-                'Enter the tax codes of the dependent children (the system checks them automatically with the ANPR national registry).',
+                'Enter the tax codes of the dependent children (the system checks them automatically with the ANPR national registry). If you are self-employed or enrolled in a professional fund, attach the declaration of enrolment and of contribution compliance.',
                 'Send the application by 31 December 2026 (or by 31 January 2027 for births and events in December 2026) to get the monthly credit on your bank or post office account.',
             ],
             commonErrors: [

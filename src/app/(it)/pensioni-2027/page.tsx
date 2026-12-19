@@ -77,7 +77,7 @@ const FAQS = [
     },
     {
         question: 'Come funziona la rivalutazione (perequazione) delle pensioni all’inflazione?',
-        answer: 'Ogni anno il Ministero dell’Economia e delle Finanze emana un decreto che adegua gli importi delle pensioni alla variazione dell’indice ISTAT dei prezzi al consumo per famiglie di operai e impiegati (FOI). La rivalutazione si applica al 100% per i trattamenti fino a 4 volte il trattamento minimo INPS, per poi applicarsi a percentuali decrescenti per gli importi superiori.',
+        answer: 'Ogni anno il Ministero dell’Economia e delle Finanze emana un decreto che adegua gli importi delle pensioni alla variazione dell’indice ISTAT dei prezzi al consumo per famiglie di operai e impiegati (FOI). La rivalutazione si applica al 100% per i trattamenti fino a 4 volte il trattamento minimo INPS, per poi applicarsi a percentuali decrescenti per gli importi superiori. Nel 2026 la soglia di 4 volte il minimo vale circa 2.447 euro lordi al mese. L’aumento è automatico, senza domanda, e arriva con il cedolino di gennaio, che puoi controllare a fine dicembre su inps.it nel servizio «Cedolino della pensione», con SPID, CIE o CNS.',
     },
     {
         question: 'Posso cumulare gratuitamente i contributi versati in casse diverse (es. INPS e Gestione Separata)?',

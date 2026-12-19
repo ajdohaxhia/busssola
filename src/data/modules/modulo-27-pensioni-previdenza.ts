@@ -70,7 +70,7 @@ export const modulo_27_pensioni_previdenza: Module = {
             summary: 'Nel 2026 la vecchiaia chiede 67 anni e 20 anni di contributi. L’anticipata ordinaria resta 42 anni e 10 mesi (uomini) e 41 anni e 10 mesi (donne), con finestra di cinque mesi.',
             steps: [
                 'Apri le schede INPS «Pensione di vecchiaia» e «Pensione anticipata»: i requisiti dipendono da quando hai iniziato a versare e dalla gestione.',
-                'Per il 2026 la scheda vecchiaia indica 67 anni di età e almeno 20 anni di contribuzione (con regole diverse per chi ha il primo accredito dal 1996 e per alcune categorie).',
+                'Per il 2026 la scheda vecchiaia indica 67 anni di età e almeno 20 anni di contribuzione (con regole diverse per chi ha il primo accredito dal 1996 e per alcune categorie). Contano i contributi da lavoro, riscatto, volontari e figurativi; restano le deroghe con 15 anni di contributi (d.lgs. 503/1992) e i requisiti ridotti per gli invalidi almeno all’80%.',
                 'Per l’anticipata ordinaria, fino al 2026: 42 anni e 10 mesi (uomini) e 41 anni e 10 mesi (donne). Nel 2026 la decorrenza è dopo cinque mesi dalla maturazione dei requisiti.',
                 'Non sommare da solo periodi esteri o di casse professionali: usa l’estratto e, se serve, un patronato.',
                 'Invia la domanda solo dopo aver verificato i requisiti sulla scheda che ti riguarda.',
@@ -89,6 +89,8 @@ export const modulo_27_pensioni_previdenza: Module = {
             faqs: [
                 { q: 'I 67 anni valgono anche nel 2027?', a: 'La scheda INPS indica 67 anni per il 2026, 67 anni e un mese per il 2027 e 67 anni e 3 mesi per il 2028. Verifica sempre la pagina aggiornata.' },
                 { q: 'L’anticipata richiede un’età minima?', a: 'L’anticipata ordinaria descritta dalla scheda INPS è basata sul requisito contributivo, indipendentemente dall’età, con finestra di decorrenza. Esistono altre vie (es. contributivi puri) con età diversa: consulta la scheda.' },
+                { q: 'Cosa cambia se il primo contributo è dal 1996?', a: 'Con il primo accredito dal 1° gennaio 1996, nel 2026 servono 67 anni e 20 anni di contributi, con una pensione almeno pari all’assegno sociale. In alternativa bastano 71 anni e 5 anni di contribuzione effettiva (senza figurativa), a prescindere dall’importo.' },
+                { q: 'Da quando si riceve la pensione di vecchiaia?', a: 'Per dipendenti privati (FPLD), autonomi e iscritti alla Gestione separata decorre dal primo giorno del mese successivo alla maturazione dei requisiti o, su richiesta, dal mese successivo alla domanda. Se sei dipendente devi cessare il rapporto di lavoro. La domanda si presenta online, al Contact Center o tramite patronato.' },
             ],
             officialLinksV2: [
                 ol('inpsPensioneVecchiaia', 'Requisiti anagrafici e contributivi 2026-2028', []),
@@ -114,7 +116,7 @@ export const modulo_27_pensioni_previdenza: Module = {
                 'Presenta la domanda «Verifica delle condizioni di accesso all’APE sociale» dal percorso Pensione e Previdenza > Domanda di pensione.',
                 'Rispetta le scadenze: 31 marzo 2026, 15 luglio 2026 e, comunque, non oltre il 30 novembre 2026.',
                 'Se al momento della verifica hai già tutti i requisiti, l’INPS ricorda di presentare anche la domanda di APE sociale per non perdere i ratei.',
-                'Le categorie (disoccupazione, caregiver, invalidità, lavori gravosi) e gli anni di contribuzione sono nella norma richiamata dal messaggio: non inventarle, verifica sul PDF INPS.',
+                'Le categorie (disoccupazione, caregiver, invalidità, lavori gravosi) e gli anni di contribuzione sono nella norma richiamata dal messaggio: non inventarle, verifica sul PDF INPS. Prima della domanda confronta gli anni richiesti con il tuo estratto contributivo.',
             ],
             commonErrors: [
                 'Presentare solo la verifica e dimenticare la domanda di prestazione quando i requisiti ci sono già',
@@ -131,6 +133,7 @@ export const modulo_27_pensioni_previdenza: Module = {
             faqs: [
                 { q: 'Posso chiedere l’APE se ho maturato i requisiti in anni precedenti?', a: 'Il comunicato INPS precisa che possono presentare domanda anche coloro che hanno perfezionato i requisiti in anni precedenti e non hanno ancora inoltrato l’istanza, se le condizioni sono tuttora sussistenti.' },
                 { q: 'Serve il patronato?', a: 'Non è obbligatorio. L’accesso è con SPID livello 2, CNS, CIE 3.0 o eIDAS; il Contact Center e i patronati restano canali previsti dall’Istituto.' },
+                { q: 'Quali requisiti servono?', a: 'Servono almeno 63 anni e 5 mesi e una delle condizioni della l. 232/2016: disoccupazione, assistenza da almeno 6 mesi a un familiare con handicap grave (l. 104/1992), invalidità civile almeno al 74% o lavoro gravoso. Di norma servono almeno 30 anni di contributi, 36 per i lavori gravosi; per le donne il requisito scende di 12 mesi per ogni figlio, fino a 2 anni. L’APE sociale si riceve fino all’età della pensione di vecchiaia.' },
             ],
             officialLinksV2: [
                 ol('inpsApeSocialeCs2026', 'Comunicato con scadenze 2026', []),
@@ -315,7 +318,7 @@ export const modulo_27_pensioni_previdenza: Module = {
                 'Verifica la data di pagamento (dal 1° giorno bancabile del mese per accrediti su conto; a scaglioni per cognome in contanti alle Poste).',
                 'Controlla la presenza della tredicesima mensilità (proporzionata ai mesi di pensione maturati nell’anno) e lo stop alle trattenute per addizionali regionali e comunali IRPEF.',
                 'Se hai compiuto 64 anni nel secondo semestre o sei nuovo pensionato nell’anno entro i limiti di reddito, verifica l’accredito automatico della quattordicesima.',
-                'Se percepisci una pensione previdenziale entro i limiti minimi annui (7.954,05€ pieno; 8.108,99€ ridotto) e di reddito IRPEF (11.931,08€ personale; 23.862,15€ coniugale nel 2026), controlla l’importo aggiuntivo di 154,94€: se manca, puoi chiedere la ricostituzione online.',
+                'Se percepisci una pensione previdenziale entro i limiti minimi annui (7.954,05€ pieno; 8.108,99€ ridotto) e di reddito IRPEF (11.931,08€ personale; 23.862,15€ coniugale nel 2026), controlla l’importo aggiuntivo di 154,94€ (art. 70 della l. 388/2000): se manca, puoi chiedere la ricostituzione online o tramite patronato.',
             ],
             commonErrors: [
                 'Aspettarsi l’importo aggiuntivo di 154,94€ su prestazioni assistenziali (assegno sociale, invalidità civile, APE sociale)',

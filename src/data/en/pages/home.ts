@@ -29,7 +29,7 @@ export const EN_HOME_COPY = {
         { kind: 'Module · Health', label: 'SSN Healthcare, GP, FSE & CUP', href: '/moduli/modulo-20-sanita-territoriale/' },
         { kind: 'Module · Work', label: 'NASpI-COM, Resignations & Contracts', href: '/moduli/modulo-10-lavoro-disoccupazione/' },
         { kind: 'Module · Rights', label: 'Workers’ Rights, Payslip & Undeclared Work', href: '/moduli/modulo-12-lavoro-diritti/' },
-        { kind: 'Module · Payslip', label: 'Understanding Your Italian Payslip (RAL)', href: '/moduli/busta-paga/' },
+        { kind: 'Guide · Payslip', label: 'Understanding Your Italian Payslip (RAL)', href: '/moduli/modulo-10-lavoro-disoccupazione/come-leggere-la-busta-paga/' },
         { kind: 'Module · Scams', label: 'Scams & Phishing (pagoPA, Quishing, ClickFix)', href: '/moduli/modulo-03-truffe-phishing/' },
         { kind: 'Module · Banking', label: 'Money, Banking & Scams (Transfers, Vishing, PayPal)', href: '/moduli/modulo-14-soldi-banche-truffe/' },
         { kind: 'Module · Consumers', label: 'Consumer Rights (Warranty, Returns, Complaints)', href: '/moduli/modulo-18-consumatori/' },
@@ -83,19 +83,19 @@ export const EN_HOME_COPY = {
             n: '01',
             title: 'SPID & CIE',
             text: 'Your digital keys to Italian public services. Compare SPID providers and electronic ID options.',
-            href: '/modelli/spid',
+            href: '/moduli/modulo-09-documenti-identita/come-richiedere-lo-spid',
         },
         {
             n: '02',
             title: 'IT-Wallet',
             text: 'Driving licence and Tessera Sanitaria (health card) inside the IO app with legal validity.',
-            href: '/modelli/it-wallet',
+            href: '/moduli/modulo-11-documenti-identita-avanzata/it-wallet-documenti-digitali-app-io',
         },
         {
             n: '03',
             title: 'pagoPA & App IO',
             text: 'Official public-administration payments and notices through the verified IO channel, never via SMS.',
-            href: '/modelli/pagopa',
+            href: '/moduli/modulo-09-documenti-identita/come-pagare-avviso-pagopa',
         },
         {
             n: '04',
@@ -159,7 +159,7 @@ export const EN_HOME_COPY = {
             tag: 'Tax · AdER',
             title: 'Tax Bill Instalments',
             text: 'Up to 84 or 96 instalments without ISEE under €120,000 and local municipal settlement rules.',
-            href: '/guide/rateizzazione-cartelle/',
+            href: '/moduli/modulo-28-cartelle-riscossione/come-rateizzare-cartelle-agenzia-entrate-riscossione/',
         },
         {
             tag: 'Tax · F24',
@@ -191,16 +191,16 @@ export const EN_HOME_COPY = {
     starters: [
         { label: 'Deadlines', href: '/scadenze', blurb: 'Calendar of Italian tax, F24, IMU and INPS dates.', entity: 'Tax / INPS' },
         { label: 'Comparisons', href: '/confronti', blurb: 'SPID vs CIE, scam matrix and decision tables.', entity: 'Busssola' },
-        { label: 'IT-Wallet', href: '/modelli/it-wallet', blurb: 'Driving licence & health card in the IO app.', entity: 'Digital Transformation Dept' },
-        { label: 'SPID', href: '/modelli/spid', blurb: 'Digital identity for INPS, Revenue Agency and Comune.', entity: 'AgID' },
+        { label: 'IT-Wallet', href: '/moduli/modulo-11-documenti-identita-avanzata/it-wallet-documenti-digitali-app-io', blurb: 'Driving licence & health card in the IO app.', entity: 'Digital Transformation Dept' },
+        { label: 'SPID', href: '/moduli/modulo-09-documenti-identita/come-richiedere-lo-spid', blurb: 'Digital identity for INPS, Revenue Agency and Comune.', entity: 'AgID' },
         { label: 'CIE', href: '/moduli/cie-richiesta', blurb: 'Applying for, renewing and using the Electronic ID Card.', entity: 'Comune' },
-        { label: 'ISEE', href: '/modelli/isee-dsu-mini', blurb: 'DSU declaration and certificate for benefits.', entity: 'INPS' },
+        { label: 'ISEE', href: '/moduli/modulo-23-bonus-isee/isee-cose-e-quando-serve', blurb: 'DSU declaration and certificate for benefits.', entity: 'INPS' },
         { label: 'Dedicata a Te', href: '/modelli/carta-dedicata-a-te', blurb: '€500 food & fuel card for households under €15,000 ISEE.', entity: 'MASAF / INPS' },
-        { label: 'Modello 730', href: '/modelli/730-precompilato', blurb: 'Pre-filled annual tax return: check, edit and submit.', entity: 'Agenzia delle Entrate' },
+        { label: 'Modello 730', href: '/moduli/modulo-25-fisco-cittadini/730-precompilato-orientamento-base', blurb: 'Pre-filled annual tax return: check, edit and submit.', entity: 'Agenzia delle Entrate' },
         { label: 'NASpI', href: '/modelli/naspi', blurb: 'Unemployment benefit: apply within 68 days.', entity: 'INPS' },
-        { label: 'Residence', href: '/moduli/cambio-residenza', blurb: 'Registering your change of residence online or in person.', entity: 'ANPR' },
-        { label: 'Passport', href: '/modelli/passaporto', blurb: 'Booking at Questura and documents to bring.', entity: 'Polizia di Stato' },
-        { label: 'Utility Bonuses', href: '/modelli/bonus-sociali', blurb: 'Electricity & gas discounts and ISEE-linked relief.', entity: 'ARERA / INPS' },
+        { label: 'Residence', href: '/moduli/modulo-09-documenti-identita/cambio-residenza-online-anpr', blurb: 'Registering your change of residence online or in person.', entity: 'ANPR' },
+        { label: 'Passport', href: '/moduli/modulo-11-documenti-identita-avanzata/richiesta-rinnovo-passaporto', blurb: 'Booking at Questura and documents to bring.', entity: 'Polizia di Stato' },
+        { label: 'Utility Bonuses', href: '/moduli/modulo-13-casa-residenza/bonus-sociali-energia-gas-acqua', blurb: 'Electricity & gas discounts and ISEE-linked relief.', entity: 'ARERA / INPS' },
         { label: 'ADI', href: '/modelli/assegno-inclusione', blurb: 'Inclusion Allowance: eligibility, PAD and renewal.', entity: 'INPS' },
         { label: 'Scams', href: '/moduli/modulo-03-truffe-phishing', blurb: 'Phishing, fake SMS and what to do after clicking.', entity: 'Polizia Postale' },
         { label: 'Schools', href: '/moduli/modulo-08-scuola-famiglia', blurb: 'Enrolment, digital registers and student safety.', entity: 'Ministry of Education' },
@@ -225,7 +225,7 @@ export const EN_HOME_COPY = {
         {
             title: 'Families',
             links: [
-                { label: 'ISEE & DSU', href: '/modelli/isee-dsu-mini' },
+                { label: 'ISEE & DSU', href: '/moduli/modulo-23-bonus-isee/isee-cose-e-quando-serve' },
                 { label: 'Assegno Unico', href: '/modelli/assegno-unico' },
                 { label: 'Carta Dedicata a Te', href: '/modelli/carta-dedicata-a-te' },
                 { label: 'Inclusion Allowance (ADI)', href: '/modelli/assegno-inclusione' },
@@ -234,8 +234,8 @@ export const EN_HOME_COPY = {
         {
             title: 'Workers',
             links: [
-                { label: 'Pre-filled Modello 730', href: '/modelli/730-precompilato' },
-                { label: 'Italian payslip guide', href: '/moduli/busta-paga' },
+                { label: 'Pre-filled Modello 730', href: '/moduli/modulo-25-fisco-cittadini/730-precompilato-orientamento-base' },
+                { label: 'Italian payslip guide', href: '/moduli/modulo-10-lavoro-disoccupazione/come-leggere-la-busta-paga' },
                 { label: 'NASpI unemployment', href: '/modelli/naspi' },
                 { label: 'Construction site pass', href: '/modelli/patente-crediti-cantieri' },
             ],
@@ -251,7 +251,7 @@ export const EN_HOME_COPY = {
         {
             title: 'Caregivers',
             links: [
-                { label: 'INPS proxy delegation', href: '/modelli/delega-inps' },
+                { label: 'INPS proxy delegation', href: '/moduli/modulo-31-disabilita-legge-104/deleghe-inps-per-caregiver-e-disabilita' },
                 { label: 'Law 104 & disability', href: '/moduli/modulo-31-disabilita-legge-104' },
                 { label: 'SPID for a relative', href: '/moduli/modulo-21-anziani-caregiver' },
             ],
@@ -260,7 +260,7 @@ export const EN_HOME_COPY = {
     areasTitle: 'Explore by topic',
     areas: [
         { title: 'Comparisons', href: '/confronti' },
-        { title: 'Tax & 730', href: '/modelli/730-precompilato' },
+        { title: 'Tax & 730', href: '/moduli/modulo-25-fisco-cittadini/730-precompilato-orientamento-base' },
         { title: 'Templates', href: '/modelli' },
         { title: 'Schools', href: '/scuole' },
         { title: 'Paths', href: '/percorsi' },

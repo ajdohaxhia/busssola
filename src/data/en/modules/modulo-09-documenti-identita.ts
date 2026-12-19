@@ -15,7 +15,7 @@ export const EN_MODULO_09: EnglishModuleTranslation = {
         'Online change of residence via ANPR',
         'Paying a pagoPA notice',
     ],
-    relatedTemplateSlugs: ['spid', 'pagopa', 'cambio-residenza'],
+    relatedTemplateSlugs: [],
     lessons: {
         'spid-request': {
             id: 'spid-request',
@@ -97,84 +97,6 @@ export const EN_MODULO_09: EnglishModuleTranslation = {
                 },
             ],
         },
-        'spid-recovery': {
-            id: 'spid-recovery',
-            title: 'How to recover your SPID credentials',
-            seoTitle: 'How to recover SPID credentials (username & password)',
-            seoDescription:
-                'Lost your SPID username or password? Follow these 5-minute official steps through your Italian Identity Provider or AgID HelpDesk.',
-            audience: ['residents & citizens'],
-            mainEntity: 'SPID Identity Provider',
-            summary:
-                'If you have lost the username or password for your SPID (Italy’s Public Digital Identity System), you can recover them in just a few minutes.',
-            prerequisites: [
-                'Access to the email address used for registration',
-                'Mobile phone number linked to your SPID account',
-            ],
-            whatToPrepare: [
-                'Codice Fiscale (Italian tax identification code)',
-                'Name of your SPID Identity Provider',
-            ],
-            estimatedCosts: 'Free',
-            timeToComplete: '5 minutes',
-            steps: [
-                'Go to your SPID Identity Provider’s login page',
-                'Click “Forgotten credentials?” (“Non ricordi le credenziali?”) or “Forgotten password” (“Password dimenticata”)',
-                'Enter your Codice Fiscale and email address',
-                'Follow the link received by email',
-                'Set a new strong password',
-                'If you have lost your username, check the welcome email you received when your account was activated',
-            ],
-            officialLinksV2: [
-                {
-                    useWhen: 'If you no longer remember which provider you had chosen.',
-                    beforeOpening: ['Codice Fiscale'],
-                },
-            ],
-            commonErrors: [
-                'Trying to recover your password on a different SPID provider’s website',
-                'No longer having access to the registered mobile phone number',
-            ],
-            dontDo: [
-                'Do not create a second SPID if the first one is still active (recover it instead!)',
-            ],
-            ifYouHaveProblems: [
-                'Use the customer support service of your Identity Provider',
-            ],
-            checklist: [
-                'I found my provider’s website',
-                'I entered my Codice Fiscale',
-                'I received the password reset email',
-                'I set the new password',
-            ],
-            faqs: [
-                {
-                    q: '“How to recover your SPID credentials”: how long does it take?',
-                    a: 'Indicative time: 5 minutes.',
-                },
-                {
-                    q: '“How to recover your SPID credentials”: how much does it cost?',
-                    a: 'Free.',
-                },
-                {
-                    q: '“How to recover your SPID credentials”: what is the most common mistake to avoid?',
-                    a: 'Trying to recover your password on a different provider’s website.',
-                },
-                {
-                    q: '“How to recover your SPID credentials”: what do I need to have to hand?',
-                    a: 'Your Codice Fiscale; the name of your SPID provider; access to the email address used for registration; and the mobile phone linked to your SPID.',
-                },
-            ],
-            sources: [
-                {
-                    title: 'SPID Credential Recovery (in Italian)',
-                    organization: 'AgID (Agency for Digital Italy)',
-                    usedFor: 'Support procedures',
-                },
-            ],
-            newcomersNote:
-                'You need your Codice Fiscale (the tax identification code assigned by Agenzia delle Entrate) and access to the email or mobile phone linked to your account. If you changed your mobile phone number since moving or registering, contact your Identity Provider’s support desk listed on the SPID HelpDesk.',
-        },
         'anpr-residenza': {
             id: 'anpr-residenza',
             title: 'How to apply for a change of residence online',
@@ -200,7 +122,7 @@ export const EN_MODULO_09: EnglishModuleTranslation = {
                 'Sign in to the ANPR (National Resident Population Register) portal with SPID or CIE',
                 'Select “Registry Services” (“Servizi Anagrafici”) and then “Change of Residence” (“Cambio di Residenza”)',
                 'Choose whether you are moving to a new Comune or within the same one',
-                'Enter the new address details and basis of occupancy (ownership or rental)',
+                'Enter the new address details and basis of occupancy (ownership or rental) and attach the documents requested, such as the tenancy contract or deed of ownership',
                 'Add any family members who are moving with you',
                 'Submit the declaration and save the official receipt reference number (numero di protocollo)',
                 'Wait for the local municipal police check (within 45 days)',
@@ -216,12 +138,14 @@ export const EN_MODULO_09: EnglishModuleTranslation = {
                 'Forgetting to enter the cadastral property details',
                 'Failing to include all family members involved',
                 'Incomplete address (missing flat number or staircase)',
+                'Not being at home for the municipal police check: the application can be rejected and your residence not confirmed',
             ],
             dontDo: [
-                'Do not submit the application if you do not yet have the keys to the new home',
+                'Do not submit the application if you do not yet have the keys to the new home, but do not wait more than 20 days after moving',
+                'Do not declare a residence where you do not habitually live: a fictitious residence is unlawful and a false declaration has criminal consequences',
             ],
             ifYouHaveProblems: [
-                'Contact the Anagrafe (registry office) of the destination Comune',
+                'Contact the Anagrafe (registry office) of the destination Comune, including if you have not received confirmation that your application has been opened after a few days',
             ],
             checklist: [
                 'I signed in to ANPR',
@@ -288,13 +212,19 @@ export const EN_MODULO_09: EnglishModuleTranslation = {
                     useWhen: 'To recover your PUK code online.',
                     beforeOpening: ['CIE card number', 'Codice Fiscale'],
                 },
+                {
+                    useWhen: 'To understand how you receive the two halves of the PIN and PUK and when the PIN gets blocked.',
+                    beforeOpening: ['None'],
+                },
             ],
             commonErrors: [
                 'Confusing the PIN with the PUK',
-                'Entering the wrong PIN too many times and blocking the card',
+                'Entering the wrong PIN too many times and blocking the card (3 wrong attempts in a row are enough; you need the PUK to unblock it)',
+                'Thinking you need a new card: if you have lost the codes, recovering the PUK and setting a new PIN is enough',
             ],
             dontDo: [
-                'Do not throw away the sheet you received with your CIE: it contains the first halves of the codes',
+                'Do not throw away the Comune receipt (first half of the PIN and PUK) or the letter that came with your CIE (second half)',
+                'Do not write the PIN and PUK on the card or on a note in your wallet: join the two halves and save them in a password manager or a password-protected file',
             ],
             ifYouHaveProblems: ['Go to your Comune’s Anagrafe office'],
             checklist: [
@@ -326,87 +256,6 @@ export const EN_MODULO_09: EnglishModuleTranslation = {
                 {
                     q: '“How to recover your CIE PIN/PUK codes”: what do I need to have to hand?',
                     a: 'The CIE number; the email address or mobile phone number provided when you applied; the physical CIE; and access to the CieID app or CIE portal.',
-                },
-            ],
-        },
-        'it-wallet-documenti-digitali': {
-            id: 'it-wallet-documenti-digitali',
-            title: 'How to use IT-Wallet on App IO',
-            seoTitle: 'How to use IT-Wallet on the IO app',
-            seoDescription:
-                'Activate and show your driving licence and health card with legal validity from the IO app using your CIE and an NFC smartphone.',
-            audience: ['residents & citizens', 'workers', 'students'],
-            mainEntity: 'Department for Digital Transformation / PagoPA S.p.A.',
-            summary:
-                'How to activate and show your driving licence and health card with legal validity from the IO app. Adding documents requires a CIE and a smartphone with NFC, even if you sign in with SPID.',
-            prerequisites: ['Active CIE', 'Smartphone with an NFC reader and an up-to-date IO app'],
-            whatToPrepare: [
-                'CIE and PIN (even if you sign in with SPID)',
-                'Smartphone with NFC connected to the internet',
-            ],
-            estimatedCosts: 'Free',
-            timeToComplete: '3–5 minutes',
-            steps: [
-                'Open the IO app on your smartphone and sign in with SPID or CIE. To add documents, you still need your CIE and PIN on an NFC phone',
-                'Tap “Wallet” in the bottom menu and select “Add to Wallet”',
-                'Choose “Documents on IO” and select your driving licence or health card',
-                'Wait for the encrypted synchronisation with public administration databases',
-                'If stopped for a check, tap the document to show the official QR code',
-            ],
-            officialLinksV2: [
-                {
-                    useWhen: 'To learn more about the legal framework and the legal validity of the documents.',
-                    beforeOpening: ['None'],
-                },
-                {
-                    useWhen: 'To download or update the official app.',
-                    beforeOpening: ['SPID or CIE'],
-                },
-            ],
-            commonErrors: [
-                'Thinking that a photo or screenshot of the physical document is enough',
-                'Forgetting to update the app before travelling',
-            ],
-            dontDo: [
-                'Do not use unofficial versions of the IO app or links received by SMS',
-            ],
-            ifYouHaveProblems: [
-                'Use the support section built into the IO app or the io.italia.it portal',
-            ],
-            checklist: [
-                'I updated the IO app',
-                'I signed in with SPID or CIE',
-                'I added my driving licence and health card',
-                'I checked that the details are correct',
-            ],
-            sources: [
-                {
-                    title: 'IT-Wallet on the IO App (in Italian)',
-                    organization: 'Department for Digital Transformation',
-                    usedFor: 'Legal framework and legal validity',
-                },
-                {
-                    title: 'IO App Digital Documents (in Italian)',
-                    organization: 'PagoPA',
-                    usedFor: 'App features',
-                },
-            ],
-            faqs: [
-                {
-                    q: '“How to use IT-Wallet on App IO”: how long does it take?',
-                    a: 'Indicative time: 3–5 minutes.',
-                },
-                {
-                    q: '“How to use IT-Wallet on App IO”: how much does it cost?',
-                    a: 'Free.',
-                },
-                {
-                    q: '“How to use IT-Wallet on App IO”: what is the most common mistake to avoid?',
-                    a: 'Thinking that a photo or screenshot of the physical document is enough.',
-                },
-                {
-                    q: '“How to use IT-Wallet on App IO”: what do I need to have to hand?',
-                    a: 'SPID credentials or the CIE PIN; a smartphone connected to the internet; an active SPID or CIE; and a smartphone with an updated IO app.',
                 },
             ],
         },
@@ -453,7 +302,7 @@ export const EN_MODULO_09: EnglishModuleTranslation = {
                 'Paying the same notice twice (pagoPA prevents duplicate payments if you use digital channels)',
             ],
             dontDo: [
-                'Do not click on payment links received via suspicious SMS messages',
+                'Do not click on payment links received via suspicious SMS messages: pagoPA does not ask for your SPID password by SMS',
             ],
             ifYouHaveProblems: [
                 'Consult official pagoPA support',

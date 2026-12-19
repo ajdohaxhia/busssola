@@ -37,11 +37,11 @@ export const modulo_22_universita_giovani: Module = {
                 'Accedi al sito INPS e usa il servizio "ISEE Precompilato" per velocizzare i tempi.',
                 'Assicurati di barrare la casella relativa alle "prestazioni agevolate per il diritto allo studio universitario".',
                 'Indica per quale studente si richiede l\'ISEE (codice fiscale dello studente).',
-                'Una volta ottenuta l\'attestazione, verifica che l\'università la acquisisca automaticamente (solitamente tramite consenso nel portale studenti).'
+                'Una volta ottenuta l\'attestazione, controlla che indichi che si applica alle prestazioni universitarie e verifica che l\'università la acquisisca automaticamente (solitamente tramite consenso nel portale studenti).'
             ],
             dontDo: [
                 'Non aspettare l\'ultimo giorno prima della scadenza delle tasse: il rilascio dell\'ISEE richiede circa 10-15 giorni.',
-                'Non sbagliare la composizione del nucleo familiare (specialmente se lo studente è residente fuori casa ma non è "indipendente" per il fisco).',
+                'Non sbagliare la composizione del nucleo familiare (specialmente se lo studente è residente fuori casa ma non è "indipendente" per il fisco). Lo studente conta come "autonomo" solo se ha un reddito proprio e vive fuori casa da almeno 2 anni.',
                 'Non presentare l\'ISEE ordinario se l\'università richiede specificamente quello "per prestazioni universitarie".'
             ],
             commonErrors: [

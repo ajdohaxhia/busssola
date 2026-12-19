@@ -43,7 +43,7 @@ export const modulo_03_truffe_phishing: Module = {
             ],
             commonErrors: [
                 'Fidarsi perché il messaggio ha i loghi giusti',
-                'Pensare che un SMS sia più sicuro di una email'
+                'Pensare che un SMS sia più sicuro di una email, anche se compare nella stessa conversazione dei messaggi veri di INPS o Agenzia delle Entrate: il mittente si può falsificare (spoofing)'
             ],
             dontDo: [
                 'Non cliccare mai sui link per "sbloccare" un account',
@@ -104,7 +104,8 @@ export const modulo_03_truffe_phishing: Module = {
                 'Inserire i dati della carta su siti che non sono quelli della banca o di pagoPA'
             ],
             dontDo: [
-                'Non fidarti di avvisi che chiedono pagamenti in criptovalute o ricariche Postepay'
+                'Non fidarti di avvisi che chiedono pagamenti in criptovalute o ricariche Postepay',
+                'Non pagare multe annunciate da un SMS a nome di SEND: SEND non chiede mai di pagare tramite un link in un SMS. Le notifiche vere si controllano solo su App IO o accedendo a notifichedigitali.it con SPID o CIE'
             ],
             ifYouHaveProblems: [
                 'In caso di dubbio, contatta l\'ufficio relazioni con il pubblico dell\'ente creditore'
@@ -122,6 +123,14 @@ export const modulo_03_truffe_phishing: Module = {
                     type: 'official',
                     usedFor: 'Indicatori di frode',
                     lastCheckedAt: '2026-05-14'
+                },
+                {
+                    title: 'SEND — Servizio Notifiche Digitali',
+                    organization: 'PagoPA S.p.A.',
+                    url: 'https://notifichedigitali.it/',
+                    type: 'official',
+                    usedFor: 'Come si ricevono e leggono le notifiche vere',
+                    lastCheckedAt: '2026-12-06'
                 }
             ]
         },
@@ -230,7 +239,7 @@ export const modulo_03_truffe_phishing: Module = {
             ],
             askHelpWhen: [
                 'Se noti parcometri o cartelli palesemente manomessi con adesivi sovrapposti',
-                'Se hai scansionato un codice sospetto e inserito i dati della tua carta di pagamento'
+                'Se hai scansionato un codice sospetto e inserito i dati della tua carta di pagamento: bloccala e controlla l\'estratto conto, perché questi siti attivano spesso abbonamenti ricorrenti o addebiti fraudolenti da Paesi extra-UE'
             ],
             whoCanHelp: [
                 'Polizia Locale del Comune di riferimento (per segnalare la manomissione)',
@@ -258,6 +267,13 @@ export const modulo_03_truffe_phishing: Module = {
                 'Non ho inserito dati di carte bancarie su siti dubbi',
                 'Ho usato l\'app di sosta ufficiale'
             ],
+            faqs: [
+                { q: "«Quishing: riconoscere finti QR code su parcometri e multe»: in quali casi serve?", a: "Quando paghi la sosta alle strisce blu, usi colonnine di ricarica o trovi un avviso cartaceo con QR code." },
+                { q: "«Quishing: riconoscere finti QR code su parcometri e multe»: qual è l’errore più comune da evitare?", a: "Dare per scontato che un QR code stampato su un cartello pubblico sia autentico." },
+                { q: "«Quishing: riconoscere finti QR code su parcometri e multe»: a chi posso chiedere aiuto?", a: "Puoi rivolgerti a: polizia Locale del Comune di riferimento (per segnalare la manomissione); polizia Postale e delle Comunicazioni (tramite commissariatodips.it); servizio antifrode della tua banca (per blocco preventivo della carta). Chiedilo soprattutto se noti parcometri o cartelli palesemente manomessi con adesivi sovrapposti." },
+                { q: "«Quishing: riconoscere finti QR code su parcometri e multe»: cosa devo avere a portata di mano?", a: "App ufficiale del gestore sosta o mobilità (es. EasyPark, MooneyGo, app comunale); numero della targa del veicolo e codice identificativo della zona." },
+                { q: 'Ho trovato una multa con un QR code sul parabrezza: come la pago senza rischi?', a: 'Non inquadrare il QR code: paga digitando tu il codice IUV dell’avviso sul portale del tuo Comune, nell’app della tua banca o in App IO. I falsi avvisi di multa arrivano anche nella buca delle lettere, con loghi falsi del Comune o della Polizia Locale.' },
+            ],
             sources: [
                 {
                     title: 'Polizia Postale — Allerte su Quishing e QR Code contraffatti',
@@ -266,6 +282,14 @@ export const modulo_03_truffe_phishing: Module = {
                     type: 'official',
                     usedFor: 'Dinamica della frode e linee guida di tutela',
                     lastCheckedAt: '2026-11-27'
+                },
+                {
+                    title: 'CERT-AgID — Allerta sulla minaccia del Quishing',
+                    organization: 'CERT-AgID',
+                    url: 'https://cert-agid.gov.it/',
+                    type: 'official',
+                    usedFor: 'Consigli di sicurezza',
+                    lastCheckedAt: '2026-10-16'
                 }
             ]
         },
@@ -287,7 +311,11 @@ export const modulo_03_truffe_phishing: Module = {
                 'Controlla sempre la barra degli indirizzi: i portali dell’Agenzia delle Entrate e degli enti pubblici terminano in `.gov.it` o `.italia.it` (diffida di domini simili o falsi bollini Play Protect su pagine web).',
                 'Nelle comunicazioni PEC fiscali, verifica il dominio esatto del mittente: AdER utilizza esclusivamente `@pec.agenziariscossione.gov.it`, mentre indirizzi come `pec.dp2romarimborsiagenziaentrate.it` sono truffe.',
                 'Non compilare né inviare moduli con dati aziendali o personali in risposta a PEC che promettono «rimborsi IRAP a titolo di simulazione».',
-                'Se hai installato un `.apk` sconosciuto su Android, scollega subito il telefono dalla rete (modalità aereo), revoca i permessi di Accessibilità all’app sospetta e contatta la tua banca.',
+                'Se hai installato un `.apk` sconosciuto su Android, scollega subito il telefono dalla rete (modalità aereo), revoca i permessi di Accessibilità all’app sospetta, disinstallala (o ripristina il telefono alle impostazioni di fabbrica), cambia le password della banca da un altro dispositivo pulito e contatta la tua banca.',
+            ],
+            warningSigns: [
+                'Una PEC con un allegato .zip che parla di fatture o solleciti di pagamento: le fatture elettroniche arrivano tramite SDI in formato .xml o .xml.p7m, non come archivio .zip.',
+                'Una PEC «della Procura» o «della Polizia Postale» che chiede a hotel o agenzie immobiliari i documenti dei clienti entro poche ore, minacciando conseguenze penali: verifica chiamando l’ufficio ai recapiti pubblicati sul suo sito istituzionale.',
             ],
             commonErrors: [
                 'Concedere i permessi di Accessibilità Android a un’app scaricata fuori dal Play Store',
@@ -296,6 +324,9 @@ export const modulo_03_truffe_phishing: Module = {
             dontDo: [
                 'Non disattivare i controlli di sicurezza di Android per installare pacchetti `.apk` provenienti da browser o chat',
             ],
+            ifYouHaveProblems: [
+                'Se hai aperto l’allegato o il file scaricato da una PEC sospetta, scollega il computer dalla rete, avvisa chi gestisce la sicurezza informatica, conserva la PEC originale e segnalala al CERT-AgID (malware@cert-agid.gov.it).',
+            ],
             checklist: [
                 'App IO aggiornata solo tramite store ufficiale',
                 'Domini PEC controllati prima di aprire allegati',
@@ -303,6 +334,9 @@ export const modulo_03_truffe_phishing: Module = {
             ],
             faqs: [
                 { q: 'Una PEC può essere una truffa di phishing?', a: 'Sì: i truffatori registrano domini PEC con nomi somiglianti a quelli degli uffici pubblici. Occorre verificare il dominio ufficiale dell’ente (es. `@pec.agenziariscossione.gov.it` o consultare agenziaentrate.gov.it) prima di rispondere o inviare documenti.' },
+                { q: "«Falsa App IO (.apk) e false PEC fiscali: come proteggersi»: qual è l’errore più comune da evitare?", a: "Concedere i permessi di Accessibilità Android a un’app scaricata fuori dal Play Store." },
+                { q: "«Falsa App IO (.apk) e false PEC fiscali: come proteggersi»: qual è il primo passo?", a: "Non scaricare mai applicazioni o file `.apk` da siti web o link ricevuti via messaggio: App IO si installa e si aggiorna solo da Google Play Store o Apple App Store." },
+                { q: 'Una PEC che arriva da una casella vera è sempre sicura?', a: 'No: i truffatori usano anche caselle PEC vere ma violate, che superano i filtri antispam. A dicembre 2026 il CERT-AgID ha segnalato falsi solleciti di pagamento (es. «Avviso: fattura ancora in attesa di pagamento») con un allegato .zip: dentro c’è una pagina che, su Windows, scarica un file JavaScript: se lo apri, installa il malware MintsLoader. La PEC garantisce l’invio e la consegna, non che l’allegato sia sicuro: nel dubbio, chiama il mittente a un numero che conosci già.' },
             ],
             officialLinksV2: [
                 {
@@ -337,6 +371,30 @@ export const modulo_03_truffe_phishing: Module = {
                     type: 'official',
                     usedFor: 'Riconoscimento false PEC fiscali',
                     lastCheckedAt: '2026-11-25'
+                },
+                {
+                    title: 'CERT-AGID — Falsi solleciti di pagamento via PEC: allegati HTML per distribuire MintsLoader su Windows, 15 dicembre 2026',
+                    organization: 'AgID',
+                    url: 'https://cert-agid.gov.it/news/falsi-solleciti-di-pagamento-via-pec-allegati-html-per-distribuire-il-malware-mintsloader-su-windows/',
+                    type: 'official',
+                    usedFor: 'Nuova campagna del 14 dicembre, funzionamento e contromisure',
+                    lastCheckedAt: '2026-12-17'
+                },
+                {
+                    title: 'CERT-AgID — False richieste di documenti riservati via PEC a nome della Procura di Roma',
+                    organization: 'AgID',
+                    url: 'https://cert-agid.gov.it/news/false-richieste-di-documenti-riservati-via-pec-a-nome-della-procura-di-roma/',
+                    type: 'official',
+                    usedFor: 'Descrizione della campagna e indicazioni',
+                    lastCheckedAt: '2026-12-04'
+                },
+                {
+                    title: 'Allerta malware MintsLoader via PEC',
+                    organization: 'CERT-AGID',
+                    url: 'https://cert-agid.gov.it/news/mintsloader-via-pec-falsi-solleciti-di-pagamento-per-diffondere-malware/',
+                    type: 'official',
+                    usedFor: 'Identificazione minacce e vettori PEC',
+                    lastCheckedAt: '2026-10-16'
                 }
             ]
         },
@@ -354,9 +412,9 @@ export const modulo_03_truffe_phishing: Module = {
             lastReviewedAt: '2026-11-27',
             mainEntity: 'CERT-AgID / Agenzia delle Entrate',
             steps: [
-                'Verifica sempre l’indirizzo prima di inserire le credenziali CIE: il login CIE livello 2 avviene solo su `entrata.cie.interno.gov.it`, mai su pagine raggiunte da link SMS o email fiscali.',
-                'Se un portale promete un rimborso IRPEF e chiede numero di carta di pagamento, scadenza e codice CVV, chiudi subito la pagina: i rimborsi fiscali arrivano solo su IBAN indicato in area riservata o 730.',
-                'Non eseguire mai comandi suggeriti da presunti popup CAPTCHA Cloudflare (“ClickFix”: premi Windows+X, apri PowerShell, premi CTRL+V): nessuna verifica anti-bot usa il terminale di sistema.',
+                'Verifica sempre l’indirizzo prima di inserire le credenziali CIE: il login CIE livello 2 avviene solo su `entrata.cie.interno.gov.it`, mai su pagine raggiunte da link SMS o email fiscali. Una pagina falsa può sembrare «viva»: i truffatori la gestiscono in tempo reale (anche via Telegram), simulano errori e chiedono altre verifiche via SMS, email o app, quindi non inserire nessun codice se il dominio non è quello giusto.',
+                'Se un portale promette un rimborso IRPEF e chiede numero di carta di pagamento, scadenza e codice CVV, chiudi subito la pagina: i rimborsi fiscali arrivano solo su IBAN indicato in area riservata o 730.',
+                'Non eseguire mai comandi suggeriti da presunti popup CAPTCHA Cloudflare (“ClickFix”: premi Windows+X, apri PowerShell, premi CTRL+V): nessuna verifica anti-bot usa il terminale di sistema, nemmeno su siti che sembrano affidabili (è successo su un sottodominio di un istituto scolastico italiano).',
                 'Sui portali camerali (InfoCamere / Registro Imprese) diffida delle pagine dove i bottoni SPID, CIE o CNS non funzionano costringendoti a inserire utente e password.',
                 'Controlla le eventuali notifiche di multe PagoPA o atti INPS/SEND esclusivamente accedendo manualmente dall’app IO o su `notifichedigitali.it`.',
             ],
@@ -367,6 +425,9 @@ export const modulo_03_truffe_phishing: Module = {
             dontDo: [
                 'Non comunicare codici carta o CVV per ricevere presunti accrediti fiscali',
                 'Non incollare mai istruzioni prese da siti web dentro PowerShell, CMD o Terminale',
+            ],
+            ifYouHaveProblems: [
+                'Se hai inserito i dati della carta su un falso portale di rimborso IRPEF, bloccala subito con la tua banca e segnala l’episodio su commissariatodips.it.',
             ],
             checklist: [
                 'Dominio entrata.cie.interno.gov.it verificato prima del login CIE',
@@ -409,6 +470,14 @@ export const modulo_03_truffe_phishing: Module = {
                     type: 'official',
                     usedFor: 'Difesa da attacchi ClickFix via PowerShell',
                     lastCheckedAt: '2026-11-27'
+                },
+                {
+                    title: 'CERT-AgID — L’identità digitale CIE nel mirino con phishing interattivo',
+                    organization: 'CERT-AgID',
+                    url: 'https://cert-agid.gov.it/news/lidentita-digitale-cie-nel-mirino-dei-criminali-con-phishing-interattivo/',
+                    type: 'official',
+                    usedFor: 'Analisi tecnica pannello phishing CIE',
+                    lastCheckedAt: '2026-11-29'
                 }
             ]
         }

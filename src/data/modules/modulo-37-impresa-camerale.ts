@@ -25,7 +25,7 @@ export const modulo_37_impresa_camerale: Module = {
             steps: [
                 'Se sei titolare o legale rappresentante, accedi a impresa Italia (sito o app) con SPID o CNS.',
                 'Scarica visura aggiornata, anche in inglese se il servizio lo consente, e controlla pec, sede, attività, addetti.',
-                'Se non sei l’impresa, acquista la visura dai canali del Registro imprese / InfoCamere (Telemaco o sportello camerale), non da siti sconosciuti.',
+                'Se non sei l’impresa, acquista la visura dai canali del Registro imprese / InfoCamere (Telemaco o sportello camerale), non da siti sconosciuti. Ti bastano denominazione o codice fiscale dell’impresa; poi controlla stato, sede e PEC.',
                 'Distingui visura ordinaria, storica e certificato: InfoCamere elenca le tipologie.',
                 'Usa la visura per banche, bandi e fornitori: ha data e origine camerale.',
             ],
@@ -56,16 +56,23 @@ export const modulo_37_impresa_camerale: Module = {
             steps: [
                 'Distingui professione (AA9/12 Ade) e impresa/REA (ComUnica). Ade lo spiega nella scheda IVA.',
                 'Prepara identità, ATECO, sede, eventuale SCIA comunale/SUAP se l’attività è soggetta a segnalazione.',
-                'Invia la ComUnica al Registro imprese con firma digitale.',
+                'Invia la ComUnica all’ufficio del Registro imprese competente, con firma digitale (anche su CNS) e il software indicato dal Registro: la Camera la inoltra ad Ade, INPS e INAIL.',
                 'Dopo l’iscrizione scarica la visura e verifica P.IVA e codice attività.',
                 'Iscrivi le gestioni INPS artigiani/commercianti se dovute: i moduli sono nella ComUnica.',
             ],
-            commonErrors: ['Aprire solo la P.IVA Ade restando fuori dal Registro imprese'],
-            dontDo: ['Non iniziare un’attività regolamentata (alimentare, artigiana, ecc.) senza i titoli/SCIA chiesti dal Comune'],
+            commonErrors: [
+                'Aprire solo la P.IVA Ade restando fuori dal Registro imprese',
+                'Inviare AA9/12 e ComUnica in doppio, creando dati incoerenti',
+            ],
+            dontDo: [
+                'Non iniziare un’attività regolamentata (alimentare, artigiana, ecc.) senza i titoli/SCIA chiesti dal Comune',
+                'Non firmare pratiche preconfezionate senza aver letto ATECO e sede',
+            ],
             checklist: ['ComUnica inviata', 'Visura di controllo', 'INPS/INAIL se previsti'],
             faqs: [
                 { q: 'Quanto tempo ci vuole?', a: 'Dipende dalla Camera e dagli enti. La ricevuta ComUnica attesta l’invio; l’iscrizione si verifica in visura.' },
                 { q: 'Posso restare forfetario?', a: 'Il regime fiscale Ade è distinto dall’iscrizione camerale. Verifica i requisiti forfetari sulla scheda Ade.' },
+                { q: 'Serve un commercialista?', a: 'Non è obbligatorio, ma firma digitale e moduli camerali sono tecnici: puoi farti assistere da un intermediario.' },
             ],
             officialLinksV2: [
                 ol('adeIvaIscrizione', 'Ade: ComUnica per chi è al Registro imprese', []),

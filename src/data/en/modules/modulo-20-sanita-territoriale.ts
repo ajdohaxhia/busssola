@@ -16,7 +16,7 @@ export const EN_MODULO_20: EnglishModuleTranslation = {
         'Booking SSN specialist visits through CUP',
         'Out-of-hours care (Guardia Medica & 116117)',
     ],
-    relatedTemplateSlugs: ['fse-scelta-medico'],
+    relatedTemplateSlugs: [],
     lessons: {
         'scelta-revoca-medico': {
             id: 'scelta-revoca-medico',
@@ -801,7 +801,7 @@ export const EN_MODULO_20: EnglishModuleTranslation = {
             steps: [
                 'Log in to your regional Electronic Health Record portal (FSE 2.0) using SPID, CIE or TS-CNS',
                 'Open the dedicated «Campagna vaccinale autunno 2026» (Autumn Vaccination Campaign) area',
-                'Pick your preferred clinic between your GP’s surgery, ASL vaccination hub or a participating pharmacy',
+                'Pick your preferred clinic between your GP’s surgery, ASL vaccination hub or a participating pharmacy, and say whether you want the flu jab only or the Covid booster too in the same appointment',
                 'Choose an available date and time slot and save your barcode appointment pass',
                 'Attend the appointment with your Tessera Sanitaria and any medication or condition notes',
                 'Check within 24-48 hours that the vaccination appears inside your FSE digital vaccination booklet',
@@ -822,9 +822,10 @@ export const EN_MODULO_20: EnglishModuleTranslation = {
             commonErrors: [
                 'Forgetting to carry your Tessera Sanitaria to the appointment',
                 'Assuming a GP’s prescription is required to book at a participating pharmacy (eligible priority groups have direct access)',
+                'Turning up without a booking at the busiest ASL vaccination centres',
             ],
             askHelpWhen: [
-                'If the person being vaccinated is housebound and needs home vaccination arranged through their GP',
+                'If the person being vaccinated is housebound and needs home vaccination arranged through their GP or the ASL district',
                 'If the FSE booking portal fails to recognise your eligible priority category',
             ],
             whoCanHelp: [
@@ -864,6 +865,10 @@ export const EN_MODULO_20: EnglishModuleTranslation = {
                 {
                     q: '“Autumn 2026 vaccination: booking flu & Covid jabs”: what should I have ready?',
                     a: 'Valid Tessera Sanitaria; list of daily medicines for screening; condition exemption slip if under 60.',
+                },
+                {
+                    q: 'Who can get the flu jab for free?',
+                    a: 'People over 60, children aged 6 months to 6 years, women who are pregnant or have recently given birth, people of any age with chronic conditions, health and social care workers, staff of essential public services and caregivers looking after vulnerable people. If in doubt, ask your family doctor or paediatrician.',
                 },
             ],
             sources: [

@@ -18,7 +18,7 @@ export const EN_MODULO_25: EnglishModuleTranslation = {
         'TV licence (Canone RAI): exemption rules and deadlines',
         'Tax inspections on bank accounts: prior authorisation rules',
     ],
-    relatedTemplateSlugs: ['730-precompilato', '730-1-otto-cinque-due', 'redditi-pf', 'certificazione-unica'],
+    relatedTemplateSlugs: ['730-1-otto-cinque-due', 'redditi-pf'],
     lessons: {
         '730-precompilato-base': {
             id: '730-precompilato-base',
@@ -36,14 +36,15 @@ export const EN_MODULO_25: EnglishModuleTranslation = {
             ],
             whatToPrepare: [
                 'Certificazione Unica (CU — annual income and tax withheld certificate)',
-                'IBAN',
-                'Receipts of deductible expenses to cross-check with the precompiled return',
+                'IBAN in your name, for any refund',
+                'Receipts of deductible expenses to cross-check with the precompiled return (medical costs, mortgage interest, education)',
+                'Details of dependent family members',
             ],
             steps: [
                 'From 30 April 2026 log in to the Agenzia delle Entrate reserved area and open your precompiled 730 (simplified or standard mode).',
-                'From 14 May 2026 you can accept, amend and submit. The deadline is 30 September 2026.',
+                'From 14 May 2026 you can accept, amend and submit: first check your CU, property, dependants and expenses. The deadline is 30 September 2026.',
                 'If your total income exceeds 75,000 euro, the system calculates the statutory cap on tax deductions based on income and dependent children.',
-                'You can also submit through a withholding agent (sostituto d’imposta), CAF or qualified accountant; the deadline is the same.',
+                'You can also submit through a withholding agent (sostituto d’imposta), CAF or qualified accountant; the deadline is the same. Remember Form 730-1 to allocate the 8, 5 and 2 per thousand (per mille).',
                 'Download your filing receipt and Form 730-3.',
             ],
             commonErrors: [
@@ -259,12 +260,15 @@ export const EN_MODULO_25: EnglishModuleTranslation = {
             steps: [
                 'Check whether you qualify: no TV in the home; aged 75 or over with an income of up to €8,000 a year, including your spouse’s, and nobody else in the home with their own income (domestic workers and carers do not count); diplomats and foreign military personnel',
                 'Download the right form from agenziaentrate.gov.it: the one for people with no TV is different from the one for people aged 75 or over',
-                'Submit the declaration by registered post without an envelope (raccomandata senza busta) or by PEC (certified email) with a digital signature. People with no TV can also do it online in the reserved area; people aged 75 or over can hand it in at an Agenzia office',
+                'Submit the declaration by registered post without an envelope (raccomandata senza busta) or by PEC (certified email) with a digital signature. People with no TV can also do it online in the reserved area, with SPID, CIE or CNS; people aged 75 or over can hand it in at an Agenzia office',
+                'Addresses: send the registered letter, with a copy of an identity document, to Agenzia delle Entrate – Ufficio Torino 1 S.A.T. – Sportello abbonamenti TV – Casella Postale 22 – 10121 Torino; send the PEC to cp22.canonetv@postacertificata.rai.it. Keep the receipt with its reference number: you need it to dispute any charge on your bill',
             ],
             commonErrors: [
                 'Not renewing the no-TV declaration every year: if you do not repeat it, the fee goes back on your bill',
                 'Repeating the over-75 declaration every year: there is no need. You only have to notify the Agenzia if you stop meeting the requirements, for example if your income goes over the limit',
                 'Thinking not watching RAI channels avoids the charge (the tax is triggered by owning any TV-tuner apparatus)',
+                'Paying private websites or intermediaries to send the declaration: the Agenzia channels and PEC are free',
+                'Making a false declaration: an untrue no-TV declaration has criminal consequences (Arts. 75 and 76 of D.P.R. 445/2000)',
             ],
             sources: [
                 {
@@ -281,6 +285,11 @@ export const EN_MODULO_25: EnglishModuleTranslation = {
                     title: 'Canone TV: frequently asked questions (in Italian)',
                     organization: 'Agenzia delle Entrate',
                     usedFor: 'Deadlines for people with no TV',
+                },
+                {
+                    title: 'Canone TV substitute declaration and Quadro A (in Italian)',
+                    organization: 'Agenzia delle Entrate',
+                    usedFor: 'Submission channels, addresses and which devices count',
                 },
             ],
             faqs: [
@@ -299,6 +308,10 @@ export const EN_MODULO_25: EnglishModuleTranslation = {
                 {
                     q: '“Canone TV exemption”: what is the first step?',
                     a: 'Check whether you qualify: no TV in the home; aged 75 or over with an income of up to €8,000 a year, including your spouse’s, and nobody else in the home with their own income (domestic workers and carers do not count); diplomats and foreign military personnel.',
+                },
+                {
+                    q: 'Do PCs, tablets and smartphones count as a TV?',
+                    a: 'No, unless they have a TV tuner (digital terrestrial or satellite). To be exempt, nobody in your registered household (famiglia anagrafica) may have a device with a tuner, in any of their homes.',
                 },
             ],
             checklist: [
@@ -487,7 +500,7 @@ export const EN_MODULO_25: EnglishModuleTranslation = {
                 'Under Italian Supreme Court (Corte di Cassazione) orders 19956 and 19960/2026, bank-account transactions obtained by the tax authorities without a prior reasoned authorisation are unusable in evidence if specifically challenged in the first-instance appeal.',
             steps: [
                 'If you receive an assessment notice or questionnaire based on bank movements (Art. 32 D.P.R. 600/1973), check whether prior authorisation from the Regional AdE Director or Regional GdF (Guardia di Finanza) Commander is attached or cited.',
-                'Check date and reasoning: the authorisation must pre-date the request sent to your bank and specify the legal grounds, taxpayers and tax years checked.',
+                'Check date and reasoning: the authorisation must pre-date the request sent to your bank and specify the legal grounds, taxpayers and tax years checked. A late authorisation, or one justified only with boilerplate wording, counts as missing.',
                 'If missing, file a formal access-to-records request (istanza di accesso agli atti) with the issuing office before the appeal window expires.',
                 'Prepare documentary evidence with your tax counsel accounting for each queried deposit or withdrawal.',
                 'Remember that a missing or flawed authorisation is not raised automatically by the court: it must be explicitly pleaded in your first-instance appeal before the Tax Court (Corte di Giustizia Tributaria).',
@@ -611,9 +624,10 @@ export const EN_MODULO_25: EnglishModuleTranslation = {
             steps: [
                 'Check the second advance payment amount on your Modello 730 or Modello Redditi 2026',
                 'Choose between the historical method (full amount from the return) and the forecast method (if you expect an income drop in 2026)',
-                'Prepare payment in a single instalment by 30 November: the January deferral and payment in 5 instalments are not available for 2026',
-                'Complete the Modello F24 with the correct tax codes and reference year 2026',
+                'Prepare payment in a single instalment by 30 November: the January deferral and payment in 5 instalments are not available for 2026. Monthly instalments only apply to the balance and the first advance payment',
+                'Complete the Modello F24, Erario section, with the correct tax codes (4034 for IRPEF, 1791 for the flat-rate substitute tax, 1841 for cedolare secca) and reference year 2026',
                 'Send the F24 electronically from the Agenzia delle Entrate reserved area or through your home banking',
+                'If you missed 30 November or paid less than due (for example with a forecast that was too low), regularise with ravvedimento operoso: pay the missing part with the same tax code and the same reference year, plus the reduced penalty and statutory interest, using the codes given in the Agenzia instructions',
             ],
             doNow: [
                 'Check the tax due statement calculated by your accountant or tax software',
@@ -631,6 +645,7 @@ export const EN_MODULO_25: EnglishModuleTranslation = {
             commonErrors: [
                 'Using the wrong tax code (e.g. confusing advance payment with balance)',
                 'Trying to pay with a paper form if you hold a Partita IVA',
+                'Underestimating income with the forecast method: the unpaid part of the advance attracts a penalty and interest, which can be reduced with ravvedimento',
             ],
             askHelpWhen: [
                 'If you expect a sharp drop in revenue and want to apply the forecast method without risking penalties',
@@ -662,6 +677,16 @@ export const EN_MODULO_25: EnglishModuleTranslation = {
                     organization: 'Agenzia delle Entrate',
                     usedFor: '30 November deadline and single-instalment payment',
                 },
+                {
+                    title: 'Agenzia delle Entrate — Ravvedimento operoso: how to regularise (in Italian)',
+                    organization: 'Agenzia delle Entrate',
+                    usedFor: 'Reduced ravvedimento penalties',
+                },
+                {
+                    title: 'Agenzia delle Entrate — Instructions and deadline calendar for income tax advance payments (in Italian)',
+                    organization: 'Agenzia delle Entrate',
+                    usedFor: 'Single-instalment advance payment and F24 tax codes',
+                },
             ],
             faqs: [
                 {
@@ -679,6 +704,14 @@ export const EN_MODULO_25: EnglishModuleTranslation = {
                 {
                     q: '“Second tax instalment: 30 November deadline and F24 instalments”: what should I have to hand?',
                     a: 'Completed F24 form; SPID or CIE credentials; IBAN of your current account.',
+                },
+                {
+                    q: 'When is the whole advance paid in November?',
+                    a: 'If the total advance payment is below 257.52 euro: there is no first instalment and you pay everything in a single instalment by 30 November.',
+                },
+                {
+                    q: 'How much does ravvedimento cost?',
+                    a: 'For violations from 1 September 2024 (D.Lgs. 87/2024) the ordinary penalty is 25%, falling to 12.5% if you pay within 90 days. With ravvedimento it is reduced to: 0.0833% for each day of delay up to 14 days; 1.25% within 30 days; 1.39% within 90 days; 3.125% after that, up to the tax return deadline. Statutory interest is added.',
                 },
             ],
         },

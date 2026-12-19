@@ -33,9 +33,9 @@ export const EN_MODULO_08: EnglishModuleTranslation = {
             timeToComplete: '30-60 minutes for the discussion',
             steps: [
                 'Choose a calm moment; do not present it as a punishment',
-                'Set the times of use: when it is allowed and when it is not (for example, nothing at the table, nothing after 21)',
+                'Set the times of use: when it is allowed and when it is not (for example, nothing at the table, nothing after 21). Also choose phone-free areas of the home (for example, the bedroom at night)',
                 'State which apps can be installed only with permission',
-                'Decide together the consequences of breaking the rules',
+                'Decide together the consequences of breaking the rules (for example, less screen time)',
                 'Include commitments for the parents too (for example, setting a good example)',
                 'Sign the pact and hang it somewhere visible',
             ],
@@ -46,7 +46,7 @@ export const EN_MODULO_08: EnglishModuleTranslation = {
             ],
             dontDo: ['Do not use confiscating the phone as the only answer to every problem'],
             ifYouHaveProblems: [
-                'If arguments about the phone become constant or the relationship with digital media becomes an obsession, contact a family counselling centre (consultorio familiare) or a child psychologist',
+                'If arguments about the phone become constant or the relationship with digital media becomes an obsession (for example heavy night-time use, withdrawing at mealtimes, aggressive reactions when you limit screen time), talk to your paediatrician or contact a family counselling centre (consultorio familiare) or a child psychologist',
             ],
             checklist: [
                 'Written rules on times',
@@ -168,11 +168,12 @@ export const EN_MODULO_08: EnglishModuleTranslation = {
                 'The child’s Codice Fiscale',
                 'The school’s meccanografico code',
             ],
-            whenToDo: 'During the ministerial window (usually between January and February).',
+            whenToDo:
+                'During the ministerial window (usually between January and February: for 2026/2027 applications opened on 13 January and, after an extension, closed on 21 February 2026). Only the dates published by the Ministry on Unica count.',
             whereToDo: 'Online on the Unica portal (unica.istruzione.gov.it).',
             timeToComplete: '20 minutes.',
             practicalDisclaimer:
-                'Sending earlier gives no priority: waiting lists follow the criteria set by each school.',
+                'Sending earlier gives no priority: waiting lists follow the criteria set by each school (approved by the school council and made public: for example siblings already enrolled or living nearby).',
             doNow: [
                 'Sign in to the “Unica” portal of the Ministry of Education.',
                 'Fill in the personal details of the parent and the child.',
@@ -229,12 +230,25 @@ export const EN_MODULO_08: EnglishModuleTranslation = {
                     q: '“Online School Enrolment”: what is the commonest mistake to avoid?',
                     a: 'Getting the meccanografico code wrong (it is essential to identify the exact school).',
                 },
+                {
+                    q: 'I have neither SPID nor CIE: what can I do?',
+                    a: 'You can ask the school to enter the application on the family’s behalf.',
+                },
+                {
+                    q: 'Does it also apply to nursery school (scuola dell’infanzia)?',
+                    a: 'No. The application on Unica covers the first year of state primary and secondary schools, IeFP vocational courses and the paritarie schools that take part. For nursery school the application is still on paper, at the school. In Valle d’Aosta and the Provinces of Trento and Bolzano applications do not go through Unica: ask the school.',
+                },
             ],
             sources: [
                 {
                     title: 'Online enrolment',
                     organization: 'Ministero dell’Istruzione e del Merito',
                     usedFor: 'Official enrolment portal',
+                },
+                {
+                    title: 'Ministry of Education and Merit — Enrolment opens for 2026/2027',
+                    organization: 'MIM',
+                    usedFor: '2026/2027 dates and applications outside Unica',
                 },
             ],
         },

@@ -35,44 +35,37 @@ function hrefIfModule(ids: string[], fallback: string) {
     return fallback
 }
 
-function hrefIfTemplate(slugs: string[], fallback: string) {
-    for (const slug of slugs) {
-        if (CIVIC_TEMPLATES.some((t) => t.slug === slug)) return `/modelli/${slug}`
-    }
-    return fallback
-}
-
 const IT_STARTERS = [
     { label: 'Scadenze', href: '/scadenze', blurb: 'Calendario tasse, F24, IMU e scadenze 2026-2027.', entity: 'Fisco / INPS' },
     { label: 'Confronti', href: '/confronti', blurb: 'SPID vs CIE, truffe a confronto e tabelle decisionali.', entity: 'Busssola' },
-    { label: 'IT-Wallet', href: '/modelli/it-wallet', blurb: 'Patente e tessera sanitaria su App IO con valore legale.', entity: 'Dipartimento Trasformazione Digitale' },
-    { label: 'SPID', href: '/modelli/spid', blurb: 'Identità digitale per INPS, Ade e Comune.', entity: 'AgID' },
+    { label: 'IT-Wallet', href: '/moduli/modulo-11-documenti-identita-avanzata/it-wallet-documenti-digitali-app-io', blurb: 'Patente e tessera sanitaria su App IO con valore legale.', entity: 'Dipartimento Trasformazione Digitale' },
+    { label: 'SPID', href: '/moduli/modulo-09-documenti-identita/come-richiedere-lo-spid', blurb: 'Identità digitale per INPS, Ade e Comune.', entity: 'AgID' },
     { label: 'CIE', href: '/moduli/cie-richiesta', blurb: 'Richiesta, rinnovo e uso della carta elettronica.', entity: 'Comune' },
-    { label: 'ISEE', href: '/modelli/isee-dsu-mini', blurb: 'DSU e attestazione per bonus e prestazioni.', entity: 'INPS' },
+    { label: 'ISEE', href: '/moduli/modulo-23-bonus-isee/isee-cose-e-quando-serve', blurb: 'DSU e attestazione per bonus e prestazioni.', entity: 'INPS' },
     { label: 'Dedicata a Te', href: '/modelli/carta-dedicata-a-te', blurb: 'Contributo 500 euro spesa per ISEE fino a 15.000 euro.', entity: 'MASAF / INPS' },
-    { label: '730', href: '/modelli/730-precompilato', blurb: 'Precompilato 2026: consultare, correggere, inviare.', entity: 'Agenzia delle Entrate' },
+    { label: '730', href: '/moduli/modulo-25-fisco-cittadini/730-precompilato-orientamento-base', blurb: 'Precompilato 2026: consultare, correggere, inviare.', entity: 'Agenzia delle Entrate' },
     { label: 'NASpI', href: '/modelli/naspi', blurb: 'Disoccupazione: domanda entro 68 giorni.', entity: 'INPS' },
-    { label: 'Residenza', href: '/moduli/cambio-residenza', blurb: 'Dichiarazione di cambio residenza, online o allo sportello.', entity: 'ANPR' },
-    { label: 'Passaporto', href: '/modelli/passaporto', blurb: 'Prenotazione in questura e documenti da portare.', entity: 'Polizia di Stato' },
-    { label: 'Bonus', href: '/modelli/bonus-sociali', blurb: 'Bonus sociali luce e gas e altre agevolazioni ISEE.', entity: 'ARERA / INPS' },
+    { label: 'Residenza', href: '/moduli/modulo-09-documenti-identita/cambio-residenza-online-anpr', blurb: 'Dichiarazione di cambio residenza, online o allo sportello.', entity: 'ANPR' },
+    { label: 'Passaporto', href: '/moduli/modulo-11-documenti-identita-avanzata/richiesta-rinnovo-passaporto', blurb: 'Prenotazione in questura e documenti da portare.', entity: 'Polizia di Stato' },
+    { label: 'Bonus', href: '/moduli/modulo-13-casa-residenza/bonus-sociali-energia-gas-acqua', blurb: 'Bonus sociali luce e gas e altre agevolazioni ISEE.', entity: 'ARERA / INPS' },
     { label: 'ADI', href: '/modelli/assegno-inclusione', blurb: 'Assegno di Inclusione: requisiti, PAD e rinnovo 18 mesi.', entity: 'INPS' },
     { label: 'Truffa', href: '/moduli/modulo-03-truffe-phishing', blurb: 'Phishing, SMS falsi, cosa fare dopo un clic.', entity: 'Polizia Postale' },
     { label: 'Scuola', href: '/moduli/modulo-08-scuola-famiglia', blurb: 'Iscrizioni, registro e tutele per famiglie.', entity: 'Ministero Istruzione' },
     { label: 'Pensione', href: hrefIfModule(['modulo-27-pensioni-previdenza'], '/moduli/categoria/lavoro'), blurb: 'Domanda INPS, estratto contributivo, vecchiaia e anticipata.', entity: 'INPS' },
     { label: 'P.IVA', href: hrefIfModule(['modulo-29-partita-iva-forfettario'], '/moduli/modulo-25-fisco-cittadini'), blurb: 'Apertura e adempimenti di base per chi lavora in proprio.', entity: 'Agenzia delle Entrate' },
-    { label: 'Cartelle', href: hrefIfModule(['modulo-28-cartelle-riscossione'], hrefIfTemplate(['pagopa'], '/moduli/categoria/soldi')), blurb: 'Cartelle di pagamento, pagoPA e rateizzazione.', entity: 'Agenzia delle Entrate-Riscossione' },
+    { label: 'Cartelle', href: hrefIfModule(['modulo-28-cartelle-riscossione'], '/moduli/categoria/soldi'), blurb: 'Cartelle di pagamento, pagoPA e rateizzazione.', entity: 'Agenzia delle Entrate-Riscossione' },
     { label: '104', href: hrefIfModule(['modulo-31-disabilita-legge-104'], '/moduli/modulo-21-anziani-caregiver'), blurb: 'Invalidità civile, handicap e permessi per caregiver.', entity: 'INPS' },
     { label: 'AIRE', href: hrefIfModule(['modulo-34-aire-esteri'], '/moduli/categoria/documenti'), blurb: 'Iscrizione all’anagrafe degli italiani all’estero.', entity: 'Ministero degli Esteri' },
 ]
 
 const IT_FIRST_STEPS = [
-    { n: '01', title: 'SPID e CIE', text: 'La chiave per i servizi pubblici. Confronta i provider e usa IT-Wallet.', href: '/modelli/spid' },
-    { n: '02', title: 'IT-Wallet', text: 'Patente di guida e tessera sanitaria su App IO con valore legale.', href: '/modelli/it-wallet' },
-    { n: '03', title: 'pagoPA e App IO', text: 'Pagamenti alla PA e avvisi sul canale ufficiale, non via SMS.', href: '/modelli/pagopa' },
+    { n: '01', title: 'SPID e CIE', text: 'La chiave per i servizi pubblici. Confronta i provider e usa IT-Wallet.', href: '/moduli/modulo-09-documenti-identita/come-richiedere-lo-spid' },
+    { n: '02', title: 'IT-Wallet', text: 'Patente di guida e tessera sanitaria su App IO con valore legale.', href: '/moduli/modulo-11-documenti-identita-avanzata/it-wallet-documenti-digitali-app-io' },
+    { n: '03', title: 'pagoPA e App IO', text: 'Pagamenti alla PA e avvisi sul canale ufficiale, non via SMS.', href: '/moduli/modulo-09-documenti-identita/come-pagare-avviso-pagopa' },
     { n: '04', title: 'Kit documenti', text: 'Cosa tenere in ordine: identità, sanitario, fiscale, casa.', href: '/moduli/modulo-99-kit-checklist' },
 ]
 
-const FEATURED_TEMPLATE_SLUGS = ['730-precompilato', 'it-wallet', 'isee-dsu-mini', 'carta-dedicata-a-te', 'naspi', 'spid', 'passaporto', 'cambio-residenza']
+const FEATURED_TEMPLATE_SLUGS = ['carta-dedicata-a-te', 'naspi', 'assegno-unico', 'assegno-inclusione', 'domanda-pensione-inps', 'redditi-pf', 'contratto-affitto', 'denuncia-furto']
 const HOME_PATH_IDS = ['inizia-da-qui', 'documenti-essenziali', 'lavoro-e-diritti', 'genitori-famiglie']
 
 const IT_AUDIENCES = [
@@ -80,7 +73,7 @@ const IT_AUDIENCES = [
         title: 'Famiglie',
         icon: Heart,
         links: [
-            { label: 'ISEE e DSU 2026', href: '/modelli/isee-dsu-mini' },
+            { label: 'ISEE e DSU 2026', href: '/moduli/modulo-23-bonus-isee/isee-cose-e-quando-serve' },
             { label: 'Carta Dedicata a Te', href: '/modelli/carta-dedicata-a-te' },
             { label: 'Assegno Unico', href: '/modelli/assegno-unico' },
             { label: 'Assegno Inclusione', href: '/modelli/assegno-inclusione' },
@@ -90,10 +83,10 @@ const IT_AUDIENCES = [
         title: 'Lavoratori',
         icon: Briefcase,
         links: [
-            { label: '730 precompilato', href: '/modelli/730-precompilato' },
+            { label: '730 precompilato', href: '/moduli/modulo-25-fisco-cittadini/730-precompilato-orientamento-base' },
             { label: 'NASpI', href: '/modelli/naspi' },
             { label: 'Patente Cantieri', href: '/modelli/patente-crediti-cantieri' },
-            { label: 'Busta paga', href: hrefIfModule(['busta-paga'], '/moduli/modulo-12-lavoro-diritti') },
+            { label: 'Busta paga', href: '/moduli/modulo-10-lavoro-disoccupazione/come-leggere-la-busta-paga' },
         ],
     },
     {
@@ -110,7 +103,7 @@ const IT_AUDIENCES = [
         icon: Users,
         links: [
             { label: 'Legge 104 e invalidità', href: hrefIfModule(['modulo-31-disabilita-legge-104'], '/moduli/modulo-21-anziani-caregiver') },
-            { label: 'Delega INPS', href: '/modelli/delega-inps' },
+            { label: 'Delega INPS', href: '/moduli/modulo-31-disabilita-legge-104/deleghe-inps-per-caregiver-e-disabilita' },
             { label: 'SPID per un familiare', href: '/moduli/modulo-21-anziani-caregiver' },
         ],
     },
@@ -122,7 +115,7 @@ const IT_AREAS = [
     { title: 'Scadenze', icon: Calendar, href: '/scadenze' },
     { title: 'Confronti', icon: Scale, href: '/confronti' },
     { title: 'Documenti', icon: FileText, href: '/moduli/categoria/documenti' },
-    { title: 'Fisco e 730', icon: Banknote, href: '/modelli/730-precompilato' },
+    { title: 'Fisco e 730', icon: Banknote, href: '/moduli/modulo-25-fisco-cittadini/730-precompilato-orientamento-base' },
     { title: 'Lavoro', icon: Briefcase, href: '/moduli/categoria/lavoro' },
     { title: 'Casa', icon: HomeIcon, href: '/moduli/categoria/casa' },
     { title: 'Sanità', icon: Stethoscope, href: '/moduli/categoria/sanita' },
@@ -133,7 +126,7 @@ const IT_AREAS = [
 
 const EN_AREA_ICON_BY_HREF: Record<string, typeof FileText> = {
     '/confronti': Scale,
-    '/modelli/730-precompilato': Banknote,
+    '/moduli/modulo-25-fisco-cittadini/730-precompilato-orientamento-base': Banknote,
     '/modelli': FileText,
     '/scuole': GraduationCap,
     '/percorsi': Compass,
@@ -379,7 +372,7 @@ export function HomePageView({ locale = 'it' }: { locale?: Locale }) {
                             { tag: 'INPS · DSU 2027', title: 'ISEE 2027 e BTP', text: 'Documenti 2025, esclusione titoli fino a 50.000€ e rinnovo DSU precompilata.', href: '/isee-2027/' },
                             { tag: 'Agevolazioni', title: 'Guida Bonus 2027', text: 'Assegno Unico, Carta Dedicata a Te, bonus asilo nido e bollette per fasce ISEE.', href: '/bonus-2027/' },
                             { tag: 'Previdenza', title: 'Pensioni 2027', text: 'Vecchiaia, anticipata, APE Sociale e cedolino di dicembre con tredicesima.', href: '/pensioni-2027/' },
-                            { tag: 'Fisco · AdER', title: 'Rateizzazione Cartelle', text: 'Fino a 84 e 96 rate senza ISEE fino a 120.000€ e rottamazione enti locali.', href: '/guide/rateizzazione-cartelle/' },
+                            { tag: 'Fisco · AdER', title: 'Rateizzazione Cartelle', text: 'Fino a 84 e 96 rate senza ISEE fino a 120.000€ e rottamazione enti locali.', href: '/moduli/modulo-28-cartelle-riscossione/come-rateizzare-cartelle-agenzia-entrate-riscossione/' },
                             { tag: 'Tributi · F24', title: 'Modello F24 Acconti', text: 'Codici tributo 4034 e 1791, metodo storico vs previsionale e ravvedimento.', href: '/guide/f24-acconti/' },
                             { tag: 'Identità Digitale', title: 'SPID vs CIE vs IT-Wallet', text: 'Confronto completo su costi, livelli 1-2-3, chip NFC e patente su App IO.', href: '/confronti/spid-cie-it-wallet/' },
                             { tag: 'Difesa Digitale', title: 'Matrice Truffe & Phishing', text: 'Smishing SMS, false telefonate banca, siti clone CIE, ClickFix e finte PEC.', href: '/confronti/truffe-come-riconoscerle/' },

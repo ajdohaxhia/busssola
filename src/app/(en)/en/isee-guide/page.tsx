@@ -79,6 +79,10 @@ const FAQS = [
         answer: 'The rules exclude Italian government securities (BOT, BTP, CCT) and State-guaranteed Buoni Fruttiferi Postali from the calculation of the Indicatore della Situazione Economica (ISE), up to a maximum total of 50,000 euros per household. In the INPS online procedure the securities must still be declared in the asset section, but the system automatically deducts up to 50,000 euros from the total value before calculating the final indicator.',
     },
     {
+        question: 'Is my 2026 ISEE still valid in 2027?',
+        answer: 'No. All ISEE certificates issued in 2026 expire on 31 December 2026, whatever their issue date. The Assegno Unico for January and February 2027 is paid on the previous ISEE; from March you need the new one. For the Assegno di Inclusione and the Supporto per la Formazione e il Lavoro, if you do not file the new DSU in January, the monthly top-ups are suspended.',
+    },
+    {
         question: 'What happens if I file the DSU after 28 February 2027?',
         answer: 'If the DSU for the 2027 ISEE is filed in March or in later months, from the March payment INPS will credit the Assegno Unico at the statutory minimum (€58.30 per child). However, if you file the DSU by 30 June 2027 at the latest, INPS will make a positive adjustment, retroactively crediting all arrears due from March.',
     },
@@ -160,7 +164,7 @@ export default function EnglishIseeGuidePage() {
                     </p>
                 </div>
                 <Link
-                    href="/en/templates/isee-dsu-mini/"
+                    href="/en/guides/benefits-and-isee/what-is-isee-and-when-you-need-it/"
                     className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-primary text-primary-foreground font-semibold text-xs hover:bg-primary-hover transition-colors shadow-sm whitespace-nowrap"
                 >
                     <Download className="w-4 h-4" />

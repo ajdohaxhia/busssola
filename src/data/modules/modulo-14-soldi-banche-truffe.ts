@@ -91,8 +91,8 @@ export const modulo_14_soldi_banche_truffe: Module = {
             synthesis: 'La banca deve rimborsarti le operazioni che non hai autorizzato. Può trattenere al massimo 50€ in alcuni casi di carta smarrita o rubata, e nulla se non potevi accorgertene prima; non rimborsa in caso di dolo o colpa grave (D.Lgs. 11/2010).',
             whenToDo: 'Subito, appena scopri l’addebito. Il termine di legge per disconoscere un’operazione è di 13 mesi dalla data dell’addebito; la banca rimborsa entro il primo giorno lavorativo successivo al disconoscimento, salvo dolo o colpa grave.',
             scenario: 'Hai bloccato la carta per clonazione e ora devi formalizzare la richiesta per riavere indietro i 200€ che ti hanno sottratto.',
-            prerequisites: ['Aver già bloccato la carta', 'Aver sporto denuncia'],
-            whatToPrepare: ['Copia della denuncia alle autorità', 'Codice di blocco della carta', 'Modulo di disconoscimento (fornito dalla banca)', 'Estratto conto con l\'operazione evidenziata'],
+            prerequisites: ['Aver già bloccato la carta (e l\'accesso all\'home banking, se la frode è partita da lì)', 'Aver sporto denuncia'],
+            whatToPrepare: ['Copia della denuncia alle autorità', 'Codice di blocco della carta', 'Modulo di disconoscimento (fornito dalla banca)', 'Estratto conto con l\'operazione evidenziata', 'Screenshot completi di SMS, email o messaggi ingannevoli che hai ricevuto (in caso di phishing)'],
             estimatedCosts: 'Gratuito',
             timeToComplete: '30 minuti per la pratica; la banca deve rimborsare entro il giorno lavorativo successivo, salvo sospetto di frode',
             steps: [
@@ -115,7 +115,7 @@ export const modulo_14_soldi_banche_truffe: Module = {
                 'Dimenticare di firmare il modulo'
             ],
             ifYouHaveProblems: [
-                'Se la banca rifiuta il rimborso, puoi fare ricorso all\'ABF'
+                'Se la banca rifiuta il rimborso o non risponde entro 15 giorni lavorativi, puoi fare ricorso online all\'ABF. Ricorda che spetta alla banca dimostrare un\'eventuale tua colpa grave (D.Lgs. 11/2010)'
             ],
             officialLinksV2: [
                 {
@@ -247,6 +247,9 @@ export const modulo_14_soldi_banche_truffe: Module = {
                 'Fidarsi perché il numero sul display è quello vero della banca (tecnica dello spoofing)',
                 'Farsi prendere dal panico per le minacce di "conto bloccato" o "furto in corso"'
             ],
+            warningSigns: [
+                'Un SMS, ad esempio a nome Nexi, segnala un pagamento sospetto o una carta «limitata» e ti chiede di chiamare un numero: risponde un finto operatore, a volte affiancato da un finto agente di polizia'
+            ],
             ifYouHaveProblems: [
                 'Se hai già dato dei codici, chiama subito il numero ufficiale per bloccare tutto'
             ],
@@ -270,6 +273,14 @@ export const modulo_14_soldi_banche_truffe: Module = {
                     type: 'official',
                     usedFor: 'Tecniche di difesa',
                     lastCheckedAt: '2026-11-27'
+                },
+                {
+                    title: 'Polizia Postale — Commissariato di P.S. online: segnalazioni e denunce',
+                    organization: 'Polizia di Stato',
+                    url: 'https://www.commissariatodips.it/',
+                    type: 'official',
+                    usedFor: 'Falsi SMS a nome Nexi e canale ufficiale di segnalazione',
+                    lastCheckedAt: '2026-12-02'
                 }
             ]
         },
@@ -444,7 +455,7 @@ export const modulo_14_soldi_banche_truffe: Module = {
                 'Pensare che, essendo un piccolo importo, non possa essere una truffa'
             ],
             ifYouHaveProblems: [
-                'Se hai già inserito i dati della carta, bloccala immediatamente: l\'obiettivo era rubare i tuoi dati, non i 2 euro'
+                'Se hai già inserito i dati della carta, bloccala immediatamente: l\'obiettivo era rubare i tuoi dati, non i 2 euro. Controlla anche l\'estratto conto: spesso la carta viene usata per attivare abbonamenti con addebiti ricorrenti da decine di euro al mese'
             ],
             officialLinksV2: [
                 {
@@ -466,6 +477,14 @@ export const modulo_14_soldi_banche_truffe: Module = {
                     type: 'official',
                     usedFor: 'Alert sicurezza',
                     lastCheckedAt: '2026-05-14'
+                },
+                {
+                    title: 'Polizia Postale — Commissariato di PS Online',
+                    organization: 'Polizia Postale',
+                    url: 'https://www.commissariatodips.it/',
+                    type: 'official',
+                    usedFor: 'Allerte su phishing e smishing, segnalazioni',
+                    lastCheckedAt: '2026-12-19'
                 }
             ]
         },

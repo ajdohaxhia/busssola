@@ -168,7 +168,7 @@ export const modulo_13_casa_residenza: Module = {
             steps: [
                 'Recupera una vecchia bolletta per i codici POD (luce) e PDR (gas)',
                 'Prendi la lettura aggiornata dei contatori',
-                'Contatta il fornitore attuale (o scegline uno nuovo se disponibile la voltura con cambio)',
+                'Contatta il fornitore attuale (o scegline uno nuovo se disponibile la voltura con cambio: confronta le offerte sul Portale Offerte ARERA)',
                 'Fornisci i tuoi dati personali e il titolo di possesso (es. estremi registrazione affitto)',
                 'Ricevi e firma il nuovo contratto'
             ],
@@ -178,7 +178,8 @@ export const modulo_13_casa_residenza: Module = {
             ],
             dontDo: [
                 'Non accettare di pagare i debiti arretrati del precedente inquilino (chiedi voltura senza accollo)',
-                'Non aspettare: se il vecchio inquilino chiude il contratto, dovrai fare un subentro (più costoso)'
+                'Non aspettare: se il vecchio inquilino chiude il contratto, dovrai fare un subentro (più costoso)',
+                'Non accettare proposte telefoniche da numeri sconosciuti (per esempio «il suo fornitore sta chiudendo»): fai la voltura solo sul sito o ai contatti ufficiali del fornitore che hai scelto'
             ],
             whatToPrepare: [
                 'Codice POD e PDR',
@@ -212,6 +213,14 @@ export const modulo_13_casa_residenza: Module = {
                     type: 'official',
                     usedFor: 'Definizioni e costi',
                     lastCheckedAt: '2026-05-14'
+                },
+                {
+                    title: 'Portale Offerte ARERA',
+                    organization: 'ARERA',
+                    url: 'https://www.ilportaleofferte.it/',
+                    type: 'official',
+                    usedFor: 'Confronto prezzi',
+                    lastCheckedAt: '2026-05-15'
                 }
             ]
         },
@@ -591,12 +600,12 @@ export const modulo_13_casa_residenza: Module = {
             lastReviewedAt: '2026-05-16',
             mainEntity: 'INPS',
             synthesis: 'Raccolta dati reddituali e patrimoniali di due anni precedenti per ottenere agevolazioni e bonus.',
-            whenToDo: 'Ogni anno, solitamente a gennaio, per rinnovare le prestazioni sociali (es. Assegno Unico, Bonus Sociali).',
+            whenToDo: 'Ogni anno, solitamente a gennaio, per rinnovare le prestazioni sociali (es. Assegno Unico, Bonus Sociali). L\'ISEE ordinario scade il 31 dicembre.',
             scenario: 'Devi richiedere il bonus bollette o l\'iscrizione all\'asilo nido e ti serve l\'attestazione ISEE aggiornata.',
             steps: [
-                'Recupera il saldo e la giacenza media dei conti correnti al 31/12 di due anni fa',
+                'Recupera il saldo e la giacenza media dei conti correnti al 31/12 di due anni fa (per l\'ISEE 2027: al 31/12/2025). Includi tutti i rapporti del nucleo, anche cointestati o dei figli minorenni: carte prepagate con IBAN, libretti postali, conti deposito e buoni fruttiferi. Molte banche mettono questi dati pronti da scaricare nell\'home banking',
                 'Prendi le Certificazioni Uniche (CU) o il Modello 730 sempre di due anni fa',
-                'Raccogli i dati di targhe auto/moto e visure catastali immobili',
+                'Raccogli i dati di targhe auto/moto e visure catastali immobili: servono le targhe di auto, moto dai 500 cc in su e imbarcazioni intestate ai componenti del nucleo',
                 'Accedi al portale INPS per l\'ISEE Precompilato (più veloce)'
             ],
             doNow: [
@@ -640,6 +649,14 @@ export const modulo_13_casa_residenza: Module = {
                     type: 'official',
                     usedFor: 'Procedura e precompilata',
                     lastCheckedAt: '2026-05-14'
+                },
+                {
+                    title: 'INPS — Portale unico ISEE Precompilato',
+                    organization: 'INPS',
+                    url: 'https://www.inps.it/it/it/inps-comunica/notizie/dettaglio-news-page.news.2023.04.online-il-nuovo-portale-unico-isee.html',
+                    type: 'official',
+                    usedFor: 'Istruzioni DSU e scadenze',
+                    lastCheckedAt: '2026-11-25'
                 }
             ]
         },
@@ -661,9 +678,9 @@ export const modulo_13_casa_residenza: Module = {
             scenario: 'Hai un reddito basso o una famiglia numerosa e vuoi sapere come pagare meno le bollette di luce, gas e acqua.',
             steps: [
                 'Richiedi l\'attestazione ISEE al CAF o online',
-                'Controlla la soglia ISEE aggiornata per l\'anno in corso',
+                'Controlla la soglia ISEE aggiornata per l\'anno in corso: dal 1° gennaio 2026 è 9.796 euro, o 20.000 euro con almeno 4 figli a carico',
                 'Verifica che le utenze siano intestate a un componente del nucleo ISEE',
-                'Controlla se in bolletta compare la voce "Bonus Sociale"'
+                'Controlla se in bolletta compare la voce "Bonus Sociale": lo sconto dura 12 mesi, poi serve una nuova DSU'
             ],
             doNow: [
                 'Ottieni l\'attestazione ISEE aggiornata',
@@ -672,7 +689,8 @@ export const modulo_13_casa_residenza: Module = {
             dontDo: [
                 'Non fare domanda al Comune o al fornitore (dal 2021 è automatico)',
                 'Non dimenticare di rinnovare l\'ISEE ogni anno',
-                'Non ignorare il "Bonus per disagio fisico" (quello va richiesto alla ASL)'
+                'Non ignorare il "Bonus per disagio fisico" per chi usa apparecchiature elettromedicali salvavita: non ha soglia ISEE e va richiesto al Comune o a un CAF abilitato, con il certificato della ASL',
+                'Non pagare intermediari per «attivare» un bonus che è automatico'
             ],
             whatToPrepare: [
                 'Attestazione ISEE valida',
@@ -695,6 +713,28 @@ export const modulo_13_casa_residenza: Module = {
                 'Soglia reddito verificata',
                 'Voce Bonus controllata in bolletta'
             ],
+            faqs: [
+                {
+                    q: '«Bonus sociali energia/gas/acqua»: in quali casi serve?',
+                    a: 'Automaticamente dopo aver ottenuto l\'attestazione ISEE valida.'
+                },
+                {
+                    q: '«Bonus sociali energia/gas/acqua»: qual è l’errore più comune da evitare?',
+                    a: 'Pensare che serva una domanda specifica per i bonus per disagio economico.'
+                },
+                {
+                    q: '«Bonus sociali energia/gas/acqua»: a chi posso chiedere aiuto?',
+                    a: 'Puoi rivolgerti a: ARERA; sportello per il consumatore; comune (solo per disagio fisico); SGAE. Chiedilo soprattutto se nonostante l\'ISEE sotto soglia il bonus non compare dopo qualche mese.'
+                },
+                {
+                    q: '«Bonus sociali energia/gas/acqua»: cosa devo avere a portata di mano?',
+                    a: 'Attestazione ISEE valida; bolletta per verifica dati intestatario.'
+                },
+                {
+                    q: 'Ho il teleriscaldamento: il bonus vale anche per me?',
+                    a: 'Sì. Con la Delibera ARERA 385/2026/R/tlr il bonus per disagio economico vale anche per le utenze domestiche servite da teleriscaldamento, con le stesse soglie ISEE e lo stesso riconoscimento automatico tramite DSU. Gli importi del 2026 e del 2027 saranno compensati entro ottobre 2027.'
+                }
+            ],
             sources: [
                 {
                     title: 'Bonus sociali',
@@ -703,6 +743,30 @@ export const modulo_13_casa_residenza: Module = {
                     type: 'official',
                     usedFor: 'Regole applicazione automatica',
                     lastCheckedAt: '2026-05-14'
+                },
+                {
+                    title: 'ARERA — Soglia ISEE bonus sociali luce, gas, acqua e rifiuti',
+                    organization: 'ARERA',
+                    url: 'https://www.arera.it/comunicati-stampa/dettaglio/bonus-sociali-arera-alza-a-9796-euro-la-soglia-isee-per-laccesso-alle-agevolazioni-per-acqua-luce-gas-e-rifiuti',
+                    type: 'official',
+                    usedFor: 'Soglie ISEE 9.796€ e 20.000€',
+                    lastCheckedAt: '2026-11-29'
+                },
+                {
+                    title: 'Come si ottengono i bonus',
+                    organization: 'ARERA',
+                    url: 'https://www.arera.it/consumatori/bonus-sociale/bonus-sociale-per-disagio-economico/come-si-ottengono-i-bonus',
+                    type: 'official',
+                    usedFor: 'Riconoscimento automatico tramite DSU',
+                    lastCheckedAt: '2026-08-14'
+                },
+                {
+                    title: 'ARERA — Delibera 385/2026/R/tlr sul bonus sociale teleriscaldamento',
+                    organization: 'ARERA',
+                    url: 'https://www.arera.it/atti-e-provvedimenti/dettaglio/26/385-26',
+                    type: 'official',
+                    usedFor: 'Disciplina bonus sociale teleriscaldamento',
+                    lastCheckedAt: '2026-11-29'
                 }
             ]
         },
@@ -840,9 +904,9 @@ export const modulo_13_casa_residenza: Module = {
             steps: [
                 'Individua la zona climatica del tuo Comune (da Zona A per le isole calde a Zona F per le aree alpine)',
                 'Verifica le date di accensione e il numero massimo di ore giornaliere stabilite dalla legge o da ordinanze del Sindaco',
-                'Non superare 20°C (+2°C di tolleranza), il limite di legge: tenere 19°C aiuta anche a ridurre la bolletta',
+                'Non superare 20°C (+2°C di tolleranza), il limite di legge: tenere 19°C nella zona giorno e 18°C in camera aiuta anche a ridurre la bolletta (secondo ENEA ogni grado in più può aumentare del 7-8% quella del gas)',
                 'Effettua la manutenzione ordinaria e il controllo fumi con un tecnico abilitato rilasciante il bollino verde',
-                'Controlla la pressione della caldaia e fai lo sfiato d’aria dai radiatori prima della prima accensione'
+                'Controlla la pressione della caldaia e fai lo sfiato d’aria dai radiatori prima della prima accensione: a impianto freddo la pressione ottimale è tra 1,2 e 1,5 bar; sfiata finché dalla valvola esce solo acqua'
             ],
             doNow: [
                 'Controlla se il tuo Comune ha emanato un’ordinanza sindacale con orari o date ridotte',
@@ -890,6 +954,14 @@ export const modulo_13_casa_residenza: Module = {
                     url: 'https://www.gazzettaufficiale.it/eli/id/2013/06/21/13G00116/sg',
                     type: 'official',
                     usedFor: 'Quadro normativo D.P.R. 74/2013 e zone climatiche',
+                    lastCheckedAt: '2026-11-08'
+                },
+                {
+                    title: 'ENEA — Guida all\'uso efficiente del riscaldamento invernale',
+                    organization: 'ENEA',
+                    url: 'https://www.efficienzaenergetica.enea.it/',
+                    type: 'official',
+                    usedFor: 'Regole termostato ed efficienza energetica',
                     lastCheckedAt: '2026-11-08'
                 }
             ]

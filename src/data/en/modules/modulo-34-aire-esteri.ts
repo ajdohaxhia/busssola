@@ -24,17 +24,17 @@ export const EN_MODULO_34: EnglishModuleTranslation = {
                 'Anyone living abroad for more than 12 months must register with AIRE. You apply on the Fast-It portal. Creating an account is not registration: you must send the registry application.',
             steps: [
                 'Open the MAECI page on AIRE and the Fast-It consular services portal.',
-                'Register (with SPID too, if available) and go to Consular registry and AIRE > registration request. The data must match your passport or Italian birth record.',
+                'Register (with SPID too, if available) and go to Consular registry and AIRE > registration request. The data must match your passport or Italian birth record. Have proof of your foreign residence ready, in case the consulate asks for it.',
                 'Creating the account does not register you with AIRE: complete and send the application. For households, spouses or parents sign, unless SPID access applies under consular instructions.',
-                'After the check, the consulate enters you in the register and sends the data to your last municipality within 180 days (MAECI). The municipality’s AIRE update can take variable time.',
-                'Follow the status on the portal; acceptance is not automatic. Then report address changes, always through Fast-It.',
+                'After the check, the consulate enters you in the register and sends the data to your last municipality within 180 days (MAECI). Registration runs from the complete application: if documents are missing, add them within 30 days. The municipality’s AIRE update can take variable time.',
+                'Follow the status on the portal; acceptance is not automatic. Then report changes of address and civil status, always through Fast-It; if you move back to Italy, declare it to the municipality.',
             ],
             commonErrors: [
                 'Stopping at the Fast-It registration',
                 'Names or dates in American format instead of day/month/year',
             ],
             dontDo: [
-                'Do not keep your residence in Italy if you live permanently abroad: AIRE registration is a duty described by the Interior Ministry and MAECI',
+                'Do not keep your residence in Italy if you live permanently abroad: AIRE registration is a duty described by the Interior Ministry and MAECI. It is free; if you do not register, the municipality can impose fines.',
             ],
             checklist: ['Application sent, not just the account', 'Documents identical to the Italian record', 'Consular email monitored'],
             faqs: [
@@ -45,6 +45,14 @@ export const EN_MODULO_34: EnglishModuleTranslation = {
                 {
                     q: 'What is it for?',
                     a: 'Consular documents, voting, and removal from the Italian resident register. MAECI and the Interior Ministry link it to services for residents abroad.',
+                },
+                {
+                    q: 'Who does not have to register?',
+                    a: 'People staying abroad for less than 12 months, seasonal workers, and State staff serving abroad with their cohabiting family members, in the cases listed by MAECI. Since 19 February 2026 (Law no. 11/2026) registration is optional for people who keep their tax domicile in Italy and work abroad for the European Union or for international organisations that Italy belongs to.',
+                },
+                {
+                    q: 'As an AIRE registrant, can I get a CIE in Italy?',
+                    a: 'Yes. Since 1 June 2026 you can apply at any Italian municipality, with clearance from your AIRE municipality (DAIT circular no. 54/2026), or at the consulate; the card can be delivered in Italy or abroad. Paper identity cards have not been valid since 3 August 2026.',
                 },
             ],
             officialLinksV2: [
@@ -61,6 +69,16 @@ export const EN_MODULO_34: EnglishModuleTranslation = {
                     title: 'AIRE registration and voting',
                     organization: 'Ministero dell’Interno — DAIT',
                     usedFor: 'Procedure and requirements on the official site',
+                },
+                {
+                    title: 'Law no. 11 of 19 January 2026',
+                    organization: 'Gazzetta Ufficiale',
+                    usedFor: 'Exclusions and optional AIRE registration',
+                },
+                {
+                    title: 'DAIT circular no. 54/2026',
+                    organization: 'Ministero dell’Interno — DAIT',
+                    usedFor: 'CIE for AIRE registrants at any municipality',
                 },
             ],
         },

@@ -197,7 +197,8 @@ export const modulo_17_immigrazione: Module = {
                 'Compila il Modulo 1 con i tuoi dati anagrafici e del passaporto.',
                 'Compila il Modulo 2 se richiedi il permesso per motivi di lavoro.',
                 'Non incollare la marca da bollo sul modulo (va solo mostrata o applicata nell\'apposito spazio senza coprire dati).',
-                'Consegna il kit aperto all\'impiegato postale per il controllo.'
+                'Consegna il kit aperto all\'impiegato postale per il controllo.',
+                'Dopo la spedizione presentati in Questura all\'appuntamento fissato, con passaporto e foto, e ritira il permesso quando è pronto.'
             ],
             dontDo: [
                 'Non inserire documenti originali nel kit (solo fotocopie).',
@@ -207,7 +208,8 @@ export const modulo_17_immigrazione: Module = {
             commonErrors: [
                 'Sbagliare il codice della provincia o dello stato estero.',
                 'Dimenticare di barrare la casella relativa al tipo di richiesta.',
-                'Scrivere fuori dai margini delle caselle.'
+                'Scrivere fuori dai margini delle caselle.',
+                'Aspettare gli ultimi giorni prima della scadenza per chiedere il rinnovo.'
             ],
             askHelpWhen: [
                 'Se hai dubbi sui codici da inserire.',
@@ -237,94 +239,25 @@ export const modulo_17_immigrazione: Module = {
                     type: 'nonprofit',
                     usedFor: 'Esempi di compilazione moduli.',
                     lastCheckedAt: '2026-05-16'
+                },
+                {
+                    title: 'Titoli di soggiorno',
+                    organization: 'Ministero dell’Interno',
+                    url: 'https://www.interno.gov.it/it/temi/immigrazione-e-asilo/titoli-soggiorno',
+                    type: 'official',
+                    usedFor: 'Procedura e requisiti',
+                    lastCheckedAt: '2026-10-16'
                 }
             ],
             checklist: [
                 'Modulo 1 compilato',
                 'Modulo 2 (se lavoratore)',
                 'Fotocopia passaporto (tutte le pagine)',
+                'Copie dei documenti per il motivo del permesso (lavoro, famiglia, studio)',
                 'Bollettino pagato',
                 'Busta aperta'
             ],
             relatedGlossaryTerms: ['Sportello Amico', 'Ricevuta assicurata', 'Marca da bollo']
-        },
-        {
-            id: 'codice-fiscale-stranieri-immigrazione',
-            slug: 'codice-fiscale-per-stranieri',
-            title: 'Codice fiscale per stranieri',
-            mainEntity: 'Ministero dell\'Interno',
-            category: 'immigrazione',
-            audience: ['stranieri'],
-            level: 'base',
-            estimatedMinutes: 4,
-            summary: 'Come ottenere il codice fiscale, indispensabile per lavorare, affittare casa e aprire un conto corrente.',
-            status: 'published',
-            qualityGatePassed: true,
-            lastReviewedAt: '2026-05-16',
-            synthesis: 'Il codice fiscale è un codice alfanumerico che identifica il cittadino nei rapporti con la Pubblica Amministrazione. Per gli stranieri viene rilasciato dall\'Agenzia delle Entrate o dallo Sportello Unico per l\'Immigrazione.',
-            prerequisites: ['Passaporto o permesso di soggiorno', 'Visto d\'ingresso'],
-            whenToDo: 'Subito dopo l\'arrivo in Italia, è prioritario per qualsiasi contratto.',
-            doNow: [
-                'Individua l\'ufficio dell\'Agenzia delle Entrate più vicino.',
-                'Compila il modello AA4/8 (Domanda di attribuzione codice fiscale).',
-                'Presenta il passaporto con visto valido o la ricevuta del permesso di soggiorno.',
-                'Ritira il certificato cartaceo immediato.',
-                'Attendi l\'invio della tessera plastificata a casa (se hai una residenza stabile).'
-            ],
-            steps: [
-                'Individua l\'ufficio dell\'Agenzia delle Entrate più vicino.',
-                'Compila il modello AA4/8 (Domanda di attribuzione codice fiscale).',
-                'Presenta il passaporto con visto valido o la ricevuta del permesso di soggiorno.',
-                'Ritira il certificato cartaceo immediato.',
-                'Attendi l\'invio della tessera plastificata a casa (se hai una residenza stabile).'
-            ],
-            dontDo: [
-                'Non usare calcolatori online per generare il tuo codice fiscale: solo quello rilasciato dall\'Agenzia è legale.',
-                'Non pagare nessuno per ottenere il codice fiscale: il rilascio è gratuito.'
-            ],
-            commonErrors: [
-                'Riportare male il nome o cognome (deve corrispondere esattamente al passaporto).',
-                'Non aggiornare l\'indirizzo se si cambia casa.',
-                'Confondere il codice fiscale provvisorio (numerico) con quello definitivo.'
-            ],
-            askHelpWhen: [
-                'Se il tuo codice fiscale risulta errato o "omocodice".',
-                'Se hai smarrito il tesserino.'
-            ],
-            whoCanHelp: [
-                'Agenzia delle Entrate',
-                'Sportello Unico per l\'Immigrazione',
-                'Patronati'
-            ],
-            whereToDo: 'Agenzia delle Entrate (qualsiasi ufficio territoriale).',
-            timeToComplete: '30 minuti (più eventuale coda).',
-            practicalDisclaimer: 'Il codice fiscale non scade mai, a differenza del permesso di soggiorno.',
-            sources: [
-                {
-                    title: 'Codice fiscale per cittadini stranieri',
-                    organization: 'Agenzia delle Entrate',
-                    url: 'https://www.agenziaentrate.gov.it/portale/codice-fiscale-tessera-sanitaria-partita-iva',
-                    type: 'official',
-                    usedFor: 'Modalità di richiesta e modulistica.',
-                    lastCheckedAt: '2026-05-16'
-                },
-                {
-                    title: 'Attribuzione codice fiscale',
-                    organization: 'Ministero degli Affari Esteri',
-                    url: 'https://www.esteri.it/',
-                    type: 'official',
-                    usedFor: 'Richiesta tramite consolati all\'estero.',
-                    lastCheckedAt: '2026-05-16'
-                }
-            ],
-            checklist: [
-                'Passaporto originale',
-                'Fotocopia passaporto',
-                'Modello AA4/8 compilato',
-                'Indirizzo di recapito',
-                'Visto d\'ingresso'
-            ],
-            relatedGlossaryTerms: ['Agenzia delle Entrate', 'Omocodia', 'Tessera Sanitaria']
         },
         {
             id: 'residenza-stranieri',
@@ -528,13 +461,14 @@ export const modulo_17_immigrazione: Module = {
                 'Oppure verifica i termini se sposato con cittadino italiano (2 anni se residenti in Italia)',
                 'Ottieni il certificato di conoscenza della lingua italiana (livello B1)',
                 'Recupera i certificati penali dal paese d\'origine (legalizzati e tradotti)',
-                'Invia la domanda online sul portale del Ministero dell\'Interno'
+                'Invia la domanda online sul portale del Ministero dell\'Interno (accedi con SPID) e conserva il numero di protocollo'
             ],
             checklist: [
                 'Residenza ininterrotta verificata',
                 'Test lingua B1 superato',
                 'Certificati originali esteri pronti',
-                'Reddito ultimi 3 anni dimostrabile'
+                'Reddito ultimi 3 anni dimostrabile',
+                'Passaporto, permesso di soggiorno e ricevuta del contributo (se previsto) pronti'
             ],
             sources: [
                 {

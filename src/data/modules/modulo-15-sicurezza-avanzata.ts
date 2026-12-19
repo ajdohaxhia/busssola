@@ -24,7 +24,7 @@ export const modulo_15_sicurezza_avanzata: Module = {
             lastReviewedAt: '2026-05-16',
             mainEntity: 'ACN',
             synthesis: 'Un archivio digitale criptato che conserva tutte le tue password, accessibile tramite una sola "Master Password".',
-            whenToDo: 'Subito, specialmente se usi la stessa password per più siti o se sono facili da indovinare.',
+            whenToDo: 'Subito, specialmente se usi la stessa password per più siti (se uno viene violato, i criminali la provano su tutti gli altri) o se sono facili da indovinare.',
             steps: [
                 'Scegli un gestore affidabile (es. Bitwarden, KeePass, o quelli integrati in Apple/Google)',
                 'Crea una Master Password molto robusta (almeno 14-16 caratteri, simboli, numeri)',
@@ -39,6 +39,9 @@ export const modulo_15_sicurezza_avanzata: Module = {
                 'Non usare la Master Password per altri account',
                 'Non scrivere la Master Password su post-it o file non protetti',
                 'Non usare gestori di password gratuiti di dubbia provenienza'
+            ],
+            commonErrors: [
+                'Dimenticare la Master Password: se la perdi, puoi perdere l\'accesso a tutte le password salvate (per questo serve il kit di recupero)'
             ],
             checklist: [
                 'Gestore installato su tutti i dispositivi',
@@ -76,7 +79,7 @@ export const modulo_15_sicurezza_avanzata: Module = {
             steps: [
                 'Vai nelle impostazioni di sicurezza del tuo account',
                 'Cerca "Verifica in due passaggi" o "2FA"',
-                'Scegli il metodo: App di autenticazione (più sicuro) o SMS (base)',
+                'Scegli il metodo: App di autenticazione (più sicuro) o SMS (base: gli SMS possono essere intercettati con il SIM swap)',
                 'Scansiona il QR code con l\'app scelta o inserisci il numero di telefono',
                 'Salva i codici di backup di emergenza'
             ],
@@ -484,17 +487,48 @@ export const modulo_15_sicurezza_avanzata: Module = {
                 'Vai sul sito "Have I Been Pwned" (servizio sicuro e riconosciuto)',
                 'Inserisci la tua email',
                 'Controlla l\'elenco dei siti violati dove comparivi',
-                'Se trovi corrispondenze, cambia subito la password di quei siti e di tutti quelli dove usavi la stessa password'
+                'Se trovi corrispondenze, cambia subito la password di quei siti e di tutti quelli dove usavi la stessa password (anche se il sito dice che erano criptate: a volte si riescono a decifrare)',
+                'Se il sito violato aveva i tuoi dati di pagamento, controlla i movimenti di conto e carta: se trovi addebiti che non riconosci, avvisa subito la banca e rivolgiti alla Polizia Postale',
+                'Nei giorni successivi diffida di email e SMS che sembrano arrivare dal servizio violato: chi ha i tuoi dati li usa per phishing mirato. Non cliccare i link nemmeno nella mail di notifica: digita tu l\'indirizzo del sito'
             ],
             doNow: [
                 'Controlla la tua mail su haveibeenpwned.com',
                 'Cambia le password coinvolte'
+            ],
+            warningSigns: [
+                'Un servizio che usi ti scrive che c\'è stata una violazione dei dati',
+                'Ricevi all\'improvviso molti più SMS di phishing o email di spam',
+                'Arrivano notifiche di tentativi di accesso ai tuoi account da altri Paesi'
+            ],
+            commonErrors: [
+                'Cambiare solo la password del sito violato e non quella degli altri account dove la riutilizzi.',
+                'Non attivare l\'autenticazione a due fattori dopo una violazione.',
+                'Inserire le password su siti di \'verifica\' non affidabili: usa solo servizi noti e controlla l\'email, non la password.',
+                'Ignorare il risultato perché «tanto quel sito non lo uso più»: se usi ancora quella password altrove, sei a rischio.'
             ],
             checklist: [
                 'Controllo Have I Been Pwned effettuato',
                 'Password dei siti violati cambiate',
                 '2FA attivata sui siti coinvolti',
                 'Password uniche impostate ovunque'
+            ],
+            faqs: [
+                {
+                    q: '«Data Breach: i tuoi dati sono stati rubati?»: in quali casi serve?',
+                    a: 'Periodicamente, o quando ricevi notizie di attacchi a servizi che utilizzi.'
+                },
+                {
+                    q: '«Data Breach: i tuoi dati sono stati rubati?»: qual è l’errore più comune da evitare?',
+                    a: 'Cambiare solo la password del sito violato e non quella degli altri account dove la riutilizzi.'
+                },
+                {
+                    q: '«Data Breach: i tuoi dati sono stati rubati?»: qual è il primo passo?',
+                    a: 'Vai sul sito "Have I Been Pwned" (servizio sicuro e riconosciuto).'
+                },
+                {
+                    q: 'Se Have I Been Pwned non trova nulla, sono al sicuro?',
+                    a: 'Non del tutto: non tutte le violazioni finiscono nel suo database, anche se le principali sì. Se un servizio ti avvisa di una violazione, cambia comunque la password.'
+                }
             ],
             officialLinks: ['https://haveibeenpwned.com/'],
             sources: [
@@ -505,6 +539,14 @@ export const modulo_15_sicurezza_avanzata: Module = {
                     type: 'official',
                     usedFor: 'Definizione e diritti',
                     lastCheckedAt: '2026-05-16'
+                },
+                {
+                    title: 'Have I Been Pwned',
+                    organization: 'Troy Hunt',
+                    url: 'https://haveibeenpwned.com/',
+                    type: 'expert',
+                    usedFor: 'Strumento di verifica',
+                    lastCheckedAt: '2026-05-15'
                 }
             ]
         },
@@ -528,7 +570,7 @@ export const modulo_15_sicurezza_avanzata: Module = {
                 'Identifica i file che non vuoi assolutamente perdere',
                 'Copia i file su un hard disk esterno o chiavetta USB',
                 'Carica una copia su un servizio cloud sicuro (Google Drive, iCloud, OneDrive)',
-                'Pianifica una sincronizzazione automatica'
+                'Pianifica una sincronizzazione automatica e aggiorna comunque le copie almeno una volta al mese'
             ],
             doNow: [
                 'Copia i file più importanti su disco esterno',
@@ -536,7 +578,7 @@ export const modulo_15_sicurezza_avanzata: Module = {
             ],
             dontDo: [
                 'Non tenere il backup collegato permanentemente al computer (rischio fulmini o virus)',
-                'Non fidarti di un solo supporto (anche i cloud possono avere problemi)',
+                'Non fidarti di un solo supporto (anche i cloud possono avere problemi: se perdi l\'accesso all\'account, perdi tutto)',
                 'Non dimenticare di testare il backup (prova a riaprire i file copiati)'
             ],
             whatToPrepare: [
@@ -570,6 +612,14 @@ export const modulo_15_sicurezza_avanzata: Module = {
                     type: 'official',
                     usedFor: 'Linee guida protezione dati',
                     lastCheckedAt: '2026-05-16'
+                },
+                {
+                    title: 'Giornata Mondiale del Backup',
+                    organization: 'World Backup Day',
+                    url: 'https://www.worldbackupday.com/',
+                    type: 'expert',
+                    usedFor: 'Metodologia',
+                    lastCheckedAt: '2026-05-15'
                 }
             ]
         },
@@ -724,7 +774,7 @@ export const modulo_15_sicurezza_avanzata: Module = {
             scenario: 'Hai venduto il vecchio telefono o hai fatto l\'accesso da un computer in hotel e non sei sicuro di aver fatto il logout.',
             steps: [
                 'Entra nelle impostazioni di sicurezza dell\'account (Google, Facebook, Instagram, ecc.)',
-                'Cerca la voce "I tuoi dispositivi" o "Dove hai effettuato l\'accesso"',
+                'Cerca la voce "I tuoi dispositivi" o "Dove hai effettuato l\'accesso" (su Google: Gestisci il tuo Account Google → Sicurezza → I tuoi dispositivi; su Facebook e Instagram: Centro gestione account → Password e sicurezza → Dove hai effettuato l\'accesso)',
                 'Riconosci i dispositivi che usi attualmente',
                 'Clicca su "Esci" o "Rimuovi" per tutti gli altri'
             ],

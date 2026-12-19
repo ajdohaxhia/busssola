@@ -16,7 +16,7 @@ export const EN_MODULO_10: EnglishModuleTranslation = {
         'Submitting lawful online resignations (Dimissioni telematiche)',
         'Checking employment contracts, CCNL terms & undeclared work protections',
     ],
-    relatedTemplateSlugs: ['naspi-com', 'dimissioni-telematiche'],
+    relatedTemplateSlugs: [],
     lessons: {
         'naspi-stato-controllo': {
             id: 'naspi-stato-controllo',
@@ -185,7 +185,7 @@ export const EN_MODULO_10: EnglishModuleTranslation = {
             summary:
                 'The mandatory official procedure for ending a private-sector employment contract lawfully in Italy.',
             prerequisites: [
-                'Active subordinate employment contract',
+                'Active subordinate employment contract in the private sector',
                 'SPID or CIE credentials',
             ],
             whatToPrepare: [
@@ -311,9 +311,13 @@ export const EN_MODULO_10: EnglishModuleTranslation = {
             audience: ['workers'],
             summary:
                 'How to read the key sections of an Italian payslip (busta paga): gross pay, take-home pay, deductions, leave balances and TFR.',
+            whatToPrepare: [
+                'The latest payslip you received',
+                'Your employment contract, to check your grade and the applicable CCNL',
+            ],
             steps: [
                 'Check the top header: personal details, job grade (inquadramento) and applicable CCNL agreement',
-                'Inspect the central body: basic pay, length-of-service increments (scatti di anzianità), hours worked and public holidays',
+                'Inspect the central body: basic pay (compare it with the minimum pay rate, minimo tabellare, in your CCNL), length-of-service increments (scatti di anzianità), hours worked, overtime and public holidays',
                 'Check statutory deductions: employee INPS pension contributions and IRPEF personal income tax',
                 'Review the footer (“piede”): accrued and taken annual leave / ROL hours, TFR accrual and net take-home pay',
             ],
@@ -321,6 +325,13 @@ export const EN_MODULO_10: EnglishModuleTranslation = {
                 'Checking only the final take-home amount without comparing hours, grade and base rate against your CCNL pay table.',
                 'Ignoring annual leave and ROL hour balances: unused entitlements may be paid out late or go unnoticed if misrecorded.',
                 'Throwing away old payslips: they are crucial evidence for disputes, TFR audits, mortgages and checking INPS contributions.',
+            ],
+            dontDo: [
+                'Do not sign the payslip “as a receipt” for the money if you have not yet received the bank transfer',
+            ],
+            ifYouHaveProblems: [
+                'Ask the HR office or the company’s labour consultant (consulente del lavoro) for clarification',
+                'For a check of the calculations, contact a trade union',
             ],
             checklist: [
                 'Net salary matches the bank transfer received',
@@ -336,12 +347,21 @@ export const EN_MODULO_10: EnglishModuleTranslation = {
                     q: '“How to read an Italian payslip”: what is the first step?',
                     a: 'Check the header section: personal details, grade and CCNL agreement.',
                 },
+                {
+                    q: 'What is the RAL?',
+                    a: 'It is the Retribuzione Annua Lorda (gross annual pay): what you earn in a year before taxes and contributions. What you actually receive is the net pay (netto a pagare) at the bottom of the payslip.',
+                },
             ],
             sources: [
                 {
                     title: 'Guide to understanding your payslip (in Italian)',
                     organization: 'CNEL',
                     usedFor: 'Pay-statement structure overview',
+                },
+                {
+                    title: 'How to read your payslip (in Italian)',
+                    organization: 'Consulenti del Lavoro',
+                    usedFor: 'Training',
                 },
             ],
         },
@@ -436,57 +456,6 @@ export const EN_MODULO_10: EnglishModuleTranslation = {
             newcomersNote:
                 'For employed parents, compulsory maternity leave may alternatively be used flexibly (1 month before and 4 after, or all 5 months after birth subject to specialist medical sign-off). Optional parental leave is also separate from the monthly Assegno Unico child allowance.',
         },
-        'lavoro-nero-tutele': {
-            id: 'lavoro-nero-tutele',
-            title: 'Undeclared work (lavoro nero): risks & workers’ rights',
-            seoTitle: 'Undeclared work in Italy (lavoro nero): rights and how to report',
-            seoDescription:
-                'Why working off the books in Italy strips INPS pension and INAIL accident cover, what evidence to preserve, and how to report employers through unions or INL.',
-            audience: ['workers'],
-            mainEntity: 'Ispettorato Nazionale del Lavoro (INL)',
-            summary:
-                'Why undeclared cash work leaves you exposed in Italy, and how you can assert pay rights or file an official complaint.',
-            steps: [
-                'Undeclared work gives you zero INPS pension contributions, zero INAIL workplace accident insurance and no unfair-dismissal protection',
-                'If you are working off the books, you can seek contract regularisation with union support',
-                'You can submit a formal inspection complaint (esposto) to the National Labour Inspectorate (INL)',
-                'Keep solid evidence of actual hours and work done (messages, witnesses, photos)',
-            ],
-            officialLinksV2: [
-                {
-                    useWhen: 'To submit a formal labour-inspection complaint for unlawful employment.',
-                    beforeOpening: ['Consider seeking confidential guidance from a trade union desk first'],
-                },
-            ],
-            commonErrors: [
-                'Failing to keep evidence of work performed (messages, shift schedules, payments, witnesses): proving your claim becomes much harder later.',
-                'Waiting years before acting: back-pay claims are subject to strict statutory limitation periods.',
-                'Assuming having no written contract means zero rights: wages and social contributions remain legally owed for any work actually carried out.',
-            ],
-            checklist: [
-                'Undeclared work gives no INPS pension credits, INAIL cover or dismissal safeguards',
-                'If working off the books, request regularisation support from a trade union',
-                'File an official inspection complaint with the National Labour Inspectorate (INL)',
-                'Preserve daily evidence of hours worked (messages, witnesses, photos)',
-            ],
-            faqs: [
-                {
-                    q: '“Undeclared work (lavoro nero): risks & workers’ rights”: what is the most common mistake to avoid?',
-                    a: 'Throwing away evidence of actual work done (messages, rosters, cash receipts, witnesses), which makes enforcing pay rights difficult.',
-                },
-                {
-                    q: '“Undeclared work (lavoro nero): risks & workers’ rights”: what is the first step?',
-                    a: 'Understand that undeclared work leaves you with no INPS pension contributions, no INAIL accident cover and no dismissal rights.',
-                },
-            ],
-            sources: [
-                {
-                    title: 'Worker protections and inspections (in Italian)',
-                    organization: 'INL (National Labour Inspectorate)',
-                    usedFor: 'Official complaint channels and enforcement',
-                },
-            ],
-        },
         'ccnl-contratto-ricerca': {
             id: 'ccnl-contratto-ricerca',
             title: 'How to find your CCNL in an employment contract',
@@ -552,13 +521,14 @@ export const EN_MODULO_10: EnglishModuleTranslation = {
             steps: [
                 'Add up all annual earnings: payslip wages, INPS benefits (via your Social Security File) and other taxable income',
                 'Compare your total with the limit in INPS Message No. 3649/2026: 20,000 euro of total income',
-                'If you stay below the ceiling you need do nothing: payment is credited automatically to the same IBAN as your benefit',
+                'If you stay below the ceiling you need do nothing: payment is credited automatically, separately from the benefit, to the same IBAN as your benefit, with arrears from 1 January 2026 even if the benefit has already ended. Check that the IBAN registered with INPS is still active',
                 'If you expect to exceed the limit, submit the online INPS opt-out notice (or visit a Patronato) before the deadline shown inside the service',
                 'Keep the confirmation receipt and review Certificazione Unica 2027 before filing your tax return',
             ],
             commonErrors: [
                 'Looking solely at NASpI income and forgetting salaries earned earlier or later in the same calendar year',
                 'Opting out “just to be safe” without running the numbers: eligible reliefs can still be claimed back on your tax return, though several months later',
+                'Expecting the allowance on DIS-COLL, self-employed workers’ benefits, tax-exempt benefits or NASpI paid as a lump-sum advance: these are excluded',
             ],
             checklist: [
                 'Estimated total 2026 annual income',
@@ -573,6 +543,10 @@ export const EN_MODULO_10: EnglishModuleTranslation = {
                 {
                     q: 'What happens if I do not opt out and exceed the income cap?',
                     a: 'You will have to pay back the overpaid amount as a tax balance due when filing your annual income tax return.',
+                },
+                {
+                    q: 'How much is the tax-free allowance worth?',
+                    a: 'It is a percentage of your employment income that depends on its amount: 7.1% up to 8,500 euro, 5.3% above 8,500 and up to 15,000 euro, 4.8% above 15,000 euro. It is due only if your total income does not exceed 20,000 euro.',
                 },
             ],
             officialLinksV2: [
@@ -651,7 +625,7 @@ export const EN_MODULO_10: EnglishModuleTranslation = {
                 'I checked that I have at least 13 weeks of contributions; if I resigned in the 12 months before the dismissal, I have 13 weeks paid after the resignation',
                 'I entered the IBAN correctly',
                 'I downloaded the receipt with the protocol number',
-                'I know I will have to file the DID within 15 days',
+                'I know the application already counts as the DID and that within 15 days I must go to the Centro per l’Impiego for the service pact',
             ],
             faqs: [
                 {
@@ -791,7 +765,7 @@ export const EN_MODULO_10: EnglishModuleTranslation = {
                 'Enter the information about your last work experience',
                 'Confirm your availability to take part in active labour-market measures',
                 'Submit the declaration and save the receipt',
-                'Remember that if you apply for NASpI, that application already counts as filing the DID',
+                'Remember that if you apply for NASpI, that application already counts as filing the DID: within 15 days of the application you must go to the Centro per l’Impiego to sign the personalised service pact, otherwise the job centre will summon you',
             ],
             officialLinksV2: [
                 {
@@ -821,6 +795,11 @@ export const EN_MODULO_10: EnglishModuleTranslation = {
                     title: 'Guide to the SIISL portal',
                     organization: 'Ministry of Labour',
                     usedFor: 'Operational instructions',
+                },
+                {
+                    title: 'NASpI sheet — DID (in Italian)',
+                    organization: 'INPS',
+                    usedFor: 'Procedure and requirements',
                 },
             ],
             faqs: [
@@ -885,55 +864,6 @@ export const EN_MODULO_10: EnglishModuleTranslation = {
                     organization: 'INPS',
                     usedFor: 'TFR rules',
                 },
-            ],
-        },
-        'malattia-certificato-telematico': {
-            id: 'malattia-certificato-telematico',
-            title: 'Sick leave and electronic medical certificate',
-            seoTitle: 'Sick leave in Italy: electronic INPS certificate and employer notice',
-            seoDescription:
-                'What to do when you fall ill in Italy: medical certificate from the first day, the electronic INPS transmission with the PUC code and notifying your employer.',
-            audience: ['workers'],
-            mainEntity: 'INPS',
-            summary: 'What to do if you fall ill: from the doctor to notifying your employer.',
-            steps: [
-                'Go to your GP (or to A&E in the case of hospital admission) from the very first day of sickness',
-                'The doctor sends the electronic certificate to INPS and gives you the protocol number (PUC)',
-                'Promptly notify your employer of the absence and the PUC, following your company’s or CCNL’s procedures',
-                'Respect the availability time windows for medical inspections (for private and public employees, check the INPS circulars in force)',
-            ],
-            commonErrors: [
-                'Being seen days later and asking for retroactive cover beyond the permitted limits (at most the previous day, and only for a home visit)',
-                'Giving the wrong availability address or forgetting to report it if you are temporarily away from your residence',
-            ],
-            faqs: [
-                {
-                    q: 'Do I have to send the paper certificate to my company?',
-                    a: 'As a rule no: the certificate is electronic and the employer sees the statement without the diagnosis through the PUC code on the INPS portal.',
-                },
-                {
-                    q: 'Can I go out while on sick leave?',
-                    a: 'Only outside the availability time windows, or for documented medical visits and treatments or justified urgent reasons.',
-                },
-            ],
-            officialLinksV2: [
-                {
-                    useWhen: 'To check the certificates you have submitted',
-                    beforeOpening: ['Have your Codice Fiscale to hand'],
-                },
-            ],
-            sources: [
-                {
-                    title: 'Electronic sick-leave certificates',
-                    organization: 'INPS',
-                    usedFor: 'Sick-leave procedure',
-                },
-            ],
-            checklist: [
-                'Go to your GP (or to A&E in the case of hospital admission) from the very first day of sickness',
-                'The doctor sends the electronic certificate to INPS and gives you the protocol number (PUC)',
-                'Promptly notify your employer of the absence and the PUC, following your company’s or CCNL’s procedures',
-                'Respect the availability time windows for medical inspections (for private and public employees, check the INPS circulars in force)',
             ],
         },
         'dis-coll-domanda': {

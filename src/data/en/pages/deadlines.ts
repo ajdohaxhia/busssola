@@ -23,9 +23,8 @@ export const EN_DEADLINES: CivicDeadline[] = [
         whoIsAffected: 'Anyone who must submit an application for civil disability, blindness, deafness, Law 104 or Law 68/1999 in a province outside the pilot scheme.',
         whatToDo: 'Check the date of the certificate and whether the application has already been filed. If it has not, submit it by 31 December 2026, including through a patronato. From 1 January 2027 the new introductory medical certificate is required. If you are 70 or over, ask your doctor whether you also need the application.',
         whatHappensIfNot: 'The old certificate can no longer be used. From 1 January 2027 the assessment restarts from the new introductory medical certificate transmitted online.',
-        modelLink: '/modelli/invalidita-caregiver',
-        guideLink: '/moduli/modulo-31-disabilita-legge-104',
-        newsLink: '/novita/invalidita-civile-certificato-domanda-31-dicembre-2026-nuova-procedura-2027',
+        modelLink: '/moduli/modulo-31-disabilita-legge-104/come-fare-domanda-invalidita-civile-inps',
+        guideLink: '/moduli/modulo-31-disabilita-legge-104/come-fare-domanda-invalidita-civile-inps',
         sources: [
             src('INPS — Message No. 4115 of 9 December 2026: disability reform, operational instructions', 'INPS', 'https://www.inps.it/it/it/inps-comunica/atti/circolari-messaggi-e-normativa/dettaglio.circolari-e-messaggi.2026.12.messaggio-numero-4115-del-09-12-2026_16436.html'),
         ],
@@ -41,8 +40,7 @@ export const EN_DEADLINES: CivicDeadline[] = [
         whoIsAffected: 'Self-employed workers, VAT number holders, employees with other income and landlords under cedolare secca.',
         whatToDo: 'Calculate the amount using the historical or forecast method and submit the electronic F24 by 30 November. If you have already missed the deadline, use voluntary correction (ravvedimento operoso).',
         whatHappensIfNot: 'Ordinary penalty of 25% on the unpaid amount (12.5% within 90 days), reducible through voluntary correction: 0.0833% per day until 14 December 2026, 1.25% until 30 December, 1.39% until 28 February 2027.',
-        guideLink: '/moduli/modulo-25-fisco-cittadini',
-        newsLink: '/novita/secondo-acconto-imposte-novembre-2026',
+        guideLink: '/moduli/modulo-25-fisco-cittadini/secondo-acconto-imposte-f24-novembre',
         sources: [
             src('Income taxes (Irpef, Ires): what they are — 30 November deadline and single payment', 'Agenzia delle Entrate', 'https://www.agenziaentrate.gov.it/portale/schede/pagamenti/imposte-sui-redditi/cosa-imposte-sui-redditi'),
         ],
@@ -58,9 +56,8 @@ export const EN_DEADLINES: CivicDeadline[] = [
         whoIsAffected: 'Taxpayers in active assisted-settlement plans for tax collection files (Quater, readmitted and Quinquies).',
         whatToDo: 'Download the payment form from the reserved or public area on agenziaentrateriscossione.gov.it and pay via PagoPA, the Equiclick app, a bank or Poste.',
         whatHappensIfNot: 'Forfeiture of the assisted-settlement benefits, with full reinstatement of penalties, interest and collection fees on the remaining amounts.',
-        modelLink: '/modelli/cartelle-ader',
-        guideLink: '/moduli/modulo-28-cartelle-riscossione',
-        newsLink: '/novita/scadenza-30-novembre-2026-rottamazione-quinquies-quater-riammessi-ader',
+        modelLink: '/moduli/modulo-28-cartelle-riscossione/come-pagare-cartelle-agenzia-entrate-riscossione',
+        guideLink: '/moduli/modulo-28-cartelle-riscossione/rottamazione-quater-sesta-rata-tolleranza-versamenti',
         sources: [
             src('Upcoming assisted-settlement deadlines 2026', 'Agenzia delle Entrate-Riscossione', 'https://www.agenziaentrateriscossione.gov.it/it/prossime-scadenze/#y=2026'),
             src('AdER press release of 26/11/2026 on the 30 November instalments', 'Agenzia delle Entrate-Riscossione', 'https://www.agenziaentrateriscossione.gov.it/export/.files/it/comunicati/Comunicato-stampa-Agenzia-delle-entrate-Riscossione_26112026.pdf'),
@@ -78,8 +75,7 @@ export const EN_DEADLINES: CivicDeadline[] = [
         whoIsAffected: 'Workers aged at least 63 years and 5 months who are unemployed, caregivers, persons with a civil disability >= 74% or workers in physically demanding jobs.',
         whatToDo: 'Log in to the INPS service with SPID or CIE (or contact a patronato) and submit the conditions verification application together with the benefit application if you already meet the requirements.',
         whatHappensIfNot: 'Inability to access the 2026 window and deferral to any extension of the measure in 2027.',
-        guideLink: '/moduli/modulo-27-pensioni-previdenza',
-        newsLink: '/novita/pensioni-ape-sociale-esclusione-contributivi-puri-chiarimento-inps',
+        guideLink: '/moduli/modulo-27-pensioni-previdenza/ape-sociale-domanda-verifica-2026',
         sources: [
             src('INPS Message No. 128 of 14 January 2026 — APE Sociale extension', 'INPS', 'https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2026/01/Circolare_15135/Allegati/16522_Messaggio-numero-128-del-14-01-2026.pdf'),
         ],
@@ -95,7 +91,7 @@ export const EN_DEADLINES: CivicDeadline[] = [
         whoIsAffected: 'Taxpayers with active Rottamazione-quater or readmitted plans (Law 15/2025) who have not yet paid the November instalment.',
         whatToDo: 'Download the form from the reserved or public area of agenziaentrateriscossione.gov.it and pay via PagoPA, the Equiclick app, a bank or Poste by 7 December.',
         whatHappensIfNot: 'Forfeiture of the assisted settlement, with reinstatement of penalties, interest and collection fees on the outstanding debt.',
-        modelLink: '/modelli/cartelle-ader',
+        modelLink: '/moduli/modulo-28-cartelle-riscossione/come-pagare-cartelle-agenzia-entrate-riscossione',
         guideLink: '/moduli/modulo-28-cartelle-riscossione',
         sources: [
             src('Agenzia delle Entrate-Riscossione — Press release of 26 November 2026 on the 30 November instalments', 'Agenzia delle Entrate-Riscossione', 'https://www.agenziaentrateriscossione.gov.it/export/.files/it/comunicati/Comunicato-stampa-Agenzia-delle-entrate-Riscossione_26112026.pdf'),
@@ -114,7 +110,7 @@ export const EN_DEADLINES: CivicDeadline[] = [
         whatHappensIfNot: 'Any suspensions depend on failure to update the DSU/ISEE or failure to confirm attendance at employment centres.',
         modelLink: '/modelli/assegno-inclusione',
         guideLink: '/moduli/modulo-23-bonus-isee',
-        newsLink: '/novita/inps-messaggio-3923-pensioni-dicembre-tredicesima-adi-2026',
+        newsLink: '/moduli/modulo-27-pensioni-previdenza/cedolino-pensione-dicembre-tredicesima-bonus-154',
         sources: [
             src('INPS Message No. 214/2026 — ADI payment calendar', 'INPS', 'https://www.inps.it/it/it/inps-comunica/atti/circolari-messaggi-e-normativa/dettaglio.messaggi.2026.01.messaggio-numero-214-del-22-01-2026.html'),
         ],
@@ -130,9 +126,8 @@ export const EN_DEADLINES: CivicDeadline[] = [
         whoIsAffected: 'Taxpayers with municipal or regional collection files (IMU, TARI, traffic fines, vehicle tax) assigned to AdER by one of the approximately 1,500 participating authorities.',
         whatToDo: 'Check whether your municipality has joined on the AdER website, request the online information statement and submit the electronic application by 15 December.',
         whatHappensIfNot: 'Inability to benefit from the cancellation of penalties and interest on the local debts concerned.',
-        modelLink: '/modelli/cartelle-ader',
-        guideLink: '/moduli/modulo-28-cartelle-riscossione',
-        newsLink: '/novita/scadenze-30-novembre-e-rottamazione-enti-locali-15-dicembre-2026',
+        modelLink: '/moduli/modulo-28-cartelle-riscossione/come-pagare-cartelle-agenzia-entrate-riscossione',
+        guideLink: '/moduli/modulo-28-cartelle-riscossione/rottamazione-quater-sesta-rata-tolleranza-versamenti',
         sources: [
             src('AdER press release — Rottamazione-quinquies for local authorities', 'Agenzia delle Entrate-Riscossione', 'https://www.agenziaentrateriscossione.gov.it/export/.files/it/comunicati/Comunicato-Agenzia-delle-entrate-Riscossione_15102026.pdf'),
         ],
@@ -149,7 +144,7 @@ export const EN_DEADLINES: CivicDeadline[] = [
         whatToDo: 'Make at least one food purchase at a participating supermarket or shop.',
         whatHappensIfNot: 'Irreversible loss of the benefit and automatic blocking of the card.',
         modelLink: '/modelli/carta-dedicata-a-te',
-        newsLink: '/novita/carta-dedicata-a-te-scadenza-primo-acquisto-dicembre-2026',
+        newsLink: '/modelli/carta-dedicata-a-te',
         sources: [
             src('Card use deadlines', 'MASAF', 'https://www.masaf.gov.it/focus-carta-dedicata-a-te-scadenze-utilizzo'),
         ],
@@ -165,9 +160,8 @@ export const EN_DEADLINES: CivicDeadline[] = [
         whoIsAffected: 'Owners of properties and holders of luxury primary residences (A/1, A/8, A/9).',
         whatToDo: 'Check the municipal rate on the Federalismo Fiscale portal, deduct the June advance and pay with F24.',
         whatHappensIfNot: 'Assessment notice with penalties and interest from the municipality; can be regularised through voluntary correction.',
-        modelLink: '/modelli/saldo-imu-calcolo-f24',
-        guideLink: '/moduli/modulo-30-catasto-imu-successioni',
-        newsLink: '/novita/saldo-imu-16-dicembre-2026-calcolo-aliquote-f24-esenzioni',
+        modelLink: '/moduli/modulo-30-catasto-imu-successioni/imu-imposta-municipale-orientamento',
+        guideLink: '/moduli/modulo-30-catasto-imu-successioni/imu-imposta-municipale-orientamento',
         sources: [
             src('Municipal IMU resolutions', 'Dipartimento delle Finanze', 'https://www.finanze.gov.it/it/fiscalita/fiscalita-regionale-e-locale/Imposta-municipale-propria-IMU/Regolamenti-e-aliquote-ricerca/'),
         ],
@@ -215,10 +209,10 @@ export const EN_DEADLINES: CivicDeadline[] = [
         summary: 'All DSUs submitted during 2026 cease to be valid on 31 December. Prepare the asset and income documentation for 2025 for renewal at the start of the year.',
         whoIsAffected: 'All recipients of Assegno Unico, ADI, nursery bonus, school canteen discounts and scholarships.',
         whatToDo: 'Download the average balances and statements as at 31/12/2025 from your online banking and Poste before New Year\'s Eve.',
-        whatHappensIfNot: 'From 1 March, Assegno Unico is paid at the minimum base amount (approximately €57 per child).',
-        modelLink: '/modelli/isee-dsu-mini',
+        whatHappensIfNot: 'From 1 March, Assegno Unico is paid at the minimum base amount (approximately €58 per child).',
+        modelLink: '/moduli/modulo-23-bonus-isee/isee-cose-e-quando-serve',
         guideLink: '/moduli/modulo-23-bonus-isee',
-        newsLink: '/novita/rinnovo-isee-2027-dsu-precompilata-documenti-giacenze-medie',
+        newsLink: '/isee-2027',
         sources: [
             src('Single ISEE Precompiled Portal', 'INPS', 'https://www.inps.it/it/it/inps-comunica/notizie/dettaglio-news-page.news.2023.04.online-il-nuovo-portale-unico-isee.html'),
         ],
@@ -234,8 +228,7 @@ export const EN_DEADLINES: CivicDeadline[] = [
         whoIsAffected: 'VAT number holders, companies, professionals, ODVs/APSs under the flat-rate regime and software houses.',
         whatToDo: 'Update your invoicing management software and check adoption of the RF21 code if you represent an ODV or APS under Art. 86 of Legislative Decree 117/2017.',
         whatHappensIfNot: 'The Exchange System maintains backward compatibility during the transition, but the old legal references are superseded.',
-        guideLink: '/moduli/modulo-29-partita-iva-forfettario',
-        newsLink: '/novita/fatturazione-elettronica-2027-specifiche-tecniche-1-10-codice-rf21',
+        guideLink: '/moduli/modulo-29-partita-iva-forfettario/fatturazione-elettronica-2027-specifiche-1-10-codice-rf21',
         sources: [
             src('Electronic invoicing technical specifications v. 1.10', 'Agenzia delle Entrate', 'https://www.agenziaentrate.gov.it/portale/specifiche-tecniche-versione-1.10-utilizzabili-dall-11-gennaio-2027'),
         ],
@@ -250,10 +243,10 @@ export const EN_DEADLINES: CivicDeadline[] = [
         summary: 'Mandatory deadline to transmit the substitute declaration of non-possession of a TV (Section A) to the Agenzia delle Entrate and obtain full exemption from the licence fee (ordinary statutory tariff of €90 or any reduced amount) for the whole of 2027.',
         whoIsAffected: 'Holders of domestic electricity accounts who do not possess any television set in any home.',
         whatToDo: 'Complete Section A in the reserved area of agenziaentrate.gov.it or send the form by PEC.',
-        whatHappensIfNot: 'Automatic charging of the licence fee in instalments on the electricity bill for the first half of 2027.',
-        modelLink: '/modelli/esenzione-canone-rai-non-detenzione',
+        whatHappensIfNot: 'Automatic charging of the licence fee in instalments on the electricity bill for the first half of 2027. If you send it from 1 February to 30 June 2027, the exemption applies only to the second half of the year.',
+        modelLink: '/moduli/modulo-25-fisco-cittadini/canone-tv-casi-di-esonero-domanda',
         guideLink: '/moduli/modulo-24-casa-digitale',
-        newsLink: '/novita/canone-rai-2027-esenzione-non-detenzione-scadenza-31-gennaio',
+        newsLink: '/moduli/modulo-25-fisco-cittadini/canone-tv-casi-di-esonero-domanda',
         sources: [
             src('TV licence fee exemption', 'Agenzia delle Entrate', 'https://www.agenziaentrate.gov.it/portale/schede/agevolazioni/canone-tv/dichiarazione-sostitutiva-canone-tv'),
         ],
@@ -269,7 +262,7 @@ export const EN_DEADLINES: CivicDeadline[] = [
         whoIsAffected: 'Adult children and orphans of members, working or retired, of the Gestione unitaria delle prestazioni creditizie e sociali (INPS credit and welfare fund).',
         whatToDo: 'First submit the DSU for the ISEE 2027, then apply on the INPS Portale prestazioni welfare with SPID, CIE or CNS.',
         whatHappensIfNot: 'The application is not accepted. Without a 2027 DSU you can still take part, but with the lowest ISEE score.',
-        modelLink: '/modelli/isee-dsu-mini',
+        modelLink: '/moduli/modulo-23-bonus-isee/isee-cose-e-quando-serve',
         guideLink: '/moduli/modulo-22-universita-giovani',
         newsLink: '/novita/borse-studio-inps-its-academy-fuori-sede-2026-2027-4000-euro',
         sources: [
@@ -287,9 +280,8 @@ export const EN_DEADLINES: CivicDeadline[] = [
         whoIsAffected: 'All families with children receiving the Assegno Unico e Universale.',
         whatToDo: 'Complete the precompiled DSU on the INPS single ISEE portal or at an authorised CAF with 2025 balances and average balances.',
         whatHappensIfNot: 'From March 2027 INPS pays the minimum base amount (~€58 per child) until the DSU is submitted (adjustment guaranteed only by 30 June 2027).',
-        modelLink: '/modelli/isee-dsu-mini',
+        modelLink: '/moduli/modulo-23-bonus-isee/isee-cose-e-quando-serve',
         guideLink: '/isee-2027',
-        newsLink: '/novita/rinnovo-isee-2027-dsu-precompilata-documenti-giacenze-medie',
         sources: [
             src('Assegno Unico e Universale INPS', 'INPS', 'https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.assegno-unico-e-universale-per-i-figli-a-carico-55984.assegno-unico-e-universale-per-i-figli-a-carico.html'),
         ],
@@ -303,9 +295,9 @@ export const EN_DEADLINES: CivicDeadline[] = [
         entity: 'Agenzia delle Entrate-Riscossione',
         summary: 'The 28 February 2027 instalment is the 15th for ordinary plans and the 7th for readmitted plans. 28 February is a Sunday: with the 5-day tolerance period, payment is due by 8 March 2027.',
         whoIsAffected: 'Taxpayers with an active Rottamazione-quater plan, ordinary or readmitted.',
-        whatToDo: 'Pay using the PagoPA form downloadable from the AdER reserved area or the online service. Treat 8 March 2027 as the last day available under the tolerance period.',
+        whatToDo: 'Pay using the PagoPA form downloadable from the AdER reserved area or the online service. Treat 8 March 2027 as the last day available under the tolerance period. The following instalments fall due on 31 May, 31 July and 30 November 2027.',
         whatHappensIfNot: 'Automatic forfeiture of the assisted plan, with full reinstatement of penalties, interest and collection fees.',
-        modelLink: '/modelli/cartelle-ader',
+        modelLink: '/moduli/modulo-28-cartelle-riscossione/come-pagare-cartelle-agenzia-entrate-riscossione',
         guideLink: '/moduli/modulo-28-cartelle-riscossione',
         sources: [
             src('AdER assisted settlement', 'Agenzia delle Entrate-Riscossione', 'https://www.agenziaentrateriscossione.gov.it/it/Per-saperne-di-piu/definizione-agevolata/'),
@@ -335,11 +327,11 @@ export const EN_DEADLINES: CivicDeadline[] = [
         title: 'Certificazione Unica (CU 2027): issue by employers and INPS',
         category: 'fisco',
         entity: 'Agenzia delle Entrate / Employers / INPS',
-        summary: 'Deadline for delivery of the Certificazione Unica to employees, self-employed workers and pensioners, and electronic transmission to the Agenzia delle Entrate for the precompiled 730 return.',
+        summary: 'Deadline for delivery of the Certificazione Unica (2026 income) to employees, self-employed workers and pensioners, and electronic transmission to the Agenzia delle Entrate for the precompiled 730 return.',
         whoIsAffected: 'Employees, collaborators, self-employed workers and pensioners.',
         whatToDo: 'Download the CU from the company reserved area or the INPS website to check income and deductions.',
         whatHappensIfNot: 'Penalties for the withholding agent; delays in the availability of the precompiled return.',
-        modelLink: '/modelli/certificazione-unica',
+        modelLink: '/moduli/modulo-25-fisco-cittadini/certificazione-unica-cu-dove-si-scarica',
         guideLink: '/moduli/modulo-25-fisco-cittadini',
         sources: [
             src('Certificazione Unica form and instructions', 'Agenzia delle Entrate', 'https://www.agenziaentrate.gov.it/portale/certificazione-unica-2026/modello-e-istruzioni'),
@@ -356,7 +348,7 @@ export const EN_DEADLINES: CivicDeadline[] = [
         whoIsAffected: 'Owners of second homes, buildable land, business properties and prestige primary residences.',
         whatToDo: 'Calculate the advance on the previous year\'s rates and pay via Form F24 with tax code 3918.',
         whatHappensIfNot: 'Application of default interest and ordinary tax penalties.',
-        modelLink: '/modelli/saldo-imu-calcolo-f24',
+        modelLink: '/moduli/modulo-30-catasto-imu-successioni/imu-imposta-municipale-orientamento',
         guideLink: '/moduli/modulo-30-catasto-imu-successioni',
         sources: [
             src('IMU legislation', 'Dipartimento delle Finanze', 'https://www.finanze.gov.it/it/fiscalita/fiscalita-regionale-e-locale/Imposta-municipale-propria-IMU/'),
@@ -431,15 +423,6 @@ export const EN_DEADLINES_HUB = {
         'Courtesy translation. The official Italian sources prevail. Busssola is an independent civic guide and does not replace official Italian Public Administration desks or professional legal assistance.',
     cards: [
         {
-            badge: '2027 Outlook',
-            badgeClassName: 'bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20',
-            title: 'Full 2027 Calendar',
-            description:
-                'ISEE renewal, Canone RAI, school enrolment, Certificazione Unica and spring deadlines.',
-            cta: 'Open 2027 deadlines',
-            href: '/en/deadlines/annual-calendar/',
-        },
-        {
             badge: 'Practical Guide',
             badgeClassName: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20',
             title: 'SPID vs CIE vs IT-Wallet',
@@ -479,6 +462,10 @@ export const EN_DEADLINES_HUB = {
         {
             question: 'How can I check my tax debt position online?',
             answer: 'By logging in with SPID or CIE to the reserved area of the Agenzia delle Entrate-Riscossione portal, in the "Debt position - Check and pay" section, you can check in real time the list of all collection files, outstanding debts, the status of instalment plans and the Rottamazione-quater payment slips.',
+        },
+        {
+            question: 'When does school enrolment for 2027/2028 open?',
+            answer: 'As of 17 December 2026 the Ministry has not yet published the dates. For 2026/2027 applications ran from 13 January to 21 February 2026. Check unica.istruzione.gov.it before relying on any date you find online.',
         },
     ],
     sourceNote:

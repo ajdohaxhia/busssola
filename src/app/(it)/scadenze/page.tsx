@@ -27,6 +27,10 @@ const FAQS = [
         question: 'Come posso consultare la mia situazione debitoria con il Fisco online?',
         answer: 'Accedendo con SPID o CIE all’area riservata del portale Agenzia delle Entrate-Riscossione, nella sezione "Situazione debitoria - Consulta e paga", è possibile verificare in tempo reale l’elenco di tutte le cartelle, i carichi pendenti, lo stato dei piani di rateizzazione e i bollettini della Rottamazione-quater.',
     },
+    {
+        question: 'Quando aprono le iscrizioni a scuola per il 2027/2028?',
+        answer: 'Al 17 dicembre 2026 il Ministero non ha ancora pubblicato le date. Per il 2026/2027 le domande sono state aperte dal 13 gennaio al 21 febbraio 2026. Controlla unica.istruzione.gov.it prima di fidarti di una data trovata online.',
+    },
 ]
 
 export default function ScadenzePage() {
@@ -72,27 +76,7 @@ export default function ScadenzePage() {
             />
 
             {/* Quick Navigation Cards */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <Link
-                    href="/scadenze/2027"
-                    className="p-5 rounded-xl bg-surface border border-border hover:border-primary transition-all group flex flex-col justify-between"
-                >
-                    <div className="space-y-2">
-                        <span className="inline-block text-xs font-semibold px-2 py-0.5 rounded bg-blue-500/10 text-blue-600 dark:text-blue-400">
-                            Anticipazioni 2027
-                        </span>
-                        <h3 className="font-display font-semibold text-foreground group-hover:text-primary transition-colors">
-                            Calendario Completo 2027
-                        </h3>
-                        <p className="text-xs text-secondary leading-relaxed">
-                            Rinnovo ISEE, canone RAI, iscrizioni a scuola, Certificazione Unica e scadenze primaverili.
-                        </p>
-                    </div>
-                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-primary mt-4">
-                        Apri scadenze 2027 <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-                    </span>
-                </Link>
-
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <Link
                     href="/confronti/spid-cie-it-wallet"
                     className="p-5 rounded-xl bg-surface border border-border hover:border-primary transition-all group flex flex-col justify-between"

@@ -56,18 +56,21 @@ export const modulo_30_catasto_imu_successioni: Module = {
             mainEntity: 'Comune / MEF',
             summary: 'L’IMU è un tributo comunale. Aliquote, scadenze e abitazione principale si verificano sul sito del Comune e sulla pagina MEF della fiscalità locale. Non copiare importi da altri Comuni.',
             steps: [
-                'Identifica il Comune dove sta l’immobile e apri il regolamento/aliquote IMU dell’anno in corso sul sito comunale.',
+                'Identifica il Comune dove sta l’immobile e apri il regolamento/aliquote IMU dell’anno in corso sul sito comunale. Valgono le delibere che il Comune pubblica sul Portale del Federalismo Fiscale del MEF entro il 28 ottobre.',
                 'Consulta la pagina MEF «IMU — Imposta municipale propria» per il quadro nazionale.',
                 'Per rendita e categoria usa la visura catastale Ade (gratuita se sei titolare).',
-                'Paga con i canali indicati dal Comune (spesso F24 o pagoPA). Conserva le quietanze.',
+                'Calcola la base imponibile: rendita × 1,05 × coefficiente della categoria (160 per le abitazioni del gruppo A, esclusa A/10). Applica l’aliquota comunale e rapporta l’imposta alla tua quota e ai mesi di possesso.',
+                'Paghi in due rate: l’acconto di giugno, calcolato sulle aliquote dell’anno prima, e il saldo entro il 16 dicembre, che ricalcola l’imposta dell’anno con le aliquote nuove e sottrae l’acconto già versato.',
+                'Paga con i canali indicati dal Comune (spesso F24 o pagoPA). Conserva le quietanze. Nell’F24 (sezione IMU e altri tributi locali) indica il codice catastale del Comune e il codice tributo: 3912 abitazione principale di lusso, 3916 aree fabbricabili, 3918 altri fabbricati.',
                 'Se vendi o erediti, verifica voltura e chi è titolare al 1° gennaio: l’IMU segue le regole comunali e nazionali, non l’accordo verbale tra privati.',
             ],
             commonErrors: ['Applicare l’aliquota di un altro Comune', 'Dimenticare gli immobili diversi dall’abitazione principale'],
             dontDo: ['Non usare calcolatori pubblicitari come sostituto del Comune'],
             checklist: ['Visura aggiornata', 'Aliquote comunali lette', 'Ricevuta di versamento'],
             faqs: [
-                { q: 'L’abitazione principale paga l’IMU?', a: 'Dipende da categoria catastale e regole nazionali/comunali. Verifica sul Comune e sulla scheda MEF: Busssola non elenca esenzioni non lette sulla fonte ufficiale del tuo Comune.' },
+                { q: 'L’abitazione principale paga l’IMU?', a: 'Dipende da categoria catastale e regole nazionali/comunali. Per legge è esente l’abitazione principale non di lusso (categorie da A/2 ad A/7) in cui hai residenza anagrafica e dimora abituale, con al massimo 3 pertinenze, una per categoria C/2, C/6 e C/7; le categorie A/1, A/8 e A/9 pagano. Verifica sul Comune e sulla scheda MEF: Busssola non elenca esenzioni non lette sulla fonte ufficiale del tuo Comune.' },
                 { q: 'Chi paga in caso di comproprietà?', a: 'Di regola ciascun titolare per la propria quota, salvo quanto prevede il regolamento. Controlla visura e Comune.' },
+                { q: 'Ho saltato la scadenza: cosa faccio?', a: 'Paga appena puoi con il ravvedimento operoso, senza aspettare l’avviso di accertamento del Comune, che applica la sanzione piena. Con il ravvedimento la sanzione è ridotta (nei primi 14 giorni di ritardo 0,0833% al giorno) e si aggiungono gli interessi legali.' },
             ],
             officialLinksV2: [
                 ol('mefImu', 'Quadro nazionale IMU', []),
@@ -76,6 +79,22 @@ export const modulo_30_catasto_imu_successioni: Module = {
             sources: [
                 src('IMU — fiscalità locale', 'Ministero dell’Economia e delle Finanze', 'https://www.finanze.gov.it/it/fiscalita/fiscalita-regionale-e-locale/Imposta-municipale-propria-IMU/'),
                 src('Visura catastale online', 'Agenzia delle Entrate', 'https://www.agenziaentrate.gov.it/portale/schede/fabbricatiterreni/visura-catastale/visura-catastale-online'),
+                {
+                    title: 'Portale del Federalismo Fiscale — Delibere aliquote comunali',
+                    organization: 'Dipartimento delle Finanze',
+                    url: 'https://www.finanze.gov.it/it/fiscalita/fiscalita-regionale-e-locale/Imposta-municipale-propria-IMU/Regolamenti-e-aliquote-ricerca/',
+                    type: 'official',
+                    usedFor: 'Verifica aliquote deliberate per Comune',
+                    lastCheckedAt: '2026-11-08',
+                },
+                {
+                    title: 'Compilazione Modello F24 per tributi comunali',
+                    organization: 'Agenzia delle Entrate',
+                    url: 'https://www.agenziaentrate.gov.it/portale/schede/pagamenti/f24/cosa-f24',
+                    type: 'official',
+                    usedFor: 'Istruzioni codici tributo 3918 e 3912',
+                    lastCheckedAt: '2026-11-08',
+                },
             ],
         }),
         published({
@@ -92,14 +111,14 @@ export const modulo_30_catasto_imu_successioni: Module = {
                 'Raccogli visure, dati anagrafici del defunto, eredi, immobili, conti e quote. Ade consiglia visure aggiornate prima di compilare.',
                 'Accedi all’applicativo «Dichiarazione di successione e domanda di volture catastali» in area riservata (SPID, CIE, CNS), oppure usa intermediario o appuntamento in ufficio per la trasmissione.',
                 'Indica l’IBAN per l’addebito delle somme in autoliquidazione, come spiega Ade per il pagamento contestuale.',
-                'La prova di presentazione è la seconda ricevuta telematica Ade.',
+                'La prova di presentazione è la seconda ricevuta telematica Ade. In dichiarazione puoi chiedere anche la copia conforme (quarta ricevuta), utile per svincolare i conti.',
                 'Residenti all’estero: Ade consente in via eccezionale il cartaceo se c’è impedimento telematico. I 12 mesi restano il termine da verificare sulla scheda.',
             ],
             commonErrors: ['Superare i 12 mesi', 'Dati catastali non allineati alla visura'],
             dontDo: ['Non usare software non Ade presentandoli come «modello ufficiale» senza poi inviare all’Agenzia'],
             checklist: ['Termine 12 mesi annotato', 'Visure scaricate', 'Seconda ricevuta salvata'],
             faqs: [
-                { q: 'La voltura è automatica?', a: 'Spesso la dichiarazione include la domanda di volture. Ade elenca eccezioni (libro tavolare, oneri reali, eredità giacente, ecc.) in cui la voltura non è automatica: in quei casi usa Voltura catastale web.' },
+                { q: 'La voltura è automatica?', a: 'Spesso la dichiarazione include la domanda di volture. Ade elenca eccezioni (libro tavolare, oneri reali, eredità giacente, ecc.) in cui la voltura non è automatica: in quei casi usa Voltura catastale web entro 30 giorni dalla registrazione della dichiarazione.' },
                 { q: 'Come si pagano le imposte?', a: 'Ade: pagamento contestuale con addebito su conto, oppure F24 se presenti in ufficio. Per successioni aperte prima del 1° gennaio 2025 Ade descrive la liquidazione d’ufficio e termini diversi: leggi la scheda «Come pagare le imposte».' },
             ],
             officialLinksV2: [
@@ -109,6 +128,14 @@ export const modulo_30_catasto_imu_successioni: Module = {
             sources: [
                 src('Come e quando presentare la successione', 'Agenzia delle Entrate', 'https://www.agenziaentrate.gov.it/portale/schede/dichiarazioni/dichiarazione-di-successione/come-quando-dichsucc'),
                 src('Come pagare le imposte di successione', 'Agenzia delle Entrate', 'https://www.agenziaentrate.gov.it/portale/schede/dichiarazioni/dichiarazione-di-successione/imposte-dichsucc-cittadini'),
+                {
+                    title: 'Come e dove richiedere la voltura',
+                    organization: 'Agenzia delle Entrate',
+                    url: 'https://www.agenziaentrate.gov.it/portale/schede/fabbricatiterreni/voltura-catastale/come-e-dove-richiedere-la-voltura',
+                    type: 'official',
+                    usedFor: 'Voltura dopo la successione, se non è automatica',
+                    lastCheckedAt: '2026-10-16',
+                },
             ],
         }),
         published({
@@ -132,7 +159,7 @@ export const modulo_30_catasto_imu_successioni: Module = {
             dontDo: ['Non attendere anni: Ade indica, per le volture da successione non automatiche, di provvedere dopo la registrazione secondo i termini della scheda successione'],
             checklist: ['Visura attuale', 'Voltura Web usata, non 2.0', 'Ricevuta di registrazione'],
             faqs: [
-                { q: 'Chi deve presentare la voltura in successione?', a: 'Ade: chi ha presentato la dichiarazione (eredi, tutori, curatori, amministratori dell’eredità, esecutori testamentari).' },
+                { q: 'Chi deve presentare la voltura in successione?', a: 'Ade: chi ha presentato la dichiarazione (eredi, tutori, curatori, amministratori dell’eredità, esecutori testamentari). Se in dichiarazione non hai chiesto la voltura automatica, hai 30 giorni dalla registrazione della successione: usa Voltura catastale Web oppure il modello cartaceo agli Uffici Provinciali – Territorio.' },
                 { q: 'Dopo un rogito chi fa la voltura?', a: 'Di regola il notaio con il Modello Unico Informatico. Il privato interviene soprattutto in successione o in casi di usufrutto descritti da Ade.' },
             ],
             officialLinksV2: [

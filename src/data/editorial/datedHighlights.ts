@@ -84,7 +84,7 @@ export const DECEMBER_HIGHLIGHT_BOX = {
         },
     ] satisfies readonly DatedHighlightBullet[],
     calendarLink: {
-        href: '/novita/calendario-civico-dicembre-2026-pensioni-adi-imu-rottamazioni',
+        href: '/scadenze',
         label: {
             it: 'Leggi il calendario completo',
             en: 'Read the full calendar',
@@ -129,7 +129,7 @@ export const SECURITY_ALERTS_BOX = {
     },
     alerts: [
         {
-            itPath: '/novita/falsa-convocazione-polizia-postale-europol-72-ore-email-dicembre-2026',
+            itPath: '/moduli/categoria/truffe',
             isoDateRange: '2026-12-16',
             tag: {
                 it: 'Falsa convocazione via email · 16 dic',
@@ -149,7 +149,7 @@ export const SECURITY_ALERTS_BOX = {
             },
         },
         {
-            itPath: '/novita/mintsloader-pec-falsi-solleciti-2026',
+            itPath: '/moduli/modulo-03-truffe-phishing/difendersi-da-file-apk-falsa-app-io-e-false-pec-fiscali',
             isoDateRange: '2026-12-14/15',
             tag: {
                 it: 'Malware via PEC · 14 dic',
@@ -169,7 +169,7 @@ export const SECURITY_ALERTS_BOX = {
             },
         },
         {
-            itPath: '/novita/falsa-pec-bancoposta-bonifico-in-attesa-di-conferma-phishing-dicembre-2026',
+            itPath: '/moduli/modulo-03-truffe-phishing/difendersi-da-file-apk-falsa-app-io-e-false-pec-fiscali',
             isoDateRange: '2026-11-30/2026-12-09',
             tag: {
                 it: 'Phishing via PEC · BancoPosta',

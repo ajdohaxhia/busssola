@@ -39,7 +39,8 @@ export const modulo_11_documenti_identita_avanzata: Module = {
             dontDo: [
                 'Non presentarti senza prenotazione',
                 'Non usare foto non conformi agli standard ICAO',
-                'Non dimenticare il vecchio passaporto se si tratta di rinnovo'
+                'Non dimenticare il vecchio passaporto se si tratta di rinnovo',
+                'Non presentarti all\'appuntamento per il passaporto di un figlio minorenne senza il minore e senza gli assensi dei genitori previsti dalla legge'
             ],
             whatToPrepare: [
                 'Modulo stampato della richiesta',
@@ -50,7 +51,7 @@ export const modulo_11_documenti_identita_avanzata: Module = {
                 'Ricevuta di prenotazione'
             ],
             commonErrors: [
-                'Sottovalutare i tempi di attesa for l\'appuntamento',
+                'Sottovalutare i tempi di attesa per l\'appuntamento',
                 'Portare una sola foto tessera',
                 'Pagare con il vecchio bollettino da 42,50€ invece che con pagoPA'
             ],
@@ -76,79 +77,14 @@ export const modulo_11_documenti_identita_avanzata: Module = {
                     type: 'official',
                     usedFor: 'Procedura ufficiale, documenti necessari e prenotazione appuntamenti',
                     lastCheckedAt: '2026-05-14'
-                }
-            ]
-        },
-        {
-            id: 'cambio-residenza-online',
-            slug: 'cambio-residenza-online-avanzata',
-            title: 'Cambio residenza online (ANPR)',
-            category: 'documenti',
-            audience: ['cittadini'],
-            level: 'base',
-            estimatedMinutes: 15,
-            summary: 'Procedura per cambiare residenza da un comune all\'altro o cambiare abitazione nello stesso comune via web.',
-            status: 'published',
-            qualityGatePassed: true,
-            lastReviewedAt: '2026-05-14',
-            mainEntity: 'Ministero dell\'Interno',
-            synthesis: 'Dichiarazione telematica tramite il portale ANPR senza recarsi allo sportello comunale.',
-            whenToDo: 'Quando ti trasferisci stabilmente in una nuova abitazione.',
-            scenario: 'Hai cambiato casa e devi aggiornare la tua residenza ufficiale per i servizi pubblici e sanitari.',
-            steps: [
-                'Accedi al portale ANPR con SPID, CIE o CNS',
-                'Seleziona "Cambio di Residenza"',
-                'Compila i dati della nuova abitazione e dei componenti della famiglia',
-                'Invia la dichiarazione'
-            ],
-            doNow: [
-                'Accedi al portale ANPR con SPID, CIE o CNS',
-                'Inizia la pratica di cambio residenza'
-            ],
-            dontDo: [
-                'Non dichiarare il falso (conseguenze penali)',
-                'Non dimenticare di allegare il contratto di affitto o atto di proprietà se richiesto',
-                'Non aspettare più di 20 giorni dal trasferimento'
-            ],
-            whatToPrepare: [
-                'Credenziali SPID/CIE/CNS',
-                'Dati catastali dell\'immobile o estremi registrazione contratto affitto',
-                'Documenti di identità di tutti i componenti che si trasferiscono'
-            ],
-            commonErrors: [
-                'Sbagliare l\'indicazione del titolo di occupazione dell\'immobile',
-                'Non inserire tutti i familiari che convivono nella nuova casa',
-                'Mancata risposta alla visita del messo comunale per l\'accertamento'
-            ],
-            askHelpWhen: [
-                'Se il sistema restituisce errori sui dati anagrafici esistenti',
-                'Se non ricevi conferma dell\'avvio del procedimento entro pochi giorni'
-            ],
-            whoCanHelp: ['Ufficio Anagrafe del Comune', 'Supporto tecnico ANPR'],
-            officialLinks: ['https://www.anagrafenazionale.interno.gov.it/'],
-            checklist: [
-                'Accesso effettuato al portale ANPR',
-                'Dati dei familiari inseriti correttamente',
-                'Titolo di possesso immobile specificato',
-                'Dichiarazione inviata con successo',
-                'Ricevuta di invio scaricata'
-            ],
-            sources: [
-                {
-                    title: 'Anagrafe Nazionale Popolazione Residente',
-                    organization: 'Ministero dell\'Interno',
-                    url: 'https://www.anagrafenazionale.interno.gov.it/servizi-al-cittadino/',
-                    type: 'official',
-                    usedFor: 'Procedura cambio residenza online',
-                    lastCheckedAt: '2026-05-14'
                 },
                 {
-                    title: 'Linee guida cambio residenza',
-                    organization: 'PagoPA / ANPR',
-                    url: 'https://www.anagrafenazionale.interno.it/area-cittadino/cambio-di-residenza/',
+                    title: 'Passaporto',
+                    organization: 'Polizia di Stato',
+                    url: 'https://www.poliziadistato.it/articolo/passaporto',
                     type: 'official',
-                    usedFor: 'Istruzioni operative',
-                    lastCheckedAt: '2026-05-14'
+                    usedFor: 'Procedura e requisiti',
+                    lastCheckedAt: '2026-10-16'
                 }
             ]
         },
@@ -169,8 +105,8 @@ export const modulo_11_documenti_identita_avanzata: Module = {
             whenToDo: 'Quando una banca, un datore di lavoro o un ufficio pubblico ti chiede un certificato ufficiale.',
             scenario: 'Ti serve urgentemente uno stato di famiglia o un certificato di residenza e non vuoi andare in Comune.',
             steps: [
-                'Accedi ad ANPR con SPID/CIE',
-                'Scegli "Richiedi un certificato"',
+                'Accedi ad ANPR con SPID, CIE o CNS',
+                'Scegli "Richiedi un certificato" e indica se è per te o per un componente della tua famiglia',
                 'Seleziona il tipo di certificato e l\'uso (motivo della richiesta)',
                 'Scarica il PDF con il QR code di verifica'
             ],
@@ -192,7 +128,7 @@ export const modulo_11_documenti_identita_avanzata: Module = {
             ],
             askHelpWhen: [
                 'Se i dati nel certificato risultano errati',
-                'Se il certificato richiesto non è tra quelli disponibili online'
+                'Se il certificato richiesto non è tra quelli disponibili online (alcuni certificati storici si chiedono ancora allo sportello)'
             ],
             whoCanHelp: ['Ufficio Anagrafe', 'Assistenza portale ANPR'],
             officialLinks: ['https://www.anagrafenazionale.interno.gov.it/'],
@@ -360,76 +296,6 @@ export const modulo_11_documenti_identita_avanzata: Module = {
             ]
         },
         {
-            id: 'cie-pin-puk-smarriti',
-            slug: 'recupero-pin-puk-cie-smarriti',
-            title: 'CIE: PIN/PUK smarriti',
-            category: 'documenti',
-            audience: ['cittadini'],
-            level: 'intermedia',
-            estimatedMinutes: 10,
-            summary: 'Come recuperare o rigenerare i codici PIN e PUK necessari per usare la Carta di Identità Elettronica online.',
-            status: 'published',
-            qualityGatePassed: true,
-            lastReviewedAt: '2026-05-14',
-            mainEntity: 'Ministero dell\'Interno',
-            synthesis: 'Recupero della seconda metà dei codici tramite l\'app CieID o presso il Comune.',
-            whenToDo: 'Quando hai perso i fogli ricevuti durante la richiesta o la consegna della CIE.',
-            scenario: 'Vuoi accedere a un sito pubblico con la CIE ma non trovi più i codici di 8 cifre.',
-            steps: [
-                'Controlla la ricevuta cartacea rilasciata dal Comune (contiene la prima metà)',
-                'Controlla la lettera di accompagnamento ricevuta per posta (contiene la seconda metà)',
-                'Se non hai nulla, recupera il PUK dall\'app CieID con un telefono NFC: servono i contatti dati al Comune e 48 ore di attesa. Con il PUK puoi creare un nuovo PIN'
-            ],
-            doNow: [
-                'Controlla la ricevuta cartacea rilasciata dal Comune',
-                'Controlla la lettera di accompagnamento postale'
-            ],
-            dontDo: [
-                'Non provare codici a caso (dopo 3 tentativi il PIN si blocca)',
-                'Non buttare la ricevuta del Comune'
-            ],
-            whatToPrepare: [
-                'La Carta di Identità Elettronica fisica',
-                'Smartphone con NFC',
-                'Email o numero di cellulare forniti al momento della richiesta'
-            ],
-            commonErrors: [
-                'Confondere PIN (per accesso) e PUK (per sbloccare il PIN)',
-                'Non sapere che i codici sono divisi in due parti consegnate in tempi diversi'
-            ],
-            askHelpWhen: [
-                'Se non riesci a recuperare i codici tramite app',
-                'Se la carta risulta bloccata permanentemente'
-            ],
-            whoCanHelp: ['Ufficio Anagrafe del Comune', 'Supporto portale CIE'],
-            officialLinks: ['https://www.cartaidentita.interno.gov.it/'],
-            checklist: [
-                'Ricevuta del Comune verificata',
-                'Lettera postale verificata',
-                'App CieID installata',
-                'Funzione recupero tentata',
-                'Appuntamento in Comune preso (se nulla funziona)'
-            ],
-            sources: [
-                {
-                    title: 'PIN e PUK Carta Identità Elettronica',
-                    organization: 'Ministero dell\'Interno',
-                    url: 'https://www.cartaidentita.interno.gov.it/info-utili/recupero-puk/',
-                    type: 'official',
-                    usedFor: 'Informazioni sui codici',
-                    lastCheckedAt: '2026-05-14'
-                },
-                {
-                    title: 'Manuale App CieID',
-                    organization: 'Istituto Poligrafico e Zecca dello Stato',
-                    url: 'https://www.cartaidentita.interno.gov.it/identificazione-digitale/cie-id/',
-                    type: 'official',
-                    usedFor: 'Istruzioni recupero via app',
-                    lastCheckedAt: '2026-05-14'
-                }
-            ]
-        },
-        {
             id: 'spid-recupero-credenziali',
             slug: 'recupero-credenziali-spid',
             title: 'SPID: recupero credenziali',
@@ -467,7 +333,8 @@ export const modulo_11_documenti_identita_avanzata: Module = {
             ],
             commonErrors: [
                 'Non avere più accesso alla vecchia email usata per lo SPID',
-                'Aver cambiato numero di telefono senza aggiornarlo nel profilo SPID'
+                'Aver cambiato numero di telefono senza aggiornarlo nel profilo SPID',
+                'Provare a recuperare la password sul sito di un provider diverso da quello con cui hai attivato lo SPID'
             ],
             askHelpWhen: [
                 'Se non hai più accesso né a email né a cellulare (serve contattare l\'assistenza clienti del provider)',
@@ -480,6 +347,13 @@ export const modulo_11_documenti_identita_avanzata: Module = {
                 'Email di recupero ricevuta',
                 'Nuova password impostata (robusta)',
                 'Accesso di prova effettuato'
+            ],
+            faqs: [
+                { q: '«SPID: recupero credenziali»: in quali casi serve?', a: 'Quando non ricordi più i dati di accesso o l\'app del provider non ti riconosce.' },
+                { q: '«SPID: recupero credenziali»: qual è l’errore più comune da evitare?', a: 'Non avere più accesso alla vecchia email usata per lo SPID.' },
+                { q: '«SPID: recupero credenziali»: a chi posso chiedere aiuto?', a: 'Puoi rivolgerti a: assistenza clienti del Provider SPID (es. Poste, Aruba, Lepida). Chiedilo soprattutto se non hai più accesso né a email né a cellulare (serve contattare l\'assistenza clienti del provider).' },
+                { q: '«SPID: recupero credenziali»: cosa devo avere a portata di mano?', a: 'Codice Fiscale; accesso all\'email usata per la registrazione; cellulare associato allo SPID per ricevere SMS/OTP.' },
+                { q: 'Non ricordo lo username o quale provider ho scelto: cosa faccio?', a: 'Lo username è nella mail di benvenuto ricevuta quando hai attivato lo SPID: cercala nella tua casella. Se non ricordi nemmeno quale provider hai scelto, parti dalla pagina di assistenza di AgID con i contatti di tutti i provider.' }
             ],
             sources: [
                 {
@@ -496,6 +370,14 @@ export const modulo_11_documenti_identita_avanzata: Module = {
                     url: 'https://www.spid.gov.it/',
                     type: 'official',
                     usedFor: 'Contatti provider',
+                    lastCheckedAt: '2026-05-14'
+                },
+                {
+                    title: 'Recupero credenziali SPID',
+                    organization: 'AgID',
+                    url: 'https://www.spid.gov.it/ottieni-assistenza-dagli-identity-provider/',
+                    type: 'official',
+                    usedFor: 'Procedure di assistenza',
                     lastCheckedAt: '2026-05-14'
                 }
             ]
@@ -520,7 +402,8 @@ export const modulo_11_documenti_identita_avanzata: Module = {
                 'Valuta se ti serve una PEC (costo circa 5-10€/anno)',
                 'Scegli un gestore autorizzato',
                 'Attiva il tuo indirizzo (es. nome.cognome@pec.it)',
-                'Registra l\'indirizzo sull\'Indice Nazionale dei Domicili Digitali (INAD)'
+                'Registra l\'indirizzo sull\'Indice Nazionale dei Domicili Digitali (INAD)',
+                'Quando invii, cerca la PEC del destinatario su INI-PEC o sul suo sito ufficiale e conserva le ricevute di accettazione e di consegna'
             ],
             doNow: [
                 'Scegli un gestore PEC autorizzato',
@@ -539,7 +422,8 @@ export const modulo_11_documenti_identita_avanzata: Module = {
             commonErrors: [
                 'Lasciare che la PEC si riempia (se è piena, i messaggi non vengono consegnati)',
                 'Pensare che sia gratuita per sempre (quasi tutti i servizi sono a canone)',
-                'Non sapere che una mail normale inviata a una PEC non ha valore di raccomandata'
+                'Non sapere che una mail normale inviata a una PEC non ha valore di raccomandata',
+                'Pensare di poter scrivere a chiunque: molti privati non hanno la PEC, che serve soprattutto verso PA e aziende'
             ],
             askHelpWhen: [
                 'Se non ricevi la ricevuta di consegna',
@@ -569,6 +453,14 @@ export const modulo_11_documenti_identita_avanzata: Module = {
                     type: 'official',
                     usedFor: 'Registrazione domicilio digitale',
                     lastCheckedAt: '2026-05-14'
+                },
+                {
+                    title: 'Indice Nazionale Indirizzi PEC',
+                    organization: 'Ministero delle Imprese e del Made in Italy',
+                    url: 'https://www.inipec.gov.it/',
+                    type: 'official',
+                    usedFor: 'Ricerca indirizzi',
+                    lastCheckedAt: '2026-05-15'
                 }
             ]
         },
@@ -738,16 +630,35 @@ export const modulo_11_documenti_identita_avanzata: Module = {
             qualityGatePassed: true,
             lastReviewedAt: '2026-05-16',
             mainEntity: 'Agenzia delle Entrate',
+            whenToDo: 'Subito dopo l\'arrivo in Italia: serve per lavorare, affittare casa, aprire un conto corrente e per qualsiasi contratto.',
             steps: [
                 'Se hai un visto per motivi di lavoro o famiglia, il codice fiscale viene spesso attribuito dallo Sportello Unico per l’Immigrazione',
-                'Se sei già in Italia regolarmente, vai in un ufficio dell\'Agenzia delle Entrate con il passaporto o permesso di soggiorno',
-                'Compila il modello AA4/8',
+                'Se sei già in Italia regolarmente, vai in un qualsiasi ufficio dell\'Agenzia delle Entrate con il passaporto o permesso di soggiorno',
+                'Compila il modello AA4/8: allo sportello ricevi subito il certificato con il codice; il tesserino plastificato arriva poi a casa, se hai una residenza stabile',
                 'Se sei all\'estero, richiedilo al Consolato italiano competente per il tuo territorio'
             ],
             whatToPrepare: [
                 'Passaporto valido con eventuale visto',
                 'Permesso di soggiorno o ricevuta della richiesta',
                 'Modello AA4/8 compilato'
+            ],
+            dontDo: [
+                'Non pagare nessuno per ottenere il codice fiscale: il rilascio è gratuito'
+            ],
+            commonErrors: [
+                'Usare un codice fiscale calcolato da siti online: vale solo quello attribuito dall\'Agenzia delle Entrate.',
+                'Avere due codici fiscali diversi per errori di trascrizione del nome: va chiesta subito l\'unificazione.',
+                'Non aggiornare i dati anagrafici o la residenza, con problemi per tessera sanitaria, contratti e rimborsi.',
+                'Confondere il codice fiscale provvisorio (solo numerico) con quello definitivo.'
+            ],
+            ifYouHaveProblems: [
+                'Se il codice risulta errato o duplicato (omocodia), o se hai perso il tesserino, rivolgiti a un ufficio dell\'Agenzia delle Entrate; un patronato può aiutarti.'
+            ],
+            faqs: [
+                { q: '«Codice fiscale per stranieri»: qual è l’errore più comune da evitare?', a: 'Usare un codice fiscale calcolato da siti online: vale solo quello attribuito dall\'Agenzia delle Entrate.' },
+                { q: '«Codice fiscale per stranieri»: cosa devo avere a portata di mano?', a: 'Passaporto valido con eventuale visto; permesso di soggiorno o ricevuta della richiesta; modello AA4/8 compilato.' },
+                { q: '«Codice fiscale per stranieri»: qual è il primo passo?', a: 'Se hai un visto per motivi di lavoro o famiglia, il codice fiscale viene spesso attribuito dallo Sportello Unico per l’Immigrazione.' },
+                { q: 'Il codice fiscale scade?', a: 'No, non scade mai, a differenza del permesso di soggiorno.' }
             ],
             sources: [
                 {
@@ -814,9 +725,9 @@ export const modulo_11_documenti_identita_avanzata: Module = {
             steps: [
                 'Aggiorna l\'applicazione App IO dallo store ufficiale del tuo smartphone (iOS o Android)',
                 'Accedi all\'App IO utilizzando le tue credenziali SPID (livello 2) o CIE e imposta lo sblocco biometrico',
-                'Accedi alla sezione «Portafoglio» dell\'app e seleziona «Documenti su IT-Wallet»',
+                'Accedi alla sezione «Portafoglio» dell\'app e seleziona «Documenti su IT-Wallet»: la prima volta attivi IT-Wallet avvicinando la CIE al telefono',
                 'Seleziona il documento da aggiungere: Patente di guida, Tessera Sanitaria / TEAM o Disability Card',
-                'Conferma la richiesta: il sistema verifica i dati con il Ministero delle Infrastrutture e dei Trasporti o Sogei',
+                'Conferma la richiesta: il sistema verifica i dati con il Ministero delle Infrastrutture e dei Trasporti o Sogei, poi controlla che dati e data di scadenza siano corretti',
                 'Al controllo di polizia, apri il documento su App IO e mostra il QR code crittografico dinamico per la scansione'
             ],
             doNow: [
@@ -825,16 +736,17 @@ export const modulo_11_documenti_identita_avanzata: Module = {
             ],
             dontDo: [
                 'Non mostrare catture di schermata (screenshot): non hanno valore legale e vengono rifiutate dalle pattuglie',
-                'Non condividere mai le credenziali SPID o il codice sblocco con sconosciuti'
+                'Non condividere mai le credenziali SPID o il codice sblocco con sconosciuti e non installare App IO da link ricevuti via SMS'
             ],
             whatToPrepare: [
-                'Identità digitale SPID o carta d\'identità elettronica CIE con PIN/PUK',
-                'Smartphone con sistema operativo aggiornato e fotocamera/biometria attiva',
+                'Identità digitale SPID o carta d\'identità elettronica CIE con PIN/PUK: la CIE con il PIN serve comunque per attivare IT-Wallet, anche se accedi con SPID',
+                'Smartphone con NFC, sistema operativo aggiornato e fotocamera/biometria attiva',
                 'Numero della patente o codice fiscale'
             ],
             commonErrors: [
                 'Credere che basti salvare una foto della patente nella galleria del telefono',
-                'Dimenticare di abilitare la biometria (necessaria per conservare le chiavi nell\'enclave di sicurezza hardware)'
+                'Dimenticare di abilitare la biometria (necessaria per conservare le chiavi nell\'enclave di sicurezza hardware)',
+                'Usare la patente su IT-Wallet all\'estero: oggi ha valore legale solo in Italia, quindi per viaggi e noleggi auto fuori dall\'Italia porta la patente fisica'
             ],
             askHelpWhen: [
                 'Se i dati del documento risultano disallineati rispetto alla patente fisica',

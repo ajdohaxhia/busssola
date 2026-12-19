@@ -66,14 +66,14 @@ export const EN_MODULO_33: EnglishModuleTranslation = {
                 'Choose the call, fill in the format, pay the fee if the call requires it, then press “Confirm and send”. Without the final send the application is not submitted. The data stays in “my applications”.',
             steps: [
                 'Open the call on inPA and on the body’s website (for example giustizia.it for Ministry of Justice competitions).',
-                'Sign in, choose the competition code, fill in every section. Anything you do not declare in the format does not exist for the call.',
+                'Sign in with SPID, CIE, CNS or eIDAS, choose the competition code, fill in every section. Anything you do not declare in the format does not exist for the call, and an attached PDF does not replace it.',
                 'If an entry fee is required, pay it on the portal for each code; the calls warn that it is not refundable.',
                 'Send with “Confirm and send” by 23:59 on the deadline (often the thirtieth day from publication, but only the call counts).',
                 'Download the receipt and a copy of the application. Rankings are published on inPA.',
             ],
             commonErrors: ['Saving the draft and not sending it', 'One payment for several competition codes'],
             dontDo: ['Do not send the application from an internet café leaving SPID open'],
-            checklist: ['Call read in full', 'Fee paid if due', 'Sending receipt'],
+            checklist: ['Call read in full', 'PEC address in your name, if the call requires it', 'Fee paid if due', 'Sending receipt'],
             faqs: [
                 {
                     q: 'Can I change the application after sending?',

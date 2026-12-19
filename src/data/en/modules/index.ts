@@ -32,7 +32,6 @@ import { EN_TELEFONO_RUBATO } from './telefono-rubato'
 import { EN_MODULO_99 } from './modulo-99-kit-checklist'
 import { EN_MODULO_09 } from './modulo-09-documenti-identita'
 import { EN_CIE_RICHIESTA } from './cie-richiesta'
-import { EN_CAMBIO_RESIDENZA } from './cambio-residenza'
 import { EN_MODULO_11 } from './modulo-11-documenti-identita-avanzata'
 import { EN_MODULO_17 } from './modulo-17-immigrazione'
 import { EN_MODULO_13 } from './modulo-13-casa-residenza'
@@ -43,7 +42,6 @@ import { EN_MODULO_03B } from './modulo-03b-truffe-phishing'
 import { EN_PHISHING_BANCARIO } from './phishing-bancario'
 import { EN_MODULO_14 } from './modulo-14-soldi-banche-truffe'
 import { EN_MODULO_12 } from './modulo-12-lavoro-diritti'
-import { EN_BUSTA_PAGA } from './busta-paga'
 import { EN_MODULO_23 } from './modulo-23-bonus-isee'
 import { EN_MODULO_25 } from './modulo-25-fisco-cittadini'
 import { EN_MODULO_27 } from './modulo-27-pensioni-previdenza'
@@ -84,14 +82,12 @@ export const EN_MODULES_MAP: Record<string, EnglishModuleTranslation> = {
     'modulo-99-kit-checklist': EN_MODULO_99,
     'modulo-09-documenti-identita': EN_MODULO_09,
     'cie-richiesta': EN_CIE_RICHIESTA,
-    'cambio-residenza': EN_CAMBIO_RESIDENZA,
     'modulo-11-documenti-identita-avanzata': EN_MODULO_11,
     'modulo-17-immigrazione': EN_MODULO_17,
     'modulo-13-casa-residenza': EN_MODULO_13,
     'modulo-20-sanita-territoriale': EN_MODULO_20,
     'modulo-10-lavoro-disoccupazione': EN_MODULO_10,
     'modulo-12-lavoro-diritti': EN_MODULO_12,
-    'busta-paga': EN_BUSTA_PAGA,
     'modulo-03-truffe-phishing': EN_MODULO_03,
     'modulo-03b-truffe-phishing': EN_MODULO_03B,
     'phishing-bancario': EN_PHISHING_BANCARIO,

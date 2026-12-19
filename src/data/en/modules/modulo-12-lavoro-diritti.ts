@@ -59,86 +59,6 @@ export const EN_MODULO_12: EnglishModuleTranslation = {
             ],
             sources: [{ title: 'State-Regions agreement on internships (in Italian)', organization: 'Conferenza Stato-Regioni', usedFor: 'Minimum requirements' }],
         },
-        'busta-paga-lettura-guida': {
-            id: 'busta-paga-lettura-guida',
-            title: 'How to read a basic payslip',
-            seoTitle: 'Reading your Italian payslip (busta paga / cedolino) step by step',
-            seoDescription:
-                'How to read an Italian cedolino: top header (level & CCNL), main pay body, INPS & IRPEF deductions, accrued leave footer and verifying bank payment.',
-            audience: ['workers'],
-            mainEntity: 'CNEL',
-            summary:
-                'Learn how to decode the key lines on your Italian pay statement (cedolino): gross salary, take-home pay, deductions and annual leave.',
-            prerequisites: [
-                'Hold an employment contract (contratto di lavoro subordinato)',
-                'Receive regular monthly payslips (paper or PDF)',
-            ],
-            whatToPrepare: [
-                'Your most recent payslip',
-                'Your employment contract to verify your classification grade',
-            ],
-            estimatedCosts: 'Free',
-            timeToComplete: '15 minutes',
-            steps: [
-                'Check the header (“Testata”): verify personal details, grading level, job title and base pay',
-                'Check the main body (“Corpo”): review hours worked, overtime, family allowances and bonuses',
-                'Check deductions (“Trattenute”): INPS social security contributions and IRPEF income tax withholdings',
-                'Check the footer (“Piede”): verify net pay due and accrued/remaining holiday and ROL leave balances',
-                'Match “Netto a pagare” (net pay due) against the bank transfer received in your account',
-            ],
-            officialLinksV2: [
-                {
-                    label: 'Tax deductions guide',
-                    useWhen: 'To understand how family tax allowances and personal tax details work.',
-                    beforeOpening: ['Have your Codice Fiscale ready'],
-                },
-            ],
-            commonErrors: [
-                'Confusing “Lordo” (gross pay) with “Netto” (take-home pay)',
-                'Failing to verify whether leave days deducted match days actually taken',
-                'Ignoring unexplained drops or swings in monthly take-home pay',
-            ],
-            dontDo: [
-                'Do not discard old payslips: you need them for pensions, mortgages and loans',
-                'Do not sign a payslip as “payment received” before the bank transfer has actually cleared',
-            ],
-            ifYouHaveProblems: [
-                'Ask HR or the company’s payroll consultant (Consulente del Lavoro) for a breakdown',
-                'Visit a trade union (Sindacato) for an official calculation check',
-            ],
-            checklist: [
-                'Personal details are accurate',
-                'Classification grade matches my contract',
-                'Hours worked match my shifts',
-                'Net amount matches bank transfer',
-                'Remaining annual leave balance is up to date',
-            ],
-            faqs: [
-                {
-                    q: '“How to read a basic payslip”: how long does it take?',
-                    a: 'Indicative time: 15 minutes.',
-                },
-                {
-                    q: '“How to read a basic payslip”: how much does it cost?',
-                    a: 'Free.',
-                },
-                {
-                    q: '“How to read a basic payslip”: what is the most common mistake to avoid?',
-                    a: 'Confusing “Lordo” (gross salary) with “Netto” (net take-home pay).',
-                },
-                {
-                    q: '“How to read a basic payslip”: what should I have ready?',
-                    a: 'Latest payslip received; employment contract to check your grade; active employment contract; regular paper or digital cedolino.',
-                },
-            ],
-            sources: [
-                {
-                    title: 'Guide to reading your payslip (in Italian)',
-                    organization: 'CNEL',
-                    usedFor: 'Standard pay-statement terminology',
-                },
-            ],
-        },
         'documenti-colloquio-preparazione': {
             id: 'documenti-colloquio-preparazione',
             title: 'Preparing documents for a job interview',
@@ -324,7 +244,7 @@ export const EN_MODULO_12: EnglishModuleTranslation = {
             steps: [
                 'Discreetly save every piece of evidence proving your presence and work at the workplace',
                 'Never sign documents you do not understand or blank sheets of paper',
-                'Consult a trade-union desk to calculate unpaid wages and social security differences',
+                'Consult a trade-union desk to calculate unpaid wages and social security differences, and to ask for your employment to be regularised',
                 'Consider filing a formal inspection request with the National Labour Inspectorate (INL)',
                 'If you suffer a workplace injury, always tell A&E staff the full truth about how and where it happened',
             ],
@@ -536,7 +456,7 @@ export const EN_MODULO_12: EnglishModuleTranslation = {
                 'Notify your employer of the absence promptly',
                 'Go to your GP on the first day of sickness',
                 'Make sure the doctor sends the electronic certificate to INPS',
-                'Ask for the certificate’s protocol number',
+                'Ask for the certificate’s protocol number (PUC) and give it to your employer if your company or your CCNL requires it',
                 'Stay available at home during the time windows for the medical inspection',
             ],
             officialLinksV2: [
@@ -548,7 +468,7 @@ export const EN_MODULO_12: EnglishModuleTranslation = {
             commonErrors: [
                 'Forgetting to notify your employer by email or phone',
                 'Leaving home during the availability time windows (10-12 and 17-19 for private-sector employees)',
-                'Waiting until the second day to call the doctor',
+                'Waiting until the second day to call the doctor (the certificate does not cover the days before the visit: only with a home visit can it start from the previous day)',
             ],
             dontDo: [
                 'Do not take it for granted that the doctor will send the certificate without examining you',
@@ -587,6 +507,14 @@ export const EN_MODULO_12: EnglishModuleTranslation = {
                 {
                     q: '“Sick leave and medical certificate”: what should I have ready?',
                     a: 'Tessera Sanitaria; full availability address; being on sick leave.',
+                },
+                {
+                    q: 'Do I have to send a paper certificate to my employer?',
+                    a: 'As a rule, no: the certificate is electronic and your employer sees the attestation, without the diagnosis, through the protocol number (PUC) on the INPS portal.',
+                },
+                {
+                    q: 'Can I leave home while on sick leave?',
+                    a: 'Only outside the availability time windows. During the windows you can go out only for documented medical visits or treatments, or for justified urgent reasons.',
                 },
             ],
         },

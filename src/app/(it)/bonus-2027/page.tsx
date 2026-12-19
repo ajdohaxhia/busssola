@@ -45,7 +45,7 @@ const BONUS_CATALOG = [
         amount: '500€ nel 2027, dopo i 500€ del 2026: 1.000€ totali sul biennio',
         channel: 'Assegnazione automatica da INPS e Comuni (nessuna domanda da compilare)',
         summary: 'Carta prepagata per l’acquisto di beni alimentari di prima necessità, esclusi gli alcolici. Nel 2026 e nel 2027 non copre carburanti e trasporti.',
-        detailsLink: '/novita/carta-dedicata-a-te-scadenza-primo-acquisto-dicembre-2026',
+        detailsLink: '/modelli/carta-dedicata-a-te',
     },
     {
         name: 'Bonus Asilo Nido e Supporto Domiciliare',
@@ -101,6 +101,10 @@ const FAQS = [
     {
         question: 'I titoli di Stato (BTP, Buoni Fruttiferi) vengono conteggiati nell’ISEE 2027?',
         answer: 'La legge di bilancio ha stabilito l’esclusione dei titoli di Stato italiani (BTP, BOT, CCT) e dei prodotti finanziari di raccolta del risparmio con obbligo di rimborso assistito dalla garanzia dello Stato (come i Buoni Postali Fruttiferi) dal calcolo dell’ISEE fino a un valore complessivo di 50.000 euro.',
+    },
+    {
+        question: 'Cosa prevede la manovra 2027 per famiglie e lavoratori?',
+        answer: 'Al 17 dicembre 2026 il disegno di legge di bilancio (A.C. 3174-bis) è ancora alla Camera e va approvato entro il 31 dicembre. Propone il Bonus mamme da 60 a 100 euro al mese dal 2027, per madri lavoratrici con almeno due figli e reddito da lavoro fino a 40.000 euro, e un fondo «Valore nuovi nati» da 100 euro l’anno fino ai 18 anni per chi nasce dal 1° gennaio 2027. Per il solo 2027 lo scaglione IRPEF al 33% arriverebbe a 55.000 euro. Sono proposte: valgono solo dopo la pubblicazione in Gazzetta Ufficiale.',
     },
 ]
 
@@ -292,7 +296,7 @@ export default function Bonus2027Page() {
                     <ShieldCheck className="w-4 h-4 text-emerald-500" />
                     <span>Riferimenti normativi: Legge di Bilancio, Circolari INPS e decreti attuativi ministeriali. Nessun contenuto sponsorizzato.</span>
                 </div>
-                <Link href="/modelli/isee-dsu-mini" className="font-semibold text-primary hover:underline">
+                <Link href="/moduli/modulo-23-bonus-isee/isee-cose-e-quando-serve" className="font-semibold text-primary hover:underline">
                     Scarica il kit documentale ISEE ↗
                 </Link>
             </div>

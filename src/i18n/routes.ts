@@ -33,13 +33,11 @@ export type StaticRouteKey =
     | 'toolThirteenthMonth'
     | 'toolElectricity'
     | 'deadlines'
-    | 'deadlinesAnnual'
     | 'benefitsGuide'
     | 'iseeGuide'
     | 'pensionsGuide'
     | 'taxGuides'
     | 'taxGuideF24'
-    | 'taxGuideInstalments'
     | 'schools'
     | 'schoolsParents'
     | 'paths'
@@ -110,13 +108,11 @@ export const STATIC_ROUTES: Record<StaticRouteKey, StaticRouteEntry> = {
     toolElectricity: { key: 'toolElectricity', it: '/tool/calcolo-consumo-elettrico/', en: '/en/tools/electricity-cost-calculator/', publishedEn: true, phase: 3 },
 
     deadlines: { key: 'deadlines', it: '/scadenze/', en: '/en/deadlines/', publishedEn: true, phase: 3 },
-    deadlinesAnnual: { key: 'deadlinesAnnual', it: '/scadenze/2027/', en: '/en/deadlines/annual-calendar/', publishedEn: true, phase: 3 },
     benefitsGuide: { key: 'benefitsGuide', it: '/bonus-2027/', en: '/en/benefits-guide/', publishedEn: true, phase: 3 },
     iseeGuide: { key: 'iseeGuide', it: '/isee-2027/', en: '/en/isee-guide/', publishedEn: true, phase: 3 },
     pensionsGuide: { key: 'pensionsGuide', it: '/pensioni-2027/', en: '/en/pensions-guide/', publishedEn: true, phase: 3 },
     taxGuides: { key: 'taxGuides', it: '/guide/', en: '/en/tax-guides/', publishedEn: true, phase: 3 },
     taxGuideF24: { key: 'taxGuideF24', it: '/guide/f24-acconti/', en: '/en/tax-guides/f24-tax-payments/', publishedEn: true, phase: 3 },
-    taxGuideInstalments: { key: 'taxGuideInstalments', it: '/guide/rateizzazione-cartelle/', en: '/en/tax-guides/tax-bill-instalments/', publishedEn: true, phase: 3 },
 
     schools: { key: 'schools', it: '/scuole/', en: '/en/schools/', publishedEn: true, phase: 3 },
     schoolsParents: { key: 'schoolsParents', it: '/scuole/genitori/', en: '/en/schools/parents/', publishedEn: true, phase: 3 },
@@ -200,10 +196,8 @@ export const MODULE_EN_SLUGS: Record<string, { slug: string; publishedEn: boolea
     'modulo-36-animali-affezione': { slug: 'pets-and-registration', publishedEn: true },
     'modulo-37-impresa-camerale': { slug: 'sole-traders-and-chamber-of-commerce', publishedEn: true },
     'modulo-99-kit-checklist': { slug: 'document-kits-and-checklists', publishedEn: true },
-    'cambio-residenza': { slug: 'change-of-residence', publishedEn: true },
     'cie-richiesta': { slug: 'electronic-id-card-cie', publishedEn: true },
     'telefono-rubato': { slug: 'stolen-or-lost-phone', publishedEn: true },
-    'busta-paga': { slug: 'understanding-your-payslip', publishedEn: true },
     'phishing-bancario': { slug: 'bank-phishing-defence', publishedEn: true },
 }
 
@@ -248,11 +242,6 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
         enPath: '/en/guides/identity-documents/how-to-get-spid/',
         publishedEn: true,
     },
-    'modulo-09-documenti-identita/spid-recovery': {
-        itPath: '/moduli/modulo-09-documenti-identita/come-recuperare-credenziali-spid/',
-        enPath: '/en/guides/identity-documents/recover-spid-credentials/',
-        publishedEn: true,
-    },
     'modulo-09-documenti-identita/anpr-residenza': {
         itPath: '/moduli/modulo-09-documenti-identita/cambio-residenza-online-anpr/',
         enPath: '/en/guides/identity-documents/online-change-of-residence-anpr/',
@@ -268,29 +257,14 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
         enPath: '/en/guides/identity-documents/how-to-pay-pagopa-notice/',
         publishedEn: true,
     },
-    'modulo-09-documenti-identita/it-wallet-documenti-digitali': {
-        itPath: '/moduli/modulo-09-documenti-identita/come-usare-it-wallet-app-io/',
-        enPath: '/en/guides/identity-documents/how-to-use-it-wallet-app-io/',
-        publishedEn: true,
-    },
     'cie-richiesta/cie-richiesta-rinnovo': {
         itPath: '/moduli/cie-richiesta/richiesta-rinnovo-cie/',
         enPath: '/en/guides/electronic-id-card-cie/request-renew-cie/',
         publishedEn: true,
     },
-    'cambio-residenza/cambio-residenza-procedura': {
-        itPath: '/moduli/cambio-residenza/come-fare-cambio-residenza/',
-        enPath: '/en/guides/change-of-residence/how-to-change-residence/',
-        publishedEn: true,
-    },
     'modulo-11-documenti-identita-avanzata/passaporto-richiesta': {
         itPath: '/moduli/modulo-11-documenti-identita-avanzata/richiesta-rinnovo-passaporto/',
         enPath: '/en/guides/identity-documents-advanced/request-renew-passport/',
-        publishedEn: true,
-    },
-    'modulo-11-documenti-identita-avanzata/cambio-residenza-online': {
-        itPath: '/moduli/modulo-11-documenti-identita-avanzata/cambio-residenza-online-avanzata/',
-        enPath: '/en/guides/identity-documents-advanced/online-change-of-residence/',
         publishedEn: true,
     },
     'modulo-11-documenti-identita-avanzata/certificati-anagrafici-online': {
@@ -306,11 +280,6 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
     'modulo-11-documenti-identita-avanzata/tessera-sanitaria-europea': {
         itPath: '/moduli/modulo-11-documenti-identita-avanzata/tessera-sanitaria-europea-team/',
         enPath: '/en/guides/identity-documents-advanced/european-health-insurance-card/',
-        publishedEn: true,
-    },
-    'modulo-11-documenti-identita-avanzata/cie-pin-puk-smarriti': {
-        itPath: '/moduli/modulo-11-documenti-identita-avanzata/recupero-pin-puk-cie-smarriti/',
-        enPath: '/en/guides/identity-documents-advanced/lost-cie-pin-puk/',
         publishedEn: true,
     },
     'modulo-11-documenti-identita-avanzata/spid-recupero-credenziali': {
@@ -366,11 +335,6 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
     'modulo-17-immigrazione/kit-postale-guida': {
         itPath: '/moduli/modulo-17-immigrazione/kit-postale-permesso-soggiorno/',
         enPath: '/en/guides/immigration-and-permits/postal-kit-residence-permit/',
-        publishedEn: true,
-    },
-    'modulo-17-immigrazione/codice-fiscale-stranieri-immigrazione': {
-        itPath: '/moduli/modulo-17-immigrazione/codice-fiscale-per-stranieri/',
-        enPath: '/en/guides/immigration-and-permits/tax-code-for-foreign-nationals/',
         publishedEn: true,
     },
     'modulo-17-immigrazione/residenza-stranieri': {
@@ -593,19 +557,9 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
         enPath: '/en/guides/work-and-unemployment/fixed-term-vs-permanent-contracts/',
         publishedEn: true,
     },
-    'modulo-10-lavoro-disoccupazione/malattia-certificato-telematico': {
-        itPath: '/moduli/modulo-10-lavoro-disoccupazione/malattia-lavoro-certificato-medico-inps/',
-        enPath: '/en/guides/work-and-unemployment/sick-leave-and-electronic-certificate/',
-        publishedEn: true,
-    },
     'modulo-10-lavoro-disoccupazione/maternita-paternita-base': {
         itPath: '/moduli/modulo-10-lavoro-disoccupazione/congedo-maternita-paternita-guida-base/',
         enPath: '/en/guides/work-and-unemployment/maternity-and-paternity-leave-basics/',
-        publishedEn: true,
-    },
-    'modulo-10-lavoro-disoccupazione/lavoro-nero-tutele': {
-        itPath: '/moduli/modulo-10-lavoro-disoccupazione/lavoro-nero-cosa-rischiano-aziende-tutele-lavoratori/',
-        enPath: '/en/guides/work-and-unemployment/undeclared-work-rights-and-risks/',
         publishedEn: true,
     },
     'modulo-10-lavoro-disoccupazione/ccnl-contratto-ricerca': {
@@ -621,11 +575,6 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
     'modulo-10-lavoro-disoccupazione/somma-non-imponibile-naspi-cig': {
         itPath: '/moduli/modulo-10-lavoro-disoccupazione/somma-non-imponibile-naspi-cig-rinuncia/',
         enPath: '/en/guides/work-and-unemployment/tax-free-allowance-naspi-cig-opt-out/',
-        publishedEn: true,
-    },
-    'modulo-12-lavoro-diritti/busta-paga-lettura-guida': {
-        itPath: '/moduli/modulo-12-lavoro-diritti/come-leggere-busta-paga/',
-        enPath: '/en/guides/workers-rights/how-to-read-a-basic-payslip/',
         publishedEn: true,
     },
     'modulo-12-lavoro-diritti/tfr-controllo-guida': {
@@ -661,11 +610,6 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
     'modulo-12-lavoro-diritti/lavoro-nero-orientamento-guida': {
         itPath: '/moduli/modulo-12-lavoro-diritti/aiuto-lavoro-nero/',
         enPath: '/en/guides/workers-rights/undeclared-work-guidance/',
-        publishedEn: true,
-    },
-    'busta-paga/busta-paga-basi': {
-        itPath: '/moduli/busta-paga/leggere-busta-paga/',
-        enPath: '/en/guides/understanding-your-payslip/core-payslip-lines/',
         publishedEn: true,
     },
     'modulo-03-truffe-phishing/phishing-basics': {
@@ -769,11 +713,6 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
         enPath: '/en/guides/benefits-and-isee/what-is-isee-and-when-you-need-it/',
         publishedEn: true,
     },
-    'modulo-23-bonus-isee/bonus-sociali-luce-gas': {
-        itPath: '/moduli/modulo-23-bonus-isee/bonus-sociali-luce-gas-acqua/',
-        enPath: '/en/guides/benefits-and-isee/social-electricity-gas-and-water-bonuses/',
-        publishedEn: true,
-    },
     'modulo-23-bonus-isee/assegno-unico': {
         itPath: '/moduli/modulo-23-bonus-isee/assegno-unico-universale/',
         enPath: '/en/guides/benefits-and-isee/assegno-unico-child-allowance/',
@@ -787,16 +726,6 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
     'modulo-23-bonus-isee/dsu-precompilata': {
         itPath: '/moduli/modulo-23-bonus-isee/come-preparare-dsu-precompilata-isee/',
         enPath: '/en/guides/benefits-and-isee/how-to-prepare-precompiled-dsu-isee/',
-        publishedEn: true,
-    },
-    'modulo-23-bonus-isee/documenti-necessari-isee': {
-        itPath: '/moduli/modulo-23-bonus-isee/documenti-necessari-per-isee/',
-        enPath: '/en/guides/benefits-and-isee/documents-needed-for-isee/',
-        publishedEn: true,
-    },
-    'modulo-23-bonus-isee/isee-universitario-guida': {
-        itPath: '/moduli/modulo-23-bonus-isee/isee-universitario-come-funziona/',
-        enPath: '/en/guides/benefits-and-isee/university-isee-how-it-works/',
         publishedEn: true,
     },
     'modulo-23-bonus-isee/carta-acquisti-guida': {
@@ -957,11 +886,6 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
         enPath: '/en/guides/tax-bills-and-collections/debt-cancellation-sgravio-autotutela/',
         publishedEn: true,
     },
-    'modulo-28-cartelle-riscossione/cartella-non-riconosciuta': {
-        itPath: '/moduli/modulo-28-cartelle-riscossione/cosa-fare-se-non-riconosci-il-debito-della-cartella/',
-        enPath: '/en/guides/tax-bills-and-collections/unrecognised-ader-tax-debt/',
-        publishedEn: true,
-    },
     'modulo-28-cartelle-riscossione/ader-area-riservata-deleghe': {
         itPath: '/moduli/modulo-28-cartelle-riscossione/area-riservata-ader-deleghe-e-app-equiclick/',
         enPath: '/en/guides/tax-bills-and-collections/ader-reserved-area-delegations-equiclick/',
@@ -1001,11 +925,6 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
     'modulo-29-partita-iva-forfettario/iscrizione-gestione-separata': {
         itPath: '/moduli/modulo-29-partita-iva-forfettario/iscrizione-gestione-separata-inps-orientamento/',
         enPath: '/en/guides/self-employment-and-vat/register-inps-gestione-separata/',
-        publishedEn: true,
-    },
-    'modulo-29-partita-iva-forfettario/comunicazione-unica-impresa': {
-        itPath: '/moduli/modulo-29-partita-iva-forfettario/comunicazione-unica-impresa-camera-commercio/',
-        enPath: '/en/guides/self-employment-and-vat/comunicazione-unica-business-registration/',
         publishedEn: true,
     },
     'modulo-29-partita-iva-forfettario/concordato-preventivo-biennale-cpb': {
@@ -1148,11 +1067,6 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
         enPath: '/en/guides/school-and-family-deep-dive/sharenting-risks/',
         publishedEn: true,
     },
-    'modulo-08b-scuola-famiglia/family-digital-agreement': {
-        itPath: '/moduli/modulo-08b-scuola-famiglia/patto-digitale-famiglia-regole-condivise/',
-        enPath: '/en/guides/school-and-family-deep-dive/family-digital-agreement/',
-        publishedEn: true,
-    },
     // --- FASE 4: Modulo 16 (Famiglia e minori) ---
     'modulo-16-famiglia-minori/cyberbullismo-24-ore': {
         itPath: '/moduli/modulo-16-famiglia-minori/cyberbullismo-prime-24-ore-cosa-fare/',
@@ -1247,19 +1161,9 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
         enPath: '/en/guides/older-adults-and-caregivers/digital-delegation/',
         publishedEn: true,
     },
-    'modulo-21-anziani-caregiver/invalidita-civile-base': {
-        itPath: '/moduli/modulo-21-anziani-caregiver/invalidita-civile-domanda-base/',
-        enPath: '/en/guides/older-adults-and-caregivers/civil-disability-claim/',
-        publishedEn: true,
-    },
     'modulo-21-anziani-caregiver/accompagnamento-orientamento': {
         itPath: '/moduli/modulo-21-anziani-caregiver/indennita-di-accompagnamento-guida/',
         enPath: '/en/guides/older-adults-and-caregivers/attendance-allowance/',
-        publishedEn: true,
-    },
-    'modulo-21-anziani-caregiver/legge-104-orientamento': {
-        itPath: '/moduli/modulo-21-anziani-caregiver/legge-104-permessi-e-agevolazioni/',
-        enPath: '/en/guides/older-adults-and-caregivers/law-104-permits/',
         publishedEn: true,
     },
     'modulo-21-anziani-caregiver/amministratore-sostegno-orientamento': {
@@ -1695,11 +1599,6 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
         enPath: '/en/guides/privacy-and-security-checkup/google-privacy-checkup/',
         publishedEn: true,
     },
-    'modulo-02b-account-security/data-breach-response': {
-        itPath: '/moduli/modulo-02b-account-security/data-breach-violazione-dati-cosa-fare/',
-        enPath: '/en/guides/privacy-and-security-checkup/data-breach-response/',
-        publishedEn: true,
-    },
     'modulo-02b-account-security/digital-inheritance-setup': {
         itPath: '/moduli/modulo-02b-account-security/eredita-digitale-contatto-erede-dati/',
         enPath: '/en/guides/privacy-and-security-checkup/digital-inheritance-legacy-contact/',
@@ -1921,109 +1820,14 @@ export const LESSON_ROUTES: Record<string, DynamicSlugMapping> = {
 }
 export const TEMPLATE_ROUTES: Record<string, DynamicSlugMapping> = {
     // --- FASE 4: nuovi template ---
-    'carta-europea-disabilita': {
-        itPath: '/modelli/carta-europea-disabilita/',
-        enPath: '/en/templates/disability-card/',
-        publishedEn: true,
-    },
-    'congedo-parentale': {
-        itPath: '/modelli/congedo-parentale/',
-        enPath: '/en/templates/parental-leave/',
-        publishedEn: true,
-    },
-    'inpa-concorso': {
-        itPath: '/modelli/inpa-concorso/',
-        enPath: '/en/templates/inpa-competition/',
-        publishedEn: true,
-    },
-    'iscrizione-aire': {
-        itPath: '/modelli/iscrizione-aire/',
-        enPath: '/en/templates/aire-registration/',
-        publishedEn: true,
-    },
-    'patrocinio-a-spese-dello-stato': {
-        itPath: '/modelli/patrocinio-a-spese-dello-stato/',
-        enPath: '/en/templates/legal-aid/',
-        publishedEn: true,
-    },
-    'visura-camerale': {
-        itPath: '/modelli/visura-camerale/',
-        enPath: '/en/templates/company-report/',
-        publishedEn: true,
-    },
-    'cambio-fornitore-energia': {
-        itPath: '/modelli/cambio-fornitore-energia/',
-        enPath: '/en/templates/switching-energy-supplier/',
-        publishedEn: true,
-    },
     'reclamo-garante-privacy-deepfake': {
         itPath: '/modelli/reclamo-garante-privacy-deepfake/',
         enPath: '/en/templates/privacy-complaint-deepfake/',
         publishedEn: true,
     },
-    'tutela-violenza-1522-reddito-liberta': {
-        itPath: '/modelli/tutela-violenza-1522-reddito-liberta/',
-        enPath: '/en/templates/violence-support-1522/',
-        publishedEn: true,
-    },
     'blocco-telemarketing-registro-opposizioni': {
         itPath: '/modelli/blocco-telemarketing-registro-opposizioni/',
         enPath: '/en/templates/telemarketing-opt-out/',
-        publishedEn: true,
-    },
-    'invalidita-caregiver': {
-        itPath: '/modelli/invalidita-caregiver/',
-        enPath: '/en/templates/civil-disability-caregiver/',
-        publishedEn: true,
-    },
-    spid: {
-        itPath: '/modelli/spid/',
-        enPath: '/en/templates/spid/',
-        publishedEn: true,
-    },
-    'it-wallet': {
-        itPath: '/modelli/it-wallet/',
-        enPath: '/en/templates/it-wallet/',
-        publishedEn: true,
-    },
-    cie: {
-        itPath: '/modelli/cie/',
-        enPath: '/en/templates/cie/',
-        publishedEn: true,
-    },
-    passaporto: {
-        itPath: '/modelli/passaporto/',
-        enPath: '/en/templates/passport/',
-        publishedEn: true,
-    },
-    'cambio-residenza': {
-        itPath: '/modelli/cambio-residenza/',
-        enPath: '/en/templates/change-of-residence/',
-        publishedEn: true,
-    },
-    pagopa: {
-        itPath: '/modelli/pagopa/',
-        enPath: '/en/templates/pagopa/',
-        publishedEn: true,
-    },
-    pec: {
-        itPath: '/modelli/pec/',
-        enPath: '/en/templates/pec/',
-        publishedEn: true,
-    },
-    'fse-scelta-medico': {
-        itPath: '/modelli/fse-scelta-medico/',
-        enPath: '/en/templates/fse-family-doctor/',
-        publishedEn: true,
-    },
-    'permesso-soggiorno': {
-        itPath: '/modelli/permesso-soggiorno/',
-        enPath: '/en/templates/residence-permit/',
-        publishedEn: true,
-    },
-    cittadinanza: {
-        itPath: '/modelli/cittadinanza/',
-        enPath: '/en/templates/citizenship/',
         publishedEn: true,
     },
     'denuncia-furto': {
@@ -2036,29 +1840,9 @@ export const TEMPLATE_ROUTES: Record<string, DynamicSlugMapping> = {
         enPath: '/en/templates/rental-contract-registration/',
         publishedEn: true,
     },
-    'volture-utenze': {
-        itPath: '/modelli/volture-utenze/',
-        enPath: '/en/templates/utility-transfers/',
-        publishedEn: true,
-    },
-    'naspi-com': {
-        itPath: '/modelli/naspi-com/',
-        enPath: '/en/templates/naspi-com/',
-        publishedEn: true,
-    },
-    'dimissioni-telematiche': {
-        itPath: '/modelli/dimissioni-telematiche/',
-        enPath: '/en/templates/online-resignation/',
-        publishedEn: true,
-    },
     naspi: {
         itPath: '/modelli/naspi/',
         enPath: '/en/templates/naspi/',
-        publishedEn: true,
-    },
-    'did-cpi': {
-        itPath: '/modelli/did-cpi/',
-        enPath: '/en/templates/did-cpi/',
         publishedEn: true,
     },
     'cedolare-secca': {
@@ -2071,35 +1855,15 @@ export const TEMPLATE_ROUTES: Record<string, DynamicSlugMapping> = {
         enPath: '/en/templates/construction-site-credit-licence/',
         publishedEn: true,
     },
-    'disconoscimento-operazioni-bancarie-frode': {
-        itPath: '/modelli/disconoscimento-operazioni-bancarie-frode/',
-        enPath: '/en/templates/bank-fraud-chargeback/',
-        publishedEn: true,
-    },
     'segnalazione-truffa-polizia-postale': {
         itPath: '/modelli/segnalazione-truffa-polizia-postale/',
         enPath: '/en/templates/online-scam-police-report/',
         publishedEn: true,
     },
     // --- FASE 3: Templates (Bonus, ISEE, Fisco, Pensioni, Catasto & IMU) ---
-    'isee-dsu-mini': {
-        itPath: '/modelli/isee-dsu-mini/',
-        enPath: '/en/templates/isee-dsu-mini/',
-        publishedEn: true,
-    },
     'assegno-unico': {
         itPath: '/modelli/assegno-unico/',
         enPath: '/en/templates/assegno-unico/',
-        publishedEn: true,
-    },
-    'bonus-sociali': {
-        itPath: '/modelli/bonus-sociali/',
-        enPath: '/en/templates/social-utility-bonuses/',
-        publishedEn: true,
-    },
-    '730-precompilato': {
-        itPath: '/modelli/730-precompilato/',
-        enPath: '/en/templates/precompiled-730/',
         publishedEn: true,
     },
     '730-1-otto-cinque-due': {
@@ -2112,54 +1876,9 @@ export const TEMPLATE_ROUTES: Record<string, DynamicSlugMapping> = {
         enPath: '/en/templates/modello-redditi-pf/',
         publishedEn: true,
     },
-    'certificazione-unica': {
-        itPath: '/modelli/certificazione-unica/',
-        enPath: '/en/templates/certificazione-unica-cu/',
-        publishedEn: true,
-    },
-    'delega-inps': {
-        itPath: '/modelli/delega-inps/',
-        enPath: '/en/templates/inps-digital-delegation/',
-        publishedEn: true,
-    },
     'domanda-pensione-inps': {
         itPath: '/modelli/domanda-pensione-inps/',
         enPath: '/en/templates/inps-pension-application/',
-        publishedEn: true,
-    },
-    'ape-sociale-2026': {
-        itPath: '/modelli/ape-sociale-2026/',
-        enPath: '/en/templates/ape-sociale/',
-        publishedEn: true,
-    },
-    'estratto-contributivo': {
-        itPath: '/modelli/estratto-contributivo/',
-        enPath: '/en/templates/inps-contribution-statement/',
-        publishedEn: true,
-    },
-    'cartelle-ader': {
-        itPath: '/modelli/cartelle-ader/',
-        enPath: '/en/templates/ader-tax-bills/',
-        publishedEn: true,
-    },
-    'aprire-partita-iva': {
-        itPath: '/modelli/aprire-partita-iva/',
-        enPath: '/en/templates/opening-partita-iva/',
-        publishedEn: true,
-    },
-    'visura-catastale': {
-        itPath: '/modelli/visura-catastale/',
-        enPath: '/en/templates/visura-catastale/',
-        publishedEn: true,
-    },
-    'successione-telematica': {
-        itPath: '/modelli/successione-telematica/',
-        enPath: '/en/templates/inheritance-declaration/',
-        publishedEn: true,
-    },
-    'saldo-imu-calcolo-f24': {
-        itPath: '/modelli/saldo-imu-calcolo-f24/',
-        enPath: '/en/templates/imu-balance-f24-calculation/',
         publishedEn: true,
     },
     'assegno-inclusione': {
@@ -2170,16 +1889,6 @@ export const TEMPLATE_ROUTES: Record<string, DynamicSlugMapping> = {
     'carta-dedicata-a-te': {
         itPath: '/modelli/carta-dedicata-a-te/',
         enPath: '/en/templates/carta-dedicata-a-te/',
-        publishedEn: true,
-    },
-    'rateizzazione-ader': {
-        itPath: '/modelli/rateizzazione-ader/',
-        enPath: '/en/templates/ader-tax-bill-instalments/',
-        publishedEn: true,
-    },
-    'esenzione-canone-rai-non-detenzione': {
-        itPath: '/modelli/esenzione-canone-rai-non-detenzione/',
-        enPath: '/en/templates/tv-licence-exemption-declaration/',
         publishedEn: true,
     },
     'bonus-natale-100-euro': {

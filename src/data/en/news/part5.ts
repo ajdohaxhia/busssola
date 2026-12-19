@@ -91,26 +91,6 @@ export const EN_NEWS_PART5: Record<string, EnglishNewsTranslation> = {
             'Open the security settings of WhatsApp and your email accounts and disconnect unknown devices',
         ],
     },
-    'whatsapp-furto-account-falsi-concorsi-2026': {
-        title: 'WhatsApp account theft: Polizia Postale alert on the “dancer scam” and fake contests',
-        summary: 'A new, massive wave of WhatsApp messages from stolen contacts asks people to vote in a fake contest. The link captures the 6-digit SMS code, allowing scammers to steal the profile and ask friends for money.',
-        body: [
-            'Polizia Postale and CERT-AgID detected a new wave of the so-called “truffa della ballerina” (dancer scam) on WhatsApp. Users receive messages from numbers already in their address book (themselves compromised) with the photo of a child and an invitation to vote in a supposed art or school competition.',
-            'The link leads to a decoy site that asks for your phone number and, straight afterwards, for the 6-digit code received by SMS from WhatsApp.',
-            'By entering that code, the victim authorises registration of their WhatsApp account on the scammers’ phone. The profile is stolen at once and used to contact the address book with urgent requests for transfers or Postepay top-ups.',
-        ],
-        whatChanged: [
-            'More social engineering campaigns on WhatsApp about fake school contests',
-            'Session stolen immediately when the OTP verification code is handed over',
-            'Hacked account used for extortion and identity scams against contacts',
-        ],
-        whoIsAffected: 'Users of WhatsApp and the main instant messaging platforms.',
-        whatToDo: [
-            'Never share the 6-digit code received by SMS with anyone, even if a trusted contact asks',
-            'Turn on two-step verification (6-digit PIN and recovery email) in WhatsApp settings now',
-            'If your account has been stolen, reinstall WhatsApp at once, enter your number and request a new OTP code to disconnect the intruder',
-        ],
-    },
     'garante-privacy-deepfake-ia-2026': {
         title: 'Deepfakes and artificial intelligence: the Garante Privacy strengthens protection against digital manipulation',
         summary: 'In its summary of 8 October 2026, the Garante Privacy (data protection authority) reviews its measures against deepfakes: a halt to apps that generate non-consensual intimate images, the new criminal offence (art. 612-quater c.p.) and transparency requirements.',
@@ -149,70 +129,6 @@ export const EN_NEWS_PART5: Record<string, EnglishNewsTranslation> = {
             'Do not rely on appearance or correct text: always check the domain in the address bar',
             'Reach banking and government services by typing the address yourself or through the official app, not from sponsored search links',
             'If you receive an urgent spoken request for money or credentials, hang up and call back on the contact’s official number',
-        ],
-    },
-    'falso-ssn-malware-streamrat-xworm-2026': {
-        title: 'Health-themed malware: fake national health service site spreads StreamRAT and XWorm',
-        summary: 'CERT-AgID has identified a malicious campaign cloning the portal of the Servizio Sanitario Nazionale: the server recognises the victim’s device and downloads StreamRAT on Android or the XWorm trojan on Windows.',
-        body: [
-            'On 24 September 2026 CERT-AgID published its analysis of a dangerous campaign that exploits the name of, and trust in, Italy’s national health service (SSN) to infect smartphones and PCs.',
-            'What makes the threat unusual is how it adapts: the fraudulent web page analyses the visitor’s User-Agent. On an Android smartphone, it offers a malicious app containing the StreamRAT trojan (able to record the screen and intercept credentials). On a Windows PC, it delivers the XWorm infostealer instead.',
-            'CERT-AgID promptly sent the indicators of compromise (IoC) to public bodies and started the procedures to take down the decoy domains.',
-        ],
-        whatChanged: [
-            'Targeted use of the national health service’s identity as bait',
-            'Conditional delivery across platforms (StreamRAT for Android, XWorm for Windows)',
-            'IoC identified and published by CERT-AgID',
-        ],
-        whoIsAffected: 'People looking online for medical certificates, test results or healthcare bookings.',
-        whatToDo: [
-            'Never install APK files downloaded directly from the browser on an Android smartphone: use only the Google Play Store',
-            'Check that health websites belong to the regional institutional domain or to gov.it / salute.gov.it',
-            'If you download something by accident, disconnect the device from Wi-Fi and run a thorough antivirus scan',
-        ],
-    },
-    'mintsloader-pec-falsi-solleciti-2026': {
-        title: 'MintsLoader by PEC: new wave of fake payment reminders on 14 December 2026',
-        summary: 'After the September campaign, since the evening of 14 December 2026 MintsLoader malware has been spreading by PEC (certified email) again: hundreds of hacked mailboxes send fake payment reminders with a ZIP file. Inside is an HTML page that pretends to download an invoice and targets Windows computers. PEC guarantees sending and delivery, not that an attachment is safe.',
-        body: [
-            'Update of 17 December 2026: at 23:21 on 14 December CERT-AGID detected a new campaign sent from hundreds of compromised PEC mailboxes, with more than 250 IP addresses and 21 different subjects, for example “Avviso: fattura ancora in attesa di pagamento” (notice: invoice still awaiting payment).',
-            'The ZIP attachment contains an HTML page that imitates an electronic invoice download. The “Scarica Fattura” (download invoice) button appears only on Windows and downloads a JavaScript file: if you open it, it secretly runs PowerShell commands that install the malware.',
-            'On 24 September 2026 CERT-AgID warned about the spread of MintsLoader malware through PEC mailboxes that are legally registered but were previously compromised by criminals.',
-            'Because the messages come from genuine PEC addresses, they get past conventional anti-spam defences and lead companies and professionals to open compressed attachments (.zip), believing they are ordinary invoices or payment reminders.',
-            'Once the attachment is run, the malicious MintsLoader program opens an encrypted connection with command and control (C2) servers and loads further components (such as ransomware and tools for stealing company data).',
-        ],
-        whatChanged: [
-            '14 December 2026: new wave from hundreds of hacked PEC mailboxes, with 21 different subjects',
-            'Real PEC mailboxes used to bypass email reputation checks',
-            'Campaign aimed at professional firms, small businesses and local authorities',
-            'Spread of the MintsLoader downloader, designed to steal credentials',
-        ],
-        whoIsAffected: 'Companies, VAT holders, professionals and administrative offices of public bodies.',
-        whatToDo: [
-            'Do not open compressed files (.zip, .7z) received by PEC if they claim to contain invoices: official electronic invoices travel only in XML/p7m format through the SDI system',
-            'Turn on two-factor authentication on all company PEC mailboxes and change passwords regularly',
-            'If in doubt, contact the sender on a verified phone number before opening attachments',
-            'If you opened the downloaded file, disconnect the computer from the network, tell whoever manages your security, keep the original PEC and report it to CERT-AGID',
-        ],
-    },
-    'phishing-bollo-auto-aci-2026': {
-        title: 'Car tax phishing: fake ACI portals ask for immediate card payments',
-        summary: 'A smishing and phishing campaign misuses the logo of the Automobile Club d’Italia (ACI): false notices of arrears invite you to pay the bollo auto (car tax) on clone domains in order to steal personal and bank details.',
-        body: [
-            'On 23 September 2026 CERT-AgID identified a new phishing campaign that misuses the name, logo and graphics of the Automobile Club d’Italia (ACI).',
-            'Victims receive texts or emails saying the annual car tax has not been paid and warning of imminent late penalties or vehicle immobilisation. The link leads to fraudulent sites registered on misleading domains (such as acitalia[.]info and acitalia[.]click).',
-            'The fake portal first asks for the tax code and vehicle number plate, shows a made-up amount to pay, and then displays a fake payment page to capture the card number, expiry date and CVV code.',
-        ],
-        whatChanged: [
-            'New misleading domains registered to imitate the Automobile Club d’Italia',
-            'Fake car tax calculation with fraudulent payment screens',
-            'Mass attempt to steal personal data and credit card details',
-        ],
-        whoIsAffected: 'All owners of motor vehicles and motorcycles who have to pay car tax.',
-        whatToDo: [
-            'Check your car tax only on the official aci.it portal or through the dedicated function on the IO app',
-            'Never enter your number plate and credit card on sites reached through links in texts or instant messages',
-            'If you entered card details, contact your bank immediately to block the card and dispute any charges',
         ],
     },
 }

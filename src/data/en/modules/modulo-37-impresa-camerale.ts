@@ -25,7 +25,7 @@ export const EN_MODULO_37: EnglishModuleTranslation = {
             steps: [
                 'If you are the owner or legal representative, log in to impresa Italia (website or app) with SPID or CNS.',
                 'Download the updated report, in English too if the service allows it, and check the PEC, registered office, activity and staff numbers.',
-                'If you are not the business, buy the report from the Companies Register or InfoCamere channels (Telemaco or the chamber desk), not from unknown sites.',
+                'If you are not the business, buy the report from the Companies Register or InfoCamere channels (Telemaco or the chamber desk), not from unknown sites. The business name or tax code is enough to find it; then check its status, registered office and PEC.',
                 'Distinguish ordinary report, historical report and certificate: InfoCamere lists the types.',
                 'Use the report for banks, calls and suppliers: it has a date and a chamber origin.',
             ],
@@ -64,13 +64,17 @@ export const EN_MODULO_37: EnglishModuleTranslation = {
             steps: [
                 'Distinguish profession (Revenue Agency AA9/12) from business or REA (ComUnica). The Revenue Agency explains it in the VAT sheet.',
                 'Prepare identity, ATECO code, registered office and any municipal SCIA or SUAP notice if the activity requires one.',
-                'Send ComUnica to the Companies Register with a digital signature.',
+                'Send ComUnica to the competent Companies Register office with a digital signature (a CNS card also works) and the software the Register indicates: the chamber forwards it to the Revenue Agency, INPS and INAIL.',
                 'After registration, download the report and check the VAT number and activity code.',
                 'Register with the INPS artisans or traders schemes if due: the forms are in ComUnica.',
             ],
-            commonErrors: ['Opening only the Revenue Agency VAT number and staying outside the Companies Register'],
+            commonErrors: [
+                'Opening only the Revenue Agency VAT number and staying outside the Companies Register',
+                'Sending both AA9/12 and ComUnica, which creates inconsistent records',
+            ],
             dontDo: [
                 'Do not start a regulated activity (food, artisan, etc.) without the qualifications or SCIA required by the municipality',
+                'Do not sign ready-made filings without reading the ATECO code and registered office',
             ],
             checklist: ['ComUnica sent', 'Check report', 'INPS or INAIL if required'],
             faqs: [
@@ -81,6 +85,10 @@ export const EN_MODULO_37: EnglishModuleTranslation = {
                 {
                     q: 'Can I stay on the flat-rate tax regime?',
                     a: 'The Revenue Agency tax regime is separate from chamber registration. Check the flat-rate requirements on the Agency sheet.',
+                },
+                {
+                    q: 'Do I need an accountant?',
+                    a: 'It is not mandatory, but the digital signature and chamber forms are technical: you can get help from an intermediary.',
                 },
             ],
             officialLinksV2: [

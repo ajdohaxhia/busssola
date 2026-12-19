@@ -24,12 +24,17 @@ export const modulo_25_fisco_cittadini: Module = {
             qualityGatePassed: true,
             lastReviewedAt: '2026-08-14',
             prerequisites: ['SPID, CIE o CNS', 'Essere lavoratori dipendenti o pensionati, se usi il 730'],
-            whatToPrepare: ['Certificazione Unica', 'IBAN', 'Spese da confrontare con la precompilata'],
+            whatToPrepare: [
+                'Certificazione Unica',
+                'IBAN intestato a te, per l’eventuale rimborso',
+                'Spese da confrontare con la precompilata (mediche, interessi del mutuo, istruzione)',
+                'Dati dei familiari a carico',
+            ],
             steps: [
                 'Dal 30 aprile 2026 accedi all’area riservata dell’Agenzia delle Entrate e apri il 730 precompilato (modalità semplificata o ordinaria).',
-                'Dal 14 maggio 2026 puoi accettare, modificare e inviare. Il termine è il 30 settembre 2026.',
+                'Dal 14 maggio 2026 puoi accettare, modificare e inviare: prima controlla CU, immobili, familiari a carico e spese. Il termine è il 30 settembre 2026.',
                 'Se il reddito complessivo supera 75.000 euro, la procedura calcola il limite alle detrazioni in base a reddito e figli a carico.',
-                'Puoi presentare anche a sostituto, CAF o professionista; il termine è lo stesso.',
+                'Puoi presentare anche a sostituto, CAF o professionista; il termine è lo stesso. Ricorda la scheda 730-1 per destinare l’8, il 5 e il 2 per mille.',
                 'Scarica ricevuta e modello 730-3.',
             ],
             commonErrors: [
@@ -207,12 +212,37 @@ export const modulo_25_fisco_cittadini: Module = {
             steps: [
                 'Verifica se rientri nei casi: nessuna TV in casa; almeno 75 anni e reddito fino a 8.000 € l\'anno, coniuge compreso, senza conviventi con redditi propri (colf e badanti non contano); diplomatici e militari stranieri',
                 'Scarica il modulo giusto dal sito dell\'Agenzia delle Entrate: quello per chi non ha la TV è diverso da quello per gli over 75',
-                'Invia la dichiarazione: con raccomandata senza busta o con PEC e firma digitale. Chi non ha la TV può farlo anche online dall\'area riservata; gli over 75 possono consegnarla in un ufficio dell\'Agenzia'
+                'Invia la dichiarazione: con raccomandata senza busta o con PEC e firma digitale. Chi non ha la TV può farlo anche online dall\'area riservata, con SPID, CIE o CNS; gli over 75 possono consegnarla in un ufficio dell\'Agenzia',
+                'Indirizzi: la raccomandata, con la copia di un documento d\'identità, va ad Agenzia delle Entrate – Ufficio Torino 1 S.A.T. – Sportello abbonamenti TV – Casella Postale 22 – 10121 Torino; la PEC a cp22.canonetv@postacertificata.rai.it. Conserva la ricevuta con il protocollo: ti serve per contestare eventuali addebiti in bolletta'
             ],
             commonErrors: [
                 'Non rinnovare ogni anno la dichiarazione di chi non ha la TV: se non la ripeti, il canone torna in bolletta',
                 'Ripetere ogni anno la dichiarazione per gli over 75: non serve. Va inviata una comunicazione solo se perdi i requisiti, per esempio se il reddito supera il limite',
-                'Pensare che basti non guardare i canali RAI (il canone è sulla detenzione dell\'apparecchio)'
+                'Pensare che basti non guardare i canali RAI (il canone è sulla detenzione dell\'apparecchio)',
+                'Pagare siti o intermediari privati per inviare la dichiarazione: i canali dell\'Agenzia e la PEC sono gratuiti',
+                'Dichiarare il falso: una dichiarazione di non detenzione non veritiera ha conseguenze penali (artt. 75 e 76 del D.P.R. 445/2000)'
+            ],
+            faqs: [
+                {
+                    q: "Devo ripetere la dichiarazione ogni anno?",
+                    a: "Sì, se non hai la TV. No, se hai almeno 75 anni e un reddito basso: vale anche per gli anni successivi, finché restano i requisiti."
+                },
+                {
+                    q: "«Canone TV: casi di esonero»: qual è l’errore più comune da evitare?",
+                    a: "Non rinnovare ogni anno la dichiarazione di chi non ha la TV: se non la ripeti, il canone torna in bolletta."
+                },
+                {
+                    q: "Compio 75 anni quest'anno: da quando sono esonerato?",
+                    a: "Per l'intero anno se li compi entro il 31 gennaio. Per il secondo semestre se li compi dal 1° febbraio al 31 luglio."
+                },
+                {
+                    q: "«Canone TV: casi di esonero»: qual è il primo passo?",
+                    a: "Verifica se rientri nei casi: nessuna TV in casa; almeno 75 anni e reddito fino a 8.000 € l'anno, coniuge compreso, senza conviventi con redditi propri (colf e badanti non contano); diplomatici e militari stranieri."
+                },
+                {
+                    q: 'PC, tablet e smartphone contano come TV?',
+                    a: 'No, se non hanno un sintonizzatore TV (digitale terrestre o satellitare). Per l\'esonero nessun componente della tua famiglia anagrafica deve avere un apparecchio con sintonizzatore, in nessuna delle sue case.'
+                }
             ],
             sources: [
                 {
@@ -238,6 +268,14 @@ export const modulo_25_fisco_cittadini: Module = {
                     type: 'official',
                     usedFor: 'Termini per chi non ha la TV',
                     lastCheckedAt: '2026-12-17'
+                },
+                {
+                    title: 'Dichiarazione sostitutiva canone TV e Quadro A',
+                    organization: 'Agenzia delle Entrate',
+                    url: 'https://www.agenziaentrate.gov.it/portale/schede/agevolazioni/canone-tv/dichiarazione-sostitutiva-canone-tv',
+                    type: 'official',
+                    usedFor: 'Canali di invio, indirizzi e apparecchi che contano',
+                    lastCheckedAt: '2026-11-08'
                 }
             ]
         },
@@ -421,9 +459,10 @@ export const modulo_25_fisco_cittadini: Module = {
             steps: [
                 'Verifica l’importo del secondo acconto sul Modello 730 o Modello Redditi 2026',
                 'Scegli tra metodo storico (importo pieno da dichiarazione) o previsionale (se prevedi un calo di reddito nel 2026)',
-                'Prepara il versamento in unica soluzione entro il 30 novembre: il rinvio a gennaio e la rateizzazione in 5 rate non sono previsti per il 2026',
-                'Compila il Modello F24 con i codici tributo corretti e anno di riferimento 2026',
-                'Invia l’F24 in modalità telematica dall’area riservata dell’Agenzia delle Entrate o tramite home banking'
+                'Prepara il versamento in unica soluzione entro il 30 novembre: il rinvio a gennaio e la rateizzazione in 5 rate non sono previsti per il 2026. Le rate mensili valgono solo per saldo e primo acconto',
+                'Compila il Modello F24, sezione Erario, con i codici tributo corretti (4034 per l’IRPEF, 1791 per l’imposta sostitutiva dei forfettari, 1841 per la cedolare secca) e anno di riferimento 2026',
+                'Invia l’F24 in modalità telematica dall’area riservata dell’Agenzia delle Entrate o tramite home banking',
+                'Se hai superato il 30 novembre o hai versato meno del dovuto (per esempio con un previsionale troppo basso), regolarizza con il ravvedimento operoso: versa la parte mancante con lo stesso codice tributo e lo stesso anno di riferimento, più la sanzione ridotta e gli interessi legali, con i codici indicati nelle istruzioni dell’Agenzia'
             ],
             doNow: [
                 'Controlla il prospetto delle imposte dovute calcolato dal commercialista o dal software dichiarativo',
@@ -440,7 +479,8 @@ export const modulo_25_fisco_cittadini: Module = {
             ],
             commonErrors: [
                 'Sbagliare il codice tributo (es. confondere acconto con saldo)',
-                'Tentare di pagare con modello cartaceo se si è titolari di partita IVA'
+                'Tentare di pagare con modello cartaceo se si è titolari di partita IVA',
+                'Sottostimare il reddito con il metodo previsionale: sulla parte di acconto non versata scattano sanzione e interessi, riducibili con il ravvedimento'
             ],
             askHelpWhen: [
                 'Se prevedi un forte calo di fatturato e vuoi applicare il metodo previsionale senza rischiare sanzioni',
@@ -463,6 +503,32 @@ export const modulo_25_fisco_cittadini: Module = {
                 'Ho inviato il modello F24 telematico in unica soluzione entro il 30 novembre',
                 'Ho salvato la quietanza telematica'
             ],
+            faqs: [
+                {
+                    q: "«Secondo acconto imposte: scadenza 30 novembre e rate F24»: in quali casi serve?",
+                    a: "Nel mese di novembre, prima del termine perentorio del 30 novembre."
+                },
+                {
+                    q: "«Secondo acconto imposte: scadenza 30 novembre e rate F24»: qual è l’errore più comune da evitare?",
+                    a: "Sbagliare il codice tributo (es. confondere acconto con saldo)."
+                },
+                {
+                    q: "«Secondo acconto imposte: scadenza 30 novembre e rate F24»: a chi posso chiedere aiuto?",
+                    a: "Puoi rivolgerti a: agenzia delle Entrate (assistenza telematica o su appuntamento); commercialista o intermediario abilitato; CAF di riferimento per i lavoratori dipendenti. Chiedilo soprattutto se prevedi un forte calo di fatturato e vuoi applicare il metodo previsionale senza rischiare sanzioni."
+                },
+                {
+                    q: "«Secondo acconto imposte: scadenza 30 novembre e rate F24»: cosa devo avere a portata di mano?",
+                    a: "Modello F24 compilato; credenziali SPID o CIE; codice IBAN del conto corrente."
+                },
+                {
+                    q: 'Quando l’acconto si paga tutto a novembre?',
+                    a: 'Se l’acconto totale è inferiore a 257,52 euro: non si versa la prima rata e paghi tutto in un’unica soluzione entro il 30 novembre.'
+                },
+                {
+                    q: 'Quanto costa il ravvedimento?',
+                    a: 'Per le violazioni dal 1° settembre 2024 (D.Lgs. 87/2024) la sanzione ordinaria è il 25%, che scende al 12,5% se versi entro 90 giorni. Con il ravvedimento si riduce a: 0,0833% per ogni giorno di ritardo fino a 14 giorni; 1,25% entro 30 giorni; 1,39% entro 90 giorni; 3,125% oltre, fino al termine della dichiarazione. Si aggiungono gli interessi legali.'
+                }
+            ],
             sources: [
                 {
                     title: 'Agenzia delle Entrate — Imposte sui redditi (Irpef, Ires): che cos’è',
@@ -471,6 +537,22 @@ export const modulo_25_fisco_cittadini: Module = {
                     type: 'official',
                     usedFor: 'Scadenza del 30 novembre e versamento in unica soluzione',
                     lastCheckedAt: '2026-12-13'
+                },
+                {
+                    title: 'Agenzia delle Entrate — Ravvedimento operoso: come regolarizzare',
+                    organization: 'Agenzia delle Entrate',
+                    url: 'https://www.agenziaentrate.gov.it/portale/it/schede/accertamenti/ravvedimento-operoso/come-regolarizzare-versimpo',
+                    type: 'official',
+                    usedFor: 'Sanzioni ridotte del ravvedimento',
+                    lastCheckedAt: '2026-12-13'
+                },
+                {
+                    title: 'Agenzia delle Entrate — Istruzioni e calendario scadenze acconto imposte sui redditi',
+                    organization: 'Agenzia delle Entrate',
+                    url: 'https://www.agenziaentrate.gov.it/portale/come-si-paga-l-irpef',
+                    type: 'official',
+                    usedFor: 'Acconto in unica soluzione e codici tributo F24',
+                    lastCheckedAt: '2026-11-29'
                 }
             ]
         },
@@ -489,7 +571,7 @@ export const modulo_25_fisco_cittadini: Module = {
             lastReviewedAt: '2026-11-25',
             steps: [
                 'Se ricevi un avviso di accertamento o un questionario basato su movimentazioni bancarie (art. 32 D.P.R. 600/1973), verifica se è allegata o indicata l’autorizzazione del Direttore Regionale AdE o Comandante Regionale GdF.',
-                'Controlla data e motivazione: l’autorizzazione deve precedere la richiesta alla banca ed esplicitare i presupposti, i soggetti e i periodi d’imposta verificati.',
+                'Controlla data e motivazione: l’autorizzazione deve precedere la richiesta alla banca ed esplicitare i presupposti, i soggetti e i periodi d’imposta verificati. Un’autorizzazione tardiva o motivata con formule generiche vale come mancante.',
                 'In assenza di allegazione, presenta istanza formale di accesso agli atti all’ufficio accertatore prima della scadenza dei termini di impugnazione.',
                 'Prepara con il tuo difensore tributario la giustificazione documentale dei singoli versamenti/prelievi contestati.',
                 'Ricorda che l’eventuale assenza o carenza di autorizzazione non è rilevabile d’ufficio: va eccepita espressamente già nel ricorso di primo grado in Corte di Giustizia Tributaria.',

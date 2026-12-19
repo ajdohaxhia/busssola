@@ -72,7 +72,7 @@ export const CIVIC_PROCEDURES: CivicProcedureItem[] = [
         whatNeverToDo: 'Non pagare servizi privati che chiedono 20-30€ promettendo lo SPID rapido: la procedura online con CIE è immediata e a costo zero.',
         officialPortalName: 'AgID — Portale Ufficiale SPID',
         officialPortalUrl: 'https://www.spid.gov.it/',
-        busssolaGuideUrl: '/modelli/spid',
+        busssolaGuideUrl: '/moduli/modulo-09-documenti-identita/come-richiedere-lo-spid',
         alternativeProcedures: [
             { title: 'Attivare i livelli 1 e 2 della CIE come alternativa a SPID', url: '/confronti/spid-cie-it-wallet' },
         ],
@@ -101,7 +101,7 @@ export const CIVIC_PROCEDURES: CivicProcedureItem[] = [
         whatNeverToDo: 'Non dimenticare di caricare il titolo di occupazione dell’immobile (proprietà, contratto d’affitto o consenso del proprietario): l’art. 5 del D.L. 47/2014 vieta la residenza senza titolo.',
         officialPortalName: 'Ministero dell’Interno — Anagrafe Nazionale Popolazione Residente',
         officialPortalUrl: 'https://www.anagrafenazionale.interno.gov.it/servizi-anagrafici/cambio-di-residenza/',
-        busssolaGuideUrl: '/moduli/cambio-residenza',
+        busssolaGuideUrl: '/moduli/modulo-09-documenti-identita/cambio-residenza-online-anpr',
         alternativeProcedures: [
             { title: 'Voltura e subentro utenze luce e gas', url: '/moduli/modulo-13-casa-residenza' },
         ],
@@ -195,7 +195,7 @@ export const CIVIC_PROCEDURES: CivicProcedureItem[] = [
         busssolaGuideUrl: '/sos',
         alternativeProcedures: [
             { title: 'Matrice completa di riconoscimento truffe per canale', url: '/confronti/truffe-come-riconoscerle' },
-            { title: 'Modulo di disconoscimento bonifici fraudolenti', url: '/modelli/disconoscimento-operazioni-bancarie-frode' },
+            { title: 'Modulo di disconoscimento bonifici fraudolenti', url: '/moduli/modulo-14-soldi-banche-truffe/come-disconoscere-operazione-bancaria-rimborso' },
         ],
     },
     {
@@ -224,7 +224,7 @@ export const CIVIC_PROCEDURES: CivicProcedureItem[] = [
         whatNeverToDo: 'Se hai un’urgenza documentata di viaggio (biglietto aereo entro 30 giorni o certificato medico/aziendale), non aspettare l’agenda ordinaria: usa il tasto "Procedura d’urgenza" per ottenere una data entro pochi giorni.',
         officialPortalName: 'Polizia di Stato — Agenda Passaporto Online',
         officialPortalUrl: 'https://passaportonline.poliziadistato.it',
-        busssolaGuideUrl: '/modelli/passaporto',
+        busssolaGuideUrl: '/moduli/modulo-11-documenti-identita-avanzata/richiesta-rinnovo-passaporto',
         alternativeProcedures: [
             { title: 'Verifica validità CIE per l’espatrio in area UE', url: '/confronti/spid-cie-it-wallet' },
         ],

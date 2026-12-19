@@ -176,7 +176,7 @@ export const EN_MODULO_02: EnglishModuleTranslation = {
                 'Select “Passkeys” or “Sign-in keys”',
                 'Click “Create a passkey”',
                 'Follow the prompt on your smartphone to confirm with your fingerprint or face',
-                'On your next sign-in, you will not type any password: unlocking your phone signs you in safely',
+                'On your next sign-in, you will not type any password: unlocking your phone signs you in safely. Because it is not a code you type, a passkey cannot be stolen through phishing',
             ],
             officialLinksV2: [
                 {
@@ -187,12 +187,13 @@ export const EN_MODULO_02: EnglishModuleTranslation = {
             commonErrors: [
                 'Thinking losing your phone means losing your account permanently (Passkeys sync encrypted inside your Google or Apple cloud)',
                 'Confusing a cloud Passkey with your local phone lock PIN',
+                'Turning sync off and keeping the passkey on a single device with no other way to sign in: if you lose it, you risk being locked out',
             ],
             dontDo: [
                 'Never create or store a Passkey on a public or shared device',
             ],
             ifYouHaveProblems: [
-                'If your device does not support Passkeys yet, continue using a Password Manager paired with app-based 2FA',
+                'If your device or the site does not support Passkeys yet, continue using a Password Manager paired with app-based 2FA',
             ],
             checklist: [
                 'Primary account protected with a Passkey',

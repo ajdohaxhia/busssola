@@ -181,22 +181,6 @@ export const LESSON_COMPLETIONS: Record<string, Completion> = {
             }
         ]
     },
-    "data-breach-response": {
-        "faqs": [
-            {
-                "q": "«Data Breach: Se i tuoi dati sono stati rubati»: qual è l’errore più comune da evitare?",
-                "a": "Non ignorare la notifica pensando che \"tanto non ho nulla da nascondere\"."
-            },
-            {
-                "q": "«Data Breach: Se i tuoi dati sono stati rubati»: a chi posso chiedere aiuto?",
-                "a": "Puoi rivolgerti a: garante per la protezione dei dati personali (garanteprivacy.it); polizia Postale; la tua banca (se coinvolti dati finanziari). Chiedilo soprattutto se noti transazioni bancarie non autorizzate."
-            },
-            {
-                "q": "«Data Breach: Se i tuoi dati sono stati rubati»: qual è il primo passo?",
-                "a": "Cambia immediatamente la password del sito coinvolto."
-            }
-        ]
-    },
     "digital-inheritance-setup": {
         "faqs": [
             {
@@ -985,42 +969,6 @@ export const LESSON_COMPLETIONS: Record<string, Completion> = {
             }
         ]
     },
-    "family-digital-agreement": {
-        "faqs": [
-            {
-                "q": "«Patto digitale di famiglia»: qual è l’errore più comune da evitare?",
-                "a": "Non imporre il patto senza discussione: ascolta le esigenze di tuo figlio."
-            },
-            {
-                "q": "«Patto digitale di famiglia»: a chi posso chiedere aiuto?",
-                "a": "Puoi rivolgerti a: save the Children Italia; rete dei Patti Digitali; pediatra / Psicologo infantile. Chiedilo soprattutto se noti che il minore non riesce assolutamente a rispettare i patti, manifestando una possibile dipendenza tecnologica."
-            },
-            {
-                "q": "«Patto digitale di famiglia»: qual è il primo passo?",
-                "a": "Scarica o scrivi un \"Patto di Famiglia\" (trovi modelli su Save the Children o Internet Matters)."
-            }
-        ]
-    },
-    "spid-recovery": {
-        "faqs": [
-            {
-                "q": "«Come recuperare lo SPID»: quanto tempo serve?",
-                "a": "Tempi indicativi: 5 minuti."
-            },
-            {
-                "q": "«Come recuperare lo SPID»: quanto costa?",
-                "a": "Gratis."
-            },
-            {
-                "q": "«Come recuperare lo SPID»: qual è l’errore più comune da evitare?",
-                "a": "Cercare di recuperare la password su un provider diverso."
-            },
-            {
-                "q": "«Come recuperare lo SPID»: cosa devo avere a portata di mano?",
-                "a": "Codice Fiscale; nome del tuo provider SPID; accesso alla mail usata per la registrazione; cellulare associato allo SPID."
-            }
-        ]
-    },
     "anpr-residenza": {
         "faqs": [
             {
@@ -1078,26 +1026,6 @@ export const LESSON_COMPLETIONS: Record<string, Completion> = {
             {
                 "q": "«Come pagare un avviso pagoPA»: cosa devo avere a portata di mano?",
                 "a": "Codice IUV (Codice Avviso) di 18 cifre; codice fiscale dell'ente creditore; avviso di pagamento (cartaceo o digitale); strumento di pagamento (carta, conto, app)."
-            }
-        ]
-    },
-    "it-wallet-documenti-digitali": {
-        "faqs": [
-            {
-                "q": "«Come usare IT-Wallet su App IO»: quanto tempo serve?",
-                "a": "Tempi indicativi: 3-5 minuti."
-            },
-            {
-                "q": "«Come usare IT-Wallet su App IO»: quanto costa?",
-                "a": "Gratuito."
-            },
-            {
-                "q": "«Come usare IT-Wallet su App IO»: qual è l’errore più comune da evitare?",
-                "a": "Pensare che basti una foto o screenshot del documento fisico."
-            },
-            {
-                "q": "«Come usare IT-Wallet su App IO»: cosa devo avere a portata di mano?",
-                "a": "Credenziali SPID o PIN CIE; smartphone connesso a internet; SPID o CIE attiva; smartphone con App IO aggiornata."
             }
         ]
     },
@@ -1267,14 +1195,6 @@ export const LESSON_COMPLETIONS: Record<string, Completion> = {
             }
         ]
     },
-    "malattia-certificato-telematico": {
-        "checklist": [
-            "Vai dal medico di base (o pronto soccorso in caso di ricovero) già dal primo giorno di malattia",
-            "Il medico trasmette il certificato telematico all’INPS rilasciandoti il numero di protocollo (PUC)",
-            "Comunica tempestivamente l’assenza e il PUC al datore di lavoro secondo le modalità aziendali o del tuo CCNL",
-            "Rispetta le fasce di reperibilità per le visite fiscali (per privati e pubblici verificate sulle circolari INPS vigenti)"
-        ]
-    },
     "maternita-paternita-base": {
         "commonErrors": [
             "Presentare la domanda all'INPS dopo l'inizio del congedo: per alcuni periodi si rischia di perdere l'indennità.",
@@ -1298,29 +1218,6 @@ export const LESSON_COMPLETIONS: Record<string, Completion> = {
             }
         ]
     },
-    "lavoro-nero-tutele": {
-        "commonErrors": [
-            "Non conservare prove del lavoro svolto (messaggi, turni, pagamenti, testimoni): senza prove è difficile far valere i diritti.",
-            "Aspettare anni prima di agire: i crediti di lavoro hanno termini di prescrizione.",
-            "Pensare che senza contratto non si abbia alcun diritto: retribuzione e contributi spettano comunque per il lavoro effettivamente prestato."
-        ],
-        "checklist": [
-            "Il lavoro nero non ti dà contributi pensione, assicurazione INAIL e tutele in caso di licenziamento",
-            "Se lavori in nero, puoi richiedere la regolarizzazione tramite i sindacati",
-            "Puoi inviare una segnalazione (esposto) all'Ispettorato Nazionale del Lavoro (INL)",
-            "Conserva prove del lavoro svolto (messaggi, testimoni, foto)"
-        ],
-        "faqs": [
-            {
-                "q": "«Lavoro nero: orientamento e tutele»: qual è l’errore più comune da evitare?",
-                "a": "Non conservare prove del lavoro svolto (messaggi, turni, pagamenti, testimoni): senza prove è difficile far valere i diritti."
-            },
-            {
-                "q": "«Lavoro nero: orientamento e tutele»: qual è il primo passo?",
-                "a": "Il lavoro nero non ti dà contributi pensione, assicurazione INAIL e tutele in caso di licenziamento."
-            }
-        ]
-    },
     "ccnl-contratto-ricerca": {
         "checklist": [
             "CCNL esatto e livello individuati",
@@ -1338,7 +1235,7 @@ export const LESSON_COMPLETIONS: Record<string, Completion> = {
             },
             {
                 "q": "«Passaporto: richiesta e rinnovo»: qual è l’errore più comune da evitare?",
-                "a": "Sottovalutare i tempi di attesa for l'appuntamento."
+                "a": "Sottovalutare i tempi di attesa per l'appuntamento."
             },
             {
                 "q": "«Passaporto: richiesta e rinnovo»: a chi posso chiedere aiuto?",
@@ -1347,26 +1244,6 @@ export const LESSON_COMPLETIONS: Record<string, Completion> = {
             {
                 "q": "«Passaporto: richiesta e rinnovo»: cosa devo avere a portata di mano?",
                 "a": "Modulo stampato della richiesta; documento di identità valido e fotocopia; 2 foto tessera identiche e recenti; ricevuta del pagamento pagoPA di 42,70€."
-            }
-        ]
-    },
-    "cambio-residenza-online": {
-        "faqs": [
-            {
-                "q": "«Cambio residenza online (ANPR)»: in quali casi serve?",
-                "a": "Quando ti trasferisci stabilmente in una nuova abitazione."
-            },
-            {
-                "q": "«Cambio residenza online (ANPR)»: qual è l’errore più comune da evitare?",
-                "a": "Sbagliare l'indicazione del titolo di occupazione dell'immobile."
-            },
-            {
-                "q": "«Cambio residenza online (ANPR)»: a chi posso chiedere aiuto?",
-                "a": "Puoi rivolgerti a: ufficio Anagrafe del Comune; supporto tecnico ANPR. Chiedilo soprattutto se il sistema restituisce errori sui dati anagrafici esistenti."
-            },
-            {
-                "q": "«Cambio residenza online (ANPR)»: cosa devo avere a portata di mano?",
-                "a": "Credenziali SPID/CIE/CNS; dati catastali dell'immobile o estremi registrazione contratto affitto; documenti di identità di tutti i componenti che si trasferiscono."
             }
         ]
     },
@@ -1427,26 +1304,6 @@ export const LESSON_COMPLETIONS: Record<string, Completion> = {
             {
                 "q": "«Tessera sanitaria europea (TEAM)»: cosa devo avere a portata di mano?",
                 "a": "Tessera Sanitaria valida; documento di identità."
-            }
-        ]
-    },
-    "cie-pin-puk-smarriti": {
-        "faqs": [
-            {
-                "q": "«CIE: PIN/PUK smarriti»: in quali casi serve?",
-                "a": "Quando hai perso i fogli ricevuti durante la richiesta o la consegna della CIE."
-            },
-            {
-                "q": "«CIE: PIN/PUK smarriti»: qual è l’errore più comune da evitare?",
-                "a": "Confondere PIN (per accesso) e PUK (per sbloccare il PIN)."
-            },
-            {
-                "q": "«CIE: PIN/PUK smarriti»: a chi posso chiedere aiuto?",
-                "a": "Puoi rivolgerti a: ufficio Anagrafe del Comune; supporto portale CIE. Chiedilo soprattutto se non riesci a recuperare i codici tramite app."
-            },
-            {
-                "q": "«CIE: PIN/PUK smarriti»: cosa devo avere a portata di mano?",
-                "a": "La Carta di Identità Elettronica fisica; smartphone con NFC; email o numero di cellulare forniti al momento della richiesta."
             }
         ]
     },
@@ -1604,26 +1461,6 @@ export const LESSON_COMPLETIONS: Record<string, Completion> = {
             {
                 "q": "«IT-Wallet su App IO: patente e tessera sanitaria digitale»: cosa devo avere a portata di mano?",
                 "a": "Identità digitale SPID o carta d'identità elettronica CIE con PIN/PUK; smartphone con sistema operativo aggiornato e fotocamera/biometria attiva; numero della patente o codice fiscale."
-            }
-        ]
-    },
-    "busta-paga-lettura-guida": {
-        "faqs": [
-            {
-                "q": "«Come leggere una busta paga base»: quanto tempo serve?",
-                "a": "Tempi indicativi: 15 minuti."
-            },
-            {
-                "q": "«Come leggere una busta paga base»: quanto costa?",
-                "a": "Gratuito."
-            },
-            {
-                "q": "«Come leggere una busta paga base»: qual è l’errore più comune da evitare?",
-                "a": "Confondere il \"Lordo\" con il \"Netto\"."
-            },
-            {
-                "q": "«Come leggere una busta paga base»: cosa devo avere a portata di mano?",
-                "a": "L'ultima busta paga ricevuta; il contratto di assunzione per verificare il livello; avere un contratto di lavoro subordinato; ricevere regolarmente il cedolino (cartaceo o digitale)."
             }
         ]
     },
@@ -2032,7 +1869,7 @@ export const LESSON_COMPLETIONS: Record<string, Completion> = {
             },
             {
                 "q": "«Come disconoscere un’operazione bancaria»: quanto tempo serve?",
-                "a": "Tempi indicativi: 30 minuti per la pratica, fino a 30 giorni per il rimborso."
+                "a": "Tempi indicativi: 30 minuti per la pratica. La banca deve rimborsarti entro il giorno lavorativo successivo, salvo un motivato sospetto di frode."
             },
             {
                 "q": "«Come disconoscere un’operazione bancaria»: quanto costa?",
@@ -2713,26 +2550,6 @@ export const LESSON_COMPLETIONS: Record<string, Completion> = {
             {
                 "q": "«Kit postale permesso soggiorno»: qual è l’errore più comune da evitare?",
                 "a": "Sbagliare il codice della provincia o dello stato estero."
-            }
-        ]
-    },
-    "codice-fiscale-stranieri-immigrazione": {
-        "faqs": [
-            {
-                "q": "«Codice fiscale per stranieri»: in quali casi serve?",
-                "a": "Subito dopo l'arrivo in Italia, è prioritario per qualsiasi contratto."
-            },
-            {
-                "q": "«Codice fiscale per stranieri»: dove si fa?",
-                "a": "Agenzia delle Entrate (qualsiasi ufficio territoriale)."
-            },
-            {
-                "q": "«Codice fiscale per stranieri»: quanto tempo serve?",
-                "a": "Tempi indicativi: 30 minuti (più eventuale coda)."
-            },
-            {
-                "q": "«Codice fiscale per stranieri»: qual è l’errore più comune da evitare?",
-                "a": "Riportare male il nome o cognome (deve corrispondere esattamente al passaporto)."
             }
         ]
     },
@@ -3570,26 +3387,6 @@ export const LESSON_COMPLETIONS: Record<string, Completion> = {
             }
         ]
     },
-    "invalidita-civile-base": {
-        "faqs": [
-            {
-                "q": "«Invalidità civile: domanda base»: in quali casi serve?",
-                "a": "Quando le condizioni di salute riducono sensibilmente l'autonomia della persona."
-            },
-            {
-                "q": "«Invalidità civile: domanda base»: dove si fa?",
-                "a": "Dal medico di base. Se serve anche la domanda, sul sito INPS o da un patronato."
-            },
-            {
-                "q": "«Invalidità civile: domanda base»: quanto tempo serve?",
-                "a": "Tempi indicativi: 1 ora per la parte burocratica, 3-6 mesi per l'esito."
-            },
-            {
-                "q": "«Invalidità civile: domanda base»: qual è l’errore più comune da evitare?",
-                "a": "Lasciar passare il 31 dicembre 2026 con un vecchio certificato e senza domanda: il certificato non si può più usare."
-            }
-        ]
-    },
     "accompagnamento-orientamento": {
         "faqs": [
             {
@@ -3607,26 +3404,6 @@ export const LESSON_COMPLETIONS: Record<string, Completion> = {
             {
                 "q": "«Accompagnamento: orientamento»: qual è l’errore più comune da evitare?",
                 "a": "Confondere l'accompagnamento con la pensione di invalidità (che invece ha limiti di reddito)."
-            }
-        ]
-    },
-    "legge-104-orientamento": {
-        "faqs": [
-            {
-                "q": "«Legge 104: orientamento»: in quali casi serve?",
-                "a": "Appena ottenuto il verbale che riconosce la gravità dell'handicap."
-            },
-            {
-                "q": "«Legge 104: orientamento»: dove si fa?",
-                "a": "Sito INPS e comunicazione al Datore di Lavoro."
-            },
-            {
-                "q": "«Legge 104: orientamento»: quanto tempo serve?",
-                "a": "Tempi indicativi: 20 minuti per la domanda online."
-            },
-            {
-                "q": "«Legge 104: orientamento»: qual è l’errore più comune da evitare?",
-                "a": "Non presentare la domanda all'INPS pensando che basti dare il verbale al datore di lavoro."
             }
         ]
     },
@@ -3972,43 +3749,6 @@ export const LESSON_COMPLETIONS: Record<string, Completion> = {
             {
                 "q": "«DSU precompilata: come prepararla»: qual è il primo passo?",
                 "a": "Accedi al Portale Unico ISEE su inps.it."
-            }
-        ]
-    },
-    "documenti-necessari-isee": {
-        "commonErrors": [
-            "Indicare saldi e giacenze medie dell'anno sbagliato: l'ISEE usa il secondo anno precedente.",
-            "Dimenticare conti, libretti o carte prepagate con IBAN intestati ai componenti del nucleo.",
-            "Non verificare la composizione del nucleo familiare anagrafico prima di firmare la DSU."
-        ],
-        "faqs": [
-            {
-                "q": "«Documenti necessari per ISEE»: qual è l’errore più comune da evitare?",
-                "a": "Indicare saldi e giacenze medie dell'anno sbagliato: l'ISEE usa il secondo anno precedente."
-            },
-            {
-                "q": "«Documenti necessari per ISEE»: cosa devo avere a portata di mano?",
-                "a": "Codice Fiscale e Documento d’identità del dichiarante; codice Fiscale di tutti i componenti del nucleo familiare; contratto di affitto registrato (se in affitto); saldo e giacenza media dei conti correnti (al 31/12 di due anni prima)."
-            },
-            {
-                "q": "«Documenti necessari per ISEE»: qual è il primo passo?",
-                "a": "Recupera i dati bancari (saldi e giacenza media) del secondo anno precedente."
-            }
-        ]
-    },
-    "isee-universitario-guida": {
-        "faqs": [
-            {
-                "q": "«ISEE universitario»: in quali casi serve?",
-                "a": "Va fatto ogni anno, solitamente entro ottobre/novembre (controlla le scadenze del tuo Ateneo)."
-            },
-            {
-                "q": "«ISEE universitario»: qual è l’errore più comune da evitare?",
-                "a": "Non barrare la casella specifica per l'università."
-            },
-            {
-                "q": "«ISEE universitario»: qual è il primo passo?",
-                "a": "Inizia una normale DSU per ISEE ordinario."
             }
         ]
     },
@@ -4925,26 +4665,6 @@ export const LESSON_COMPLETIONS: Record<string, Completion> = {
             }
         ]
     },
-    "cambio-residenza-procedura": {
-        "faqs": [
-            {
-                "q": "Cosa succede se non faccio la verifica?",
-                "a": "La pratica può essere respinta e la residenza non confermata."
-            },
-            {
-                "q": "«Come fare il cambio di residenza»: quanto tempo serve?",
-                "a": "Tempi indicativi: 20 minuti online."
-            },
-            {
-                "q": "«Come fare il cambio di residenza»: quanto costa?",
-                "a": "Gratis."
-            },
-            {
-                "q": "«Come fare il cambio di residenza»: qual è l’errore più comune da evitare?",
-                "a": "Indirizzo incompleto."
-            }
-        ]
-    },
     "telefono-rubato-primi-passi": {
         "faqs": [
             {
@@ -4962,26 +4682,6 @@ export const LESSON_COMPLETIONS: Record<string, Completion> = {
             {
                 "q": "«Cosa fare nei primi 10 minuti»: qual è l’errore più comune da evitare?",
                 "a": "Aspettare sperando di ritrovarlo."
-            }
-        ]
-    },
-    "busta-paga-basi": {
-        "faqs": [
-            {
-                "q": "Cosa è la RAL?",
-                "a": "La retribuzione lorda prima di tasse e contributi."
-            },
-            {
-                "q": "«Le voci fondamentali della busta paga»: quanto tempo serve?",
-                "a": "Tempi indicativi: 10 minuti."
-            },
-            {
-                "q": "«Le voci fondamentali della busta paga»: quanto costa?",
-                "a": "Gratis."
-            },
-            {
-                "q": "«Le voci fondamentali della busta paga»: qual è l’errore più comune da evitare?",
-                "a": "Confondere il lordo con il netto."
             }
         ]
     },

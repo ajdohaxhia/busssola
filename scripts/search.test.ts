@@ -7,7 +7,7 @@ const ITEMS: SearchItem[] = [
     {
         title: 'SPID: come richiederlo e recuperarlo',
         summary: 'Identità digitale gratuita o a pagamento presso i gestori accreditati AgID.',
-        url: '/modelli/spid/',
+        url: '/moduli/modulo-09-documenti-identita/come-richiedere-lo-spid/',
         type: 'modello',
         category: 'Documenti',
         keywords: 'identita digitale agid',
@@ -15,7 +15,7 @@ const ITEMS: SearchItem[] = [
     {
         title: 'ISEE e DSU: come fare la dichiarazione',
         summary: 'Attestazione ISEE necessaria per bonus, assegno unico e prestazioni universitarie.',
-        url: '/modelli/isee-dsu-mini/',
+        url: '/moduli/modulo-23-bonus-isee/isee-cose-e-quando-serve/',
         type: 'modello',
         category: 'Bonus e ISEE',
         keywords: 'dsu precompilata inps',
@@ -31,7 +31,7 @@ const ITEMS: SearchItem[] = [
     {
         title: '730 precompilato: guida alla dichiarazione',
         summary: 'Come consultare, correggere e inviare il modello 730 precompilato.',
-        url: '/modelli/730-precompilato/',
+        url: '/moduli/modulo-25-fisco-cittadini/730-precompilato-orientamento-base/',
         type: 'modello',
         category: 'Soldi',
         keywords: 'agenzia entrate dichiarazione redditi',
@@ -63,7 +63,7 @@ test('query vuota non restituisce risultati', () => {
 
 test('una parola chiave esatta trova la pagina giusta', () => {
     const results = searchItems(INDEXED, 'spid')
-    assert.equal(results[0]?.url, '/modelli/spid/')
+    assert.equal(results[0]?.url, '/moduli/modulo-09-documenti-identita/come-richiedere-lo-spid/')
 })
 
 test('una domanda naturale trova lo strumento bonus', () => {
@@ -81,7 +81,7 @@ test('il filtro per tipo esclude gli altri contenuti', () => {
 
 test('la ricerca senza accenti trova il termine accentato', () => {
     const results = searchItems(INDEXED, 'identita')
-    assert.ok(results.some((item) => item.url === '/modelli/spid/'))
+    assert.ok(results.some((item) => item.url === '/moduli/modulo-09-documenti-identita/come-richiedere-lo-spid/'))
 })
 
 test('la ricerca inglese usa stopword inglesi e trova risultati pertinenti', () => {
@@ -125,7 +125,7 @@ test('la ricerca inglese trova termini italiani e sinonimi inglesi', () => {
             {
                 title: 'SPID Application Kit',
                 summary: 'What you need to obtain SPID: identity document, Tessera Sanitaria and Codice Fiscale.',
-                url: '/en/templates/spid/',
+                url: '/en/guides/identity-documents/how-to-get-spid/',
                 type: 'modello',
                 category: 'Templates',
                 keywords: 'kit richiesta spid agid cie tessera sanitaria codice fiscale',
@@ -150,13 +150,13 @@ test('la ricerca inglese trova termini italiani e sinonimi inglesi', () => {
         '/en/guides/identity-documents/online-change-of-residence-anpr/',
     )
     assert.ok(
-        searchItems(bilingualItems, 'tax code', 'all', 10, 'en').some((i) => i.url === '/en/templates/spid/'),
+        searchItems(bilingualItems, 'tax code', 'all', 10, 'en').some((i) => i.url === '/en/guides/identity-documents/how-to-get-spid/'),
     )
     assert.ok(
-        searchItems(bilingualItems, 'health card', 'all', 10, 'en').some((i) => i.url === '/en/templates/spid/'),
+        searchItems(bilingualItems, 'health card', 'all', 10, 'en').some((i) => i.url === '/en/guides/identity-documents/how-to-get-spid/'),
     )
     assert.ok(
-        searchItems(bilingualItems, 'ID card', 'all', 10, 'en').some((i) => i.url === '/en/templates/spid/'),
+        searchItems(bilingualItems, 'ID card', 'all', 10, 'en').some((i) => i.url === '/en/guides/identity-documents/how-to-get-spid/'),
     )
     assert.equal(
         searchItems(bilingualItems, 'residence permit', 'all', 10, 'en')[0]?.url,
@@ -186,7 +186,7 @@ test('la ricerca inglese gestisce nuovi sinonimi EHIC, PEC, firma digitale e cit
             {
                 title: 'PEC Certified Email Kit',
                 summary: 'Certified email with legal force equivalent to registered post.',
-                url: '/en/templates/pec/',
+                url: '/en/guides/identity-documents-advanced/pec-certified-email-guide/',
                 type: 'modello',
                 category: 'Templates',
                 keywords: 'posta elettronica certificata agid inad',
@@ -208,7 +208,7 @@ test('la ricerca inglese gestisce nuovi sinonimi EHIC, PEC, firma digitale e cit
     )
     assert.equal(
         searchItems(extendedItems, 'certified email', 'all', 10, 'en')[0]?.url,
-        '/en/templates/pec/',
+        '/en/guides/identity-documents-advanced/pec-certified-email-guide/',
     )
 })
 
@@ -234,7 +234,7 @@ test('la ricerca inglese Fase 2B trova casa, sanita, busta paga, dimissioni e na
             {
                 title: 'Core lines on your monthly payslip',
                 summary: 'Understand RAL, IRPEF tax, INPS contributions and net pay on your cedolino.',
-                url: '/en/guides/understanding-your-payslip/core-payslip-lines/',
+                url: '/en/guides/work-and-unemployment/how-to-read-an-italian-payslip/',
                 type: 'lezione',
                 category: 'Money',
                 keywords: 'busta paga cedolino ral irpef inps',
@@ -242,7 +242,7 @@ test('la ricerca inglese Fase 2B trova casa, sanita, busta paga, dimissioni e na
             {
                 title: 'Online Resignation Kit (Dimissioni telematiche)',
                 summary: 'Submit mandatory online resignations through the Ministry of Labour portal.',
-                url: '/en/templates/online-resignation/',
+                url: '/en/guides/work-and-unemployment/submit-online-resignation/',
                 type: 'modello',
                 category: 'Templates',
                 keywords: 'dimissioni telematiche ccnl preavviso lavoro',
@@ -264,15 +264,15 @@ test('la ricerca inglese Fase 2B trova casa, sanita, busta paga, dimissioni e na
     )
     assert.equal(
         searchItems(fase2bItems, 'payslip', 'all', 10, 'en')[0]?.url,
-        '/en/guides/understanding-your-payslip/core-payslip-lines/',
+        '/en/guides/work-and-unemployment/how-to-read-an-italian-payslip/',
     )
     assert.equal(
         searchItems(fase2bItems, 'busta paga', 'all', 10, 'en')[0]?.url,
-        '/en/guides/understanding-your-payslip/core-payslip-lines/',
+        '/en/guides/work-and-unemployment/how-to-read-an-italian-payslip/',
     )
     assert.equal(
         searchItems(fase2bItems, 'resignation', 'all', 10, 'en')[0]?.url,
-        '/en/templates/online-resignation/',
+        '/en/guides/work-and-unemployment/submit-online-resignation/',
     )
 })
 
@@ -362,7 +362,7 @@ test('la ricerca inglese Fase 3 trova fisco, bonus ISEE, pensioni, cartelle AdeR
             {
                 title: 'ISEE / DSU Mini 2026 Preparation Kit',
                 summary: 'What to prepare for the precompiled DSU household financial declaration.',
-                url: '/en/templates/isee-dsu-mini/',
+                url: '/en/guides/benefits-and-isee/what-is-isee-and-when-you-need-it/',
                 type: 'modello',
                 category: 'Templates',
                 keywords: 'isee dsu precompilata assegno unico inps',
@@ -420,7 +420,7 @@ test('la ricerca inglese Fase 3 trova fisco, bonus ISEE, pensioni, cartelle AdeR
 
     assert.equal(
         searchItems(fase3Items, 'isee', 'all', 10, 'en')[0]?.url,
-        '/en/templates/isee-dsu-mini/',
+        '/en/guides/benefits-and-isee/what-is-isee-and-when-you-need-it/',
     )
     assert.equal(
         searchItems(fase3Items, 'tax return', 'all', 10, 'en')[0]?.url,

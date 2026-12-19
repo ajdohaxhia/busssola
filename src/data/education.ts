@@ -442,7 +442,7 @@ export const TEACHER_PLANS: TeacherPlan[] = [
         lessons: [
             { moduleId: 'modulo-09-documenti-identita', lessonId: 'spid-request' },
             { moduleId: 'modulo-09-documenti-identita', lessonId: 'pagopa-payment' },
-            { moduleId: 'modulo-09-documenti-identita', lessonId: 'it-wallet-documenti-digitali' },
+            { moduleId: 'modulo-11-documenti-identita-avanzata', lessonId: 'it-wallet-documenti-digitali-app-io' },
         ],
         moduleLink: '/moduli/modulo-09-documenti-identita/',
         extensions: [

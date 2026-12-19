@@ -45,7 +45,7 @@ export const EN_MODULO_03: EnglishModuleTranslation = {
             ],
             commonErrors: [
                 'Trusting a message merely because it displays genuine-looking official logos',
-                'Assuming an SMS text message is safer than an email',
+                'Assuming an SMS text message is safer than an email, even when it appears in the same conversation as genuine messages from INPS or the Agenzia delle Entrate: the sender can be faked (spoofing)',
             ],
             dontDo: [
                 'Never click links sent in messages to “unlock” an account',
@@ -119,6 +119,7 @@ export const EN_MODULO_03: EnglishModuleTranslation = {
             ],
             dontDo: [
                 'Do not trust notices demanding payment in cryptocurrency or via PostePay top-ups',
+                'Do not pay fines announced by an SMS in the name of SEND: SEND never asks you to pay through a link in a text message. Check genuine notifications only in App IO or by logging in to notifichedigitali.it with SPID or CIE',
             ],
             ifYouHaveProblems: [
                 'If you are unsure, contact the URP (Ufficio Relazioni con il Pubblico — public enquiries office) of the creditor authority named on the notice',
@@ -133,6 +134,11 @@ export const EN_MODULO_03: EnglishModuleTranslation = {
                     title: 'pagoPA Security',
                     organization: 'pagoPA S.p.A.',
                     usedFor: 'Fraud indicators',
+                },
+                {
+                    title: 'SEND — Digital Notifications Service',
+                    organization: 'PagoPA S.p.A.',
+                    usedFor: 'How genuine notifications are received and read',
                 },
             ],
             faqs: [
@@ -277,7 +283,7 @@ export const EN_MODULO_03: EnglishModuleTranslation = {
             ],
             askHelpWhen: [
                 'If you spot parking meters or public signs clearly tampered with using overlaid stickers',
-                'If you scanned a suspicious QR code and entered your payment card details',
+                'If you scanned a suspicious QR code and entered your payment card details: block the card and check your statement, as these sites often set up recurring subscriptions or fraudulent charges from outside the EU',
             ],
             whoCanHelp: [
                 'Your Comune’s Polizia Locale (municipal police, to report physical tampering)',
@@ -295,6 +301,11 @@ export const EN_MODULO_03: EnglishModuleTranslation = {
                     title: 'Polizia Postale — Alerts on Quishing and Forged QR Codes',
                     organization: 'Polizia Postale',
                     usedFor: 'Fraud mechanics and protection guidelines',
+                },
+                {
+                    title: 'CERT-AgID — Alert on the Quishing Threat',
+                    organization: 'CERT-AgID',
+                    usedFor: 'Safety advice',
                 },
             ],
             faqs: [
@@ -314,6 +325,10 @@ export const EN_MODULO_03: EnglishModuleTranslation = {
                     q: '“Quishing: Spotting Fake QR Codes on Parking Meters and Fines”: what do I need to hand?',
                     a: 'The official parking or mobility operator app (e.g. EasyPark, MooneyGo or municipal app), your vehicle number plate and the parking zone code.',
                 },
+                {
+                    q: 'I found a fine with a QR code on my windscreen: how do I pay it safely?',
+                    a: 'Do not scan the QR code: type the notice’s IUV code yourself on your Comune’s website, in your banking app or in App IO. Fake fine notices also turn up in letterboxes, with fake Comune or Polizia Locale logos.',
+                },
             ],
         },
         'malware-apk-falso-app-io-pec-truffa': {
@@ -330,7 +345,11 @@ export const EN_MODULO_03: EnglishModuleTranslation = {
                 'Always check the address bar: genuine Agenzia delle Entrate and public-body portals end in `.gov.it` or `.italia.it` (watch out for lookalike domains or fake Google Play Protect badges painted on web pages).',
                 'In tax-related PEC (certified email) messages, check the exact sender domain: AdER (Agenzia delle Entrate-Riscossione) sends exclusively from `@pec.agenziariscossione.gov.it`, whereas addresses such as `pec.dp2romarimborsiagenziaentrate.it` are scams.',
                 'Never fill in or reply to forms asking for business or personal data in response to PEC emails promising “simulated IRAP tax refunds”.',
-                'If you installed an unknown `.apk` file on Android, disconnect your phone immediately (flight mode), revoke Accessibility permissions for the suspicious app and contact your bank.',
+                'If you installed an unknown `.apk` file on Android, disconnect your phone immediately (flight mode), revoke Accessibility permissions for the suspicious app, uninstall it (or restore the phone to factory settings), change your banking passwords from another, clean device and contact your bank.',
+            ],
+            warningSigns: [
+                'A PEC with a .zip attachment about invoices or payment reminders: electronic invoices arrive through the SDI (Italy’s e-invoicing exchange system) as .xml or .xml.p7m files, not as a .zip archive.',
+                'A PEC “from the Public Prosecutor’s Office” or “from the Polizia Postale” asking a hotel or estate agency for its clients’ documents within a few hours and threatening criminal consequences: check by calling the office on the contact details published on its official website.',
             ],
             officialLinksV2: [
                 {
@@ -353,6 +372,9 @@ export const EN_MODULO_03: EnglishModuleTranslation = {
             dontDo: [
                 'Do not disable Android security settings to sideload `.apk` packages sent through browsers or messaging chats',
             ],
+            ifYouHaveProblems: [
+                'If you opened the attachment or the file downloaded from a suspicious PEC, disconnect the computer from the network, tell whoever manages your IT security, keep the original PEC and report it to CERT-AgID (malware@cert-agid.gov.it).',
+            ],
             checklist: [
                 'App IO updated only via the official app store',
                 'PEC sender domain checked before opening attachments',
@@ -369,6 +391,21 @@ export const EN_MODULO_03: EnglishModuleTranslation = {
                     organization: 'Agenzia delle Entrate',
                     usedFor: 'Spotting fake tax PEC emails',
                 },
+                {
+                    title: 'CERT-AGID — Fake Payment Reminders via PEC: HTML Attachments Spreading MintsLoader on Windows, 15 December 2026',
+                    organization: 'AgID',
+                    usedFor: 'New campaign of 14 December, how it works and countermeasures',
+                },
+                {
+                    title: 'CERT-AgID — Fake Requests for Confidential Documents via PEC in the Name of the Rome Public Prosecutor’s Office',
+                    organization: 'AgID',
+                    usedFor: 'Campaign description and guidance',
+                },
+                {
+                    title: 'MintsLoader Malware Alert via PEC',
+                    organization: 'CERT-AGID',
+                    usedFor: 'Identifying threats and PEC attack vectors',
+                },
             ],
             faqs: [
                 {
@@ -382,6 +419,10 @@ export const EN_MODULO_03: EnglishModuleTranslation = {
                 {
                     q: '“Fake IO App (.apk) and Fake Tax PECs: How to Stay Safe”: what is the first step?',
                     a: 'Never download apps or `.apk` files from websites or links sent by message: App IO installs and updates only via Google Play Store or the Apple App Store.',
+                },
+                {
+                    q: 'Is a PEC from a genuine mailbox always safe?',
+                    a: 'No: scammers also use genuine but hacked PEC mailboxes, which get past spam filters. In December 2026 CERT-AgID reported fake payment reminders (e.g. “Avviso: fattura ancora in attesa di pagamento”, meaning “invoice still awaiting payment”) with a .zip attachment: inside is a page that, on Windows, downloads a JavaScript file: if you open it, it installs the MintsLoader malware. PEC guarantees sending and delivery, not that the attachment is safe: if in doubt, call the sender on a number you already know.',
                 },
             ],
             newcomersNote:
@@ -397,9 +438,9 @@ export const EN_MODULO_03: EnglishModuleTranslation = {
             mainEntity: 'CERT-AgID / Agenzia delle Entrate',
             summary: 'How to protect yourself from fake CIE Level 2 logins impersonating Agenzia delle Entrate, fake Cloudflare CAPTCHAs (ClickFix) running PowerShell commands, and cloned InfoCamere portals.',
             steps: [
-                'Always inspect the URL before entering CIE credentials: genuine CIE Level 2 login happens strictly on `entrata.cie.interno.gov.it`, never on pages opened from SMS or tax email links.',
+                'Always inspect the URL before entering CIE credentials: genuine CIE Level 2 login happens strictly on `entrata.cie.interno.gov.it`, never on pages opened from SMS or tax email links. A fake page can seem “live”: scammers run it in real time (including via Telegram), fake error messages and ask for extra checks by SMS, email or app, so do not enter any code if the domain is not the right one.',
                 'If a portal promises an IRPEF tax refund and asks for your payment card number, expiry date and CVV code, close it immediately: genuine tax refunds are paid only to the IBAN saved in your reserved area or 730 return.',
-                'Never run commands prompted by bogus Cloudflare CAPTCHA popups (“ClickFix”: press Windows+X, open PowerShell, press CTRL+V): no legitimate bot check ever asks you to open your system terminal.',
+                'Never run commands prompted by bogus Cloudflare CAPTCHA popups (“ClickFix”: press Windows+X, open PowerShell, press CTRL+V): no legitimate bot check ever asks you to open your system terminal, not even on websites that look trustworthy (it happened on a subdomain of an Italian school).',
                 'On Chamber of Commerce portals (InfoCamere / Registro Imprese), watch out for pages where SPID, CIE and CNS buttons are broken or disabled, forcing you into username/password entry.',
                 'Check PagoPA fines or INPS/SEND official notices only by opening App IO manually or going directly to `notifichedigitali.it`.',
             ],
@@ -425,6 +466,9 @@ export const EN_MODULO_03: EnglishModuleTranslation = {
                 'Never enter payment card numbers or CVV codes to claim alleged tax credits',
                 'Never paste instructions copied from web pages into PowerShell, CMD or Terminal',
             ],
+            ifYouHaveProblems: [
+                'If you entered your card details on a fake IRPEF refund portal, block the card with your bank straight away and report the incident on commissariatodips.it.',
+            ],
             checklist: [
                 'Verified entrata.cie.interno.gov.it before logging in with CIE',
                 'No command copied from a browser pasted into Terminal',
@@ -440,6 +484,11 @@ export const EN_MODULO_03: EnglishModuleTranslation = {
                     title: 'CERT-AgID — ClickFix: Fake Cloudflare Check Distributes Olympic 0.1.0 RAT',
                     organization: 'CERT-AgID',
                     usedFor: 'Defending against ClickFix attacks via PowerShell',
+                },
+                {
+                    title: 'CERT-AgID — CIE Digital Identity Targeted by Interactive Phishing',
+                    organization: 'CERT-AgID',
+                    usedFor: 'Technical analysis of the CIE phishing panel',
                 },
             ],
             faqs: [

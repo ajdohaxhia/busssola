@@ -234,10 +234,10 @@ export const modulo_06_stalking_doxxing: Module = {
             ],
             steps: [
                 'Se c’è un pericolo immediato, chiama il 112. Per ascolto e orientamento su violenza o stalking, chiama il 1522 o usa la chat su https://www.1522.eu/.',
-                'Il servizio è gratuito da fisso o cellulare (attivo 24/7 in italiano, inglese, francese, spagnolo, arabo, tedesco e altre lingue su appuntamento); la chat è anonima e accessibile dal portale.',
+                'Il servizio è gratuito e anonimo da fisso o cellulare (attivo 24/7 in italiano, inglese, francese, spagnolo, arabo, tedesco e altre lingue su appuntamento); la chat è anonima e accessibile dal portale, che in alto ha il pulsante di uscita rapida «ESCI DAL SITO». Per il primo ascolto non servono documenti.',
                 'Consulta la mappatura ufficiale dei Centri Antiviolenza su 1522.eu/centri-antiviolenza/mappa.html o sulla rete D.i.Re per colloquio riservato, supporto psicologico e eventuale ospitalità in Casa Rifugio.',
-                'Chiedi al Centro Antiviolenza e ai servizi sociali comunali l’attivazione del Reddito di Libertà INPS e del Microcredito di Libertà (microcredito.gov.it/mdl/) oltre ai percorsi di inclusione bancaria previsti dal Protocollo DPO-ABI.',
-                'Se lavori, richiedi la certificazione del percorso di protezione per fruire fino a 90 giorni lavorativi retribuiti di congedo in 3 anni (art. 24 D.Lgs. 80/2015) e sappi che per i reati di violenza di genere e stalking spetta il patrocinio a spese dello Stato in deroga ai limiti di reddito (art. 76 co. 4-ter D.P.R. 115/2002).',
+                'Chiedi al Centro Antiviolenza e ai servizi sociali comunali l’attivazione del Reddito di Libertà INPS e del Microcredito di Libertà (microcredito.gov.it/mdl/) oltre ai percorsi di inclusione bancaria previsti dal Protocollo DPO-ABI. Il Reddito di Libertà è compatibile con Assegno di Inclusione e NASpI.',
+                'Se lavori, richiedi la certificazione del percorso di protezione (la rilasciano servizi sociali, Centro Antiviolenza o Casa Rifugio) per fruire fino a 90 giorni lavorativi retribuiti di congedo in 3 anni (art. 24 D.Lgs. 80/2015) e sappi che per i reati di violenza di genere e stalking spetta il patrocinio a spese dello Stato in deroga ai limiti di reddito (art. 76 co. 4-ter D.P.R. 115/2002).',
             ],
             doNow: [
                 'Se temi che il dispositivo sia controllato, quando puoi farlo in sicurezza usa un dispositivo a cui l’altra persona non ha accesso. La navigazione in incognito non protegge dal monitoraggio del dispositivo.',
@@ -292,6 +292,7 @@ export const modulo_06_stalking_doxxing: Module = {
             faqs: [
                 { q: 'Devo aver già sporto denuncia per chiamare il 1522 o andare in un Centro Antiviolenza?', a: 'No. Il contatto con il 1522 e con i Centri Antiviolenza è gratuito, riservato e non comporta alcun obbligo di denuncia: serve prima di tutto a proteggerti e informarti.' },
                 { q: 'Chi subisce stalking o violenza può avere l’avvocato gratis anche se supera i limiti di reddito ISEE?', a: 'Sì: nei procedimenti penali per maltrattamenti, atti persecutori (stalking), violenza sessuale e reati correlati, l’art. 76 comma 4-ter del D.P.R. 115/2002 consente l’ammissione al patrocinio a spese dello Stato alla persona offesa anche in deroga ai limiti di reddito.' },
+                { q: 'Posso chiedere l’ammonimento del Questore senza querela?', a: 'Sì. Per stalking o violenza domestica puoi chiederlo anche senza sporgere querela e senza avvocato. Se li hai, porta screenshot, messaggi, referti o verbali di intervento: aiutano, ma non sono indispensabili per chiedere aiuto.' },
             ],
             sources: [
                 {

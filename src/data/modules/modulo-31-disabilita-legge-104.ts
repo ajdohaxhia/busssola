@@ -22,6 +22,11 @@ export const modulo_31_disabilita_legge_104: Module = {
             estimatedMinutes: 16,
             mainEntity: 'INPS',
             summary: 'Fino al 31 dicembre 2026, nelle province fuori dalla sperimentazione, il certificato introduttivo va abbinato alla domanda telematica INPS. Dal 1° gennaio 2027 basta il nuovo certificato inviato dal medico. Segue l’accertamento sanitario. Non è una procedura d’emergenza.',
+            whatToPrepare: [
+                'La ricevuta del certificato medico introduttivo con il numero del certificato: chiedila al medico',
+                'SPID o CIE se presenti tu la domanda; la delega INPS se la presenta un familiare per te',
+                'La documentazione clinica recente, compresi i referti specialistici aggiornati, da portare alla visita',
+            ],
             steps: [
                 'Il medico abilitato compila e invia all’INPS il certificato medico introduttivo.',
                 'Se vivi in una provincia fuori dalla sperimentazione e il certificato è stato redatto con le vecchie regole, presenta la domanda amministrativa entro il 31 dicembre 2026, anche tramite patronato o associazioni abilitate. Dopo quella data il certificato non è più utilizzabile.',
@@ -33,11 +38,14 @@ export const modulo_31_disabilita_legge_104: Module = {
             commonErrors: ['Inviare la domanda senza certificato introduttivo', 'Confondere invalidità civile, handicap (104) e disabilità lavorativa INAIL'],
             dontDo: ['Non pagare intermediari non autorizzati che promettono «verbali garantiti»'],
             checklist: ['Certificato introduttivo inviato dal medico', 'Domanda INPS protocollata entro il 31 dicembre 2026 (vecchio certificato)', 'Documentazione clinica allegata se richiesta'],
+            askHelpWhen: ['Se la persona non può essere trasportata alla visita: si può chiedere la visita domiciliare. Fatti aiutare dal medico o da un patronato.'],
             faqs: [
                 { q: 'Invalidità e legge 104 sono la stessa cosa?', a: 'No. L’invalidità civile riguarda le prestazioni economiche e indennità collegate al verbale. La 104 (handicap) è un accertamento distinto, spesso chiesto insieme. Segui le voci del servizio INPS.' },
                 { q: 'Quanto tempo ci vuole?', a: 'I tempi dipendono dalla commissione e dal territorio. Controlla lo stato della domanda sui servizi INPS; Busssola non fissa giorni non scritti sulla scheda.' },
                 { q: 'Ho un certificato vecchio: entro quando devo presentare la domanda?', a: 'Nelle province fuori dalla sperimentazione, i certificati redatti con le modalità vigenti fino al 31 dicembre 2026 vanno abbinati alla domanda amministrativa entro il 31 dicembre 2026, anche se i 90 giorni scadono dopo. Altrimenti il certificato non è più utilizzabile (Messaggio INPS n. 4115 del 9 dicembre 2026).' },
-                { q: 'Cosa cambia dal 1° gennaio 2027?', a: 'Il nuovo procedimento di valutazione di base parte in tutta Italia con il nuovo certificato medico introduttivo trasmesso online all’INPS. Non serve più una domanda amministrativa separata, tranne che per alcune persone dai 70 anni in su: chiedi al medico.' },
+                { q: 'Cosa cambia dal 1° gennaio 2027?', a: 'Il nuovo procedimento di valutazione di base parte in tutta Italia con il nuovo certificato medico introduttivo trasmesso online all’INPS. Non serve più una domanda amministrativa separata, tranne che per alcune persone dai 70 anni in su: chiedi al medico. Il certificato avvia insieme gli accertamenti di invalidità civile, cecità, sordità, legge 104/1992 e legge 68/1999 (collocamento mirato).' },
+                { q: 'Come so se la mia provincia è già passata alla riforma?', a: 'Conta fino al 31 dicembre 2026: controlla l’elenco delle province in sperimentazione pubblicato dall’INPS. Milano, Roma e Torino, per esempio, ci sono già: lì la pratica parte dal nuovo certificato, senza domanda separata. Napoli e Bari no: lì i vecchi certificati vanno abbinati alla domanda entro il 31 dicembre 2026. Dal 1° gennaio 2027 la riforma vale in tutta Italia.' },
+                { q: 'Ho già un verbale o ho fatto domanda nel 2026: cambia qualcosa?', a: 'No. Le prestazioni già riconosciute non vengono messe in discussione. Le domande presentate entro il 31 dicembre 2026 seguono le regole in vigore prima della riforma.' },
             ],
             officialLinksV2: [
                 ol('invaliditaInps', 'Scheda invalidità civile INPS', []),
@@ -47,6 +55,14 @@ export const modulo_31_disabilita_legge_104: Module = {
             sources: [
                 src('Invalidità civile', 'INPS', 'https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.domanda-invalidita-civile-e-accertamento-sanitario-50004.accertamento-sanitario.html'),
                 src('Messaggio INPS n. 4115 del 9 dicembre 2026 — Riforma della disabilità', 'INPS', 'https://www.inps.it/it/it/inps-comunica/atti/circolari-messaggi-e-normativa/dettaglio.circolari-e-messaggi.2026.12.messaggio-numero-4115-del-09-12-2026_16436.html'),
+                {
+                    title: 'Riforma della disabilità: elenco delle province già coinvolte',
+                    organization: 'INPS',
+                    url: 'https://www.inps.it/it/it/inps-comunica/notizie/dettaglio-news-page.news.2026.02.riforma-della-disabilit-al-via-la-terza-fase-sperimentale.html',
+                    type: 'official',
+                    usedFor: 'Per controllare se la tua provincia è già passata alla riforma',
+                    lastCheckedAt: '2026-12-17',
+                },
             ],
         }),
         published({
@@ -67,10 +83,12 @@ export const modulo_31_disabilita_legge_104: Module = {
                 'Per le agevolazioni fiscali (veicoli, detrazioni) vai alle schede Ade, non all’INPS prestazionale.',
             ],
             commonErrors: ['Usare i permessi prima dell’autorizzazione INPS', 'Cumulare tutele incompatibili senza leggere la scheda'],
-            dontDo: ['Non cedere i permessi a un familiare non legittimato'],
+            dontDo: ['Non cedere i permessi a un familiare non legittimato', 'Non usare i permessi per scopi diversi dall’assistenza al familiare: l’abuso può portare al licenziamento per giusta causa'],
             checklist: ['Verbale 104 letto', 'Domanda INPS inviata', 'Datore informato secondo le istruzioni'],
+            askHelpWhen: ['Se il datore di lavoro ostacola la fruizione dei permessi'],
+            whoCanHelp: ['Ufficio del personale', 'Patronati', 'Associazioni per la tutela delle persone con disabilità'],
             faqs: [
-                { q: 'Quanti giorni spettano?', a: 'La misura è nella scheda INPS dei permessi 104, con distinzioni per disabile lavoratore e familiare. Verifica lì l’anno in corso.' },
+                { q: 'Quanti giorni spettano?', a: 'Chi assiste un familiare con handicap grave ha di regola 3 giorni di permesso retribuito al mese. Dal 2022 più familiari possono alternarsi per la stessa persona, ma il totale resta 3 giorni al mese. Il congedo straordinario arriva fino a 2 anni. La misura è nella scheda INPS dei permessi 104, con distinzioni per disabile lavoratore e familiare. Verifica lì l’anno in corso.' },
                 { q: 'Serve l’ISEE?', a: 'I permessi 104 non sono una prestazione ISEE. Altre agevolazioni sì: non mescolarle.' },
             ],
             officialLinksV2: [
@@ -80,6 +98,14 @@ export const modulo_31_disabilita_legge_104: Module = {
             sources: [
                 src('Invalidità civile e accertamenti collegati', 'INPS', 'https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.domanda-invalidita-civile-e-accertamento-sanitario-50004.accertamento-sanitario.html'),
                 src('INPS Home', 'INPS', 'https://www.inps.it/'),
+                {
+                    title: 'Permessi Legge 104',
+                    organization: 'INPS',
+                    url: 'https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.50098.indennit-per-permessi-fruiti-dai-lavoratori-per-assistere-familiari-disabili-in-situazione-di-gravit-o-fruiti-dai-lavoratori-disabili.html',
+                    type: 'official',
+                    usedFor: 'Guida ai permessi lavorativi.',
+                    lastCheckedAt: '2026-05-16',
+                },
             ],
         }),
         published({

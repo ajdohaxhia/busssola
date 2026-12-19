@@ -17,7 +17,7 @@ export const EN_MODULO_30: EnglishModuleTranslation = {
         'Voltura catastale Web (replacing Voltura 2.0 from 12 January 2026)',
         'Cadastral details for rental contracts, IMU and ISEE',
     ],
-    relatedTemplateSlugs: ['visura-catastale', 'successione-telematica', 'saldo-imu-calcolo-f24'],
+    relatedTemplateSlugs: [],
     lessons: {
         'visura-catastale-online': {
             id: 'visura-catastale-online',
@@ -95,10 +95,12 @@ export const EN_MODULO_30: EnglishModuleTranslation = {
             summary:
                 'IMU is a municipal property tax. Rates, due dates and main-home (abitazione principale) rules must be checked on your municipality’s website (Comune) and on the Ministry of Economy and Finance (MEF) local-tax page—never copy figures from another town.',
             steps: [
-                'Identify the municipality (Comune) where the property sits and open the current year’s IMU regulation and tax rates on its official website.',
+                'Identify the municipality (Comune) where the property sits and open the current year’s IMU regulation and tax rates on its official website. The rates that apply are those the Comune publishes on the MEF Portale del Federalismo Fiscale by 28 October.',
                 'Read the MEF “IMU — Imposta municipale propria” page for the national statutory framework.',
                 'Use your AdE visura catastale (free for owners) to get the exact cadastral income (rendita catastale) and property category.',
-                'Pay through the channels specified by your Comune (usually F24 or pagoPA), and keep your receipts.',
+                'Work out the taxable base: rendita × 1.05 × the category coefficient (160 for homes in group A, excluding A/10). Apply the municipal rate and scale the tax to your ownership share and the months you held the property.',
+                'You pay in two instalments: the June advance, calculated on the previous year’s rates, and the balance by 16 December, which recalculates the year’s tax at the new rates and subtracts the advance already paid.',
+                'Pay through the channels specified by your Comune (usually F24 or pagoPA), and keep your receipts. On the F24 (section “IMU e altri tributi locali”) enter the Comune’s cadastral code and the tax code: 3912 luxury main home, 3916 building land, 3918 other buildings.',
                 'If buying, selling or inheriting property, check the transfer record (voltura) and who held title on 1 January: IMU follows statutory and municipal rules rather than private verbal agreements.',
             ],
             commonErrors: [
@@ -116,11 +118,15 @@ export const EN_MODULO_30: EnglishModuleTranslation = {
             faqs: [
                 {
                     q: 'Is IMU payable on your main home (abitazione principale)?',
-                    a: 'It depends on the cadastral category and national/municipal rules. Check with your Comune and the MEF page: Busssola never lists exemptions not verified directly on your municipality’s official notice.',
+                    a: 'It depends on the cadastral category and national/municipal rules. By law a non-luxury main home (categories A/2 to A/7) where you have your registered residence and habitually live is exempt, with at most 3 appurtenances, one per category C/2, C/6 and C/7; categories A/1, A/8 and A/9 pay. Check with your Comune and the MEF page: Busssola never lists exemptions not verified directly on your municipality’s official notice.',
                 },
                 {
                     q: 'Who pays IMU when a property is co-owned?',
                     a: 'As a rule each co-owner pays in proportion to their ownership share, unless specific rules apply. Verify your visura and municipal rules.',
+                },
+                {
+                    q: 'I missed the deadline: what should I do?',
+                    a: 'Pay as soon as you can with the voluntary correction (ravvedimento operoso), without waiting for the Comune’s assessment notice, which applies the full penalty. With ravvedimento the penalty is reduced (0.0833% a day for the first 14 days of delay) and legal interest is added.',
                 },
             ],
             officialLinksV2: [
@@ -144,6 +150,16 @@ export const EN_MODULO_30: EnglishModuleTranslation = {
                     organization: 'Agenzia delle Entrate',
                     usedFor: 'Procedure and requirements on the official portal',
                 },
+                {
+                    title: 'Portale del Federalismo Fiscale — Municipal IMU Rate Resolutions (in Italian)',
+                    organization: 'Dipartimento delle Finanze',
+                    usedFor: 'Checking the rates adopted by each Comune',
+                },
+                {
+                    title: 'Filling in the F24 Form for Municipal Taxes (in Italian)',
+                    organization: 'Agenzia delle Entrate',
+                    usedFor: 'Instructions for tax codes 3918 and 3912',
+                },
             ],
             newcomersNote:
                 'For newcomers to Italy: An exemption for your main home (abitazione principale, non-luxury categories) requires both holding registered anagrafe residence (residenza) AND habitual residence in the property—merely owning a single house in Italy while resident abroad does not automatically qualify as abitazione principale.',
@@ -162,7 +178,7 @@ export const EN_MODULO_30: EnglishModuleTranslation = {
                 'Gather up-to-date cadastral visure, identity details of the deceased and heirs, properties, bank accounts and inheritance shares. AdE recommends refreshing visure before compiling.',
                 'Open “Dichiarazione di successione e domanda di volture catastali” inside the AdE reserved area (SPID, CIE, CNS), or appoint an authorised intermediary or tax office appointment.',
                 'Provide an IBAN for automatic debit of self-assessed taxes, as AdE explains for concurrent payment.',
-                'Official proof of submission is Agenzia delle Entrate’s second electronic receipt (seconda ricevuta telematica).',
+                'Official proof of submission is Agenzia delle Entrate’s second electronic receipt (seconda ricevuta telematica). In the declaration you can also ask for a certified copy (fourth receipt), useful for releasing bank accounts.',
                 'Residents abroad: AdE allows paper filing exceptionally where electronic filing is barred. The 12-month deadline remains standard—verify exact details on the official sheet.',
             ],
             commonErrors: [
@@ -180,7 +196,7 @@ export const EN_MODULO_30: EnglishModuleTranslation = {
             faqs: [
                 {
                     q: 'Is the cadastral title transfer (voltura) automatic?',
-                    a: 'Usually the inheritance filing includes the cadastral transfer request. AdE lists specific exceptions (land-book/libro tavolare areas, real charges, vacant estates, etc.) where transfer is not automatic—in those cases use Voltura catastale Web.',
+                    a: 'Usually the inheritance filing includes the cadastral transfer request. AdE lists specific exceptions (land-book/libro tavolare areas, real charges, vacant estates, etc.) where transfer is not automatic—in those cases use Voltura catastale Web within 30 days of the declaration being registered.',
                 },
                 {
                     q: 'How are inheritance taxes paid?',
@@ -207,6 +223,11 @@ export const EN_MODULO_30: EnglishModuleTranslation = {
                     title: 'How to Pay Inheritance Taxes (in Italian)',
                     organization: 'Agenzia delle Entrate',
                     usedFor: 'Procedure and requirements on the official portal',
+                },
+                {
+                    title: 'How and Where to Request a Cadastral Transfer (Voltura) (in Italian)',
+                    organization: 'Agenzia delle Entrate',
+                    usedFor: 'Voltura after an inheritance, when it is not automatic',
                 },
             ],
             newcomersNote:
@@ -244,7 +265,7 @@ export const EN_MODULO_30: EnglishModuleTranslation = {
             faqs: [
                 {
                     q: 'Who must submit the voltura after an inheritance?',
-                    a: 'AdE states it falls to whoever filed the inheritance declaration (heirs, guardians, curators, estate administrators or executors).',
+                    a: 'AdE states it falls to whoever filed the inheritance declaration (heirs, guardians, curators, estate administrators or executors). If you did not request the automatic voltura in the declaration, you have 30 days from registration of the inheritance declaration: use Voltura catastale Web or the paper form at the Uffici Provinciali – Territorio.',
                 },
                 {
                     q: 'Who files the voltura after a property purchase deed (rogito)?',

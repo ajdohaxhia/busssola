@@ -646,7 +646,7 @@ export const modulo_20_sanita_territoriale: Module = {
             steps: [
                 'Accedi al portale regionale del Fascicolo Sanitario Elettronico (FSE 2.0) con SPID, CIE o TS-CNS',
                 'Accedi alla sezione dedicata «Campagna vaccinale autunno 2026»',
-                'Scegli il punto di somministrazione più comodo tra studio del Medico di Medicina Generale, centro vaccinale ASL o farmacia aderente',
+                'Scegli il punto di somministrazione più comodo tra studio del Medico di Medicina Generale, centro vaccinale ASL o farmacia aderente, e indica se vuoi solo l\'antinfluenzale o anche il richiamo Covid nella stessa seduta',
                 'Seleziona data e orario tra quelli disponibili e scarica il promemoria di prenotazione con codice a barre',
                 'Presentati all\'appuntamento con Tessera Sanitaria ed eventuale documentazione su patologie o terapie in corso',
                 'Verifica che la vaccinazione sia stata registrata nel taccuino vaccinale del tuo FSE entro 24-48 ore'
@@ -666,10 +666,11 @@ export const modulo_20_sanita_territoriale: Module = {
             ],
             commonErrors: [
                 'Dimenticare la tessera sanitaria all\'appuntamento',
-                'Pensare che serva la prescrizione del medico di base per fare il vaccino in farmacia (per gli aventi diritto è ad accesso diretto)'
+                'Pensare che serva la prescrizione del medico di base per fare il vaccino in farmacia (per gli aventi diritto è ad accesso diretto)',
+                'Presentarsi senza prenotazione ai centri vaccinali ASL più affollati'
             ],
             askHelpWhen: [
-                'Se la persona da vaccinare non è trasportabile ed è necessaria la somministrazione a domicilio dal medico curante',
+                'Se la persona da vaccinare non è trasportabile ed è necessaria la somministrazione a domicilio dal medico curante o tramite il distretto ASL',
                 'Se il sistema FSE non riconosce la categoria di priorità pur avendone diritto'
             ],
             whoCanHelp: [
@@ -697,6 +698,28 @@ export const modulo_20_sanita_territoriale: Module = {
                 'Ho prenotato la data su FSE o in farmacia',
                 'Ho portato la Tessera Sanitaria alla seduta',
                 'Ho controllato la registrazione nel fascicolo elettronico'
+            ],
+            faqs: [
+                {
+                    q: '«Vaccinazione autunno 2026: prenotazione antinfluenzale e Covid»: in quali casi serve?',
+                    a: 'Tra ottobre e dicembre per garantire la massima copertura immunitaria nella stagione invernale.'
+                },
+                {
+                    q: '«Vaccinazione autunno 2026: prenotazione antinfluenzale e Covid»: qual è l’errore più comune da evitare?',
+                    a: 'Dimenticare la tessera sanitaria all\'appuntamento.'
+                },
+                {
+                    q: '«Vaccinazione autunno 2026: prenotazione antinfluenzale e Covid»: a chi posso chiedere aiuto?',
+                    a: 'Puoi rivolgerti a: medico di Medicina Generale (MMG) o Pediatra (PLS); farmacie di comunità convenzionate con il SSN; sportello CUP o Ufficio Relazioni con il Pubblico (URP) della ASL. Chiedilo soprattutto se la persona da vaccinare non è trasportabile ed è necessaria la somministrazione a domicilio dal medico curante.'
+                },
+                {
+                    q: '«Vaccinazione autunno 2026: prenotazione antinfluenzale e Covid»: cosa devo avere a portata di mano?',
+                    a: 'Tessera Sanitaria (TS-CNS) in corso di validità; elenco dei farmaci assunti quotidianamente per l\'anamnesi preliminare; eventuale certificato di esenzione per patologia (se under 60).'
+                },
+                {
+                    q: 'Chi ha diritto all\'antinfluenzale gratuito?',
+                    a: 'Over 60, bambini da 6 mesi a 6 anni, donne in gravidanza o nel post-partum, persone di qualunque età con patologie croniche, operatori sanitari e sociosanitari, addetti a servizi pubblici essenziali e caregiver che assistono persone fragili. Se hai dubbi, chiedi al medico di famiglia o al pediatra.'
+                }
             ],
             sources: [
                 {

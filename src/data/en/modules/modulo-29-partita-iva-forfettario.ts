@@ -18,7 +18,7 @@ export const EN_MODULO_29: EnglishModuleTranslation = {
         'Registering with INPS Gestione Separata',
         'Electronic invoicing v. 1.10 and regime code RF21',
     ],
-    relatedTemplateSlugs: ['aprire-partita-iva'],
+    relatedTemplateSlugs: [],
     lessons: {
         'aprire-partita-iva': {
             id: 'aprire-partita-iva',
@@ -33,9 +33,11 @@ export const EN_MODULO_29: EnglishModuleTranslation = {
             steps: [
                 'Establish whether you are a freelance professional (not registered with the Registro Imprese) or a business/artisan (using Comunicazione Unica via the Chamber of Commerce).',
                 'For professionals, Agenzia delle Entrate specifies Form AA9/12, filed within 30 days of starting work via the web reserved area, PEC, registered post or tax office.',
-                'Enter your personal details, ATECO activity code (AdE refers to the official Ateco classification) and business address.',
+                'If you are an artist or professional, since 2 December 2026 you can also open it yourself with the online service “Apertura della partita IVA di persone fisiche che esercitano arti o professioni” (opening a Partita IVA for individuals practising arts or professions): log in to the AdE reserved area with SPID, CIE or CNS and find it under the “Servizi” tab. The receipt with your Partita IVA number, or the reason for rejection, arrives in the reserved area, with a notice on the IO app.',
+                'Enter your personal details, ATECO activity code (AdE refers to the official Ateco classification), business address and tax regime. The ATECO code and the regime (for example Regime Forfetario, whose AdE requirements should be re-read every year) affect your taxes and contributions from the very first year.',
                 'If you must enrol in the Registro Imprese or REA, AdE states you must use Comunicazione Unica (InfoCamere): a single filing reaches AdE, the Chamber of Commerce, INPS and INAIL.',
                 'Save the filing receipt bearing your Partita IVA number. Never work informally while waiting for the number: the 30 days run from the actual start of activity.',
+                'After opening, check your registration with INPS Gestione Separata or your professional pension fund (cassa professionale); for businesses, with the INPS artisans or traders scheme.',
             ],
             commonErrors: [
                 'Filing Form AA9/12 instead of ComUnica when you are a commercial or artisan business',
@@ -56,7 +58,11 @@ export const EN_MODULO_29: EnglishModuleTranslation = {
                 },
                 {
                     q: 'Can I authorise an accountant or intermediary to submit it?',
-                    a: 'Yes. AdE allows filing through an authorised intermediary or web software inside the reserved area.',
+                    a: 'Yes. AdE allows filing through an authorised intermediary or web software inside the reserved area. The online service for artists and professionals, however, can only be used by the person concerned.',
+                },
+                {
+                    q: 'What are the limits of the online service?',
+                    a: 'It is only for opening a Partita IVA: to update or close it you still use Form AA9/12. Your main and secondary activities must fall within the permitted ATECO codes, and the start date of activity cannot be more than 30 days earlier.',
                 },
             ],
             officialLinksV2: [
@@ -83,6 +89,16 @@ export const EN_MODULO_29: EnglishModuleTranslation = {
                     title: 'How to Open a Partita IVA (in Italian)',
                     organization: 'Agenzia delle Entrate',
                     usedFor: 'Procedure and requirements on the official portal',
+                },
+                {
+                    title: 'Agenzia delle Entrate — Director’s Decision of 5 November 2026 (in Italian)',
+                    organization: 'Agenzia delle Entrate',
+                    usedFor: 'Rules of the online service and its launch',
+                },
+                {
+                    title: 'Agenzia delle Entrate — Operating guide: opening a Partita IVA for individuals (in Italian)',
+                    organization: 'Agenzia delle Entrate',
+                    usedFor: 'Step-by-step instructions',
                 },
             ],
             newcomersNote:
@@ -330,67 +346,6 @@ export const EN_MODULO_29: EnglishModuleTranslation = {
                 },
             ],
         },
-        'comunicazione-unica-impresa': {
-            id: 'comunicazione-unica-impresa',
-            title: 'Comunicazione Unica for Businesses (ComUnica)',
-            seoTitle: 'Comunicazione Unica (ComUnica): Italian Business Registration',
-            seoDescription:
-                'How sole traders and artisans use Comunicazione Unica (with digital signature) via InfoCamere to notify AdE, Chamber of Commerce, INPS and INAIL in one step.',
-            audience: ['Workers'],
-            mainEntity: 'Registro Imprese / InfoCamere',
-            summary:
-                'A single electronic filing (requiring a digital signature) sent to the Chamber of Commerce covers Agenzia delle Entrate, INPS and INAIL for businesses required to join the Companies Register (Registro Imprese) or REA.',
-            steps: [
-                'If you are starting a sole-trader business or artisan firm, AdE directs you to Comunicazione Unica (InfoCamere) rather than Form AA9/12 alone.',
-                'Obtain a CNS or qualified digital signature and use the ComUnica software or equivalent system indicated by the Companies Register.',
-                'Fill in the Companies Register, AdE (Partita IVA), INPS and INAIL sections applicable to your activity.',
-                'Submit the bundle to your local Companies Register office; the Chamber of Commerce forwards it to the remaining authorities.',
-                'Save all receipts and afterwards download a Chamber search (visura camerale) to verify active registration and your Partita IVA.',
-            ],
-            commonErrors: [
-                'Submitting both Form AA9/12 and ComUnica separately, creating duplicate or conflicting records',
-            ],
-            dontDo: [
-                'Never sign pre-filled business-registration bundles without checking the ATECO code and registered address yourself',
-            ],
-            checklist: [
-                'Digital signature device ready',
-                'ComUnica filing transmitted',
-                'Confirmation visura downloaded',
-            ],
-            faqs: [
-                {
-                    q: 'Does ComUnica apply to freelance professionals as well?',
-                    a: 'AdE specifies Form AA9/12 if you are not required to register with the Companies Register or REA. ComUnica is for commercial businesses and REA entities.',
-                },
-                {
-                    q: 'Do I have to hire an accountant?',
-                    a: 'It is not legally mandatory, though digital signing and Chamber modules are technical. You can choose to use an authorised intermediary.',
-                },
-            ],
-            officialLinksV2: [
-                {
-                    useWhen: 'AdE guidance explaining ComUnica for businesses',
-                    beforeOpening: [],
-                },
-                {
-                    useWhen: 'Chamber certificates and Companies Register channels',
-                    beforeOpening: [],
-                },
-            ],
-            sources: [
-                {
-                    title: 'VAT Registration and Comunicazione Unica (in Italian)',
-                    organization: 'Agenzia delle Entrate',
-                    usedFor: 'Procedure and requirements on the official portal',
-                },
-                {
-                    title: 'Chamber Search Certificate (Visura Camerale) (in Italian)',
-                    organization: 'Registro Imprese / InfoCamere',
-                    usedFor: 'Procedure and requirements on the official portal',
-                },
-            ],
-        },
         'fatturazione-elettronica-specifiche-1-10': {
             id: 'fatturazione-elettronica-specifiche-1-10',
             title: 'Electronic Invoicing 2027: Specifications v. 1.10 & RF21 Code',
@@ -404,8 +359,8 @@ export const EN_MODULO_29: EnglishModuleTranslation = {
             steps: [
                 'Check with your software vendor that updates to XML schemas XSD 1.2.4 (standard invoice) and 1.0.3 (simplified invoice) will be ready before 11 January 2027.',
                 'If you use Agenzia delle Entrate’s free “Fatture e Corrispettivi” web portal or FatturAE app, schema updates are rolled out automatically.',
-                'For Voluntary Organisations (ODV) and Social Promotion Associations (APS) under the flat-rate regime pursuant to Art. 86 D.Lgs. 117/2017, adopt the new tax regime code RF21.',
-                'If you invoice under the ordinary flat-rate regime (RF19) or door-to-door sales (RF13), verify the updated statutory references to the VAT Consolidated Act in your preset invoice templates.',
+                'For Voluntary Organisations (ODV) and Social Promotion Associations (APS) under the flat-rate regime pursuant to Art. 86 D.Lgs. 117/2017, adopt the new tax regime code RF21, valid on both standard and simplified invoices.',
+                'If you invoice under the ordinary flat-rate regime (RF19) or door-to-door sales (RF13), or issue integration documents and self-invoices, verify the updated statutory references to the VAT Consolidated Act in your preset invoice templates.',
                 'Remember that the Exchange System (Sistema di Interscambio — SdI) guarantees backwards compatibility during the transition period to prevent immediate invoice rejections.',
             ],
             commonErrors: [
@@ -425,7 +380,7 @@ export const EN_MODULO_29: EnglishModuleTranslation = {
             faqs: [
                 {
                     q: 'Will older XML invoice schemas be rejected from 11 January 2027?',
-                    a: 'Agenzia delle Entrate has provided backwards compatibility on the Exchange System (SdI) to smooth the transition to the VAT Consolidated Act (D.Lgs. 10/2026).',
+                    a: 'No, files built on the previous specifications are not rejected straight away just because the rules change: Agenzia delle Entrate has provided backwards compatibility on the Exchange System (SdI) to smooth the transition to the VAT Consolidated Act (D.Lgs. 10/2026), in force from 1 January 2027. Still, update your software in good time.',
                 },
                 {
                     q: 'Who needs to use the new RF21 code?',
@@ -466,7 +421,7 @@ export const EN_MODULO_29: EnglishModuleTranslation = {
                 'Log in to your Cassetto Fiscale on the Agenzia delle Entrate website or consult your adviser to view the agreed-income proposal drawn up for 2026 and 2027.',
                 'Check that you do not have tax or social-security debts above 5,000 euro (except compliant instalment plans, which still allow access).',
                 'Assess the economic advantage: if you accept, actual income above the agreed amount is not taxed and does not generate higher taxes.',
-                'Take advantage of the reward benefits: exemption from the compliance visa for offsetting VAT credits (up to €100,000) and direct taxes (up to €70,000), plus a 2-year reduction in the tax assessment limitation period.',
+                'Take advantage of the reward benefits: exemption from the compliance visa for offsetting VAT credits (up to €100,000) and direct taxes (up to €70,000), plus a 2-year reduction in the tax assessment limitation period and exclusion from assessments based on simple presumptions.',
                 'Submit your adherence by Monday 2 November 2026 (31 October falls on a Saturday, triggering the automatic postponement) as an attachment to the Modello Redditi 2026.',
             ],
             commonErrors: [
@@ -484,7 +439,7 @@ export const EN_MODULO_29: EnglishModuleTranslation = {
             faqs: [
                 {
                     q: 'What happens if I earn more than the agreed amount?',
-                    a: 'The higher income earned compared with the amount agreed with the Agenzia delle Entrate is not subject to further income taxes.',
+                    a: 'The higher income earned compared with the amount agreed with the Agenzia delle Entrate is not subject to further income taxes or further social security contributions, unless you choose to pay contributions on your actual income.',
                 },
                 {
                     q: 'Can flat-rate taxpayers join the Two-Year Preventive Tax Settlement?',

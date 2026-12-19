@@ -76,7 +76,6 @@ function main() {
         './out/checklist/index.html',
         './out/glossario/index.html',
         './out/guide/index.html',
-        './out/guide/rateizzazione-cartelle/index.html',
         './out/guide/f24-acconti/index.html',
         './out/confronti/index.html',
         './out/confronti/spid-cie-it-wallet/index.html',
@@ -85,7 +84,6 @@ function main() {
         './out/isee-2027/index.html',
         './out/pensioni-2027/index.html',
         './out/scadenze/index.html',
-        './out/scadenze/2027/index.html',
         './out/tool/index.html',
         './out/tool/calcolo-tredicesima/index.html',
         './out/ai/index.html',
@@ -99,10 +97,10 @@ function main() {
         './out/en/editorial-method/index.html',
         './out/en/guides/index.html',
         './out/en/guides/identity-documents/index.html',
-        './out/en/guides/identity-documents/recover-spid-credentials/index.html',
+        './out/en/guides/identity-documents-advanced/recover-spid-credentials/index.html',
         './out/en/guides/identity-documents/online-change-of-residence-anpr/index.html',
         './out/en/guides/identity-documents/how-to-pay-pagopa-notice/index.html',
-        './out/en/templates/spid/index.html',
+        './out/en/templates/naspi/index.html',
         './out/en/404/index.html',
         './out/en/404.html',
     ]
@@ -176,6 +174,30 @@ function main() {
         }
         if (heldErrors) failed = true
         else console.log(`  ✅ ${held.length} pages held from the index, ${RETIRED_PAGE_REDIRECTS.length} retired pages redirected`)
+    }
+
+    // Nessun link interno verso una pagina tolta: deve puntare alla pagina che la sostituisce,
+    // senza passare dal redirect. Vale per l'HTML e per gli indici di ricerca.
+    {
+        const retired = new Set(RETIRED_PAGE_REDIRECTS.flatMap(({ from }) => [from, from.slice(0, -1)]))
+        const targets: string[] = [...listHtmlFiles('./out'), './out/search-index.json', './out/en/search-index.json']
+        let linkErrors = 0
+        for (const file of targets) {
+            if (!fs.existsSync(file)) continue
+            const content = fs.readFileSync(file, 'utf-8')
+            const links = file.endsWith('.json')
+                ? [...content.matchAll(/"url":"([^"#?]+)/g)].map((m) => m[1])
+                : [...content.matchAll(/href="([^"#?]+)/g)].map((m) => m[1])
+            for (const link of new Set(links)) {
+                if (!retired.has(link)) continue
+                if (linkErrors < 20) console.error(`  ❌ ${file} links to retired page ${link}`)
+                linkErrors++
+            }
+        }
+        if (linkErrors) {
+            console.error(`  ❌ ${linkErrors} links to retired pages (src/data/seo/redirects.ts)`)
+            failed = true
+        } else console.log('  ✅ No internal links to retired pages')
     }
 
     // Versione inglese fuori dall'indice, per ora (HOLD_ENGLISH_FROM_INDEX in src/data/seo/indexing.ts):

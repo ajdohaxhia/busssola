@@ -100,7 +100,7 @@ export function SOSButton() {
                                         <ExternalLink size={12} className="text-muted shrink-0" />
                                     </a>
                                     <LocalizedLink
-                                        href="/modelli/tutela-violenza-1522-reddito-liberta"
+                                        href="/moduli/modulo-06-stalking-doxxing/1522-centri-antiviolenza-reddito-liberta-tutele"
                                         onClick={() => setIsOpen(false)}
                                         className="flex items-center justify-between px-3 py-2.5 text-xs font-medium border border-border rounded-lg hover:bg-surface-muted text-foreground"
                                     >

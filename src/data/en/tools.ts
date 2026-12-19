@@ -279,7 +279,7 @@ export const EN_BENEFITS_CATALOG: BenefitCriterion[] = [
             'No application needed: INPS draws up the ranking and the municipality publishes the lists of beneficiaries.',
         officialEntity: 'MASAF / INPS / Municipalities',
         officialUrl: 'https://www.masaf.gov.it/focus-carta-dedicata-a-te-scadenze-utilizzo',
-        guideUrl: '/novita/carta-dedicata-a-te-scadenza-primo-acquisto-dicembre-2026',
+        guideUrl: '/modelli/carta-dedicata-a-te',
         legalStatus: 'temporary',
         applicabilityYear: '2026-2027',
     },
@@ -498,7 +498,7 @@ export const EN_CIVIC_PROCEDURES: CivicProcedureItem[] = [
             'Do not pay private services asking €20–30 while promising fast SPID: the online procedure with CIE is immediate and free of charge.',
         officialPortalName: 'AgID — Official SPID Portal',
         officialPortalUrl: 'https://www.spid.gov.it/',
-        busssolaGuideUrl: '/modelli/spid',
+        busssolaGuideUrl: '/moduli/modulo-09-documenti-identita/come-richiedere-lo-spid',
         alternativeProcedures: [
             { title: 'Activating CIE levels 1 and 2 as an alternative to SPID', url: '/confronti/spid-cie-it-wallet' },
         ],
@@ -530,7 +530,7 @@ export const EN_CIVIC_PROCEDURES: CivicProcedureItem[] = [
             'Do not forget to upload the legal title to occupy the property (ownership, rental contract or owner’s consent): art. 5 of Decree-Law 47/2014 prohibits registering residence without a title.',
         officialPortalName: 'Ministry of the Interior — National Resident Population Registry',
         officialPortalUrl: 'https://www.anagrafenazionale.interno.gov.it/servizi-anagrafici/cambio-di-residenza/',
-        busssolaGuideUrl: '/moduli/cambio-residenza',
+        busssolaGuideUrl: '/moduli/modulo-09-documenti-identita/cambio-residenza-online-anpr',
         alternativeProcedures: [
             { title: 'Transferring and taking over electricity and gas contracts', url: '/moduli/modulo-13-casa-residenza' },
         ],
@@ -635,7 +635,7 @@ export const EN_CIVIC_PROCEDURES: CivicProcedureItem[] = [
         busssolaGuideUrl: '/sos',
         alternativeProcedures: [
             { title: 'Full scam-recognition matrix by channel', url: '/confronti/truffe-come-riconoscerle' },
-            { title: 'Dispute form for fraudulent bank transfers', url: '/modelli/disconoscimento-operazioni-bancarie-frode' },
+            { title: 'Dispute form for fraudulent bank transfers', url: '/moduli/modulo-14-soldi-banche-truffe/come-disconoscere-operazione-bancaria-rimborso' },
         ],
     },
     {
@@ -668,7 +668,7 @@ export const EN_CIVIC_PROCEDURES: CivicProcedureItem[] = [
             'If you have a documented travel emergency (flight ticket within 30 days or a medical/employer certificate), do not wait for the standard agenda: use the “Urgent procedure” button to obtain a date within a few days.',
         officialPortalName: 'State Police — Online Passport Agenda',
         officialPortalUrl: 'https://passaportonline.poliziadistato.it',
-        busssolaGuideUrl: '/modelli/passaporto',
+        busssolaGuideUrl: '/moduli/modulo-11-documenti-identita-avanzata/richiesta-rinnovo-passaporto',
         alternativeProcedures: [
             { title: 'Check CIE validity for travel within the EU', url: '/confronti/spid-cie-it-wallet' },
         ],

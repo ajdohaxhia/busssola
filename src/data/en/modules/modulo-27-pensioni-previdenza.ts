@@ -18,7 +18,7 @@ export const EN_MODULO_27: EnglishModuleTranslation = {
         'Pension recalculation (Ricostituzione) and degree buyback',
         'December pension payslip: 13th, 14th month and €154.94 supplement',
     ],
-    relatedTemplateSlugs: ['domanda-pensione-inps', 'ape-sociale-2026', 'estratto-contributivo', 'delega-inps'],
+    relatedTemplateSlugs: ['domanda-pensione-inps'],
     lessons: {
         'domanda-pensione-inps': {
             id: 'domanda-pensione-inps',
@@ -111,7 +111,7 @@ export const EN_MODULO_27: EnglishModuleTranslation = {
                 'In 2026 the old-age pension requires age 67 and 20 years of contributions. Ordinary early retirement remains 42 years and 10 months (men) and 41 years and 10 months (women), with a five-month waiting window.',
             steps: [
                 'Read INPS’s “Pensione di vecchiaia” and “Pensione anticipata” information sheets: eligibility depends on when your first contribution was paid and which fund you belong to.',
-                'For 2026 the old-age sheet specifies age 67 and at least 20 years of contributions (with distinct rules for workers whose first credit began from 1996 onward and specific groups).',
+                'For 2026 the old-age sheet specifies age 67 and at least 20 years of contributions (with distinct rules for workers whose first credit began from 1996 onward and specific groups). Contributions from work, buy-back (riscatto), voluntary payments and notional (figurative) periods all count; the exceptions with 15 years of contributions (d.lgs. 503/1992) and the reduced requirements for people with at least 80% disability still apply.',
                 'For ordinary early retirement up to 2026: 42 years and 10 months (men) and 41 years and 10 months (women). In 2026 payment starts five months after meeting those requirements.',
                 'Do not add up foreign periods or private professional funds yourself: check your statement and, where needed, ask a patronato.',
                 'Submit your application only after confirming the criteria on the INPS sheet that applies to your fund.',
@@ -138,6 +138,14 @@ export const EN_MODULO_27: EnglishModuleTranslation = {
                 {
                     q: 'Does early retirement require a minimum age?',
                     a: 'Ordinary early retirement on the INPS sheet is based solely on years of contributions regardless of age, subject to the payment waiting window. Other routes (e.g. purely contributory schemes) carry specific age rules: check the official sheet.',
+                },
+                {
+                    q: 'What changes if your first contribution dates from 1996?',
+                    a: 'If your first contribution was credited on or after 1 January 1996, in 2026 you need age 67 and 20 years of contributions, with a pension at least equal to the assegno sociale. Alternatively, age 71 with 5 years of actual contributions (excluding notional periods) is enough, whatever the amount.',
+                },
+                {
+                    q: 'When does the old-age pension start?',
+                    a: 'For private-sector employees (FPLD), the self-employed and Gestione separata members it starts on the first day of the month after you meet the requirements or, on request, the month after your application. If you are an employee, you must end your employment. You apply online, through the Contact Center or through a patronato.',
                 },
             ],
             officialLinksV2: [
@@ -180,7 +188,7 @@ export const EN_MODULO_27: EnglishModuleTranslation = {
                 'Submit the “Verifica delle condizioni di accesso all’APE sociale” application under Pensione e Previdenza > Domanda di pensione.',
                 'Keep to the three deadlines: 31 March 2026, 15 July 2026 and in any event no later than 30 November 2026.',
                 'If you already meet all conditions when filing verification, INPS reminds you to also file the APE Sociale benefit application itself so you do not lose monthly instalments.',
-                'Eligible groups (unemployed, carers, disability, arduous jobs) and contribution years are set out in the law referenced by the message: never guess them—check the INPS PDF.',
+                'Eligible groups (unemployed, carers, disability, arduous jobs) and contribution years are set out in the law referenced by the message: never guess them—check the INPS PDF. Before applying, compare the required years with your contribution statement.',
             ],
             commonErrors: [
                 'Filing only the verification request and forgetting the payment application when already eligible',
@@ -202,6 +210,10 @@ export const EN_MODULO_27: EnglishModuleTranslation = {
                 {
                     q: 'Do I need a patronato?',
                     a: 'No, it is not mandatory. You can log in with SPID Level 2, CNS, CIE 3.0 or eIDAS; the INPS Contact Center and patronati remain official options.',
+                },
+                {
+                    q: 'What are the requirements?',
+                    a: 'You must be at least 63 years and 5 months old and meet one of the conditions of l. 232/2016: unemployment, caring for at least 6 months for a family member with a severe disability (l. 104/1992), civil invalidity of at least 74%, or arduous work. As a rule you need at least 30 years of contributions, 36 for arduous jobs; for women the requirement drops by 12 months for each child, up to 2 years. APE Sociale is paid until you reach the old-age pension age.',
                 },
             ],
             officialLinksV2: [
@@ -550,7 +562,7 @@ export const EN_MODULO_27: EnglishModuleTranslation = {
                 'Check the payout date (from banking day 1 of the month for bank credits; staggered alphabetically by surname for cash collection at Poste Italiane).',
                 'Check the thirteenth-month instalment (pro-rated to the pension months accrued during the year) and the pause on regional and municipal IRPEF surtax withholdings.',
                 'If you turned 64 in the second half of the year or are a newly awarded pensioner within income limits, verify the automatic credit of the fourteenth-month payment.',
-                'If you receive a contributory pension within the annual minimum limits (€7,954.05 full; €8,108.99 reduced) and IRPEF income caps (€11,931.08 personal; €23,862.15 joint married in 2026), check the €154.94 additional amount: if missing, apply online for a pension recalculation (ricostituzione).',
+                'If you receive a contributory pension within the annual minimum limits (€7,954.05 full; €8,108.99 reduced) and IRPEF income caps (€11,931.08 personal; €23,862.15 joint married in 2026), check the €154.94 additional amount (art. 70 of l. 388/2000): if missing, apply online or through a patronato for a pension recalculation (ricostituzione).',
             ],
             commonErrors: [
                 'Expecting the €154.94 supplement on welfare-assistance payments (Assegno Sociale, civil disability pension, APE Sociale)',

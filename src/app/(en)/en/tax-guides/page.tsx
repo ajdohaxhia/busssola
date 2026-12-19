@@ -35,7 +35,7 @@ const GUIDES = [
         description:
             'How to apply for the ordinary instalment plan with Agenzia delle Entrate-Riscossione (AdER). Up to €120,000 without an ISEE, the “Rateizza adesso” online simulator, lapse after the eighth unpaid instalment and how the documented plan differs.',
         updatedAt: '22 November 2026',
-        href: STATIC_ROUTES.taxGuideInstalments.en,
+        href: '/en/guides/tax-bills-and-collections/split-ader-tax-bill-instalments/',
         entity: 'Agenzia delle Entrate-Riscossione',
     },
     {

@@ -76,6 +76,10 @@ const FAQS = [
         answer: 'La normativa esclude dal calcolo dell’Indicatore della Situazione Economica (ISE) i titoli di Stato italiani (BOT, BTP, CCT) e i Buoni Fruttiferi Postali garantiti dallo Stato fino a una soglia massima complessiva di 50.000 euro per nucleo familiare. Nella procedura telematica INPS i titoli vanno comunque dichiarati nel quadro patrimoniale, ma il sistema decurta in automatico fino a 50.000 euro dal valore complessivo prima di calcolare l’indicatore finale.',
     },
     {
+        question: 'Il mio ISEE 2026 vale ancora nel 2027?',
+        answer: 'No. Tutte le attestazioni ISEE del 2026 scadono il 31 dicembre 2026, qualunque sia la data di rilascio. L’Assegno Unico di gennaio e febbraio 2027 viene pagato sull’ISEE precedente; da marzo serve quello nuovo. Per l’Assegno di Inclusione e il Supporto per la Formazione e il Lavoro, se non presenti la nuova DSU a gennaio, le ricariche mensili vengono sospese.',
+    },
+    {
         question: 'Cosa succede se presento la DSU dopo il 28 febbraio 2027?',
                         answer: 'Se la DSU per l’ISEE 2027 viene presentata a marzo o nei mesi successivi, a partire dalla mensilità di marzo l’INPS accrediterà l’Assegno Unico nella misura minima di legge (58,30€ per figlio). Tuttavia, presentando la DSU entro e non oltre il 30 giugno 2027, l’INPS effettuerà un conguaglio positivo accreditando retroattivamente tutti gli arretrati spettanti a partire da marzo.',
     },
@@ -143,7 +147,7 @@ export default function Isee2027Page() {
                     </p>
                 </div>
                 <Link
-                    href="/modelli/isee-dsu-mini"
+                    href="/moduli/modulo-23-bonus-isee/isee-cose-e-quando-serve"
                     className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-primary text-primary-foreground font-semibold text-xs hover:bg-primary-hover transition-colors shadow-sm whitespace-nowrap"
                 >
                     <Download className="w-4 h-4" />

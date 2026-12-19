@@ -16,7 +16,7 @@ export const EN_MODULO_11: EnglishModuleTranslation = {
         'Use your European Health Insurance Card (EHIC / TEAM) abroad',
         'Activate PEC certified email and register on INAD',
     ],
-    relatedTemplateSlugs: ['passaporto', 'pec', 'cambio-residenza'],
+    relatedTemplateSlugs: [],
     lessons: {
         'passaporto-richiesta': {
             id: 'passaporto-richiesta',
@@ -48,6 +48,7 @@ export const EN_MODULO_11: EnglishModuleTranslation = {
                 'Do not turn up without an appointment',
                 'Do not use photos that fail ICAO standards',
                 'Do not forget your old passport if you are renewing',
+                'Do not go to the appointment for your child’s passport without the child and without the parental consents required by law',
             ],
             whatToPrepare: [
                 'Printed application form',
@@ -84,6 +85,11 @@ export const EN_MODULO_11: EnglishModuleTranslation = {
                     organization: 'Polizia di Stato',
                     usedFor: 'Official procedure, required documents and appointment booking',
                 },
+                {
+                    title: 'Passport — Polizia di Stato (in Italian)',
+                    organization: 'Polizia di Stato',
+                    usedFor: 'Procedure and requirements',
+                },
             ],
             faqs: [
                 {
@@ -101,87 +107,6 @@ export const EN_MODULO_11: EnglishModuleTranslation = {
                 {
                     q: '“Passport: application and renewal”: what should I have ready?',
                     a: 'Printed application form; valid identity document and photocopy; 2 identical recent passport photos; pagoPA payment receipt for €42.70.',
-                },
-            ],
-        },
-        'cie-pin-puk-smarriti': {
-            id: 'cie-pin-puk-smarriti',
-            title: 'CIE: lost PIN and PUK codes',
-            seoTitle: 'CIE: how to recover lost PIN and PUK codes',
-            seoDescription:
-                'Recover or regenerate the PIN and PUK codes for your Italian Electronic Identity Card via the CieID app or your Comune.',
-            audience: ['residents & citizens'],
-            mainEntity: 'Ministry of the Interior',
-            summary:
-                'How to recover or regenerate the PIN and PUK codes needed to use your Electronic Identity Card online.',
-            synthesis:
-                'Recovering the second half of the codes through the CieID app or at your Comune.',
-            whenToDo:
-                'When you have lost the sheets you received when applying for or collecting your CIE.',
-            scenario:
-                'You want to log in to a public website with your CIE but can no longer find the 8-digit codes.',
-            steps: [
-                'Check the paper receipt issued by your Comune (it contains the first half)',
-                'Check the covering letter you received by post (it contains the second half)',
-                'If you have neither, recover the PUK from the CieID app using an NFC phone: you need the contact details given to your Comune and a 48-hour wait. With the PUK you can create a new PIN',
-            ],
-            doNow: [
-                'Check the paper receipt issued by your Comune',
-                'Check the covering letter received by post',
-            ],
-            dontDo: [
-                'Do not try random codes (the PIN locks after 3 attempts)',
-                'Do not throw away the Comune receipt',
-            ],
-            whatToPrepare: [
-                'The physical Electronic Identity Card',
-                'Smartphone with NFC',
-                'Email address or mobile phone number provided when you applied',
-            ],
-            commonErrors: [
-                'Confusing the PIN (for access) with the PUK (to unlock the PIN)',
-                'Not knowing that the codes are split into two parts delivered at different times',
-            ],
-            askHelpWhen: [
-                'If you cannot recover the codes through the app',
-                'If the card is permanently blocked',
-            ],
-            whoCanHelp: ['Comune Anagrafe office', 'CIE portal support'],
-            checklist: [
-                'Comune receipt checked',
-                'Postal letter checked',
-                'CieID app installed',
-                'Recovery function tried',
-                'Comune appointment booked (if nothing works)',
-            ],
-            sources: [
-                {
-                    title: 'PIN and PUK — Electronic Identity Card (in Italian)',
-                    organization: 'Ministry of the Interior',
-                    usedFor: 'Information on the codes',
-                },
-                {
-                    title: 'CieID App Manual (in Italian)',
-                    organization: 'Istituto Poligrafico e Zecca dello Stato',
-                    usedFor: 'App recovery instructions',
-                },
-            ],
-            faqs: [
-                {
-                    q: '“CIE: lost PIN and PUK codes”: when do you need it?',
-                    a: 'When you have lost the sheets you received when applying for or collecting your CIE.',
-                },
-                {
-                    q: '“CIE: lost PIN and PUK codes”: what is the most common mistake to avoid?',
-                    a: 'Confusing the PIN (for access) with the PUK (to unlock the PIN).',
-                },
-                {
-                    q: '“CIE: lost PIN and PUK codes”: who can I ask for help?',
-                    a: 'You can contact your Comune’s Anagrafe office or CIE portal support, especially if you cannot recover the codes through the app.',
-                },
-                {
-                    q: '“CIE: lost PIN and PUK codes”: what should I have ready?',
-                    a: 'The physical Electronic Identity Card; a smartphone with NFC; and the email address or mobile phone number provided when you applied.',
                 },
             ],
         },
@@ -299,9 +224,9 @@ export const EN_MODULO_11: EnglishModuleTranslation = {
             steps: [
                 'Update the IO app from your smartphone’s official app store (iOS or Android)',
                 'Sign in to the IO app using your SPID (level 2) or CIE credentials and set up biometric unlock',
-                'Open the “Wallet” section of the app and select “Documents on IT-Wallet”',
+                'Open the “Wallet” section of the app and select “Documents on IT-Wallet”: the first time, you activate IT-Wallet by holding your CIE against the phone',
                 'Select the document to add: Driving Licence, Health Card / TEAM or Disability Card',
-                'Confirm the request: the system checks the data with the Ministry of Infrastructure and Transport or Sogei',
+                'Confirm the request: the system checks the data with the Ministry of Infrastructure and Transport or Sogei; then check that your details and expiry date are correct',
                 'During a police check, open the document in the IO app and show the dynamic cryptographic QR code for scanning',
             ],
             doNow: [
@@ -310,16 +235,17 @@ export const EN_MODULO_11: EnglishModuleTranslation = {
             ],
             dontDo: [
                 'Do not show screenshots: they have no legal value and are rejected by patrols',
-                'Never share your SPID credentials or unlock code with strangers',
+                'Never share your SPID credentials or unlock code with strangers, and do not install the IO app from links received by SMS',
             ],
             whatToPrepare: [
-                'SPID digital identity or Electronic Identity Card (CIE) with PIN/PUK',
-                'Smartphone with an updated operating system and active camera/biometrics',
+                'SPID digital identity or Electronic Identity Card (CIE) with PIN/PUK: you still need the CIE with its PIN to activate IT-Wallet, even if you sign in with SPID',
+                'Smartphone with NFC, an updated operating system and active camera/biometrics',
                 'Driving licence number or Codice Fiscale',
             ],
             commonErrors: [
                 'Believing that saving a photo of your driving licence in your phone gallery is enough',
                 'Forgetting to enable biometrics (required to store the keys in the hardware security enclave)',
+                'Using the IT-Wallet driving licence abroad: for now it is legally valid only in Italy, so take your physical licence when travelling or renting a car outside Italy',
             ],
             askHelpWhen: [
                 'If the document details do not match your physical driving licence',
@@ -367,89 +293,6 @@ export const EN_MODULO_11: EnglishModuleTranslation = {
                 },
             ],
         },
-        'cambio-residenza-online': {
-            id: 'cambio-residenza-online',
-            title: 'Online change of residence (ANPR)',
-            seoTitle: 'Online change of residence in Italy via ANPR',
-            seoDescription:
-                'How to file an online change of residence between or within Italian municipalities via ANPR using SPID, CIE or CNS, within the 20-day legal window.',
-            audience: ['residents & citizens'],
-            mainEntity: 'Ministry of the Interior',
-            synthesis: 'Online declaration submitted through the ANPR portal without visiting the municipal counter.',
-            whenToDo: 'Whenever you move permanently to a new home.',
-            scenario: 'You have moved house and need to update your official residence for public and health services.',
-            summary:
-                'How to transfer your registered residence from one Italian Comune (municipality) to another or change address within the same municipality online.',
-            whatToPrepare: [
-                'SPID (Italy’s Public Digital Identity System), CIE (Electronic Identity Card) or CNS (National Services Card) credentials',
-                'Cadastral details of the property or rental contract registration details',
-                'Identity documents of every household member moving to the address',
-            ],
-            steps: [
-                'Log in to the ANPR (National Resident Population Register) portal using SPID, CIE or CNS',
-                'Select “Change of Residence” (“Cambio di Residenza”)',
-                'Fill in the details of your new home and household members',
-                'Submit the declaration',
-            ],
-            doNow: [
-                'Log in to the ANPR portal using SPID, CIE or CNS',
-                'Start your change-of-residence application',
-            ],
-            commonErrors: [
-                'Entering the wrong occupancy title for the property',
-                'Omitting household members who live together at the new address',
-                'Missing the municipal inspector’s home visit for residence verification',
-            ],
-            dontDo: [
-                'Do not make false declarations (criminal liability applies under Italian law)',
-                'Do not forget to attach the tenancy agreement or property ownership deed when required',
-                'Do not wait more than 20 days after moving into the new property',
-            ],
-            askHelpWhen: [
-                'If the portal returns errors on existing civil-registry records',
-                'If you do not receive confirmation that the procedure has started within a few days',
-            ],
-            whoCanHelp: ['Municipal Anagrafe (registry office)', 'ANPR technical support'],
-            checklist: [
-                'Logged in to the ANPR portal',
-                'Family members’ details entered accurately',
-                'Property occupancy title specified',
-                'Declaration submitted successfully',
-                'Submission receipt downloaded',
-            ],
-            faqs: [
-                {
-                    q: '“Online change of residence (ANPR)”: when do you need it?',
-                    a: 'Whenever you move permanently into a new home in Italy.',
-                },
-                {
-                    q: '“Online change of residence (ANPR)”: what is the most common mistake to avoid?',
-                    a: 'Entering the wrong occupancy title for the property.',
-                },
-                {
-                    q: '“Online change of residence (ANPR)”: who can I ask for help?',
-                    a: 'You can contact the municipal Anagrafe office or ANPR technical support, especially if the portal flags errors in your existing records.',
-                },
-                {
-                    q: '“Online change of residence (ANPR)”: what should I have ready?',
-                    a: 'SPID, CIE or CNS credentials; cadastral property details or registered lease details; and identity documents for everyone moving.',
-                },
-            ],
-            sources: [
-                {
-                    title: 'National Resident Population Register — ANPR (in Italian)',
-                    organization: 'Ministry of the Interior',
-                    usedFor: 'Online change-of-residence procedure',
-                },
-                {
-                    title: 'Change of residence guidelines (in Italian)',
-                    organization: 'PagoPA / ANPR',
-                    usedFor: 'Step-by-step online instructions',
-                },
-            ],
-            newcomersNote:
-                'On ANPR, the active portal domain is anagrafenazionale.interno.it under “Area cittadino” → “Cambio di residenza”. Initial municipal registration upon first arrival from abroad in Italy normally takes place at your Comune’s Anagrafe desk rather than online; non-EU citizens must hold a valid Permesso di soggiorno or renewal receipt.',
-        },
         'certificati-anagrafici-online': {
             id: 'certificati-anagrafici-online',
             title: 'Online civil-registry certificates',
@@ -468,8 +311,8 @@ export const EN_MODULO_11: EnglishModuleTranslation = {
                 'Knowledge of the purpose for which the certificate is needed (e.g. mortgage, sports club, inheritance)',
             ],
             steps: [
-                'Log in to ANPR with SPID or CIE',
-                'Choose “Request a certificate” (“Richiedi un certificato”)',
+                'Log in to ANPR with SPID, CIE or CNS',
+                'Choose “Request a certificate” (“Richiedi un certificato”) and state whether it is for you or for a member of your family',
                 'Select the certificate type and its stated use (purpose of the request)',
                 'Download the PDF containing the official QR verification code',
             ],
@@ -487,7 +330,7 @@ export const EN_MODULO_11: EnglishModuleTranslation = {
             ],
             askHelpWhen: [
                 'If any personal details shown on the certificate are wrong',
-                'If the certificate you need is not among those available online',
+                'If the certificate you need is not among those available online (some historical certificates must still be requested at the counter)',
             ],
             whoCanHelp: ['Municipal Anagrafe office', 'ANPR portal support'],
             checklist: [
@@ -688,6 +531,8 @@ export const EN_MODULO_11: EnglishModuleTranslation = {
         'spid-recupero-credenziali': {
             id: 'spid-recupero-credenziali',
             title: 'SPID: credential recovery',
+            newcomersNote:
+                'You need your Codice Fiscale (the tax identification code assigned by Agenzia delle Entrate) and access to the email or mobile phone linked to your account. If you changed your mobile phone number since moving or registering, contact your Identity Provider’s support desk listed on the SPID HelpDesk.',
             seoTitle: 'Recovering SPID credentials and resetting your password',
             seoDescription:
                 'Step-by-step procedure to reset a forgotten SPID password or recover your username directly through your Italian Identity Provider.',
@@ -716,6 +561,7 @@ export const EN_MODULO_11: EnglishModuleTranslation = {
             commonErrors: [
                 'No longer having access to the old email address registered with SPID',
                 'Having changed your mobile number without updating it in your SPID profile',
+                'Trying to recover your password on the website of a different provider from the one you used to activate SPID',
             ],
             dontDo: [
                 'Do not create a new SPID with another provider without first trying credential recovery',
@@ -750,6 +596,10 @@ export const EN_MODULO_11: EnglishModuleTranslation = {
                     q: '“SPID: credential recovery”: what should I have ready?',
                     a: 'Your Codice Fiscale, access to your registration email and the phone linked to SPID for OTP/SMS codes.',
                 },
+                {
+                    q: 'I can’t remember my username or which provider I chose: what should I do?',
+                    a: 'Your username is in the welcome email you received when you activated SPID: search your inbox for it. If you can’t even remember which provider you chose, start from AgID’s support page, which lists the contacts of all providers.',
+                },
             ],
             sources: [
                 {
@@ -761,6 +611,11 @@ export const EN_MODULO_11: EnglishModuleTranslation = {
                     title: 'Official SPID Portal (in Italian)',
                     organization: 'Italian Government',
                     usedFor: 'Identity Provider contact directory',
+                },
+                {
+                    title: 'SPID credential recovery (in Italian)',
+                    organization: 'AgID',
+                    usedFor: 'Support procedures',
                 },
             ],
         },
@@ -787,6 +642,7 @@ export const EN_MODULO_11: EnglishModuleTranslation = {
                 'Choose an accredited PEC provider',
                 'Activate your address (e.g. name.surname@pec.it)',
                 'Register your address on INAD (Italy’s National Index of Digital Domiciles)',
+                'When sending, look up the recipient’s PEC address on INI-PEC or on their official website, and keep the acceptance and delivery receipts',
             ],
             doNow: [
                 'Choose an accredited PEC provider',
@@ -796,6 +652,7 @@ export const EN_MODULO_11: EnglishModuleTranslation = {
                 'Letting your PEC inbox fill up completely (if the mailbox is full, messages cannot be delivered)',
                 'Assuming PEC stays free forever (nearly all providers charge an annual subscription)',
                 'Not realising that a standard email sent to a PEC address lacks registered-post legal status',
+                'Assuming you can write to anyone: many private individuals have no PEC, which is mainly used with public offices and companies',
             ],
             dontDo: [
                 'Do not use PEC for everyday personal emails',
@@ -841,6 +698,11 @@ export const EN_MODULO_11: EnglishModuleTranslation = {
                     title: 'National Index of Digital Domiciles — INAD (in Italian)',
                     organization: 'Department for Digital Transformation',
                     usedFor: 'Registering your personal digital domicile',
+                },
+                {
+                    title: 'National Index of PEC Addresses — INI-PEC (in Italian)',
+                    organization: 'Ministry of Enterprises and Made in Italy',
+                    usedFor: 'Looking up PEC addresses',
                 },
             ],
             newcomersNote:
@@ -989,6 +851,8 @@ export const EN_MODULO_11: EnglishModuleTranslation = {
             mainEntity: 'Agenzia delle Entrate (Italian Revenue Agency)',
             summary:
                 'How to obtain an official Codice Fiscale (Italian tax identification code) if you are a foreign citizen who has just arrived in Italy or lives abroad.',
+            whenToDo:
+                'As soon as you arrive in Italy: you need it to work, rent a home, open a bank account and sign any contract.',
             whatToPrepare: [
                 'Valid passport with entry visa (where required)',
                 'Permesso di soggiorno (residence permit) or postal application receipt',
@@ -996,14 +860,21 @@ export const EN_MODULO_11: EnglishModuleTranslation = {
             ],
             steps: [
                 'If you hold an entry visa for work or family reasons, your Codice Fiscale is often assigned directly by the Sportello Unico per l’Immigrazione (unified immigration desk)',
-                'If you are already lawfully in Italy, visit an Agenzia delle Entrate (Italian Revenue Agency) office with your passport or Permesso di soggiorno',
-                'Complete Form AA4/8',
+                'If you are already lawfully in Italy, visit any Agenzia delle Entrate (Italian Revenue Agency) office with your passport or Permesso di soggiorno',
+                'Complete Form AA4/8: at the counter you immediately receive the certificate with your code; the plastic card is then posted to your home if you have a stable address',
                 'If you are abroad, apply through the competent Italian Consulate for your place of residence',
+            ],
+            dontDo: [
+                'Do not pay anyone to get your Codice Fiscale: it is issued free of charge',
             ],
             commonErrors: [
                 'Using a tax code generated by unofficial online calculators: only the code issued by Agenzia delle Entrate is legally valid.',
                 'Holding two different tax codes due to name transcription mismatches: you must request immediate consolidation.',
                 'Failing to update your personal or residential address records, causing issues with your Tessera Sanitaria, contracts and tax refunds.',
+                'Confusing the provisional Codice Fiscale (numbers only) with the definitive one.',
+            ],
+            ifYouHaveProblems: [
+                'If your code is wrong or duplicated (omocodia), or you have lost the card, go to an Agenzia delle Entrate office; a patronato can help you.',
             ],
             checklist: [
                 'If you hold a work or family visa, your Codice Fiscale is often assigned by the Sportello Unico per l’Immigrazione',
@@ -1023,6 +894,10 @@ export const EN_MODULO_11: EnglishModuleTranslation = {
                 {
                     q: '“Codice Fiscale for foreign citizens”: what is the first step?',
                     a: 'If you are entering Italy on a work or family visa, check whether the Sportello Unico per l’Immigrazione has already assigned your Codice Fiscale.',
+                },
+                {
+                    q: 'Does the Codice Fiscale expire?',
+                    a: 'No, it never expires, unlike the Permesso di soggiorno.',
                 },
             ],
             sources: [

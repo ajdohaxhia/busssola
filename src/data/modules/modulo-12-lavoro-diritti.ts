@@ -11,75 +11,6 @@ export const modulo_12_lavoro_diritti: Module = {
     themeColor: 'accent-green',
     lessons: [
         {
-            id: 'busta-paga-lettura-guida',
-            slug: 'come-leggere-busta-paga',
-            title: 'Come leggere una busta paga base',
-            mainEntity: 'CNEL',
-            category: 'lavoro',
-            audience: ['lavoratori'],
-            level: 'base',
-            estimatedMinutes: 15,
-            summary: 'Impara a decifrare le voci principali del tuo cedolino: lordo, netto, trattenute e ferie.',
-            status: 'published',
-            qualityGatePassed: true,
-            lastReviewedAt: '2026-05-14',
-            prerequisites: [
-                'Avere un contratto di lavoro subordinato',
-                'Ricevere regolarmente il cedolino (cartaceo o digitale)'
-            ],
-            whatToPrepare: [
-                'L\'ultima busta paga ricevuta',
-                'Il contratto di assunzione per verificare il livello'
-            ],
-            estimatedCosts: 'Gratuito',
-            timeToComplete: '15 minuti',
-            steps: [
-                'Controlla la "Testata": verifica dati anagrafici, livello, mansione e paga base',
-                'Analizza il "Corpo": guarda le ore lavorate, straordinari, assegni familiari e bonus',
-                'Verifica le "Trattenute": contributi INPS e tasse IRPEF (ritenute fiscali)',
-                'Guarda il "Piede": controlla il netto a pagare e i contatori delle ferie/permessi',
-                'Confronta il "Netto a pagare" con l\'importo accreditato in banca'
-            ],
-            officialLinksV2: [
-                {
-                    sourceId: 'adeCfTs',
-                    label: 'Guida alle detrazioni',
-                    useWhen: 'Per capire come funzionano le detrazioni per carichi di famiglia',
-                    beforeOpening: ['Tieni pronto il tuo Codice Fiscale']
-                }
-            ],
-            commonErrors: [
-                'Confondere il "Lordo" con il "Netto"',
-                'Non controllare se le ferie godute corrispondono a quelle effettivamente fatte',
-                'Ignorare variazioni sospette nel netto mensile'
-            ],
-            dontDo: [
-                'Non buttare i cedolini: ti serviranno per la pensione, mutui o prestiti',
-                'Non firmare la busta paga per "ricevuta dei soldi" se non hai ancora ricevuto il bonifico'
-            ],
-            ifYouHaveProblems: [
-                'Chiedi chiarimenti all\'ufficio Risorse Umane o al Consulente del Lavoro dell\'azienda',
-                'Rivolgiti a un Sindacato per un controllo formale dei conteggi'
-            ],
-            checklist: [
-                'I dati anagrafici sono corretti',
-                'Il livello corrisponde al contratto',
-                'Le ore lavorate sono giuste',
-                'Il netto corrisponde al bonifico',
-                'Le ferie residue sono aggiornate'
-            ],
-            sources: [
-                {
-                    title: 'Guida alla lettura del cedolino',
-                    organization: 'CNEL',
-                    url: 'https://www.cnel.it/',
-                    type: 'official',
-                    usedFor: 'Standardizzazione voci',
-                    lastCheckedAt: '2026-05-14'
-                }
-            ]
-        },
-        {
             id: 'tfr-controllo-guida',
             slug: 'come-controllare-tfr',
             title: 'Come controllare il TFR',
@@ -375,7 +306,7 @@ export const modulo_12_lavoro_diritti: Module = {
                 'Avvisa tempestivamente il datore di lavoro dell\'assenza',
                 'Recati dal medico di base il primo giorno di malattia',
                 'Assicurati che il medico invii il certificato telematico all\'INPS',
-                'Fatti dare il Numero di Protocollo del certificato',
+                'Fatti dare il Numero di Protocollo del certificato (PUC) e comunicalo al datore di lavoro, se l\'azienda o il tuo CCNL lo prevedono',
                 'Resta reperibile a casa durante le fasce orarie per la visita fiscale'
             ],
             officialLinksV2: [
@@ -389,7 +320,7 @@ export const modulo_12_lavoro_diritti: Module = {
             commonErrors: [
                 'Dimenticare di avvisare il datore via mail o telefono',
                 'Uscire di casa durante le fasce di reperibilità (10-12 e 17-19 per i privati)',
-                'Aspettare il secondo giorno per chiamare il medico'
+                'Aspettare il secondo giorno per chiamare il medico (il certificato non copre i giorni prima della visita: solo con la visita a domicilio può partire dal giorno precedente)'
             ],
             dontDo: [
                 'Non dare per scontato che il medico mandi il certificato senza visitarti',
@@ -404,6 +335,32 @@ export const modulo_12_lavoro_diritti: Module = {
                 'Visita medica effettuata',
                 'Numero di protocollo ricevuto',
                 'Fasce di reperibilità note'
+            ],
+            faqs: [
+                {
+                    q: '«Malattia e certificato medico»: quanto tempo serve?',
+                    a: 'Tempi indicativi: 1 ora (per la visita).'
+                },
+                {
+                    q: '«Malattia e certificato medico»: quanto costa?',
+                    a: 'Gratuito (visita medica di base).'
+                },
+                {
+                    q: '«Malattia e certificato medico»: qual è l’errore più comune da evitare?',
+                    a: 'Dimenticare di avvisare il datore via mail o telefono.'
+                },
+                {
+                    q: '«Malattia e certificato medico»: cosa devo avere a portata di mano?',
+                    a: 'Tessera Sanitaria; indirizzo completo di reperibilità; stato di malattia.'
+                },
+                {
+                    q: 'Devo mandare il certificato cartaceo al datore di lavoro?',
+                    a: 'Di regola no: il certificato è telematico e il datore vede l\'attestato, senza diagnosi, tramite il numero di protocollo (PUC) sul portale INPS.'
+                },
+                {
+                    q: 'Posso uscire di casa durante la malattia?',
+                    a: 'Solo fuori dalle fasce di reperibilità. Durante le fasce puoi uscire solo per visite mediche o terapie documentate, o per motivi urgenti giustificati.'
+                }
             ],
             sources: [
                 {
@@ -508,7 +465,7 @@ export const modulo_12_lavoro_diritti: Module = {
             steps: [
                 'Raccogli in modo discreto tutte le prove della tua presenza sul posto di lavoro',
                 'Non firmare documenti di cui non sei sicuro o fogli in bianco',
-                'Rivolgiti a uno sportello sindacale per un calcolo delle differenze retributive',
+                'Rivolgiti a uno sportello sindacale per un calcolo delle differenze retributive e per chiedere la regolarizzazione del rapporto',
                 'Valuta di presentare una richiesta di intervento all\'Ispettorato Nazionale del Lavoro (INL)',
                 'In caso di infortunio, comunica sempre la verità al pronto soccorso sulla dinamica e sul luogo'
             ],

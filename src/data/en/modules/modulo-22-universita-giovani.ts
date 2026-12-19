@@ -303,6 +303,8 @@ export const EN_MODULO_22: EnglishModuleTranslation = {
         'isee-universitario': {
             id: 'isee-universitario',
             title: 'University ISEE',
+            newcomersNote:
+                'International students whose families earn income abroad often cannot use standard INPS DSU data alone: Italian universities and regional DSU agencies instead ask for an “ISEE Parificato” (equalised ISEE) issued by an affiliated CAF using translated and legalised family income/property certificates from your home country.',
             audience: ['studenti'],
             mainEntity: 'INPS',
             summary:
@@ -327,11 +329,11 @@ export const EN_MODULO_22: EnglishModuleTranslation = {
                 'Go to the INPS website and use the “ISEE Precompilato” service to speed things up.',
                 'Make sure you tick the box for “prestazioni agevolate per il diritto allo studio universitario” (subsidised benefits for university study rights).',
                 'State which student the ISEE is for (the student’s Codice Fiscale).',
-                'Once you have the certificate, check that the university acquires it automatically (usually via consent on the student portal).',
+                'Once you have the certificate, check that it states it applies to university benefits and that the university acquires it automatically (usually via consent on the student portal).',
             ],
             dontDo: [
                 'Do not wait until the last day before the tuition deadline: issuing the ISEE takes about 10-15 days.',
-                'Do not get the household composition wrong (especially if the student lives away from home but is not “independent” for tax purposes).',
+                'Do not get the household composition wrong (especially if the student lives away from home but is not “independent” for tax purposes). The student counts as “independent” only with their own income and after living away from home for at least 2 years.',
                 'Do not submit the ordinary ISEE if the university specifically requires the one “for university benefits”.',
             ],
             commonErrors: [

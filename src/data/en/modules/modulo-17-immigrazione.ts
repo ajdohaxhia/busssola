@@ -16,7 +16,7 @@ export const EN_MODULO_17: EnglishModuleTranslation = {
         'Registering for Italy’s health service (Tessera Sanitaria / SSN)',
         'EU long-term residence permit & Italian citizenship overview',
     ],
-    relatedTemplateSlugs: ['permesso-soggiorno', 'cittadinanza', 'fse-scelta-medico'],
+    relatedTemplateSlugs: [],
     lessons: {
         'rinnovo-permesso-documenti': {
             id: 'rinnovo-permesso-documenti',
@@ -281,6 +281,7 @@ export const EN_MODULO_17: EnglishModuleTranslation = {
                 'Fill in Form 2 if you are applying for a work-based residence permit.',
                 'Do not glue the Marca da bollo onto the form indiscriminately (place it only in the marked box without obscuring text).',
                 'Hand the unsealed envelope to the post-office clerk for checking.',
+                'After posting the kit, go to the Questura for your scheduled appointment with your passport and photos, and collect the permit when it is ready.',
             ],
             doNow: [
                 'Write in block capitals using black ink only.',
@@ -293,6 +294,7 @@ export const EN_MODULO_17: EnglishModuleTranslation = {
                 'Entering the wrong provincial or foreign country code.',
                 'Forgetting to tick the box showing your type of request.',
                 'Writing outside the printed character boxes.',
+                'Waiting until the last few days before expiry to apply for renewal.',
             ],
             dontDo: [
                 'Do not put original documents inside the kit (photocopies only).',
@@ -312,6 +314,7 @@ export const EN_MODULO_17: EnglishModuleTranslation = {
                 'Form 1 completed',
                 'Form 2 completed (if working)',
                 'Photocopy of passport (every page)',
+                'Copies of the documents for the reason for your permit (work, family, study)',
                 'Payment slip paid',
                 'Envelope left unsealed',
             ],
@@ -344,100 +347,14 @@ export const EN_MODULO_17: EnglishModuleTranslation = {
                     organization: 'Cinformi',
                     usedFor: 'Sample form-filling guidance.',
                 },
+                {
+                    title: 'Residence permits (in Italian)',
+                    organization: 'Ministry of the Interior',
+                    usedFor: 'Procedure and requirements',
+                },
             ],
             newcomersNote:
                 'Aside from the €16 Marca da bollo (bought at a tobacconist) and ~€30 Poste Italiane registered-kit fee paid at the counter, electronic permits require a postal payment slip covering €30.46 for smart-card production plus a statutory contribution (€40 for up to 1 year, €50 for 1–2 years, or €100 for EU long-term permits, where due). Many Patronati or municipal desks will check your draft kit for free before you post it.',
-        },
-        'codice-fiscale-stranieri-immigrazione': {
-            id: 'codice-fiscale-stranieri-immigrazione',
-            title: 'Codice Fiscale for foreign nationals',
-            seoTitle: 'Getting a Codice Fiscale after arriving in Italy',
-            seoDescription:
-                'How foreign nationals obtain a Codice Fiscale (Italian tax code) free of charge via Form AA4/8 at Agenzia delle Entrate or the Sportello Unico.',
-            audience: ['foreign citizens'],
-            mainEntity: 'Ministry of the Interior',
-            summary:
-                'How to get a Codice Fiscale (Italian tax identification code), essential for working, renting accommodation and opening a bank account.',
-            synthesis:
-                'The Codice Fiscale is an alphanumeric code identifying individuals in all dealings with Italy’s public administration. For foreign citizens it is issued by Agenzia delle Entrate or the Sportello Unico per l’Immigrazione (unified immigration desk).',
-            prerequisites: [
-                'Passport or Permesso di soggiorno',
-                'Entry visa',
-            ],
-            whenToDo: 'Immediately after arriving in Italy; it takes priority before almost any contract.',
-            whereToDo: 'Agenzia delle Entrate (any local territorial office).',
-            timeToComplete: '30 minutes (plus queueing time).',
-            practicalDisclaimer:
-                'Your Codice Fiscale never expires, unlike a Permesso di soggiorno.',
-            steps: [
-                'Locate your nearest Agenzia delle Entrate (Italian Revenue Agency) office.',
-                'Fill in Form AA4/8 (Application for attribution of a Codice Fiscale).',
-                'Present your passport with valid visa or your residence permit submission receipt.',
-                'Collect your immediate paper tax-code certificate.',
-                'Wait for the plastic card by post (once you hold registered municipal residence).',
-            ],
-            doNow: [
-                'Locate your nearest Agenzia delle Entrate (Italian Revenue Agency) office.',
-                'Fill in Form AA4/8 (Application for attribution of a Codice Fiscale).',
-                'Present your passport with valid visa or your residence permit submission receipt.',
-                'Collect your immediate paper tax-code certificate.',
-                'Wait for the plastic card by post (once you hold registered municipal residence).',
-            ],
-            commonErrors: [
-                'Misspelling your first name or surname (details must match your passport identically).',
-                'Not updating your address after moving house.',
-                'Confusing a temporary numeric tax code with your permanent alphanumeric Codice Fiscale.',
-            ],
-            dontDo: [
-                'Do not rely on unofficial online calculators to generate your tax code: only the code issued by Agenzia delle Entrate is valid.',
-                'Do not pay anyone to obtain a Codice Fiscale: official issuance is completely free.',
-            ],
-            askHelpWhen: [
-                'If your tax code contains an error or “omocodia” conflict.',
-                'If you lose your physical tax-code card.',
-            ],
-            whoCanHelp: [
-                'Agenzia delle Entrate',
-                'Sportello Unico per l’Immigrazione',
-                'Patronati',
-            ],
-            checklist: [
-                'Original passport',
-                'Passport photocopy',
-                'Form AA4/8 completed',
-                'Delivery address',
-                'Entry visa',
-            ],
-            faqs: [
-                {
-                    q: '“Codice Fiscale for foreign nationals”: when do you need it?',
-                    a: 'Right after arriving in Italy—it is needed first for almost any contract.',
-                },
-                {
-                    q: '“Codice Fiscale for foreign nationals”: where do you get it?',
-                    a: 'Agenzia delle Entrate (any local territorial office).',
-                },
-                {
-                    q: '“Codice Fiscale for foreign nationals”: how long does it take?',
-                    a: 'Indicative time: 30 minutes (plus queueing time).',
-                },
-                {
-                    q: '“Codice Fiscale for foreign nationals”: what is the most common mistake to avoid?',
-                    a: 'Entering your first name or surname inaccurately—it must match your passport exactly.',
-                },
-            ],
-            sources: [
-                {
-                    title: 'Codice Fiscale for foreign citizens — Agenzia delle Entrate (in Italian)',
-                    organization: 'Agenzia delle Entrate (Italian Revenue Agency)',
-                    usedFor: 'Official procedure and required forms.',
-                },
-                {
-                    title: 'Issuing tax codes via Italian Consulates abroad — Esteri (in Italian)',
-                    organization: 'Ministry of Foreign Affairs',
-                    usedFor: 'Applications filed through consulates outside Italy.',
-                },
-            ],
         },
         'residenza-stranieri': {
             id: 'residenza-stranieri',
@@ -655,7 +572,7 @@ export const EN_MODULO_17: EnglishModuleTranslation = {
                 'Or check eligibility through marriage to an Italian citizen (2 years if living in Italy)',
                 'Obtain an accredited Italian language certificate at level B1 or higher',
                 'Collect original criminal record certificates from your country of origin (legalised and officially translated)',
-                'Submit your application online through the Ministry of the Interior portal',
+                'Submit your application online through the Ministry of the Interior portal (log in with SPID) and keep the protocol number',
             ],
             commonErrors: [
                 'Applying despite gaps in municipal anagrafe registration (residenza), which reset the continuous-year count.',
@@ -667,6 +584,7 @@ export const EN_MODULO_17: EnglishModuleTranslation = {
                 'B1 Italian language test passed',
                 'Original foreign certificates legalised and ready',
                 'Income for the last 3 years documented',
+                'Passport, residence permit and fee receipt (where required) ready',
             ],
             faqs: [
                 {

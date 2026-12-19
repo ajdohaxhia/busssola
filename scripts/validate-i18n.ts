@@ -176,45 +176,10 @@ const INTENTIONAL_HEADING_DIFFS: Record<string, IntentionalHeadingDiff> = {
         h3Delta: getPublishedEnModuleIds().length + getPublishedEnTemplateSlugs().length,
         reason: 'Catalogue displays only translated EN modules and linked EN templates rather than all untranslated IT module h2 cards.',
     },
-    '/en/guides/identity-documents/': {
-        h2Delta: 1,
-        h3Delta: 3,
-        reason: 'Adds 3 Related Document Kits (+1 h2, +3 h3).',
-    },
-    '/en/guides/electronic-id-card-cie/': {
-        h2Delta: 1,
-        h3Delta: 1,
-        reason: 'Adds Related Document Kits section (+1 h2, +1 h3 for cie kit).',
-    },
-    '/en/guides/change-of-residence/': {
-        h2Delta: 1,
-        h3Delta: 1,
-        reason: 'Adds Related Document Kits section (+1 h2, +1 h3 for cambio-residenza kit).',
-    },
-    '/en/guides/identity-documents-advanced/': {
-        h2Delta: 1,
-        h3Delta: 3,
-        reason: 'Adds 3 Related Document Kits (+1 h2, +3 h3).',
-    },
-    '/en/guides/immigration-and-permits/': {
-        h2Delta: 1,
-        h3Delta: 3,
-        reason: 'Adds 3 Related Document Kits (+1 h2, +3 h3).',
-    },
     '/en/guides/housing-and-residence/': {
         h2Delta: 1,
-        h3Delta: 3,
-        reason: 'Adds 3 Related Document Kits (+1 h2, +3 h3 for cambio-residenza, contratto-affitto, volture-utenze).',
-    },
-    '/en/guides/healthcare-and-ssn/': {
-        h2Delta: 1,
         h3Delta: 1,
-        reason: 'Adds 1 Related Document Kit (+1 h2, +1 h3 for fse-scelta-medico).',
-    },
-    '/en/guides/work-and-unemployment/': {
-        h2Delta: 1,
-        h3Delta: 2,
-        reason: 'Adds 2 Related Document Kits (+1 h2, +2 h3 for naspi-com, dimissioni-telematiche).',
+        reason: 'Adds 1 Related Document Kit (+1 h2, +1 h3 for contratto-affitto).',
     },
     '/en/guides/account-security/': {
         h2Delta: 0,
@@ -303,33 +268,18 @@ const INTENTIONAL_HEADING_DIFFS: Record<string, IntentionalHeadingDiff> = {
     },
     '/en/guides/benefits-and-isee/': {
         h2Delta: 1,
-        h3Delta: 3,
-        reason: 'Adds 3 Related Document Kits (+1 h2, +3 h3).',
+        h3Delta: 1,
+        reason: 'Adds 1 Related Document Kit (+1 h2, +1 h3 for assegno-unico).',
     },
     '/en/guides/taxes-and-citizens/': {
         h2Delta: 1,
-        h3Delta: 4,
-        reason: 'Adds 4 Related Document Kits (+1 h2, +4 h3).',
+        h3Delta: 2,
+        reason: 'Adds 2 Related Document Kits (+1 h2, +2 h3 for 730-1-otto-cinque-due, redditi-pf).',
     },
     '/en/guides/pensions-and-social-security/': {
         h2Delta: 1,
-        h3Delta: 4,
-        reason: 'Adds Related Document Kits section (+1 h2, +4 h3).',
-    },
-    '/en/guides/tax-bills-and-collections/': {
-        h2Delta: 1,
         h3Delta: 1,
-        reason: 'Adds 1 Related Document Kit (+1 h2, +1 h3).',
-    },
-    '/en/guides/self-employment-and-vat/': {
-        h2Delta: 1,
-        h3Delta: 1,
-        reason: 'Adds 1 Related Document Kit (+1 h2, +1 h3).',
-    },
-    '/en/guides/property-cadastre-imu-and-inheritance/': {
-        h2Delta: 1,
-        h3Delta: 3,
-        reason: 'Adds Related Document Kits section (+1 h2, +3 h3).',
+        reason: 'Adds 1 Related Document Kit (+1 h2, +1 h3 for domanda-pensione-inps).',
     },
     '/en/templates/': {
         h2Delta: Object.keys(EN_TEMPLATES_MAP).length - CIVIC_TEMPLATES.length,

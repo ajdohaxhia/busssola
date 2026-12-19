@@ -25,16 +25,19 @@ export const modulo_29_partita_iva_forfettario: Module = {
             steps: [
                 'Stabilisci se sei professionista (non iscritto al Registro imprese) o impresa/artigiano (Comunicazione Unica via Camera di commercio).',
                 'Per i professionisti Ade indica il modello AA9/12, da presentare entro 30 giorni dall’inizio attività: web in area riservata, PEC, raccomandata o ufficio.',
-                'Indica dati anagrafici, codice ATECO (Ade rinvia alla classificazione Ateco) e sede.',
+                'Se sei artista o professionista, dal 2 dicembre 2026 puoi anche aprirla da solo con il servizio online «Apertura della partita IVA di persone fisiche che esercitano arti o professioni»: entra nell’area riservata Ade con SPID, CIE o CNS e cercalo nella scheda «Servizi». La ricevuta con il numero di partita IVA, o il motivo dello scarto, arriva in area riservata, con un avviso sull’app IO.',
+                'Indica dati anagrafici, codice ATECO (Ade rinvia alla classificazione Ateco), sede e regime fiscale. ATECO e regime (per esempio il forfetario, i cui requisiti Ade vanno riletti ogni anno) pesano su tasse e contributi fin dal primo anno.',
                 'Se sei tenuto al Registro imprese o al REA, Ade dice di usare la Comunicazione Unica (Infocamere): un invio vale per Ade, Camera, INPS e INAIL.',
                 'Conserva la ricevuta con il numero di partita IVA. Non iniziare l’attività «in nero» in attesa del numero: i 30 giorni partono dall’inizio effettivo.',
+                'Dopo l’apertura verifica l’iscrizione alla Gestione separata INPS o alla tua cassa professionale; per le imprese, alla gestione INPS artigiani o commercianti.',
             ],
             commonErrors: ['Usare AA9/12 al posto della ComUnica se sei impresa', 'Sbagliare il codice ATECO'],
             dontDo: ['Non pagare siti privati che «aprono la P.IVA» senza passarti dalle procedure Ade/Camera'],
             checklist: ['Tipo di attività deciso', 'Modello o ComUnica inviato', 'Ricevuta salvata'],
             faqs: [
                 { q: 'Quanto costa aprire la P.IVA all’Ade?', a: 'La presentazione del modello AA9/12 all’Agenzia non è descritta come un’imposta di apertura. Restano eventuali diritti camerali se passi da Comunicazione Unica: verifica sul Registro imprese.' },
-                { q: 'Posso delegare un intermediario?', a: 'Sì. Ade consente l’invio tramite intermediario abilitato o software in area riservata.' },
+                { q: 'Posso delegare un intermediario?', a: 'Sì. Ade consente l’invio tramite intermediario abilitato o software in area riservata. Il servizio online per artisti e professionisti, invece, può usarlo solo il diretto interessato.' },
+                { q: 'Quali limiti ha il servizio online?', a: 'Serve solo ad aprire la partita IVA: per variarla o chiuderla si usa ancora il modello AA9/12. Attività principale e secondarie devono rientrare tra i codici ATECO ammessi e la data di inizio attività non può essere precedente di oltre 30 giorni.' },
             ],
             officialLinksV2: [
                 ol('adeAa9Piva', 'Quando usare AA9/12', []),
@@ -44,6 +47,22 @@ export const modulo_29_partita_iva_forfettario: Module = {
             sources: [
                 src('Partita IVA persone fisiche AA9/12', 'Agenzia delle Entrate', 'https://www.agenziaentrate.gov.it/portale/schede/istanze/aa9_11-apertura-variazione-chiusura-pf/scheda-informativa-aa9_11'),
                 src('Come aprire una partita IVA', 'Agenzia delle Entrate', 'https://www.agenziaentrate.gov.it/portale/schede/istanze/aa9_11-apertura-variazione-chiusura-pf/quando-utilizzare'),
+                {
+                    title: 'Agenzia delle Entrate — Provvedimento del Direttore del 5 novembre 2026',
+                    organization: 'Agenzia delle Entrate',
+                    url: 'https://www.agenziaentrate.gov.it/portale/documents/20143/0/AGEDC001_322727_2026_3103.+Provvedimento+del+5+novembre+2026.pdf/cf191a46-ffa7-6a0e-c71f-e36aa323201c?t=1793957088538',
+                    type: 'official',
+                    usedFor: 'Regole del servizio e modalità di avvio',
+                    lastCheckedAt: '2026-12-17',
+                },
+                {
+                    title: 'Agenzia delle Entrate — Guida operativa: apertura della partita IVA delle persone fisiche',
+                    organization: 'Agenzia delle Entrate',
+                    url: 'https://www.agenziaentrate.gov.it/portale/documents/d/guest/apertura_partita_iva_persone_fisiche',
+                    type: 'official',
+                    usedFor: 'Istruzioni passo per passo',
+                    lastCheckedAt: '2026-12-17',
+                },
             ],
         }),
         published({
@@ -176,39 +195,6 @@ export const modulo_29_partita_iva_forfettario: Module = {
             ],
         }),
         published({
-            id: 'comunicazione-unica-impresa',
-            slug: 'comunicazione-unica-impresa-camera-commercio',
-            title: 'Comunicazione Unica d’impresa',
-            category: 'soldi',
-            audience: ['lavoratori'],
-            level: 'intermedia',
-            estimatedMinutes: 12,
-            mainEntity: 'Registro Imprese / InfoCamere',
-            summary: 'Un invio telematico (firma digitale) alla Camera di commercio assolve Ade, INPS e INAIL per chi deve iscriversi al Registro imprese o al REA.',
-            steps: [
-                'Se apri un’impresa individuale o artigiana, Ade rinvia alla Comunicazione Unica Infocamere, non al solo AA9/12.',
-                'Procura CNS/firma digitale e software ComUnica o equivalente indicato dal Registro imprese.',
-                'Compila i moduli Registro imprese, Ade (P.IVA), INPS e INAIL secondo l’attività.',
-                'Invio all’ufficio del Registro imprese competente; la Camera inoltra agli altri enti.',
-                'Conserva ricevute e, dopo, scarica la visura per verificare iscrizione e P.IVA.',
-            ],
-            commonErrors: ['Inviare AA9/12 e ComUnica in doppio, creando incoerenze'],
-            dontDo: ['Non firmare pratiche preconfezionate senza leggere ATECO e sede'],
-            checklist: ['Firma digitale pronta', 'Pratica inviata', 'Visura di controllo'],
-            faqs: [
-                { q: 'Vale anche per i liberi professionisti?', a: 'Ade: AA9/12 se non sei tenuto al Registro imprese o al REA. La ComUnica è per impresa/REA.' },
-                { q: 'Serve un commercialista?', a: 'Non è obbligatorio, ma firma digitale e moduli camerali sono tecnici. Puoi farti assistere da un intermediario.' },
-            ],
-            officialLinksV2: [
-                ol('adeIvaIscrizione', 'Ade spiega la ComUnica per le imprese', []),
-                ol('registroImpreseVisura', 'Visura e canali del Registro imprese', []),
-            ],
-            sources: [
-                src('Iscrizione IVA e Comunicazione Unica', 'Agenzia delle Entrate', 'https://www.agenziaentrate.gov.it/portale/iva-regole-generali-aliquote-esenzioni-pagamento/infogen-iva-regole-generali-aliquote-esenzioni-pagamento-enti-e-pa'),
-                src('Visura camerale', 'Registro Imprese / InfoCamere', 'https://registroimprese.infocamere.it/visura-camerale-ordinaria-storica-e-certificato'),
-            ],
-        }),
-        published({
             id: 'concordato-preventivo-biennale-cpb',
             slug: 'concordato-preventivo-biennale-cpb-regole-scadenze',
             title: 'Concordato Preventivo Biennale: regole e scadenza al 2 novembre',
@@ -222,7 +208,7 @@ export const modulo_29_partita_iva_forfettario: Module = {
                 'Accedi al tuo Cassetto Fiscale sul sito dell’Agenzia delle Entrate o consulta il tuo consulente per visualizzare la proposta di reddito concordato formulata per gli anni 2026 e 2027.',
                 'Verifica di non avere debiti tributari o previdenziali superiori a 5.000 euro (salvo rateizzazioni in regola, che consentono comunque l’accesso).',
                 'Valuta il vantaggio economico: se accetti, il reddito effettivo superiore a quello concordato non viene tassato né genera maggiori imposte.',
-                'Approfitta dei benefici premiali: esonero dal visto di conformità per compensazioni di crediti IVA (fino a 100.000€) e imposte dirette (fino a 70.000€), oltre a una riduzione di 2 anni dei termini per gli accertamenti tributari.',
+                'Approfitta dei benefici premiali: esonero dal visto di conformità per compensazioni di crediti IVA (fino a 100.000€) e imposte dirette (fino a 70.000€), oltre a una riduzione di 2 anni dei termini per gli accertamenti tributari e all’esclusione dagli accertamenti basati su presunzioni semplici.',
                 'Invia l’adesione entro lunedì 2 novembre 2026 (il 31 ottobre cade di sabato, determinando lo slittamento automatico) tramite allegato al Modello Redditi 2026.',
             ],
             commonErrors: [
@@ -238,7 +224,7 @@ export const modulo_29_partita_iva_forfettario: Module = {
                 'Adesione inviata telematicamente entro il 2 novembre',
             ],
             faqs: [
-                { q: 'Cosa succede se guadagno di più rispetto alla cifra concordata?', a: 'Il maggior reddito conseguito rispetto a quello concordato con l’Agenzia delle Entrate non è soggetto a ulteriori imposte sui redditi.' },
+                { q: 'Cosa succede se guadagno di più rispetto alla cifra concordata?', a: 'Il maggior reddito conseguito rispetto a quello concordato con l’Agenzia delle Entrate non è soggetto a ulteriori imposte sui redditi né a ulteriori contributi previdenziali, salvo che tu scelga di versarli sul reddito effettivo.' },
                 { q: 'I forfettari possono aderire al Concordato Preventivo Biennale?', a: 'No. Il Concordato è riservato alle partite IVA soggette agli ISA. Per i contribuenti in regime forfettario non è più disponibile.' },
                 { q: 'Posso regolarizzare gli anni passati?', a: 'Sì: l’adesione al CPB permette di accedere al ravvedimento speciale con imposta sostitutiva agevolata per gli anni dal 2020 al 2023.' },
             ],
@@ -263,8 +249,8 @@ export const modulo_29_partita_iva_forfettario: Module = {
             steps: [
                 'Verifica con la tua software house che l’aggiornamento agli schemi XSD 1.2.4 (fattura ordinaria) e 1.0.3 (semplificata) sia pronto entro l’11 gennaio 2027.',
                 'Se utilizzi il portale gratuito «Fatture e Corrispettivi» o l’app FatturAE dell’Agenzia delle Entrate, gli aggiornamenti dei tracciati sono applicati automaticamente.',
-                'Per Organizzazioni di Volontariato (ODV) e Associazioni di Promozione Sociale (APS) in regime forfetario ex art. 86 D.Lgs. 117/2017, adotta il nuovo codice regime fiscale RF21.',
-                'Se operi in regime forfetario ordinario (RF19) o vendite a domicilio (RF13), verifica i nuovi richiami al Testo Unico IVA nei modelli preimpostati.',
+                'Per Organizzazioni di Volontariato (ODV) e Associazioni di Promozione Sociale (APS) in regime forfetario ex art. 86 D.Lgs. 117/2017, adotta il nuovo codice regime fiscale RF21, valido sia nella fattura ordinaria sia in quella semplificata.',
+                'Se operi in regime forfetario ordinario (RF19) o vendite a domicilio (RF13), o emetti documenti di integrazione e autofatture, verifica i nuovi richiami al Testo Unico IVA nei modelli preimpostati.',
                 'Ricorda che il Sistema di Interscambio (SdI) garantisce la retrocompatibilità in fase di avvio per evitare scarti immediati.',
             ],
             commonErrors: [
@@ -279,7 +265,7 @@ export const modulo_29_partita_iva_forfettario: Module = {
                 'Codice regime fiscale controllato (RF19 o RF21 per ODV/APS)',
             ],
             faqs: [
-                { q: 'I vecchi tracciati verranno scartati dall’11 gennaio 2027?', a: 'L’Agenzia delle Entrate ha previsto la retrocompatibilità sul Sistema di Interscambio (SdI) per accompagnare il passaggio al Testo Unico IVA (D.Lgs. 10/2026).' },
+                { q: 'I vecchi tracciati verranno scartati dall’11 gennaio 2027?', a: 'No, i file con le specifiche precedenti non vengono scartati subito per il solo passaggio normativo: l’Agenzia delle Entrate ha previsto la retrocompatibilità sul Sistema di Interscambio (SdI) per accompagnare il passaggio al Testo Unico IVA (D.Lgs. 10/2026), in vigore dal 1° gennaio 2027. Aggiorna comunque il gestionale per tempo.' },
                 { q: 'Chi deve usare il nuovo codice RF21?', a: 'Le Organizzazioni di Volontariato (ODV) e le Associazioni di Promozione Sociale (APS) che applicano il regime forfetario previsto dall’art. 86 del Codice del Terzo Settore (D.Lgs. 117/2017).' },
             ],
             officialLinksV2: [

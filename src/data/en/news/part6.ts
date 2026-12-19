@@ -138,68 +138,7 @@ export const EN_NEWS_PART6: Record<string, EnglishNewsTranslation> = {
         whatToDo: [
             'Update the IO app to the latest version in the official stores',
             'Log in with SPID or CIE and open the Portafoglio / Documenti section',
-            'Add your documents and check that the details shown are correct',
-        ],
-    },
-    'carta-dedicata-a-te-2026': {
-        title: 'Carta Dedicata a Te 2026-2027: 500-euro food contribution confirmed',
-        summary: 'The MASAF/MEF interministerial decree of 3 August 2026 confirms the Carta Dedicata a Te, with 500 euros for households with an ISEE of up to 15,000 euros. It is assigned automatically with no application; payments start in October.',
-        body: [
-            'The measure provides a one-off contribution of 500 euros per household, only for buying staple foods in participating shops.',
-            'INPS and municipalities identify beneficiaries automatically among households resident in Italy with a valid ordinary ISEE of no more than 15,000 euros. Priority goes to families with at least 3 members and minor children, starting with the lowest ISEE.',
-            'The card cannot be combined with Assegno di Inclusione (ADI), NASpI, DIS-COLL, Cassa Integrazione or other forms of income support or unemployment benefit.',
-        ],
-        whatChanged: [
-            'Interministerial decree published in the Gazzetta Ufficiale on 3 August 2026',
-            'Amount set at 500 euros for 2026 and 2027',
-            'Only for buying staple foods',
-            'Payments and municipal notices expected from October 2026',
-        ],
-        whoIsAffected: 'Families with an ISEE of no more than 15,000 euros who receive no other unemployment or social inclusion benefit.',
-        whatToDo: [
-            'Check that you have a valid DSU and 2026 ISEE',
-            'Do not submit any application: INPS and the municipality handle the assignment',
-            'Wait for the municipality’s notice to collect the dedicated Postepay card at a post office',
-        ],
-    },
-    'assegno-inclusione-rinnovo-2026': {
-        title: 'Assegno di Inclusione (ADI): rules for renewal after 18 months and special protections',
-        summary: 'INPS Message No. 2437 of 22 July 2026 sets the timing for renewing the ADI (12 months) at the end of the first 18 months. Circular No. 58/2026 covers access with special residence permits.',
-        body: [
-            'The Assegno di Inclusione (inclusion allowance) is paid for a maximum of 18 consecutive months. At the end of the first cycle, the renewal application for a further 12 months must be submitted only in the month after the last payment (for example, if you receive the 18th monthly payment in July you can apply in August).',
-            'The renewal is a new application and all the wealth and income requirements are checked again, with the home-ownership allowance raised to 91,500 euros (120,000 euros in metropolitan capitals).',
-            'With Circular No. 58 of 20 May 2026, INPS also clarified access for holders of residence permits for special cases (victims of domestic violence, trafficking and labour exploitation under arts. 18, 18-bis and 18-ter of the Immigration Act).',
-        ],
-        whatChanged: [
-            'INPS Message No. 2437/2026: renewal application only in the month after the last payment',
-            'Check of the new ISEE allowances for the main home',
-            'INPS Circular No. 58/2026 on inclusion and protection for victims of exploitation or violence',
-        ],
-        whoIsAffected: 'Households at the end of their 18 months of ADI, and new applicants who meet the age requirements or have certified disadvantage.',
-        whatToDo: [
-            'Check on MyINPS how many monthly payments you have already received',
-            'Send the renewal application in the month after the 18th payment, not before',
-            'Sign the digital activation agreement (PAD) on the SIISL platform',
-        ],
-    },
-    'patente-crediti-cantieri-2026': {
-        title: 'Points licence for construction: INL services portal and managing your score',
-        summary: 'The Ispettorato Nazionale del Lavoro (INL, national labour inspectorate) consolidates the services portal for the patente a crediti (points licence): real-time view of the 30 basic credits, requests for additional credits and management of delegations for businesses and self-employed workers on building sites.',
-        body: [
-            'All businesses and self-employed workers who physically work on temporary or mobile building sites must hold the points licence issued by INL, with a starting score of 30 credits (minimum to operate: 15 credits).',
-            'The portal (servizi.ispettorato.gov.it) can be accessed only with the SPID or CIE of the legal representative, with automatic checks of Chamber of Commerce data (CCIAA) and valid DURC and DURF certificates.',
-            'The system lets you check deductions for workplace safety breaches, delegate consultants or trade associations and request further credits for investments or certified training.',
-        ],
-        whatChanged: [
-            'Automatic certification of the legal representative through the Business Register',
-            'Platform to monitor the credit balance in real time',
-            'Online management of delegations and requests for additional credits',
-        ],
-        whoIsAffected: 'Construction companies, installers, craft businesses and self-employed workers on building sites in Italy.',
-        whatToDo: [
-            'Sign in with SPID or CIE to servizi.ispettorato.gov.it',
-            'Check that your licence is active with at least 15 credits',
-            'Keep the licence identification code to show to the client or safety coordinator',
+            'Add your documents and check that the details shown are correct; at checks, show the QR code generated by the app',
         ],
     },
     'nuovo-codice-strada-2026': {
@@ -210,6 +149,7 @@ export const EN_NEWS_PART6: Record<string, EnglishNewsTranslation> = {
             'For electric scooters, an adhesive identification plate (personal plate), a helmet and third-party liability insurance are now compulsory.',
             'For new drivers, the ban on vehicles with specific power above 75 kW/t (105 kW/t for hybrids and electric vehicles) is extended to three years from passing the test.',
             'The alcohol interlock device also becomes compulsory for people convicted of drink-driving whose licence carries codes 68 and 69.',
+            'Update: on 13 October 2026 the Council of Ministers gave preliminary approval to the draft of a new Highway Code (under the delegation in Law 177/2024). It is not in force yet: opinions, final approval and publication in the Gazzetta Ufficiale are still needed, and until then the current rules apply. Among other things, the draft provides for speeding fines that grow with each km/h over the limit, notification within 45 days (90 today) for offences detected remotely, and ten-year renewal of car and motorcycle licences up to age 65 (50 today).',
         ],
         whatChanged: [
             'Phone clampdown: heavier penalties and short licence suspension',
@@ -222,146 +162,6 @@ export const EN_NEWS_PART6: Record<string, EnglishNewsTranslation> = {
             'Use hands-free devices or steering-wheel controls so as not to risk losing your licence',
             'Fit your e-scooter with a plate and liability insurance before riding',
             'Check the kW/t ratio on the registration certificate before lending a vehicle to a new driver',
-        ],
-    },
-    'isee-dsu-2026': {
-        title: 'ISEE 2026: new DSU forms and an ISEE for family benefits',
-        summary: 'With Message No. 799 of 6 March 2026, INPS published the new DSU forms and updated the ISEE certificates requested from 1 January 2026, under Decree No. 3/2026 and the 2026 Budget Law.',
-        body: [
-            'From 1 January 2026 there is an ISEE “for specific family benefits and for inclusion”, more favourable for households with children or who own their home. It applies to ADI, SFL, Assegno unico, the nursery bonus and the newborn bonus. For other benefits the existing indicators remain.',
-            'According to the Ministry of Labour and the INPS statement of 13 January 2026, the allowance for the home is 91,500 euros, 120,000 euros in the main municipalities of metropolitan cities, plus 2,500 euros for each cohabiting child after the first. The increases in the equivalence scale also change.',
-            'Government bonds, postal savings bonds and postal savings books are still excluded from movable assets, up to 50,000 euros per household: automatically in the pre-filled DSU, but to be stated if you complete the DSU yourself.',
-        ],
-        whatChanged: [
-            'New DSU forms approved by MLPS/MEF Decree No. 3 of 2 March 2026',
-            '2026 certificates recalculated automatically (INPS Message 799/2026)',
-            'Home allowance and equivalence scales for the family ISEE',
-            'Reference tax data: tax year 2024',
-        ],
-        whoIsAffected: 'Families applying for AUU, nursery bonus, ADI, SFL or newborn bonus; anyone submitting a DSU in 2026.',
-        whatToDo: [
-            'Check the updated certificate on the INPS website.',
-            'Prefer the pre-filled DSU.',
-            'For the Assegno unico, submit the DSU by 30 June 2026 if you want arrears from March.',
-        ],
-    },
-    '730-precompilato-2026': {
-        title: 'Pre-filled 730/2026: calendar and deduction limit above 75,000 euros',
-        summary: 'The Revenue Agency makes the 730/2026 available from 30 April. Submission runs from 14 May to 30 September 2026. For income above 75,000 euros the system works out the cap on deductions.',
-        body: [
-            'Viewing the 730: from 30 April 2026. Accepting, editing and sending from 14 May to 30 September 2026, online or through your employer, a CAF or a professional.',
-            'Pre-filled Redditi PF: viewing from 20 May; sending from 27 May to 2 November 2026.',
-            'New data for 2026 include contributions for energy-efficient appliances and GSE income. For total income above 75,000 euros the reorganisation of deductions applies (2025 Budget Law), worked out automatically from your income and dependent children.',
-        ],
-        whatChanged: [
-            '2026 calendar',
-            'New information in the pre-filled return',
-            'Automatic calculation of the deduction limit above 75,000 euros',
-        ],
-        archiveNote: 'Past update: the 730/2026 deadline was 30 September 2026 and the Redditi PF deadline was 2 November 2026.',
-        whoIsAffected: 'Employees, pensioners and anyone filing Redditi PF.',
-        whatToDo: [
-            'View it from 30 April',
-            'Check your CU and expenses',
-            'Send it by 30 September if you use the 730',
-        ],
-    },
-    'naspi-2026': {
-        title: 'NASpI 2026: still 13 weeks and 68 days; advance paid in two instalments',
-        summary: 'The INPS requirements remain: involuntary unemployment, 13 weeks of contributions in 4 years, application within 68 days. Since the 2026 Budget Law the advance for starting a business is paid as 70% + 30%.',
-        body: [
-            'The INPS page confirms unemployed status, 13 weeks in the 4 years and an online application within 68 days, after which the right is lost. The application counts as a declaration of immediate availability for work (DID); within the next 15 days you go to the job centre (CPI).',
-            'The Ministry of Labour describes the amount, the gradual reduction and the cases of resignation for just cause or conciliation.',
-            'From 1 January 2026 the NASpI advance for starting a business is no longer paid in one go: 70% on acceptance and 30% at the end of the theoretical period, or in any case within six months, under the 2026 Budget Law.',
-        ],
-        whatChanged: [
-            'NASpI advance in two instalments, 70/30',
-            'Basic requirements unchanged (13 weeks, 68 days)',
-        ],
-        whoIsAffected: 'Employees who lose their job and people applying for the advance to start a business.',
-        whatToDo: [
-            'Apply after your job ends and within 68 days',
-            'Have your IBAN and employment details ready',
-            'If you apply for the advance, read the updated INPS circular',
-        ],
-    },
-    'assegno-unico-2026': {
-        title: 'Assegno unico 2026: applications carry over, and ISEE by 30 June',
-        summary: 'If your application was accepted you do not need to reapply. Without an ISEE, from March you receive the minimum amounts. DSU by 30 June 2026: arrears from March. Amounts increased by 1.4%.',
-        body: [
-            'INPS Circular No. 7 of 30 January 2026: accepted applications remain valid, unless they lapse or are revoked or rejected.',
-            'From March 2026 the amount uses the new family ISEE. January and February use the ISEE valid at 31 December 2025.',
-            'Without an ISEE from March: minimum amounts. DSU by 30 June 2026: recalculated from March with arrears.',
-        ],
-        whatChanged: [
-            'Applications carry over',
-            'Family ISEE from March',
-            'Arrears deadline 30 June 2026',
-            'Increase of 1.4%',
-        ],
-        whoIsAffected: 'Households with children who receive or apply for the AUU (child allowance).',
-        whatToDo: [
-            'Do not reapply if your application was accepted',
-            'Complete the 2026 DSU before 30 June',
-            'Check your IBAN and household details on INPS',
-        ],
-    },
-    'bonus-sociali-2026': {
-        title: 'Social bonuses: ISEE threshold of 9,796 euros from 1 January 2026',
-        summary: 'ARERA (resolution 2/2026/R/com) raises the threshold for the electricity, gas, water and waste bonuses to 9,796 euros. It remains 20,000 euros for households with at least 4 dependent children. Automatic recognition with the DSU.',
-        body: [
-            'You do not apply to your supplier: you only need an ISEE below the threshold and eligible utilities. The discount lasts 12 months; a new DSU is needed each year.',
-        ],
-        whatChanged: [
-            'Threshold 9,530 → 9,796 euros',
-            '20,000-euro threshold unchanged for 4+ children',
-        ],
-        whoIsAffected: 'Households in economic hardship with utilities in the name of one of their members.',
-        whatToDo: [
-            'Submit the 2026 DSU',
-            'Check that the utilities are in the name of a household member',
-        ],
-    },
-    'ape-sociale-2026': {
-        title: 'APE sociale 2026: extended to 31 December, and INPS deadlines',
-        summary: 'With its statement of 19 January 2026 and Message No. 128/2026, INPS confirms that APE sociale is extended to 31 December 2026. Applications to check requirements: 31 March, 15 July and in any case by 30 November 2026.',
-        body: [
-            'The 2026 Budget Law extended the trial period of APE sociale (early retirement support). You can apply for the check if, on reaching 63 years and 5 months, you are in one of the situations in Law No. 232/2016: unemployment with minimum contributions, caring for a relative with a serious disability, civil disability of at least 74%, or arduous work with the contribution requirements stated by INPS.',
-            'Apply on the INPS website (SPID level 2, CIE 3.0, CNS or eIDAS), through a patronato or the Contact Center. If you already meet all the requirements you must also submit the APE sociale application itself, so as not to lose payments.',
-            'You can also apply for the check if you met the requirements in previous years and have not yet applied, provided the conditions still exist.',
-        ],
-        whatChanged: [
-            'Trial extended to 31 December 2026',
-            'Checks on access conditions reopened',
-            'Deadlines of 31 March, 15 July and 30 November 2026',
-        ],
-        archiveNote: 'Past update: the last 2026 window closed on 30 November 2026. Check INPS for any extension to the following year.',
-        whoIsAffected: 'Workers close to 63 years and 5 months in the categories covered (unemployment, carers, disability, arduous work).',
-        whatToDo: [
-            'Check the requirements on the INPS page and in the statement of 19 January 2026',
-            'Send the application for the check by the next useful deadline; the last is 30 November 2026',
-            'If you already meet all the requirements, also submit the application for the benefit',
-        ],
-    },
-    'rottamazione-quinquies-2026': {
-        title: 'Rottamazione-quinquies: the 2026 calendar after joining',
-        summary: 'The 2026 Budget Law (Law No. 199/2025) introduced a settlement for debts entrusted from 1 January 2000 to 31 December 2023. Those who joined pay in one go or in instalments: after 31 July, 30 September and 30 November 2026 remain.',
-        body: [
-            'It covers, among other things, unpaid taxes found by automatic and formal checks, INPS contributions not arising from an assessment and Highway Code fines imposed by the Prefectures, within the limits described by the Revenue Agency. Debts that lapsed from previous settlements may also be included; debts still up to date in the Rottamazione-quater at 30 September 2025 are excluded.',
-            'You pay the principal and the notification and enforcement costs. In one go, the statutory date is 31 July 2026; alternatively, up to 54 two-monthly instalments (9 years), with the first, second and third on 31 July, 30 September and 30 November 2026. On instalments after 1 August 2026 the Agency states interest of 3% a year; no instalment can be below 100 euros.',
-            'The Agenzia delle entrate-Riscossione website has the calendar of due dates, the statement of amounts due and the ContiTu service for selecting only some of the debts in the plan.',
-        ],
-        whatChanged: [
-            'New settlement for debts from 2000–2023 (Law 199/2025)',
-            'Plan of up to 54 two-monthly instalments; 2026 dates: 31 July, 30 September, 30 November',
-            'Calendar and ContiTu on the AdER website',
-        ],
-        archiveNote: 'The 2026 instalments described here (31 July, 30 September and 30 November) have passed. The plan continues with later instalments: check the AdER calendar.',
-        whoIsAffected: 'People with tax debts or notices entrusted to the collection agency in 2000–2023 who joined the measure.',
-        whatToDo: [
-            'Check the statement of amounts due and the AdER calendar',
-            'Pay the instalment of 30 September 2026 (then 30 November) through official channels',
-            'Do not use links or payment slips that do not come from AdER or pagoPA',
         ],
     },
 }

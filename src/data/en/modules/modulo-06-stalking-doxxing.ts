@@ -233,10 +233,10 @@ export const EN_MODULO_06: EnglishModuleTranslation = {
             ],
             steps: [
                 'If you are in immediate danger, call 112. For support and guidance on violence or stalking, call 1522 or use the chat at https://www.1522.eu/.',
-                'The service is free from landline or mobile (open 24/7 in Italian, English, French, Spanish, Arabic, German and additional languages by appointment); the chat is anonymous and available on the portal.',
+                'The service is free and anonymous from landline or mobile (open 24/7 in Italian, English, French, Spanish, Arabic, German and additional languages by appointment); the chat is anonymous and available on the portal, which has a quick-exit button (“ESCI DAL SITO”) at the top. No documents are needed for the first conversation.',
                 'Consult the official Anti-Violence Centres map at 1522.eu/centri-antiviolenza/mappa.html or via the D.i.Re network for a confidential consultation, psychological support and safe shelter placement if needed.',
-                'Ask the Anti-Violence Centre and municipal social services to help apply for INPS Reddito di Libertà and Microcredito di Libertà (microcredito.gov.it/mdl/) alongside financial-inclusion routes under the DPO-ABI banking protocol.',
-                'If you are employed, request certification of your protection pathway to take up to 90 paid working days of leave over 3 years (Art. 24 D.Lgs. 80/2015), and note that for gender-based violence and stalking criminal cases victims qualify for State-funded legal aid regardless of income caps (Art. 76 paragraph 4-ter D.P.R. 115/2002).',
+                'Ask the Anti-Violence Centre and municipal social services to help apply for INPS Reddito di Libertà and Microcredito di Libertà (microcredito.gov.it/mdl/) alongside financial-inclusion routes under the DPO-ABI banking protocol. Reddito di Libertà can be received together with the Assegno di Inclusione and NASpI.',
+                'If you are employed, request certification of your protection pathway (issued by social services, an Anti-Violence Centre or a safe shelter) to take up to 90 paid working days of leave over 3 years (Art. 24 D.Lgs. 80/2015), and note that for gender-based violence and stalking criminal cases victims qualify for State-funded legal aid regardless of income caps (Art. 76 paragraph 4-ter D.P.R. 115/2002).',
             ],
             doNow: [
                 'If you fear your device is monitored, use one the other person cannot access when it is safe to do so. Private browsing does not protect against device monitoring.',
@@ -293,6 +293,10 @@ export const EN_MODULO_06: EnglishModuleTranslation = {
                     q: 'Can someone experiencing stalking or domestic violence receive free legal aid even above standard ISEE income thresholds?',
                     a: 'Yes: in criminal proceedings involving abuse, stalking (atti persecutori), sexual violence and related offences, Art. 76 paragraph 4-ter of D.P.R. 115/2002 grants the victim State-funded legal aid (patrocinio a spese dello Stato) exempt from normal income caps.',
                 },
+                {
+                    q: 'Can I ask for a Questore warning order (ammonimento) without pressing charges?',
+                    a: 'Yes. For stalking or domestic violence you can request it even without filing a criminal complaint (querela) and without a lawyer. If you have them, bring screenshots, messages, medical reports or police call-out reports: they help, but you do not need them to ask for help.',
+                },
             ],
             sources: [
                 {
@@ -306,11 +310,6 @@ export const EN_MODULO_06: EnglishModuleTranslation = {
                     usedFor: 'Difference between 112 (immediate danger) and YouPol (reporting channel)',
                 },
                 {
-                    title: 'eSafety Commissioner — Online safety checklist for domestic and family violence',
-                    organization: 'eSafety Commissioner (Australia)',
-                    usedFor: 'Using a safe device and the limits of private browsing',
-                },
-                {
                     title: 'DPO — Economic Support for Victims of Gender-Based Violence (in Italian)',
                     organization: 'Presidency of the Council of Ministers — DPO',
                     usedFor: 'Reddito di Libertà and Microcredito di Libertà',
@@ -319,6 +318,11 @@ export const EN_MODULO_06: EnglishModuleTranslation = {
                     title: 'Ministry of Justice — Legal Aid in Criminal Cases (in Italian)',
                     organization: 'Ministry of Justice',
                     usedFor: 'Income-threshold waiver under Art. 76(4-ter) D.P.R. 115/2002',
+                },
+                {
+                    title: 'eSafety Commissioner — Online safety checklist for domestic and family violence',
+                    organization: 'eSafety Commissioner (Australia)',
+                    usedFor: 'Using a safe device and the limits of private browsing',
                 },
             ],
             newcomersNote:

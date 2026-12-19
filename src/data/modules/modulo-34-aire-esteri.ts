@@ -24,17 +24,19 @@ export const modulo_34_aire_esteri: Module = {
             summary: 'Chi risiede all’estero oltre 12 mesi deve iscriversi all’AIRE. La richiesta si fa sul portale Fast-It. Creare l’utenza non equivale all’iscrizione: va inviata la domanda anagrafica.',
             steps: [
                 'Apri la pagina MAECI sull’AIRE e il portale dei servizi consolari Fast-It.',
-                'Registrati (anche con SPID se disponibile) e vai a Anagrafe consolare e AIRE > richiesta di iscrizione. I dati devono coincidere con passaporto o atto di nascita italiano.',
+                'Registrati (anche con SPID se disponibile) e vai a Anagrafe consolare e AIRE > richiesta di iscrizione. I dati devono coincidere con passaporto o atto di nascita italiano. Tieni pronta una prova della residenza estera, se il Consolato la chiede.',
                 'La creazione dell’utenza non iscrive all’AIRE: completa e invia l’istanza. Per i nuclei firmano coniugi/genitori, salvo accesso SPID secondo le istruzioni consolari.',
-                'Il Consolato, dopo il controllo, iscrive nello schedario e trasmette al Comune di ultima residenza entro 180 giorni (MAECI). L’aggiornamento AIRE del Comune può richiedere tempi variabili.',
-                'Segui lo stato sul portale; l’accettazione non è automatica. Comunica poi i cambi di indirizzo sempre da Fast-It.',
+                'Il Consolato, dopo il controllo, iscrive nello schedario e trasmette al Comune di ultima residenza entro 180 giorni (MAECI). L’iscrizione decorre dalla domanda completa: se mancano documenti, integrali entro 30 giorni. L’aggiornamento AIRE del Comune può richiedere tempi variabili.',
+                'Segui lo stato sul portale; l’accettazione non è automatica. Comunica poi i cambi di indirizzo e di stato civile sempre da Fast-It; se rientri in Italia, dichiaralo al Comune.',
             ],
             commonErrors: ['Fermarsi alla registrazione Fast-It', 'Nomi o date in formato americano anziché giorno/mese/anno'],
-            dontDo: ['Non lasciare la residenza in Italia se vivi stabilmente all’estero: l’iscrizione AIRE è un dovere descritto da Interno e MAECI'],
+            dontDo: ['Non lasciare la residenza in Italia se vivi stabilmente all’estero: l’iscrizione AIRE è un dovere descritto da Interno e MAECI. È gratuita; se manca, il Comune può applicare sanzioni pecuniarie.'],
             checklist: ['Istanza inviata, non solo utenza', 'Documenti identici all’atto italiano', 'Email consolare monitorata'],
             faqs: [
                 { q: 'Ho 90 giorni di tempo?', a: 'Il DAIT indica di rivolgersi al Consolato entro 90 giorni dall’espatrio, ma si può (e si deve) regolarizzare anche dopo. L’iscrizione può avvenire anche d’ufficio.' },
                 { q: 'A cosa serve?', a: 'Documenti consolari, voto, e cancellazione dall’APR in Italia. MAECI e Interno lo collegano ai servizi per i residenti all’estero.' },
+                { q: 'Chi non deve iscriversi?', a: 'Chi resta all’estero meno di 12 mesi, i lavoratori stagionali e il personale dello Stato in servizio all’estero con i familiari conviventi, nei casi elencati dal MAECI. Dal 19 febbraio 2026 (legge n. 11/2026) l’iscrizione è facoltativa per chi conserva il domicilio fiscale in Italia e lavora all’estero per l’Unione europea o per organizzazioni internazionali di cui l’Italia fa parte.' },
+                { q: 'Da iscritto AIRE posso fare la CIE in Italia?', a: 'Sì. Dal 1° giugno 2026 puoi chiederla in qualsiasi Comune italiano, con nulla osta del Comune AIRE (circolare DAIT n. 54/2026), oppure in Consolato; la consegna può essere in Italia o all’estero. Le carte d’identità cartacee non sono più valide dal 3 agosto 2026.' },
             ],
             officialLinksV2: [
                 ol('esteriAire', 'Cos’è l’AIRE e Fast-It', []),
@@ -43,6 +45,22 @@ export const modulo_34_aire_esteri: Module = {
             sources: [
                 src('AIRE — MAECI', 'Ministero degli Affari Esteri', 'https://www.esteri.it/it/servizi-opportunita/italiani-all-estero/aire_0/'),
                 src('Iscrizione AIRE e voto', 'Ministero dell’Interno — DAIT', 'https://dait.interno.gov.it/servizi-demografici/documentazione/iscrizione-cancellazione-ed-esercizio-del-diritto-di-voto-dei-cittadini-italiani-residenti-allestero'),
+                {
+                    title: 'Legge 19 gennaio 2026, n. 11',
+                    organization: 'Gazzetta Ufficiale',
+                    url: 'https://www.gazzettaufficiale.it/eli/id/2026/02/04/26G00025/sg',
+                    type: 'official',
+                    usedFor: 'Esclusioni e iscrizione facoltativa all’AIRE',
+                    lastCheckedAt: '2026-10-16',
+                },
+                {
+                    title: 'Circolare DAIT n. 54/2026',
+                    organization: 'Ministero dell’Interno — DAIT',
+                    url: 'https://dait.interno.gov.it/documenti/circ-dait-054-servdemo-29-05-2026.pdf',
+                    type: 'official',
+                    usedFor: 'CIE per gli iscritti AIRE in qualsiasi Comune',
+                    lastCheckedAt: '2026-10-16',
+                },
             ],
         }),
         published({

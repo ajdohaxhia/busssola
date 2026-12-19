@@ -24,13 +24,13 @@ export const modulo_23_bonus_isee: Module = {
             qualityGatePassed: true,
             lastReviewedAt: '2026-08-14',
             prerequisites: ['SPID, CIE o CNS', 'Dati del nucleo'],
-            whatToPrepare: ['Codici fiscali del nucleo', 'Dati sulla casa di abitazione', 'Eventuali saldi se non usi la precompilata'],
+            whatToPrepare: ['Codici fiscali del nucleo', 'Dati sulla casa di abitazione', 'Eventuali saldi se non usi la precompilata', 'Contratto di affitto, se vivi in affitto'],
             estimatedCosts: 'Gratuito',
             timeToComplete: 'Da pochi minuti in precompilata a diversi giorni se autodichiarata',
             steps: [
                 'Accedi al Portale ISEE INPS o all’app INPS Mobile.',
                 'Scegli la DSU precompilata se possibile: INPS e Ade precaricano redditi e patrimoni (anno d’imposta 2024).',
-                'Verifica nucleo, casa e patrimoni. Titoli di Stato, BFP e libretti postali fino a 50.000 euro sono esclusi in automatico in precompilata.',
+                'Verifica nucleo, casa e patrimoni. Titoli di Stato, BFP e libretti postali fino a 50.000 euro sono esclusi in automatico in precompilata. Se la DSU è autodichiarata, indicali tu.',
                 'Invia e scarica l’attestazione. L’INPS ha ricalcolato d’ufficio le DSU 2026 dopo i nuovi modelli (messaggio 799/2026).',
             ],
             commonErrors: [
@@ -53,7 +53,8 @@ export const modulo_23_bonus_isee: Module = {
             ],
             faqs: [
                 { q: 'Quanto dura l\'ISEE 2026?', a: 'L’attestazione ISEE 2026 vale fino al 31 dicembre 2026 e va rinnovata ogni anno, presentando una nuova DSU.' },
-                { q: 'Posso fare l\'ISEE per un familiare?', a: 'Puoi presentare la DSU per il nucleo secondo le regole INPS; per deleghe usa i canali ufficiali, non condividere lo SPID.' }
+                { q: 'Posso fare l\'ISEE per un familiare?', a: 'Puoi presentare la DSU per il nucleo secondo le regole INPS; per deleghe usa i canali ufficiali, non condividere lo SPID.' },
+                { q: 'L’ISEE per prestazioni familiari vale per tutti i bonus?', a: 'No. Dal 1° gennaio 2026 vale per Assegno unico, ADI, SFL, bonus asilo nido e bonus nuovi nati; per le altre prestazioni restano gli indicatori già in uso. È più favorevole per chi ha figli o una casa di proprietà: alla franchigia sulla casa si aggiungono 2.500 euro per ogni figlio convivente dopo il primo.' }
             ],
             sources: [
                 {
@@ -70,67 +71,6 @@ export const modulo_23_bonus_isee: Module = {
                     url: 'https://www.inps.it/content/dam/inps-site/it/scorporati/comunicati-stampa/2026/03/Allegati/4030_CS_Nuovi_modelli_ISEE_.pdf',
                     type: 'official',
                     usedFor: 'Messaggio 799/2026 e decreto 3/2026',
-                    lastCheckedAt: '2026-08-14',
-                },
-            ]
-        },
-        {
-            id: 'bonus-sociali-luce-gas',
-            slug: 'bonus-sociali-luce-gas-acqua',
-            title: 'Bonus sociali luce, gas e acqua',
-            category: 'bonus',
-            audience: ['cittadini', 'famiglie'],
-            level: 'base',
-            estimatedMinutes: 15,
-            mainEntity: 'ARERA',
-            summary: 'Sconto automatico in bolletta se l’ISEE è sotto soglia. Dal 1° gennaio 2026 la soglia è 9.796 euro (20.000 euro con almeno 4 figli a carico). Non si domanda al venditore: basta la DSU.',
-            status: 'published',
-            qualityGatePassed: true,
-            lastReviewedAt: '2026-08-14',
-            prerequisites: ['DSU/ISEE in corso di validità', 'Forniture ammissibili intestate a un componente'],
-            whatToPrepare: ['ISEE 2026', 'Codici utenza se vuoi verificare la bolletta'],
-            estimatedCosts: 'Gratuito',
-            timeToComplete: 'Il riconoscimento è automatico dopo la DSU',
-            steps: [
-                'Presenta la DSU all’INPS e ottieni ISEE sotto soglia.',
-                'Non compilare una domanda al venditore: ARERA spiega che il SII verifica le utenze.',
-                'Lo sconto dura 12 mesi; ogni anno serve una nuova DSU.',
-            ],
-            commonErrors: [
-                'Cercare un modulo di domanda dal fornitore',
-                'Non rinnovare la DSU l’anno dopo',
-            ],
-            dontDo: [
-                'NON pagare intermediari per “attivare” un bonus che è automatico',
-            ],
-            ifYouHaveProblems: [
-                'Verifica l’ISEE sul sito INPS',
-                'Consulta le pagine ARERA sui bonus sociali',
-            ],
-            checklist: [
-                'Ho presentato la DSU 2026',
-                'L’ISEE è sotto 9.796 euro (o 20.000 con 4+ figli)',
-                'Le utenze sono nel nucleo',
-            ],
-            faqs: [
-                { q: 'Chi può ottenere il bonus sociale nel 2026?', a: 'Nuclei con ISEE fino a 9.796 euro, oppure fino a 20.000 euro se hanno almeno 4 figli a carico, con utenze ammissibili. Fonte: comunicato ARERA 23 gennaio 2026 e delibera 2/2026/R/com.' },
-                { q: 'Quanto dura?', a: '12 mesi. Va presentata una nuova DSU ogni anno.' }
-            ],
-            sources: [
-                {
-                    title: 'Bonus sociali: soglia ISEE 9.796 euro',
-                    organization: 'ARERA',
-                    url: 'https://www.arera.it/comunicati-stampa/dettaglio/bonus-sociali-arera-alza-a-9796-euro-la-soglia-isee-per-laccesso-alle-agevolazioni-per-acqua-luce-gas-e-rifiuti',
-                    type: 'official',
-                    usedFor: 'Soglia 2026',
-                    lastCheckedAt: '2026-08-14',
-                },
-                {
-                    title: 'Come si ottengono i bonus',
-                    organization: 'ARERA',
-                    url: 'https://www.arera.it/consumatori/bonus-sociale/bonus-sociale-per-disagio-economico/come-si-ottengono-i-bonus',
-                    type: 'official',
-                    usedFor: 'Riconoscimento automatico tramite DSU',
                     lastCheckedAt: '2026-08-14',
                 },
             ]
@@ -204,11 +144,11 @@ export const modulo_23_bonus_isee: Module = {
             level: 'base',
             estimatedMinutes: 10,
             mainEntity: 'INPS',
-            summary: 'Il Bonus Asilo Nido è un contributo per i genitori lavoratori per le spese di frequenza di asili nido e servizi affini.',
+            summary: 'Il Bonus Asilo Nido è un contributo per i genitori per le spese di frequenza di asili nido e servizi affini.',
             status: 'published',
             qualityGatePassed: true,
 
-            prerequisites: ['Residenza in Italia', 'Figlio tra 0 e 3 anni', 'Contratto di lavoro di almeno un genitore'],
+            prerequisites: ['Residenza in Italia', 'Figlio tra 0 e 3 anni', 'Essere il genitore che paga la retta del nido'],
             whatToPrepare: ['Codice fiscale genitore e bambino', 'ISEE', 'Documenti di iscrizione all\'asilo nido'],
             estimatedCosts: 'Gratuito',
             timeToComplete: '15 minuti',
@@ -216,8 +156,9 @@ export const modulo_23_bonus_isee: Module = {
                 'Accedi al portale INPS con SPID o CIE',
                 'Cerca il servizio \'Bonus Asilo Nido\'',
                 'Compila i dati del bambino e dell\'asilo',
-                'Carica i documenti richiesti',
-                'Invia la domanda e attendi l\'accredito'
+                'Carica i documenti richiesti: per ogni mensilità servono fattura o ricevuta e la prova di un pagamento tracciabile',
+                'Invia la domanda (una per ogni figlio) e attendi l\'accredito: il termine ordinario per la decisione è di 30 giorni dalla documentazione completa',
+                'Negli anni successivi non rifare la domanda: aggiornala indicando le nuove mensilità (o, per il supporto domiciliare, la certificazione medica). Resta valida fino ad agosto dell\'anno in cui il bambino compie 3 anni'
             ],
             commonErrors: [
                 'Presentare domanda fuori dai termini',
@@ -237,6 +178,13 @@ export const modulo_23_bonus_isee: Module = {
                 'Ho inviato la domanda nei termini',
                 'Ho ricevuto conferma'
             ],
+            faqs: [
+                { q: '«Bonus Asilo Nido»: quanto tempo serve?', a: 'Tempi indicativi: 15 minuti.' },
+                { q: '«Bonus Asilo Nido»: quanto costa?', a: 'Gratuito.' },
+                { q: '«Bonus Asilo Nido»: qual è l’errore più comune da evitare?', a: 'Presentare domanda fuori dai termini.' },
+                { q: '«Bonus Asilo Nido»: cosa devo avere a portata di mano?', a: 'Codice fiscale genitore e bambino; ISEE; documenti di iscrizione all\'asilo nido; residenza in Italia.' },
+                { q: 'Quanto spetta con il Bonus Asilo Nido?', a: 'Fino a 3.600 € l\'anno. Il contributo per il nido è mensile, per massimo 11 mensilità, e non supera la retta pagata. L\'importo dipende dalla data di nascita del bambino e dall\'ISEE per le prestazioni familiari, calcolato senza l\'Assegno unico: senza ISEE ricevi l\'importo minimo. Non è cumulabile con le detrazioni fiscali per il nido.' }
+            ],
             sources: [
                 {
                     title: 'Bonus Asilo Nido',
@@ -245,6 +193,14 @@ export const modulo_23_bonus_isee: Module = {
                     type: 'official',
                     usedFor: 'Informazioni sul Bonus Asilo Nido',
                     lastCheckedAt: '2026-05-16'
+                },
+                {
+                    title: 'Nuovo ISEE familiare',
+                    organization: 'Ministero del Lavoro',
+                    url: 'https://www.lavoro.gov.it/notizie/pagine/nuovo-isee-specifiche-prestazioni-familiari-e-linclusione',
+                    type: 'official',
+                    usedFor: 'ISEE per prestazioni familiari, senza l\'Assegno unico',
+                    lastCheckedAt: '2026-10-16'
                 }
             ],
             lastReviewedAt: '2026-05-16'
@@ -301,93 +257,6 @@ export const modulo_23_bonus_isee: Module = {
                     type: 'official',
                     usedFor: 'Procedura ufficiale',
                     lastCheckedAt: '2026-11-25'
-                }
-            ]
-        },
-        {
-            id: 'documenti-necessari-isee',
-            slug: 'documenti-necessari-per-isee',
-            title: 'Documenti necessari per ISEE',
-            category: 'bonus',
-            audience: ['cittadini', 'famiglie'],
-            level: 'base',
-            estimatedMinutes: 10,
-            summary: 'Elenco completo dei documenti da raccogliere prima di iniziare la DSU, sia online che al CAF.',
-            status: 'published',
-            qualityGatePassed: true,
-            lastReviewedAt: '2026-05-16',
-            mainEntity: 'INPS',
-            whatToPrepare: [
-                'Codice Fiscale e Documento d’identità del dichiarante',
-                'Codice Fiscale di tutti i componenti del nucleo familiare',
-                'Contratto di affitto registrato (se in affitto)',
-                'Saldo e giacenza media dei conti correnti (al 31/12 di due anni prima)',
-                'Targa di auto, moto e imbarcazioni di proprietà',
-                'Rendita catastale di immobili di proprietà',
-                'Certificazioni di invalidità (se presenti)'
-            ],
-            steps: [
-                'Recupera i dati bancari (saldi e giacenza media) del secondo anno precedente',
-                'Verifica i dati catastali delle proprietà immobiliari',
-                'Controlla se ci sono state variazioni nel nucleo familiare',
-                'Tieni a portata di mano le targhe dei veicoli'
-            ],
-            checklist: [
-                'Ho i saldi bancari di due anni fa',
-                'Ho la giacenza media di due anni fa',
-                'Ho i codici fiscali di tutti i conviventi',
-                'Ho la visura catastale o l\'atto di acquisto casa'
-            ],
-            sources: [
-                {
-                    title: 'Documenti per la DSU',
-                    organization: 'INPS',
-                    url: 'https://www.inps.it/',
-                    type: 'official',
-                    usedFor: 'Elenco requisiti',
-                    lastCheckedAt: '2026-05-16'
-                }
-            ]
-        },
-        {
-            id: 'isee-universitario-guida',
-            slug: 'isee-universitario-come-funziona',
-            title: 'ISEE universitario',
-            category: 'bonus',
-            audience: ['studenti', 'famiglie'],
-            level: 'base',
-            estimatedMinutes: 12,
-            summary: 'Come richiedere l\'ISEE specifico per l\'università, fondamentale per tasse ridotte e borse di studio.',
-            status: 'published',
-            qualityGatePassed: true,
-            lastReviewedAt: '2026-05-16',
-            mainEntity: 'INPS',
-            whenToDo: 'Va fatto ogni anno, solitamente entro ottobre/novembre (controlla le scadenze del tuo Ateneo).',
-            steps: [
-                'Inizia una normale DSU per ISEE ordinario',
-                'Seleziona l\'opzione "Prestazioni agevolate per il diritto allo studio universitario"',
-                'Indica il codice fiscale dello studente/i interessato/i',
-                'Specifica se lo studente è autonomo o convivente con i genitori',
-                'Attendi l\'attestazione che riporterà la dicitura "si applica alle prestazioni universitarie"'
-            ],
-            commonErrors: [
-                'Non barrare la casella specifica per l\'università',
-                'Considerarsi studente "autonomo" senza averne i requisiti (reddito proprio e residenza fuori casa da almeno 2 anni)'
-            ],
-            checklist: [
-                'Ho selezionato l\'uso universitario nella DSU',
-                'Ho inserito il codice fiscale dello studente',
-                'Ho verificato la dicitura corretta sull\'attestazione finale',
-                'Ho controllato la scadenza sul sito dell\'Università'
-            ],
-            sources: [
-                {
-                    title: 'ISEE per l\'università',
-                    organization: 'INPS',
-                    url: 'https://www.inps.it/',
-                    type: 'official',
-                    usedFor: 'Dettagli normativi',
-                    lastCheckedAt: '2026-05-16'
                 }
             ]
         },
@@ -493,7 +362,16 @@ export const modulo_23_bonus_isee: Module = {
                 'Cerca "Fascicolo Previdenziale del Cittadino"',
                 'Clicca su "Domande Presentate" nel menu laterale',
                 'Cerca la prestazione di tuo interesse (es. Assegno Unico, Bonus Nido)',
-                'Controlla la colonna "Stato" (es. Accolta, In elaborazione, Respinta)'
+                'Controlla la colonna "Stato" (es. Accolta, In elaborazione, Respinta) e apri i dettagli per leggere le note dell\'operatore: lì vedi se mancano documenti o se il pagamento è stato emesso'
+            ],
+            commonErrors: [
+                'Presentare una seconda domanda uguale invece di controllare lo stato della prima.',
+                'Ignorare le richieste di documenti integrativi visibili nel fascicolo previdenziale.',
+                'Fidarsi di email o SMS con link che chiedono credenziali: l\'INPS non li invia.',
+                'Non controllare mai lo stato e scoprire dopo mesi che la domanda era stata respinta per un errore banale.'
+            ],
+            ifYouHaveProblems: [
+                'Se il sito INPS non risponde, riprova più tardi: di notte e nel fine settimana è spesso in manutenzione.'
             ],
             checklist: [
                 'Ho effettuato l\'accesso',

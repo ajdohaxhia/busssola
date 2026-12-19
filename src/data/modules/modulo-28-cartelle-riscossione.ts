@@ -92,18 +92,20 @@ export const modulo_28_cartelle_riscossione: Module = {
             summary: 'Per debiti fino a 120 mila euro puoi chiedere fino a 84 rate (estese a 96 dal 2027) con «Rateizza adesso» in area riservata senza ISEE o documenti. La decadenza scatta all’8ª rata non pagata.',
             steps: [
                 'Consulta la pagina Ade «Come chiedere la rateizzazione» e i servizi AdeR «Rateizza il debito».',
-                'Per importi fino a 120 mila euro (limite comprensivo di rateizzazioni in corso) usa «Rateizza adesso» con SPID/CIE/CNS, anche via app Equiclick.',
-                'Seleziona i documenti rateizzabili, verifica la simulazione del piano (fino a 84 rate ordinarie, 96 dal 2027) e attiva il piano.',
-                'Per importi oltre 120.000€ serve sempre la documentazione: modello RDF (persone fisiche e ditte individuali semplificate) o RDG (altri soggetti), fino a 120 rate.',
-                'Paga le rate con bollettino pagoPA: la decadenza si verifica solo al mancato pagamento di 8 rate, anche non consecutive.',
+                'Per importi fino a 120 mila euro (limite comprensivo di rateizzazioni in corso) usa «Rateizza adesso» con SPID/CIE/CNS, anche via app Equiclick. In alternativa invia il modello RS via PEC o presentalo allo sportello.',
+                'Seleziona i documenti rateizzabili (AdeR pubblica l’elenco degli enti e dei tributi che non si possono rateizzare), verifica la simulazione del piano (fino a 84 rate ordinarie, 96 dal 2027 e 108 dal 2029), scegli rate costanti o crescenti di anno in anno e attiva il piano.',
+                'Per importi oltre 120.000€ serve sempre la documentazione: modello RDF (persone fisiche e ditte individuali semplificate) o RDG (altri soggetti), fino a 120 rate. La difficoltà si documenta con l’ISEE per le persone fisiche e le ditte individuali semplificate, con l’indice di liquidità o Alfa per gli altri soggetti.',
+                'Scarica la comunicazione di accoglimento con il piano e i bollettini pagoPA, poi paga le rate: la decadenza si verifica solo al mancato pagamento di 8 rate, anche non consecutive.',
             ],
-            commonErrors: ['Rateizzare un debito che non riconosci senza aver chiesto prima sgravio/sospensione', 'Raggiungere 8 rate insolute: comporta la decadenza definitiva dal beneficio del termine'],
+            commonErrors: ['Rateizzare un debito che non riconosci senza aver chiesto prima sgravio/sospensione', 'Raggiungere 8 rate insolute: comporta la decadenza definitiva dal beneficio del termine; il debito residuo diventa riscuotibile per intero in un’unica soluzione e, per le domande presentate dal 16 luglio 2022, non si può più rateizzare'],
             dontDo: ['Non usare intermediari non delegati che chiedono anticipi in contanti per «sistemare» la cartella'],
             checklist: ['Importo complessivo verificato entro 120.000€', 'Piano simulato e scaricato', 'Bollettini pagoPA salvati'],
             faqs: [
                 { q: 'Serve l’ISEE?', a: 'Per la rateizzazione «su semplice richiesta» fino a 120 mila euro (D.Lgs. 110/2024), AdeR concede fino a 84 rate nel 2025-2026 e 96 dal 2027 senza documentazione economica. L’ISEE serve per debiti oltre 120.000€ o se chiedi da 85 a 120 rate (da 97 dal 2027).' },
                 { q: 'Cosa succede se salto una rata?', a: 'Nei piani ordinari AdER non si decade per una singola rata: la decadenza scatta con l’8ª rata non pagata. Tuttavia sulle rate pagate in ritardo maturano interessi di mora.' },
                 { q: 'Posso delegare il commercialista?', a: 'Sì: Ade precisa che una persona di fiducia o un intermediario fiscale delegato può usare «Rateizza adesso» per tuo conto.' },
+                { q: 'Cosa succede a fermi e pignoramenti dopo la domanda?', a: 'Dalla presentazione della domanda, se sei in regola con le rate, AdeR non iscrive nuovi fermi o ipoteche e non avvia nuove procedure esecutive. Il pagamento della prima rata estingue le procedure esecutive già avviate, salvo che siano in fase avanzata (per esempio incanto già concluso con esito positivo o crediti pignorati già assegnati).' },
+                { q: 'Posso allungare il piano o chiuderlo prima?', a: 'Se la tua situazione economica peggiora e il piano non è decaduto, puoi chiedere una proroga documentando il peggioramento. In qualsiasi momento puoi anche saldare il debito residuo in un’unica soluzione, senza penali.' },
             ],
             officialLinksV2: [
                 ol('adeRateizzazione', 'Regole e canali della rateizzazione', []),
@@ -113,6 +115,14 @@ export const modulo_28_cartelle_riscossione: Module = {
                 src('Come chiedere la rateizzazione', 'Agenzia delle Entrate', 'https://www.agenziaentrate.gov.it/portale/come-chiedere-la-rateizzazione'),
                 src('Servizi AdeR — rateizza il debito', 'Agenzia delle Entrate', 'https://www.agenziaentrate.gov.it/portale/il-sito-www-agenziaentrate-riscossione-gov-it'),
                 src('Riforma rateizzazione D.Lgs. 110/2024', 'Agenzia delle Entrate-Riscossione', 'https://www.agenziaentrateriscossione.gov.it/it/cittadini/Rateizzazione/la-rateizzazione/'),
+                {
+                    title: 'Rateizzazione',
+                    organization: 'Agenzia delle entrate-Riscossione',
+                    url: 'https://www.agenziaentrateriscossione.gov.it/it/cittadini/Rateizzazione/index.html',
+                    type: 'official',
+                    usedFor: 'Decadenza, debiti non rateizzabili ed effetti della domanda',
+                    lastCheckedAt: '2026-10-16',
+                },
             ],
         }),
         published({
@@ -126,54 +136,23 @@ export const modulo_28_cartelle_riscossione: Module = {
             mainEntity: 'Agenzia delle entrate-Riscossione',
             summary: 'Lo sgravio lo chiede l’ente creditore in autotutela, non AdeR. AdeR può sospendere la riscossione e fare da tramite. In alcuni casi puoi anche ricorrere al giudice indicato sull’atto.',
             steps: [
-                'Identifica l’ente creditore sulla cartella (Comune, INPS, Ade, altro).',
-                'Chiedi l’autotutela all’ente: AdeR spiega che, se l’ente accoglie, invia lo sgravio e AdeR cancella il tributo.',
-                'In parallelo, se ritieni la somma non dovuta, puoi chiedere ad AdeR la sospensione della riscossione nei casi e termini di legge (AdeR indica, tra l’altro, 60 giorni dalla notifica per alcune istanze).',
+                'Identifica l’ente creditore sulla cartella (Comune, INPS, Ade, altro) e scarica il dettaglio: tributo, anno, importi già pagati e procedure in corso.',
+                'Chiedi l’autotutela all’ente allegando le prove (quietanze, F24, sgravi già ottenuti, sentenze) e conserva la PEC o il protocollo: AdeR spiega che, se l’ente accoglie, invia lo sgravio e AdeR cancella il tributo.',
+                'In parallelo, se ritieni la somma non dovuta, puoi chiedere ad AdeR la sospensione della riscossione nei casi e termini di legge (AdeR indica, tra l’altro, 60 giorni dalla notifica per alcune istanze; la domanda non è ripetibile).',
                 'AdeR trasmette all’ente; in assenza di riscontro, per i casi previsti, descrive effetti dopo 220 giorni: verifica sempre la pagina «Annullamento del debito».',
                 'Per vizi della cartella o della notifica, l’atto indica giudice e termini di impugnazione. Un reclamo AdeR non serve a contestare il ruolo.',
             ],
-            commonErrors: ['Scrivere solo ad AdeR aspettandosi l’annullamento del tributo', 'Usare il form reclami AdeR per contestare il debito'],
+            commonErrors: ['Scrivere solo ad AdeR aspettandosi l’annullamento del tributo', 'Usare il form reclami AdeR per contestare il debito', 'Pagare «per chiudere» e poi non chiedere il rimborso dopo lo sgravio'],
             dontDo: ['Non far scadere i termini di ricorso mentre aspetti una risposta informale'],
             checklist: ['Ente creditore individuato', 'Istanza di autotutela inviata e protocollata', 'Copia della cartella conservata'],
             faqs: [
                 { q: 'AdeR può cancellare da sola la cartella?', a: 'No. La pagina AdeR «Annullamento del debito» dice che senza sgravio dell’ente creditore AdeR è obbligata a riscuotere.' },
                 { q: 'C’è un termine per l’autotutela?', a: 'AdeR scrive che non c’è un termine per chiedere l’annullamento all’ente, ma conviene agire subito. I ricorsi e alcune sospensioni hanno invece termini perentori indicati sull’atto e sul sito.' },
+                { q: 'Se ho già pagato all’ente?', a: 'È uno dei casi in cui AdeR consente di chiedere la sospensione della riscossione, perché l’ente verifichi. Allega la quietanza.' },
             ],
             officialLinksV2: [
                 ol('aderAnnullamento', 'Sgravio, autotutela e ricorso', []),
                 ol('aderHome', 'Servizi di sospensione in area riservata', []),
-            ],
-            sources: [
-                src('Annullamento del debito', 'Agenzia delle entrate-Riscossione', 'https://www.agenziaentrateriscossione.gov.it/it/cittadini/AnnullamentoDelDebito/'),
-            ],
-        }),
-        published({
-            id: 'cartella-non-riconosciuta',
-            slug: 'cosa-fare-se-non-riconosci-il-debito-della-cartella',
-            title: 'Cosa fare se non riconosci il debito',
-            category: 'soldi',
-            audience: ['cittadini'],
-            level: 'base',
-            estimatedMinutes: 12,
-            mainEntity: 'Agenzia delle entrate-Riscossione',
-            summary: 'Non pagare al buio e non ignorare i termini. Verifica ente, anno e già pagato; poi autotutela, sospensione AdeR o ricorso, secondo l’atto.',
-            steps: [
-                'Scarica il dettaglio della cartella: tributo, anno, ente, già pagato, procedure in corso.',
-                'Cerca quietanze, F24, sgravi già ottenuti, sentenze o prescrizione: AdeR elenca i casi in cui si può chiedere la sospensione.',
-                'Scrivi all’ente creditore (autotutela) allegando prove. Conserva PEC o protocollo.',
-                'Se rientri nei casi di legge, presenta ad AdeR l’istanza di sospensione entro i termini indicati (AdeR: domanda non ripetibile e, a pena di decadenza, entro 60 giorni dalla notifica per quella procedura).',
-                'Se l’atto va impugnato, segui giudice e termini scritti sulla cartella. Per vizi solo formali della cartella/notifica AdeR rimanda all’autorità giudiziaria competente.',
-            ],
-            commonErrors: ['Pagare «per chiudere» e poi non chiedere il rimborso dopo lo sgravio', 'Rivolgersi a pagine social invece che all’ente'],
-            dontDo: ['Non firmare piani di «saldo e stralcio» non previsti sul sito AdeR: la Rottamazione-quinquies è descritta solo sulle pagine Ade/AdeR'],
-            checklist: ['Dettaglio cartella letto', 'Prove di pagamento o di non debenza raccolte', 'Scadenza ricorso annotata'],
-            faqs: [
-                { q: 'Esiste la rottamazione nel 2026?', a: 'Sì: Ade e AdeR descrivono la Definizione agevolata (Rottamazione-quinquies) sui carichi 2000–2023, introdotta dalla legge di bilancio 2026. Leggi solo quelle pagine e il calendario AdeR, non i banner pubblicitari.' },
-                { q: 'Se ho già pagato all’ente?', a: 'È uno dei casi in cui AdeR consente di chiedere la sospensione perché l’ente verifichi. Allega la quietanza.' },
-            ],
-            officialLinksV2: [
-                ol('aderAnnullamento', 'Cosa chiedere a ente, giudice o AdeR', []),
-                ol('adeSituazioneDebitoria', 'Dettaglio dei carichi', []),
             ],
             sources: [
                 src('Annullamento del debito', 'Agenzia delle entrate-Riscossione', 'https://www.agenziaentrateriscossione.gov.it/it/cittadini/AnnullamentoDelDebito/'),
@@ -223,8 +202,8 @@ export const modulo_28_cartelle_riscossione: Module = {
             mainEntity: 'Agenzia delle entrate-Riscossione',
             summary: 'La legge di bilancio 2026 ha introdotto la Definizione agevolata sui carichi 2000–2023. Scadenze, rate e chi rientra si verificano solo su Ade e AdeR.',
             steps: [
-                'Apri le pagine Ade «Definizione agevolata» e AdeR «Rottamazione-quinquies»: descrivono i carichi affidati dal 1° gennaio 2000 al 31 dicembre 2023.',
-                'Se hai aderito, controlla la Comunicazione delle somme dovute e il calendario AdeR. In unica soluzione il termine indicato è il 31 luglio 2026; in alternativa rate con scadenze 31 luglio, 30 settembre e 30 novembre 2026 per le prime tre.',
+                'Apri le pagine Ade «Definizione agevolata» e AdeR «Rottamazione-quinquies» (l. 199/2025): descrivono i carichi affidati dal 1° gennaio 2000 al 31 dicembre 2023.',
+                'Se hai aderito, controlla la Comunicazione delle somme dovute e il calendario AdeR. In unica soluzione il termine indicato è il 31 luglio 2026; in alternativa fino a 54 rate bimestrali (9 anni), con scadenze 31 luglio, 30 settembre e 30 novembre 2026 per le prime tre. Sulle rate successive al 1° agosto 2026 si paga un interesse del 3% annuo e ogni rata è di almeno 100 euro.',
                 'Paga solo dai canali AdeR o pagoPA. Il servizio ContiTu, se disponibile sul sito AdeR, serve a selezionare cartelle del piano.',
                 'Non confondere questa misura con la rateizzazione ordinaria (fino a 84 rate su semplice richiesta, secondo le pagine Ade/AdeR).',
             ],
@@ -234,6 +213,7 @@ export const modulo_28_cartelle_riscossione: Module = {
             faqs: [
                 { q: 'Posso ancora aderire ad agosto 2026?', a: 'Le finestre di adesione sono sulla pagina AdeR. Se l’adesione è chiusa, restano pagamento e rate per chi ha già aderito. Verifica la data sul sito ufficiale, non su un articolo di giornale.' },
                 { q: 'Quanto si sconta?', a: 'Ade indica che si versano capitale e spese di notifica/procedure. Sanzioni e interessi di mora sono trattati dalla norma: copia i dettagli solo dalla scheda ufficiale.' },
+                { q: 'Quali debiti rientrano?', a: 'Secondo l’Agenzia delle Entrate rientrano, tra l’altro, imposte dichiarate e non versate emerse da controlli automatici e formali, contributi INPS non derivanti da accertamento e multe stradali irrogate dalle Prefetture. Possono rientrare anche carichi decaduti da precedenti rottamazioni; restano fuori i debiti ancora in regola con la Rottamazione-quater al 30 settembre 2025.' },
             ],
             officialLinksV2: [
                 ol('adeRottamazioneQuinquies', 'Scheda Ade sulla definizione agevolata', []),
@@ -255,15 +235,16 @@ export const modulo_28_cartelle_riscossione: Module = {
             mainEntity: 'Agenzia delle entrate-Riscossione',
             summary: 'Al 30 novembre 2026 scadono Quater (14ª), riammessi (6ª) e Quinquies (3ª). Tolleranza fino al 7 dicembre valida per Quater e riammessi; regole più rigide per Quinquies.',
             steps: [
-                'Controlla quale piano stai pagando al 30 novembre 2026: 14ª rata Rottamazione-quater, 6ª rata piani riammessi (L. 15/2025) oppure 3ª rata Rottamazione-quinquies (Bilancio 2026). Per i debiti di Comuni e Regioni aderenti verifica invece la domanda di Rottamazione-quinquies enti locali entro il 15 dicembre 2026.',
+                'Controlla quale piano stai pagando al 30 novembre 2026: 14ª rata Rottamazione-quater (l. 197/2022: carichi affidati dal 1° gennaio 2000 al 30 giugno 2022, fino a 18 rate), 6ª rata piani riammessi (L. 15/2025) oppure 3ª rata Rottamazione-quinquies (Bilancio 2026). Per i debiti di Comuni e Regioni aderenti verifica invece la domanda di Rottamazione-quinquies enti locali entro il 15 dicembre 2026.',
                 'Per Quater e piani di riammissione si applicano i 5 giorni di tolleranza (pagamento tempestivo fino a lunedì 7 dicembre 2026); per la Quinquies rispetta la scadenza senza affidarti alla tolleranza ordinaria.',
                 'Recupera il bollettino PagoPA della rata dall’area riservata del sito agenziaentrateriscossione.gov.it o tramite l’area pubblica senza credenziali (allegando un documento).',
-                'Paga tramite sito AdER, App Equiclick, home banking PagoPA/CBILL, tabaccherie o sportelli postali e bancari abilitati.',
+                'Paga tramite sito AdER, App Equiclick, home banking PagoPA/CBILL, tabaccherie, ATM o sportelli postali e bancari abilitati, oppure agli sportelli AdER su appuntamento.',
                 'Conserva la ricevuta telematica con il codice IUV per attestare il tempestivo pagamento ed evitare la decadenza.',
             ],
             commonErrors: [
                 'Pagare la Quater/riammessi oltre il 7 dicembre 2026 o applicare automaticamente la tolleranza dei 5 giorni alle rate intermedie della Quinquies',
                 'Effettuare un versamento parziale della rata (la legge richiede l’integrale versamento)',
+                'Pagare con un bonifico generico invece che con il codice avviso pagoPA della rata',
             ],
             dontDo: [
                 'Non usare link ricevuti via email o SMS che promettono sconti ulteriori sulla rottamazione',
@@ -274,7 +255,7 @@ export const modulo_28_cartelle_riscossione: Module = {
                 'Ricevuta con codice IUV salvata',
             ],
             faqs: [
-                { q: 'Cosa succede se pago in ritardo?', a: 'Si decade dalla definizione agevolata: i pagamenti effettuati restano acquisiti come acconto e ripartono le procedure esecutive sul debito residuo comprensivo di sanzioni e interessi.' },
+                { q: 'Cosa succede se pago in ritardo?', a: 'Per Quater e riammessi, oltre i 5 giorni di tolleranza si decade dalla definizione agevolata: i pagamenti effettuati restano acquisiti come acconto e ripartono le procedure esecutive sul debito residuo comprensivo di sanzioni e interessi. Per la Quinquies, secondo FiscoOggi, la decadenza scatta con il mancato o insufficiente versamento di due rate, anche non consecutive, o dell’ultima rata.' },
                 { q: 'Posso pagare con addebito diretto SDD?', a: 'Sì, se hai attivato la domiciliazione bancaria almeno 30 giorni prima della scadenza sul sito AdER.' },
             ],
             officialLinksV2: [

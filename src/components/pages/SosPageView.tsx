@@ -212,7 +212,7 @@ export function SosPageView({ locale = 'it' }: { locale?: Locale }) {
                             <p className="text-xs text-secondary leading-relaxed">{copy.mapDesc}</p>
                         </a>
                         <LocalizedLink
-                            href="/modelli/tutela-violenza-1522-reddito-liberta"
+                            href="/moduli/modulo-06-stalking-doxxing/1522-centri-antiviolenza-reddito-liberta-tutele"
                             locale={locale}
                             className="p-4 rounded-2xl border border-border bg-surface-muted hover:border-primary/50 transition-all space-y-1.5"
                         >
@@ -222,7 +222,7 @@ export function SosPageView({ locale = 'it' }: { locale?: Locale }) {
                             <p className="text-xs text-secondary leading-relaxed">{copy.freedomDesc}</p>
                         </LocalizedLink>
                         <LocalizedLink
-                            href="/modelli/patrocinio-a-spese-dello-stato"
+                            href="/moduli/modulo-35-giustizia-cittadino/patrocinio-a-spese-dello-stato-come-chiederlo"
                             locale={locale}
                             className="p-4 rounded-2xl border border-border bg-surface-muted hover:border-primary/50 transition-all space-y-1.5"
                         >

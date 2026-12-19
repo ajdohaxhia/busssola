@@ -25,7 +25,7 @@ export const modulo_35_giustizia_cittadino: Module = {
             steps: [
                 'Leggi la pagina Ministero della Giustizia «Patrocinio a spese dello Stato nei giudizi civili e amministrativi».',
                 'Verifica il limite di reddito del DPR 115/2002 sulla fonte ufficiale aggiornata (Ministero o Consiglio dell’Ordine): Busssola non fissa l’importo perché è rivalutato periodicamente.',
-                'Scegli un avvocato dell’elenco per il patrocinio e presenta l’istanza al Consiglio dell’Ordine del luogo del magistrato / del giudizio di merito, come indica il Ministero.',
+                'Scegli un avvocato dell’elenco per il patrocinio e presenta l’istanza al Consiglio dell’Ordine del luogo del magistrato / del giudizio di merito, come indica il Ministero. Allega documento d’identità, documentazione del reddito e l’atto o il fatto da tutelare.',
                 'In alternativa l’interessato può chiedere l’ammissione al giudice competente, che decide con decreto.',
                 'L’ammissione vale per ogni grado e procedure connesse, secondo la pagina istituzionale. Alcune vittime di reato hanno deroga ai limiti di reddito: è descritta sulla stessa pagina.',
             ],
@@ -35,12 +35,21 @@ export const modulo_35_giustizia_cittadino: Module = {
             faqs: [
                 { q: 'Vale anche in mediazione?', a: 'Il Ministero ha disciplinato il patrocinio anche in mediazione/negoziazione in esito a riforme successive. Per l’operatività concreta chiedi all’avvocato e verifica giustizia.it.' },
                 { q: 'Se l’Ordine non risponde?', a: 'Il Ministero indica che si può scrivere all’Ordine e, per conoscenza, al Dipartimento Affari di Giustizia — DG Giustizia civile — Ufficio III.' },
+                { q: 'Sono vittima di violenza: devo rispettare il limite di reddito?', a: 'Nel processo penale le vittime di maltrattamenti, stalking e violenza sessuale possono essere ammesse anche in deroga ai limiti di reddito (art. 76, comma 4-ter, d.p.r. 115/2002). Le regole sono sulla pagina giustizia.it del patrocinio nei giudizi penali; per orientamento puoi chiamare il 1522.' },
             ],
             officialLinksV2: [
                 ol('giustiziaPatrocinio', 'Procedura e ambito del patrocinio', []),
             ],
             sources: [
                 src('Patrocinio a spese dello Stato', 'Ministero della Giustizia', 'https://www.giustizia.it/giustizia/page/it/patrocinio_a_spese_dello_stato_nei_giudizi_civili_e_amministrativi'),
+                {
+                    title: 'Patrocinio a spese dello Stato nei giudizi penali (deroga per vittime)',
+                    organization: 'Ministero della Giustizia',
+                    url: 'https://www.giustizia.it/giustizia/page/it/patrocinio_a_spese_dello_stato_nei_giudizi_penali',
+                    type: 'official',
+                    usedFor: 'Procedura e requisiti',
+                    lastCheckedAt: '2026-10-16',
+                },
             ],
         }),
         published({

@@ -44,10 +44,8 @@ import { modulo_35_giustizia_cittadino } from './modulo-35-giustizia-cittadino';
 import { modulo_36_animali_affezione } from './modulo-36-animali-affezione';
 import { modulo_37_impresa_camerale } from './modulo-37-impresa-camerale';
 import { modulo_99_kit_checklist } from './modulo-99-kit-checklist';
-import { cambio_residenza } from './casa/cambio-residenza';
 import { cie_richiesta } from './documenti/cie-richiesta';
 import { telefono_rubato } from './emergenze/telefono-rubato';
-import { busta_paga } from './soldi/busta-paga';
 import { phishing_bancario } from './truffe/phishing-bancario';
 import { LESSON_COMPLETIONS } from './lessonCompletions';
 import type { Lesson, Module } from '@/types';
@@ -99,10 +97,8 @@ const MODULE_SOURCES = [
     modulo_36_animali_affezione,
     modulo_37_impresa_camerale,
     modulo_99_kit_checklist,
-    cambio_residenza,
     cie_richiesta,
     telefono_rubato,
-    busta_paga,
     phishing_bancario,
 ];
 

@@ -50,7 +50,7 @@ export const EDITORIAL_SOURCE_OF_TRUTH: Record<string, EditorialFactRecord> = {
         applicabilityYear: '2024 (recuperabile nel 730)',
         substantiveSummary: 'Indennità fino a 100 euro netti per lavoratori dipendenti con reddito fino a 28.000 euro e almeno un figlio a carico. Non è una misura strutturale automatica per gli anni successivi.',
         caveatsAndLimitations: 'Misura conclusa: è stata pagata solo per il periodo d’imposta 2024 e non è stata riproposta per il 2025 né per il 2026. Chi non ha presentato la richiesta scritta al datore per la tredicesima 2024 poteva recuperare la somma a credito nel Modello 730.',
-        internalUrl: '/novita/bonus-natale-100-euro-guida-modulo-noipa-2026',
+        internalUrl: '/modelli/bonus-natale-100-euro',
     },
     'canone-rai-esenzione': {
         id: 'canone-rai-esenzione',
@@ -67,7 +67,7 @@ export const EDITORIAL_SOURCE_OF_TRUTH: Record<string, EditorialFactRecord> = {
         applicabilityYear: 'strutturale (rinnovo annuale entro il 31 gennaio)',
         substantiveSummary: 'Dichiarazione sostitutiva di atto notorio per chi non possiede TV in alcuna abitazione. Tariffa ordinaria di legge 90€ (addebitata in bolletta in rate da 9€), salvo norme temporanee di riduzione.',
         caveatsAndLimitations: 'Deve essere rinnovata ogni anno entro il 31 gennaio per avere validità sui 12 mesi; tra febbraio e giugno vale solo per il secondo semestre.',
-        internalUrl: '/scadenze/2027',
+        internalUrl: '/scadenze',
     },
     'esclusione-btp-isee': {
         id: 'esclusione-btp-isee',
@@ -153,7 +153,7 @@ export const EDITORIAL_SOURCE_OF_TRUTH: Record<string, EditorialFactRecord> = {
         applicabilityYear: '2027',
         substantiveSummary: 'Adeguamento degli assegni pensionistici all’indice ISTAT del costo della vita. Confermata l’erogazione a regime dal 1° gennaio 2027 per tutte le fasce di importo.',
         caveatsAndLimitations: 'La percentuale piena del 100% dell’indice si applica ai trattamenti fino a 4 volte il minimo; percentuali inferiori per gli scaglioni superiori.',
-        internalUrl: '/novita/inps-perequazione-pensioni-conferma-gennaio-2027',
+        internalUrl: '/pensioni-2027',
     },
     'fatturazione-elettronica-v110': {
         id: 'fatturazione-elettronica-v110',
@@ -171,7 +171,7 @@ export const EDITORIAL_SOURCE_OF_TRUTH: Record<string, EditorialFactRecord> = {
         applicabilityYear: '2027',
         substantiveSummary: 'Aggiornamento dei tracciati XML (schemi XSD 1.2.4 e 1.0.3) per il recepimento del nuovo Testo Unico IVA e l’introduzione del regime RF21 dedicato a ODV e APS del Terzo Settore, con retrocompatibilità SdI.',
         caveatsAndLimitations: 'Utilizzabile dall’11 gennaio 2027; i software gestionali devono essere aggiornati mantenendo la retrocompatibilità in transizione.',
-        internalUrl: '/novita/fatturazione-elettronica-2027-specifiche-tecniche-1-10-codice-rf21',
+        internalUrl: '/moduli/modulo-29-partita-iva-forfettario/fatturazione-elettronica-2027-specifiche-1-10-codice-rf21',
     },
     'controlli-bancari-cassazione-2026': {
         id: 'controlli-bancari-cassazione-2026',
@@ -188,7 +188,7 @@ export const EDITORIAL_SOURCE_OF_TRUTH: Record<string, EditorialFactRecord> = {
         applicabilityYear: 'strutturale (giurisprudenza 2026)',
         substantiveSummary: 'L’autorizzazione preventiva dell’organo sovraordinato per accedere ai conti correnti del contribuente deve preesistere alla richiesta alle banche ed essere motivata; altrimenti i dati bancari acquisiti sono inutilizzabili.',
         caveatsAndLimitations: 'L’inutilizzabilità non è rilevabile d’ufficio: il contribuente deve eccepirla specificamente nel ricorso di primo grado in Corte di Giustizia Tributaria.',
-        internalUrl: '/novita/cassazione-controlli-fisco-conto-corrente-autorizzazione-obbligatoria-2026',
+        internalUrl: '/moduli/modulo-25-fisco-cittadini/controlli-fisco-conti-correnti-autorizzazione-diritti',
     },
     '1522-rete-antiviolenza-sostegni': {
         id: '1522-rete-antiviolenza-sostegni',
@@ -205,7 +205,7 @@ export const EDITORIAL_SOURCE_OF_TRUTH: Record<string, EditorialFactRecord> = {
         applicabilityYear: 'strutturale',
         substantiveSummary: 'Il numero e la chat 1522 (h24, gratuito e anonimo in più lingue su 1522.eu) orientano ai Centri Antiviolenza mappati e Case Rifugio, attivando tutele economiche (Reddito di Libertà e Microcredito di Libertà), congedo lavorativo retribuito fino a 90 giorni e patrocinio gratuito anche in deroga ai limiti di reddito.',
         caveatsAndLimitations: 'In caso di pericolo fisico immediato chiamare sempre il 112 (o usare YouPol per segnalazioni).',
-        internalUrl: '/modelli/tutela-violenza-1522-reddito-liberta',
+        internalUrl: '/moduli/modulo-06-stalking-doxxing/1522-centri-antiviolenza-reddito-liberta-tutele',
     },
     'sicurezza-cie-phishing-2026': {
         id: 'sicurezza-cie-phishing-2026',
@@ -222,7 +222,7 @@ export const EDITORIAL_SOURCE_OF_TRUTH: Record<string, EditorialFactRecord> = {
         applicabilityYear: '2026',
         substantiveSummary: 'Segnalazione delle campagne di phishing interattivo che clonano l’accesso CIE livello 2 e promettono falsi rimborsi IRPEF, oltre alle pagine ClickFix con falsi CAPTCHA Cloudflare che diffondono il RAT Olympic tramite comandi PowerShell.',
         caveatsAndLimitations: 'Accedere ai servizi PA solo digitando il dominio .gov.it / .italia.it e non incollare comandi da browser nel terminale.',
-        internalUrl: '/novita/allerta-phishing-cie-rimborsi-irpef-agenzia-entrate-cert-agid-novembre-2026',
+        internalUrl: '/moduli/modulo-03-truffe-phishing/difendersi-da-finto-login-cie-clickfix-cloudflare-e-phishing-infocamere',
     },
     'inps-notifiche-send-2026': {
         id: 'inps-notifiche-send-2026',
@@ -239,7 +239,7 @@ export const EDITORIAL_SOURCE_OF_TRUTH: Record<string, EditorialFactRecord> = {
         applicabilityYear: '2026-2027',
         substantiveSummary: 'Estensione progressiva delle notifiche a valore legale su piattaforma SEND (notifichedigitali.it e App IO) agli indebiti di prestazioni previdenziali, Assegno Sociale e Invalidità Civile, oltre al ritiro fisico nei punti RADD.',
         caveatsAndLimitations: 'Verificare sempre le notifiche direttamente dentro App IO o notifichedigitali.it e mai dai link di SMS sospetti.',
-        internalUrl: '/novita/inps-notifiche-digitali-send-indebiti-e-ricongiunzione-casse-private-2026',
+        internalUrl: '/moduli/modulo-27-pensioni-previdenza/notifiche-inps-su-send-e-ricongiunzione-casse-private',
     },
     'pensioni-dicembre-2026': {
         id: 'pensioni-dicembre-2026',
@@ -257,7 +257,7 @@ export const EDITORIAL_SOURCE_OF_TRUTH: Record<string, EditorialFactRecord> = {
         applicabilityYear: '2026',
         substantiveSummary: 'Accredito pensioni dal 1° dicembre 2026 con tredicesima, lavorazioni d’ufficio di quattordicesima (secondo semestre) e importo aggiuntivo di 154,94 euro sui trattamenti entro i limiti minimi e reddituali.',
         caveatsAndLimitations: 'L’importo di 154,94 euro non spetta su prestazioni meramente assistenziali come assegno sociale e invalidità civile.',
-        internalUrl: '/novita/inps-messaggio-3923-pensioni-dicembre-tredicesima-adi-2026',
+        internalUrl: '/moduli/modulo-27-pensioni-previdenza/cedolino-pensione-dicembre-tredicesima-bonus-154',
     },
     'bonus-sociale-teleriscaldamento-2026': {
         id: 'bonus-sociale-teleriscaldamento-2026',
@@ -274,6 +274,6 @@ export const EDITORIAL_SOURCE_OF_TRUTH: Record<string, EditorialFactRecord> = {
         applicabilityYear: '2026-2027',
         substantiveSummary: 'Riconoscimento automatico tramite DSU/ISEE (soglia ordinaria 9.796€ o 20.000€ per famiglie numerose) di uno sconto stimato intorno al 15% anche per le utenze domestiche in teleriscaldamento.',
         caveatsAndLimitations: 'Prima compensazione complessiva per le annualità 2026–2027 erogata al termine dell’incrocio dati SII-INPS (prevista entro ottobre 2027).',
-        internalUrl: '/novita/arera-bonus-sociale-teleriscaldamento-tutele-graduali-dicembre-2026',
+        internalUrl: '/moduli/modulo-13-casa-residenza/bonus-sociali-energia-gas-acqua',
     },
 }

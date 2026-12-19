@@ -101,7 +101,7 @@ export default function EnglishDeadlinesPage() {
             </p>
 
             {/* Quick Navigation Cards */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {h.cards.map((card) => {
                     const content = (
                         <Card className="h-full p-5 hover:border-primary transition-all flex flex-col justify-between">

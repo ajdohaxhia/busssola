@@ -18,7 +18,7 @@ export const EN_MODULO_23: EnglishModuleTranslation = {
         'Documents required for ISEE',
         'Current ISEE (ISEE corrente): when to file it',
     ],
-    relatedTemplateSlugs: ['isee-dsu-mini', 'assegno-unico', 'bonus-sociali'],
+    relatedTemplateSlugs: ['assegno-unico'],
     lessons: {
         'isee-cose-serve': {
             id: 'isee-cose-serve',
@@ -37,11 +37,12 @@ export const EN_MODULO_23: EnglishModuleTranslation = {
                 'Codice Fiscale (tax codes) of household members',
                 'Details of your primary residence',
                 'Account balances if you do not use the precompiled option',
+                'Tenancy contract, if you rent your home',
             ],
             steps: [
                 'Log in to the INPS ISEE Portal or the INPS Mobile app.',
                 'Choose the precompiled DSU where possible: INPS (social security institute) and Agenzia delle Entrate (AdE, Revenue Agency) pre-load income and assets (tax year 2024).',
-                'Check household composition, home and assets. Italian government bonds (Titoli di Stato), BFP (postal savings bonds) and postal savings books up to 50,000 euro are excluded automatically in precompiled mode.',
+                'Check household composition, home and assets. Italian government bonds (Titoli di Stato), BFP (postal savings bonds) and postal savings books up to 50,000 euro are excluded automatically in precompiled mode. If you self-declare the DSU, you must enter them yourself.',
                 'Submit and download the certificate. INPS recalculated 2026 DSUs automatically following the updated forms (Message 799/2026).',
             ],
             commonErrors: [
@@ -71,6 +72,10 @@ export const EN_MODULO_23: EnglishModuleTranslation = {
                     q: 'Can I file an ISEE on behalf of a family member?',
                     a: 'You may file a DSU for your household under INPS rules; if acting on someone’s behalf, use official INPS delegation channels and never share SPID login credentials.',
                 },
+                {
+                    q: 'Does the ISEE for family benefits apply to every bonus?',
+                    a: 'No. Since 1 January 2026 it applies to Assegno unico, ADI, SFL, the nursery bonus and the newborn bonus; for other benefits the indicators already in use still apply. It is more favourable for households with children or an owned home: the primary residence allowance rises by 2,500 euro for each cohabiting child after the first.',
+                },
             ],
             sources: [
                 {
@@ -86,70 +91,6 @@ export const EN_MODULO_23: EnglishModuleTranslation = {
             ],
             newcomersNote:
                 'For newcomers to Italy: Every legal resident household member shares the same municipal residency (stato di famiglia) and counts inside the ISEE household—even unmarried partners or flatmates if officially registered on the same family sheet at Anagrafe. Authorised CAF (tax advice) centres also prepare DSU forms free of charge if you prefer face-to-face assistance instead of using SPID/CIE online.',
-        },
-        'bonus-sociali-luce-gas': {
-            id: 'bonus-sociali-luce-gas',
-            title: 'Social Electricity, Gas and Water Bonuses',
-            seoTitle: 'Italy Social Utility Bonuses (Electricity, Gas & Water)',
-            seoDescription:
-                'Automatic discounts on Italian electricity, gas and water bills for households below €9,796 ISEE (€20,000 with 4+ children) via DSU.',
-            audience: ['Citizens', 'Families'],
-            mainEntity: 'ARERA',
-            summary:
-                'Automatic discount directly on utility bills if your ISEE is below the threshold. From 1 January 2026 the limit is 9,796 euro (20,000 euro with at least 4 dependent children). No application to your energy supplier is needed: submitting the DSU suffices.',
-            estimatedCosts: 'Free',
-            timeToComplete: 'Awarded automatically after DSU approval',
-            prerequisites: [
-                'Valid DSU/ISEE',
-                'Eligible household supply contracts held in the name of a household member',
-            ],
-            whatToPrepare: [
-                'ISEE 2026',
-                'Meter/supply codes (POD/PDR) if you want to check your bill',
-            ],
-            steps: [
-                'Submit your DSU to INPS and obtain an ISEE below the threshold.',
-                'Do not fill in a separate application form with your supplier: ARERA (the energy regulator) explains that SII (the Integrated Information System) cross-checks eligible supplies automatically.',
-                'The discount lasts 12 months; a new DSU is required each year.',
-            ],
-            commonErrors: [
-                'Looking for an application form from your energy provider',
-                'Forgetting to renew the DSU the following year',
-            ],
-            dontDo: ['DO NOT pay intermediaries to “activate” a bonus that is awarded automatically'],
-            ifYouHaveProblems: [
-                'Verify your ISEE certificate on the INPS website',
-                'Check ARERA’s guidance pages on social utility bonuses',
-            ],
-            checklist: [
-                'I submitted my DSU 2026',
-                'My ISEE is below 9,796 euro (or 20,000 with 4+ children)',
-                'Utility contracts are registered in a household member’s name',
-            ],
-            faqs: [
-                {
-                    q: 'Who qualifies for the social utility bonus in 2026?',
-                    a: 'Households with ISEE up to 9,796 euro, or up to 20,000 euro with at least 4 dependent children, holding eligible domestic supplies. Source: ARERA press release 23 January 2026 and Resolution 2/2026/R/com.',
-                },
-                {
-                    q: 'How long does it last?',
-                    a: '12 months. You must file a new DSU every year to continue receiving the discount.',
-                },
-            ],
-            sources: [
-                {
-                    title: 'Social Bonuses: 9,796 euro ISEE Threshold (in Italian)',
-                    organization: 'ARERA',
-                    usedFor: '2026 threshold',
-                },
-                {
-                    title: 'How Social Bonuses Are Obtained (in Italian)',
-                    organization: 'ARERA',
-                    usedFor: 'Automatic recognition via DSU',
-                },
-            ],
-            newcomersNote:
-                'For newcomers to Italy: Make sure at least one person in your ISEE household holds the electricity, gas or water supply contract in their name as a residential customer (tariffa domestica residente). If your bills remain in a landlord’s name or under a non-resident contract, the automatic SII cross-check cannot apply the discount.',
         },
         'assegno-unico': {
             id: 'assegno-unico',
@@ -300,119 +241,6 @@ export const EN_MODULO_23: EnglishModuleTranslation = {
             newcomersNote:
                 'For newcomers to Italy: Every adult member of your registered household (even a spouse or adult child) must confirm their own data—either using their own SPID/CIE login in INPS, or by letting you enter verification items from their tax return/bank statement.',
         },
-        'documenti-necessari-isee': {
-            id: 'documenti-necessari-isee',
-            title: 'Documents Needed for ISEE',
-            seoTitle: 'ISEE Document Checklist: Bank Balances, Property & Income',
-            seoDescription:
-                'Complete list of documents to gather before submitting an ISEE / DSU in Italy, whether filing online or through a CAF.',
-            audience: ['Citizens', 'Families'],
-            mainEntity: 'INPS',
-            summary:
-                'Full list of documents to collect before starting your DSU (Single Substitute Declaration), whether online or through a CAF (tax assistance centre).',
-            whatToPrepare: [
-                'Declarant’s Codice Fiscale and valid ID document',
-                'Codice Fiscale of every member of the household',
-                'Registered tenancy agreement (if renting)',
-                'Closing balance and annual average balance (giacenza media) of bank accounts (as at 31/12 two years prior)',
-                'Number plates of cars, motorbikes and boats owned',
-                'Cadastral income (rendita catastale) of properties owned',
-                'Disability certificates (if applicable)',
-            ],
-            steps: [
-                'Gather bank details (closing balance and annual average balance) from the second preceding calendar year',
-                'Check the cadastral data (rendita catastale) of owned properties',
-                'Check whether there have been any changes in household composition',
-                'Keep vehicle registration numbers to hand',
-            ],
-            checklist: [
-                'I have bank closing balances from two years ago',
-                'I have annual average balances (giacenza media) from two years ago',
-                'I have Codice Fiscale codes for all cohabiting household members',
-                'I have the property visura catastale or purchase deed',
-            ],
-            sources: [
-                {
-                    title: 'Documents for the DSU (in Italian)',
-                    organization: 'INPS',
-                    usedFor: 'Required documents checklist',
-                },
-            ],
-            faqs: [
-                {
-                    q: '“Documents needed for ISEE”: what is the commonest mistake to avoid?',
-                    a: 'Submitting balances and average balances for the wrong year: ISEE looks at two calendar years earlier.',
-                },
-                {
-                    q: '“Documents needed for ISEE”: what should I have to hand?',
-                    a: 'Declarant’s Codice Fiscale and ID document; Codice Fiscale of every household member; registered rental contract (if renting); bank closing balances and annual average balances (as at 31/12 two years prior).',
-                },
-                {
-                    q: '“Documents needed for ISEE”: what is the first step?',
-                    a: 'Gather bank details (closing balance and annual average balance) for the second preceding year.',
-                },
-            ],
-            commonErrors: [
-                'Using closing balances and average balances from the wrong year: ISEE uses two calendar years prior.',
-                'Leaving out savings books, prepaid cards with an IBAN or secondary accounts held by household members (even with small balances).',
-                'Not verifying municipal household composition (stato di famiglia) before signing the DSU.',
-            ],
-            newcomersNote:
-                'For newcomers to Italy: Italian banks automatically generate a yearly “Certificazione ISEE” PDF inside your home-banking documents section every January showing both your 31/12 closing balance (saldo) and daily average balance (giacenza media) from two years earlier. Foreign bank accounts and properties held abroad must also be declared.',
-        },
-        'isee-universitario-guida': {
-            id: 'isee-universitario-guida',
-            title: 'University ISEE (ISEE Universitario)',
-            seoTitle: 'University ISEE in Italy: Reduced Tuition Fees & Grants',
-            seoDescription:
-                'How to request the specific ISEE per prestazioni universitarie in Italy for tuition fee bands (EDISU/DSU) and university scholarships.',
-            audience: ['Students', 'Families'],
-            mainEntity: 'INPS',
-            summary:
-                'How to apply for the university-specific ISEE, essential for reduced Italian university tuition fees and regional scholarships.',
-            whenToDo:
-                'Needs to be filed every year, usually by October or November (check your university’s exact deadlines).',
-            steps: [
-                'Start a standard DSU for an ordinary ISEE',
-                'Tick the option “Prestazioni agevolate per il diritto allo studio universitario” (Subsidised benefits for university study rights)',
-                'Enter the Codice Fiscale of the student(s) concerned',
-                'State whether the student is financially independent or part of their parents’ household',
-                'Wait for the certificate bearing the wording “si applica alle prestazioni universitarie” (applies to university benefits)',
-            ],
-            commonErrors: [
-                'Failing to tick the dedicated university-use checkbox',
-                'Claiming “independent student” status without meeting both statutory tests (sufficient own income and residing outside the parental home for at least 2 years)',
-            ],
-            checklist: [
-                'I ticked the university-use option inside the DSU',
-                'I entered the student’s Codice Fiscale',
-                'I checked that the university wording appears on the final certificate',
-                'I checked my university’s own submission deadline',
-            ],
-            sources: [
-                {
-                    title: 'ISEE for University Benefits (in Italian)',
-                    organization: 'INPS',
-                    usedFor: 'Statutory criteria',
-                },
-            ],
-            faqs: [
-                {
-                    q: '“University ISEE”: when do I need it?',
-                    a: 'Every year, usually before October or November (check your university’s specific deadline).',
-                },
-                {
-                    q: '“University ISEE”: what is the commonest mistake to avoid?',
-                    a: 'Forgetting to select the specific university option.',
-                },
-                {
-                    q: '“University ISEE”: what is the first step?',
-                    a: 'Start a standard DSU for an ordinary ISEE.',
-                },
-            ],
-            newcomersNote:
-                'For newcomers to Italy: International students whose families earn income abroad often cannot use standard INPS DSU data alone—Italian universities and regional DSU agencies instead ask for an “ISEE Parificato” (equalised ISEE) issued by an affiliated CAF using translated and legalised family income/property certificates from your home country.',
-        },
         'stato-domanda-inps-controllo': {
             id: 'stato-domanda-inps-controllo',
             title: 'How to Check the Status of an INPS Claim',
@@ -428,7 +256,7 @@ export const EN_MODULO_23: EnglishModuleTranslation = {
                 'Search for “Fascicolo Previdenziale del Cittadino” (Citizen’s Social Security File)',
                 'Select “Domande Presentate” (Submitted Applications) in the side menu',
                 'Find the benefit you are checking (e.g. Assegno Unico, Bonus Nido)',
-                'Check the “Stato” (Status) column (e.g. Accolta [Approved], In elaborazione [Processing], Respinta [Rejected])',
+                'Check the “Stato” (Status) column (e.g. Accolta [Approved], In elaborazione [Processing], Respinta [Rejected]) and open the details to read the caseworker’s notes: they show whether documents are missing or the payment has been issued',
             ],
             checklist: [
                 'I have logged in successfully',
@@ -456,6 +284,10 @@ export const EN_MODULO_23: EnglishModuleTranslation = {
                 'Filing a second duplicate claim instead of checking the progress of your existing one.',
                 'Ignoring requests for extra documents shown inside your Fascicolo Previdenziale.',
                 'Trusting text messages or emails with links asking for login details: INPS never sends those.',
+                'Never checking the status and finding out months later that the claim was rejected over a trivial mistake.',
+            ],
+            ifYouHaveProblems: [
+                'If the INPS website does not respond, try again later: at night and at weekends it is often down for maintenance.',
             ],
         },
         'correzione-errori-isee': {
@@ -577,11 +409,11 @@ export const EN_MODULO_23: EnglishModuleTranslation = {
             audience: ['Families', 'Parents'],
             mainEntity: 'INPS',
             summary:
-                'The Bonus Asilo Nido is a contribution for working parents towards the cost of attending nurseries and similar services.',
+                'The Bonus Asilo Nido is a contribution for parents towards the cost of attending nurseries and similar services.',
             prerequisites: [
                 'Residence in Italy',
                 'Child aged between 0 and 3',
-                'An employment contract for at least one parent',
+                'Being the parent who pays the nursery fees',
             ],
             whatToPrepare: [
                 'Codice Fiscale of parent and child',
@@ -594,8 +426,9 @@ export const EN_MODULO_23: EnglishModuleTranslation = {
                 'Log in to the INPS portal with SPID or CIE',
                 'Search for the “Bonus Asilo Nido” service',
                 'Fill in the child’s and nursery’s details',
-                'Upload the required documents',
-                'Submit the application and wait for the payment',
+                'Upload the required documents: for each month you need an invoice or receipt and proof of a traceable payment',
+                'Submit the application (one for each child) and wait for the payment: the standard deadline for a decision is 30 days from complete documentation',
+                'In the following years do not apply again: update your application with the new months (or, for home support, the medical certificate). It stays valid until August of the year in which the child turns 3',
             ],
             commonErrors: [
                 'Applying after the deadline',
@@ -621,6 +454,11 @@ export const EN_MODULO_23: EnglishModuleTranslation = {
                     organization: 'INPS',
                     usedFor: 'Information on the Bonus Asilo Nido',
                 },
+                {
+                    title: 'New family ISEE (in Italian)',
+                    organization: 'Ministry of Labour and Social Policies',
+                    usedFor: 'ISEE for family benefits, without the Assegno unico',
+                },
             ],
             faqs: [
                 {
@@ -638,6 +476,10 @@ export const EN_MODULO_23: EnglishModuleTranslation = {
                 {
                     q: '“Nursery Fee Bonus”: what should I have to hand?',
                     a: 'Codice Fiscale of parent and child; ISEE; nursery enrolment documents; residence in Italy.',
+                },
+                {
+                    q: 'How much is the Nursery Fee Bonus?',
+                    a: 'Up to €3,600 a year. The nursery contribution is paid monthly, for up to 11 months, and never exceeds the fee you paid. The amount depends on the child’s date of birth and on the ISEE for family benefits, calculated without the Assegno unico: without an ISEE you get the minimum amount. It cannot be combined with the tax deductions for nursery fees.',
                 },
             ],
         },

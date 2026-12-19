@@ -138,6 +138,11 @@ export const EN_MODULO_31: EnglishModuleTranslation = {
             mainEntity: 'INPS',
             summary:
                 'Until 31 December 2026, in provinces outside the pilot scheme, the introductory certificate must be paired with the INPS online application. From 1 January 2027 the new certificate sent by the doctor is enough. The health assessment follows. This is not an emergency procedure.',
+            whatToPrepare: [
+                'The receipt for the introductory medical certificate with the certificate number: ask your doctor for it',
+                'SPID or CIE if you submit the application yourself; an INPS delegation if a family member submits it for you',
+                'Recent clinical documents, including up-to-date specialist reports, to take to the examination',
+            ],
             steps: [
                 'The authorised doctor fills in and sends the introductory medical certificate to INPS.',
                 'If you live in a province outside the pilot scheme and the certificate was drawn up under the old rules, submit the administrative application by 31 December 2026, including through a patronato or an approved association. After that date the certificate can no longer be used.',
@@ -158,6 +163,9 @@ export const EN_MODULO_31: EnglishModuleTranslation = {
                 'INPS application filed by 31 December 2026 (old certificate)',
                 'Clinical documentation attached if required',
             ],
+            askHelpWhen: [
+                'If the person cannot be transported to the examination: a home visit can be requested. Ask the doctor or a patronato for help.',
+            ],
             faqs: [
                 {
                     q: 'Are disability and law 104 the same thing?',
@@ -173,7 +181,15 @@ export const EN_MODULO_31: EnglishModuleTranslation = {
                 },
                 {
                     q: 'What changes from 1 January 2027?',
-                    a: 'The new basic assessment procedure starts throughout Italy with the new introductory medical certificate transmitted online to INPS. A separate administrative application is no longer required, except for some people aged 70 or over: ask your doctor.',
+                    a: 'The new basic assessment procedure starts throughout Italy with the new introductory medical certificate transmitted online to INPS. A separate administrative application is no longer required, except for some people aged 70 or over: ask your doctor. The certificate starts the assessments for civil disability, blindness, deafness, Law 104/1992 and Law 68/1999 (targeted employment) together.',
+                },
+                {
+                    q: 'How do I know whether my province has already moved to the reform?',
+                    a: 'This matters until 31 December 2026: check the list of pilot provinces published by INPS. Milan, Rome and Turin, for example, are already in it: there the procedure starts from the new certificate, without a separate application. Naples and Bari are not: there old certificates must be paired with the application by 31 December 2026. From 1 January 2027 the reform applies throughout Italy.',
+                },
+                {
+                    q: 'I already have a report or applied in 2026: does anything change?',
+                    a: 'No. Benefits already granted are not called into question. Applications submitted by 31 December 2026 follow the rules in force before the reform.',
                 },
             ],
             officialLinksV2: [
@@ -201,6 +217,11 @@ export const EN_MODULO_31: EnglishModuleTranslation = {
                     organization: 'INPS',
                     usedFor: 'Procedure and requirements on the official website',
                 },
+                {
+                    title: 'Disability reform: list of provinces already covered (in Italian)',
+                    organization: 'INPS',
+                    usedFor: 'To check whether your province has already moved to the reform',
+                },
             ],
         },
         'legge-104-permessi-orientamento': {
@@ -221,16 +242,25 @@ export const EN_MODULO_31: EnglishModuleTranslation = {
                 'Using permits before INPS authorisation',
                 'Combining incompatible protections without reading the sheet',
             ],
-            dontDo: ['Do not transfer your permits to a family member who is not entitled'],
+            dontDo: [
+                'Do not transfer your permits to a family member who is not entitled',
+                'Do not use the permits for purposes other than caring for your family member: abuse can lead to dismissal for just cause',
+            ],
             checklist: [
                 'Law 104 report read',
                 'INPS application submitted',
                 'Employer informed as instructed',
             ],
+            askHelpWhen: ['If your employer obstructs the use of the permits'],
+            whoCanHelp: [
+                'HR / personnel office',
+                'Patronati',
+                'Associations protecting the rights of people with disabilities',
+            ],
             faqs: [
                 {
                     q: 'How many days am I entitled to?',
-                    a: 'The figure is on the INPS Law 104 permits sheet, with distinctions for the disabled worker and the family member. Check the current year there.',
+                    a: 'Someone caring for a family member with a severe handicap normally gets 3 days of paid leave a month. Since 2022 several family members can take turns for the same person, but the total remains 3 days a month. Extraordinary leave can last up to 2 years. The figure is on the INPS Law 104 permits sheet, with distinctions for the disabled worker and the family member. Check the current year there.',
                 },
                 {
                     q: 'Is the ISEE required?',
@@ -257,6 +287,11 @@ export const EN_MODULO_31: EnglishModuleTranslation = {
                     title: 'INPS Home (in Italian)',
                     organization: 'INPS',
                     usedFor: 'Procedure and requirements on the official website',
+                },
+                {
+                    title: 'Law 104 permits (in Italian)',
+                    organization: 'INPS',
+                    usedFor: 'Guide to work permits.',
                 },
             ],
         },

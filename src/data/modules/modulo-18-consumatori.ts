@@ -523,11 +523,21 @@ export const modulo_18_consumatori: Module = {
             lastReviewedAt: '2026-05-16',
             mainEntity: 'ARERA / Sportello Consumatore',
             synthesis: 'Procedura per contestare importi non dovuti e chiedere la rettifica.',
+            whatToPrepare: [
+                'Codice POD (luce) o PDR (gas), in prima pagina della bolletta',
+                'Copia del reclamo inviato e ricevuta di consegna'
+            ],
             steps: [
                 'Verifica l\'autolettura e confrontala con i dati in bolletta',
-                'Invia un reclamo scritto al fornitore contestando l\'importo',
+                'Invia un reclamo scritto al fornitore contestando l\'importo (meglio via PEC o raccomandata A/R): il venditore deve risponderti in modo motivato entro 30 giorni solari; se risponde in ritardo, ti spetta un indennizzo automatico in bolletta (da 25 € a 75 €)',
                 'Non sospendere il pagamento (paga almeno la quota non contestata se possibile)',
-                'Se il reclamo non basta, attiva la conciliazione presso lo Sportello per il Consumatore ARERA'
+                'Se il reclamo non basta, attiva la conciliazione presso lo Sportello per il Consumatore ARERA (dopo una risposta insoddisfacente o 40 giorni senza risposta): è gratuita, si svolge online con un conciliatore e l\'accordo raggiunto vale come titolo esecutivo. Restano escluse le questioni fiscali, come imposte e IVA'
+            ],
+            commonErrors: [
+                'Non pagare nulla: il fornitore può avviare la morosità. Paga la parte non contestata.',
+                'Contestare senza un\'autolettura o una foto del contatore con data.',
+                'Ignorare i termini per il reclamo e per la conciliazione.',
+                'Reclamare solo a voce al call center, senza lasciare una traccia scritta.'
             ],
             checklist: [
                 'Autolettura fatta',
@@ -542,6 +552,14 @@ export const modulo_18_consumatori: Module = {
                     type: 'official',
                     usedFor: 'Tutela consumatori energia',
                     lastCheckedAt: '2026-05-16'
+                },
+                {
+                    title: 'ARERA — Sportello per il Consumatore di Energia',
+                    organization: 'ARERA',
+                    url: 'https://www.sportelloperilconsumatore.it/',
+                    type: 'official',
+                    usedFor: 'Procedura reclamo e conciliazione',
+                    lastCheckedAt: '2026-10-16'
                 }
             ]
         },
@@ -630,6 +648,11 @@ export const modulo_18_consumatori: Module = {
             status: 'published',
             qualityGatePassed: true,
             lastReviewedAt: '2026-08-14',
+            whatToPrepare: [
+                'Codice POD (luce) o PDR (gas): lo trovi in bolletta',
+                'Una bolletta recente',
+                'Documento d’identità e codice fiscale',
+            ],
             steps: [
                 'Apri le pagine ARERA «single digital gateway» elettricità e gas: spiegano voltura e cambio fornitore.',
                 'Confronta le offerte; quando scegli, firmi solo il nuovo contratto. Il nuovo venditore gestisce recesso e switching.',
@@ -643,11 +666,13 @@ export const modulo_18_consumatori: Module = {
             faqs: [
                 { q: 'Il cambio è a pagamento?', a: 'ARERA: per i clienti del servizio elettrico/gas il cambio fornitore non ha costi, salvi quelli legati alla stipula (es. bollo se dovuto). Verifica la pagina aggiornata.' },
                 { q: 'Perdo il bonus sociale?', a: 'I bonus economici sono automatici con ISEE, non si «domandano» al venditore. Dopo uno switching resta la DSU: vedi ARERA bonus.' },
+                { q: 'Sono un cliente vulnerabile: posso passare alla Maggior Tutela?', a: 'Per la luce sì: se sei cliente vulnerabile e sei sul mercato libero, puoi chiedere di passare alla Maggior Tutela, con prezzi aggiornati da ARERA. In bolletta vedi se ci sei già.' },
             ],
             officialLinksV2: [
                 { sourceId: 'areraSwitchingElettricita', useWhen: 'Cambio fornitore e voltura luce', beforeOpening: [] },
                 { sourceId: 'areraSwitchingGas', useWhen: 'Cambio fornitore e voltura gas', beforeOpening: [] },
                 { sourceId: 'areraBonusCome', useWhen: 'Bonus sociale automatico con ISEE', beforeOpening: [] },
+                { sourceId: 'areraConciliazione', useWhen: 'Se il reclamo al venditore non risolve il problema', beforeOpening: [] },
             ],
             sources: [
                 {
@@ -665,6 +690,14 @@ export const modulo_18_consumatori: Module = {
                     type: 'official',
                     usedFor: 'Switching e voltura gas',
                     lastCheckedAt: '2026-08-14',
+                },
+                {
+                    title: 'CS Maggior Tutela III trimestre 2026',
+                    organization: 'ARERA',
+                    url: 'https://www.arera.it/comunicati-stampa/dettaglio/elettricita-maggior-tutela-46-nel-iii-trimestre-2026-per-i-clienti-vulnerabili',
+                    type: 'official',
+                    usedFor: 'Maggior Tutela per i clienti vulnerabili',
+                    lastCheckedAt: '2026-10-16',
                 },
             ],
         },

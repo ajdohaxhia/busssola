@@ -278,7 +278,7 @@ export function CreatorPageView({ locale = 'it' }: { locale?: Locale }) {
 const IT_HUBS = [
     { href: '/moduli/', label: 'Catalogo delle guide' },
     { href: '/guide/', label: 'Guide operative passo-passo' },
-    { href: '/guide/rateizzazione-cartelle/', label: 'Rateizzazione cartelle esattoriali' },
+    { href: '/moduli/modulo-28-cartelle-riscossione/come-rateizzare-cartelle-agenzia-entrate-riscossione/', label: 'Rateizzazione cartelle esattoriali' },
     { href: '/guide/f24-acconti/', label: 'Modello F24 e acconti imposte' },
     { href: '/tool/', label: 'Strumenti e calcolatori' },
     { href: '/tool/calcolo-tredicesima/', label: 'Calcolo tredicesima netta' },
@@ -287,7 +287,6 @@ const IT_HUBS = [
     { href: '/tool/trova-procedura/', label: 'Trova procedura ufficiale' },
     { href: '/tool/calcolo-consumo-elettrico/', label: 'Calcolo consumo elettrico' },
     { href: '/scadenze/', label: 'Scadenzario civico e fiscale' },
-    { href: '/scadenze/2027/', label: 'Scadenze 2027' },
     { href: '/bonus-2027/', label: 'Guida ai Bonus 2027' },
     { href: '/isee-2027/', label: 'ISEE 2027 e rinnovo DSU' },
     { href: '/pensioni-2027/', label: 'Guida Pensioni 2027' },

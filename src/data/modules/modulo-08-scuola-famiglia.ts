@@ -29,9 +29,9 @@ export const modulo_08_scuola_famiglia: Module = {
             timeToComplete: '30-60 minuti per la discussione',
             steps: [
                 'Scegli un momento di calma, non farlo come punizione',
-                'Definisci i tempi d\'uso: quando si può e quando no (es: niente a tavola, niente dopo le 21)',
+                'Definisci i tempi d\'uso: quando si può e quando no (es: niente a tavola, niente dopo le 21). Scegli anche le zone della casa senza smartphone (es: la camera da letto di notte)',
                 'Stabilisci quali app possono essere scaricate solo con permesso',
-                'Decidi insieme le conseguenze in caso di violazione delle regole',
+                'Decidi insieme le conseguenze in caso di violazione delle regole (es: riduzione del tempo d\'uso)',
                 'Prevedi anche degli impegni per i genitori (es: dare il buon esempio)',
                 'Firmate il patto e appendetelo in un luogo visibile'
             ],
@@ -44,7 +44,7 @@ export const modulo_08_scuola_famiglia: Module = {
                 'Non usare il sequestro del telefono come unica soluzione a ogni problema'
             ],
             ifYouHaveProblems: [
-                'Se i litigi sul telefono diventano continui o il rapporto col digitale diventa un\'ossessione, contatta un consultorio familiare o uno psicologo dell\'età evolutiva'
+                'Se i litigi sul telefono diventano continui o il rapporto col digitale diventa un\'ossessione (per esempio uso notturno eccessivo, isolamento durante i pasti, reazioni aggressive quando limiti il tempo), parlane con il pediatra o contatta un consultorio familiare o uno psicologo dell\'età evolutiva'
             ],
             checklist: [
                 'Regole sui tempi scritte',
@@ -138,7 +138,7 @@ export const modulo_08_scuola_famiglia: Module = {
             lastReviewedAt: '2026-11-22',
             synthesis: 'Le iscrizioni alle classi prime si effettuano esclusivamente online. Si accede tramite il portale «Unica» (unica.istruzione.gov.it) con SPID, CIE o eIDAS. È possibile indicare fino a tre scuole in ordine di preferenza.',
             prerequisites: ['SPID o CIE del genitore', 'Codice fiscale del figlio', 'Codice meccanografico della scuola scelta'],
-            whenToDo: 'Durante la finestra temporale ministeriale (solitamente tra gennaio e febbraio).',
+            whenToDo: 'Durante la finestra temporale ministeriale (solitamente tra gennaio e febbraio: per il 2026/2027 le domande si sono aperte il 13 gennaio e, dopo una proroga, si sono chiuse il 21 febbraio 2026). Valgono solo le date pubblicate dal Ministero su Unica.',
             doNow: [
                 'Accedi al portale "Unica" del Ministero dell\'Istruzione.',
                 'Compila i dati anagrafici del genitore e del minore.',
@@ -173,7 +173,33 @@ export const modulo_08_scuola_famiglia: Module = {
             ],
             whereToDo: 'Online sul portale Unica (unica.istruzione.gov.it).',
             timeToComplete: '20 minuti.',
-            practicalDisclaimer: 'L\'ordine di invio non dà priorità: le graduatorie sono fatte in base ai criteri decisi da ogni singola scuola.',
+            practicalDisclaimer: 'L\'ordine di invio non dà priorità: le graduatorie sono fatte in base ai criteri decisi da ogni singola scuola (deliberati dal Consiglio d\'Istituto e resi pubblici: per esempio fratelli già iscritti o residenza in zona).',
+            faqs: [
+                {
+                    q: '«Iscrizione scuola online»: in quali casi serve?',
+                    a: 'Durante la finestra temporale ministeriale (solitamente tra gennaio e febbraio).'
+                },
+                {
+                    q: '«Iscrizione scuola online»: dove si fa?',
+                    a: 'Online sul portale Unica (unica.istruzione.gov.it).'
+                },
+                {
+                    q: '«Iscrizione scuola online»: quanto tempo serve?',
+                    a: 'Tempi indicativi: 20 minuti.'
+                },
+                {
+                    q: '«Iscrizione scuola online»: qual è l’errore più comune da evitare?',
+                    a: 'Sbagliare il codice meccanografico (fondamentale per identificare la scuola esatta).'
+                },
+                {
+                    q: 'Non ho SPID né CIE: come faccio?',
+                    a: 'Puoi chiedere alla scuola di inserire la domanda per conto della famiglia.'
+                },
+                {
+                    q: 'Vale anche per la scuola dell\'infanzia?',
+                    a: 'No. La domanda su Unica riguarda le classi prime di primaria e secondaria statali, i corsi IeFP e le scuole paritarie che aderiscono. Per l\'infanzia la domanda resta cartacea, presso la scuola. In Valle d\'Aosta e nelle Province di Trento e Bolzano le domande non passano da Unica: chiedi alla scuola.'
+                }
+            ],
             sources: [
                 {
                     title: 'Iscrizioni Online',
@@ -182,6 +208,14 @@ export const modulo_08_scuola_famiglia: Module = {
                     type: 'official',
                     usedFor: 'Portale ufficiale iscrizioni.',
                     lastCheckedAt: '2026-05-16'
+                },
+                {
+                    title: 'Ministero dell’Istruzione e del Merito — Apertura iscrizioni 2026/2027',
+                    organization: 'MIM',
+                    url: 'https://www.mim.gov.it/it/web/guest/-/scuola-aperte-le-iscrizioni-alle-prime-classi-per-l-anno-scolastico-2026-2027',
+                    type: 'official',
+                    usedFor: 'Date del 2026/2027 e domande fuori da Unica',
+                    lastCheckedAt: '2026-12-17'
                 }
             ],
             checklist: [

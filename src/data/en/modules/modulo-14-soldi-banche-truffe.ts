@@ -137,6 +137,9 @@ export const EN_MODULO_14: EnglishModuleTranslation = {
                 'Trusting the call because the number shown on screen is your bank’s genuine number (caller-ID spoofing)',
                 'Panicking at threats such as “account blocked” or “theft in progress”',
             ],
+            warningSigns: [
+                'An SMS, for example in Nexi’s name, reports a suspicious payment or a “limited” card and asks you to call a number: a fake operator answers, sometimes backed up by a fake police officer',
+            ],
             ifYouHaveProblems: [
                 'If you have already given out codes, call your bank’s official number straight away to freeze access',
             ],
@@ -156,6 +159,11 @@ export const EN_MODULO_14: EnglishModuleTranslation = {
                     title: 'CERTFin — Payment Security and Vishing Prevention',
                     organization: 'CERTFin',
                     usedFor: 'Defence techniques',
+                },
+                {
+                    title: 'Polizia Postale — Commissariato di P.S. Online: Reports and Complaints',
+                    organization: 'Polizia di Stato',
+                    usedFor: 'Fake Nexi SMS messages and the official reporting channel',
                 },
             ],
             faqs: [
@@ -375,7 +383,7 @@ export const EN_MODULO_14: EnglishModuleTranslation = {
                 'Assuming that because the amount is small it cannot be a scam',
             ],
             ifYouHaveProblems: [
-                'If you already entered your card details, block the card right away: their goal was to steal your card details, not 2 euros',
+                'If you already entered your card details, block the card right away: their goal was to steal your card details, not 2 euros. Check your statement too: the card is often used to set up subscriptions with recurring charges of tens of euros a month',
             ],
             officialLinksV2: [
                 {
@@ -393,6 +401,11 @@ export const EN_MODULO_14: EnglishModuleTranslation = {
                     title: 'Smishing and Parcel Scams',
                     organization: 'National Cybersecurity Agency (ACN)',
                     usedFor: 'Security alert',
+                },
+                {
+                    title: 'Polizia Postale — Online Police Station (Commissariato di PS Online)',
+                    organization: 'Polizia Postale',
+                    usedFor: 'Phishing and smishing alerts, reports',
                 },
             ],
             faqs: [
@@ -592,12 +605,16 @@ export const EN_MODULO_14: EnglishModuleTranslation = {
                 'Immediately, as soon as you discover the charge. The legal deadline to dispute a transaction is 13 months from the charge date; the bank refunds by the first working day after the dispute, except in cases of intent or gross negligence.',
             scenario:
                 'You have blocked your card because it was cloned and now need to formalise the claim to get back the €200 that was taken from you.',
-            prerequisites: ['You have already blocked the card', 'You have filed a police report'],
+            prerequisites: [
+                'You have already blocked the card (and your online banking access, if that is where the fraud started)',
+                'You have filed a police report',
+            ],
             whatToPrepare: [
                 'Copy of the police report',
                 'The card’s blocking code',
                 'Dispute form (provided by the bank)',
                 'Statement with the transaction highlighted',
+                'Full screenshots of any misleading SMS, emails or messages you received (in phishing cases)',
             ],
             estimatedCosts: 'Free',
             timeToComplete:
@@ -621,7 +638,9 @@ export const EN_MODULO_14: EnglishModuleTranslation = {
                 'Not attaching the police report (required for a refund)',
                 'Forgetting to sign the form',
             ],
-            ifYouHaveProblems: ['If the bank refuses the refund, you can appeal to the ABF'],
+            ifYouHaveProblems: [
+                'If the bank refuses the refund or does not reply within 15 working days, you can file an online appeal with the ABF. Remember that it is up to the bank to prove any gross negligence on your part (D.Lgs. 11/2010)',
+            ],
             officialLinksV2: [
                 {
                     useWhen: 'If the bank does not refund the sums you disputed',
@@ -648,7 +667,7 @@ export const EN_MODULO_14: EnglishModuleTranslation = {
                 },
                 {
                     q: '“How to dispute an unauthorised bank transaction”: how long does it take?',
-                    a: 'Indicative time: 30 minutes for the claim, up to 30 days for the refund.',
+                    a: 'Indicative time: 30 minutes for the claim. The bank must refund you by the next working day, unless it has reasonable grounds to suspect fraud.',
                 },
                 {
                     q: '“How to dispute an unauthorised bank transaction”: how much does it cost?',

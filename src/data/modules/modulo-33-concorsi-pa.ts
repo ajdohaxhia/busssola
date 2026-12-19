@@ -56,14 +56,14 @@ export const modulo_33_concorsi_pa: Module = {
             summary: 'Scegli il bando, compila il format, versa il contributo se il bando lo prevede, poi «Conferma e invia». Senza l’invio finale la domanda non è presentata. I dati restano in «le mie candidature».',
             steps: [
                 'Apri il bando su inPA e sul sito dell’ente (es. giustizia.it per i concorsi del Ministero della Giustizia).',
-                'Autenticati, scegli il codice concorso, compila tutte le sezioni. Ciò che non dichiari nel format non esiste ai fini del bando.',
+                'Autenticati con SPID, CIE, CNS o eIDAS, scegli il codice concorso, compila tutte le sezioni. Ciò che non dichiari nel format non esiste ai fini del bando, e un PDF allegato non lo sostituisce.',
                 'Se è previsto un contributo di partecipazione, pagalo sul portale per ciascun codice; i bandi avvertono che non è rimborsabile.',
                 'Invia con «Conferma e invia» entro le 23:59 del termine (spesso il trentesimo giorno dalla pubblicazione, ma conta solo il bando).',
                 'Scarica ricevuta e copia della domanda. Le graduatorie si pubblicano su inPA.',
             ],
             commonErrors: ['Salvare la bozza e non inviare', 'Un solo pagamento per più codici concorso'],
             dontDo: ['Non inviare la domanda da un internet point lasciando SPID aperto'],
-            checklist: ['Bando letto per intero', 'Contributo pagato se dovuto', 'Ricevuta di invio'],
+            checklist: ['Bando letto per intero', 'PEC intestata a te, se il bando la chiede', 'Contributo pagato se dovuto', 'Ricevuta di invio'],
             faqs: [
                 { q: 'Posso modificare dopo l’invio?', a: 'Dipende dal bando. In compilazione i dati restano in «le mie candidature» finché non invii. Dopo la scadenza, di regola no.' },
                 { q: 'Il contributo è sempre 10 euro?', a: 'No. L’importo è nel singolo bando. L’esempio da 10 euro riguarda concorsi specifici, non tutti.' },
