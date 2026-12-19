@@ -24,20 +24,20 @@ export function LessonQuickAnswer({ lesson, locale = 'it' }: { lesson: Lesson; l
     if (!intro && facts.length === 0) return null
 
     return (
-        <section aria-labelledby={`in-breve-${lesson.id}`} className="space-y-6 text-left">
-            <h2 id={`in-breve-${lesson.id}`} className="text-3xl font-display font-black text-foreground tracking-tight print:text-xl">
+        <section aria-labelledby={`in-breve-${lesson.id}`} className="space-y-4 text-left">
+            <h2 id={`in-breve-${lesson.id}`} className="text-2xl md:text-3xl font-display font-semibold text-foreground tracking-tight print:text-xl">
                 {isEn ? 'In brief' : 'In breve'}
             </h2>
             {lesson.question && <p className="text-lg font-semibold text-foreground">{lesson.question}</p>}
-            {intro && <p className="text-lg md:text-xl text-secondary leading-relaxed">{intro}</p>}
+            {intro && <p className="text-lg text-secondary leading-relaxed">{intro}</p>}
             {facts.length > 0 && (
-                <dl className="grid gap-3 sm:grid-cols-2">
+                <dl className="grid gap-2.5 sm:grid-cols-2">
                     {facts.map(({ icon: Icon, label, value }) => (
-                        <div key={label} className="flex gap-3 rounded-2xl border border-border bg-surface p-4">
-                            <Icon className="mt-0.5 h-5 w-5 shrink-0 text-primary print:hidden" aria-hidden="true" />
+                        <div key={label} className="flex gap-3 rounded-lg border border-border bg-surface p-3.5">
+                            <Icon className="mt-0.5 h-4 w-4 shrink-0 text-accent print:hidden" aria-hidden="true" />
                             <div>
-                                <dt className="text-xs font-bold uppercase tracking-widest text-muted">{label}</dt>
-                                <dd className="m-0 font-medium text-foreground">{value}</dd>
+                                <dt className="text-xs font-semibold text-muted">{label}</dt>
+                                <dd className="m-0 text-sm text-foreground">{value}</dd>
                             </div>
                         </div>
                     ))}
@@ -55,10 +55,10 @@ export function LessonWhatYouNeed({ lesson, locale = 'it' }: { lesson: Lesson; l
     if (!items.length && !signs.length && !evidence.length) return null
 
     return (
-        <div className="grid gap-6 text-left md:grid-cols-2 print:grid-cols-1">
+        <div className="grid gap-4 text-left md:grid-cols-2 print:grid-cols-1">
             {items.length > 0 && (
                 <InfoBox title={isEn ? 'What you need' : 'Cosa ti serve'} className="h-full">
-                    <ul className="m-0 list-none space-y-2 p-0 pt-2">
+                    <ul className="m-0 list-none space-y-2 p-0">
                         {items.map((x, i) => (
                             <li key={i} className="flex gap-2">
                                 <ListChecks className="mt-1 h-4 w-4 shrink-0 text-info" aria-hidden="true" /> {x}
@@ -69,7 +69,7 @@ export function LessonWhatYouNeed({ lesson, locale = 'it' }: { lesson: Lesson; l
             )}
             {signs.length > 0 && (
                 <WarningBox title={isEn ? 'Signs to watch for' : 'Segnali da riconoscere'} className="h-full">
-                    <ul className="m-0 list-none space-y-2 p-0 pt-2">
+                    <ul className="m-0 list-none space-y-2 p-0">
                         {signs.map((x, i) => (
                             <li key={i} className="flex gap-2">
                                 <Eye className="mt-1 h-4 w-4 shrink-0 text-warning" aria-hidden="true" /> {x}
@@ -80,7 +80,7 @@ export function LessonWhatYouNeed({ lesson, locale = 'it' }: { lesson: Lesson; l
             )}
             {evidence.length > 0 && (
                 <InfoBox title={isEn ? 'Evidence to keep' : 'Prove da conservare'} className="h-full">
-                    <ul className="m-0 list-none space-y-2 p-0 pt-2">
+                    <ul className="m-0 list-none space-y-2 p-0">
                         {evidence.map((x, i) => (
                             <li key={i} className="flex gap-2">
                                 <FolderLock className="mt-1 h-4 w-4 shrink-0 text-info" aria-hidden="true" /> {x}
@@ -106,15 +106,15 @@ export function LessonHelp({ lesson, locale = 'it' }: { lesson: Lesson; locale?:
     if (!problems.length && !when.length && !who.length) return null
 
     return (
-        <section aria-labelledby={`aiuto-${lesson.id}`} className="space-y-6 rounded-[2rem] border-2 border-border bg-surface p-8 text-left print:border-none print:p-0">
-            <h3 id={`aiuto-${lesson.id}`} className="flex items-center gap-3 text-2xl font-display font-black text-foreground">
-                <LifeBuoy className="h-6 w-6 text-primary print:hidden" aria-hidden="true" />{' '}
+        <section aria-labelledby={`aiuto-${lesson.id}`} className="space-y-4 rounded-xl border border-border bg-surface p-5 md:p-6 text-left print:border-none print:p-0">
+            <h3 id={`aiuto-${lesson.id}`} className="flex items-center gap-2 text-xl md:text-2xl font-display font-semibold text-foreground">
+                <LifeBuoy className="h-5 w-5 text-accent print:hidden" aria-hidden="true" />{' '}
                 {isEn ? 'If something goes wrong: who to ask for help' : 'Se qualcosa non va: a chi chiedere aiuto'}
             </h3>
-            <div className="grid gap-6 md:grid-cols-2">
+            <div className="grid gap-5 md:grid-cols-2">
                 {(problems.length > 0 || when.length > 0) && (
                     <div className="space-y-2">
-                        <p className="text-xs font-bold uppercase tracking-widest text-muted">
+                        <p className="text-xs font-semibold text-muted">
                             {isEn ? 'When to ask for help' : 'Quando chiedere aiuto'}
                         </p>
                         <ul className="m-0 list-disc space-y-2 pl-5 text-secondary">
@@ -124,7 +124,7 @@ export function LessonHelp({ lesson, locale = 'it' }: { lesson: Lesson; locale?:
                 )}
                 {who.length > 0 && (
                     <div className="space-y-2">
-                        <p className="text-xs font-bold uppercase tracking-widest text-muted">
+                        <p className="text-xs font-semibold text-muted">
                             {list(lesson.whoCanHelp).length
                                 ? isEn
                                     ? 'Who can help you'

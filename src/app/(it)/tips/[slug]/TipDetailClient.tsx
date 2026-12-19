@@ -1,6 +1,5 @@
 'use client'
 
-import { Container } from '@/components/ui/Container'
 import { Badge } from '@/components/ui/Badge'
 import { Button } from '@/components/ui/Button'
 import { ReadingWidth } from '@/components/ui/ReadingWidth'
@@ -86,229 +85,230 @@ export default function TipDetailClient({ hack, locale = 'it' }: TipDetailClient
     const time = locale === 'en' ? translateTime(hack.time) : hack.time
 
     return (
-        <div className="min-h-screen pb-24 bg-background selection:bg-primary/10 print:pb-0 print:bg-white">
+        <div className="pb-8 text-left print:pb-0 print:bg-white">
             {/* Navigation Header */}
-            <header className="sticky top-0 bg-background/80 backdrop-blur-xl border-b border-border z-40 h-16 flex items-center shadow-sm print:hidden">
-                <Container size="full" className="flex items-center justify-between px-6">
-                    <Link href={base} className="flex items-center gap-2 text-sm font-bold text-secondary hover:text-foreground transition-all">
-                        <ChevronLeft className="w-4 h-4" />
-                        <span>{copy.back}</span>
-                    </Link>
-                    <div className="text-sm font-black text-foreground truncate max-w-[200px] sm:max-w-md flex items-center gap-2 uppercase tracking-tight text-left">
-                        <Zap className="w-4 h-4 text-primary" />
-                        {hack.title}
-                    </div>
-                    <Button variant="ghost" size="icon" onClick={() => window.print()} className="text-secondary h-10 w-10 rounded-xl">
-                        <Printer className="w-4 h-4" />
-                    </Button>
-                </Container>
+            <header className="flex h-12 items-center justify-between gap-4 border-b border-border print:hidden">
+                <Link href={base} className="inline-flex shrink-0 items-center gap-1.5 text-sm font-medium text-secondary transition-colors hover:text-foreground">
+                    <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+                    <span>{copy.back}</span>
+                </Link>
+                <div className="flex min-w-0 max-w-[200px] items-center gap-2 text-left text-sm font-medium text-muted sm:max-w-md">
+                    <Zap className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
+                    <span className="truncate">{hack.title}</span>
+                </div>
+                <Button variant="ghost" size="icon" onClick={() => window.print()} className="h-9 w-9 shrink-0 rounded-md">
+                    <Printer className="h-4 w-4" />
+                </Button>
             </header>
 
-            <div className="pt-12 space-y-16 print:pt-0 print:space-y-8">
-                <ReadingWidth className="space-y-8 print:pt-0">
-                    <Breadcrumbs
-                        items={[
-                            { label: copy.breadcrumbHacks, href: '/tips' },
-                            { label: translateTipCategory(hack.category, locale), href: `/tips?cat=${hack.category}` },
-                            { label: 'Tip', href: '#' }
-                        ]}
-                        className="print:hidden"
-                    />
+            <ReadingWidth className="space-y-10 pt-6 md:pt-8 print:space-y-6 print:pt-0">
+                <Breadcrumbs
+                    items={[
+                        { label: copy.breadcrumbHacks, href: '/tips' },
+                        { label: translateTipCategory(hack.category, locale), href: `/tips?cat=${hack.category}` },
+                        { label: 'Tip', href: '#' }
+                    ]}
+                    className="print:hidden"
+                />
 
-                    {/* Hero */}
-                    <div className="space-y-6 text-center print:text-left print:space-y-2">
-                        <div className="flex flex-wrap justify-center gap-2 print:hidden">
-                            {hack.badges.map(badge => (
-                                <Badge key={badge} variant="outline" className="bg-primary/5 text-primary border-primary/20 uppercase tracking-[0.2em] text-[10px] font-black">
+                {/* Hero */}
+                <div className="space-y-4 print:space-y-2">
+                    {hack.badges.length > 0 && (
+                        <div className="flex flex-wrap gap-2 print:hidden">
+                            {hack.badges.map((badge) => (
+                                <Badge
+                                    key={badge}
+                                    variant="outline"
+                                    className="border-accent-border bg-accent-bg px-2.5 py-1 font-medium normal-case tracking-normal text-accent"
+                                >
                                     {translateTipBadge(badge, locale)}
                                 </Badge>
                             ))}
                         </div>
-                        <h1 className="text-4xl md:text-6xl font-display font-black text-foreground tracking-tight leading-[1.1] print:text-3xl text-center">
-                            {hack.title}
-                        </h1>
-                        <p className="text-xl md:text-2xl text-secondary leading-relaxed font-medium print:text-base text-center">
-                            {hack.benefit}
-                        </p>
-                    </div>
+                    )}
+                    <h1 className="text-3xl md:text-5xl font-display font-semibold tracking-tight leading-[1.1] text-foreground text-balance print:text-3xl">
+                        {hack.title}
+                    </h1>
+                    <p className="text-lg md:text-xl leading-relaxed text-secondary print:text-base">
+                        {hack.benefit}
+                    </p>
+                </div>
 
-                    {/* Meta Stats */}
-                    <div className="grid grid-cols-2 md:grid-cols-3 gap-6 border-y-2 border-border py-8 print:grid-cols-3 print:py-4">
-                        <div className="flex flex-col items-center text-center space-y-1 print:items-start print:text-left">
-                            <Clock className="w-5 h-5 text-primary print:hidden" />
-                            <span className="text-[10px] font-black uppercase text-secondary/40 tracking-[0.2em]">{copy.time}</span>
-                            <span className="text-base font-bold text-foreground">{time}</span>
-                        </div>
-                        <div className="flex flex-col items-center text-center space-y-1 print:items-start print:text-left">
-                            <Target className="w-5 h-5 text-primary print:hidden" />
-                            <span className="text-[10px] font-black uppercase text-secondary/40 tracking-[0.2em]">{copy.difficulty}</span>
-                            <span className="text-base font-bold text-foreground capitalize">{difficulty}</span>
-                        </div>
-                        <div className="flex flex-col items-center text-center space-y-1 col-span-2 md:col-span-1 print:col-span-1 print:items-start print:text-left">
-                            <Zap className="w-5 h-5 text-primary print:hidden" />
-                            <span className="text-[10px] font-black uppercase text-secondary/40 tracking-[0.2em]">{copy.area}</span>
-                            <span className="text-base font-bold text-foreground capitalize">{translateTipCategory(hack.category, locale)}</span>
+                {/* Meta Stats */}
+                <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3 print:grid-cols-3">
+                    <div className="flex gap-3 rounded-lg border border-border bg-surface p-3.5 print:border-none print:p-0">
+                        <Clock className="mt-0.5 h-4 w-4 shrink-0 text-accent print:hidden" aria-hidden="true" />
+                        <div className="flex flex-col">
+                            <span className="text-xs font-semibold text-muted">{copy.time}</span>
+                            <span className="text-sm text-foreground">{time}</span>
                         </div>
                     </div>
-
-                    {/* Summary */}
-                    <section className="bg-surface border-2 border-border p-8 md:p-10 rounded-[3rem] shadow-sm space-y-6 relative overflow-hidden print:border-none print:p-0 text-left">
-                        <div className="absolute top-0 left-0 w-2 h-full bg-primary print:hidden" />
-                        <h3 className="text-xs font-black uppercase tracking-[0.3em] text-primary">{copy.summaryTitle}</h3>
-                        <p className="text-xl md:text-2xl text-foreground leading-relaxed font-medium italic print:text-base">
-                            &quot;{hack.summary}&quot;
-                        </p>
-                        <div className="pt-6 border-t border-border/60">
-                            <h4 className="text-[10px] font-black uppercase text-secondary/40 tracking-widest mb-2 flex items-center gap-2">
-                                <Info size={14} /> {copy.whyUseful}
-                            </h4>
-                            <p className="text-base text-secondary leading-relaxed font-medium">{hack.whyUseful}</p>
+                    <div className="flex gap-3 rounded-lg border border-border bg-surface p-3.5 print:border-none print:p-0">
+                        <Target className="mt-0.5 h-4 w-4 shrink-0 text-accent print:hidden" aria-hidden="true" />
+                        <div className="flex flex-col">
+                            <span className="text-xs font-semibold text-muted">{copy.difficulty}</span>
+                            <span className="text-sm text-foreground first-letter:uppercase">{difficulty}</span>
                         </div>
-                    </section>
-
-                    {/* Steps Section */}
-                    <section className="space-y-10 text-left">
-                        <div className="flex items-center gap-4">
-                            <div className="w-12 h-12 bg-emerald-700 text-white rounded-2xl flex items-center justify-center shadow-lg print:hidden">
-                                <CheckCircle2 className="w-6 h-6" />
-                            </div>
-                            <h2 className="text-3xl font-display font-black text-foreground tracking-tight print:text-xl">{copy.stepsTitle}</h2>
+                    </div>
+                    <div className="flex gap-3 rounded-lg border border-border bg-surface p-3.5 print:border-none print:p-0">
+                        <Zap className="mt-0.5 h-4 w-4 shrink-0 text-accent print:hidden" aria-hidden="true" />
+                        <div className="flex flex-col">
+                            <span className="text-xs font-semibold text-muted">{copy.area}</span>
+                            <span className="text-sm text-foreground first-letter:uppercase">{translateTipCategory(hack.category, locale)}</span>
                         </div>
+                    </div>
+                </div>
 
-                        <div className="space-y-4">
-                            {hack.steps.map((step, i) => (
-                                <div key={i} className="flex gap-6 p-6 rounded-3xl bg-surface border-2 border-border hover:border-primary/20 transition-all print:border-none print:p-0">
-                                    <div className="flex-shrink-0 w-10 h-10 rounded-full bg-primary/10 text-primary flex items-center justify-center text-lg font-black print:bg-secondary print:w-6 print:h-6 print:text-xs">
-                                        {i + 1}
-                                    </div>
-                                    <p className="text-lg text-foreground font-semibold leading-relaxed pt-1 print:text-base">
-                                        {step}
-                                    </p>
-                                </div>
+                {/* Summary */}
+                <section className="space-y-3 rounded-xl border border-border bg-surface p-5 md:p-6 print:border-none print:p-0">
+                    <h3 className="text-xl md:text-2xl font-display font-semibold text-foreground print:text-lg">{copy.summaryTitle}</h3>
+                    <p className="text-lg leading-relaxed text-foreground print:text-base">
+                        &quot;{hack.summary}&quot;
+                    </p>
+                    <div className="border-t border-border pt-4">
+                        <h4 className="mb-1.5 flex items-center gap-2 text-sm font-semibold text-foreground">
+                            <Info className="h-4 w-4 shrink-0 text-accent print:hidden" aria-hidden="true" /> {copy.whyUseful}
+                        </h4>
+                        <p className="leading-relaxed text-secondary">{hack.whyUseful}</p>
+                    </div>
+                </section>
+
+                {/* Steps Section */}
+                <section className="space-y-4">
+                    <h2 className="text-2xl md:text-3xl font-display font-semibold tracking-tight text-foreground print:text-xl">{copy.stepsTitle}</h2>
+                    <ol className="m-0 list-none space-y-3 p-0">
+                        {hack.steps.map((step, i) => (
+                            <li key={i} className="flex gap-4 rounded-xl border border-border bg-surface p-4 md:p-5 print:border-none print:p-0">
+                                <span
+                                    className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-foreground text-sm font-semibold text-background print:h-6 print:w-6 print:bg-transparent print:text-xs print:text-foreground"
+                                    aria-hidden="true"
+                                >
+                                    {i + 1}
+                                </span>
+                                <p className="m-0 pt-1 text-base md:text-lg leading-relaxed text-foreground print:text-base">{step}</p>
+                            </li>
+                        ))}
+                    </ol>
+                </section>
+
+                {/* Meta Boxes */}
+                <div className="grid grid-cols-1 gap-4 md:grid-cols-2 print:grid-cols-1">
+                    <section className="space-y-3 rounded-xl border border-border bg-surface p-5 md:p-6 print:border-none print:p-0">
+                        <h3 className="flex items-center gap-2 text-lg font-display font-semibold text-foreground">
+                            <ShieldCheck className="h-5 w-5 shrink-0 text-accent print:hidden" aria-hidden="true" /> {copy.needsTitle}
+                        </h3>
+                        <ul className="m-0 list-disc space-y-1.5 pl-5 text-secondary">
+                            {hack.whatYouNeed.map((item, i) => (
+                                <li key={i}>{item}</li>
                             ))}
-                        </div>
+                        </ul>
                     </section>
 
-                    {/* Meta Boxes */}
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-8 print:grid-cols-1 text-left">
-                        <section className="bg-surface border-2 border-border p-8 rounded-[2.5rem] space-y-6 print:p-0 print:border-none">
-                            <h3 className="text-xl font-display font-black text-foreground flex items-center gap-3">
-                                <ShieldCheck className="w-6 h-6 text-primary" /> {copy.needsTitle}
-                            </h3>
-                            <ul className="space-y-4 m-0 p-0 list-none text-left">
-                                {hack.whatYouNeed.map((item, i) => (
-                                    <li key={i} className="flex items-start gap-3 text-base text-secondary font-medium">
-                                        <div className="w-2 h-2 rounded-full bg-primary/40 shrink-0 mt-2" />
-                                        {item}
-                                    </li>
-                                ))}
-                            </ul>
-                        </section>
-
-                        <section className="bg-primary/[0.02] border-2 border-primary/10 p-8 rounded-[2.5rem] space-y-6 print:p-0 print:border-none">
-                            <h3 className="text-xl font-display font-black text-foreground flex items-center gap-3">
-                                <ExternalLink className="w-6 h-6 text-primary" /> {copy.linksTitle}
-                            </h3>
-                            <div className="grid gap-3">
-                                {hack.officialLinks.map(id => {
-                                    const source = OFFICIAL_SOURCES[id];
-                                    if (!source) return null;
-                                    const enLabel = locale === 'en' ? EN_OFFICIAL_SOURCE_LABELS[id] : undefined;
-                                    return (
-                                        <a
-                                            href={source.url}
-                                            key={id}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className="block p-5 rounded-[1.5rem] bg-surface border border-primary/10 hover:border-primary transition-all group shadow-sm print:p-2 print:border-border text-left"
-                                        >
-                                            <div className="flex justify-between items-center gap-4">
-                                                <div>
-                                                    <p className="text-[9px] font-black uppercase text-primary tracking-[0.2em] mb-1">{enLabel?.ente ?? source.ente}</p>
-                                                    <p className="text-sm font-bold text-foreground group-hover:text-primary transition-colors leading-tight">{enLabel?.name ?? source.name}</p>
-                                                </div>
-                                                <ExternalLink className="w-4 h-4 text-secondary/20 group-hover:text-primary transition-colors print:hidden" />
+                    <section className="space-y-3 rounded-xl border border-border bg-surface p-5 md:p-6 print:border-none print:p-0">
+                        <h3 className="flex items-center gap-2 text-lg font-display font-semibold text-foreground">
+                            <ExternalLink className="h-5 w-5 shrink-0 text-accent print:hidden" aria-hidden="true" /> {copy.linksTitle}
+                        </h3>
+                        <div className="grid gap-2">
+                            {hack.officialLinks.map((id) => {
+                                const source = OFFICIAL_SOURCES[id]
+                                if (!source) return null
+                                const enLabel = locale === 'en' ? EN_OFFICIAL_SOURCE_LABELS[id] : undefined
+                                return (
+                                    <a
+                                        href={source.url}
+                                        key={id}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="group block rounded-lg border border-border bg-background p-3.5 text-left transition-colors hover:border-foreground/30 print:p-2"
+                                    >
+                                        <div className="flex items-center justify-between gap-3">
+                                            <div className="min-w-0">
+                                                <p className="text-xs font-semibold text-accent">{enLabel?.ente ?? source.ente}</p>
+                                                <p className="text-sm font-semibold leading-snug text-foreground group-hover:underline underline-offset-4">{enLabel?.name ?? source.name}</p>
                                             </div>
-                                        </a>
-                                    )
-                                })}
-                            </div>
-                        </section>
-                    </div>
+                                            <ExternalLink className="h-4 w-4 shrink-0 text-muted transition-colors group-hover:text-foreground print:hidden" aria-hidden="true" />
+                                        </div>
+                                    </a>
+                                )
+                            })}
+                        </div>
+                    </section>
+                </div>
 
-                    {/* Alerts */}
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-8 print:grid-cols-1 text-left">
+                {/* Alerts */}
+                {((hack.commonErrors && hack.commonErrors.length > 0) || (hack.limitations && hack.limitations.length > 0)) && (
+                    <div className="grid grid-cols-1 gap-4 md:grid-cols-2 print:grid-cols-1">
                         {hack.commonErrors && hack.commonErrors.length > 0 && (
                             <WarningBox title={copy.errorsTitle} className="h-full">
-                                <ul className="space-y-3 m-0 p-0 list-none pt-2">
+                                <ul className="m-0 list-disc space-y-1.5 pl-5 text-sm">
                                     {hack.commonErrors.map((item, i) => (
-                                        <li key={i} className="text-sm leading-relaxed font-medium">{item}</li>
+                                        <li key={i}>{item}</li>
                                     ))}
                                 </ul>
                             </WarningBox>
                         )}
                         {hack.limitations && hack.limitations.length > 0 && (
                             <DontDoBox title={copy.limitsTitle} className="h-full">
-                                <ul className="space-y-3 m-0 p-0 list-none pt-2">
+                                <ul className="m-0 list-disc space-y-1.5 pl-5 text-sm">
                                     {hack.limitations.map((item, i) => (
-                                        <li key={i} className="text-sm leading-relaxed font-bold">{item}</li>
+                                        <li key={i}>{item}</li>
                                     ))}
                                 </ul>
                             </DontDoBox>
                         )}
                     </div>
+                )}
 
-                    {/* Internal Links */}
-                    {(hack.relatedGuides || hack.relatedChecklists) && (
-                        <section className="bg-surface border-2 border-border p-10 rounded-[3rem] space-y-8 print:hidden text-left">
-                            <h3 className="text-xl font-display font-black text-foreground uppercase tracking-widest text-secondary/40">{copy.relatedTitle}</h3>
-                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                {hack.relatedGuides?.map(slug => (
-                                    <Link
-                                        href={resolvePathForLocale(slug.startsWith('/') ? slug : `/moduli/${slug}`, locale)}
-                                        key={slug}
-                                        className="flex items-center justify-between p-6 rounded-[2rem] border-2 border-border hover:border-primary/40 hover:shadow-xl transition-all group bg-background"
-                                    >
-                                        <div className="flex items-center gap-4 text-left">
-                                            <div className="w-10 h-10 bg-primary/5 rounded-xl flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-all">
-                                                <BookOpen className="w-5 h-5" />
-                                            </div>
-                                            <span className="text-sm font-black uppercase tracking-widest text-foreground group-hover:text-primary transition-colors">{copy.guideLabel}</span>
-                                        </div>
-                                        <ArrowRight className="w-4 h-4 text-secondary/20 group-hover:text-primary transition-all group-hover:translate-x-2" />
-                                    </Link>
-                                ))}
-                                {hack.relatedChecklists?.map(title => (
-                                    <Link href={checklistsHref} key={title} className="flex items-center justify-between p-6 rounded-[2rem] border-2 border-border hover:border-primary/40 hover:shadow-xl transition-all group bg-background">
-                                        <div className="flex items-center gap-4 text-left">
-                                            <div className="w-10 h-10 bg-primary/5 rounded-xl flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-all">
-                                                <CheckCircle2 className="w-5 h-5" />
-                                            </div>
-                                            <span className="text-sm font-black uppercase tracking-widest text-foreground group-hover:text-primary transition-colors">{locale === 'en' ? 'Checklists' : title}</span>
-                                        </div>
-                                        <ArrowRight className="w-4 h-4 text-secondary/20 group-hover:text-primary transition-all group-hover:translate-x-2" />
-                                    </Link>
-                                ))}
-                            </div>
-                        </section>
-                    )}
+                {/* Internal Links */}
+                {(hack.relatedGuides || hack.relatedChecklists) && (
+                    <section className="space-y-3 text-left print:hidden">
+                        <h3 className="text-lg font-display font-semibold text-foreground">{copy.relatedTitle}</h3>
+                        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                            {hack.relatedGuides?.map((slug) => (
+                                <Link
+                                    href={resolvePathForLocale(slug.startsWith('/') ? slug : `/moduli/${slug}`, locale)}
+                                    key={slug}
+                                    className="group flex items-center justify-between gap-3 rounded-lg border border-border bg-surface p-3.5 transition-colors hover:border-foreground/30"
+                                >
+                                    <div className="flex items-center gap-3 text-left">
+                                        <BookOpen className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
+                                        <span className="text-sm font-medium text-foreground group-hover:underline underline-offset-4">{copy.guideLabel}</span>
+                                    </div>
+                                    <ArrowRight className="h-4 w-4 shrink-0 text-muted transition-colors group-hover:text-foreground" aria-hidden="true" />
+                                </Link>
+                            ))}
+                            {hack.relatedChecklists?.map((title) => (
+                                <Link
+                                    href={checklistsHref}
+                                    key={title}
+                                    className="group flex items-center justify-between gap-3 rounded-lg border border-border bg-surface p-3.5 transition-colors hover:border-foreground/30"
+                                >
+                                    <div className="flex items-center gap-3 text-left">
+                                        <CheckCircle2 className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
+                                        <span className="text-sm font-medium text-foreground group-hover:underline underline-offset-4">{locale === 'en' ? 'Checklists' : title}</span>
+                                    </div>
+                                    <ArrowRight className="h-4 w-4 shrink-0 text-muted transition-colors group-hover:text-foreground" aria-hidden="true" />
+                                </Link>
+                            ))}
+                        </div>
+                    </section>
+                )}
 
-                    {/* Disclaimer */}
-                    <div className="bg-surface-muted/30 border border-border p-8 rounded-3xl text-center print:bg-transparent print:border-none print:p-0 print:text-left">
-                      <p className="text-xs text-secondary/70 leading-relaxed max-w-2xl mx-auto italic print:text-[10px]">
-                        <span className="font-bold text-secondary uppercase not-italic block mb-2">{copy.disclaimerTitle}</span>
+                {/* Disclaimer */}
+                <div className="rounded-lg border border-border bg-surface p-4 md:p-5 print:border-none print:bg-transparent print:p-0">
+                    <p className="text-xs leading-relaxed text-muted print:text-[10px]">
+                        <span className="mb-1 block font-semibold text-secondary">{copy.disclaimerTitle}</span>
                         {copy.disclaimer(hack.lastReviewedAt)}
-                      </p>
-                    </div>
+                    </p>
+                </div>
 
-                    {/* Footer Nav */}
-                    <div className="pt-12 border-t-2 border-border flex justify-center print:hidden">
-                         <Button asChild variant="outline" size="lg" className="rounded-2xl font-black uppercase tracking-widest h-16 px-10 shadow-sm hover:shadow-lg transition-all active:scale-95">
-                            <Link href={base}>{copy.allTips}</Link>
-                         </Button>
-                    </div>
-                </ReadingWidth>
-            </div>
+                {/* Footer Nav */}
+                <div className="flex justify-center border-t border-border pt-6 print:hidden">
+                    <Button asChild variant="outline">
+                        <Link href={base}>{copy.allTips}</Link>
+                    </Button>
+                </div>
+            </ReadingWidth>
         </div>
     )
 }

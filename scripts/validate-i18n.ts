@@ -14,6 +14,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { JSDOM } from 'jsdom'
 import { itDictionary } from '../src/i18n/dictionaries/it'
+import { groupModulesByTopic } from '../src/data/topics'
 import { enDictionary } from '../src/i18n/dictionaries/en'
 import {
     getAllRoutePairs,
@@ -155,12 +156,16 @@ interface IntentionalHeadingDiff {
  * Differenze intenzionali ed esplicite nel numero di heading (`en - it`) per le pagine tradotte.
  * Ogni altra differenza tra `h2` o `h3` tra versione italiana e versione inglese fa fallire la validazione.
  */
+/** Numero di argomenti (h2) che il catalogo mostra per questi moduli. */
+function catalogueTopicCount(moduleIds: string[]): number {
+    const modules = moduleIds
+        .map((id) => ALL_MODULES.find((m) => m.id === id))
+        .filter((m): m is NonNullable<typeof m> => Boolean(m))
+        .map((m) => ({ id: m.id, category: m.category }))
+    return groupModulesByTopic(modules).length
+}
+
 const INTENTIONAL_HEADING_DIFFS: Record<string, IntentionalHeadingDiff> = {
-    '/en/': {
-        h2Delta: 2,
-        h3Delta: 0,
-        reason: 'Includes "Available in English right now" index box (+1 h2) and "Deadlines, alerts and tools" heading (+1 h2).',
-    },
     '/en/terms/': {
         h2Delta: 2,
         h3Delta: 0,
@@ -172,9 +177,9 @@ const INTENTIONAL_HEADING_DIFFS: Record<string, IntentionalHeadingDiff> = {
         reason: 'Includes one separated "Note on English translations" section at the bottom.',
     },
     '/en/guides/': {
-        h2Delta: 2 - ALL_MODULES.length,
-        h3Delta: getPublishedEnModuleIds().length + getPublishedEnTemplateSlugs().length,
-        reason: 'Catalogue displays only translated EN modules and linked EN templates rather than all untranslated IT module h2 cards.',
+        h2Delta: catalogueTopicCount(getPublishedEnModuleIds()) + (getPublishedEnTemplateSlugs().length > 0 ? 1 : 0) - catalogueTopicCount(ALL_MODULES.map((m) => m.id)),
+        h3Delta: 0,
+        reason: 'Catalogue groups only translated EN modules by topic (one h2 per topic with modules) and adds one h2 for the linked EN document kits.',
     },
     '/en/guides/housing-and-residence/': {
         h2Delta: 1,

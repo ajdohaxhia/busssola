@@ -81,7 +81,7 @@ export function AboutPageView({ locale = 'it' }: { locale?: Locale }) {
         : IT_VALUES
 
     return (
-        <Container size="md" className="py-16 space-y-24">
+        <Container size="md" className="py-8 md:py-10 space-y-16">
             {/* Hero */}
             <motion.div
                 initial={{ opacity: 0, y: 20 }}
@@ -92,7 +92,7 @@ export function AboutPageView({ locale = 'it' }: { locale?: Locale }) {
                 <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-semibold tracking-wide mb-2">
                     <Shield className="w-4 h-4" /> {isEn ? en.badge : 'Progetto Indipendente'}
                 </div>
-                <h1 className="text-5xl md:text-7xl font-display font-semibold text-foreground tracking-tight leading-tight">
+                <h1 className="text-4xl md:text-6xl font-display font-semibold text-foreground tracking-tight leading-[1.1] text-balance">
                     {isEn ? en.title : 'Orientarsi tra i propri diritti non deve essere difficile.'}
                 </h1>
                 <p className="text-xl text-secondary leading-relaxed max-w-2xl mx-auto">
@@ -114,13 +114,13 @@ export function AboutPageView({ locale = 'it' }: { locale?: Locale }) {
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6 }}
-                className="relative overflow-hidden rounded-[2.5rem] border border-border bg-surface p-10 md:p-20 shadow-sm"
+                className="relative overflow-hidden rounded-xl border border-border bg-surface p-6 md:p-12"
             >
-                <div className="relative z-10 text-center max-w-3xl mx-auto space-y-8">
-                    <h2 className="text-3xl md:text-5xl font-display font-semibold text-foreground tracking-tight">
+                <div className="relative z-10 text-center max-w-3xl mx-auto space-y-5">
+                    <h2 className="text-2xl md:text-4xl font-display font-semibold text-foreground tracking-tight">
                         {isEn ? en.missionTitle : 'Semplificare, non sostituire.'}
                     </h2>
-                    <p className="text-lg md:text-xl text-secondary leading-relaxed font-medium">
+                    <p className="text-lg text-secondary leading-relaxed">
                         {isEn
                             ? en.missionBody
                             : 'Busssola non sostituisce gli enti ufficiali, ma agisce come un traduttore tra la burocrazia e le persone. Ogni scheda indica cosa serve, dove andare e quali sono i passaggi reali per completare una procedura, dal rilascio dello SPID alla richiesta della NASpI.'}
@@ -150,12 +150,12 @@ export function AboutPageView({ locale = 'it' }: { locale?: Locale }) {
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                     {values.map((value, i) => (
                         <motion.div key={i} variants={itemVariants}>
-                            <div className="h-full p-8 flex flex-col gap-6 rounded-2xl border border-border bg-surface hover:border-primary/30 transition-all shadow-sm">
-                                <div className={`w-14 h-14 rounded-xl flex items-center justify-center ${value.bg} ${value.color}`}>
-                                    <value.icon className="w-6 h-6" strokeWidth={2.5} />
+                            <div className="h-full p-5 md:p-6 flex flex-col gap-4 rounded-xl border border-border bg-surface">
+                                <div className={`w-10 h-10 rounded-lg flex items-center justify-center ${value.bg} ${value.color}`}>
+                                    <value.icon className="w-5 h-5" aria-hidden="true" />
                                 </div>
-                                <div className="space-y-3">
-                                    <h3 className="text-xl font-semibold text-foreground tracking-tight">{value.title}</h3>
+                                <div className="space-y-2">
+                                    <h3 className="text-lg font-semibold text-foreground">{value.title}</h3>
                                     <p className="text-secondary leading-relaxed">{value.description}</p>
                                 </div>
                             </div>
@@ -183,10 +183,10 @@ export function AboutPageView({ locale = 'it' }: { locale?: Locale }) {
                         whileInView={{ scale: 1, opacity: 1 }}
                         viewport={{ once: true }}
                         transition={{ delay: i * 0.1 }}
-                        className="text-center p-6 sm:p-8 rounded-2xl border border-border bg-surface shadow-sm"
+                        className="text-center p-5 rounded-xl border border-border bg-surface"
                     >
-                        <div className="text-3xl sm:text-4xl font-display font-black text-primary mb-3">{stat.number}</div>
-                        <div className="text-xs sm:text-sm font-black text-secondary/40 uppercase tracking-widest">{stat.label}</div>
+                        <div className="text-3xl sm:text-4xl font-display font-semibold text-foreground mb-1">{stat.number}</div>
+                        <div className="text-sm text-muted">{stat.label}</div>
                     </motion.div>
                 ))}
             </motion.div>
@@ -196,7 +196,7 @@ export function AboutPageView({ locale = 'it' }: { locale?: Locale }) {
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                className="rounded-2xl border border-border bg-surface p-8 md:p-12 space-y-4"
+                className="rounded-xl border border-border bg-surface p-6 md:p-8 space-y-4"
             >
                 <h2 className="text-2xl font-display font-semibold text-foreground tracking-tight">
                     {isEn ? en.contributeTitle : 'Vuoi aiutare a migliorare Busssola?'}

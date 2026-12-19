@@ -32,7 +32,7 @@ export function IntentionCard({ title, description, icon: Icon, href, color }: I
                         {description}
                     </p>
                 </div>
-                <div className="pt-2 flex items-center text-xs font-semibold text-accent uppercase tracking-widest mt-auto">
+                <div className="pt-2 flex items-center text-sm font-semibold text-accent mt-auto">
                     Inizia <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
                 </div>
             </Card>

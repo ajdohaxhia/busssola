@@ -46,6 +46,7 @@ import {
 } from '@/i18n/routes'
 import { CATEGORY_IDS, CATEGORY_LABELS, getCategoryLabel } from '@/lib/categories'
 import { lessonPath } from '@/lib/lessonPath'
+import { displayModuleTitle } from '@/lib/moduleTitle'
 import { faqPageStructuredData, profilePageStructuredData } from '@/lib/seo'
 import { absoluteUrl, breadcrumbStructuredData } from '@/lib/seo-core'
 
@@ -108,7 +109,7 @@ export function FaqPageView({ locale = 'it' }: { locale?: Locale }) {
     return (
         <>
             <JsonLd data={faqStructuredData} />
-            <Container size="md" className="py-12 space-y-12">
+            <Container size="md" className="py-8 md:py-12 space-y-10">
                 <PageHeader
                     centered
                     badge={isEn ? EN_FAQ_PAGE.badge : 'Centro Assistenza'}
@@ -121,30 +122,30 @@ export function FaqPageView({ locale = 'it' }: { locale?: Locale }) {
                     }
                 />
                 {isEn && (
-                    <p className="text-xs text-secondary rounded-xl border border-border bg-surface p-4 max-w-3xl mx-auto">
+                    <p className="mx-auto max-w-3xl rounded-lg border border-border bg-surface px-4 py-2 text-xs text-muted">
                         {EN_FAQ_PAGE.courtesyNotice}
                     </p>
                 )}
                 <FaqAccordionClient faqs={faqs} />
-                <footer className="pt-20 text-center max-w-2xl mx-auto">
-                    <Card className="p-10 border-4 border-dashed border-border bg-surface-muted/30 rounded-[3rem] space-y-8 text-left">
-                        <div className="space-y-2">
-                            <h3 className="text-2xl font-display font-black text-foreground tracking-tight">
+                <footer className="mx-auto max-w-3xl">
+                    <Card className="space-y-4 p-5 text-left md:p-6">
+                        <div className="space-y-1">
+                            <h3 className="text-xl font-display font-semibold text-foreground">
                                 {isEn ? EN_FAQ_PAGE.footerTitle : 'Hai altre domande?'}
                             </h3>
-                            <p className="text-secondary font-medium">
+                            <p className="text-secondary">
                                 {isEn
                                     ? EN_FAQ_PAGE.footerBody
                                     : 'Se non trovi la risposta che cerchi, il nostro team è a disposizione.'}
                             </p>
                         </div>
-                        <div className="flex flex-wrap justify-center md:justify-start gap-4">
-                            <Button asChild variant="outline" className="rounded-xl font-black uppercase tracking-widest px-6 h-12 bg-surface">
+                        <div className="flex flex-wrap gap-3">
+                            <Button asChild variant="outline">
                                 <LocalizedLink routeKey="contact" locale={locale}>
                                     {isEn ? EN_FAQ_PAGE.footerContactCta : 'Contattaci'}
                                 </LocalizedLink>
                             </Button>
-                            <Button asChild variant="outline" className="rounded-xl font-black uppercase tracking-widest px-6 h-12 bg-surface">
+                            <Button asChild variant="outline">
                                 <a href="https://github.com/ajdohaxhia/busssola" target="_blank" rel="noopener noreferrer">
                                     {isEn ? EN_FAQ_PAGE.footerGithubCta : 'GitHub Community'}
                                 </a>
@@ -196,51 +197,50 @@ export function CreatorPageView({ locale = 'it' }: { locale?: Locale }) {
     const t = isEn ? EN_CREATOR_PAGE : IT_CREATOR_PAGE
 
     return (
-        <Container size="md" className="py-16 md:py-24 space-y-16">
+        <Container size="md" className="py-8 md:py-12 space-y-12">
             <JsonLd data={profilePageStructuredData(locale)} />
 
-            <header className="space-y-8">
-                <div className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-4 py-2 text-sm font-bold text-primary">
-                    <UserRound className="h-4 w-4" />
-                    {t.badge}
-                </div>
-
-                <div className="space-y-6 max-w-3xl">
-                    <h1 className="text-5xl md:text-7xl font-display font-semibold tracking-tight text-foreground leading-tight">
+            <header className="space-y-6">
+                <div className="space-y-4 max-w-3xl">
+                    <div className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent">
+                        <UserRound className="h-4 w-4" aria-hidden="true" />
+                        {t.badge}
+                    </div>
+                    <h1 className="text-4xl md:text-5xl font-display font-semibold tracking-tight leading-[1.1] text-foreground text-balance">
                         {t.name}
                     </h1>
-                    <p className="text-xl md:text-2xl leading-relaxed text-secondary">{t.intro}</p>
+                    <p className="text-lg leading-relaxed text-secondary">{t.intro}</p>
                 </div>
 
                 <div className="flex flex-col sm:flex-row gap-3">
                     <LocalizedLink
                         routeKey="home"
                         locale={locale}
-                        className="inline-flex h-12 items-center justify-center rounded-xl bg-primary px-6 text-sm font-bold text-primary-foreground shadow-sm transition-colors hover:bg-primary-hover"
+                        className="inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-foreground px-5 text-sm font-semibold text-background transition-colors hover:bg-primary-hover"
                     >
                         {t.visitCta}
-                        <ArrowRight className="ml-2 h-4 w-4" />
+                        <ArrowRight className="h-4 w-4" aria-hidden="true" />
                     </LocalizedLink>
                     <LocalizedLink
                         routeKey="editorialMethod"
                         locale={locale}
-                        className="inline-flex h-12 items-center justify-center rounded-xl border border-border bg-surface px-6 text-sm font-bold text-foreground transition-colors hover:bg-surface-muted"
+                        className="inline-flex h-11 items-center justify-center rounded-lg border border-border bg-surface px-5 text-sm font-semibold text-foreground transition-colors hover:border-foreground/30"
                     >
                         {t.methodCta}
                     </LocalizedLink>
                 </div>
             </header>
 
-            <section className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <section className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 {t.highlights.map((item, idx) => {
                     const Icon = CREATOR_HIGHLIGHT_ICONS[idx]
                     return (
-                        <div key={item.title} className="rounded-2xl border border-border bg-surface p-6 space-y-4">
-                            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                                <Icon className="h-6 w-6" />
+                        <div key={item.title} className="rounded-xl border border-border bg-surface p-5 space-y-3">
+                            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-accent-bg text-accent">
+                                <Icon className="h-4 w-4" aria-hidden="true" />
                             </div>
-                            <div className="space-y-2">
-                                <h2 className="text-xl font-semibold tracking-tight text-foreground">{item.title}</h2>
+                            <div className="space-y-1.5">
+                                <h2 className="text-lg font-display font-semibold leading-snug text-foreground">{item.title}</h2>
                                 <p className="text-sm leading-relaxed text-secondary">{item.text}</p>
                             </div>
                         </div>
@@ -257,14 +257,14 @@ export function CreatorPageView({ locale = 'it' }: { locale?: Locale }) {
                 <h2 className="text-2xl md:text-3xl font-display font-semibold tracking-tight text-foreground">{t.correctionsHeading}</h2>
                 <p className="text-secondary leading-relaxed">
                     {t.correctionsBefore}
-                    <a href={`mailto:${CONTACT_EMAIL}`} className="font-semibold text-primary underline-offset-4 hover:underline">
+                    <a href={`mailto:${CONTACT_EMAIL}`} className="font-semibold text-accent underline-offset-4 hover:underline">
                         {CONTACT_EMAIL}
                     </a>
                     {t.correctionsAfter}
                 </p>
             </section>
 
-            <section className="rounded-[2rem] border border-border bg-surface-muted p-8 md:p-10 space-y-4">
+            <section className="rounded-xl border border-border bg-surface p-5 md:p-6 space-y-3">
                 <h2 className="text-2xl md:text-3xl font-display font-semibold tracking-tight text-foreground">{t.whyHeading}</h2>
                 <p className="text-secondary leading-relaxed">{t.whyP1}</p>
                 <p className="text-secondary leading-relaxed">{t.whyP2}</p>
@@ -309,7 +309,7 @@ const IT_HUBS = [
 
 function SectionTitle({ id, children }: { id: string; children: ReactNode }) {
     return (
-        <h2 id={id} className="scroll-mt-24 border-b border-border pb-3 text-3xl font-display font-semibold">
+        <h2 id={id} className="scroll-mt-24 border-b border-border pb-3 text-2xl md:text-3xl font-display font-semibold tracking-tight">
             {children}
         </h2>
     )
@@ -355,7 +355,7 @@ export function SitemapPageView({ locale = 'it' }: { locale?: Locale }) {
                         }))
                     return {
                         id: m.id,
-                        title: enMod?.title ?? m.title,
+                        title: enMod?.title ?? displayModuleTitle(m.title),
                         href: `/en/guides/${MODULE_EN_SLUGS[m.id].slug}/`,
                         lessons: enLessons,
                     }
@@ -435,12 +435,12 @@ export function SitemapPageView({ locale = 'it' }: { locale?: Locale }) {
                     />
                 </div>
 
-                <p className="text-xs text-secondary rounded-xl border border-border bg-surface p-4">
+                <p className="rounded-lg border border-border bg-surface px-4 py-2 text-xs text-muted">
                     {EN_SITEMAP_PAGE.courtesyNotice}
                 </p>
 
-                <nav aria-label={EN_SITEMAP_PAGE.navAriaLabel} className="rounded-2xl border border-border bg-surface p-5">
-                    <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-muted">{EN_SITEMAP_PAGE.navPrompt}</p>
+                <nav aria-label={EN_SITEMAP_PAGE.navAriaLabel} className="rounded-xl border border-border bg-surface p-5">
+                    <p className="mb-2 text-xs font-semibold text-muted">{EN_SITEMAP_PAGE.navPrompt}</p>
                     <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
                         {EN_SITEMAP_PAGE.navItems.map((nav) => (
                             <li key={nav.id}>
@@ -456,11 +456,11 @@ export function SitemapPageView({ locale = 'it' }: { locale?: Locale }) {
                     <SectionTitle id="guide">{EN_SITEMAP_PAGE.guidesHeading}</SectionTitle>
                     {enModulesByCategory.map((group) => (
                         <div key={group.id} className="space-y-4">
-                            <h3 className="text-xl font-semibold">
-                                <LocalizedLink href={`/moduli/categoria/${group.id}/`} locale="en" className="hover:underline">
+                            <h3 className="text-xl font-display font-semibold">
+                                <LocalizedLink href={`/moduli/categoria/${group.id}/`} locale="en" className="hover:underline underline-offset-4">
                                     {group.label}
                                 </LocalizedLink>
-                                <span className="ml-2 text-sm font-normal text-muted">
+                                <span className="ml-2 font-sans text-sm font-normal tracking-normal text-muted">
                                     {group.modules.length} {group.modules.length === 1 ? 'module' : 'modules'} ·{' '}
                                     {group.modules.reduce((acc, mod) => acc + mod.lessons.length, 0)} guides
                                 </span>
@@ -496,7 +496,7 @@ export function SitemapPageView({ locale = 'it' }: { locale?: Locale }) {
                     <SectionTitle id="modelli">{EN_SITEMAP_PAGE.kitsHeading}</SectionTitle>
                     {enTemplatesByCategory.map((group) => (
                         <div key={group.id} className="space-y-2">
-                            <h3 className="text-lg font-semibold">{group.label}</h3>
+                            <h3 className="text-lg font-display font-semibold">{group.label}</h3>
                             <ul className="flex flex-wrap gap-x-4 gap-y-2 text-sm">
                                 {group.templates.map((tpl) => (
                                     <li key={tpl.slug}>
@@ -601,8 +601,8 @@ export function SitemapPageView({ locale = 'it' }: { locale?: Locale }) {
                 />
             </div>
 
-            <nav aria-label="Indice delle sezioni" className="rounded-2xl border border-border bg-surface p-5">
-                <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-muted">Vai alla sezione</p>
+            <nav aria-label="Indice delle sezioni" className="rounded-xl border border-border bg-surface p-5">
+                <p className="mb-2 text-xs font-semibold text-muted">Vai alla sezione</p>
                 <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
                     <li><a href="#guide" className="text-secondary hover:text-foreground">Guide</a></li>
                     <li><a href="#trucchi" className="text-secondary hover:text-foreground">Trucchi</a></li>
@@ -617,11 +617,11 @@ export function SitemapPageView({ locale = 'it' }: { locale?: Locale }) {
                 <SectionTitle id="guide">Guide e procedure per categoria</SectionTitle>
                 {modulesByCategory.map((group) => (
                     <div key={group.id} className="space-y-4">
-                        <h3 className="text-xl font-semibold">
+                        <h3 className="text-xl font-display font-semibold">
                             <ItemLink href={`/moduli/categoria/${group.id}/`}>
                                 <span className="hover:underline">{group.label}</span>
                             </ItemLink>
-                            <span className="ml-2 text-sm font-normal text-muted">
+                            <span className="ml-2 font-sans text-sm font-normal tracking-normal text-muted">
                                 {group.modules.length} aree · {group.modules.reduce((total, module) => total + module.lessons.length, 0)} procedure
                             </span>
                         </h3>
@@ -629,7 +629,7 @@ export function SitemapPageView({ locale = 'it' }: { locale?: Locale }) {
                             {group.modules.map((module) => (
                                 <li key={module.id} className="text-sm leading-relaxed">
                                     <a href={`/moduli/${module.id}/`} className="font-semibold text-foreground hover:underline">
-                                        {module.title.replace(/^Modulo \d+[b]?:\s*/i, '')}
+                                        {displayModuleTitle(module.title)}
                                     </a>
                                     {module.lessons.length > 0 && (
                                         <ul className="mt-1 flex flex-wrap gap-x-4 gap-y-1">
@@ -647,12 +647,12 @@ export function SitemapPageView({ locale = 'it' }: { locale?: Locale }) {
                 ))}
                 {uncategorizedModules.length > 0 && (
                     <div className="space-y-3">
-                        <h3 className="text-xl font-semibold">Altre aree</h3>
+                        <h3 className="text-xl font-display font-semibold">Altre aree</h3>
                         <ul className="flex flex-wrap gap-x-4 gap-y-2 text-sm">
                             {uncategorizedModules.map((module) => (
                                 <li key={module.id}>
                                     <ItemLink href={`/moduli/${module.id}/`}>
-                                        {module.title.replace(/^Modulo \d+[b]?:\s*/i, '')}
+                                        {displayModuleTitle(module.title)}
                                     </ItemLink>
                                 </li>
                             ))}
@@ -665,7 +665,7 @@ export function SitemapPageView({ locale = 'it' }: { locale?: Locale }) {
                 <SectionTitle id="trucchi">Trucchi civici</SectionTitle>
                 {tipsByCategory.map((group) => (
                     <div key={group.id} className="space-y-2">
-                        <h3 className="text-lg font-semibold">{group.label}</h3>
+                        <h3 className="text-lg font-display font-semibold">{group.label}</h3>
                         <ul className="flex flex-wrap gap-x-4 gap-y-2 text-sm">
                             {group.tips.map((hack) => (
                                 <li key={hack.slug}>
@@ -681,7 +681,7 @@ export function SitemapPageView({ locale = 'it' }: { locale?: Locale }) {
                 <SectionTitle id="modelli">Modelli e kit documentali</SectionTitle>
                 {templatesByCategory.map((group) => (
                     <div key={group.id} className="space-y-2">
-                        <h3 className="text-lg font-semibold">{group.label}</h3>
+                        <h3 className="text-lg font-display font-semibold">{group.label}</h3>
                         <ul className="flex flex-wrap gap-x-4 gap-y-2 text-sm">
                             {group.templates.map((template) => (
                                 <li key={template.slug}>
@@ -858,20 +858,20 @@ export function AiPageView({ locale = 'it' }: { locale?: Locale }) {
             />
 
             {isEn && (
-                <p className="text-xs text-secondary rounded-xl border border-border bg-surface p-4">
+                <p className="rounded-lg border border-border bg-surface px-4 py-2 text-xs text-muted">
                     {EN_AI_PAGE.courtesyNotice}
                 </p>
             )}
 
-            <div className="bg-primary/10 border border-primary/25 rounded-xl p-5 text-foreground flex flex-col md:flex-row gap-4 items-start md:items-center justify-between">
+            <div className="flex flex-col items-start justify-between gap-4 rounded-xl border border-accent-border bg-accent-bg p-5 md:flex-row md:items-center">
                 <div className="space-y-1">
-                    <div className="flex items-center gap-2 font-semibold text-base text-primary">
-                        <Cpu className="w-5 h-5" />
+                    <div className="flex items-center gap-2 font-semibold text-accent">
+                        <Cpu className="h-4 w-4 shrink-0" aria-hidden="true" />
                         <span>
                             {isEn ? EN_AI_PAGE.principleTitle : 'La regola aurea: L’AI è un acceleratore, non un sostituto del pensiero'}
                         </span>
                     </div>
-                    <p className="text-xs md:text-sm text-secondary max-w-2xl leading-relaxed">
+                    <p className="max-w-2xl text-sm leading-relaxed text-secondary">
                         {isEn
                             ? EN_AI_PAGE.principleBody
                             : 'Un modello linguistico non capisce ciò che scrive: calcola la parola statisticamente più probabile. Usalo per schematizzare, confrontare e trovare spunti, ma mantieni sempre la responsabilità finale di verifica sulle fonti primarie.'}
@@ -880,75 +880,70 @@ export function AiPageView({ locale = 'it' }: { locale?: Locale }) {
                 <LocalizedLink
                     href="/moduli/modulo-07-privacy-smartphone/"
                     locale={locale}
-                    className="px-4 py-2 text-xs font-semibold rounded-lg bg-primary text-primary-foreground hover:bg-primary-hover transition-colors whitespace-nowrap shadow-sm"
+                    className="whitespace-nowrap rounded-md bg-foreground px-4 py-2 text-sm font-semibold text-background transition-colors hover:bg-primary-hover"
                 >
                     {isEn ? EN_AI_PAGE.principleCta : 'Guida alla Privacy Digitale'}
                 </LocalizedLink>
             </div>
 
             <section className="space-y-4">
-                <div className="flex items-center justify-between">
-                    <h2 className="text-xl md:text-2xl font-display font-semibold text-foreground">
+                <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                    <h2 className="text-2xl md:text-3xl font-display font-semibold tracking-tight text-foreground">
                         {isEn ? EN_AI_PAGE.comparisonHeading : 'I principali assistenti AI a confronto'}
                     </h2>
                     <span className="text-xs text-muted">{isEn ? EN_AI_PAGE.comparisonUpdated : 'Aggiornato a novembre 2026'}</span>
                 </div>
 
-                <div className="grid gap-6">
+                <div className="grid gap-4">
                     {assistants.map((ai) => (
-                        <article
-                            key={ai.name}
-                            className="bg-surface border border-border rounded-xl p-6 md:p-8 space-y-4 shadow-sm hover:border-primary/50 transition-all"
-                        >
-                            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/50 pb-3">
-                                <div>
-                                    <h3 className="font-display font-semibold text-xl md:text-2xl text-foreground">{ai.name}</h3>
-                                    <span className="text-xs text-muted">
-                                        {isEn ? `${EN_AI_PAGE.developedByPrefix} ${ai.company}` : `Sviluppato da ${ai.company}`}
-                                    </span>
-                                </div>
-                                <span className="text-xs font-semibold px-2.5 py-1 rounded-md bg-surface-muted border border-border text-foreground">
+                        <article key={ai.name} className="space-y-4 rounded-xl border border-border bg-surface p-5 md:p-6">
+                            <div className="space-y-1 border-b border-border pb-3">
+                                <h3 className="text-xl font-display font-semibold text-foreground">{ai.name}</h3>
+                                <p className="text-xs text-muted">
+                                    {isEn ? `${EN_AI_PAGE.developedByPrefix} ${ai.company}` : `Sviluppato da ${ai.company}`}
+                                </p>
+                                <p className="pt-1 text-sm text-secondary">
                                     {isEn ? `${EN_AI_PAGE.bestForPrefix} ${ai.bestFor}` : `Ideale per: ${ai.bestFor}`}
-                                </span>
+                                </p>
                             </div>
 
-                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-                                <div className="p-4 rounded-lg bg-surface-muted border border-border/40 space-y-1">
-                                    <strong className="text-emerald-600 dark:text-emerald-400 font-semibold block">
+                            <div className="grid grid-cols-1 gap-3 text-sm md:grid-cols-2">
+                                <div className="space-y-1 rounded-lg bg-surface-muted p-4">
+                                    <strong className="block text-xs font-semibold text-success">
                                         {isEn ? EN_AI_PAGE.freeLabel : 'Cosa include la versione gratuita:'}
                                     </strong>
-                                    <p className="text-secondary leading-relaxed">{ai.freeFeatures}</p>
+                                    <p className="leading-relaxed text-secondary">{ai.freeFeatures}</p>
                                 </div>
 
-                                <div className="p-4 rounded-lg bg-surface-muted border border-border/40 space-y-1">
-                                    <strong className="text-primary font-semibold block">
+                                <div className="space-y-1 rounded-lg bg-surface-muted p-4">
+                                    <strong className="block text-xs font-semibold text-accent">
                                         {isEn ? EN_AI_PAGE.paidLabel : 'Funzionalità a pagamento e limiti:'}
                                     </strong>
-                                    <p className="text-secondary leading-relaxed">{ai.paidFeatures}</p>
+                                    <p className="leading-relaxed text-secondary">{ai.paidFeatures}</p>
                                 </div>
                             </div>
 
-                            <div className="p-3.5 rounded-lg bg-blue-500/10 border border-blue-500/20 text-xs text-blue-950 dark:text-blue-100 flex items-start gap-2.5">
-                                <Lock className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0 mt-0.5" />
+                            <div className="flex items-start gap-2.5 rounded-lg border border-info/20 bg-info-bg p-3.5 text-sm">
+                                <Lock className="mt-0.5 h-4 w-4 shrink-0 text-info" aria-hidden="true" />
                                 <div>
-                                    <strong className="font-semibold text-blue-900 dark:text-blue-200">
+                                    <strong className="block text-xs font-semibold text-info">
                                         {isEn ? EN_AI_PAGE.privacyLabel : 'Tutela della Privacy e Addestramento:'}
                                     </strong>
-                                    <p className="text-blue-900/80 dark:text-blue-200/80 leading-relaxed mt-0.5">{ai.privacyPolicy}</p>
+                                    <p className="mt-0.5 leading-relaxed text-secondary">{ai.privacyPolicy}</p>
                                 </div>
                             </div>
 
-                            <div className="pt-2 flex items-center justify-end">
+                            <div className="flex justify-end">
                                 <a
                                     href={ai.officialDocs}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="inline-flex items-center gap-1 text-xs text-muted hover:text-foreground font-mono transition-colors"
+                                    className="inline-flex items-center gap-1 text-xs text-muted hover:text-foreground hover:underline underline-offset-4"
                                 >
                                     {isEn
                                         ? `${EN_AI_PAGE.docsLabelPrefix} ${ai.company}${ai.docsSuffix ? ` ${ai.docsSuffix}` : ''}`
                                         : `Documentazione ufficiale e privacy policy ${ai.company}`}
-                                    <ExternalLink className="w-3 h-3" />
+                                    <ExternalLink className="h-3 w-3" aria-hidden="true" />
                                 </a>
                             </div>
                         </article>
@@ -956,47 +951,47 @@ export function AiPageView({ locale = 'it' }: { locale?: Locale }) {
                 </div>
             </section>
 
-            <section className="bg-surface border border-border rounded-xl p-6 md:p-8 space-y-6">
-                <div>
-                    <h2 className="text-xl md:text-2xl font-display font-semibold text-foreground">
+            <section className="space-y-4">
+                <div className="space-y-1">
+                    <h2 className="text-2xl md:text-3xl font-display font-semibold tracking-tight text-foreground">
                         {isEn ? EN_AI_PAGE.useCasesHeading : 'Come usare l’AI nella vita reale: Esempi pratici'}
                     </h2>
-                    <p className="text-xs md:text-sm text-secondary mt-1">
+                    <p className="text-secondary">
                         {isEn
                             ? EN_AI_PAGE.useCasesSubtitle
                             : 'Cosa funziona davvero e quali sono gli errori più comuni in studio, lavoro e sicurezza.'}
                     </p>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                     {useCases.map((uc, idx) => {
                         const Icon = uc.icon
                         return (
-                            <div key={idx} className="p-5 rounded-xl bg-surface-muted border border-border/50 space-y-3.5">
+                            <div key={idx} className="space-y-3 rounded-xl border border-border bg-surface p-5">
                                 <div className="flex items-center gap-2.5">
-                                    <div className="p-2 rounded-lg bg-surface border border-border text-primary">
-                                        <Icon className="w-4 h-4" />
-                                    </div>
-                                    <h3 className="font-display font-semibold text-base text-foreground">{uc.title}</h3>
+                                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-accent-bg text-accent">
+                                        <Icon className="h-4 w-4" aria-hidden="true" />
+                                    </span>
+                                    <h3 className="text-lg font-display font-semibold leading-snug text-foreground">{uc.title}</h3>
                                 </div>
 
-                                <p className="text-xs text-secondary leading-relaxed">{uc.summary}</p>
+                                <p className="text-sm leading-relaxed text-secondary">{uc.summary}</p>
 
-                                <div className="space-y-2 text-xs">
-                                    <div className="p-2.5 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-950 dark:text-emerald-100 flex items-start gap-2">
-                                        <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
+                                <div className="space-y-2 text-sm">
+                                    <div className="flex items-start gap-2 rounded-lg border border-success/20 bg-success-bg p-3 text-secondary">
+                                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-success" aria-hidden="true" />
                                         <div>
-                                            <strong className="font-semibold block text-emerald-900 dark:text-emerald-200">
+                                            <strong className="block text-xs font-semibold text-success">
                                                 {isEn ? EN_AI_PAGE.goodLabel : 'Uso consigliato:'}
                                             </strong>
                                             <span>{uc.goodPractice}</span>
                                         </div>
                                     </div>
 
-                                    <div className="p-2.5 rounded-lg bg-red-500/10 border border-red-500/20 text-red-950 dark:text-red-100 flex items-start gap-2">
-                                        <XCircle className="w-4 h-4 text-red-600 dark:text-red-400 shrink-0 mt-0.5" />
+                                    <div className="flex items-start gap-2 rounded-lg border border-danger/20 bg-danger-bg p-3 text-secondary">
+                                        <XCircle className="mt-0.5 h-4 w-4 shrink-0 text-danger" aria-hidden="true" />
                                         <div>
-                                            <strong className="font-semibold block text-red-900 dark:text-red-200">
+                                            <strong className="block text-xs font-semibold text-danger">
                                                 {isEn ? EN_AI_PAGE.badLabel : 'Cosa evitare:'}
                                             </strong>
                                             <span>{uc.badPractice}</span>
@@ -1009,11 +1004,11 @@ export function AiPageView({ locale = 'it' }: { locale?: Locale }) {
                 </div>
             </section>
 
-            <section className="bg-surface border border-border rounded-xl p-6 md:p-8 space-y-4">
-                <h2 className="text-xl md:text-2xl font-display font-semibold text-foreground">
+            <section className="space-y-4">
+                <h2 className="text-2xl md:text-3xl font-display font-semibold tracking-tight text-foreground">
                     {isEn ? EN_AI_PAGE.literacyHeading : "I 4 principi di alfabetizzazione all'Intelligenza Artificiale"}
                 </h2>
-                <div className="grid grid-cols-1 md:grid-cols-4 gap-4 text-xs">
+                <div className="grid grid-cols-1 gap-3 text-sm sm:grid-cols-2 lg:grid-cols-4">
                     {(isEn
                         ? EN_AI_PAGE.literacyItems
                         : [
@@ -1035,24 +1030,28 @@ export function AiPageView({ locale = 'it' }: { locale?: Locale }) {
                               },
                           ]
                     ).map((item) => (
-                        <div key={item.title} className="p-4 rounded-lg bg-surface-muted border border-border/40 space-y-1.5">
-                            <strong className="text-foreground font-semibold block text-sm">{item.title}</strong>
-                            <p className="text-secondary leading-relaxed">{item.body}</p>
+                        <div key={item.title} className="space-y-1 rounded-lg border border-border bg-surface p-4">
+                            <strong className="block font-semibold text-foreground">{item.title}</strong>
+                            <p className="leading-relaxed text-secondary">{item.body}</p>
                         </div>
                     ))}
                 </div>
             </section>
 
-            <div className="p-4 rounded-xl border border-border/60 bg-surface-muted flex items-center justify-between flex-wrap gap-3 text-xs text-secondary">
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-surface p-4 text-sm text-secondary">
                 <div className="flex items-center gap-2">
-                    <Shield className="w-4 h-4 text-primary" />
+                    <Shield className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
                     <span>
                         {isEn
                             ? EN_AI_PAGE.safetyBannerText
                             : 'Per proteggere i tuoi dispositivi da truffe basate su intelligenza artificiale (deepfake e clonazione vocale):'}
                     </span>
                 </div>
-                <LocalizedLink href="/confronti/truffe-come-riconoscerle/" locale={locale} className="font-semibold text-primary hover:underline">
+                <LocalizedLink
+                    href="/confronti/truffe-come-riconoscerle/"
+                    locale={locale}
+                    className="font-semibold text-accent hover:underline underline-offset-4"
+                >
                     {isEn ? EN_AI_PAGE.safetyBannerCta : 'Consulta la matrice di autodifesa digitale ↗'}
                 </LocalizedLink>
             </div>

@@ -39,7 +39,7 @@ export default function TemplateDetailClient({
                 className="print:hidden"
             />
             <header className="space-y-4">
-                <p className="text-xs font-semibold uppercase tracking-widest text-primary">{tpl.officialEntity}</p>
+                <p className="text-sm font-semibold text-accent">{tpl.officialEntity}</p>
                 <h1 className="text-4xl font-display font-semibold tracking-tight">{tpl.title}</h1>
                 <p className="text-lg text-secondary">{tpl.summary}</p>
                 <p className="text-sm text-muted">
@@ -49,7 +49,7 @@ export default function TemplateDetailClient({
             <p className="text-sm border border-warning/30 bg-warning-bg rounded-xl p-4">{tpl.disclaimer}</p>
             {isEn && tpl.courtesyOfficeNote && (
                 <aside className="text-sm border border-info/30 bg-info-bg rounded-xl p-4 space-y-1">
-                    <p className="font-semibold text-info text-xs uppercase tracking-wider">For newcomers to Italy</p>
+                    <p className="font-semibold text-info text-sm">For newcomers to Italy</p>
                     <p className="text-secondary">{tpl.courtesyOfficeNote}</p>
                 </aside>
             )}

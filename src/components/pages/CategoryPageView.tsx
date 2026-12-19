@@ -8,7 +8,6 @@ import { getEnglishModuleTranslation } from '@/data/en/modules'
 import { getEnglishTemplateTranslation } from '@/data/en/templates'
 import { getEnglishTip } from '@/data/en/tips'
 import type { EnglishTemplateTranslation } from '@/data/en/types'
-import { Container } from '@/components/ui/Container'
 import { PageHeader } from '@/components/ui/PageHeader'
 import { Card } from '@/components/ui/Card'
 import { Badge } from '@/components/ui/Badge'
@@ -132,7 +131,7 @@ export function CategoryPageView({ category, locale = 'it' }: { category: Catego
     ]
 
     return (
-        <Container size="lg" className="py-12 space-y-14">
+        <div className="space-y-12 pt-8 pb-8 md:pt-12">
             <JsonLd data={{ '@context': 'https://schema.org', '@graph': schemaGraph }} />
 
             <PageHeader
@@ -142,42 +141,42 @@ export function CategoryPageView({ category, locale = 'it' }: { category: Catego
             />
 
             {isEn && (
-                <p className="rounded-xl border border-border bg-surface p-4 text-xs text-secondary">
+                <p className="rounded-lg border border-border bg-surface px-4 py-3 text-xs text-muted">
                     This is a courtesy translation. Official Italian sources prevail. Busssola is an independent civic guide
                     and does not replace public offices or professional medical, financial or legal advice.
                 </p>
             )}
 
             {profile && (
-                <section className="rounded-3xl border border-border bg-surface p-6 md:p-8 space-y-6">
+                <section className="space-y-5 rounded-xl border border-border bg-surface p-5 md:p-6">
                     <div className="space-y-2">
-                        <h2 className="text-xl font-display font-semibold text-foreground">
+                        <h2 className="text-xl md:text-2xl font-display font-semibold text-foreground">
                             {copy.whatYouFind(label)}
                         </h2>
-                        <p className="text-secondary leading-relaxed">{profile.intro}</p>
+                        <p className="leading-relaxed text-secondary">{profile.intro}</p>
                     </div>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4 border-t border-border/60">
+                    <div className="grid grid-cols-1 gap-5 border-t border-border pt-5 md:grid-cols-2">
                         <div className="space-y-2">
-                            <h3 className="text-xs font-black uppercase tracking-widest text-primary">
+                            <h3 className="text-lg font-display font-semibold text-foreground">
                                 {copy.entities}
                             </h3>
                             <ul className="space-y-1.5 text-sm text-secondary">
                                 {profile.entities.map((ent) => (
-                                    <li key={ent} className="flex items-center gap-2">
-                                        <Icons.ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" aria-hidden="true" />
+                                    <li key={ent} className="flex items-start gap-2">
+                                        <Icons.ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-success" aria-hidden="true" />
                                         <span>{ent}</span>
                                     </li>
                                 ))}
                             </ul>
                         </div>
                         <div className="space-y-2">
-                            <h3 className="text-xs font-black uppercase tracking-widest text-primary">
+                            <h3 className="text-lg font-display font-semibold text-foreground">
                                 {copy.documents}
                             </h3>
                             <ul className="space-y-1.5 text-sm text-secondary">
                                 {profile.documentsChecklist.map((doc) => (
-                                    <li key={doc} className="flex items-center gap-2">
-                                        <Icons.CheckCircle2 className="w-4 h-4 text-primary shrink-0" aria-hidden="true" />
+                                    <li key={doc} className="flex items-start gap-2">
+                                        <Icons.CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
                                         <span>{doc}</span>
                                     </li>
                                 ))}
@@ -187,52 +186,57 @@ export function CategoryPageView({ category, locale = 'it' }: { category: Catego
                 </section>
             )}
 
-            <section className="space-y-6">
-                <h2 className="text-2xl font-display font-bold text-foreground">
+            <section className="space-y-5">
+                <h2 className="text-2xl md:text-3xl font-display font-semibold tracking-tight text-foreground">
                     {copy.modules(modules.length)}
                 </h2>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                    {modules.map((module) => (
-                        <Link href={to(`/moduli/${module.id}/`)} key={module.id} className="group">
-                            <Card className="h-full p-8 flex flex-col gap-6 transition-all border-2 border-border hover:shadow-2xl hover:border-primary/30 rounded-[2.5rem] bg-surface">
-                                <div className="flex justify-between items-start">
-                                    <div className="w-14 h-14 rounded-2xl bg-primary/5 text-primary flex items-center justify-center border-2 border-primary/10 group-hover:bg-primary group-hover:text-primary-foreground transition-all">
-                                        <Icons.BookOpen className="w-7 h-7" aria-hidden="true" />
+                <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                    {modules.map((module) => {
+                        const difficulty = isEn ? EN_DIFFICULTY[module.difficulty ?? 'base'] : module.difficulty
+                        return (
+                            <Link href={to(`/moduli/${module.id}/`)} key={module.id} className="group">
+                                <Card className="flex h-full flex-col gap-4 p-5 group-hover:border-foreground/30">
+                                    <div className="flex items-start justify-between gap-3">
+                                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-accent-bg text-accent">
+                                            <Icons.BookOpen className="h-5 w-5" aria-hidden="true" />
+                                        </span>
+                                        {difficulty && (
+                                            <Badge variant="muted" className="px-2.5 py-1 font-medium capitalize tracking-normal">{difficulty}</Badge>
+                                        )}
                                     </div>
-                                    <Badge variant="muted" className="capitalize text-[10px] font-black uppercase tracking-widest">{isEn ? EN_DIFFICULTY[module.difficulty ?? 'base'] : module.difficulty}</Badge>
-                                </div>
-                                <div className="flex-1 space-y-2">
-                                    <h3 className="text-2xl font-display font-black text-foreground group-hover:text-primary transition-colors">{moduleText(module, isEn).title}</h3>
-                                    <p className="text-secondary leading-relaxed font-medium">{moduleText(module, isEn).description}</p>
-                                </div>
-                                <div className="pt-6 border-t border-border/60 flex items-center justify-between text-[10px] font-black uppercase tracking-widest text-secondary/40">
-                                    <span>{module.lessons.filter((l) => l.status === 'published').length} {copy.verifiedGuides}</span>
-                                    <Icons.ArrowRight className="w-4 h-4 text-primary opacity-0 group-hover:opacity-100 transition-all translate-x-2 group-hover:translate-x-0" aria-hidden="true" />
-                                </div>
-                            </Card>
-                        </Link>
-                    ))}
+                                    <div className="flex-1 space-y-1.5">
+                                        <h3 className="text-xl font-display font-semibold leading-snug text-foreground group-hover:underline underline-offset-4">{moduleText(module, isEn).title}</h3>
+                                        <p className="leading-relaxed text-secondary">{moduleText(module, isEn).description}</p>
+                                    </div>
+                                    <div className="flex items-center justify-between border-t border-border pt-4 text-sm text-muted">
+                                        <span>{module.lessons.filter((l) => l.status === 'published').length} {copy.verifiedGuides}</span>
+                                        <Icons.ArrowRight className="h-4 w-4 transition-colors group-hover:text-foreground" aria-hidden="true" />
+                                    </div>
+                                </Card>
+                            </Link>
+                        )
+                    })}
                 </div>
             </section>
 
             {directLessons.length > 0 && (
                 <section className="space-y-5">
-                    <h2 className="text-2xl font-display font-bold text-foreground">
+                    <h2 className="text-2xl md:text-3xl font-display font-semibold tracking-tight text-foreground">
                         {copy.procedures}
                     </h2>
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
                         {directLessons.map((lesson) => (
                             <Link
                                 key={lesson.key}
                                 href={lesson.href}
-                                className="p-5 rounded-2xl border border-border bg-surface hover:border-primary transition-all flex flex-col justify-between gap-3 group"
+                                className="group flex flex-col justify-between gap-3 rounded-xl border border-border bg-surface p-4 transition-colors hover:border-foreground/30 md:p-5"
                             >
                                 <div className="space-y-1.5">
-                                    <p className="text-[11px] font-semibold uppercase tracking-wider text-primary">{lesson.moduleTitle}</p>
-                                    <h3 className="font-display font-semibold text-base text-foreground group-hover:text-primary">{lesson.title}</h3>
-                                    <p className="text-xs text-secondary line-clamp-2">{lesson.summary}</p>
+                                    <p className="text-xs font-semibold text-accent">{lesson.moduleTitle}</p>
+                                    <h3 className="text-lg font-display font-semibold leading-snug text-foreground group-hover:underline underline-offset-4">{lesson.title}</h3>
+                                    <p className="line-clamp-2 text-sm text-secondary">{lesson.summary}</p>
                                 </div>
-                                <span className="text-xs font-semibold text-primary">{copy.open}</span>
+                                <span className="text-sm font-semibold text-accent">{copy.open}</span>
                             </Link>
                         ))}
                     </div>
@@ -241,19 +245,19 @@ export function CategoryPageView({ category, locale = 'it' }: { category: Catego
 
             {relatedTemplates.length > 0 && (
                 <section className="space-y-5">
-                    <h2 className="text-2xl font-display font-bold text-foreground">
+                    <h2 className="text-2xl md:text-3xl font-display font-semibold tracking-tight text-foreground">
                         {copy.kits}
                     </h2>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
                         {relatedTemplates.map((tpl) => (
                             <Link
                                 key={tpl.slug}
                                 href={to(`/modelli/${tpl.slug}/`)}
-                                className="p-5 rounded-2xl border border-border bg-surface hover:border-primary transition-all flex flex-col justify-between gap-2"
+                                className="group flex flex-col gap-1.5 rounded-xl border border-border bg-surface p-4 transition-colors hover:border-foreground/30 md:p-5"
                             >
-                                <p className="text-xs font-semibold text-primary">{tpl.shortTitle} · {tpl.officialEntity}</p>
-                                <h3 className="font-display font-semibold text-lg text-foreground">{tpl.title}</h3>
-                                <p className="text-sm text-secondary line-clamp-2">{tpl.summary}</p>
+                                <p className="text-xs font-semibold text-accent">{tpl.shortTitle} · {tpl.officialEntity}</p>
+                                <h3 className="text-lg font-display font-semibold leading-snug text-foreground group-hover:underline underline-offset-4">{tpl.title}</h3>
+                                <p className="line-clamp-2 text-sm text-secondary">{tpl.summary}</p>
                             </Link>
                         ))}
                     </div>
@@ -262,18 +266,18 @@ export function CategoryPageView({ category, locale = 'it' }: { category: Catego
 
             {relatedTips.length > 0 && (
                 <section className="space-y-5">
-                    <h2 className="text-2xl font-display font-bold text-foreground">
+                    <h2 className="text-2xl md:text-3xl font-display font-semibold tracking-tight text-foreground">
                         {copy.tips}
                     </h2>
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
                         {relatedTips.map((tip) => (
                             <Link
                                 key={tip.slug}
                                 href={to(`/tips/${tip.slug}/`)}
-                                className="p-5 rounded-2xl border border-border bg-surface hover:border-primary transition-all space-y-2"
+                                className="group space-y-1.5 rounded-xl border border-border bg-surface p-4 transition-colors hover:border-foreground/30 md:p-5"
                             >
-                                <h3 className="font-display font-semibold text-base text-foreground">{tip.title}</h3>
-                                <p className="text-xs text-secondary line-clamp-2">{tip.summary}</p>
+                                <h3 className="text-lg font-display font-semibold leading-snug text-foreground group-hover:underline underline-offset-4">{tip.title}</h3>
+                                <p className="line-clamp-2 text-sm text-secondary">{tip.summary}</p>
                             </Link>
                         ))}
                     </div>
@@ -281,15 +285,15 @@ export function CategoryPageView({ category, locale = 'it' }: { category: Catego
             )}
 
             {profile.faqs.length > 0 && (
-                <section className="space-y-4">
-                    <h2 className="text-2xl font-display font-bold text-foreground">
+                <section className="space-y-2">
+                    <h2 className="text-2xl md:text-3xl font-display font-semibold tracking-tight text-foreground">
                         {copy.faqs(label)}
                     </h2>
-                    <div className="grid gap-4">
+                    <div className="divide-y divide-border">
                         {profile.faqs.map((faq) => (
-                            <div key={faq.q} className="rounded-2xl border border-border bg-surface p-6 space-y-2">
-                                <h3 className="font-display font-semibold text-lg text-foreground">{faq.q}</h3>
-                                <p className="text-sm text-secondary leading-relaxed">{faq.a}</p>
+                            <div key={faq.q} className="space-y-1.5 py-4">
+                                <h3 className="text-lg font-semibold leading-snug text-foreground">{faq.q}</h3>
+                                <p className="m-0 leading-relaxed text-secondary">{faq.a}</p>
                             </div>
                         ))}
                     </div>
@@ -297,19 +301,19 @@ export function CategoryPageView({ category, locale = 'it' }: { category: Catego
             )}
 
             {modules.length === 0 && (
-                <div className="py-20 text-center bg-surface border-4 border-dashed border-border rounded-[3rem]">
-                    <p className="text-secondary font-bold">{copy.empty}</p>
+                <div className="rounded-xl border border-dashed border-border bg-surface py-12 text-center">
+                    <p className="text-secondary">{copy.empty}</p>
                 </div>
             )}
 
-            <footer className="pt-8 flex flex-wrap justify-center gap-4">
-                <Button asChild variant="outline" className="rounded-xl font-black uppercase tracking-widest h-14 px-8">
+            <footer className="flex flex-wrap justify-center gap-3 border-t border-border pt-6">
+                <Button asChild variant="outline">
                     <Link href={to('/moduli/')}>{copy.backToCatalogue}</Link>
                 </Button>
-                <Button asChild variant="outline" className="rounded-xl font-black uppercase tracking-widest h-14 px-8">
+                <Button asChild variant="outline">
                     <Link href={to('/mappa-del-sito/')}>{copy.sitemap}</Link>
                 </Button>
             </footer>
-        </Container>
+        </div>
     )
 }

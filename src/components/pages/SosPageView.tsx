@@ -149,7 +149,7 @@ export function SosPageView({ locale = 'it' }: { locale?: Locale }) {
             <ImminentDangerBanner locale={locale} />
 
             <header className="space-y-4 max-w-3xl print:hidden">
-                <p className="text-xs font-semibold uppercase tracking-widest text-sos">{copy.eyebrow}</p>
+                <p className="text-sm font-semibold text-sos">{copy.eyebrow}</p>
                 <h1 className="text-4xl md:text-6xl font-display font-semibold tracking-tight text-foreground">
                     {copy.title}
                 </h1>
@@ -170,7 +170,7 @@ export function SosPageView({ locale = 'it' }: { locale?: Locale }) {
                 >
                     <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                         <div className="space-y-1">
-                            <span className="text-[11px] font-bold uppercase tracking-widest text-sos">
+                            <span className="text-xs font-semibold text-sos">
                                 {copy.n1522Eyebrow}
                             </span>
                             <h2 className="text-2xl font-display font-semibold text-foreground">
@@ -336,7 +336,7 @@ function CaseDetail({
 
             <Card className={cn('p-8 md:p-10 space-y-8', isPhysical && 'border-2 border-sos')}>
                 <div className="space-y-3">
-                    <p className="text-xs font-semibold uppercase tracking-widest text-sos">
+                    <p className="text-sm font-semibold text-sos">
                         {isPhysical ? copy.policeOnlyBadge : copy.sosBadge}
                     </p>
                     <h2 className="text-3xl md:text-4xl font-display font-semibold">{item.title}</h2>

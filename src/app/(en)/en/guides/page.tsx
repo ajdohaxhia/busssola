@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { ArrowRight, BookOpen, FileText, Library } from 'lucide-react'
+import { FileText, Library } from 'lucide-react'
 import { ALL_MODULES } from '@/data/modules/index'
 import { CIVIC_TEMPLATES } from '@/data/templates'
 import { getEnglishModuleTranslation } from '@/data/en/modules'
@@ -16,7 +16,8 @@ import { CATEGORY_IDS, getCategoryLabel } from '@/lib/categories'
 import { buildSeoMetadata, HUB_METADATA_BUILDER, breadcrumbStructuredData, absoluteUrl } from '@/lib/seo'
 import { PageHeader } from '@/components/ui/PageHeader'
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs'
-import { Card } from '@/components/ui/Card'
+import { ModuleCatalog } from '@/components/modules/ModuleCatalog'
+import { groupModulesByTopic } from '@/data/topics'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { LocalizedLink } from '@/components/ui/LocalizedLink'
 
@@ -41,6 +42,7 @@ export default function EnglishGuidesCatalogPage() {
                 mainEntity: en.mainEntity ?? base.mainEntity,
                 publishedLessonsCount,
                 totalLessonsCount: base.lessons.length,
+                category: base.category,
             }
         })
         .filter((x): x is NonNullable<typeof x> => Boolean(x))
@@ -101,64 +103,62 @@ export default function EnglishGuidesCatalogPage() {
                 </p>
             </div>
 
-            <nav aria-label="Browse by category" className="flex flex-wrap gap-2">
-                {CATEGORY_IDS.map((id) => (
-                    <LocalizedLink
-                        key={id}
-                        href={`/moduli/categoria/${id}/`}
-                        locale="en"
-                        className="px-3.5 py-1.5 rounded-full border border-border bg-surface text-xs font-semibold text-secondary hover:border-primary hover:text-primary transition-colors"
-                    >
-                        {getCategoryLabel(id, 'en')}
-                    </LocalizedLink>
-                ))}
-            </nav>
+            <ModuleCatalog
+                locale="en"
+                jumpLabel="Jump to a topic"
+                groups={groupModulesByTopic(
+                    translatedModules.map((mod) => ({
+                        id: mod.id,
+                        category: mod.category,
+                        href: `/moduli/${mod.id}/`,
+                        title: mod.title,
+                        description: mod.description,
+                        meta: `${mod.publishedLessonsCount}/${mod.totalLessonsCount} in English`,
+                    })),
+                )}
+            />
 
-            <section className="space-y-4">
-                <h2 className="text-2xl font-display font-semibold">Translated Modules</h2>
-                <div className="grid md:grid-cols-2 gap-4">
-                    {translatedModules.map((mod) => (
-                        <LocalizedLink key={mod.id} href={`/moduli/${mod.id}/`} locale="en">
-                            <Card className="h-full p-6 space-y-3 hover:border-primary transition-all">
-                                <div className="flex items-center justify-between gap-2 text-xs font-semibold text-primary">
-                                    <span className="inline-flex items-center gap-1.5">
-                                        <BookOpen className="w-4 h-4" aria-hidden="true" />
-                                        {mod.mainEntity}
+            {translatedTemplates.length > 0 && (
+                <section aria-labelledby="kit-in-inglese" className="space-y-3">
+                    <h2 id="kit-in-inglese" className="flex items-center gap-2.5 text-xl md:text-2xl font-display font-semibold tracking-tight">
+                        <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-accent-bg text-accent">
+                            <FileText className="h-4 w-4" aria-hidden="true" />
+                        </span>
+                        Linked Document Kits in English
+                    </h2>
+                    <ul className="grid border-t border-border md:grid-cols-2 md:gap-x-8">
+                        {translatedTemplates.map((tpl) => (
+                            <li key={tpl.slug} className="border-b border-border">
+                                <LocalizedLink href={`/modelli/${tpl.slug}/`} locale="en" className="group flex items-start justify-between gap-4 py-3.5">
+                                    <span className="min-w-0">
+                                        <span className="block font-semibold leading-snug text-foreground group-hover:underline underline-offset-4">
+                                            {tpl.title}
+                                        </span>
+                                        <span className="mt-0.5 block text-sm text-secondary line-clamp-2">{tpl.summary}</span>
                                     </span>
-                                    <span>
-                                        {mod.publishedLessonsCount} / {mod.totalLessonsCount} in EN
-                                    </span>
-                                </div>
-                                <h3 className="text-xl font-display font-semibold text-foreground">{mod.title}</h3>
-                                <p className="text-sm text-secondary">{mod.description}</p>
-                                <span className="inline-flex items-center gap-1 text-sm font-semibold text-primary pt-1">
-                                    Open module <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                                </span>
-                            </Card>
+                                    <span className="shrink-0 pt-0.5 text-xs text-muted">{tpl.estimatedMinutes} min</span>
+                                </LocalizedLink>
+                            </li>
+                        ))}
+                    </ul>
+                </section>
+            )}
+
+            <nav aria-label="Browse by category" className="space-y-3 border-t border-border pt-6">
+                <p className="text-sm font-semibold text-muted">Browse by category</p>
+                <div className="flex flex-wrap gap-2">
+                    {CATEGORY_IDS.map((id) => (
+                        <LocalizedLink
+                            key={id}
+                            href={`/moduli/categoria/${id}/`}
+                            locale="en"
+                            className="rounded-full border border-border bg-surface px-3 py-1.5 text-xs font-medium text-secondary hover:border-foreground/40 hover:text-foreground transition-colors"
+                        >
+                            {getCategoryLabel(id, 'en')}
                         </LocalizedLink>
                     ))}
                 </div>
-            </section>
-
-            {translatedTemplates.length > 0 && (
-                <section className="space-y-4 pt-4 border-t border-border">
-                    <h2 className="text-2xl font-display font-semibold">Linked Document Kits in English</h2>
-                    <div className="grid md:grid-cols-2 gap-4">
-                        {translatedTemplates.map((tpl) => (
-                            <LocalizedLink key={tpl.slug} href={`/modelli/${tpl.slug}/`} locale="en">
-                                <Card className="h-full p-6 space-y-2 hover:border-primary transition-all">
-                                    <p className="text-xs font-semibold text-primary inline-flex items-center gap-1.5">
-                                        <FileText className="w-4 h-4" aria-hidden="true" />
-                                        {tpl.shortTitle} · {tpl.estimatedMinutes} min
-                                    </p>
-                                    <h3 className="text-lg font-display font-semibold text-foreground">{tpl.title}</h3>
-                                    <p className="text-sm text-secondary">{tpl.summary}</p>
-                                </Card>
-                            </LocalizedLink>
-                        ))}
-                    </div>
-                </section>
-            )}
+            </nav>
         </div>
     )
 }

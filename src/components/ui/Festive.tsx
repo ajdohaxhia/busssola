@@ -157,7 +157,7 @@ export function FestiveFooterNote() {
                 <Sparkles className="h-4 w-4 text-[#E8C547]" aria-hidden="true" />
                 {dict.festive.footerPrefix}{' '}
                 <LocalizedLink
-                    href="/scadenze"
+                    href="/scadenze/"
                     badgeClassName="ml-1 inline-flex items-center rounded border border-white/20 px-1 py-0 text-[9px] font-semibold uppercase text-white/70"
                     className="font-semibold text-white underline underline-offset-4 hover:text-accent-light"
                 >

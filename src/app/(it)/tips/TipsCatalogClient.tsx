@@ -3,7 +3,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Container } from '@/components/ui/Container'
 import { Card } from '@/components/ui/Card'
-import { Badge } from '@/components/ui/Badge'
 import { Button } from '@/components/ui/Button'
 import { LIFE_HACKS } from '@/data/life-hacks'
 import { Search, Filter, ArrowRight, Zap, Info, RotateCcw } from 'lucide-react'
@@ -14,6 +13,7 @@ import { TIP_BADGES, translateTipBadge, translateTipCategory } from '@/data/en/t
 import { PageHeader } from '@/components/ui/PageHeader'
 import { SearchBox } from '@/components/ui/SearchBox'
 import * as Icons from 'lucide-react'
+import { getCategoryLabel } from '@/lib/categories'
 
 const CATEGORIES: { id: CategoryID | 'all'; label: string; labelEn: string }[] = [
     { id: 'all', label: 'Tutti i temi', labelEn: 'All topics' },
@@ -33,6 +33,19 @@ const CATEGORIES: { id: CategoryID | 'all'; label: string; labelEn: string }[] =
 ]
 
 const BADGES = TIP_BADGES
+
+/** Etichetta piccola sopra un campo dei filtri. */
+const FILTER_LABEL = 'flex items-center gap-1.5 text-xs font-semibold text-muted'
+
+/** Filtro a pillola: quello attivo è pieno, gli altri restano leggeri. */
+function chipClass(active: boolean) {
+    return cn(
+        'rounded-full border px-3 py-1.5 text-sm transition-colors',
+        active
+            ? 'border-foreground bg-foreground text-background'
+            : 'border-border bg-surface text-secondary hover:border-foreground/40 hover:text-foreground',
+    )
+}
 
 const COPY = {
     it: {
@@ -116,7 +129,7 @@ export function TipsCatalogClient({ locale = 'it', tips, italianOnlyTips = [] }:
     const badgeLabel = (badge: string) => translateTipBadge(badge, locale)
 
     return (
-        <Container size="lg" className="py-12 space-y-12 min-h-screen">
+        <Container size="lg" className="py-8 md:py-12 space-y-10 min-h-screen">
             <PageHeader
                 badge={copy.badge}
                 icon={Zap}
@@ -124,122 +137,99 @@ export function TipsCatalogClient({ locale = 'it', tips, italianOnlyTips = [] }:
                 description={copy.description}
             />
 
-            <div className="p-6 bg-blue-50 border-2 border-blue-100 rounded-[2.5rem] flex gap-4 text-blue-800 font-medium italic shadow-inner text-left">
-                <div className="w-12 h-12 bg-blue-100 rounded-2xl flex items-center justify-center shrink-0">
-                    <Info className="w-6 h-6" />
-                </div>
-                <p className="text-base leading-relaxed">{copy.legal}</p>
+            <div className="flex gap-3 rounded-xl border border-info/20 bg-info-bg p-4 text-left">
+                <Info className="mt-0.5 h-5 w-5 shrink-0 text-info" aria-hidden="true" />
+                <p className="text-sm leading-relaxed text-secondary">{copy.legal}</p>
             </div>
 
-            <div className="bg-surface border-2 border-border rounded-[3rem] p-8 md:p-10 shadow-sm space-y-10 text-left">
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
-                    <div className="space-y-4">
-                        <label className="text-[10px] font-black uppercase tracking-[0.3em] text-secondary/40 flex items-center gap-2">
-                            <Search className="w-3 h-3" /> {copy.searchLabel}
-                        </label>
-                        <SearchBox value={searchQuery} onChange={setSearchQuery} placeholder={copy.searchPlaceholder} />
-                    </div>
+            <div className="grid grid-cols-1 items-start gap-6 rounded-xl border border-border bg-surface p-5 text-left md:grid-cols-2 md:p-6 lg:grid-cols-3 print:hidden">
+                <div className="space-y-2">
+                    <label className={FILTER_LABEL}>
+                        <Search className="h-3.5 w-3.5" aria-hidden="true" /> {copy.searchLabel}
+                    </label>
+                    <SearchBox value={searchQuery} onChange={setSearchQuery} placeholder={copy.searchPlaceholder} />
+                </div>
 
-                    <div className="space-y-4">
-                        <label className="text-[10px] font-black uppercase tracking-[0.3em] text-secondary/40 flex items-center gap-2">
-                            <Filter className="w-3 h-3" /> {copy.topicLabel}
-                        </label>
-                        <select
-                            value={selectedCategory}
-                            onChange={(e) => setSelectedCategory(e.target.value as CategoryID | 'all')}
-                            className="w-full bg-background border-2 border-border rounded-2xl h-14 px-5 text-sm font-bold text-foreground focus:outline-none focus:border-primary shadow-sm appearance-none cursor-pointer"
-                        >
-                            {CATEGORIES.map((cat) => (
-                                <option key={cat.id} value={cat.id}>{locale === 'en' ? translateTipCategory(cat.id, 'en') : cat.label}</option>
-                            ))}
-                        </select>
-                    </div>
+                <div className="space-y-2">
+                    <label className={FILTER_LABEL}>
+                        <Filter className="h-3.5 w-3.5" aria-hidden="true" /> {copy.topicLabel}
+                    </label>
+                    <select
+                        value={selectedCategory}
+                        onChange={(e) => setSelectedCategory(e.target.value as CategoryID | 'all')}
+                        className="h-12 w-full cursor-pointer rounded-xl border border-border bg-background px-4 text-sm text-foreground focus:border-foreground/40 focus:outline-none"
+                    >
+                        {CATEGORIES.map((cat) => (
+                            <option key={cat.id} value={cat.id}>{locale === 'en' ? translateTipCategory(cat.id, 'en') : cat.label}</option>
+                        ))}
+                    </select>
+                </div>
 
-                    <div className="space-y-4">
-                        <label className="text-[10px] font-black uppercase tracking-[0.3em] text-secondary/40 flex items-center gap-2">
-                            <Zap className="w-3 h-3" /> {copy.benefitLabel}
-                        </label>
-                        <div className="flex flex-wrap gap-2">
-                            <button
-                                onClick={() => setSelectedBadge('all')}
-                                className={cn(
-                                    'px-4 py-2 rounded-xl text-[10px] font-bold uppercase tracking-widest transition-all border-2',
-                                    selectedBadge === 'all'
-                                        ? 'bg-foreground text-background border-foreground shadow-lg'
-                                        : 'bg-background text-secondary border-border hover:border-foreground/30',
-                                )}
-                            >
-                                {copy.all}
+                <div className="space-y-2">
+                    <label className={FILTER_LABEL}>
+                        <Zap className="h-3.5 w-3.5" aria-hidden="true" /> {copy.benefitLabel}
+                    </label>
+                    <div className="flex flex-wrap gap-2">
+                        <button onClick={() => setSelectedBadge('all')} className={chipClass(selectedBadge === 'all')}>
+                            {copy.all}
+                        </button>
+                        {BADGES.slice(0, 6).map((badge) => (
+                            <button key={badge} onClick={() => setSelectedBadge(badge)} className={chipClass(selectedBadge === badge)}>
+                                {badgeLabel(badge)}
                             </button>
-                            {BADGES.slice(0, 6).map((badge) => (
-                                <button
-                                    key={badge}
-                                    onClick={() => setSelectedBadge(badge)}
-                                    className={cn(
-                                        'px-4 py-2 rounded-xl text-[10px] font-bold uppercase tracking-widest transition-all border-2',
-                                        selectedBadge === badge
-                                            ? 'bg-primary text-primary-foreground border-primary shadow-lg'
-                                            : 'bg-background text-secondary border-border hover:border-foreground/30',
-                                    )}
-                                >
-                                    {badgeLabel(badge)}
-                                </button>
-                            ))}
-                        </div>
+                        ))}
                     </div>
                 </div>
             </div>
 
-            <div className="space-y-10">
-                <div className="flex items-center justify-between border-b-2 border-border pb-6">
-                    <div className="flex items-center gap-4 text-left">
-                        <h2 className="text-xl font-display font-black text-foreground tracking-tight uppercase tracking-widest opacity-60">
-                            {copy.found(filteredHacks.length)}
-                        </h2>
-                    </div>
+            <div className="space-y-6">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-3">
+                    <h2 className="text-xl md:text-2xl font-display font-semibold tracking-tight text-foreground">
+                        {copy.found(filteredHacks.length)}
+                    </h2>
                     {(searchQuery || selectedCategory !== 'all' || selectedBadge !== 'all') && (
                         <button
                             onClick={handleReset}
-                            className="text-[10px] font-black uppercase tracking-widest text-primary hover:text-primary-hover flex items-center gap-2 transition-colors"
+                            className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:underline underline-offset-4"
                         >
-                            <RotateCcw className="w-4 h-4" /> {copy.reset}
+                            <RotateCcw className="h-4 w-4" aria-hidden="true" /> {copy.reset}
                         </button>
                     )}
                 </div>
 
                 {filteredHacks.length === 0 ? (
-                    <div className="py-32 flex flex-col items-center justify-center text-center bg-surface border-4 border-dashed border-border rounded-[4rem]">
-                        <div className="w-20 h-20 bg-surface-muted flex items-center justify-center rounded-full mb-6">
-                            <Icons.SearchX className="w-10 h-10 text-secondary/30" />
-                        </div>
-                        <h3 className="text-2xl font-display font-black text-foreground mb-2">{copy.emptyTitle}</h3>
-                        <p className="text-lg text-secondary max-w-sm mb-10 font-medium">{copy.emptyText}</p>
-                        <Button onClick={handleReset} variant="outline" size="lg" className="rounded-2xl font-black uppercase tracking-widest h-16 px-10">{copy.showAll}</Button>
+                    <div className="flex flex-col items-center rounded-xl border border-dashed border-border bg-surface px-6 py-16 text-center">
+                        <Icons.SearchX className="mb-4 h-8 w-8 text-muted" aria-hidden="true" />
+                        <h3 className="text-xl font-display font-semibold text-foreground">{copy.emptyTitle}</h3>
+                        <p className="mt-2 max-w-sm text-secondary">{copy.emptyText}</p>
+                        <Button onClick={handleReset} variant="outline" className="mt-5">{copy.showAll}</Button>
                     </div>
                 ) : (
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
                         {filteredHacks.map((hack) => (
                             <Link href={`${base}/${hack.slug}/`} key={hack.slug} className="group">
-                                <Card className="p-8 h-full flex flex-col justify-between border-2 border-border bg-surface hover:shadow-2xl hover:border-primary/20 transition-all rounded-[2.5rem] relative overflow-hidden text-left">
-                                    <div className="space-y-6 relative z-10">
-                                        <div className="flex flex-wrap gap-2">
-                                            {hack.badges.map((badge) => (
-                                                <Badge key={badge} variant="secondary" className="text-[9px] font-black uppercase tracking-widest bg-primary/5 text-primary border-primary/10">
-                                                    {badgeLabel(badge as string)}
-                                                </Badge>
-                                            ))}
-                                        </div>
-                                        <h3 className="text-2xl font-display font-black text-foreground leading-tight group-hover:text-primary transition-colors tracking-tight">{hack.title}</h3>
-                                        <p className="text-base text-secondary leading-relaxed line-clamp-3 font-medium opacity-80">
+                                <Card className="flex h-full flex-col gap-4 p-5 text-left transition-colors group-hover:border-foreground/30">
+                                    <div className="space-y-2">
+                                        {hack.badges.length > 0 && (
+                                            <div className="flex flex-wrap gap-x-3 gap-y-1">
+                                                {hack.badges.map((badge) => (
+                                                    <span key={badge} className="text-xs font-semibold text-accent">
+                                                        {badgeLabel(badge as string)}
+                                                    </span>
+                                                ))}
+                                            </div>
+                                        )}
+                                        <h3 className="text-lg font-display font-semibold leading-snug text-foreground group-hover:underline underline-offset-4">{hack.title}</h3>
+                                        <p className="line-clamp-3 text-sm leading-relaxed text-secondary">
                                             {hack.summary}
                                         </p>
                                     </div>
-                                    <div className="pt-8 flex items-center justify-between mt-auto relative z-10 border-t border-border/40">
-                                        <div className="text-[10px] font-black text-secondary/40 uppercase tracking-[0.2em]">
-                                            {translateTipCategory(hack.category, locale)}
+                                    <div className="mt-auto flex items-center justify-between gap-3 border-t border-border pt-3">
+                                        <div className="text-xs text-muted">
+                                            {locale === 'it' ? getCategoryLabel(hack.category, 'it') : translateTipCategory(hack.category, locale)}
                                         </div>
-                                        <div className="flex items-center gap-1 text-[10px] font-black uppercase tracking-widest text-primary">
-                                            {copy.read} <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                                        <div className="inline-flex shrink-0 items-center gap-1 text-sm font-semibold text-accent">
+                                            {copy.read} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
                                         </div>
                                     </div>
                                 </Card>
@@ -250,19 +240,19 @@ export function TipsCatalogClient({ locale = 'it', tips, italianOnlyTips = [] }:
             </div>
 
             {locale === 'en' && italianOnlyTips.length > 0 && (
-                <section className="space-y-6 border-t-2 border-border pt-10 text-left">
-                    <h2 className="text-2xl font-display font-black text-foreground">{copy.moreItTitle}</h2>
-                    <p className="text-base text-secondary max-w-3xl font-medium">{copy.moreItText}</p>
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <section className="space-y-4 border-t border-border pt-8 text-left">
+                    <h2 className="text-2xl md:text-3xl font-display font-semibold tracking-tight text-foreground">{copy.moreItTitle}</h2>
+                    <p className="max-w-3xl text-secondary">{copy.moreItText}</p>
+                    <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
                         {italianOnlyTips.map((tip) => (
                             <Link
                                 key={tip.slug}
                                 href={`/tips/${tip.slug}/`}
                                 hrefLang="it"
                                 data-it-only="true"
-                                className="rounded-2xl border border-border bg-surface p-6 hover:border-primary transition-all block text-left"
+                                className="block rounded-xl border border-border bg-surface p-4 text-left transition-colors hover:border-foreground/30"
                             >
-                                <h3 className="font-display font-bold text-foreground leading-snug">{tip.title}</h3>
+                                <h3 className="font-display font-semibold leading-snug text-foreground">{tip.title}</h3>
                             </Link>
                         ))}
                     </div>

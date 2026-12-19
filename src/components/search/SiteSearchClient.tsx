@@ -255,7 +255,7 @@ export function SiteSearchClient() {
                                     active === index ? 'border-primary' : 'border-border hover:border-primary/60',
                                 )}
                             >
-                                <span className="mt-0.5 w-24 shrink-0 text-[10px] font-semibold uppercase tracking-widest text-primary">
+                                <span className="mt-0.5 w-24 shrink-0 text-xs font-semibold text-accent">
                                     {dict.typeLabels[item.type]}
                                 </span>
                                 <span className="min-w-0 flex-1">

@@ -23,7 +23,7 @@ export function GuideSearch({ initialQuery = '', variant = 'hero' }: { initialQu
 
     return (
         <form onSubmit={onSubmit} className="relative">
-            <Search className="absolute left-5 top-1/2 -translate-y-1/2 w-5 h-5 text-muted" aria-hidden="true" />
+            <Search className="absolute left-4 sm:left-5 top-1/2 -translate-y-1/2 w-5 h-5 text-muted" aria-hidden="true" />
             <input
                 type="search"
                 value={q}
@@ -31,13 +31,14 @@ export function GuideSearch({ initialQuery = '', variant = 'hero' }: { initialQu
                 placeholder={dict.search.inputPlaceholder}
                 className={
                     variant === 'hero'
-                        ? 'w-full h-16 pl-14 pr-32 rounded-2xl border border-border bg-surface text-base'
-                        : 'w-full h-12 pl-12 pr-24 rounded-xl border border-border bg-surface'
+                        ? 'w-full h-14 sm:h-16 pl-12 sm:pl-14 pr-16 sm:pr-32 rounded-2xl border border-border bg-surface text-base'
+                        : 'w-full h-12 pl-11 sm:pl-12 pr-16 sm:pr-24 rounded-xl border border-border bg-surface'
                 }
                 aria-label={dict.search.inputAriaLabel}
             />
-            <Button type="submit" className="absolute right-2 top-1/2 -translate-y-1/2 rounded-xl">
-                {dict.search.submitLabel}
+            <Button type="submit" aria-label={dict.search.submitLabel} className="absolute right-2 top-1/2 -translate-y-1/2 rounded-xl px-3 sm:px-5">
+                <Search className="h-4 w-4 sm:hidden" aria-hidden="true" />
+                <span className="hidden sm:inline">{dict.search.submitLabel}</span>
             </Button>
         </form>
     )

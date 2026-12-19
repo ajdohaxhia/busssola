@@ -60,7 +60,7 @@ export default function ModelliPage() {
                 {list.map((t) => (
                     <Link key={t.slug} href={`/modelli/${t.slug}`}>
                         <Card className="p-6 h-full space-y-3 hover:border-primary">
-                            <p className="text-xs font-semibold uppercase tracking-wide text-primary">{t.shortTitle}</p>
+                            <p className="text-xs font-semibold text-accent">{t.shortTitle}</p>
                             <h2 className="text-xl font-display font-semibold">{t.title}</h2>
                             <p className="text-sm text-secondary">{t.summary}</p>
                             <p className="text-xs text-muted flex items-center gap-2">

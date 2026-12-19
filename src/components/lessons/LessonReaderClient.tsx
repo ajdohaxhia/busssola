@@ -1,34 +1,26 @@
 'use client'
 
-import { useRouter } from 'next/navigation'
 import { motion, useScroll, useSpring } from 'framer-motion'
 import { triggerConfetti } from '@/lib/confetti'
 import { toast } from 'sonner'
 import { Module, Lesson } from '@/types'
-import {
-    ChevronLeft, ChevronRight, AlertTriangle,
-    CheckCircle2, Clock, ShieldCheck,
-    ExternalLink, Users,
-    Printer, Copy, ArrowRight,
-} from 'lucide-react'
+import { AlertTriangle, ArrowRight, CheckCircle2, ChevronLeft, ChevronRight, Clock, Copy, ExternalLink, Printer, Users } from 'lucide-react'
 
-import { cn } from '@/lib/utils'
 import { useGameStore } from '@/store/useGameStore'
-import { Container } from '@/components/ui/Container'
 import { ReadingWidth } from '@/components/ui/ReadingWidth'
 import { Button } from '@/components/ui/Button'
-import { Badge } from '@/components/ui/Badge'
-import { Card } from '@/components/ui/Card'
+import { Breadcrumbs } from '@/components/ui/Breadcrumbs'
 import { LocalizedLink } from '@/components/ui/LocalizedLink'
 import { ALL_MODULES } from '@/data/modules/index'
 import { OFFICIAL_SOURCES } from '@/data/officialSources'
 import { InfoBox, WarningBox, DontDoBox } from '@/components/ui/Boxes'
 import { lessonPath, lessonPathByIndex } from '@/lib/lessonPath'
+import { displayModuleTitle } from '@/lib/moduleTitle'
+import { formatAudience } from '@/lib/audience'
 import { LessonQuickAnswer, LessonWhatYouNeed, LessonHelp } from '@/components/lessons/LessonSections'
 import type { Locale } from '@/i18n/locales'
 import { EN_OFFICIAL_SOURCE_LABELS, type LocalizedLesson } from '@/data/en/types'
 import { getEnglishModuleTranslation } from '@/data/en/modules'
-import { resolvePathForLocale } from '@/i18n/routes'
 
 interface LessonReaderClientProps {
     currentModule: Module
@@ -69,7 +61,6 @@ export default function LessonReaderClient({
     publishedLessonIds,
 }: LessonReaderClientProps) {
     const isEn = locale === 'en'
-    const router = useRouter()
     const { completeLesson, completeModule } = useGameStore()
 
     const { scrollYProgress } = useScroll()
@@ -94,24 +85,22 @@ export default function LessonReaderClient({
     const totalPublished = publishedLessons.length
     const isLastLesson = publishedIndex === totalPublished
 
-    const moduleBackPath = resolvePathForLocale(`/moduli/${currentModule.id}/`, locale).href
-
     if (currentLesson.status !== 'published' || !currentLesson.qualityGatePassed) {
         return (
-            <div className="min-h-screen flex items-center justify-center bg-background p-6">
-                <div className="text-center space-y-4 max-w-md text-left">
-                    <div className="w-16 h-16 bg-amber-100 text-amber-600 rounded-full flex items-center justify-center mx-auto mb-4 shadow-inner">
-                        <AlertTriangle className="w-8 h-8" />
+            <div className="flex flex-1 items-center justify-center py-20">
+                <div className="max-w-md space-y-4 text-center">
+                    <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-warning-bg text-warning">
+                        <AlertTriangle className="h-7 w-7" aria-hidden="true" />
                     </div>
-                    <h1 className="text-2xl font-display font-black text-foreground">
+                    <h1 className="text-2xl font-display font-semibold text-foreground">
                         {isEn ? 'Guide under review' : 'Lezione in fase di revisione'}
                     </h1>
-                    <p className="text-secondary font-medium">
+                    <p className="text-secondary">
                         {isEn
                             ? 'This guide has not yet passed quality checks and is currently being verified against official institutional sources.'
                             : 'Questa lezione non ha ancora superato i controlli di qualità e non è al momento disponibile al pubblico. Stiamo verificando le fonti istituzionali.'}
                     </p>
-                    <Button asChild className="rounded-xl font-black uppercase tracking-widest mt-4">
+                    <Button asChild className="mt-2">
                         <LocalizedLink href={`/moduli/${currentModule.id}/`} locale={locale}>
                             {isEn ? 'Back to module' : 'Torna al modulo'}
                         </LocalizedLink>
@@ -121,23 +110,29 @@ export default function LessonReaderClient({
         )
     }
 
-    const handleNext = () => {
-        completeLesson(currentModule.id, currentLesson.id)
+    const prevPublished = publishedIndex > 1 ? publishedLessons[publishedIndex - 2] : undefined
+    const nextPublished = !isLastLesson ? publishedLessons[publishedIndex] : undefined
+    const prevPath = prevPublished
+        ? lessonPathByIndex(currentModule, currentModule.lessons.findIndex((l) => l.id === prevPublished.id))
+        : undefined
+    const nextPath = nextPublished
+        ? lessonPathByIndex(currentModule, currentModule.lessons.findIndex((l) => l.id === nextPublished.id))
+        : undefined
+    const enModule = isEn ? getEnglishModuleTranslation(currentModule.id) : undefined
+    const lessonTitle = (lessonId: string, fallback: string) =>
+        enModule?.lessons[lessonId]?.title ?? enModule?.italianOnlyLessons?.[lessonId]?.title ?? fallback
+    const moduleTitle = enModule?.title ?? displayModuleTitle(currentModule.title)
 
+    // Il link porta alla lezione successiva; qui segniamo solo i progressi.
+    const markCompleted = () => {
+        completeLesson(currentModule.id, currentLesson.id)
         toast.success(isEn ? 'Guide completed!' : 'Lezione Completata!', {
             position: 'top-center',
             duration: 2000,
         })
-
         if (isLastLesson) {
             completeModule(currentModule.id)
             triggerConfetti()
-            router.push(moduleBackPath)
-        } else {
-            const nextPublished = publishedLessons[publishedIndex]
-            const nextFullIndex = currentModule.lessons.findIndex((l) => l.id === nextPublished.id)
-            const nextPath = lessonPathByIndex(currentModule, nextFullIndex)
-            router.push(resolvePathForLocale(nextPath, locale).href)
         }
     }
 
@@ -150,89 +145,66 @@ export default function LessonReaderClient({
         ? EN_CATEGORY_NAMES[currentModule.category ?? ''] ?? currentModule.category?.replace('-', ' ')
         : currentModule.category?.replace('-', ' ')
 
+    const steps = currentLesson.steps || currentLesson.doNow || []
+    const checklist = currentLesson.checklist || []
+
     return (
-        <div className="min-h-screen pb-24 bg-background selection:bg-primary/10 print:pb-0 print:bg-white text-left">
-            {/* Sticky Progress Bar */}
+        <div className="pb-8 text-left print:pb-0 print:bg-white">
+            {/* Avanzamento della lettura, subito sotto la barra in alto */}
             <motion.div
-                className="fixed top-0 left-0 right-0 h-1.5 bg-primary origin-left z-50 shadow-[0_0_10px_rgba(var(--primary),0.5)] print:hidden"
+                className="fixed top-16 left-0 right-0 z-40 h-0.5 origin-left bg-accent print:hidden"
                 style={{ scaleX }}
+                aria-hidden="true"
             />
 
-            {/* Navigation Header */}
-            <header className="fixed top-0 left-0 right-0 bg-background/80 backdrop-blur-xl border-b border-border z-40 h-16 flex items-center shadow-sm print:hidden">
-                <Container size="full" className="flex items-center justify-between px-6">
-                    <LocalizedLink
-                        href={`/moduli/${currentModule.id}/`}
-                        locale={locale}
-                        className="flex items-center gap-2 text-sm font-bold text-secondary hover:text-foreground transition-all"
-                    >
-                        <ChevronLeft className="w-4 h-4" />
-                        <span className="hidden sm:inline">{isEn ? 'Module' : 'Modulo'}</span>
-                    </LocalizedLink>
+            <ReadingWidth className="space-y-10 pt-6 md:pt-8 print:space-y-6 print:pt-0">
+                <Breadcrumbs
+                    className="print:hidden"
+                    items={[
+                        { label: isEn ? 'Guides' : 'Guide', href: '/moduli/' },
+                        { label: moduleTitle, href: `/moduli/${currentModule.id}/` },
+                        { label: currentLesson.title, href: lessonPath(currentModule.id, currentLesson) },
+                    ]}
+                />
 
-                    <div className="text-sm font-black text-foreground truncate max-w-[200px] sm:max-w-md flex items-center gap-2 uppercase tracking-tight">
-                        <ShieldCheck className="w-4 h-4 text-primary" />
-                        {currentLesson.title}
-                    </div>
-
-                    <div className="flex items-center gap-2">
-                        <Button
-                            variant="ghost"
-                            size="icon"
-                            aria-label={isEn ? 'Print guide' : 'Stampa guida'}
-                            onClick={() => window.print()}
-                            className="text-secondary h-10 w-10 rounded-xl"
-                        >
-                            <Printer className="w-4 h-4" />
-                        </Button>
-                    </div>
-                </Container>
-            </header>
-
-            <div className="pt-24 space-y-16 print:pt-0 print:space-y-8">
-                {/* Hero Section */}
-                <ReadingWidth className="space-y-8 text-center pt-8 print:text-left print:pt-0 print:space-y-4">
-                    <div className="flex flex-wrap justify-center gap-2 mb-4 print:hidden">
-                        <Badge variant="outline" className="bg-primary/5 text-primary border-primary/20 uppercase tracking-widest text-[10px] font-black">
-                            {categoryBadgeLabel}
-                        </Badge>
-                        <Badge variant="muted" className="text-[10px] font-bold">
-                            {isEn ? `Guide ${publishedIndex} of ${totalPublished}` : `Guida ${publishedIndex} di ${totalPublished}`}
-                        </Badge>
-                    </div>
-
-                    <h1 className="text-4xl md:text-7xl font-display font-black leading-[1.1] text-foreground tracking-tight text-balance print:text-3xl text-center">
+                {/* Titolo */}
+                <header className="space-y-4">
+                    <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted print:hidden">
+                        <span className="font-semibold capitalize text-accent">{categoryBadgeLabel}</span>
+                        <span aria-hidden="true">·</span>
+                        <span>{isEn ? `Guide ${publishedIndex} of ${totalPublished}` : `Guida ${publishedIndex} di ${totalPublished}`}</span>
+                    </p>
+                    <h1 className="text-3xl md:text-5xl font-display font-semibold leading-[1.1] tracking-tight text-foreground text-balance print:text-3xl">
                         {currentLesson.title}
                     </h1>
-
-                    <p className="text-xl md:text-2xl text-secondary leading-relaxed font-medium max-w-2xl mx-auto print:text-base print:mx-0 text-center">
-                        {currentLesson.summary}
-                    </p>
-
-                    <div className="flex flex-wrap items-center justify-center gap-6 text-xs font-bold text-secondary/60 uppercase tracking-widest pt-4 print:hidden">
-                        <span className="flex items-center gap-2 bg-surface border border-border px-4 py-2 rounded-xl shadow-sm">
-                            <Clock className="w-4 h-4 text-primary" /> {currentLesson.estimatedMinutes} min
+                    <p className="text-lg md:text-xl text-secondary leading-relaxed print:text-base">{currentLesson.summary}</p>
+                    <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted print:hidden">
+                        <span className="inline-flex items-center gap-1.5">
+                            <Clock className="h-4 w-4" aria-hidden="true" /> {currentLesson.estimatedMinutes} min
                         </span>
-                        <span className="flex items-center gap-2 bg-surface border border-border px-4 py-2 rounded-xl shadow-sm">
-                            <Users className="w-4 h-4 text-primary" /> {currentLesson.audience.join(', ')}
+                        <span className="inline-flex items-center gap-1.5">
+                            <Users className="h-4 w-4" aria-hidden="true" /> {formatAudience(currentLesson.audience, isEn ? 'en' : 'it')}
                         </span>
+                        <button
+                            type="button"
+                            onClick={() => window.print()}
+                            className="inline-flex items-center gap-1.5 rounded-md px-1 hover:text-foreground"
+                        >
+                            <Printer className="h-4 w-4" aria-hidden="true" /> {isEn ? 'Print guide' : 'Stampa guida'}
+                        </button>
                     </div>
-
                     {isEn && (
-                        <p className="text-xs text-muted border border-border bg-surface rounded-xl px-4 py-2 inline-block print:block">
+                        <p className="rounded-lg border border-border bg-surface px-4 py-2 text-xs text-muted print:block">
                             This is a courtesy translation. The official Italian sources prevail.
                         </p>
                     )}
-                </ReadingWidth>
+                </header>
 
-                {/* Content Sections */}
-                <ReadingWidth className="space-y-16 print:space-y-10">
-                    {/* Top Alert Boxes */}
-                    <div className="space-y-4 text-left">
+                {/* Avvisi in cima */}
+                {(currentLesson.practicalDisclaimer || currentLesson.emergencyLevel === 'sos') && (
+                    <div className="space-y-3">
                         {currentLesson.practicalDisclaimer && (
-                            <WarningBox title={isEn ? 'Warning' : 'Attenzione'}>
-                                {currentLesson.practicalDisclaimer}
-                            </WarningBox>
+                            <WarningBox title={isEn ? 'Warning' : 'Attenzione'}>{currentLesson.practicalDisclaimer}</WarningBox>
                         )}
                         {currentLesson.emergencyLevel === 'sos' && (
                             <DontDoBox title={isEn ? 'SOS Emergency' : 'Urgenza SOS'}>
@@ -242,239 +214,305 @@ export default function LessonReaderClient({
                             </DontDoBox>
                         )}
                     </div>
+                )}
 
-                    <LessonQuickAnswer lesson={currentLesson} locale={locale} />
+                <LessonQuickAnswer lesson={currentLesson} locale={locale} />
 
-                    {/* Prerequisites */}
-                    {currentLesson.prerequisites && currentLesson.prerequisites.length > 0 && (
-                        <InfoBox title={isEn ? 'Before you start' : 'Prima di iniziare'} className="bg-surface border-2 border-primary/10 text-left">
-                            <ul className="space-y-2 m-0 p-0 list-none pt-2">
-                                {currentLesson.prerequisites.map((p, i) => (
-                                    <li key={i} className="flex gap-3 text-secondary font-medium">
-                                        <div className="w-1.5 h-1.5 rounded-full bg-primary/40 shrink-0 mt-2" />
-                                        {p}
-                                    </li>
-                                ))}
-                            </ul>
-                        </InfoBox>
-                    )}
-
-                    <LessonWhatYouNeed lesson={currentLesson} locale={locale} />
-
-                    {isEn && currentLesson.newcomersNote && (
-                        <InfoBox title="For newcomers to Italy" className="text-left">
-                            <p className="m-0">{currentLesson.newcomersNote}</p>
-                        </InfoBox>
-                    )}
-
-                    {/* Steps Section */}
-                    <section className="space-y-10 text-left">
-                        <div className="flex items-center gap-4">
-                            <div className="w-12 h-12 bg-primary text-primary-foreground rounded-2xl flex items-center justify-center shadow-lg shadow-primary/20 print:hidden">
-                                <CheckCircle2 className="w-6 h-6" />
-                            </div>
-                            <h2 className="text-3xl font-display font-black text-foreground tracking-tight print:text-xl">
-                                {isEn ? 'How to do it, step by step' : 'Come fare, passo dopo passo'}
-                            </h2>
-                        </div>
-
-                        <div className="space-y-6 text-left">
-                            {(currentLesson.steps || currentLesson.doNow || []).map((step, i) => (
-                                <div key={i} id={`step-${i + 1}`} className="flex gap-6 p-8 rounded-[2rem] bg-surface border border-border hover:border-primary/20 transition-all shadow-sm print:shadow-none print:p-0 print:border-none">
-                                    <div className="flex-shrink-0 w-10 h-10 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-lg font-black print:bg-secondary print:w-6 print:h-6 print:text-xs">
-                                        {i + 1}
-                                    </div>
-                                    <p className="text-lg md:text-xl text-foreground font-semibold leading-relaxed pt-1 print:text-base">
-                                        {step}
-                                    </p>
-                                </div>
+                {currentLesson.prerequisites && currentLesson.prerequisites.length > 0 && (
+                    <InfoBox title={isEn ? 'Before you start' : 'Prima di iniziare'}>
+                        <ul className="m-0 list-disc space-y-1.5 pl-5">
+                            {currentLesson.prerequisites.map((p, i) => (
+                                <li key={i}>{p}</li>
                             ))}
-                        </div>
-                    </section>
+                        </ul>
+                    </InfoBox>
+                )}
 
-                    {/* Official Links Section */}
-                    {currentLesson.officialLinksV2 && currentLesson.officialLinksV2.length > 0 && (
-                        <section className="space-y-8 text-left">
-                            <h3 className="text-2xl font-display font-bold text-foreground flex items-center gap-3 print:text-lg">
-                                <ExternalLink className="w-6 h-6 text-primary print:hidden" />{' '}
-                                {isEn ? 'Official useful links' : 'Link utili ufficiali'}
-                            </h3>
-                            <div className="grid gap-4 text-left">
-                                {currentLesson.officialLinksV2.map((ol, i) => {
-                                    const source = OFFICIAL_SOURCES[ol.sourceId]
-                                    if (!source) return null
-                                    const enLabels = isEn ? EN_OFFICIAL_SOURCE_LABELS[ol.sourceId] : undefined
-                                    const label = enLabels?.name || ol.label || source.name
-                                    const ente = enLabels?.ente || ol.ente || source.ente
-                                    return (
-                                        <Card key={i} className="p-8 border-2 border-primary/10 bg-primary/[0.01] hover:bg-primary/[0.03] transition-all rounded-[2.5rem] relative overflow-hidden print:border-border print:p-4 text-left">
-                                            <div className="flex justify-between items-start mb-6 print:mb-2 text-left">
-                                                <div className="space-y-1">
-                                                    <span className="text-[10px] font-black uppercase text-primary tracking-[0.2em]">{ente}</span>
-                                                    <h4 className="text-xl font-display font-bold text-foreground leading-tight">{label}</h4>
-                                                </div>
-                                                <Button
-                                                    variant="ghost"
-                                                    size="icon"
-                                                    aria-label={isEn ? 'Copy official link' : 'Copia link ufficiale'}
-                                                    onClick={() => copyToClipboard(ol.url || source.url)}
-                                                    className="h-10 w-10 rounded-xl bg-background print:hidden"
-                                                >
-                                                    <Copy className="h-4 w-4" />
-                                                </Button>
+                <LessonWhatYouNeed lesson={currentLesson} locale={locale} />
+
+                {isEn && currentLesson.newcomersNote && (
+                    <InfoBox title="For newcomers to Italy">
+                        <p className="m-0">{currentLesson.newcomersNote}</p>
+                    </InfoBox>
+                )}
+
+                {/* Passi */}
+                <section aria-labelledby="come-fare" className="space-y-4">
+                    <h2 id="come-fare" className="text-2xl md:text-3xl font-display font-semibold tracking-tight text-foreground print:text-xl">
+                        {isEn ? 'How to do it, step by step' : 'Come fare, passo dopo passo'}
+                    </h2>
+                    <ol className="m-0 list-none space-y-3 p-0">
+                        {steps.map((step, i) => (
+                            <li
+                                key={i}
+                                id={`step-${i + 1}`}
+                                className="flex gap-4 rounded-xl border border-border bg-surface p-4 md:p-5 print:border-none print:p-0"
+                            >
+                                <span
+                                    className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-foreground text-sm font-semibold text-background print:h-6 print:w-6 print:text-xs"
+                                    aria-hidden="true"
+                                >
+                                    {i + 1}
+                                </span>
+                                <p className="m-0 pt-1 text-base md:text-lg leading-relaxed text-foreground">{step}</p>
+                            </li>
+                        ))}
+                    </ol>
+                </section>
+
+                {/* Link ufficiali */}
+                {currentLesson.officialLinksV2 && currentLesson.officialLinksV2.length > 0 && (
+                    <section className="space-y-4">
+                        <h3 className="flex items-center gap-2 text-xl md:text-2xl font-display font-semibold text-foreground print:text-lg">
+                            <ExternalLink className="h-5 w-5 text-accent print:hidden" aria-hidden="true" />
+                            {isEn ? 'Official useful links' : 'Link utili ufficiali'}
+                        </h3>
+                        <div className="grid gap-3">
+                            {currentLesson.officialLinksV2.map((ol, i) => {
+                                const source = OFFICIAL_SOURCES[ol.sourceId]
+                                if (!source) return null
+                                const enLabels = isEn ? EN_OFFICIAL_SOURCE_LABELS[ol.sourceId] : undefined
+                                const label = enLabels?.name || ol.label || source.name
+                                const ente = enLabels?.ente || ol.ente || source.ente
+                                const url = ol.url || source.url
+                                const beforeOpening = (ol.beforeOpening ?? []).filter((b) => b && b.trim())
+                                return (
+                                    <div key={i} className="rounded-xl border border-border bg-surface p-4 md:p-5 print:p-3">
+                                        <div className="flex items-start justify-between gap-3">
+                                            <div className="min-w-0">
+                                                <p className="text-xs font-semibold text-accent">{ente}</p>
+                                                <h4 className="font-semibold leading-snug text-foreground">{label}</h4>
                                             </div>
-                                            <p className="text-base text-secondary font-medium leading-relaxed mb-6 print:mb-2">{ol.useWhen}</p>
-                                            <div className="flex flex-wrap gap-2 mb-6 print:hidden">
-                                                <span className="text-[10px] font-black uppercase text-secondary/40 w-full mb-1">
+                                            <button
+                                                type="button"
+                                                aria-label={isEn ? 'Copy official link' : 'Copia link ufficiale'}
+                                                title={isEn ? 'Copy official link' : 'Copia link ufficiale'}
+                                                onClick={() => copyToClipboard(url)}
+                                                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-border text-secondary hover:text-foreground print:hidden"
+                                            >
+                                                <Copy className="h-4 w-4" aria-hidden="true" />
+                                            </button>
+                                        </div>
+                                        {ol.useWhen && <p className="mt-2 text-sm leading-relaxed text-secondary">{ol.useWhen}</p>}
+                                        {beforeOpening.length > 0 && (
+                                            <div className="mt-3 flex flex-wrap items-center gap-1.5 print:hidden">
+                                                <span className="mr-1 text-xs text-muted">
                                                     {isEn ? 'What you need before opening:' : 'Cosa serve prima:'}
                                                 </span>
-                                                {ol.beforeOpening.map((b, j) => (
-                                                    <Badge key={j} variant="secondary" className="px-3 py-1 bg-background text-foreground border-border text-[10px] font-bold">
+                                                {beforeOpening.map((b, j) => (
+                                                    <span key={j} className="rounded-md border border-border bg-background px-2 py-0.5 text-xs text-foreground">
                                                         {b}
-                                                    </Badge>
+                                                    </span>
                                                 ))}
                                             </div>
-                                            <Button asChild size="lg" className="w-full rounded-2xl font-black uppercase tracking-widest h-14 print:hidden">
-                                                <a href={ol.url || source.url} target="_blank" rel="noopener noreferrer">
-                                                    {isEn ? 'Go to Official Portal (in Italian)' : 'Vai al Portale Ufficiale'}
-                                                </a>
-                                            </Button>
-                                            <div className="hidden print:block text-xs font-mono text-primary mt-2">URL: {ol.url || source.url}</div>
-                                        </Card>
-                                    )
-                                })}
-                            </div>
-                        </section>
-                    )}
+                                        )}
+                                        <a
+                                            href={url}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="mt-4 inline-flex items-center gap-2 rounded-md bg-foreground px-4 py-2 text-sm font-semibold text-background hover:bg-primary-hover print:hidden"
+                                        >
+                                            {isEn ? 'Open the official site (in Italian)' : 'Apri il sito ufficiale'}
+                                            <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                                        </a>
+                                        <div className="hidden print:block text-xs font-mono text-primary mt-2">URL: {url}</div>
+                                    </div>
+                                )
+                            })}
+                        </div>
+                    </section>
+                )}
 
-                    {/* Common Errors & Dont Do */}
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-8 print:grid-cols-1 text-left">
+                {/* Errori comuni e cosa non fare */}
+                {((currentLesson.commonErrors?.length ?? 0) > 0 || (currentLesson.dontDo?.length ?? 0) > 0) && (
+                    <div className="grid gap-4 md:grid-cols-2 print:grid-cols-1">
                         {currentLesson.commonErrors && currentLesson.commonErrors.length > 0 && (
-                            <WarningBox title={isEn ? 'Common mistakes' : 'Errori comuni'} className="h-full text-left">
-                                <ul className="space-y-3 m-0 p-0 list-none pt-2">
+                            <WarningBox title={isEn ? 'Common mistakes' : 'Errori comuni'} className="h-full">
+                                <ul className="m-0 list-disc space-y-1.5 pl-5 text-sm">
                                     {currentLesson.commonErrors.map((error, i) => (
-                                        <li key={i} className="text-sm leading-relaxed">{error}</li>
+                                        <li key={i}>{error}</li>
                                     ))}
                                 </ul>
                             </WarningBox>
                         )}
                         {currentLesson.dontDo && currentLesson.dontDo.length > 0 && (
-                            <DontDoBox title={isEn ? 'What NOT to do' : 'Cosa NON fare'} className="h-full text-left">
-                                <ul className="space-y-3 m-0 p-0 list-none pt-2">
+                            <DontDoBox title={isEn ? 'What NOT to do' : 'Cosa NON fare'} className="h-full">
+                                <ul className="m-0 list-disc space-y-1.5 pl-5 text-sm">
                                     {currentLesson.dontDo.map((action, i) => (
-                                        <li key={i} className="text-sm leading-relaxed font-bold">{action}</li>
+                                        <li key={i}>{action}</li>
                                     ))}
                                 </ul>
                             </DontDoBox>
                         )}
                     </div>
+                )}
 
-                    <LessonHelp lesson={currentLesson} locale={locale} />
+                <LessonHelp lesson={currentLesson} locale={locale} />
 
-                    {/* Related Glossary */}
-                    {currentLesson.relatedGlossaryTerms && currentLesson.relatedGlossaryTerms.length > 0 && (
-                        <section className="bg-surface border-2 border-border p-8 rounded-[2rem] space-y-6 print:hidden text-left">
-                            <h3 className="text-xl font-display font-black text-foreground flex items-center gap-3 uppercase tracking-tighter">
-                                <ShieldCheck className="w-6 h-6 text-primary" />{' '}
-                                {isEn ? 'Key terms to know' : 'Termini da conoscere'}
-                            </h3>
-                            <div className="flex flex-wrap gap-2">
-                                {currentLesson.relatedGlossaryTerms.map((term, i) => (
-                                    <LocalizedLink href={`/glossario?query=${term}`} locale={locale} key={i}>
-                                        <Badge variant="outline" className="px-4 py-2 rounded-xl border-border hover:border-primary/40 hover:bg-primary/5 transition-all cursor-pointer font-bold">
-                                            {term} <ArrowRight className="w-3 h-3 ml-1.5 opacity-40" />
-                                        </Badge>
-                                    </LocalizedLink>
-                                ))}
-                            </div>
-                        </section>
-                    )}
+                {/* Checklist finale */}
+                {checklist.length > 0 && (
+                    <section className="rounded-xl border border-border bg-surface p-5 md:p-6 print:border-none print:p-0">
+                        <h3 className="flex items-center gap-2 text-xl md:text-2xl font-display font-semibold text-foreground print:text-lg">
+                            <CheckCircle2 className="h-5 w-5 text-success print:hidden" aria-hidden="true" />
+                            {isEn ? 'Final checklist' : 'Checklist finale'}
+                        </h3>
+                        <p className="mt-1 text-sm text-muted">
+                            {isEn
+                                ? 'Make sure you have completed each step before closing your application.'
+                                : 'Assicurati di aver completato ogni punto per chiudere la pratica.'}
+                        </p>
+                        <ul className="m-0 mt-4 list-none space-y-2.5 p-0">
+                            {checklist.map((item, i) => (
+                                <li key={i} className="flex gap-3 text-foreground">
+                                    <span className="mt-0.5 h-5 w-5 shrink-0 rounded border-2 border-border" aria-hidden="true" />
+                                    <span>{item}</span>
+                                </li>
+                            ))}
+                        </ul>
+                    </section>
+                )}
 
-                    {/* FAQs */}
-                    {currentLesson.faqs && currentLesson.faqs.length > 0 && (
-                        <section className="space-y-8 text-left">
-                            <h3 className="text-2xl font-display font-black text-foreground flex items-center gap-3 uppercase tracking-tighter">
-                                <AlertTriangle className="w-6 h-6 text-primary" />{' '}
-                                {isEn ? 'Frequently Asked Questions' : 'Domande Frequenti'}
-                            </h3>
-                            <div className="grid gap-4">
-                                {currentLesson.faqs.map((faq, i) => (
-                                    <div key={i} className="p-6 rounded-3xl bg-surface border border-border space-y-2 group hover:border-primary/20 transition-colors">
-                                        <h4 className="font-bold text-foreground text-lg leading-tight group-hover:text-primary transition-colors">{faq.q}</h4>
-                                        <p className="text-secondary leading-relaxed font-medium">{faq.a}</p>
-                                    </div>
-                                ))}
-                            </div>
-                        </section>
-                    )}
-
-                    {/* Related Lessons / Next Steps */}
-                    {currentLesson.relatedLessons && currentLesson.relatedLessons.length > 0 && (
-                        <section className="space-y-8 text-left print:hidden">
-                            <h3 className="text-2xl font-display font-black text-foreground uppercase tracking-tighter">
-                                {isEn ? 'You may also need' : 'Potrebbe servirti anche'}
-                            </h3>
-                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                {currentLesson.relatedLessons.map((relatedId) => {
-                                    const relatedModule = ALL_MODULES.find((m) => m.lessons.some((l) => l.id === relatedId))
-                                    const relatedLesson = relatedModule?.lessons.find((l) => l.id === relatedId)
-                                    if (!relatedLesson || !relatedModule) return null
-                                    const enRelMod = isEn ? getEnglishModuleTranslation(relatedModule.id) : undefined
-                                    const enRelLesson = enRelMod?.lessons[relatedId]
-                                    const enItalOnly = enRelMod?.italianOnlyLessons?.[relatedId]
-                                    const modLabel = enRelMod?.title ?? relatedModule.title.replace(/Modulo \d+[b]?:\s*/i, '')
-                                    const lessonLabel = enRelLesson?.title ?? enItalOnly?.title ?? relatedLesson.title
-
-                                    return (
-                                        <LocalizedLink href={lessonPath(relatedModule.id, relatedLesson)} locale={locale} key={relatedId}>
-                                            <Card className="p-6 border border-border bg-surface hover:border-primary/40 hover:shadow-xl transition-all h-full group">
-                                                <div className="space-y-1">
-                                                    <span className="text-[10px] font-black uppercase text-secondary/40 tracking-widest">
-                                                        {modLabel}
-                                                    </span>
-                                                    <h4 className="font-bold text-foreground group-hover:text-primary transition-colors leading-tight">
-                                                        {lessonLabel}
-                                                    </h4>
-                                                </div>
-                                            </Card>
-                                        </LocalizedLink>
-                                    )
-                                })}
-                            </div>
-                        </section>
-                    )}
-
-                    {/* Checklist Finale */}
-                    <section className="bg-ink text-ink-foreground p-10 md:p-16 rounded-[3.5rem] shadow-2xl relative overflow-hidden print:bg-transparent print:text-foreground print:p-0 print:border-t print:border-border text-left">
-                        <div className="absolute top-0 right-0 p-12 opacity-5 pointer-events-none print:hidden">
-                            <CheckCircle2 size={300} />
-                        </div>
-                        <div className="space-y-10 relative z-10 text-left">
-                            <div className="text-center space-y-2 print:text-left">
-                                <h3 className="text-3xl font-display font-black tracking-tight print:text-xl">
-                                    {isEn ? 'Final checklist' : 'Checklist finale'}
-                                </h3>
-                                <p className="text-white/60 font-medium print:text-secondary print:text-sm">
-                                    {isEn
-                                        ? 'Make sure you have completed each step before closing your application.'
-                                        : 'Assicurati di aver completato ogni punto per chiudere la pratica.'}
-                                </p>
-                            </div>
-                            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-4 m-0 p-0 list-none print:grid-cols-1 print:gap-2">
-                                {(currentLesson.checklist || []).map((item, i) => (
-                                    <li key={i} className="flex items-center gap-5 p-6 rounded-3xl bg-white/5 border border-white/10 group transition-all print:border-none print:p-0 print:bg-transparent print:gap-2">
-                                        <div className="w-8 h-8 rounded-xl border-2 border-white/20 flex items-center justify-center shrink-0 print:border-border print:w-5 print:h-5 print:rounded-md">
-                                            <div className="w-3 h-3 rounded bg-primary opacity-0 group-hover:opacity-100 transition-opacity print:hidden" />
-                                        </div>
-                                        <span className="text-lg font-bold text-white print:text-foreground print:text-sm">{item}</span>
-                                    </li>
-                                ))}
-                            </ul>
+                {/* Domande frequenti */}
+                {currentLesson.faqs && currentLesson.faqs.length > 0 && (
+                    <section className="space-y-2">
+                        <h3 className="text-xl md:text-2xl font-display font-semibold text-foreground">
+                            {isEn ? 'Frequently Asked Questions' : 'Domande Frequenti'}
+                        </h3>
+                        <div className="divide-y divide-border">
+                            {currentLesson.faqs.map((faq, i) => (
+                                <div key={i} className="space-y-1.5 py-4">
+                                    <h4 className="font-semibold leading-snug text-foreground">{faq.q}</h4>
+                                    <p className="m-0 leading-relaxed text-secondary">{faq.a}</p>
+                                </div>
+                            ))}
                         </div>
                     </section>
+                )}
 
-                    {/* Disclaimer Footer */}
-                    <Card className="p-8 border border-border bg-surface text-secondary/70 text-[10px] font-bold uppercase tracking-widest text-center space-y-2">
+                {/* Termini del glossario */}
+                {currentLesson.relatedGlossaryTerms && currentLesson.relatedGlossaryTerms.length > 0 && (
+                    <section className="space-y-3 print:hidden">
+                        <h3 className="text-lg font-display font-semibold text-foreground">
+                            {isEn ? 'Key terms to know' : 'Termini da conoscere'}
+                        </h3>
+                        <div className="flex flex-wrap gap-2">
+                            {currentLesson.relatedGlossaryTerms.map((term, i) => (
+                                <LocalizedLink
+                                    href={`/glossario?query=${term}`}
+                                    locale={locale}
+                                    key={i}
+                                    className="inline-flex items-center gap-1 rounded-full border border-border bg-surface px-3 py-1 text-sm text-foreground hover:border-foreground/40"
+                                >
+                                    {term} <ArrowRight className="h-3 w-3 text-muted" aria-hidden="true" />
+                                </LocalizedLink>
+                            ))}
+                        </div>
+                    </section>
+                )}
+
+                {/* Guide collegate */}
+                {currentLesson.relatedLessons && currentLesson.relatedLessons.length > 0 && (
+                    <section className="space-y-3 print:hidden">
+                        <h3 className="text-lg font-display font-semibold text-foreground">
+                            {isEn ? 'You may also need' : 'Potrebbe servirti anche'}
+                        </h3>
+                        <ul className="m-0 grid list-none gap-2 p-0 sm:grid-cols-2">
+                            {currentLesson.relatedLessons.map((relatedId) => {
+                                const relatedModule = ALL_MODULES.find((m) => m.lessons.some((l) => l.id === relatedId))
+                                const relatedLesson = relatedModule?.lessons.find((l) => l.id === relatedId)
+                                if (!relatedLesson || !relatedModule) return null
+                                const enRelMod = isEn ? getEnglishModuleTranslation(relatedModule.id) : undefined
+                                const enRelLesson = enRelMod?.lessons[relatedId]
+                                const enItalOnly = enRelMod?.italianOnlyLessons?.[relatedId]
+                                const modLabel = enRelMod?.title ?? displayModuleTitle(relatedModule.title)
+                                const lessonLabel = enRelLesson?.title ?? enItalOnly?.title ?? relatedLesson.title
+
+                                return (
+                                    <li key={relatedId}>
+                                        <LocalizedLink
+                                            href={lessonPath(relatedModule.id, relatedLesson)}
+                                            locale={locale}
+                                            className="group block h-full rounded-lg border border-border bg-surface p-3.5 hover:border-foreground/30"
+                                        >
+                                            <span className="block text-xs text-muted">{modLabel}</span>
+                                            <span className="block font-medium leading-snug text-foreground group-hover:underline underline-offset-4">
+                                                {lessonLabel}
+                                            </span>
+                                        </LocalizedLink>
+                                    </li>
+                                )
+                            })}
+                        </ul>
+                    </section>
+                )}
+
+                {/* Lezione precedente / successiva */}
+                <nav
+                    aria-label={isEn ? 'Guides in this module' : 'Lezioni di questo modulo'}
+                    className="grid grid-cols-1 gap-3 border-t border-border pt-6 sm:grid-cols-2 print:hidden"
+                >
+                    {prevPublished && prevPath ? (
+                        <LocalizedLink
+                            href={prevPath}
+                            locale={locale}
+                            className="group flex min-w-0 items-center gap-3 rounded-lg border border-border p-4 hover:border-foreground/30"
+                        >
+                            <ChevronLeft className="h-5 w-5 shrink-0 text-muted" aria-hidden="true" />
+                            <span className="min-w-0">
+                                <span className="block text-xs text-muted">{isEn ? 'Previous' : 'Precedente'}</span>
+                                <span className="block truncate font-medium text-foreground group-hover:underline underline-offset-4">
+                                    {lessonTitle(prevPublished.id, prevPublished.title)}
+                                </span>
+                            </span>
+                        </LocalizedLink>
+                    ) : (
+                        <span className="hidden sm:block" />
+                    )}
+                    {nextPublished && nextPath ? (
+                        <LocalizedLink
+                            href={nextPath}
+                            locale={locale}
+                            onClick={markCompleted}
+                            className="group flex min-w-0 items-center justify-end gap-3 rounded-lg bg-foreground p-4 text-right text-background hover:bg-primary-hover"
+                        >
+                            <span className="min-w-0">
+                                <span className="block text-xs text-background/70">{isEn ? 'Next Step' : 'Prossimo Passo'}</span>
+                                <span className="block truncate font-semibold">{lessonTitle(nextPublished.id, nextPublished.title)}</span>
+                            </span>
+                            <ChevronRight className="h-5 w-5 shrink-0" aria-hidden="true" />
+                        </LocalizedLink>
+                    ) : (
+                        <LocalizedLink
+                            href={`/moduli/${currentModule.id}/`}
+                            locale={locale}
+                            onClick={markCompleted}
+                            className="flex items-center justify-center gap-2 rounded-lg bg-success p-4 font-semibold text-white hover:opacity-90"
+                        >
+                            {isEn ? 'Module Completed' : 'Modulo Completato'}
+                            <CheckCircle2 className="h-5 w-5" aria-hidden="true" />
+                        </LocalizedLink>
+                    )}
+                </nav>
+
+                {/* Fonti, revisione e avvertenze */}
+                <footer className="space-y-4 border-t border-border pt-6 text-sm text-muted">
+                    <div className="flex flex-wrap gap-2">
+                        {currentLesson.sources.map((source, i) => (
+                            <a
+                                key={i}
+                                href={source.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="rounded-md border border-border px-2.5 py-1 text-xs hover:border-foreground/30 hover:text-foreground"
+                            >
+                                {isEn ? `Source: ${source.organization} (in Italian)` : `Fonte: ${source.organization}`}
+                            </a>
+                        ))}
+                    </div>
+                    <p className="text-xs">
+                        {isEn ? `Last Reviewed: ${currentLesson.lastReviewedAt}` : `Ultima Revisione: ${currentLesson.lastReviewedAt}`}
+                    </p>
+                    <div className="space-y-2 text-xs leading-relaxed">
                         {isEn ? (
                             <>
                                 {currentLesson.category === 'sanita' && (
@@ -494,62 +532,9 @@ export default function LessonReaderClient({
                         ) : (
                             <p>Busssola non è un sito ufficiale della Pubblica Amministrazione. Questa guida ha scopo informativo. Verifica sempre le procedure sui portali ufficiali prima di intraprendere azioni legali, fiscali o amministrative.</p>
                         )}
-                    </Card>
-
-                    {/* Sources & Metadata */}
-                    <footer className="pt-12 border-t border-border flex flex-col md:flex-row items-center justify-between gap-8 print:pt-4 text-left">
-                        <div className="flex flex-wrap justify-center md:justify-start gap-3">
-                            {currentLesson.sources.map((source, i) => (
-                                <a key={i} href={source.url} target="_blank" rel="noopener noreferrer">
-                                    <Badge variant="outline" className="text-[10px] font-black uppercase tracking-widest px-3 py-1 border-border text-secondary/70 hover:border-primary hover:text-primary">
-                                        {isEn ? `Source: ${source.organization} (in Italian)` : `Fonte: ${source.organization}`}
-                                    </Badge>
-                                </a>
-                            ))}
-                        </div>
-                        <div className="text-[10px] font-black text-secondary/40 uppercase tracking-widest">
-                            {isEn ? `Last Reviewed: ${currentLesson.lastReviewedAt}` : `Ultima Revisione: ${currentLesson.lastReviewedAt}`}
-                        </div>
-                    </footer>
-
-                    {/* Nav Bottom */}
-                    <div className="pt-12 flex flex-col sm:flex-row items-center justify-between gap-6 print:hidden">
-                        <Button
-                            variant="ghost"
-                            onClick={() => {
-                                if (publishedIndex > 1) {
-                                    const prevPublished = publishedLessons[publishedIndex - 2]
-                                    const prevFullIndex = currentModule.lessons.findIndex((l) => l.id === prevPublished.id)
-                                    const prevPath = lessonPathByIndex(currentModule, prevFullIndex)
-                                    router.push(resolvePathForLocale(prevPath, locale).href)
-                                }
-                            }}
-                            disabled={publishedIndex === 1}
-                            className="w-full sm:w-auto h-14 rounded-2xl font-black uppercase tracking-widest"
-                        >
-                            <ChevronLeft className="w-5 h-5 mr-2" /> {isEn ? 'Previous' : 'Precedente'}
-                        </Button>
-
-                        <Button
-                            size="lg"
-                            onClick={handleNext}
-                            className={cn(
-                                'w-full sm:w-auto h-16 px-10 rounded-2xl font-black uppercase tracking-widest shadow-xl shadow-primary/20',
-                                isLastLesson && 'bg-emerald-600 hover:bg-emerald-700 shadow-emerald-500/20',
-                            )}
-                        >
-                            {isLastLesson
-                                ? isEn
-                                    ? 'Module Completed'
-                                    : 'Modulo Completato'
-                                : isEn
-                                  ? 'Next Step'
-                                  : 'Prossimo Passo'}
-                            {isLastLesson ? <CheckCircle2 className="w-5 h-5 ml-2" /> : <ChevronRight className="w-5 h-5 ml-2" />}
-                        </Button>
                     </div>
-                </ReadingWidth>
-            </div>
+                </footer>
+            </ReadingWidth>
         </div>
     )
 }

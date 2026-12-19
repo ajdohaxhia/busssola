@@ -39,7 +39,6 @@ import { absoluteUrl, breadcrumbStructuredData, SITE_URL } from '@/lib/seo-core'
 import { faqPageStructuredData } from '@/lib/seo'
 import { Container } from '@/components/ui/Container'
 import { Card } from '@/components/ui/Card'
-import { Badge } from '@/components/ui/Badge'
 import { Button } from '@/components/ui/Button'
 import { PageHeader } from '@/components/ui/PageHeader'
 import { LocalizedLink } from '@/components/ui/LocalizedLink'
@@ -87,7 +86,7 @@ export function SchoolsHubPageView({ locale = 'it' }: { locale?: Locale }) {
           ]
 
     return (
-        <Container size="lg" className="py-12 space-y-24">
+        <Container size="lg" className="py-8 md:py-12 space-y-12 md:space-y-16">
             {isEn && (
                 <>
                     <JsonLd
@@ -123,38 +122,33 @@ export function SchoolsHubPageView({ locale = 'it' }: { locale?: Locale }) {
             />
 
             {isEn && (
-                <p className="rounded-xl border border-border bg-surface p-4 text-xs text-secondary max-w-3xl mx-auto text-center">
+                <p className="mx-auto max-w-3xl rounded-lg border border-border bg-surface px-4 py-2 text-center text-xs text-muted">
                     {EN_SCHOOLS_HUB.courtesyNotice}
                 </p>
             )}
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 border-y border-border py-12">
-                {highlights.map((item, idx) => (
-                    <div
-                        key={item.value}
-                        className={`text-center space-y-2 ${idx === 1 ? 'border-x border-border/60 px-8' : ''}`}
-                    >
-                        <div className="text-3xl font-black text-foreground uppercase tracking-tighter">{item.value}</div>
-                        <p className="text-sm text-secondary font-black uppercase tracking-widest opacity-40">{item.label}</p>
+            <div className="grid grid-cols-1 gap-4 border-y border-border py-6 sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-border">
+                {highlights.map((item) => (
+                    <div key={item.value} className="space-y-0.5 px-4 text-center">
+                        <div className="text-xl font-display font-semibold text-foreground">{item.value}</div>
+                        <p className="text-sm text-muted">{item.label}</p>
                     </div>
                 ))}
             </div>
 
-            <section id="materiali" className="space-y-12">
-                <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-                    <div className="space-y-3 text-left">
-                        <h2 className="text-3xl font-display font-black text-foreground tracking-tight uppercase tracking-tighter">
-                            {isEn ? EN_SCHOOLS_HUB.materialsTitle : 'Materiali pronti'}
-                        </h2>
-                        <p className="text-lg text-secondary font-medium max-w-xl">
-                            {isEn
-                                ? EN_SCHOOLS_HUB.materialsIntro
-                                : 'Dieci piani di lezione completi: obiettivi, fasi con i tempi, attività, domande, verifica, inclusione, cosa fare se uno studente si confida e messaggio per le famiglie. Ogni piano è stampabile.'}
-                        </p>
-                    </div>
+            <section id="materiali" className="space-y-6">
+                <div className="space-y-2 text-left">
+                    <h2 className="text-2xl md:text-3xl font-display font-semibold tracking-tight text-foreground">
+                        {isEn ? EN_SCHOOLS_HUB.materialsTitle : 'Materiali pronti'}
+                    </h2>
+                    <p className="max-w-2xl text-secondary">
+                        {isEn
+                            ? EN_SCHOOLS_HUB.materialsIntro
+                            : 'Dieci piani di lezione completi: obiettivi, fasi con i tempi, attività, domande, verifica, inclusione, cosa fare se uno studente si confida e messaggio per le famiglie. Ogni piano è stampabile.'}
+                    </p>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
                     {TEACHER_PLANS.map((plan) => {
                         const enPlan = isEn ? EN_TEACHER_PLANS[plan.slug] : undefined
                         const enSlug = isEn ? getTeacherPlanEnSlug(plan.slug) : undefined
@@ -165,99 +159,79 @@ export function SchoolsHubPageView({ locale = 'it' }: { locale?: Locale }) {
                         const title = enPlan ? enPlan.title : plan.title
 
                         return (
-                            <Card
-                                key={plan.slug}
-                                className="p-8 border-2 border-border bg-surface flex flex-col hover:shadow-2xl transition-all rounded-[3rem] group"
-                            >
-                                <div className="space-y-6 flex-1 text-left">
-                                    <div className="flex justify-between items-start gap-3">
-                                        <Badge
-                                            variant="secondary"
-                                            className="bg-primary/5 text-primary border-primary/10 uppercase tracking-widest text-[10px] font-black"
-                                        >
-                                            {enPlan ? enPlan.type : plan.type}
-                                        </Badge>
-                                        <span className="text-xs font-bold text-secondary flex items-center gap-1 shrink-0">
-                                            <Clock className="w-3 h-3" aria-hidden="true" /> {plan.duration}{' '}
+                            <Card key={plan.slug} className="flex flex-col gap-4 p-5 text-left">
+                                <div className="flex-1 space-y-3">
+                                    <div className="flex items-start justify-between gap-3">
+                                        <p className="text-xs font-semibold text-accent">{enPlan ? enPlan.type : plan.type}</p>
+                                        <span className="inline-flex shrink-0 items-center gap-1 text-xs text-muted">
+                                            <Clock className="h-3.5 w-3.5" aria-hidden="true" /> {plan.duration}{' '}
                                             {isEn ? EN_SCHOOLS_HUB.minutesUnit : 'min'}
                                         </span>
                                     </div>
-                                    <h3 className="text-2xl font-display font-black text-foreground leading-tight group-hover:text-primary transition-colors tracking-tight">
-                                        {title}
-                                    </h3>
-                                    <p className="text-xs font-semibold uppercase tracking-widest text-muted">
-                                        {enPlan ? enPlan.target : plan.target}
-                                    </p>
-                                    <ul className="space-y-4 pt-2 m-0 p-0 list-none">
+                                    <div className="space-y-1">
+                                        <h3 className="text-lg font-display font-semibold leading-snug text-foreground">{title}</h3>
+                                        <p className="text-xs text-muted">{enPlan ? enPlan.target : plan.target}</p>
+                                    </div>
+                                    <ul className="m-0 list-none space-y-2 p-0">
                                         {(enPlan ? enPlan.objectives : plan.objectives).map((obj, j) => (
-                                            <li key={j} className="flex gap-3 text-sm text-secondary leading-relaxed font-medium">
-                                                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" aria-hidden="true" /> {obj}
+                                            <li key={j} className="flex gap-2 text-sm leading-relaxed text-secondary">
+                                                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-success" aria-hidden="true" /> {obj}
                                             </li>
                                         ))}
                                     </ul>
                                 </div>
-                                <div className="pt-10">
-                                    <Button
-                                        asChild
-                                        variant="outline"
-                                        className="w-full rounded-xl font-black uppercase tracking-widest h-12 border-border group-hover:border-primary/30"
-                                    >
-                                        <Link href={href}>
-                                            {isEn ? EN_SCHOOLS_HUB.openPlanCta : 'Apri il piano completo'}{' '}
-                                            <span className="sr-only">: {title}</span>
-                                        </Link>
-                                    </Button>
-                                </div>
+                                <Button asChild variant="outline" className="w-full">
+                                    <Link href={href}>
+                                        {isEn ? EN_SCHOOLS_HUB.openPlanCta : 'Apri il piano completo'}{' '}
+                                        <span className="sr-only">: {title}</span>
+                                    </Link>
+                                </Button>
                             </Card>
                         )
                     })}
                 </div>
             </section>
 
-            <section className="bg-surface border-2 border-border rounded-[4rem] p-10 md:p-20 space-y-16 relative overflow-hidden shadow-sm">
-                <div className="absolute top-0 right-0 p-12 opacity-[0.02] pointer-events-none">
-                    <FileText size={400} />
-                </div>
-
-                <div className="text-center space-y-4 relative z-10">
-                    <h2 className="text-4xl font-display font-black text-foreground tracking-tight uppercase tracking-tighter">
+            <section className="space-y-6">
+                <div className="space-y-2 text-left">
+                    <h2 className="text-2xl md:text-3xl font-display font-semibold tracking-tight text-foreground">
                         {isEn ? EN_SCHOOLS_HUB.protocolsTitle : 'Protocolli'}
                     </h2>
-                    <p className="text-lg text-secondary max-w-2xl mx-auto font-medium">
+                    <p className="max-w-2xl text-secondary">
                         {isEn
                             ? EN_SCHOOLS_HUB.protocolsIntro
                             : 'Risorse strutturate per gestire casi critici e dinamiche digitali in classe.'}
                     </p>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 relative z-10 max-w-5xl mx-auto">
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                     {(isEn ? EN_TEACHER_TOOLS : IT_TEACHER_TOOLS).map((item, i) => {
                         const Icon = TOOL_ICONS[i] ?? FileText
                         const resolvedEn = isEn ? resolvePathForLocale(item.link, 'en') : { href: item.link, isItalianFallback: false }
 
                         const inner = (
-                            <div className="p-8 bg-background rounded-[2.5rem] border-2 border-border hover:border-primary/40 space-y-6 transition-all group-hover:shadow-2xl group-hover:-translate-y-1 h-full flex flex-col text-left">
-                                <div className="w-14 h-14 bg-primary text-primary-foreground rounded-2xl flex items-center justify-center transition-all group-hover:scale-110 shadow-lg shadow-primary/20">
-                                    <Icon className="w-7 h-7" strokeWidth={2.5} />
-                                </div>
-                                <div className="space-y-2 flex-1">
-                                    <h4 className="text-2xl font-display font-black text-foreground group-hover:text-primary transition-colors tracking-tight flex flex-wrap items-center gap-2">
-                                        <span>{item.title}</span>
+                            <div className="flex h-full flex-col gap-3 rounded-xl border border-border bg-surface p-5 text-left transition-colors group-hover:border-foreground/30">
+                                <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-accent-bg text-accent">
+                                    <Icon className="h-4 w-4" aria-hidden="true" />
+                                </span>
+                                <div className="flex-1 space-y-1">
+                                    <h4 className="flex flex-wrap items-center gap-2 text-lg font-display font-semibold leading-snug text-foreground">
+                                        <span className="group-hover:underline underline-offset-4">{item.title}</span>
                                         {isEn && resolvedEn.isItalianFallback && (
                                             <span
                                                 aria-hidden="true"
-                                                className="inline-flex items-center rounded border border-border bg-surface-muted px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-muted"
+                                                className="inline-flex items-center rounded border border-border bg-surface-muted px-1.5 py-0.5 font-sans text-[11px] font-semibold tracking-normal text-muted"
                                             >
                                                 IT
                                             </span>
                                         )}
                                     </h4>
-                                    <p className="text-base text-secondary leading-relaxed font-medium">{item.desc}</p>
+                                    <p className="text-sm leading-relaxed text-secondary">{item.desc}</p>
                                 </div>
-                                <div className="pt-4 flex items-center gap-2 text-[10px] font-black text-primary uppercase tracking-[0.2em]">
+                                <span className="inline-flex items-center gap-1 text-sm font-semibold text-accent">
                                     {isEn ? EN_SCHOOLS_HUB.seeResourceCta : 'Vedi Risorsa'}{' '}
-                                    <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-2" />
-                                </div>
+                                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                                </span>
                             </div>
                         )
 
@@ -278,15 +252,15 @@ export function SchoolsHubPageView({ locale = 'it' }: { locale?: Locale }) {
                 </div>
             </section>
 
-            <section className="text-center space-y-10 max-w-3xl mx-auto pb-12">
-                <div className="w-20 h-20 bg-emerald-50 text-emerald-600 rounded-3xl flex items-center justify-center mx-auto shadow-inner border border-emerald-100">
-                    <Printer size={40} />
-                </div>
-                <div className="space-y-6">
-                    <h2 className="text-3xl md:text-5xl font-display font-black text-foreground tracking-tight leading-tight">
+            <section className="flex items-start gap-4 rounded-xl border border-border bg-surface p-5 md:p-6">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-accent-bg text-accent">
+                    <Printer className="h-4 w-4" aria-hidden="true" />
+                </span>
+                <div className="space-y-1.5">
+                    <h2 className="text-xl md:text-2xl font-display font-semibold tracking-tight text-foreground">
                         {isEn ? EN_SCHOOLS_HUB.printTitle : 'Ottimizzato per la stampa'}
                     </h2>
-                    <p className="text-xl text-secondary leading-relaxed font-medium">
+                    <p className="max-w-3xl leading-relaxed text-secondary">
                         {isEn
                             ? EN_SCHOOLS_HUB.printBody
                             : 'Ogni guida e checklist è pronta per essere stampata in bianco e nero (Ctrl+P) in formato leggibile. Ideale per aule senza connessione o da consegnare alle famiglie.'}
@@ -296,6 +270,10 @@ export function SchoolsHubPageView({ locale = 'it' }: { locale?: Locale }) {
         </Container>
     )
 }
+
+/** Pillola dell'indice «In questa pagina». */
+const QUICK_NAV_LINK =
+    'rounded-full border border-border bg-surface px-3 py-1.5 text-secondary hover:border-foreground/40 hover:text-foreground'
 
 function List({ items }: { items: string[] }) {
     return (
@@ -335,24 +313,24 @@ export function ParentGuidePageView({ locale = 'it' }: { locale?: Locale }) {
     )
 
     return (
-        <Container size="md" className="py-12 space-y-14 text-left">
+        <Container size="md" className="py-8 md:py-12 space-y-12 text-left">
             <JsonLd data={faq} />
             <JsonLd data={breadcrumb} />
             <nav aria-label={isEn ? 'Breadcrumb' : 'Percorso'} className="print:hidden">
                 <Link
                     href={isEn ? STATIC_ROUTES.schools.en : '/scuole/'}
-                    className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline"
+                    className="inline-flex items-center gap-1 text-sm font-semibold text-accent hover:underline underline-offset-4"
                 >
                     <ArrowLeft className="h-4 w-4" aria-hidden="true" />{' '}
                     {isEn ? EN_PARENTS_GUIDE.backToHub : 'Hub scuole e famiglie'}
                 </Link>
             </nav>
 
-            <header className="space-y-5">
-                <p className="text-sm font-medium text-primary">
+            <header className="space-y-4">
+                <p className="text-sm font-semibold text-accent">
                     {isEn ? EN_PARENTS_GUIDE.badge : 'Per genitori e familiari'}
                 </p>
-                <h1 className="text-4xl md:text-5xl font-display font-semibold tracking-tight leading-tight">
+                <h1 className="text-4xl md:text-5xl font-display font-semibold tracking-tight leading-[1.1] text-balance">
                     {isEn ? EN_PARENTS_GUIDE.title : 'Figli e vita digitale: una bussola per genitori'}
                 </h1>
                 <p className="text-lg text-secondary leading-relaxed">
@@ -361,23 +339,23 @@ export function ParentGuidePageView({ locale = 'it' }: { locale?: Locale }) {
                         : 'Non serve essere esperti di tecnologia. Servono poche regole chiare, le impostazioni giuste e, soprattutto, essere la persona a cui tuo figlio o tua figlia si rivolge quando qualcosa va storto. Qui trovi cosa fare per età e cosa fare subito nelle situazioni più difficili.'}
                 </p>
                 {isEn && (
-                    <p className="rounded-xl border border-border bg-surface p-3 text-xs text-secondary">
+                    <p className="rounded-lg border border-border bg-surface px-4 py-2 text-xs text-muted">
                         {EN_PARENTS_GUIDE.courtesyNotice}
                     </p>
                 )}
                 <nav aria-label={isEn ? 'On this page' : 'In questa pagina'} className="flex flex-wrap gap-2 text-sm print:hidden">
                     {ageGuides.map((g) => (
-                        <a key={g.id} href={`#${g.id}`} className="rounded-full border border-border bg-surface px-3 py-1.5 font-semibold hover:border-primary">
+                        <a key={g.id} href={`#${g.id}`} className={QUICK_NAV_LINK}>
                             {g.age}
                         </a>
                     ))}
-                    <a href="#se-succede" className="rounded-full border border-border bg-surface px-3 py-1.5 font-semibold hover:border-primary">
+                    <a href="#se-succede" className={QUICK_NAV_LINK}>
                         {isEn ? EN_PARENTS_GUIDE.quickNav.ifItHappens : 'Se succede'}
                     </a>
-                    <a href="#scuola" className="rounded-full border border-border bg-surface px-3 py-1.5 font-semibold hover:border-primary">
+                    <a href="#scuola" className={QUICK_NAV_LINK}>
                         {isEn ? EN_PARENTS_GUIDE.quickNav.schoolAdmin : 'Pratiche scolastiche'}
                     </a>
-                    <a href="#contatti" className="rounded-full border border-border bg-surface px-3 py-1.5 font-semibold hover:border-primary">
+                    <a href="#contatti" className={QUICK_NAV_LINK}>
                         {isEn ? EN_PARENTS_GUIDE.quickNav.contacts : 'Contatti utili'}
                     </a>
                 </nav>
@@ -385,46 +363,46 @@ export function ParentGuidePageView({ locale = 'it' }: { locale?: Locale }) {
             </header>
 
             {ageGuides.map((g) => (
-                <section key={g.id} id={g.id} aria-labelledby={`${g.id}-title`} className="space-y-6 scroll-mt-24 break-inside-avoid">
+                <section key={g.id} id={g.id} aria-labelledby={`${g.id}-title`} className="space-y-5 scroll-mt-24 break-inside-avoid">
                     <div className="space-y-2">
-                        <p className="text-sm font-semibold text-primary">{g.age}</p>
-                        <h2 id={`${g.id}-title`} className="text-3xl font-display font-semibold">
+                        <p className="text-sm font-semibold text-accent">{g.age}</p>
+                        <h2 id={`${g.id}-title`} className="text-2xl md:text-3xl font-display font-semibold tracking-tight">
                             {g.title}
                         </h2>
                         <p className="text-secondary leading-relaxed">{g.intro}</p>
                     </div>
-                    <div className="grid gap-6 md:grid-cols-2 print:grid-cols-1">
-                        <div className="space-y-3 rounded-2xl border border-border bg-surface p-5">
-                            <h3 className="flex items-center gap-2 text-lg font-semibold">
-                                <Heart className="h-5 w-5 text-primary" aria-hidden="true" />{' '}
+                    <div className="grid gap-4 md:grid-cols-2 print:grid-cols-1">
+                        <div className="space-y-3 rounded-xl border border-border bg-surface p-5">
+                            <h3 className="flex items-center gap-2 text-lg font-display font-semibold">
+                                <Heart className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />{' '}
                                 {isEn ? EN_PARENTS_GUIDE.cardHeadings.priorities : 'Le priorità'}
                             </h3>
                             <List items={g.priorities} />
                         </div>
-                        <div className="space-y-3 rounded-2xl border border-border bg-surface p-5">
-                            <h3 className="flex items-center gap-2 text-lg font-semibold">
-                                <Settings className="h-5 w-5 text-primary" aria-hidden="true" />{' '}
+                        <div className="space-y-3 rounded-xl border border-border bg-surface p-5">
+                            <h3 className="flex items-center gap-2 text-lg font-display font-semibold">
+                                <Settings className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />{' '}
                                 {isEn ? EN_PARENTS_GUIDE.cardHeadings.settings : 'Impostazioni da fare insieme'}
                             </h3>
                             <List items={g.settings} />
                         </div>
-                        <div className="space-y-3 rounded-2xl border border-border bg-surface p-5">
-                            <h3 className="flex items-center gap-2 text-lg font-semibold">
-                                <MessageCircle className="h-5 w-5 text-primary" aria-hidden="true" />{' '}
+                        <div className="space-y-3 rounded-xl border border-border bg-surface p-5">
+                            <h3 className="flex items-center gap-2 text-lg font-display font-semibold">
+                                <MessageCircle className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />{' '}
                                 {isEn ? EN_PARENTS_GUIDE.cardHeadings.conversations : 'Frasi per aprire il dialogo'}
                             </h3>
                             <List items={g.conversations} />
                         </div>
-                        <div className="space-y-3 rounded-2xl border border-warning/30 bg-warning-bg p-5">
-                            <h3 className="flex items-center gap-2 text-lg font-semibold">
-                                <ShieldAlert className="h-5 w-5 text-warning" aria-hidden="true" />{' '}
+                        <div className="space-y-3 rounded-xl border border-warning/25 bg-warning-bg p-5">
+                            <h3 className="flex items-center gap-2 text-lg font-display font-semibold">
+                                <ShieldAlert className="h-4 w-4 shrink-0 text-warning" aria-hidden="true" />{' '}
                                 {isEn ? EN_PARENTS_GUIDE.cardHeadings.redFlags : 'Segnali a cui fare attenzione'}
                             </h3>
                             <List items={g.redFlags} />
                         </div>
                     </div>
                     <div className="space-y-3">
-                        <h3 className="text-lg font-semibold">
+                        <h3 className="text-lg font-display font-semibold">
                             {isEn ? EN_PARENTS_GUIDE.cardHeadings.deeperGuides : 'Guide per approfondire'}
                         </h3>
                         <LessonRefList refs={g.lessons} locale={locale} />
@@ -432,8 +410,8 @@ export function ParentGuidePageView({ locale = 'it' }: { locale?: Locale }) {
                 </section>
             ))}
 
-            <section id="se-succede" aria-labelledby="se-succede-title" className="space-y-6 scroll-mt-24">
-                <h2 id="se-succede-title" className="text-3xl font-display font-semibold">
+            <section id="se-succede" aria-labelledby="se-succede-title" className="space-y-5 scroll-mt-24">
+                <h2 id="se-succede-title" className="text-2xl md:text-3xl font-display font-semibold tracking-tight">
                     {isEn ? EN_PARENTS_GUIDE.situationsHeading : 'Se succede: cosa fare subito'}
                 </h2>
                 <p className="text-secondary">
@@ -443,21 +421,23 @@ export function ParentGuidePageView({ locale = 'it' }: { locale?: Locale }) {
                     </a>
                     .
                 </p>
-                <div className="space-y-6">
+                <div className="space-y-4">
                     {situations.map((s) => (
-                        <article key={s.id} className="space-y-4 rounded-2xl border border-border bg-surface p-6 break-inside-avoid">
-                            <h3 className="text-xl font-semibold">{s.title}</h3>
+                        <article key={s.id} className="space-y-4 rounded-xl border border-border bg-surface p-5 md:p-6 break-inside-avoid">
+                            <h3 className="text-xl font-display font-semibold">{s.title}</h3>
                             <ol className="m-0 list-decimal space-y-2 pl-5 text-secondary leading-relaxed">
                                 {s.firstSteps.map((x, i) => (
                                     <li key={i}>{x}</li>
                                 ))}
                             </ol>
-                            <div className="rounded-xl border border-danger/20 bg-danger-bg p-4">
-                                <p className="m-0 mb-2 text-sm font-bold uppercase tracking-widest text-danger">
-                                    {isEn ? EN_PARENTS_GUIDE.dontDoLabel : 'Da evitare'}
-                                </p>
-                                <List items={s.dontDo} />
-                            </div>
+                            {s.dontDo.length > 0 && (
+                                <div className="rounded-lg border border-danger/20 bg-danger-bg p-4">
+                                    <p className="m-0 mb-2 text-sm font-semibold text-danger">
+                                        {isEn ? EN_PARENTS_GUIDE.dontDoLabel : 'Da evitare'}
+                                    </p>
+                                    <List items={s.dontDo} />
+                                </div>
+                            )}
                             <LessonRefList refs={s.lessons} locale={locale} />
                         </article>
                     ))}
@@ -465,7 +445,7 @@ export function ParentGuidePageView({ locale = 'it' }: { locale?: Locale }) {
             </section>
 
             <section id="scuola" aria-labelledby="scuola-title" className="space-y-4 scroll-mt-24">
-                <h2 id="scuola-title" className="text-3xl font-display font-semibold">
+                <h2 id="scuola-title" className="text-2xl md:text-3xl font-display font-semibold tracking-tight">
                     {isEn ? EN_PARENTS_GUIDE.schoolPracticalHeading : 'Pratiche scolastiche'}
                 </h2>
                 <p className="text-secondary">
@@ -477,19 +457,19 @@ export function ParentGuidePageView({ locale = 'it' }: { locale?: Locale }) {
             </section>
 
             <section id="contatti" aria-labelledby="contatti-title" className="space-y-4 scroll-mt-24 break-inside-avoid">
-                <h2 id="contatti-title" className="flex items-center gap-2 text-3xl font-display font-semibold">
-                    <Phone className="h-6 w-6 text-primary" aria-hidden="true" />{' '}
+                <h2 id="contatti-title" className="flex items-center gap-2 text-2xl md:text-3xl font-display font-semibold tracking-tight">
+                    <Phone className="h-5 w-5 shrink-0 text-accent" aria-hidden="true" />{' '}
                     {isEn ? EN_PARENTS_GUIDE.contactsHeading : 'Contatti utili'}
                 </h2>
                 <ul className="m-0 grid list-none gap-3 p-0 sm:grid-cols-2">
                     {contacts.map((c) => {
                         const external = c.href.startsWith('http')
                         return (
-                            <li key={c.name} className="rounded-2xl border border-border bg-surface p-4">
+                            <li key={c.name} className="rounded-xl border border-border bg-surface p-4">
                                 <a
                                     href={c.href}
                                     {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                                    className="font-semibold text-foreground hover:text-primary hover:underline"
+                                    className="font-semibold text-foreground hover:underline underline-offset-4"
                                 >
                                     {c.name}
                                     {external && (
@@ -498,7 +478,7 @@ export function ParentGuidePageView({ locale = 'it' }: { locale?: Locale }) {
                                         </span>
                                     )}
                                 </a>
-                                <p className="m-0 mt-1 text-sm text-secondary">{c.detail}</p>
+                                {c.detail && <p className="m-0 mt-1 text-sm text-secondary">{c.detail}</p>}
                             </li>
                         )
                     })}
@@ -517,7 +497,7 @@ export function ParentGuidePageView({ locale = 'it' }: { locale?: Locale }) {
 function PlanSection({ title, children }: { title: string; children: React.ReactNode }) {
     return (
         <section className="space-y-4 break-inside-avoid">
-            <h2 className="text-2xl font-display font-semibold text-foreground print:text-lg">{title}</h2>
+            <h2 className="text-2xl md:text-3xl font-display font-semibold tracking-tight text-foreground print:text-lg">{title}</h2>
             {children}
         </section>
     )
@@ -578,35 +558,35 @@ export function TeacherPlanPageView({ plan, locale = 'it' }: { plan: TeacherPlan
     )
 
     return (
-        <Container size="md" className="py-12 space-y-12 text-left">
+        <Container size="md" className="py-8 md:py-12 space-y-10 text-left">
             <JsonLd data={structured} />
             <JsonLd data={breadcrumb} />
             <nav aria-label={isEn ? 'Breadcrumb' : 'Percorso'} className="print:hidden">
                 <Link
                     href={isEn ? STATIC_ROUTES.schools.en : '/scuole/'}
-                    className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline"
+                    className="inline-flex items-center gap-1 text-sm font-semibold text-accent hover:underline underline-offset-4"
                 >
                     <ArrowLeft className="h-4 w-4" aria-hidden="true" />{' '}
                     {isEn ? EN_PLAN_DETAIL_UI.backToAll : 'Tutti i materiali per docenti'}
                 </Link>
             </nav>
 
-            <header className="space-y-5">
-                <p className="text-sm font-medium text-primary">
+            <header className="space-y-4">
+                <p className="text-sm font-semibold text-accent">
                     {isEn ? `${EN_PLAN_DETAIL_UI.planPrefix} · ${type}` : `Piano di lezione · ${plan.type}`}
                 </p>
-                <h1 className="text-4xl md:text-5xl font-display font-semibold tracking-tight leading-tight">{title}</h1>
+                <h1 className="text-4xl md:text-5xl font-display font-semibold tracking-tight leading-[1.1] text-balance">{title}</h1>
                 <p className="text-lg text-secondary leading-relaxed">{summary}</p>
-                <ul className="m-0 flex list-none flex-wrap gap-3 p-0 text-sm">
-                    <li className="inline-flex items-center gap-2 rounded-xl border border-border bg-surface px-3 py-1.5">
-                        <Clock className="h-4 w-4 text-primary" aria-hidden="true" /> {plan.duration}{' '}
+                <ul className="m-0 flex list-none flex-wrap gap-2 p-0 text-sm text-secondary">
+                    <li className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-3 py-1">
+                        <Clock className="h-4 w-4 text-accent" aria-hidden="true" /> {plan.duration}{' '}
                         {isEn ? EN_PLAN_DETAIL_UI.minutesUnit : 'minuti'}
                     </li>
-                    <li className="inline-flex items-center gap-2 rounded-xl border border-border bg-surface px-3 py-1.5">
-                        <GraduationCap className="h-4 w-4 text-primary" aria-hidden="true" /> {target}
+                    <li className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-3 py-1">
+                        <GraduationCap className="h-4 w-4 text-accent" aria-hidden="true" /> {target}
                     </li>
-                    <li className="inline-flex items-center gap-2 rounded-xl border border-border bg-surface px-3 py-1.5">
-                        <Users className="h-4 w-4 text-primary" aria-hidden="true" />{' '}
+                    <li className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-3 py-1">
+                        <Users className="h-4 w-4 text-accent" aria-hidden="true" />{' '}
                         {isEn ? EN_PLAN_DETAIL_UI.groupWork : 'Lavoro di gruppo'}
                     </li>
                 </ul>
@@ -626,8 +606,8 @@ export function TeacherPlanPageView({ plan, locale = 'it' }: { plan: TeacherPlan
             <PlanSection title={isEn ? EN_PLAN_DETAIL_UI.phasesHeading : 'Svolgimento'}>
                 <ol className="m-0 list-none space-y-3 p-0">
                     {phases.map((phase, i) => (
-                        <li key={phase.name} className="flex gap-4 rounded-2xl border border-border bg-surface p-4">
-                            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-bold text-primary-foreground print:bg-transparent print:text-foreground print:border print:border-border">
+                        <li key={phase.name} className="flex gap-4 rounded-xl border border-border bg-surface p-4 print:border-none print:p-0">
+                            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-foreground text-sm font-semibold text-background print:bg-transparent print:text-foreground print:border print:border-border">
                                 {i + 1}
                             </span>
                             <div className="space-y-1">
@@ -662,22 +642,22 @@ export function TeacherPlanPageView({ plan, locale = 'it' }: { plan: TeacherPlan
                 <List items={inclusion} />
             </PlanSection>
 
-            <section className="space-y-4 rounded-2xl border-2 border-sos-border bg-sos-bg p-6 break-inside-avoid">
-                <h2 className="text-2xl font-display font-semibold text-foreground print:text-lg">
+            <section className="space-y-3 rounded-xl border border-sos-border bg-sos-bg p-5 md:p-6 break-inside-avoid">
+                <h2 className="text-xl md:text-2xl font-display font-semibold tracking-tight text-foreground print:text-lg">
                     {isEn ? EN_PLAN_DETAIL_UI.safeguardingHeading : 'Se uno studente si confida'}
                 </h2>
                 <List items={safeguarding} />
             </section>
 
             <PlanSection title={isEn ? EN_PLAN_DETAIL_UI.familyMessageHeading : 'Messaggio per le famiglie'}>
-                <blockquote className="m-0 rounded-2xl border-l-4 border-primary bg-surface p-5 text-foreground leading-relaxed">
+                <blockquote className="m-0 rounded-lg border-l-4 border-accent bg-surface-muted p-4 text-foreground leading-relaxed md:p-5">
                     {parentMessage}
                 </blockquote>
                 <p className="text-sm text-muted">
                     {isEn ? EN_PLAN_DETAIL_UI.familyMessageHintBefore : 'Puoi copiarlo nel registro elettronico. Per approfondire, le famiglie trovano la'}{' '}
                     <Link
                         href={isEn ? STATIC_ROUTES.schoolsParents.en : '/scuole/genitori/'}
-                        className="font-semibold text-primary hover:underline"
+                        className="font-semibold text-accent hover:underline underline-offset-4"
                     >
                         {isEn ? EN_PLAN_DETAIL_UI.familyMessageHintLink : 'guida per genitori'}
                     </Link>
@@ -690,11 +670,11 @@ export function TeacherPlanPageView({ plan, locale = 'it' }: { plan: TeacherPlan
                 <p className="text-sm text-muted">
                     {isEn ? EN_PLAN_DETAIL_UI.fullModulePrefix : 'Modulo completo:'}{' '}
                     {isEn ? (
-                        <LocalizedLink href={plan.moduleLink} locale="en" className="font-semibold text-primary hover:underline">
+                        <LocalizedLink href={plan.moduleLink} locale="en" className="font-semibold text-accent hover:underline underline-offset-4">
                             {EN_PLAN_DETAIL_UI.openModuleCta}
                         </LocalizedLink>
                     ) : (
-                        <Link href={plan.moduleLink} className="font-semibold text-primary hover:underline">
+                        <Link href={plan.moduleLink} className="font-semibold text-accent hover:underline underline-offset-4">
                             apri il modulo
                         </Link>
                     )}

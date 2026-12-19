@@ -1,34 +1,49 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { LifeBuoy, X, Phone, ExternalLink, AlertTriangle, MessageSquareHeart } from 'lucide-react'
+import { X, Phone, ExternalLink, AlertTriangle, MessageSquareHeart } from 'lucide-react'
 import { LocalizedLink } from '@/components/ui/LocalizedLink'
 import { useDictionary } from '@/i18n/LocaleContext'
 
+const OPEN_EVENT = 'busssola:open-sos'
+
+/** Apre il pannello SOS (numeri di emergenza) da qualsiasi punto del sito, per esempio dal pulsante SOS del menu. */
+export function openSosDialog() {
+    window.dispatchEvent(new Event(OPEN_EVENT))
+}
+
+/**
+ * Pannello SOS: 112, 1522, 114 e link al Centro SOS.
+ * Non disegna più un pulsante fisso sopra i contenuti: si apre dal pulsante SOS sempre visibile nel menu in alto.
+ */
 export function SOSButton() {
     const [isOpen, setIsOpen] = useState(false)
-    const [mounted, setMounted] = useState(false)
     const dict = useDictionary()
+    const closeRef = useRef<HTMLButtonElement>(null)
 
     useEffect(() => {
-        setMounted(true)
+        const open = () => setIsOpen(true)
+        window.addEventListener(OPEN_EVENT, open)
+        return () => window.removeEventListener(OPEN_EVENT, open)
     }, [])
 
-    if (!mounted) return null
+    useEffect(() => {
+        if (!isOpen) return
+        const previouslyFocused = document.activeElement as HTMLElement | null
+        closeRef.current?.focus()
+        const onKeyDown = (e: KeyboardEvent) => {
+            if (e.key === 'Escape') setIsOpen(false)
+        }
+        window.addEventListener('keydown', onKeyDown)
+        return () => {
+            window.removeEventListener('keydown', onKeyDown)
+            previouslyFocused?.focus?.()
+        }
+    }, [isOpen])
 
     return (
         <>
-            <motion.button
-                onClick={() => setIsOpen(true)}
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                className="fixed bottom-6 right-6 z-50 w-14 h-14 bg-sos text-sos-foreground rounded-full flex items-center justify-center ring-4 ring-background print:hidden"
-                aria-label={dict.sosButton.fabAriaLabel}
-            >
-                <LifeBuoy size={28} />
-            </motion.button>
-
             <AnimatePresence>
                 {isOpen && (
                     <div className="fixed inset-0 z-[60] flex items-center justify-center p-4">
@@ -51,6 +66,7 @@ export function SOSButton() {
                         >
                             <div className="bg-sos text-sos-foreground p-6 relative">
                                 <button
+                                    ref={closeRef}
                                     type="button"
                                     onClick={() => setIsOpen(false)}
                                     className="absolute top-4 right-4 p-2 hover:bg-white/10 rounded-md"
@@ -58,8 +74,8 @@ export function SOSButton() {
                                 >
                                     <X size={20} />
                                 </button>
-                                <div className="flex items-center gap-3 mb-2">
-                                    <AlertTriangle size={28} />
+                                <div className="flex items-center gap-3 mb-2 pr-10">
+                                    <AlertTriangle size={28} className="shrink-0" />
                                     <h2 id="sos-dialog-title" className="text-2xl font-display font-semibold">
                                         {dict.sosButton.dangerTitle}
                                     </h2>
@@ -100,7 +116,7 @@ export function SOSButton() {
                                         <ExternalLink size={12} className="text-muted shrink-0" />
                                     </a>
                                     <LocalizedLink
-                                        href="/moduli/modulo-06-stalking-doxxing/1522-centri-antiviolenza-reddito-liberta-tutele"
+                                        href="/moduli/modulo-06-stalking-doxxing/1522-centri-antiviolenza-reddito-liberta-tutele/"
                                         onClick={() => setIsOpen(false)}
                                         className="flex items-center justify-between px-3 py-2.5 text-xs font-medium border border-border rounded-lg hover:bg-surface-muted text-foreground"
                                     >

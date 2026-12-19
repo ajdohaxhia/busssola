@@ -5,6 +5,13 @@ export interface NavItemSpec {
     label: string
 }
 
+/** Link del footer: una pagina con chiave di rotta oppure un indirizzo italiano. */
+export interface FooterLinkSpec {
+    routeKey?: StaticRouteKey
+    itPath?: string
+    label: string
+}
+
 export interface Dictionary {
     brand: {
         name: string
@@ -18,11 +25,20 @@ export interface Dictionary {
         openMenu: string
         closeMenu: string
         searchLabel: string
+        searchShort: string
         sosLabel: string
         sosMobileCta: string
         italianOnlyBadge: string
         italianOnlyHint: string
+        /** Le 4 voci principali, sempre visibili */
         navItems: NavItemSpec[]
+        moreLabel: string
+        /** Sezioni secondarie: menu «Altro» su computer, elenco nel menu su telefono */
+        moreItems: NavItemSpec[]
+        menuTopicsHeading: string
+        menuMoreHeading: string
+        menuSettingsHeading: string
+        allTopicsLabel: string
     }
     languageSwitcher: {
         groupAriaLabel: string
@@ -42,15 +58,11 @@ export interface Dictionary {
     }
     footer: {
         summarySuffix: string
-        toolsHeading: string
-        areasHeading: string
-        projectHeading: string
-        supportHeading: string
         legalNotice: string
-        toolsLinks: { routeKey: StaticRouteKey; label: string }[]
-        areaLinks: { routeKey?: StaticRouteKey; itPath?: string; label: string }[]
-        projectLinks: { routeKey: StaticRouteKey; label: string }[]
-        supportLinks: { routeKey: StaticRouteKey; label: string }[]
+        topicsHeading: string
+        /** Colonne di link dopo quella degli argomenti */
+        columns: { heading: string; links: FooterLinkSpec[] }[]
+        legalLinks: FooterLinkSpec[]
     }
     festive: {
         footerPrefix: string

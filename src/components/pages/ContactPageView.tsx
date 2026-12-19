@@ -57,7 +57,7 @@ export function ContactPageView({ locale = 'it' }: { locale?: Locale }) {
         : IT_CHANNELS
 
     return (
-        <Container size="md" className="py-16 md:py-24 space-y-16">
+        <Container size="md" className="py-8 md:py-10 space-y-12">
             {/* Hero */}
             <motion.div
                 initial={{ opacity: 0, y: 20 }}

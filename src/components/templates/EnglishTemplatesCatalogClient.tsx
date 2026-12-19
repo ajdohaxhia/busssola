@@ -86,7 +86,7 @@ export function EnglishTemplatesCatalogClient({
                 {list.map((item) => (
                     <LocalizedLink key={item.slug} href={item.enPath} locale="en">
                         <Card className="p-6 h-full space-y-3 hover:border-primary">
-                            <p className="text-xs font-semibold uppercase tracking-wide text-primary">{item.shortTitle}</p>
+                            <p className="text-xs font-semibold text-accent">{item.shortTitle}</p>
                             <h2 className="text-xl font-display font-semibold">{item.title}</h2>
                             <p className="text-sm text-secondary">{item.summary}</p>
                             <p className="text-xs text-muted flex items-center gap-2">

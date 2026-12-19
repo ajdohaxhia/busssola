@@ -29,8 +29,8 @@ export function NotFoundView({ locale: initialLocale = 'it' }: { locale?: Locale
                 transition={{ duration: 0.5 }}
                 className="relative"
             >
-                <div className="w-24 h-24 bg-primary/10 rounded-3xl flex items-center justify-center text-primary mb-4 mx-auto">
-                    <Compass size={48} className="rotate-45" />
+                <div className="w-20 h-20 bg-accent-bg rounded-2xl flex items-center justify-center text-accent mb-4 mx-auto">
+                    <Compass size={40} className="rotate-45" aria-hidden="true" />
                 </div>
                 <h1 className="text-8xl font-display font-bold text-foreground/10 absolute -top-12 left-1/2 -translate-x-1/2 -z-10 select-none">
                     404
@@ -38,7 +38,7 @@ export function NotFoundView({ locale: initialLocale = 'it' }: { locale?: Locale
             </motion.div>
 
             <div className="space-y-4 max-w-lg">
-                <h2 className="text-3xl font-display font-bold text-foreground tracking-tight">
+                <h2 className="text-3xl font-display font-semibold text-foreground tracking-tight">
                     {dict.notFound.title}
                 </h2>
                 <p className="text-lg text-secondary leading-relaxed">
@@ -50,13 +50,13 @@ export function NotFoundView({ locale: initialLocale = 'it' }: { locale?: Locale
                 <div className="flex flex-wrap justify-center gap-4 pt-4">
                     <Link
                         href={STATIC_ROUTES.home.en}
-                        className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-6 py-3 rounded-xl font-bold shadow-lg shadow-primary/20 hover:bg-primary-hover transition-all"
+                        className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-5 py-2.5 rounded-lg font-semibold hover:bg-primary-hover transition-colors"
                     >
                         <Home size={18} /> {dict.notFound.homeLabel}
                     </Link>
                     <Link
                         href={STATIC_ROUTES.about.en}
-                        className="inline-flex items-center gap-2 bg-surface border border-border text-foreground px-6 py-3 rounded-xl font-bold hover:bg-surface-muted transition-all"
+                        className="inline-flex items-center gap-2 bg-surface border border-border text-foreground px-5 py-2.5 rounded-lg font-semibold hover:bg-surface-muted transition-colors"
                     >
                         <Search size={18} /> {dict.notFound.tipsLabel}
                     </Link>
@@ -64,7 +64,7 @@ export function NotFoundView({ locale: initialLocale = 'it' }: { locale?: Locale
                         href={STATIC_ROUTES.home.it}
                         hrefLang="it"
                         data-it-only="true"
-                        className="inline-flex items-center gap-2 bg-surface border border-border text-foreground px-6 py-3 rounded-xl font-bold hover:bg-surface-muted transition-all"
+                        className="inline-flex items-center gap-2 bg-surface border border-border text-foreground px-5 py-2.5 rounded-lg font-semibold hover:bg-surface-muted transition-colors"
                     >
                         <Compass size={18} /> {dict.notFound.guidesLabel}
                         <span className="ml-1 rounded border border-border bg-surface-muted px-1 py-0.5 text-[10px] font-semibold uppercase text-muted" aria-hidden="true">IT</span>
@@ -74,25 +74,25 @@ export function NotFoundView({ locale: initialLocale = 'it' }: { locale?: Locale
                 <div className="flex flex-wrap justify-center gap-4 pt-4">
                     <Link
                         href="/"
-                        className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-6 py-3 rounded-xl font-bold shadow-lg shadow-primary/20 hover:bg-primary-hover transition-all"
+                        className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-5 py-2.5 rounded-lg font-semibold hover:bg-primary-hover transition-colors"
                     >
                         <Home size={18} /> {dict.notFound.homeLabel}
                     </Link>
                     <Link
                         href="/moduli"
-                        className="inline-flex items-center gap-2 bg-surface border border-border text-foreground px-6 py-3 rounded-xl font-bold hover:bg-surface-muted transition-all"
+                        className="inline-flex items-center gap-2 bg-surface border border-border text-foreground px-5 py-2.5 rounded-lg font-semibold hover:bg-surface-muted transition-colors"
                     >
                         <Search size={18} /> {dict.notFound.guidesLabel}
                     </Link>
                     <Link
                         href="/checklist"
-                        className="inline-flex items-center gap-2 bg-surface border border-border text-foreground px-6 py-3 rounded-xl font-bold hover:bg-surface-muted transition-all"
+                        className="inline-flex items-center gap-2 bg-surface border border-border text-foreground px-5 py-2.5 rounded-lg font-semibold hover:bg-surface-muted transition-colors"
                     >
                         <CheckSquare size={18} /> {dict.notFound.checklistsLabel}
                     </Link>
                     <Link
                         href="/tips"
-                        className="inline-flex items-center gap-2 bg-surface border border-border text-foreground px-6 py-3 rounded-xl font-bold hover:bg-surface-muted transition-all"
+                        className="inline-flex items-center gap-2 bg-surface border border-border text-foreground px-5 py-2.5 rounded-lg font-semibold hover:bg-surface-muted transition-colors"
                     >
                         <Zap size={18} /> {dict.notFound.tipsLabel}
                     </Link>
@@ -100,10 +100,10 @@ export function NotFoundView({ locale: initialLocale = 'it' }: { locale?: Locale
             )}
 
             <div className="pt-12 border-t border-border w-full max-w-xs mx-auto">
-                <p className="text-sm text-secondary/60 mb-4 uppercase tracking-widest font-black">{dict.notFound.emergencyEyebrow}</p>
+                <p className="text-sm text-muted mb-2">{dict.notFound.emergencyEyebrow}</p>
                 <Link
                     href={isEn ? STATIC_ROUTES.sos.en : STATIC_ROUTES.sos.it}
-                    className="text-sos font-black flex items-center justify-center gap-2 hover:underline tracking-widest uppercase"
+                    className="text-sos font-semibold flex items-center justify-center gap-2 hover:underline"
                 >
                     {dict.notFound.sosLabel} <ArrowRight size={16} />
                 </Link>

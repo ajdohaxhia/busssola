@@ -9,7 +9,6 @@ import {
     ShieldCheck, AlertTriangle, Landmark, Compass, ArrowRight, Search, FileText,
 } from 'lucide-react'
 import { useGameStore } from '@/store/useGameStore'
-import { Container } from '@/components/ui/Container'
 import { Badge } from '@/components/ui/Badge'
 import { Button } from '@/components/ui/Button'
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs'
@@ -190,7 +189,7 @@ export default function ModuleDetailClient({
           ]
 
     return (
-        <Container size="lg" className="py-12 space-y-12 min-h-screen">
+        <div className="space-y-12 pt-6 pb-8 md:pt-8">
             <Breadcrumbs items={breadcrumbs} />
 
             {/* OVERVIEW HERO */}
@@ -198,20 +197,18 @@ export default function ModuleDetailClient({
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6 }}
-                className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16"
+                className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12"
             >
                 {/* Left Col: Main Info */}
-                <div className="lg:col-span-7 space-y-10 flex flex-col justify-center text-left">
+                <div className="flex flex-col justify-center space-y-6 text-left lg:col-span-7">
                     {isSos && (
-                        <div className="bg-sos text-white rounded-[2rem] p-8 flex items-start gap-6 shadow-xl shadow-sos/20">
-                            <div className="bg-white/20 p-4 rounded-2xl shrink-0">
-                                <ShieldAlert className="w-8 h-8" />
-                            </div>
+                        <div className="flex items-start gap-3 rounded-xl border border-sos-border bg-sos-bg p-4 md:p-5">
+                            <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-sos" aria-hidden="true" />
                             <div className="space-y-2">
-                                <h4 className="font-black uppercase tracking-widest text-xs opacity-70">
+                                <h4 className="text-sm font-semibold text-sos">
                                     {isEn ? 'Ongoing emergency?' : 'Emergenza in corso?'}
                                 </h4>
-                                <p className="text-xl font-bold leading-tight">
+                                <p className="leading-relaxed text-foreground">
                                     {isEn
                                         ? 'Follow immediate response protocols calmly.'
                                         : 'Segui i protocolli di reazione immediata con calma.'}
@@ -219,32 +216,32 @@ export default function ModuleDetailClient({
                                 <LocalizedLink
                                     routeKey="sos"
                                     locale={locale}
-                                    className="inline-flex items-center gap-2 font-black uppercase tracking-widest text-xs bg-white text-sos px-4 py-2 rounded-xl mt-2 hover:bg-white/90 transition-all"
+                                    className="inline-flex items-center gap-2 rounded-md bg-sos px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-sos-hover"
                                 >
-                                    {isEn ? 'Open SOS Centre' : 'Vai al Centro SOS'} <ArrowRight className="w-4 h-4" />
+                                    {isEn ? 'Open SOS Centre' : 'Vai al Centro SOS'} <ArrowRight className="h-4 w-4" aria-hidden="true" />
                                 </LocalizedLink>
                             </div>
                         </div>
                     )}
 
-                    <div className="space-y-6">
-                        <div className="flex flex-wrap items-center gap-3">
-                            <Badge variant="muted" className="px-3 py-1 font-black uppercase tracking-widest text-[10px]">
+                    <div className="space-y-4">
+                        <div className="flex flex-wrap items-center gap-2">
+                            <Badge variant="muted" className="px-2.5 py-1 font-medium capitalize tracking-normal">
                                 {difficultyLabel}
                             </Badge>
-                            <Badge variant="outline" className="text-primary border-primary/20 px-3 py-1 font-black uppercase tracking-widest text-[10px] bg-primary/5 flex items-center gap-1.5 shadow-sm">
-                                <ShieldCheck className="w-3.5 h-3.5" /> {isEn ? 'Verified' : 'Verificato'}
+                            <Badge variant="outline" className="flex items-center gap-1.5 border-accent-border bg-accent-bg px-2.5 py-1 font-medium normal-case tracking-normal text-accent">
+                                <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" /> {isEn ? 'Verified' : 'Verificato'}
                             </Badge>
                         </div>
 
-                        <h1 className="text-4xl md:text-7xl font-display font-black tracking-tight text-foreground leading-[1.05]">
+                        <h1 className="text-3xl md:text-5xl font-display font-semibold tracking-tight leading-[1.1] text-foreground text-balance">
                             {displayTitle}
                         </h1>
-                        <p className="text-xl md:text-2xl text-secondary leading-relaxed font-medium max-w-2xl">
+                        <p className="max-w-2xl text-lg md:text-xl leading-relaxed text-secondary">
                             {isEn && enTranslation ? enTranslation.description : currentModule.description}
                         </p>
                         {isEn && (
-                            <div className="rounded-xl border border-border bg-surface p-4 text-xs text-secondary space-y-1.5">
+                            <div className="space-y-1 rounded-lg border border-border bg-surface px-4 py-3 text-xs text-muted">
                                 <p className="font-semibold text-foreground">
                                     This is a courtesy translation. The official Italian sources prevail.
                                 </p>
@@ -255,11 +252,11 @@ export default function ModuleDetailClient({
                         )}
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-4 pt-4">
+                    <div className="flex flex-wrap items-center gap-3">
                         {publishedLessons.length > 0 ? (
-                            <Button asChild size="lg" className="rounded-2xl h-16 px-10 text-lg shadow-2xl shadow-primary/30 font-black uppercase tracking-widest active:scale-95 transition-all">
+                            <Button asChild>
                                 <LocalizedLink href={lessonPath(currentModule.id, publishedLessons[0])} locale={locale}>
-                                    <Play className="w-5 h-5 mr-3 fill-current" />
+                                    <Play className="mr-2 h-4 w-4 fill-current" aria-hidden="true" />
                                     {(moduleProgress.lessonsViewed?.length || 0) > 0
                                         ? isEn
                                             ? 'Resume'
@@ -270,22 +267,22 @@ export default function ModuleDetailClient({
                                 </LocalizedLink>
                             </Button>
                         ) : (
-                            <div className="bg-surface-muted border-2 border-dashed border-border p-6 rounded-2xl text-secondary flex items-center gap-3 font-bold">
-                                <AlertTriangle className="w-6 h-6" />{' '}
+                            <div className="flex items-center gap-2 rounded-lg border border-dashed border-border bg-surface-muted px-4 py-3 text-sm font-medium text-secondary">
+                                <AlertTriangle className="h-4 w-4 shrink-0" aria-hidden="true" />{' '}
                                 {isEn ? 'Module under source review' : 'Modulo in fase di revisione'}
                             </div>
                         )}
 
                         {progressPercent > 0 && (
-                            <div className="flex flex-col gap-1 px-6 py-3 bg-surface border border-border rounded-2xl shadow-sm">
-                                <span className="text-[10px] font-black uppercase tracking-widest text-secondary/40">
+                            <div className="flex flex-col gap-1 rounded-lg border border-border bg-surface px-4 py-2">
+                                <span className="text-xs font-semibold text-muted">
                                     {isEn ? 'Progress' : 'Progresso'}
                                 </span>
                                 <div className="flex items-center gap-3">
-                                    <div className="w-32 h-2 bg-surface-muted rounded-full overflow-hidden text-left">
-                                        <div className="h-full bg-primary" style={{ width: `${progressPercent}%` }} />
+                                    <div className="h-1.5 w-32 overflow-hidden rounded-full bg-border text-left">
+                                        <div className="h-full bg-accent" style={{ width: `${progressPercent}%` }} />
                                     </div>
-                                    <span className="text-sm font-black text-primary">{Math.round(progressPercent)}%</span>
+                                    <span className="text-sm font-semibold text-foreground">{Math.round(progressPercent)}%</span>
                                 </div>
                             </div>
                         )}
@@ -294,58 +291,47 @@ export default function ModuleDetailClient({
 
                 {/* Right Col: Practical Metadata Card */}
                 <div className="lg:col-span-5">
-                    <div className="w-full bg-surface border border-border rounded-[3rem] p-10 space-y-10 shadow-sm relative overflow-hidden group hover:shadow-xl transition-all">
-                        <div className="absolute top-0 right-0 p-12 opacity-[0.03] pointer-events-none group-hover:scale-110 transition-transform">
-                            <Compass size={200} />
-                        </div>
-                        <div className="relative z-10 space-y-8">
-                            <h3 className="text-xs font-black text-secondary/40 uppercase tracking-[0.3em] border-b border-border pb-4">
-                                {isEn ? 'Useful Info' : 'Info Utili'}
-                            </h3>
-                            <ul className="space-y-8 m-0 p-0 list-none text-left">
-                                <li className="flex items-start gap-5">
-                                    <div className="bg-primary/5 border border-primary/10 p-3 rounded-2xl shrink-0 text-primary">
-                                        <Users className="w-6 h-6" strokeWidth={2.5} />
-                                    </div>
-                                    <div className="space-y-1">
-                                        <p className="text-sm font-black text-foreground uppercase tracking-wider">
-                                            {isEn ? 'Who it is for' : 'Per chi è'}
+                    <div className="w-full space-y-4 rounded-xl border border-border bg-surface p-5 md:p-6">
+                        <h3 className="text-lg font-display font-semibold text-foreground">
+                            {isEn ? 'Useful Info' : 'Info Utili'}
+                        </h3>
+                        <ul className="m-0 list-none space-y-4 p-0 text-left">
+                            <li className="flex items-start gap-3">
+                                <Users className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
+                                <div className="space-y-0.5">
+                                    <p className="text-xs font-semibold text-muted">
+                                        {isEn ? 'Who it is for' : 'Per chi è'}
+                                    </p>
+                                    <p className="text-sm leading-relaxed text-foreground">{audience}</p>
+                                </div>
+                            </li>
+                            {(enTranslation?.mainEntity || currentModule.mainEntity) && (
+                                <li className="flex items-start gap-3">
+                                    <Landmark className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
+                                    <div className="space-y-0.5">
+                                        <p className="text-xs font-semibold text-muted">
+                                            {isEn ? 'Main Authority' : 'Ente Principale'}
                                         </p>
-                                        <p className="text-sm text-secondary leading-relaxed font-medium">{audience}</p>
-                                    </div>
-                                </li>
-                                {(enTranslation?.mainEntity || currentModule.mainEntity) && (
-                                    <li className="flex items-start gap-5">
-                                        <div className="bg-primary/5 border border-primary/10 p-3 rounded-2xl shrink-0 text-primary">
-                                            <Landmark className="w-6 h-6" strokeWidth={2.5} />
-                                        </div>
-                                        <div className="space-y-1">
-                                            <p className="text-sm font-black text-foreground uppercase tracking-wider">
-                                                {isEn ? 'Main Authority' : 'Ente Principale'}
-                                            </p>
-                                            <p className="text-sm text-secondary leading-relaxed font-medium">
-                                                {isEn && enTranslation?.mainEntity ? enTranslation.mainEntity : currentModule.mainEntity}
-                                            </p>
-                                        </div>
-                                    </li>
-                                )}
-                                <li className="flex items-start gap-5">
-                                    <div className="bg-primary/5 border border-primary/10 p-3 rounded-2xl shrink-0 text-primary">
-                                        <Clock className="w-6 h-6" strokeWidth={2.5} />
-                                    </div>
-                                    <div className="space-y-1">
-                                        <p className="text-sm font-black text-foreground uppercase tracking-wider">
-                                            {isEn ? 'Estimated time' : 'Tempo stimato'}
-                                        </p>
-                                        <p className="text-sm text-secondary leading-relaxed font-medium">
-                                            {isEn
-                                                ? `Around ${totalMinutes} minutes to read all ${publishedLessons.length} English guides.`
-                                                : `Circa ${totalMinutes} minuti per completare le ${publishedLessons.length} guide.`}
+                                        <p className="text-sm leading-relaxed text-foreground">
+                                            {isEn && enTranslation?.mainEntity ? enTranslation.mainEntity : currentModule.mainEntity}
                                         </p>
                                     </div>
                                 </li>
-                            </ul>
-                        </div>
+                            )}
+                            <li className="flex items-start gap-3">
+                                <Clock className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
+                                <div className="space-y-0.5">
+                                    <p className="text-xs font-semibold text-muted">
+                                        {isEn ? 'Estimated time' : 'Tempo stimato'}
+                                    </p>
+                                    <p className="text-sm leading-relaxed text-foreground">
+                                        {isEn
+                                            ? `Around ${totalMinutes} minutes to read all ${publishedLessons.length} English guides.`
+                                            : `Circa ${totalMinutes} minuti per completare le ${publishedLessons.length} guide.`}
+                                    </p>
+                                </div>
+                            </li>
+                        </ul>
                     </div>
                 </div>
             </motion.header>
@@ -355,14 +341,14 @@ export default function ModuleDetailClient({
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.2 }}
-                className="space-y-10"
+                className="space-y-6"
             >
-                <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b-2 border-border">
-                    <div className="space-y-2 text-left">
-                        <h2 className="text-3xl font-display font-black text-foreground tracking-tight uppercase tracking-tighter">
+                <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+                    <div className="space-y-1 text-left">
+                        <h2 className="text-2xl md:text-3xl font-display font-semibold tracking-tight text-foreground">
                             {isEn ? 'Step-by-step guides' : 'Piano delle guide'}
                         </h2>
-                        <p className="text-lg text-secondary font-medium">
+                        <p className="text-secondary">
                             {isEn
                                 ? 'Follow in order or search for a specific procedure.'
                                 : "Segui l'ordine cronologico o cerca una scheda specifica."}
@@ -382,7 +368,7 @@ export default function ModuleDetailClient({
                     variants={containerVariants}
                     initial="hidden"
                     animate="visible"
-                    className="grid grid-cols-1 md:grid-cols-2 gap-6"
+                    className="grid grid-cols-1 gap-3 md:grid-cols-2"
                 >
                     {filteredLessons.length > 0 ? (
                         filteredLessons.map((lesson, idx) => {
@@ -399,32 +385,32 @@ export default function ModuleDetailClient({
                                     <LocalizedLink
                                         href={lessonPath(currentModule.id, lesson)}
                                         locale={locale}
-                                        className="group block overflow-hidden rounded-[2.5rem] bg-surface border-2 border-border hover:border-primary/40 hover:shadow-2xl transition-all p-8 h-full relative"
+                                        className="group block h-full rounded-xl border border-border bg-surface p-4 transition-colors hover:border-foreground/30 md:p-5"
                                     >
-                                        <div className="flex items-start gap-6 text-left">
-                                            <div className="w-12 h-12 shrink-0 rounded-2xl bg-surface-muted border-2 border-border flex items-center justify-center text-lg font-black text-secondary/40 group-hover:bg-primary group-hover:text-primary-foreground group-hover:border-primary transition-all shadow-inner">
+                                        <div className="flex items-start gap-4 text-left">
+                                            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-foreground text-sm font-semibold text-background">
                                                 {idx + 1}
-                                            </div>
-                                            <div className="w-full space-y-4">
-                                                <div className="flex items-start justify-between gap-4 text-left">
-                                                    <h3 className="font-display font-black text-foreground group-hover:text-primary transition-colors leading-tight text-xl tracking-tight">
+                                            </span>
+                                            <div className="min-w-0 flex-1 space-y-2">
+                                                <div className="flex items-start justify-between gap-3 text-left">
+                                                    <h3 className="text-lg font-display font-semibold leading-snug text-foreground group-hover:underline underline-offset-4">
                                                         {lesson.title}
                                                     </h3>
                                                     {isLessonCompleted && (
-                                                        <div className="bg-emerald-100 text-emerald-600 p-1.5 rounded-full shrink-0 shadow-sm border border-emerald-200">
-                                                            <CheckCircle className="w-4 h-4" strokeWidth={3} />
+                                                        <div className="shrink-0 rounded-full bg-success-bg p-1 text-success">
+                                                            <CheckCircle className="h-4 w-4" aria-hidden="true" />
                                                         </div>
                                                     )}
                                                 </div>
-                                                <p className="text-base text-secondary line-clamp-2 leading-relaxed font-medium opacity-80">
+                                                <p className="line-clamp-2 text-sm leading-relaxed text-secondary">
                                                     {lesson.summary}
                                                 </p>
-                                                <div className="flex items-center gap-4 text-[10px] font-black text-secondary/40 pt-2 uppercase tracking-widest">
-                                                    <span className="flex items-center gap-1.5 bg-surface-muted px-2 py-1 rounded-md shadow-sm border border-border/60">
-                                                        <Clock className="w-3.5 h-3.5" /> {lesson.estimatedMinutes} MIN
+                                                <div className="flex flex-wrap items-center gap-x-4 gap-y-1 pt-1 text-xs text-muted">
+                                                    <span className="inline-flex items-center gap-1.5">
+                                                        <Clock className="h-3.5 w-3.5" aria-hidden="true" /> {lesson.estimatedMinutes} min
                                                     </span>
-                                                    <span className="flex items-center gap-1.5 bg-surface-muted px-2 py-1 rounded-md shadow-sm border border-border/60">
-                                                        <Compass className="w-3.5 h-3.5" /> {levelLabel}
+                                                    <span className="inline-flex items-center gap-1.5 capitalize">
+                                                        <Compass className="h-3.5 w-3.5" aria-hidden="true" /> {levelLabel}
                                                     </span>
                                                 </div>
                                             </div>
@@ -434,14 +420,14 @@ export default function ModuleDetailClient({
                             )
                         })
                     ) : (
-                        <div className="col-span-full py-24 text-center bg-surface border-4 border-dashed border-border rounded-[4rem]">
-                            <div className="w-20 h-20 bg-surface-muted flex items-center justify-center rounded-full mx-auto mb-6 text-secondary/20">
-                                <Search size={64} />
+                        <div className="col-span-full rounded-xl border border-dashed border-border bg-surface px-6 py-12 text-center">
+                            <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-surface-muted text-muted">
+                                <Search className="h-5 w-5" aria-hidden="true" />
                             </div>
-                            <h3 className="text-2xl font-bold text-foreground mb-2">
+                            <h3 className="text-lg font-display font-semibold text-foreground">
                                 {isEn ? 'No guides found' : 'Nessuna scheda trovata'}
                             </h3>
-                            <p className="text-secondary font-medium">
+                            <p className="mt-1 text-sm text-secondary">
                                 {isEn ? 'Try adjusting your search terms.' : 'Prova a cambiare i termini della ricerca.'}
                             </p>
                         </div>
@@ -451,29 +437,29 @@ export default function ModuleDetailClient({
 
             {/* Held-back lessons available in Italian while official source review is completed */}
             {isEn && italianOnlyLessons.length > 0 && (
-                <section className="space-y-6 pt-4 border-t border-border">
-                    <div className="space-y-2 text-left">
-                        <h2 className="text-2xl font-display font-bold text-foreground">
+                <section className="space-y-4 border-t border-border pt-8">
+                    <div className="space-y-1 text-left">
+                        <h2 className="text-2xl md:text-3xl font-display font-semibold tracking-tight text-foreground">
                             Available only in Italian for now
                         </h2>
-                        <p className="text-sm text-secondary max-w-3xl">
+                        <p className="max-w-3xl text-sm text-secondary">
                             These procedures are temporarily held back from the English edition while fee, timing or official portal details are updated against Italian government sources. You can still read the Italian pages directly:
                         </p>
                     </div>
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
                         {italianOnlyLessons.map(({ baseLesson, summary }) => (
                             <LocalizedLink
                                 key={baseLesson.id}
                                 href={lessonPath(currentModule.id, baseLesson)}
                                 locale="en"
-                                className="rounded-2xl border border-border bg-surface p-6 space-y-2 hover:border-primary transition-all block text-left"
+                                className="group block space-y-1.5 rounded-xl border border-border bg-surface p-4 text-left transition-colors hover:border-foreground/30 md:p-5"
                             >
                                 <div className="flex items-center justify-between gap-2">
-                                    <h3 className="font-display font-bold text-foreground leading-snug">
+                                    <h3 className="text-lg font-display font-semibold leading-snug text-foreground group-hover:underline underline-offset-4">
                                         {summary.title}
                                     </h3>
                                 </div>
-                                <p className="text-xs text-secondary leading-relaxed">{summary.summary}</p>
+                                <p className="text-sm leading-relaxed text-secondary">{summary.summary}</p>
                             </LocalizedLink>
                         ))}
                     </div>
@@ -482,12 +468,12 @@ export default function ModuleDetailClient({
 
             {/* Related Document Kits */}
             {isEn && relatedTemplates.length > 0 && (
-                <section className="space-y-4 pt-4 border-t border-border text-left">
-                    <h2 className="text-2xl font-display font-bold text-foreground flex items-center gap-2">
-                        <FileText className="w-5 h-5 text-primary" aria-hidden="true" />
+                <section className="space-y-4 border-t border-border pt-8 text-left">
+                    <h2 className="flex items-center gap-2 text-2xl md:text-3xl font-display font-semibold tracking-tight text-foreground">
+                        <FileText className="h-5 w-5 shrink-0 text-accent" aria-hidden="true" />
                         Related Document Kits
                     </h2>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
                         {relatedTemplates.map((tpl) => {
                             const href = resolvePathForLocale(`/modelli/${tpl.slug}/`, 'en').href
                             return (
@@ -495,12 +481,12 @@ export default function ModuleDetailClient({
                                     key={tpl.slug}
                                     href={href}
                                     locale="en"
-                                    className="rounded-2xl border border-border bg-surface p-6 space-y-2 hover:border-primary transition-all block"
+                                    className="group block space-y-1.5 rounded-xl border border-border bg-surface p-4 transition-colors hover:border-foreground/30 md:p-5"
                                 >
-                                    <p className="text-xs font-semibold uppercase tracking-wider text-primary">
+                                    <p className="text-xs font-semibold text-accent">
                                         {tpl.shortTitle} · {tpl.estimatedMinutes} min
                                     </p>
-                                    <h3 className="font-display font-bold text-lg text-foreground">{tpl.title}</h3>
+                                    <h3 className="text-lg font-display font-semibold leading-snug text-foreground group-hover:underline underline-offset-4">{tpl.title}</h3>
                                     <p className="text-sm text-secondary">{tpl.summary}</p>
                                 </LocalizedLink>
                             )
@@ -511,15 +497,15 @@ export default function ModuleDetailClient({
 
             {/* REVISION FOOTER (IT) */}
             {!isEn && publishedLessons.length < currentModule.lessons.length && (
-                <div className="bg-amber-50/50 border-2 border-amber-100 rounded-[2.5rem] p-8 text-center shadow-sm">
-                    <p className="text-sm text-amber-900/60 font-bold uppercase tracking-widest flex items-center justify-center gap-3">
-                        <AlertTriangle className="w-5 h-5 text-amber-500" /> Nota sulla pubblicazione
+                <div className="rounded-xl border border-warning/25 bg-warning-bg p-4 md:p-5">
+                    <p className="flex items-center gap-2 text-sm font-semibold text-warning">
+                        <AlertTriangle className="h-4 w-4 shrink-0" aria-hidden="true" /> Nota sulla pubblicazione
                     </p>
-                    <p className="text-sm text-amber-900/60 font-medium mt-2">
+                    <p className="mt-2 text-sm leading-relaxed text-secondary">
                         Alcune lezioni di questo modulo sono attualmente in fase di revisione fonti (Quality Gate) e verranno pubblicate a breve.
                     </p>
                 </div>
             )}
-        </Container>
+        </div>
     )
 }

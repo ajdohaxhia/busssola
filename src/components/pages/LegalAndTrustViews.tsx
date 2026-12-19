@@ -10,7 +10,7 @@ export function PrivacyPageView({ locale = 'it' }: { locale?: Locale }) {
     if (locale === 'en') {
         const en = EN_TRUST_PAGES.privacy
         return (
-            <Container size="md" className="py-16 space-y-12">
+            <Container size="md" className="py-8 md:py-10 space-y-10">
                 <header className="space-y-4">
                     <h1 className="text-4xl md:text-5xl font-display font-bold text-foreground tracking-tight">{en.title}</h1>
                     <p className="text-xl text-secondary leading-relaxed">{en.subtitle}</p>
@@ -47,7 +47,7 @@ export function PrivacyPageView({ locale = 'it' }: { locale?: Locale }) {
                     </section>
 
                     <div className="bg-primary/5 border border-primary/10 p-8 rounded-2xl space-y-4">
-                        <p className="text-xs text-muted-foreground uppercase tracking-widest font-bold">
+                        <p className="text-xs text-muted">
                             {en.lastUpdatedLabel} {siteStats.lastUpdatedAt}
                         </p>
                         <h3 className="text-lg font-bold text-primary">{en.questionsTitle}</h3>
@@ -64,7 +64,7 @@ export function PrivacyPageView({ locale = 'it' }: { locale?: Locale }) {
     }
 
     return (
-        <Container size="md" className="py-16 space-y-12">
+        <Container size="md" className="py-8 md:py-10 space-y-10">
             <header className="space-y-4">
                 <h1 className="text-4xl md:text-5xl font-display font-bold text-foreground tracking-tight">Privacy Policy</h1>
                 <p className="text-xl text-secondary leading-relaxed">
@@ -112,7 +112,7 @@ export function PrivacyPageView({ locale = 'it' }: { locale?: Locale }) {
                 </section>
 
                 <div className="bg-primary/5 border border-primary/10 p-8 rounded-2xl space-y-4">
-                    <p className="text-xs text-muted-foreground uppercase tracking-widest font-bold">Ultimo aggiornamento: {siteStats.lastUpdatedAt}</p>
+                    <p className="text-xs text-muted">Ultimo aggiornamento: {siteStats.lastUpdatedAt}</p>
                     <h3 className="text-lg font-bold text-primary">Domande sulla privacy?</h3>
                     <p className="text-sm">Busssola è un progetto informativo. Per comunicazioni relative ai dati: <a href="mailto:info@adelajdo.com" className="font-semibold underline">info@adelajdo.com</a>.</p>
                 </div>
@@ -129,7 +129,7 @@ export function TermsPageView({ locale = 'it' }: { locale?: Locale }) {
     if (locale === 'en') {
         const en = EN_TRUST_PAGES.terms
         return (
-            <Container size="md" className="py-16 space-y-12">
+            <Container size="md" className="py-8 md:py-10 space-y-10">
                 <header className="space-y-4">
                     <h1 className="text-4xl md:text-5xl font-display font-bold text-foreground tracking-tight">{en.title}</h1>
                     <p className="text-xl text-secondary leading-relaxed">{en.subtitle}</p>
@@ -162,7 +162,7 @@ export function TermsPageView({ locale = 'it' }: { locale?: Locale }) {
     }
 
     return (
-        <Container size="md" className="py-16 space-y-12">
+        <Container size="md" className="py-8 md:py-10 space-y-10">
             <header className="space-y-4">
                 <h1 className="text-4xl md:text-5xl font-display font-bold text-foreground tracking-tight">Termini d&apos;Uso</h1>
                 <p className="text-xl text-secondary leading-relaxed">
@@ -208,7 +208,7 @@ export function AccessibilityPageView({ locale = 'it' }: { locale?: Locale }) {
         const en = EN_TRUST_PAGES.accessibility
         const icons = [Type, Keyboard]
         return (
-            <Container size="md" className="py-16 space-y-12">
+            <Container size="md" className="py-8 md:py-10 space-y-10">
                 <header className="space-y-4">
                     <h1 className="text-4xl md:text-5xl font-display font-bold text-foreground tracking-tight">{en.title}</h1>
                     <p className="text-xl text-secondary leading-relaxed">{en.subtitle}</p>
@@ -254,7 +254,7 @@ export function AccessibilityPageView({ locale = 'it' }: { locale?: Locale }) {
     }
 
     return (
-        <Container size="md" className="py-16 space-y-12">
+        <Container size="md" className="py-8 md:py-10 space-y-10">
             <header className="space-y-4">
                 <h1 className="text-4xl md:text-5xl font-display font-bold text-foreground tracking-tight">Dichiarazione di Accessibilità</h1>
                 <p className="text-xl text-secondary leading-relaxed">
@@ -375,7 +375,7 @@ export function EditorialMethodPageView({ locale = 'it' }: { locale?: Locale }) 
         { icon: Heart, cls: 'bg-sos/10 text-sos' },
     ]
     return (
-        <Container size="md" className="py-16 space-y-12">
+        <Container size="md" className="py-8 md:py-10 space-y-10">
             <header className="space-y-4">
                 <h1 className="text-4xl md:text-5xl font-display font-bold text-foreground tracking-tight">{t.title}</h1>
                 <p className="text-xl text-secondary leading-relaxed">{t.subtitle}</p>
@@ -458,7 +458,7 @@ export function HelpPageView({ locale = 'it' }: { locale?: Locale }) {
           ]
 
     return (
-        <Container size="md" className="py-16 md:py-24 space-y-16 min-h-screen">
+        <Container size="md" className="py-8 md:py-10 space-y-12">
             <header className="space-y-6 text-center pb-12 border-b border-border">
                 <div className="inline-flex items-center justify-center w-20 h-20 rounded-2xl bg-primary/10 text-primary mb-4 p-5">
                     <HelpCircle size={40} className="w-full h-full" />
@@ -499,12 +499,11 @@ export function HelpPageView({ locale = 'it' }: { locale?: Locale }) {
                 <LocalizedLink
                     routeKey="contact"
                     locale={locale}
-                    className="block p-8 md:p-10 rounded-[2.5rem] bg-foreground text-background text-center relative overflow-hidden group hover:scale-[1.02] transition-transform"
+                    className="block p-6 md:p-8 rounded-xl bg-foreground text-background text-center relative overflow-hidden group hover:bg-primary-hover transition-colors"
                 >
-                    <div className="absolute inset-0 bg-primary/10 transition-opacity group-hover:bg-primary/20" />
-                    <div className="relative z-10 space-y-4">
-                        <div className="w-16 h-16 bg-background rounded-full text-foreground flex items-center justify-center mx-auto mb-6 shadow-sm">
-                            <MessagesSquare size={28} />
+                                        <div className="relative z-10 space-y-3">
+                        <div className="w-12 h-12 bg-background rounded-full text-foreground flex items-center justify-center mx-auto mb-2">
+                            <MessagesSquare size={22} aria-hidden="true" />
                         </div>
                         <h2 className="text-2xl md:text-3xl font-display font-semibold tracking-tight">
                             {isEn ? en.contactTitle : 'Non trovi quello che cerchi?'}
@@ -512,7 +511,7 @@ export function HelpPageView({ locale = 'it' }: { locale?: Locale }) {
                         <p className="text-background/80 text-lg leading-relaxed max-w-xl mx-auto">
                             {isEn ? en.contactBody : 'Usa la pagina contatti per inviare una domanda diretta al nostro team. Ti risponderemo il prima possibile.'}
                         </p>
-                        <div className="pt-2 font-semibold flex items-center justify-center gap-2 group-hover:text-primary transition-colors">
+                        <div className="pt-2 font-semibold flex items-center justify-center gap-2">
                             {isEn ? en.contactCta : 'Vai ai Contatti'} <ChevronRight size={18} />
                         </div>
                     </div>
@@ -528,7 +527,7 @@ export function TransparencyPageView({ locale = 'it' }: { locale?: Locale }) {
     if (locale === 'en') {
         const en = EN_TRUST_PAGES.transparency
         return (
-            <Container size="md" className="py-16 space-y-12">
+            <Container size="md" className="py-8 md:py-10 space-y-10">
                 <header className="space-y-4">
                     <h1 className="text-4xl md:text-5xl font-display font-bold text-foreground tracking-tight">{en.title}</h1>
                     <p className="text-xl text-secondary leading-relaxed">{en.subtitle}</p>
@@ -588,7 +587,7 @@ export function TransparencyPageView({ locale = 'it' }: { locale?: Locale }) {
     }
 
     return (
-        <Container size="md" className="py-16 space-y-12">
+        <Container size="md" className="py-8 md:py-10 space-y-10">
             <header className="space-y-4">
                 <h1 className="text-4xl md:text-5xl font-display font-bold text-foreground tracking-tight">Trasparenza</h1>
                 <p className="text-xl text-secondary leading-relaxed">

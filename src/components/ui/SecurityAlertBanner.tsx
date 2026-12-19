@@ -26,7 +26,7 @@ export function SecurityAlertBanner({ variant = 'home', locale = 'it' }: Securit
                     </div>
                     <div>
                         <div className="flex items-center gap-2 flex-wrap">
-                            <span className="text-[10px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-700 dark:text-amber-300">
+                            <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-700 dark:text-amber-300">
                                 {box.activeBadge[locale]}
                             </span>
                             <span className="text-xs text-muted">{box.sourcesNote[locale]}</span>

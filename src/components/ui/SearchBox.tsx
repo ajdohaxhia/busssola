@@ -14,13 +14,14 @@ interface SearchBoxProps {
 export function SearchBox({ value, onChange, placeholder = "Cerca...", className }: SearchBoxProps) {
     return (
         <div className={cn("relative group w-full", className)}>
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-secondary transition-colors group-focus-within:text-primary" />
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted transition-colors group-focus-within:text-foreground" aria-hidden="true" />
             <input
                 type="text"
                 placeholder={placeholder}
                 value={value}
                 onChange={(e) => onChange(e.target.value)}
-                className="w-full bg-surface border border-border rounded-2xl h-14 pl-12 pr-4 text-base font-medium text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary focus:ring-4 focus:ring-primary/5 transition-all shadow-sm"
+                aria-label={placeholder}
+                className="w-full bg-surface border border-border rounded-xl h-12 pl-12 pr-4 text-base text-foreground placeholder:text-muted focus:outline-none focus:border-foreground/40 transition-colors"
             />
         </div>
     )

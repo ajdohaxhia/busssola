@@ -26,7 +26,6 @@ import {
     X,
 } from 'lucide-react'
 import { toast } from 'sonner'
-import { Badge } from '@/components/ui/Badge'
 import { Button } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
 import { Container } from '@/components/ui/Container'
@@ -41,6 +40,7 @@ import { EN_CHECKLISTS_PAGE, EN_GLOSSARY_PAGE, EN_PROFILE_PAGE, EN_SOURCES_PAGE 
 import type { Locale } from '@/i18n/locales'
 import { LESSON_ROUTES, resolvePathForLocale, STATIC_ROUTES } from '@/i18n/routes'
 import { getCategoryLabel } from '@/lib/categories'
+import { displayModuleTitle } from '@/lib/moduleTitle'
 import { absoluteUrl, breadcrumbStructuredData } from '@/lib/seo-core'
 import { cn } from '@/lib/utils'
 import { useGameStore } from '@/store/useGameStore'
@@ -138,6 +138,30 @@ const IT_GLOSSARY_CATEGORIES = [
     { id: 'mobilita', label: 'Mobilità' },
 ]
 
+/** Pannello dei filtri: leggero, senza ombre, nascosto in stampa. */
+const FILTER_PANEL =
+    'grid grid-cols-1 items-start gap-6 rounded-xl border border-border bg-surface p-5 text-left md:grid-cols-2 md:p-6 print:hidden'
+
+/** Etichetta piccola sopra un campo dei filtri. */
+const FILTER_LABEL = 'flex items-center gap-1.5 text-xs font-semibold text-muted'
+
+/** Riquadro tratteggiato per le ricerche senza risultati. */
+const EMPTY_STATE =
+    'col-span-full flex flex-col items-center rounded-xl border border-dashed border-border bg-surface px-6 py-16 text-center'
+
+/** Link testuale piccolo, in colore accento. */
+const TEXT_LINK = 'inline-flex items-center gap-1 text-sm font-semibold text-accent hover:underline underline-offset-4'
+
+/** Filtro a pillola: quello attivo è pieno, gli altri restano leggeri. */
+function chipClass(active: boolean) {
+    return cn(
+        'rounded-full border px-3 py-1.5 text-sm transition-colors',
+        active
+            ? 'border-foreground bg-foreground text-background'
+            : 'border-border bg-surface text-secondary hover:border-foreground/40 hover:text-foreground',
+    )
+}
+
 export function GlossaryPageView({ locale = 'it' }: { locale?: Locale }) {
     const isEn = locale === 'en'
     const [searchQuery, setSearchQuery] = useState('')
@@ -161,7 +185,7 @@ export function GlossaryPageView({ locale = 'it' }: { locale?: Locale }) {
     const glossaryPath = isEn ? STATIC_ROUTES.glossary.en : '/glossario/'
 
     return (
-        <Container size="lg" className="py-12 space-y-12">
+        <Container size="lg" className="py-8 md:py-12 space-y-10">
             <JsonLd data={breadcrumbStructuredData([{ name: isEn ? 'Glossary' : 'Glossario', path: glossaryPath }])} />
             <JsonLd
                 data={{
@@ -193,57 +217,48 @@ export function GlossaryPageView({ locale = 'it' }: { locale?: Locale }) {
             />
 
             {isEn && (
-                <p className="text-xs text-secondary rounded-xl border border-border bg-surface p-4">
+                <p className="rounded-lg border border-border bg-surface px-4 py-2 text-xs text-muted">
                     {EN_GLOSSARY_PAGE.courtesyNotice}
                 </p>
             )}
 
-            <div className="bg-surface border border-border rounded-[2.5rem] p-6 lg:p-8 shadow-sm space-y-8 text-left">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-end">
-                    <div className="space-y-3">
-                        <label className="text-[10px] font-black uppercase tracking-[0.2em] text-secondary/60 flex items-center gap-2 text-left">
-                            <Search className="w-3 h-3" /> {isEn ? EN_GLOSSARY_PAGE.searchLabel : 'Cerca un termine'}
-                        </label>
-                        <SearchBox
-                            value={searchQuery}
-                            onChange={setSearchQuery}
-                            placeholder={isEn ? EN_GLOSSARY_PAGE.searchPlaceholder : 'Es: SPID, Phishing, ISEE...'}
-                        />
-                    </div>
-                    <div className="space-y-3">
-                        <label className="text-[10px] font-black uppercase tracking-[0.2em] text-secondary/60 flex items-center gap-2 text-left">
-                            <Filter className="w-3 h-3" /> {isEn ? EN_GLOSSARY_PAGE.categoryLabel : 'Categoria'}
-                        </label>
-                        <div className="flex flex-wrap gap-2 justify-start">
-                            {categories.slice(0, 10).map((cat) => (
-                                <button
-                                    key={cat.id}
-                                    onClick={() => setSelectedCategory(cat.id)}
-                                    className={cn(
-                                        'px-3 py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-wider transition-all border',
-                                        selectedCategory === cat.id
-                                            ? 'bg-foreground text-background border-foreground shadow-sm'
-                                            : 'bg-surface text-secondary border-border hover:border-foreground/30 hover:text-foreground',
-                                    )}
-                                >
-                                    {cat.label}
-                                </button>
-                            ))}
-                        </div>
+            <div className={FILTER_PANEL}>
+                <div className="space-y-2">
+                    <label className={FILTER_LABEL}>
+                        <Search className="h-3.5 w-3.5" aria-hidden="true" /> {isEn ? EN_GLOSSARY_PAGE.searchLabel : 'Cerca un termine'}
+                    </label>
+                    <SearchBox
+                        value={searchQuery}
+                        onChange={setSearchQuery}
+                        placeholder={isEn ? EN_GLOSSARY_PAGE.searchPlaceholder : 'Es: SPID, Phishing, ISEE...'}
+                    />
+                </div>
+                <div className="space-y-2">
+                    <label className={FILTER_LABEL}>
+                        <Filter className="h-3.5 w-3.5" aria-hidden="true" /> {isEn ? EN_GLOSSARY_PAGE.categoryLabel : 'Categoria'}
+                    </label>
+                    <div className="flex flex-wrap gap-2">
+                        {categories.slice(0, 10).map((cat) => (
+                            <button
+                                key={cat.id}
+                                onClick={() => setSelectedCategory(cat.id)}
+                                className={chipClass(selectedCategory === cat.id)}
+                            >
+                                {cat.label}
+                            </button>
+                        ))}
                     </div>
                 </div>
             </div>
 
-            <div className="space-y-6 pt-4">
+            <div>
                 {filteredTerms.length === 0 ? (
-                    <div className="py-32 flex flex-col items-center justify-center text-center bg-surface border border-dashed border-border rounded-[3rem]">
-                        <div className="w-20 h-20 bg-surface-muted flex items-center justify-center rounded-3xl mb-6">
-                            <Icons.SearchX className="w-10 h-10 text-secondary/30" />
-                        </div>
-                        <h3 className="text-2xl font-bold text-foreground mb-2">
+                    <div className={EMPTY_STATE}>
+                        <Icons.SearchX className="mb-4 h-8 w-8 text-muted" aria-hidden="true" />
+                        <h3 className="text-xl font-display font-semibold text-foreground">
                             {isEn ? EN_GLOSSARY_PAGE.emptyTitle : 'Nessun termine trovato'}
                         </h3>
-                        <p className="text-secondary max-w-sm mb-8 font-medium">
+                        <p className="mt-1 max-w-sm text-secondary">
                             {isEn ? EN_GLOSSARY_PAGE.emptyBody : 'Prova con un termine diverso o cambia categoria.'}
                         </p>
                         <button
@@ -251,72 +266,59 @@ export function GlossaryPageView({ locale = 'it' }: { locale?: Locale }) {
                                 setSearchQuery('')
                                 setSelectedCategory('all')
                             }}
-                            className="text-primary font-black text-xs uppercase tracking-widest flex items-center gap-2 hover:underline"
+                            className={cn(TEXT_LINK, 'mt-5 gap-1.5')}
                         >
-                            <RotateCcw className="w-4 h-4" /> {isEn ? EN_GLOSSARY_PAGE.resetLabel : 'Reset'}
+                            <RotateCcw className="h-4 w-4" aria-hidden="true" /> {isEn ? EN_GLOSSARY_PAGE.resetLabel : 'Reset'}
                         </button>
                     </div>
                 ) : (
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                         {filteredTerms.map((item, i) => (
-                            <Card
-                                key={i}
-                                className="p-8 border border-border bg-surface hover:shadow-xl hover:border-primary/20 transition-all rounded-[2.5rem] flex flex-col gap-6 group text-left"
-                            >
-                                <div className="flex items-start justify-between gap-4">
-                                    <div className="space-y-2 text-left">
-                                        <div className="flex items-center gap-2">
-                                            <Badge
-                                                variant="outline"
-                                                className="text-[9px] uppercase font-black tracking-widest border-primary/20 bg-primary/5 text-primary"
-                                            >
-                                                {categories.find((c) => c.id === item.category)?.label || item.category}
-                                            </Badge>
-                                        </div>
-                                        <h3 className="text-2xl font-display font-black text-foreground group-hover:text-primary transition-colors">
-                                            {item.term}
-                                        </h3>
-                                    </div>
-                                    <div className="p-3 bg-surface-muted rounded-2xl border border-border text-secondary/40 group-hover:text-primary group-hover:bg-primary/5 transition-all shrink-0">
-                                        <Book className="w-6 h-6" />
-                                    </div>
+                            <Card key={i} className="flex flex-col gap-3 p-5 text-left break-inside-avoid">
+                                <div className="space-y-1">
+                                    <p className="text-xs font-semibold text-accent">
+                                        {categories.find((c) => c.id === item.category)?.label || item.category}
+                                    </p>
+                                    <h3 className="text-xl font-display font-semibold leading-snug text-foreground">{item.term}</h3>
                                 </div>
 
-                                <p className="text-lg text-secondary leading-relaxed font-medium text-left">{item.def}</p>
+                                <p className="leading-relaxed text-secondary">{item.def}</p>
 
-                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-border/40">
-                                    <div className="bg-surface-muted p-4 rounded-2xl space-y-1 border border-border/40 text-left">
-                                        <span className="text-[9px] font-black uppercase tracking-[0.2em] text-secondary/40">
-                                            {isEn ? EN_GLOSSARY_PAGE.exampleLabel : 'Esempio pratico'}
-                                        </span>
-                                        <p className="text-sm text-secondary italic leading-relaxed font-medium">&quot;{item.example}&quot;</p>
+                                {(item.example || item.action) && (
+                                    <div className="grid grid-cols-1 gap-3 border-t border-border pt-3 sm:grid-cols-2">
+                                        {item.example && (
+                                            <div className="space-y-1 rounded-lg bg-surface-muted p-3">
+                                                <p className="text-xs font-semibold text-muted">
+                                                    {isEn ? EN_GLOSSARY_PAGE.exampleLabel : 'Esempio pratico'}
+                                                </p>
+                                                <p className="text-sm italic leading-relaxed text-secondary">&quot;{item.example}&quot;</p>
+                                            </div>
+                                        )}
+                                        {item.action && (
+                                            <div className="space-y-1 rounded-lg bg-accent-bg p-3">
+                                                <p className="text-xs font-semibold text-accent">
+                                                    {isEn ? EN_GLOSSARY_PAGE.adviceLabel : 'Consiglio'}
+                                                </p>
+                                                <p className="text-sm leading-relaxed text-foreground">{item.action}</p>
+                                            </div>
+                                        )}
                                     </div>
-                                    <div className="bg-primary/[0.02] p-4 rounded-2xl space-y-1 border border-primary/10 text-left">
-                                        <span className="text-[9px] font-black uppercase tracking-[0.2em] text-primary">
-                                            {isEn ? EN_GLOSSARY_PAGE.adviceLabel : 'Consiglio'}
-                                        </span>
-                                        <p className="text-sm font-bold text-foreground leading-relaxed">{item.action}</p>
-                                    </div>
-                                </div>
+                                )}
 
-                                <div className="pt-4 flex justify-end">
+                                <div className="mt-auto pt-1 print:hidden">
                                     {item.module === '#' ? (
-                                        <LocalizedLink
-                                            routeKey="guides"
-                                            locale={locale}
-                                            className="inline-flex items-center text-[10px] font-black uppercase tracking-widest text-primary hover:text-primary-hover group/link"
-                                        >
+                                        <LocalizedLink routeKey="guides" locale={locale} className={TEXT_LINK}>
                                             {isEn ? EN_GLOSSARY_PAGE.goToGuideLabel : 'Vai alla guida'}{' '}
-                                            <ArrowRight className="w-4 h-4 ml-2 transition-transform group-hover/link:translate-x-1" />
+                                            <ArrowRight className="h-4 w-4" aria-hidden="true" />
                                         </LocalizedLink>
                                     ) : (
                                         <LocalizedLink
                                             href={item.module.startsWith('/') ? item.module : `/moduli/${item.module}/`}
                                             locale={locale}
-                                            className="inline-flex items-center text-[10px] font-black uppercase tracking-widest text-primary hover:text-primary-hover group/link"
+                                            className={TEXT_LINK}
                                         >
                                             {isEn ? EN_GLOSSARY_PAGE.goToGuideLabel : 'Vai alla guida'}{' '}
-                                            <ArrowRight className="w-4 h-4 ml-2 transition-transform group-hover/link:translate-x-1" />
+                                            <ArrowRight className="h-4 w-4" aria-hidden="true" />
                                         </LocalizedLink>
                                     )}
                                 </div>
@@ -326,26 +328,19 @@ export function GlossaryPageView({ locale = 'it' }: { locale?: Locale }) {
                 )}
             </div>
 
-            <section className="bg-ink text-ink-foreground rounded-[3.5rem] p-12 md:p-20 text-center space-y-8 relative overflow-hidden">
-                <div className="absolute top-0 right-0 p-24 opacity-[0.05] pointer-events-none">
-                    <Book size={400} />
-                </div>
-                <div className="relative z-10 space-y-6 text-center">
-                    <h3 className="text-3xl md:text-5xl font-display font-bold">
-                        {isEn ? EN_GLOSSARY_PAGE.printTitle : 'Vuoi stampare il glossario?'}
-                    </h3>
-                    <p className="text-xl text-white/70 max-w-2xl mx-auto leading-relaxed font-medium">
-                        {isEn
-                            ? EN_GLOSSARY_PAGE.printBody
-                            : 'Puoi stampare questa pagina per tenerla a portata di mano o consegnarla a chi ha difficoltà con il linguaggio digitale.'}
-                    </p>
-                    <Button
-                        onClick={() => window.print()}
-                        className="bg-white text-ink font-black uppercase tracking-widest h-16 px-10 rounded-2xl hover:bg-white/90 shadow-2xl transition-all"
-                    >
-                        {isEn ? EN_GLOSSARY_PAGE.printCta : 'Stampa ora'}
-                    </Button>
-                </div>
+            <section className="space-y-3 rounded-xl border border-border bg-surface p-5 md:p-6 print:hidden">
+                <h3 className="text-xl font-display font-semibold text-foreground">
+                    {isEn ? EN_GLOSSARY_PAGE.printTitle : 'Vuoi stampare il glossario?'}
+                </h3>
+                <p className="max-w-2xl leading-relaxed text-secondary">
+                    {isEn
+                        ? EN_GLOSSARY_PAGE.printBody
+                        : 'Puoi stampare questa pagina per tenerla a portata di mano o consegnarla a chi ha difficoltà con il linguaggio digitale.'}
+                </p>
+                <Button onClick={() => window.print()} className="gap-2">
+                    <Printer className="h-4 w-4" aria-hidden="true" />
+                    {isEn ? EN_GLOSSARY_PAGE.printCta : 'Stampa ora'}
+                </Button>
             </section>
         </Container>
     )
@@ -441,7 +436,7 @@ export function SourcesPageView({ locale = 'it' }: { locale?: Locale }) {
     }, [organizations, searchQuery, selectedType, isEn])
 
     return (
-        <Container size="lg" className="py-12 space-y-16">
+        <Container size="lg" className="py-8 md:py-12 space-y-10">
             <PageHeader
                 badge={isEn ? EN_SOURCES_PAGE.badge : 'Trasparenza e Affidabilità'}
                 icon={Globe}
@@ -454,51 +449,40 @@ export function SourcesPageView({ locale = 'it' }: { locale?: Locale }) {
             />
 
             {isEn && (
-                <p className="text-xs text-secondary rounded-xl border border-border bg-surface p-4">
+                <p className="rounded-lg border border-border bg-surface px-4 py-2 text-xs text-muted">
                     {EN_SOURCES_PAGE.courtesyNotice}
                 </p>
             )}
 
-            <div className="bg-surface border border-border rounded-[2.5rem] p-6 lg:p-8 shadow-sm space-y-8 text-left">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-end">
-                    <div className="space-y-3">
-                        <label className="text-[10px] font-black uppercase tracking-[0.2em] text-secondary/60 flex items-center gap-2">
-                            <Search className="w-3 h-3" /> {isEn ? EN_SOURCES_PAGE.searchLabel : 'Cerca ente o categoria'}
-                        </label>
-                        <SearchBox
-                            value={searchQuery}
-                            onChange={setSearchQuery}
-                            placeholder={isEn ? EN_SOURCES_PAGE.searchPlaceholder : 'Es: INPS, Agenzia Entrate, identità...'}
-                        />
-                    </div>
-                    <div className="space-y-3">
-                        <label className="text-[10px] font-black uppercase tracking-[0.2em] text-secondary/60 flex items-center gap-2">
-                            <ShieldCheck className="w-3 h-3" /> {isEn ? EN_SOURCES_PAGE.filterLabel : 'Tipo di Affidabilità'}
-                        </label>
-                        <div className="flex flex-wrap gap-2">
-                            {['all', 'servizio ufficiale', 'ente istituzionale', 'supporto tecnico'].map((type) => (
-                                <button
-                                    key={type}
-                                    onClick={() => setSelectedType(type)}
-                                    className={cn(
-                                        'px-3 py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-wider transition-all border',
-                                        selectedType === type
-                                            ? 'bg-foreground text-background border-foreground shadow-md'
-                                            : 'bg-surface text-secondary border-border hover:border-foreground/30',
-                                    )}
-                                >
-                                    {type === 'all' ? (isEn ? EN_SOURCES_PAGE.typeLabels.all : 'Tutti') : typeLabels[type] || type}
-                                </button>
-                            ))}
-                        </div>
+            <div className={FILTER_PANEL}>
+                <div className="space-y-2">
+                    <label className={FILTER_LABEL}>
+                        <Search className="h-3.5 w-3.5" aria-hidden="true" /> {isEn ? EN_SOURCES_PAGE.searchLabel : 'Cerca ente o categoria'}
+                    </label>
+                    <SearchBox
+                        value={searchQuery}
+                        onChange={setSearchQuery}
+                        placeholder={isEn ? EN_SOURCES_PAGE.searchPlaceholder : 'Es: INPS, Agenzia Entrate, identità...'}
+                    />
+                </div>
+                <div className="space-y-2">
+                    <label className={FILTER_LABEL}>
+                        <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" /> {isEn ? EN_SOURCES_PAGE.filterLabel : 'Tipo di Affidabilità'}
+                    </label>
+                    <div className="flex flex-wrap gap-2">
+                        {['all', 'servizio ufficiale', 'ente istituzionale', 'supporto tecnico'].map((type) => (
+                            <button key={type} onClick={() => setSelectedType(type)} className={chipClass(selectedType === type)}>
+                                {type === 'all' ? (isEn ? EN_SOURCES_PAGE.typeLabels.all : 'Tutti') : typeLabels[type] || type}
+                            </button>
+                        ))}
                     </div>
                 </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
                 {filteredOrganizations.length === 0 ? (
-                    <div className="col-span-full py-32 flex flex-col items-center justify-center text-center bg-surface border border-dashed border-border rounded-[3rem]">
-                        <p className="text-secondary font-bold mb-4">
+                    <div className={EMPTY_STATE}>
+                        <p className="text-secondary">
                             {isEn ? EN_SOURCES_PAGE.emptyText : 'Nessun ente corrisponde alla tua ricerca.'}
                         </p>
                         <button
@@ -506,176 +490,159 @@ export function SourcesPageView({ locale = 'it' }: { locale?: Locale }) {
                                 setSearchQuery('')
                                 setSelectedType('all')
                             }}
-                            className="text-primary font-black text-xs uppercase tracking-widest flex items-center gap-2 hover:underline"
+                            className={cn(TEXT_LINK, 'mt-4 gap-1.5')}
                         >
-                            <RotateCcw className="w-4 h-4" /> {isEn ? EN_SOURCES_PAGE.resetLabel : 'Reset'}
+                            <RotateCcw className="h-4 w-4" aria-hidden="true" /> {isEn ? EN_SOURCES_PAGE.resetLabel : 'Reset'}
                         </button>
                     </div>
                 ) : (
-                    filteredOrganizations.map((org) => (
-                        <Card
-                            key={org.name}
-                            className="p-8 border border-border bg-surface hover:shadow-2xl transition-all flex flex-col justify-between rounded-[2.5rem] group"
-                        >
-                            <div className="space-y-8 text-left">
-                                <div className="flex items-start justify-between">
-                                    <div
+                    filteredOrganizations.map((org) => {
+                        const isInstitutional = org.type === 'servizio ufficiale' || org.type === 'ente istituzionale'
+                        const hasRelated = isEn ? org.enLessons.length > 0 || Boolean(org.firstModuleId) : org.relatedLessons.length > 0
+                        return (
+                            <Card key={org.name} className="flex flex-col gap-4 p-5 text-left">
+                                <div className="flex items-start justify-between gap-3">
+                                    <span
                                         className={cn(
-                                            'w-14 h-14 rounded-2xl border-2 flex items-center justify-center transition-all group-hover:scale-110 shadow-inner',
-                                            org.type === 'servizio ufficiale' || org.type === 'ente istituzionale'
-                                                ? 'bg-indigo-50 border-indigo-100 text-indigo-600'
-                                                : 'bg-emerald-50 border-emerald-100 text-emerald-600',
+                                            'flex h-9 w-9 shrink-0 items-center justify-center rounded-lg',
+                                            isInstitutional ? 'bg-accent-bg text-accent' : 'bg-surface-muted text-secondary',
                                         )}
                                     >
-                                        {org.type === 'servizio ufficiale' || org.type === 'ente istituzionale' ? (
-                                            <Building2 className="w-7 h-7" />
+                                        {isInstitutional ? (
+                                            <Building2 className="h-4 w-4" aria-hidden="true" />
                                         ) : (
-                                            <Globe className="w-7 h-7" />
+                                            <Globe className="h-4 w-4" aria-hidden="true" />
                                         )}
-                                    </div>
-                                    <div className="flex flex-col gap-1 items-end">
-                                        <Badge variant="outline" className="text-[9px] font-black uppercase tracking-widest border-border/60">
-                                            {typeLabels[org.type as string] || org.type}
-                                        </Badge>
-                                        <Badge variant="muted" className="text-[9px] font-black uppercase tracking-widest bg-surface-muted border-border/40">
+                                    </span>
+                                    {org.lessonCount > 0 && (
+                                        <span className="pt-0.5 text-xs text-muted">
                                             {org.lessonCount} {isEn ? EN_SOURCES_PAGE.guidesBadgeLabel : 'Guide'}
-                                        </Badge>
-                                    </div>
+                                        </span>
+                                    )}
                                 </div>
 
-                                <div className="space-y-3">
-                                    <h3 className="text-2xl font-display font-black text-foreground tracking-tight group-hover:text-primary transition-colors leading-tight">
-                                        {org.name}
-                                    </h3>
-                                    <div className="flex flex-wrap gap-1.5">
-                                        {org.categories.map((cat, i) => (
-                                            <span key={i} className="text-[10px] font-black text-secondary/40 uppercase tracking-widest">
-                                                {isEn ? getCategoryLabel(cat, 'en') : cat.replace('-', ' ')}
-                                            </span>
-                                        ))}
-                                    </div>
+                                <div className="space-y-1.5">
+                                    <p className="text-xs font-semibold text-accent">{typeLabels[org.type as string] || org.type}</p>
+                                    <h3 className="text-lg font-display font-semibold leading-snug text-foreground">{org.name}</h3>
+                                    {org.categories.length > 0 && (
+                                        <div className="flex flex-wrap gap-1.5 pt-0.5">
+                                            {org.categories.map((cat, i) => (
+                                                <span
+                                                    key={i}
+                                                    className="rounded-md bg-surface-muted px-1.5 py-0.5 text-xs text-secondary"
+                                                >
+                                                    {getCategoryLabel(cat, isEn ? 'en' : 'it')}
+                                                </span>
+                                            ))}
+                                        </div>
+                                    )}
                                 </div>
 
-                                <div className="space-y-4 pt-6 border-t border-border/40">
-                                    <p className="text-[10px] font-black text-secondary/30 uppercase tracking-[0.2em]">
-                                        {isEn ? EN_SOURCES_PAGE.relatedLabel : 'Esempi di guide collegate:'}
-                                    </p>
-                                    {isEn ? (
-                                        org.enLessons.length > 0 ? (
-                                            <ul className="m-0 p-0 list-none space-y-3">
-                                                {org.enLessons.map((lesson) => (
+                                {hasRelated && (
+                                    <div className="space-y-2 border-t border-border pt-3">
+                                        <p className="text-xs font-semibold text-muted">
+                                            {isEn ? EN_SOURCES_PAGE.relatedLabel : 'Esempi di guide collegate:'}
+                                        </p>
+                                        {isEn ? (
+                                            org.enLessons.length > 0 ? (
+                                                <ul className="m-0 list-none space-y-1.5 p-0">
+                                                    {org.enLessons.map((lesson) => (
+                                                        <li key={lesson.id}>
+                                                            <a
+                                                                href={lesson.href}
+                                                                className="flex items-center gap-2 text-sm text-secondary hover:text-foreground hover:underline underline-offset-4"
+                                                            >
+                                                                <span className="h-1 w-1 shrink-0 rounded-full bg-muted" aria-hidden="true" />
+                                                                <span className="truncate">{lesson.title}</span>
+                                                            </a>
+                                                        </li>
+                                                    ))}
+                                                </ul>
+                                            ) : org.firstModuleId ? (
+                                                <LocalizedLink
+                                                    href={`/moduli/${org.firstModuleId}/`}
+                                                    locale="en"
+                                                    className="text-sm text-secondary hover:text-foreground hover:underline underline-offset-4"
+                                                >
+                                                    <span>{EN_SOURCES_PAGE.italianSummaryFallback}</span>
+                                                </LocalizedLink>
+                                            ) : null
+                                        ) : (
+                                            <ul className="m-0 list-none space-y-1.5 p-0">
+                                                {org.relatedLessons.map((lesson) => (
                                                     <li key={lesson.id}>
                                                         <a
-                                                            href={lesson.href}
-                                                            className="text-sm font-bold text-secondary hover:text-primary transition-colors flex items-center gap-3 group/link"
+                                                            href={`/moduli/${lesson.moduleId}/`}
+                                                            className="flex items-center gap-2 text-sm text-secondary hover:text-foreground hover:underline underline-offset-4"
                                                         >
-                                                            <div className="w-1.5 h-1.5 rounded-full bg-border group-hover/link:bg-primary shrink-0 transition-colors" />
+                                                            <span className="h-1 w-1 shrink-0 rounded-full bg-muted" aria-hidden="true" />
                                                             <span className="truncate">{lesson.title}</span>
                                                         </a>
                                                     </li>
                                                 ))}
                                             </ul>
-                                        ) : org.firstModuleId ? (
-                                            <LocalizedLink
-                                                href={`/moduli/${org.firstModuleId}/`}
-                                                locale="en"
-                                                className="text-sm font-bold text-secondary hover:text-primary transition-colors flex items-center gap-2"
-                                            >
-                                                <span>{EN_SOURCES_PAGE.italianSummaryFallback}</span>
-                                            </LocalizedLink>
-                                        ) : null
-                                    ) : (
-                                        <ul className="m-0 p-0 list-none space-y-3">
-                                            {org.relatedLessons.map((lesson) => (
-                                                <li key={lesson.id}>
-                                                    <a
-                                                        href={`/moduli/${lesson.moduleId}/`}
-                                                        className="text-sm font-bold text-secondary hover:text-primary transition-colors flex items-center gap-3 group/link"
-                                                    >
-                                                        <div className="w-1.5 h-1.5 rounded-full bg-border group-hover/link:bg-primary shrink-0 transition-colors" />
-                                                        <span className="truncate">{lesson.title}</span>
-                                                    </a>
-                                                </li>
-                                            ))}
-                                        </ul>
-                                    )}
-                                </div>
-                            </div>
+                                        )}
+                                    </div>
+                                )}
 
-                            <div className="pt-10 flex items-center justify-between mt-auto">
-                                <a
-                                    href={org.url}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="inline-flex items-center gap-2 bg-foreground text-background font-black px-5 py-2.5 rounded-xl text-[10px] uppercase tracking-widest hover:bg-primary hover:text-primary-foreground transition-all shadow-lg active:scale-95"
-                                >
-                                    {isEn ? EN_SOURCES_PAGE.officialSiteCta : 'Sito Ufficiale'} <ExternalLink className="w-3 h-3" />
-                                </a>
-                                <div className="flex items-center gap-2 text-[10px] font-black text-secondary/30 uppercase tracking-widest">
-                                    <History className="w-3.5 h-3.5 opacity-60" /> {org.lastChecked}
+                                <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-1">
+                                    <a href={org.url} target="_blank" rel="noopener noreferrer" className={TEXT_LINK}>
+                                        {isEn ? EN_SOURCES_PAGE.officialSiteCta : 'Sito Ufficiale'}{' '}
+                                        <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                                    </a>
+                                    <span className="inline-flex items-center gap-1 text-xs text-muted">
+                                        <History className="h-3.5 w-3.5" aria-hidden="true" /> {org.lastChecked}
+                                    </span>
                                 </div>
-                            </div>
-                        </Card>
-                    ))
+                            </Card>
+                        )
+                    })
                 )}
             </div>
 
-            <section className="bg-ink text-ink-foreground border-2 border-white/5 rounded-[4rem] p-12 md:p-20 relative overflow-hidden shadow-2xl mx-4">
-                <div className="absolute top-0 right-0 p-24 opacity-[0.05] pointer-events-none">
-                    <ShieldCheck size={500} />
+            <section className="space-y-6 rounded-xl border border-border bg-surface p-5 md:p-6">
+                <div className="space-y-2">
+                    <h2 className="flex items-center gap-2 text-2xl md:text-3xl font-display font-semibold tracking-tight text-foreground">
+                        <ShieldCheck className="h-6 w-6 shrink-0 text-accent" aria-hidden="true" />
+                        {isEn ? EN_SOURCES_PAGE.gateHeading : 'Criteri di Affidabilità'}
+                    </h2>
+                    <p className="max-w-2xl leading-relaxed text-secondary">
+                        {isEn
+                            ? EN_SOURCES_PAGE.gateSubtitle
+                            : 'Ogni singola informazione su Busssola viene sottoposta a un controllo incrociato con le fonti ufficiali.'}
+                    </p>
                 </div>
 
-                <div className="relative z-10 max-w-4xl mx-auto space-y-16">
-                    <div className="space-y-4 text-center">
-                        <div className="inline-flex items-center justify-center w-24 h-24 rounded-[2rem] bg-primary/10 text-primary mb-6 shadow-2xl border-2 border-white/5">
-                            <ShieldCheck size={48} strokeWidth={2.5} />
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    {(isEn
+                        ? EN_SOURCES_PAGE.gateItems
+                        : [
+                              {
+                                  title: 'Badge Ufficiale',
+                                  desc: 'Assegnato solo a portali .gov.it, .it istituzionali o pagine di supporto verificate delle grandi piattaforme.',
+                              },
+                              {
+                                  title: 'Indipendenza Totale',
+                                  desc: 'Busssola non riceve finanziamenti da privati. Consigliamo software solo se sono standard di mercato o open-source.',
+                              },
+                              {
+                                  title: 'Monitoraggio Link',
+                                  desc: "I link esterni vengono controllati periodicamente per evitare 'link rot' e garantire che tu finisca nel posto giusto.",
+                              },
+                              {
+                                  title: 'No Consulenza',
+                                  desc: 'Non diamo pareri legali. Riportiamo i passaggi burocratici così come sono descritti dagli enti che erogano il servizio.',
+                              },
+                          ]
+                    ).map((item, i) => (
+                        <div key={i} className="space-y-1.5 rounded-lg border border-border bg-background p-4">
+                            <h4 className="flex items-center gap-2 font-semibold leading-snug text-foreground">
+                                <CheckCircle2 className="h-4 w-4 shrink-0 text-success" aria-hidden="true" />
+                                {item.title}
+                            </h4>
+                            <p className="text-sm leading-relaxed text-secondary">{item.desc}</p>
                         </div>
-                        <h2 className="text-4xl md:text-6xl font-display font-black text-white tracking-tight leading-tight">
-                            {isEn ? EN_SOURCES_PAGE.gateHeading : 'Criteri di Affidabilità'}
-                        </h2>
-                        <p className="text-xl text-white/60 max-w-2xl mx-auto leading-relaxed font-medium text-center">
-                            {isEn
-                                ? EN_SOURCES_PAGE.gateSubtitle
-                                : 'Ogni singola informazione su Busssola viene sottoposta a un controllo incrociato con le fonti ufficiali.'}
-                        </p>
-                    </div>
-
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
-                        {(isEn
-                            ? EN_SOURCES_PAGE.gateItems
-                            : [
-                                  {
-                                      title: 'Badge Ufficiale',
-                                      desc: 'Assegnato solo a portali .gov.it, .it istituzionali o pagine di supporto verificate delle grandi piattaforme.',
-                                  },
-                                  {
-                                      title: 'Indipendenza Totale',
-                                      desc: 'Busssola non riceve finanziamenti da privati. Consigliamo software solo se sono standard di mercato o open-source.',
-                                  },
-                                  {
-                                      title: 'Monitoraggio Link',
-                                      desc: "I link esterni vengono controllati periodicamente per evitare 'link rot' e garantire che tu finisca nel posto giusto.",
-                                  },
-                                  {
-                                      title: 'No Consulenza',
-                                      desc: 'Non diamo pareri legali. Riportiamo i passaggi burocratici così come sono descritti dagli enti che erogano il servizio.',
-                                  },
-                              ]
-                        ).map((item, i) => (
-                            <div
-                                key={i}
-                                className="space-y-4 bg-white/5 border border-white/10 p-10 rounded-[2.5rem] backdrop-blur-sm group hover:bg-white/10 transition-all shadow-sm"
-                            >
-                                <div className="flex items-center gap-4">
-                                    <div className="w-10 h-10 bg-primary/20 rounded-xl flex items-center justify-center text-primary">
-                                        <CheckCircle2 size={24} />
-                                    </div>
-                                    <h4 className="font-display font-black text-white text-xl tracking-tight leading-none pt-1">{item.title}</h4>
-                                </div>
-                                <p className="text-white/50 text-base leading-relaxed font-medium">{item.desc}</p>
-                            </div>
-                        ))}
-                    </div>
+                    ))}
                 </div>
             </section>
         </Container>
@@ -735,7 +702,7 @@ export function ChecklistsPageView({ locale = 'it' }: { locale?: Locale }) {
                     title: l.title,
                     items: l.checklist || [],
                     moduleId: m.id,
-                    moduleTitle: m.title.replace(/Modulo \d+[b]?:\s*/i, ''),
+                    moduleTitle: displayModuleTitle(m.title),
                     category: l.category as CategoryID,
                 })),
         )
@@ -764,7 +731,7 @@ export function ChecklistsPageView({ locale = 'it' }: { locale?: Locale }) {
     const checklistsPath = isEn ? STATIC_ROUTES.checklists.en : '/checklist/'
 
     return (
-        <Container size="lg" className="py-12 space-y-12">
+        <Container size="lg" className="py-8 md:py-12 space-y-10">
             <JsonLd data={breadcrumbStructuredData([{ name: isEn ? 'Checklists' : 'Checklist', path: checklistsPath }])} />
             <JsonLd
                 data={{
@@ -796,57 +763,48 @@ export function ChecklistsPageView({ locale = 'it' }: { locale?: Locale }) {
             />
 
             {isEn && (
-                <p className="text-xs text-secondary rounded-xl border border-border bg-surface p-4">
+                <p className="rounded-lg border border-border bg-surface px-4 py-2 text-xs text-muted">
                     {EN_CHECKLISTS_PAGE.courtesyNotice}
                 </p>
             )}
 
-            <div className="bg-surface border border-border rounded-[2.5rem] p-6 lg:p-8 shadow-sm space-y-8 text-left">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                    <div className="space-y-3">
-                        <label className="text-[10px] font-black uppercase tracking-[0.2em] text-secondary/60 flex items-center gap-2 text-left">
-                            <Search className="w-3 h-3" /> {isEn ? EN_CHECKLISTS_PAGE.searchLabel : 'Cerca checklist'}
-                        </label>
-                        <SearchBox
-                            value={searchQuery}
-                            onChange={setSearchQuery}
-                            placeholder={isEn ? EN_CHECKLISTS_PAGE.searchPlaceholder : 'Es: SPID, Instagram, banca...'}
-                        />
-                    </div>
-                    <div className="space-y-3">
-                        <label className="text-[10px] font-black uppercase tracking-[0.2em] text-secondary/60 flex items-center gap-2 text-left">
-                            <Filter className="w-3 h-3" /> {isEn ? EN_CHECKLISTS_PAGE.filterLabel : 'Filtra per area'}
-                        </label>
-                        <div className="flex flex-wrap gap-2 justify-start">
-                            {categories.slice(0, 8).map((cat) => (
-                                <button
-                                    key={cat.id}
-                                    onClick={() => setSelectedCategory(cat.id)}
-                                    className={cn(
-                                        'px-4 py-2 rounded-xl text-xs font-bold transition-all border',
-                                        selectedCategory === cat.id
-                                            ? 'bg-foreground text-background border-foreground shadow-md'
-                                            : 'bg-surface text-secondary border-border hover:border-foreground/30',
-                                    )}
-                                >
-                                    {cat.label}
-                                </button>
-                            ))}
-                        </div>
+            <div className={FILTER_PANEL}>
+                <div className="space-y-2">
+                    <label className={FILTER_LABEL}>
+                        <Search className="h-3.5 w-3.5" aria-hidden="true" /> {isEn ? EN_CHECKLISTS_PAGE.searchLabel : 'Cerca checklist'}
+                    </label>
+                    <SearchBox
+                        value={searchQuery}
+                        onChange={setSearchQuery}
+                        placeholder={isEn ? EN_CHECKLISTS_PAGE.searchPlaceholder : 'Es: SPID, Instagram, banca...'}
+                    />
+                </div>
+                <div className="space-y-2">
+                    <label className={FILTER_LABEL}>
+                        <Filter className="h-3.5 w-3.5" aria-hidden="true" /> {isEn ? EN_CHECKLISTS_PAGE.filterLabel : 'Filtra per area'}
+                    </label>
+                    <div className="flex flex-wrap gap-2">
+                        {categories.slice(0, 8).map((cat) => (
+                            <button
+                                key={cat.id}
+                                onClick={() => setSelectedCategory(cat.id)}
+                                className={chipClass(selectedCategory === cat.id)}
+                            >
+                                {cat.label}
+                            </button>
+                        ))}
                     </div>
                 </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 min-h-[400px]">
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                 {filteredChecklists.length === 0 ? (
-                    <div className="col-span-full py-32 flex flex-col items-center justify-center text-center bg-surface border border-dashed border-border rounded-[3rem]">
-                        <div className="w-20 h-20 bg-surface-muted flex items-center justify-center rounded-3xl mb-6">
-                            <Icons.SearchX className="w-10 h-10 text-secondary/30" />
-                        </div>
-                        <h3 className="text-2xl font-bold text-foreground mb-2">
+                    <div className={EMPTY_STATE}>
+                        <Icons.SearchX className="mb-4 h-8 w-8 text-muted" aria-hidden="true" />
+                        <h3 className="text-xl font-display font-semibold text-foreground">
                             {isEn ? EN_CHECKLISTS_PAGE.emptyTitle : 'Nessuna checklist trovata'}
                         </h3>
-                        <p className="text-secondary max-w-sm mb-8">
+                        <p className="mt-1 max-w-sm text-secondary">
                             {isEn ? EN_CHECKLISTS_PAGE.emptyBody : 'Prova a cambiare i filtri o i termini di ricerca.'}
                         </p>
                         <Button
@@ -854,137 +812,108 @@ export function ChecklistsPageView({ locale = 'it' }: { locale?: Locale }) {
                                 setSearchQuery('')
                                 setSelectedCategory('all')
                             }}
-                            variant="ghost"
-                            className="font-bold"
+                            variant="outline"
+                            className="mt-5 gap-2"
                         >
-                            <RotateCcw className="w-4 h-4 mr-2" /> {isEn ? EN_CHECKLISTS_PAGE.resetFiltersLabel : 'Reset filtri'}
+                            <RotateCcw className="h-4 w-4" aria-hidden="true" /> {isEn ? EN_CHECKLISTS_PAGE.resetFiltersLabel : 'Reset filtri'}
                         </Button>
                     </div>
                 ) : (
                     filteredChecklists.map((check) => (
-                        <Card
+                        <article
                             key={check.id}
                             className={cn(
-                                'p-8 border-2 bg-surface hover:shadow-2xl transition-all flex flex-col justify-between rounded-[3rem]',
-                                check.category === 'emergenze' ? 'border-sos/20 bg-sos/[0.01]' : 'border-border',
+                                'flex flex-col gap-4 rounded-xl border bg-surface p-5 text-left md:p-6 break-inside-avoid',
+                                check.category === 'emergenze' ? 'border-sos-border' : 'border-border',
                             )}
                         >
-                            <div className="space-y-8 text-left">
-                                <div className="flex items-center justify-between">
-                                    <div className="flex items-center gap-3 text-primary text-left">
-                                        <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
-                                            <CheckSquare className="w-5 h-5" />
-                                        </div>
-                                        <span className="text-[10px] font-black uppercase tracking-[0.2em] text-secondary/60">
-                                            {check.moduleTitle}
-                                        </span>
-                                    </div>
-                                    <Badge
-                                        variant={check.category === 'emergenze' ? 'destructive' : 'secondary'}
-                                        className="rounded-full px-3 py-1 font-bold text-[9px] uppercase tracking-widest"
-                                    >
-                                        {isEn ? getCategoryLabel(check.category, 'en') : check.category}
-                                    </Badge>
-                                </div>
-
-                                <h3 className="text-3xl font-display font-black text-foreground leading-tight tracking-tight text-left">
-                                    {check.title}
-                                </h3>
-
-                                <ul className="space-y-5 m-0 p-0 list-none text-left">
-                                    {check.items.map((item, i) => (
-                                        <li key={i} className="flex items-start gap-5 group">
-                                            <div className="mt-1 w-7 h-7 rounded-xl border-2 border-primary/20 flex items-center justify-center shrink-0 group-hover:border-primary transition-all bg-background shadow-inner">
-                                                <div className="w-3 h-3 rounded-md bg-primary opacity-0 group-hover:opacity-100 transition-all scale-50 group-hover:scale-100" />
-                                            </div>
-                                            <span className="text-lg text-secondary font-medium leading-tight group-hover:text-foreground transition-colors">
-                                                {item}
-                                            </span>
-                                        </li>
-                                    ))}
-                                </ul>
+                            <div className="flex items-start justify-between gap-3">
+                                <p className="text-xs font-semibold text-accent">{check.moduleTitle}</p>
+                                <span
+                                    className={cn(
+                                        'shrink-0 rounded-full border px-2.5 py-0.5 text-xs',
+                                        check.category === 'emergenze' ? 'border-sos-border bg-sos-bg text-sos' : 'border-border text-muted',
+                                    )}
+                                >
+                                    {getCategoryLabel(check.category, isEn ? 'en' : 'it')}
+                                </span>
                             </div>
 
-                            <div className="pt-12 flex flex-col sm:flex-row items-center justify-between gap-6 mt-auto">
-                                <div className="flex gap-3 w-full sm:w-auto text-left">
+                            <h3 className="text-xl font-display font-semibold leading-snug text-foreground">{check.title}</h3>
+
+                            <ul className="m-0 list-none space-y-2.5 p-0">
+                                {check.items.map((item, i) => (
+                                    <li key={i} className="flex gap-3 text-foreground">
+                                        <span className="mt-0.5 h-5 w-5 shrink-0 rounded border-2 border-border" aria-hidden="true" />
+                                        <span className="leading-relaxed">{item}</span>
+                                    </li>
+                                ))}
+                            </ul>
+
+                            <div className="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4 print:hidden">
+                                <div className="flex gap-2">
                                     <Button
-                                        variant="ghost"
+                                        variant="outline"
                                         size="sm"
-                                        className="rounded-xl h-12 px-5 text-xs font-black uppercase tracking-widest text-secondary hover:text-primary transition-all bg-surface-muted flex-1 sm:flex-none"
+                                        className="gap-1.5 px-3 text-sm"
                                         onClick={() => handleCopy(check.title, check.items)}
                                     >
-                                        <Copy className="w-4 h-4 mr-2" /> {isEn ? EN_CHECKLISTS_PAGE.copyLabel : 'Copia'}
+                                        <Copy className="h-4 w-4" aria-hidden="true" /> {isEn ? EN_CHECKLISTS_PAGE.copyLabel : 'Copia'}
                                     </Button>
-                                    <Button
-                                        variant="ghost"
-                                        size="sm"
-                                        className="rounded-xl h-12 px-5 text-xs font-black uppercase tracking-widest text-secondary hover:text-primary transition-all bg-surface-muted flex-1 sm:flex-none"
-                                        onClick={() => window.print()}
-                                    >
-                                        <Printer className="w-4 h-4 mr-2" /> {isEn ? EN_CHECKLISTS_PAGE.printLabel : 'Stampa'}
+                                    <Button variant="outline" size="sm" className="gap-1.5 px-3 text-sm" onClick={() => window.print()}>
+                                        <Printer className="h-4 w-4" aria-hidden="true" /> {isEn ? EN_CHECKLISTS_PAGE.printLabel : 'Stampa'}
                                     </Button>
                                 </div>
-                                <LocalizedLink
-                                    href={`/moduli/${check.moduleId}/`}
-                                    locale={locale}
-                                    className="inline-flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.2em] text-primary hover:text-primary-hover transition-colors group"
-                                >
+                                <LocalizedLink href={`/moduli/${check.moduleId}/`} locale={locale} className={TEXT_LINK}>
                                     {isEn ? EN_CHECKLISTS_PAGE.fullGuideCta : 'Guida Completa'}{' '}
-                                    <ArrowRight className="w-4 h-4 ml-2 transition-transform group-hover:translate-x-1" />
+                                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
                                 </LocalizedLink>
                             </div>
-                        </Card>
+                        </article>
                     ))
                 )}
             </div>
 
-            <section className="bg-ink text-ink-foreground rounded-[3rem] p-10 md:p-16 space-y-10 relative overflow-hidden text-left mx-4">
-                <div className="absolute top-0 right-0 p-20 opacity-[0.05] pointer-events-none">
-                    <ShieldCheck size={400} />
-                </div>
-                <div className="relative z-10 max-w-3xl space-y-6 text-left">
-                    <h2 className="text-3xl md:text-4xl font-display font-black text-white tracking-tight text-left text-balance leading-tight">
-                        {isEn ? EN_CHECKLISTS_PAGE.whyTitle : 'Perché usare queste checklist?'}
-                    </h2>
-                    <p className="text-white/70 text-lg leading-relaxed font-medium text-left">
-                        {isEn
-                            ? EN_CHECKLISTS_PAGE.whyBody
-                            : 'Nelle situazioni di stress o urgenza burocratica, la memoria è il primo ostacolo. Abbiamo trasformato le guide complesse in liste di controllo rigorose per aiutarti a non saltare passaggi critici e mantenere la calma.'}
-                    </p>
+            <section className="space-y-4 rounded-xl border border-border bg-surface p-5 text-left md:p-6">
+                <h2 className="text-2xl md:text-3xl font-display font-semibold tracking-tight text-foreground text-balance">
+                    {isEn ? EN_CHECKLISTS_PAGE.whyTitle : 'Perché usare queste checklist?'}
+                </h2>
+                <p className="max-w-3xl leading-relaxed text-secondary">
+                    {isEn
+                        ? EN_CHECKLISTS_PAGE.whyBody
+                        : 'Nelle situazioni di stress o urgenza burocratica, la memoria è il primo ostacolo. Abbiamo trasformato le guide complesse in liste di controllo rigorose per aiutarti a non saltare passaggi critici e mantenere la calma.'}
+                </p>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 pt-8">
-                        {(isEn
-                            ? EN_CHECKLISTS_PAGE.whyCards.map((c, idx) => ({
-                                  ...c,
-                                  icon: [Smartphone, Lock, CheckCircle2][idx],
-                              }))
-                            : [
-                                  {
-                                      icon: Smartphone,
-                                      title: 'Ottimizzate Mobile',
-                                      desc: 'Progettate per essere usate dal telefono mentre sei in coda o in emergenza.',
-                                  },
-                                  {
-                                      icon: Lock,
-                                      title: 'Protocolli Sicuri',
-                                      desc: 'Basate su procedure ufficiali e verificate da esperti civici e tecnici.',
-                                  },
-                                  {
-                                      icon: CheckCircle2,
-                                      title: 'Azioni Reali',
-                                      desc: "Ogni punto è un'azione concreta che puoi spuntare subito.",
-                                  },
-                              ]
-                        ).map((card) => (
-                            <div key={card.title} className="space-y-3 text-left">
-                                <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-white">
-                                    <card.icon className="w-6 h-6" />
-                                </div>
-                                <h4 className="font-bold text-white text-sm uppercase tracking-wider">{card.title}</h4>
-                                <p className="text-white/50 text-xs leading-relaxed">{card.desc}</p>
-                            </div>
-                        ))}
-                    </div>
+                <div className="grid grid-cols-1 gap-5 pt-2 sm:grid-cols-3">
+                    {(isEn
+                        ? EN_CHECKLISTS_PAGE.whyCards.map((c, idx) => ({
+                              ...c,
+                              icon: [Smartphone, Lock, CheckCircle2][idx],
+                          }))
+                        : [
+                              {
+                                  icon: Smartphone,
+                                  title: 'Ottimizzate Mobile',
+                                  desc: 'Progettate per essere usate dal telefono mentre sei in coda o in emergenza.',
+                              },
+                              {
+                                  icon: Lock,
+                                  title: 'Protocolli Sicuri',
+                                  desc: 'Basate su procedure ufficiali e verificate da esperti civici e tecnici.',
+                              },
+                              {
+                                  icon: CheckCircle2,
+                                  title: 'Azioni Reali',
+                                  desc: "Ogni punto è un'azione concreta che puoi spuntare subito.",
+                              },
+                          ]
+                    ).map((card) => (
+                        <div key={card.title} className="space-y-1.5">
+                            <card.icon className="h-5 w-5 text-accent" aria-hidden="true" />
+                            <h4 className="font-semibold leading-snug text-foreground">{card.title}</h4>
+                            <p className="text-sm leading-relaxed text-secondary">{card.desc}</p>
+                        </div>
+                    ))}
                 </div>
             </section>
         </Container>
@@ -1046,13 +975,13 @@ export function ProfilePageView({ locale = 'it' }: { locale?: Locale }) {
     }
 
     return (
-        <div className="max-w-5xl mx-auto px-4 py-12 md:py-16 space-y-10 pb-32">
+        <div className="max-w-5xl mx-auto px-4 py-8 md:py-12 space-y-10 pb-32">
             <header className="space-y-4 max-w-3xl">
-                <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 text-primary text-sm font-semibold">
-                    <ShieldCheck className="w-4 h-4" />
+                <div className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent">
+                    <ShieldCheck className="h-4 w-4" aria-hidden="true" />
                     {isEn ? EN_PROFILE_PAGE.badge : 'Progressi salvati solo sul dispositivo'}
                 </div>
-                <h1 className="text-4xl md:text-5xl font-display font-semibold tracking-tight text-foreground">
+                <h1 className="text-4xl md:text-5xl font-display font-semibold tracking-tight leading-[1.1] text-foreground text-balance">
                     {isEn ? EN_PROFILE_PAGE.title : 'Profilo'}
                 </h1>
                 <p className="text-lg text-secondary leading-relaxed">
@@ -1062,14 +991,14 @@ export function ProfilePageView({ locale = 'it' }: { locale?: Locale }) {
                 </p>
             </header>
 
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                <Card className="lg:col-span-2 p-6 md:p-8 border border-border bg-surface space-y-8">
-                    <div className="flex flex-col sm:flex-row sm:items-center gap-5">
-                        <div className="w-16 h-16 rounded-2xl bg-primary/10 text-primary border border-primary/10 flex items-center justify-center shrink-0">
-                            <UserRound className="w-8 h-8" />
+            <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+                <Card className="space-y-6 p-5 md:p-6 lg:col-span-2">
+                    <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
+                        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-accent-bg text-accent">
+                            <UserRound className="h-6 w-6" aria-hidden="true" />
                         </div>
-                        <div className="min-w-0 space-y-1">
-                            <p className="text-sm font-semibold uppercase tracking-wider text-secondary">
+                        <div className="min-w-0 space-y-0.5">
+                            <p className="text-xs font-semibold text-muted">
                                 {isEn ? EN_PROFILE_PAGE.localIdLabel : 'ID profilo locale'}
                             </p>
                             <p className="font-mono text-sm text-foreground truncate">
@@ -1079,24 +1008,24 @@ export function ProfilePageView({ locale = 'it' }: { locale?: Locale }) {
                         </div>
                     </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div className="rounded-2xl border border-border bg-surface-muted p-6">
-                            <p className="text-sm font-semibold text-secondary">
+                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                        <div className="rounded-lg border border-border bg-surface-muted p-4">
+                            <p className="text-sm text-secondary">
                                 {isEn ? EN_PROFILE_PAGE.completedModulesLabel : 'Moduli completati'}
                             </p>
-                            <p className="mt-3 text-4xl font-display font-semibold text-foreground">{completedModulesCount}</p>
+                            <p className="mt-1 text-3xl font-display font-semibold text-foreground">{completedModulesCount}</p>
                         </div>
-                        <div className="rounded-2xl border border-border bg-surface-muted p-6">
-                            <p className="text-sm font-semibold text-secondary">
+                        <div className="rounded-lg border border-border bg-surface-muted p-4">
+                            <p className="text-sm text-secondary">
                                 {isEn ? EN_PROFILE_PAGE.lessonsReadLabel : 'Lezioni lette'}
                             </p>
-                            <p className="mt-3 text-4xl font-display font-semibold text-foreground">{totalLessonsRead}</p>
+                            <p className="mt-1 text-3xl font-display font-semibold text-foreground">{totalLessonsRead}</p>
                         </div>
                     </div>
                 </Card>
 
-                <Card className="p-6 md:p-8 border border-border bg-surface space-y-6">
-                    <div className="space-y-2">
+                <Card className="space-y-5 p-5 md:p-6">
+                    <div className="space-y-1.5">
                         <h2 className="text-xl font-display font-semibold text-foreground">
                             {isEn ? EN_PROFILE_PAGE.backupTitle : 'Dati e backup'}
                         </h2>
@@ -1107,21 +1036,21 @@ export function ProfilePageView({ locale = 'it' }: { locale?: Locale }) {
                         </p>
                     </div>
 
-                    <div className="space-y-3">
-                        <Button onClick={handleExport} className="w-full justify-center rounded-xl">
-                            <Download className="w-4 h-4 mr-2" />
+                    <div className="space-y-2">
+                        <Button onClick={handleExport} className="w-full justify-center">
+                            <Download className="w-4 h-4 mr-2" aria-hidden="true" />
                             {isEn ? EN_PROFILE_PAGE.exportCta : 'Backup JSON'}
                         </Button>
-                        <Button onClick={() => setShowImport(true)} variant="outline" className="w-full justify-center rounded-xl">
-                            <Upload className="w-4 h-4 mr-2" />
+                        <Button onClick={() => setShowImport(true)} variant="outline" className="w-full justify-center">
+                            <Upload className="w-4 h-4 mr-2" aria-hidden="true" />
                             {isEn ? EN_PROFILE_PAGE.importCta : 'Importa backup'}
                         </Button>
                         <Button
                             onClick={handleReset}
                             variant="ghost"
-                            className="w-full justify-center rounded-xl text-sos hover:text-sos hover:bg-sos/10"
+                            className="w-full justify-center text-sos hover:text-sos hover:bg-sos/10"
                         >
-                            <RotateCcw className="w-4 h-4 mr-2" />
+                            <RotateCcw className="w-4 h-4 mr-2" aria-hidden="true" />
                             {isEn ? EN_PROFILE_PAGE.resetCta : 'Reset progressi'}
                         </Button>
                     </div>
@@ -1142,11 +1071,11 @@ export function ProfilePageView({ locale = 'it' }: { locale?: Locale }) {
                             initial={{ scale: 0.96, opacity: 0, y: 12 }}
                             animate={{ scale: 1, opacity: 1, y: 0 }}
                             exit={{ scale: 0.96, opacity: 0, y: 12 }}
-                            className="w-full max-w-xl rounded-2xl border border-border bg-surface shadow-lg p-6 md:p-8 space-y-6"
+                            className="w-full max-w-xl rounded-xl border border-border bg-surface shadow-lg p-5 md:p-6 space-y-5"
                         >
                             <div className="flex items-start justify-between gap-6">
-                                <div className="space-y-2">
-                                    <h2 className="text-2xl font-display font-semibold text-foreground">
+                                <div className="space-y-1.5">
+                                    <h2 className="text-xl md:text-2xl font-display font-semibold tracking-tight text-foreground">
                                         {isEn ? EN_PROFILE_PAGE.modalTitle : 'Importa progressi'}
                                     </h2>
                                     <p className="text-sm text-secondary leading-relaxed">
@@ -1164,17 +1093,17 @@ export function ProfilePageView({ locale = 'it' }: { locale?: Locale }) {
                             </div>
 
                             <textarea
-                                className="w-full h-56 bg-surface-muted border border-border rounded-xl p-4 font-mono text-xs text-foreground focus:border-primary focus:ring-1 focus:ring-primary/20 outline-none resize-none"
+                                className="w-full h-56 bg-surface-muted border border-border rounded-lg p-4 font-mono text-xs text-foreground focus:border-primary focus:ring-1 focus:ring-primary/20 outline-none resize-none"
                                 placeholder={isEn ? EN_PROFILE_PAGE.modalPlaceholder : 'Incolla qui il JSON del backup'}
                                 value={importText}
                                 onChange={(event) => setImportText(event.target.value)}
                             />
 
                             <div className="flex flex-col sm:flex-row gap-3">
-                                <Button onClick={handleImport} disabled={!importText.trim()} className="flex-1 rounded-xl">
+                                <Button onClick={handleImport} disabled={!importText.trim()} className="flex-1">
                                     {isEn ? EN_PROFILE_PAGE.modalImportCta : 'Importa'}
                                 </Button>
-                                <Button onClick={() => setShowImport(false)} variant="outline" className="flex-1 rounded-xl">
+                                <Button onClick={() => setShowImport(false)} variant="outline" className="flex-1">
                                     {isEn ? EN_PROFILE_PAGE.modalCancelCta : 'Annulla'}
                                 </Button>
                             </div>

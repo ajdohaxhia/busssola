@@ -14,23 +14,23 @@ interface PageHeaderProps {
 export function PageHeader({ badge, title, description, icon: Icon, className, centered = false }: PageHeaderProps) {
     return (
         <header className={cn(
-            "space-y-8 pb-16",
+            "space-y-4 pb-4",
             centered ? "text-center max-w-3xl mx-auto" : "max-w-4xl text-left",
             className
         )}>
             {badge && (
                 <div className={cn(
-                    "inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-accent-bg text-accent border border-accent-border text-[11px] font-semibold uppercase tracking-widest",
+                    "inline-flex items-center gap-1.5 text-sm font-semibold text-accent",
                     centered && "mx-auto"
                 )}>
-                    {Icon && <Icon className="w-3 h-3" />} {badge}
+                    {Icon && <Icon className="w-4 h-4" aria-hidden="true" />} {badge}
                 </div>
             )}
-            <h1 className="text-5xl md:text-7xl font-display font-semibold tracking-tight text-foreground leading-[1.05]">
+            <h1 className="text-4xl md:text-5xl font-display font-semibold tracking-tight text-foreground leading-[1.1] text-balance">
                 {title}
             </h1>
             {description && (
-                <p className="text-lg md:text-xl text-secondary leading-relaxed max-w-[42rem]">
+                <p className="text-lg text-secondary leading-relaxed max-w-[42rem]">
                     {description}
                 </p>
             )}
