@@ -688,7 +688,7 @@ export const EN_MODULO_13: EnglishModuleTranslation = {
             title: 'What to do if you face eviction (basics)',
             seoTitle: 'Facing eviction (sfratto) in Italy: urgent steps and support',
             seoDescription:
-                'What to do after a court eviction order in Italy: checking bailiff dates, municipal Social Services, innocent-arrears funds and legal grace periods.',
+                'What to do after a court eviction order in Italy: bailiff dates, municipal Social Services, arrears funds and when a grace period is still possible.',
             audience: ['residents & citizens', 'people seeking help'],
             mainEntity: 'Comune / Social Services',
             summary:
@@ -702,7 +702,7 @@ export const EN_MODULO_13: EnglishModuleTranslation = {
                 'Check the exact enforcement date scheduled for the bailiff’s first visit',
                 'Go immediately to your Comune’s Social Services (Servizi Sociali) to report a housing emergency',
                 'Check whether you qualify for the “Fondo Morosità Incolpevole” (involuntary rent-arrears support fund, where active locally)',
-                'Ask the court for a statutory grace period (“termine di grazia”) if you have not already requested one to clear arrears',
+                'If the hearing has not taken place yet, go: there you can pay the arrears, with interest and costs, or, if you can prove hardship, ask the judge for a grace period (“termine di grazia”, Article 55 of Law 392/1978). Once the eviction is validated, you no longer can',
                 'Contact a tenants’ union to check whether grounds for postponement apply (for example dependent minors or severe disability)',
             ],
             doNow: [
@@ -724,6 +724,7 @@ export const EN_MODULO_13: EnglishModuleTranslation = {
             ],
             askHelpWhen: [
                 'If you receive a “Precetto” or “Preavviso di rilascio” (enforcement notice)',
+                'If the eviction was validated without you because you did not know about the hearing or could not attend: in certain cases you can still oppose it (Article 668 of the Code of Civil Procedure), but time is short',
                 'If you have nowhere to stay after moving out',
             ],
             whoCanHelp: [
@@ -762,6 +763,16 @@ export const EN_MODULO_13: EnglishModuleTranslation = {
                     title: 'Involuntary rent-arrears support fund (in Italian)',
                     organization: 'Ministry of Infrastructure and Transport',
                     usedFor: 'Support scheme rules and criteria',
+                },
+                {
+                    title: 'Article 55 of Law 392/1978 (paying rent arrears, in Italian)',
+                    organization: 'Normattiva',
+                    usedFor: 'Payment at the hearing and grace period',
+                },
+                {
+                    title: 'Article 668 of the Code of Civil Procedure (opposing a validated eviction, in Italian)',
+                    organization: 'Normattiva',
+                    usedFor: 'When opposition is still possible',
                 },
             ],
             newcomersNote:

@@ -790,7 +790,7 @@ export const EN_MODULO_19: EnglishModuleTranslation = {
             dontDo: [
                 'Do not enter hoping the camera is off: modern systems have almost no error rate.',
                 'Do not follow other vehicles (for example taxis or buses) thinking the road is open to everyone.',
-                'Do not forget that each separate passage under a different gate can generate a separate fine (even on the same trip).',
+                'Do not count on getting only one fine: that applies only to the same violation, in the same ZTL, on the same day, caught on camera without being stopped on the spot. Different days or zones add up (Article 198(2-bis) of the Highway Code).',
             ],
             commonErrors: [
                 'Confusing a ZTL with a pedestrian area (where not even residents can drive).',
@@ -840,6 +840,11 @@ export const EN_MODULO_19: EnglishModuleTranslation = {
                     title: 'ZTL regulation (Rome and Milan examples)',
                     organization: 'Comune di residenza',
                     usedFor: 'Examples of access rules',
+                },
+                {
+                    title: 'Article 198 of the Highway Code (repeat violations, in Italian)',
+                    organization: 'Normattiva',
+                    usedFor: 'One fine per day in the same ZTL with remote cameras',
                 },
             ],
         },

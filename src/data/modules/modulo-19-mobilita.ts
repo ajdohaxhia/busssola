@@ -877,7 +877,7 @@ export const modulo_19_mobilita: Module = {
             summary: 'Come funzionano i varchi ZTL, come richiedere permessi e cosa fare se ricevi una notifica.',
             status: 'published',
             qualityGatePassed: true,
-            lastReviewedAt: '2026-05-16',
+            lastReviewedAt: '2026-12-21',
             synthesis: 'Le Zone a Traffico Limitato (ZTL) sono aree urbane dove l\'accesso è riservato solo ad alcune categorie di veicoli o in certi orari. L\'accesso non autorizzato è rilevato da telecamere e comporta una sanzione automatica.',
             prerequisites: ['Targa del veicolo'],
             whenToDo: 'Prima di entrare in un centro storico sconosciuto o se devi trasportare una persona disabile in area ZTL.',
@@ -898,7 +898,7 @@ export const modulo_19_mobilita: Module = {
             dontDo: [
                 'Non entrare sperando che la telecamera sia spenta: i sistemi moderni hanno tassi di errore quasi nulli.',
                 'Non seguire altri veicoli (es. taxi o bus) pensando che la strada sia aperta a tutti.',
-                'Non dimenticare che ogni singolo passaggio sotto un varco diverso può generare una multa separata (anche se nello stesso tragitto).'
+                'Non contare sul fatto che la multa sia una sola: succede solo per la stessa violazione, nella stessa ZTL e nello stesso giorno, rilevata da telecamere senza contestazione immediata. Giorni o zone diverse si sommano (art. 198, comma 2-bis, del Codice della Strada).'
             ],
             commonErrors: [
                 'Confondere la ZTL con le zone pedonali (dove non passano nemmeno i residenti).',
@@ -925,6 +925,14 @@ export const modulo_19_mobilita: Module = {
                     type: 'official',
                     usedFor: 'Esempi di regole di accesso.',
                     lastCheckedAt: '2026-05-16'
+                },
+                {
+                    title: 'Art. 198 del Codice della Strada (più violazioni)',
+                    organization: 'Normattiva',
+                    url: 'https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1992-04-30;285~art198',
+                    type: 'official',
+                    usedFor: 'Una sola sanzione al giorno nella stessa ZTL con controllo da remoto',
+                    lastCheckedAt: '2026-12-21'
                 }
             ],
             checklist: [

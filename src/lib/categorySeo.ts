@@ -127,7 +127,7 @@ export const CATEGORY_SEO_PROFILES: Record<CategoryID, CategorySeoProfile> = {
         entities: ['Garante per la Protezione dei Dati Personali', 'Registro Pubblico delle Opposizioni (MIMIT)', 'AGCOM'],
         documentsChecklist: ['Documento di identità per istanze formali GDPR', 'Log chiamate indesiderate o URL dei contenuti contestati', 'Moduli ufficiali di esercizio diritti / segnalazione al Garante'],
         faqs: [
-            { q: 'Il Registro delle Opposizioni vale anche per i cellulari?', a: 'Sì: dal 2022 l’iscrizione al Registro Pubblico delle Opposizioni è gratuita per tutti i numeri fissi e mobili e revoca tutti i precedenti consensi commerciali rilasciati prima dell’iscrizione.' },
+            { q: 'Il Registro delle Opposizioni vale anche per i cellulari?', a: 'Sì: dal 2022 l’iscrizione al Registro Pubblico delle Opposizioni è gratuita per tutti i numeri fissi e mobili e annulla i consensi commerciali dati in precedenza, tranne quelli legati a contratti attivi o cessati da non più di 30 giorni.' },
             { q: 'Entro quanto deve rispondere un’azienda a una richiesta di cancellazione dati?', a: 'Secondo l’art. 12 del GDPR il titolare del trattamento deve rispondere senza ingiustificato ritardo e comunque entro un mese dalla richiesta.' },
         ],
     },

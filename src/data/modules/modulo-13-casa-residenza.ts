@@ -534,7 +534,7 @@ export const modulo_13_casa_residenza: Module = {
             summary: 'Guida d\'emergenza per chi ha ricevuto una convalida di sfratto e deve trovare una soluzione abitativa.',
             status: 'published',
             qualityGatePassed: true,
-            lastReviewedAt: '2026-05-16',
+            lastReviewedAt: '2026-12-21',
             mainEntity: 'Comune / Servizi Sociali',
             synthesis: 'Azioni legali e sociali per gestire l\'uscita dall\'alloggio e accedere al sostegno pubblico.',
             whenToDo: 'Non appena ricevi l\'atto di citazione per sfratto o la notifica del precetto.',
@@ -543,7 +543,7 @@ export const modulo_13_casa_residenza: Module = {
                 'Verifica la data fissata per l\'esecuzione (primo accesso dell\'ufficiale giudiziario)',
                 'Recati subito ai Servizi Sociali del tuo Comune per segnalare l\'emergenza abitativa',
                 'Controlla se hai i requisiti per il "Fondo Morosità Incolpevole" (se lo sfratto è per morosità)',
-                'Chiedi un termine di grazia al giudice se non l\'hai già fatto (per saldare il debito)',
+                'Se l’udienza non c’è ancora stata, presentati: lì puoi pagare gli arretrati, con interessi e spese, o, se hai difficoltà documentabili, chiedere al giudice un termine di grazia (art. 55 della legge 392/1978). Dopo la convalida non si può più',
                 'Contatta un sindacato inquilini per verificare se ci sono i presupposti per una sospensione (es. presenza minori o disabili)'
             ],
             doNow: [
@@ -564,7 +564,8 @@ export const modulo_13_casa_residenza: Module = {
                 'Non presentarsi all\'udienza davanti al giudice'
             ],
             askHelpWhen: [
-                'Se ricevi il "Preccetto" o il "Preavviso di rilascio"',
+                'Se ricevi il "Precetto" o il "Preavviso di rilascio"',
+                'Se lo sfratto è stato convalidato senza di te perché non avevi saputo dell’udienza o non potevi andarci: in certi casi puoi ancora fare opposizione (art. 668 c.p.c.), ma i tempi sono stretti',
                 'Se non hai nessun posto dove andare dopo l\'uscita'
             ],
             whoCanHelp: ['Sindacati Inquilini (SUNIA, SICET, ecc.)', 'Servizi Sociali Comunali', 'Agenzia Sociale per la Casa', 'Avvocato di Strada'],
@@ -584,6 +585,22 @@ export const modulo_13_casa_residenza: Module = {
                     type: 'official',
                     usedFor: 'Requisiti contributi',
                     lastCheckedAt: '2026-05-14'
+                },
+                {
+                    title: 'Art. 55 della legge 392/1978 (pagamento dei canoni scaduti)',
+                    organization: 'Normattiva',
+                    url: 'https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1978-07-27;392~art55',
+                    type: 'official',
+                    usedFor: 'Pagamento in udienza e termine di grazia',
+                    lastCheckedAt: '2026-12-21'
+                },
+                {
+                    title: 'Art. 668 c.p.c. (opposizione dopo la convalida)',
+                    organization: 'Normattiva',
+                    url: 'https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1940-10-28;1443:1~art668',
+                    type: 'official',
+                    usedFor: 'Quando si può ancora fare opposizione',
+                    lastCheckedAt: '2026-12-21'
                 }
             ]
         },

@@ -28,29 +28,31 @@ export const CIVIC_TEMPLATES: CivicTemplate[] = [
         estimatedMinutes: 10,
         officialEntity: 'Ministero delle Imprese e del Made in Italy / Garante Privacy',
         documents: [
-            'Numero di telefono (fisso o cellulare) da tutelare',
-            'SPID o CIE per l\'accesso all\'area riservata del Registro',
+            'Numero di telefono fisso o cellulare, di cui sei intestatario',
+            'Codice Registro ricevuto all’iscrizione: serve per gestirla (con SPID non viene chiesto)',
             'Data, orario e numero del chiamante in caso di violazione successiva'
         ],
         steps: [
-            'Accedi al portale ufficiale registrodelleopposizioni.it tramite SPID o CIE (oppure telefona al numero verde 800.265.265).',
-            'Inserisci i tuoi numeri di telefono da proteggere e conferma l\'iscrizione.',
-            'L\'efficacia è attiva entro 1 giorno lavorativo per gli elenchi cartacei e 15 giorni per il telemarketing verso cellulari.',
-            'Tutti i consensi commerciali precedentemente rilasciati vengono azzerati per legge.',
-            'Se continui a ricevere chiamate promozionali, annota data, ora, società promossa e numero chiamante.',
-            'Invia il modello di reclamo formale al Garante per la Protezione dei Dati Personali o segnala tramite il portale del Registro.'
+            'Iscriviti gratis: dal sito registrodelleopposizioni.it, per email, oppure al telefono chiamando dal numero da iscrivere l’800 957 766 (fisso) o lo 06 42986411 (cellulare).',
+            'Dal sito puoi inserire fino a 5 numeri: per confermare chiami da ciascuno il numero che ti viene indicato. Non servono documenti e lo SPID non è obbligatorio.',
+            'La richiesta è gestita entro un giorno lavorativo, ma l’efficacia diventa effettiva entro 15 giorni.',
+            'I consensi commerciali dati in precedenza vengono annullati, con le eccezioni indicate qui sotto.',
+            'Se dopo 15 giorni ricevi ancora chiamate promozionali, annota data, ora, società promossa e numero chiamante.',
+            'Segnala la violazione al Garante per la Protezione dei Dati Personali con il suo modulo elettronico: il Registro non gestisce le segnalazioni.'
         ],
         dontForget: [
-            'L\'iscrizione revoca tutti i consensi commerciali pregressi tranne quelli per contratti attualmente attivi (es. il tuo attuale fornitore luce o internet)',
-            'Se fornisci un nuovo consenso dopo l\'iscrizione al Registro, le chiamate di quella specifica azienda torneranno lecite'
+            'Restano validi i consensi legati a contratti attivi o cessati da non più di 30 giorni (per esempio luce, gas o internet): per annullarli rivolgiti direttamente alla società',
+            'Se fornisci un nuovo consenso dopo l’iscrizione al Registro, le chiamate di quella specifica azienda torneranno lecite'
         ],
         officialLinks: ['registroOpposizioni', 'garanteReclamo'],
         relatedGuide: '/moduli/modulo-02-account-security',
         relatedNews: ['garante-privacy-deepfake-ia-2026'],
         sources: [
-            src('Registro Pubblico delle Opposizioni', 'Ministero delle Imprese e del Made in Italy', 'https://registrodelleopposizioni.it/'),
+            { ...src('Registro Pubblico delle Opposizioni — Per il cittadino', 'Ministero delle Imprese e del Made in Italy', 'https://registrodelleopposizioni.it/cittadino/'), usedFor: 'Numeri, modi di iscrizione e tempi', lastCheckedAt: '2026-12-21' },
+            { ...src('Registro Pubblico delle Opposizioni — Domande frequenti del cittadino', 'Ministero delle Imprese e del Made in Italy', 'https://registrodelleopposizioni.it/cittadino/domande-frequenti-cittadino/'), usedFor: 'Eccezioni per i contratti e segnalazioni al Garante', lastCheckedAt: '2026-12-21' },
             src('Garante Privacy — Telemarketing e diritti del cittadino', 'Garante per la Protezione dei Dati Personali', 'https://www.gpdp.it/')
-        ]
+        ],
+        lastReviewedAt: '2026-12-21',
     }),
     pack({
         slug: 'carta-dedicata-a-te',

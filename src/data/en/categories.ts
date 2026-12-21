@@ -120,7 +120,7 @@ export const EN_CATEGORY_PROFILES: Record<CategoryID, CategorySeoProfile> = {
         entities: ['Italian data protection authority (Garante)', 'Registro Pubblico delle Opposizioni (MIMIT)', 'AGCOM'],
         documentsChecklist: ['Identity document for formal GDPR requests', 'Log of unwanted calls or URLs of the content you object to', 'Official forms for exercising rights or reporting to the Garante'],
         faqs: [
-            { q: 'Does the Registro delle Opposizioni also cover mobile phones?', a: 'Yes: since 2022 registration has been free for all landline and mobile numbers, and it withdraws all marketing consents given before you registered.' },
+            { q: 'Does the Registro delle Opposizioni also cover mobile phones?', a: 'Yes: since 2022 registration has been free for all landline and mobile numbers, and it withdraws marketing consents given before you registered, except those linked to contracts that are active or ended no more than 30 days ago.' },
             { q: 'How quickly must a company reply to a request to delete my data?', a: 'Under art. 12 of the GDPR the data controller must reply without undue delay and in any case within one month of the request.' },
         ],
     },
