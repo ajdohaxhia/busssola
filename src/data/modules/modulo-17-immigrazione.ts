@@ -2,7 +2,7 @@ import { Module } from '@/types';
 
 export const modulo_17_immigrazione: Module = {
     id: 'modulo-17-immigrazione',
-    lastUpdated: '2026-08-27',
+    lastUpdated: '2026-12-21',
     title: 'Modulo 17: Immigrazione e Soggiorno',
     description: 'Guida pratica per orientarsi tra permessi di soggiorno, rinnovi e documenti essenziali per cittadini stranieri in Italia.',
     category: 'immigrazione',
@@ -93,81 +93,185 @@ export const modulo_17_immigrazione: Module = {
         {
             id: 'rinnovo-permesso-documenti',
             slug: 'rinnovo-permesso-documenti-comuni',
-            title: 'Rinnovo permesso: documenti comuni',
-            mainEntity: 'Ministero dell\'Interno',
+            title: 'Rinnovo del permesso di soggiorno: documenti e costi',
+            mainEntity: 'Questura e Poste Italiane',
             category: 'immigrazione',
             audience: ['stranieri'],
             level: 'base',
-            estimatedMinutes: 6,
-            summary: 'Elenco dei documenti necessari per rinnovare il permesso di soggiorno prima della scadenza.',
+            estimatedMinutes: 8,
+            estimatedCosts: 'Con il kit di solito 116,46 € (fino a 1 anno) o 126,46 € (oltre 1 anno); permesso UE di lungo periodo 176,46 €',
+            summary: 'Chiedi il rinnovo almeno 90 giorni prima della scadenza. Con il kit alle Poste paghi bollo, bollettino e spedizione (di solito 116–126 €).',
             status: 'published',
             qualityGatePassed: true,
-            lastReviewedAt: '2026-12-13',
-            synthesis: 'Per rinnovare il permesso servono prove della continuità dei requisiti (lavoro, reddito, alloggio). Dal 2026 la domanda va presentata almeno 90 giorni prima della scadenza: prima il termine era di 60 giorni (D.Lgs. 83/2026).',
-            prerequisites: ['Permesso di soggiorno in scadenza', 'Documentazione reddituale (CUD, buste paga)'],
-            whenToDo: 'Almeno 90 giorni prima della scadenza del permesso attuale.',
+            lastReviewedAt: '2026-12-21',
+            synthesis: 'Dal 22 maggio 2026 il rinnovo va chiesto almeno 90 giorni prima della scadenza (prima erano 60). Molti permessi si rinnovano con il kit alle Poste, altri direttamente in Questura. Con la ricevuta puoi restare e lavorare mentre aspetti.',
+            prerequisites: [
+                'Permesso di soggiorno in scadenza',
+                'Passaporto valido'
+            ],
+            whenToDo: 'Almeno 90 giorni prima della scadenza del permesso.',
+            whatToPrepare: [
+                'Per tutti: modulo del kit, copia del passaporto (pagine con dati, visti e timbri), copia del permesso, certificato di residenza o dichiarazione di ospitalità, marca da bollo da 16 €',
+                'Lavoro subordinato: UNILAV o comunicazione al Centro per l\'impiego, CU (ex CUD) o dichiarazione dei redditi e ultime 3 buste paga',
+                'Lavoro autonomo: visura camerale, dichiarazione dei redditi con ricevuta di invio, conto economico vidimato dal commercialista, certificato di partita IVA',
+                'Studio: iscrizione con gli esami sostenuti, assicurazione sanitaria o iscrizione volontaria al Servizio sanitario, prova dei mezzi di sostentamento',
+                'Famiglia: documenti sui redditi del nucleo familiare, certificato di residenza e stato di famiglia del familiare in Italia'
+            ],
             doNow: [
-                'Controlla la data di scadenza sul tuo permesso attuale.',
-                'Raccogli le ultime 3 buste paga o l\'ultimo CUD/Unico.',
-                'Ottieni il certificato di residenza o la comunicazione di ospitalità.',
-                'Fai la fotocopia del permesso di soggiorno in scadenza e del passaporto.',
-                'Inserisci tutto nel kit postale e spediscilo.'
+                'Controlla la data di scadenza sul permesso',
+                'Ritira il kit alle Poste o prenota un Patronato'
             ],
             steps: [
-                'Controlla la data di scadenza sul tuo permesso attuale.',
-                'Raccogli le ultime 3 buste paga o l\'ultimo CUD/Unico.',
-                'Ottieni il certificato di residenza o la comunicazione di ospitalità.',
-                'Fai la fotocopia del permesso di soggiorno in scadenza e del passaporto.',
-                'Inserisci tutto nel kit postale e spediscilo.'
+                'Controlla la scadenza e presenta la domanda almeno 90 giorni prima. Se sei in ritardo presentala subito: chi ha il permesso scaduto da più di 60 giorni senza aver chiesto il rinnovo può essere espulso.',
+                'Controlla dove va chiesto il tuo tipo di permesso: con il kit alle Poste (per esempio lavoro, famiglia, studio, attesa occupazione) o direttamente in Questura (per esempio cure mediche, giustizia, minore età).',
+                'Prendi il kit (busta con striscia gialla) in un ufficio postale, oppure fatti compilare la domanda gratis da un Patronato o da un Comune abilitato.',
+                'Raccogli i documenti del tuo tipo di permesso e paga: bollettino per il permesso elettronico e il contributo (70,46 € fino a 1 anno, 80,46 € oltre 1 anno), marca da bollo da 16 € e 30 € di spedizione.',
+                'Consegna la busta aperta a uno sportello postale abilitato (Sportello Amico): ricevi la ricevuta, con user ID e password per seguire la pratica, e la convocazione in Questura.',
+                'All\'appuntamento porta ricevuta, convocazione, 4 fototessere, passaporto e originali dei documenti allegati, per le impronte.',
+                'Segui la pratica con «Controlla online il permesso di soggiorno» della Polizia di Stato o su portaleimmigrazione.it.'
             ],
             dontDo: [
-                'Non far scadere il permesso senza aver presentato la domanda di rinnovo.',
-                'Non presentare documentazione falsa o incompleta.',
-                'Non viaggiare fuori dall\'Italia se hai solo la ricevuta (verifica le regole per i paesi scalo).'
+                'Non aspettare la scadenza: il termine è di almeno 90 giorni prima',
+                'Non perdere la ricevuta: con il passaporto prova che sei in regola',
+                'Non viaggiare con scali in altri Paesi Schengen mentre aspetti il rinnovo',
+                'Non presentare documenti falsi o non veritieri'
             ],
             commonErrors: [
-                'Presentare la domanda troppo tardi.',
-                'Non dimostrare un reddito sufficiente per il mantenimento.',
-                'Indirizzo di residenza non aggiornato.'
+                'Presentare la domanda all\'ultimo momento',
+                'Dimenticare un documento o pagare l\'importo sbagliato con il bollettino',
+                'Non aggiornare l\'indirizzo: convocazioni e comunicazioni arrivano lì'
+            ],
+            ifYouHaveProblems: [
+                'Hai perso il lavoro: il permesso non viene revocato per questo. Puoi presentare la dichiarazione di immediata disponibilità (DID) e restare iscritto per almeno un anno (non vale per i permessi stagionali), o più a lungo finché ricevi un sostegno al reddito',
+                'La Questura tarda oltre i 90 giorni: con la ricevuta puoi continuare a soggiornare e lavorare',
+                'Ti serve il medico mentre aspetti: porta la ricevuta alla ASL per non interrompere l\'iscrizione al Servizio sanitario'
             ],
             askHelpWhen: [
-                'Se hai perso il lavoro poco prima del rinnovo.',
-                'Se hai cambiato stato civile (matrimonio, divorzio).'
+                'Hai cambiato lavoro, stato civile o motivo del soggiorno: potrebbe servire la conversione',
+                'Hai perso il lavoro o non raggiungi il reddito richiesto',
+                'Ricevi un preavviso di rifiuto o un rifiuto: i termini per difenderti sono brevi'
             ],
             whoCanHelp: [
-                'Patronati',
-                'Associazioni di categoria',
-                'Sindacati (Ufficio Stranieri)'
+                'Patronati e Comuni abilitati (compilazione gratuita)',
+                'Questura, ufficio immigrazione',
+                'Sportello immigrazione del sindacato'
             ],
-            whereToDo: 'Ufficio Postale e poi appuntamento in Questura.',
-            timeToComplete: '2 ore per la preparazione dei documenti.',
-            practicalDisclaimer: 'La ricevuta di rinnovo permette di continuare a lavorare regolarmente in Italia.',
-            sources: [
+            whereToDo: 'Ufficio postale con Sportello Amico (kit) o Questura, secondo il tipo di permesso.',
+            timeToComplete: 'Qualche ora per i documenti; il rilascio spetta alla Questura (termine di legge: 90 giorni).',
+            practicalDisclaimer: 'Documenti e requisiti cambiano secondo il tipo di permesso: controlla le istruzioni del kit e della tua Questura.',
+            officialLinksV2: [
                 {
-                    title: 'Rinnovo del permesso di soggiorno',
-                    organization: 'Polizia di Stato',
-                    url: 'https://www.poliziadistato.it/articolo/15002',
-                    type: 'official',
-                    usedFor: 'Tempistiche e requisiti di rinnovo.',
-                    lastCheckedAt: '2026-05-16'
+                    sourceId: 'poliziaPermessoCosti',
+                    useWhen: 'Dove presentare la domanda, costi e kit',
+                    beforeOpening: []
                 },
                 {
-                    title: 'Linee guida rinnovo',
-                    organization: 'Patronato ACLI',
-                    url: 'https://www.patronato.acli.it/',
-                    type: 'nonprofit',
-                    usedFor: 'Dettaglio documenti necessari.',
-                    lastCheckedAt: '2026-05-16'
+                    sourceId: 'poliziaControllaPermesso',
+                    useWhen: 'Controllare a che punto è il tuo permesso',
+                    beforeOpening: ['Dati della ricevuta']
+                }
+            ],
+            sources: [
+                {
+                    title: 'Testo unico immigrazione (artt. 5, 13 e 22)',
+                    organization: 'Normattiva',
+                    url: 'https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1998-07-25;286',
+                    type: 'official',
+                    usedFor: '90 giorni, ricevuta, perdita del lavoro, espulsione',
+                    lastCheckedAt: '2026-12-21'
+                },
+                {
+                    title: 'D.P.R. 394/1999, art. 13: rinnovo del permesso',
+                    organization: 'Normattiva',
+                    url: 'https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1999-08-31;394~art13',
+                    type: 'official',
+                    usedFor: 'Ricevuta per la ASL e assenze dall\'Italia',
+                    lastCheckedAt: '2026-12-21'
+                },
+                {
+                    title: 'D.Lgs. 16 aprile 2026, n. 83',
+                    organization: 'Normattiva',
+                    url: 'https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2026-04-16;83',
+                    type: 'official',
+                    usedFor: 'Termine di 90 giorni',
+                    lastCheckedAt: '2026-12-21'
+                },
+                {
+                    title: 'Permesso di soggiorno: come, dove e quanto costa',
+                    organization: 'Polizia di Stato',
+                    url: 'https://www.poliziadistato.it/articolo/come-dove-e-quanto-costa',
+                    type: 'official',
+                    usedFor: 'Kit, Patronati, costi',
+                    lastCheckedAt: '2026-12-21'
+                },
+                {
+                    title: 'Tabelle costi dei permessi di soggiorno',
+                    organization: 'Portale Immigrazione',
+                    url: 'https://www.portaleimmigrazione.it/ITA/tabelleCosti.html',
+                    type: 'official',
+                    usedFor: 'Contributo per durata e importi',
+                    lastCheckedAt: '2026-12-21'
+                },
+                {
+                    title: 'Documenti da inserire nel kit postale',
+                    organization: 'Polizia di Stato',
+                    url: 'https://questure.poliziadistato.it/statics/43/2.-ita-documenti-da-inserire-nel-kit-postale-per-le-principali-tipologie-di-permesso-di-soggiorno.pdf?lang=it',
+                    type: 'official',
+                    usedFor: 'Documenti per tipo di permesso e bollettini',
+                    lastCheckedAt: '2026-12-21'
+                },
+                {
+                    title: 'Il permesso di soggiorno',
+                    organization: 'Portale Integrazione Migranti',
+                    url: 'https://integrazionemigranti.gov.it/it-it/Altre-info/e/4/o/5/id/1/Il-permesso-di-soggiorno',
+                    type: 'official',
+                    usedFor: 'Sportelli, ricevuta, esenzioni',
+                    lastCheckedAt: '2026-12-21'
+                },
+                {
+                    title: 'Immigrazione: come, dove, quando. Manuale d\'uso',
+                    organization: 'Portale Integrazione Migranti',
+                    url: 'https://www.integrazionemigranti.gov.it/AnteprimaPDF.aspx?id=1835',
+                    type: 'official',
+                    usedFor: 'Viaggi durante il rinnovo',
+                    lastCheckedAt: '2026-12-21'
                 }
             ],
             checklist: [
-                'Permesso originale e copia',
-                'Passaporto e copia',
-                'Documenti di reddito',
-                'Certificato di residenza',
-                'Marca da bollo'
+                'Domanda presentata almeno 90 giorni prima della scadenza',
+                'Documenti del tuo tipo di permesso raccolti',
+                'Marca da bollo, bollettino e spedizione pagati',
+                'Ricevuta postale conservata',
+                'Appuntamento in Questura segnato, con foto, passaporto e originali'
             ],
-            relatedGlossaryTerms: ['Rinnovo', 'CUD', 'Ricevuta assicurata']
+            relatedGlossaryTerms: ['Rinnovo', 'Ricevuta assicurata'],
+            relatedLessons: ['kit-postale-guida', 'conversione-permesso', 'permesso-ue-lungo-periodo'],
+            faqs: [
+                {
+                    q: 'Quando devo chiedere il rinnovo del permesso di soggiorno?',
+                    a: 'Almeno 90 giorni prima della scadenza (dal 22 maggio 2026; prima erano 60). Se sei in ritardo presenta subito la domanda.'
+                },
+                {
+                    q: 'Quanto costa il rinnovo?',
+                    a: 'Con il kit: 16 € di bollo, 30 € di spedizione e un bollettino di 70,46 € (fino a 1 anno) o 80,46 € (oltre 1 anno); per il permesso UE di lungo periodo 130,46 €. Minori e alcune categorie non pagano il contributo.'
+                },
+                {
+                    q: 'Posso lavorare mentre aspetto il rinnovo?',
+                    a: 'Sì: con la ricevuta della domanda puoi soggiornare e lavorare finché non ti viene comunicato un motivo di rifiuto, anche se la Questura supera i 90 giorni.'
+                },
+                {
+                    q: 'Posso uscire dall\'Italia con la ricevuta?',
+                    a: 'Puoi uscire e rientrare senza visto, ma senza transitare in altri Paesi Schengen, neanche con uno scalo. Porta passaporto, vecchio permesso e ricevuta.'
+                },
+                {
+                    q: 'Il permesso è scaduto: cosa rischio?',
+                    a: 'Se è scaduto da più di 60 giorni senza domanda di rinnovo puoi essere espulso. Presenta subito la domanda e chiedi aiuto a un Patronato.'
+                },
+                {
+                    q: 'Sono stato all\'estero per molti mesi: posso rinnovare?',
+                    a: 'No, se sei stato via senza interruzioni per più di 6 mesi (per i permessi di almeno 2 anni: per più di metà della durata del permesso), salvo obblighi militari o gravi motivi documentati.'
+                }
+            ]
         },
         {
             id: 'kit-postale-guida',

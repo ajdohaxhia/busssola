@@ -637,48 +637,130 @@ export const EN_MODULO_20: EnglishModuleTranslation = {
         },
         'tessera-sanitaria-smarrita': {
             id: 'tessera-sanitaria-smarrita',
-            title: 'Lost or stolen Tessera Sanitaria (health card)',
-            seoTitle: 'Lost Italian Health Card (Tessera Sanitaria): free replacement',
-            seoDescription:
-                'How to get a free replacement Tessera Sanitaria or Codice Fiscale card online from Agenzia delle Entrate with SPID or CIE, or at your ASL counter.',
+            title: 'Lost or stolen Tessera Sanitaria (health card): get a new one',
+            seoTitle: 'Lost Italian health card: free replacement',
+            seoDescription: 'Replace a lost or stolen Tessera Sanitaria for free: online with SPID, CIE or CNS in the Agenzia delle Entrate area, or by PEC, in person or at the ASL.',
             audience: ['residents & citizens'],
             mainEntity: 'Agenzia delle Entrate',
-            summary:
-                'How to request a replacement Tessera Sanitaria (health insurance card) or physical Codice Fiscale card after theft, loss or damage.',
-            synthesis:
-                'Official free procedure to have a duplicate card posted to your registered residential address.',
+            summary: 'The replacement is free: request it online in the Agenzia delle Entrate reserved area with SPID, CIE or CNS, or by PEC, at an office or your ASL.',
+            question: 'I lost my health card: how do I get a new one?',
+            synthesis: 'After theft, loss, damage or non-delivery you can request a new card. It arrives by post in about 3 to 4 weeks; meanwhile you can print a copy or the certificate.',
+            whenToDo: 'Right after theft or loss, or if the card is damaged or never reached you.',
+            whereToDo: 'Online (Agenzia delle Entrate reserved area), by PEC, at an Agency office by appointment or at your ASL.',
+            estimatedCosts: 'Free',
+            timeToComplete: 'About 3 to 4 weeks for delivery by post',
+            prerequisites: [
+                'Already having a Codice Fiscale and registration with the National Health Service',
+            ],
+            whatToPrepare: [
+                'SPID, CIE or CNS for the online request',
+                'Without a digital identity: completed form AA4/8 and a copy of an ID document',
+                'The police report of theft or loss, if you filed one',
+            ],
             steps: [
-                'Log in to the Agenzia delle Entrate website using SPID or CIE',
-                'Open the online service “Richiesta duplicato della Tessera Sanitaria” (Duplicate Health Card Request)',
-                'Confirm your Codice Fiscale and address details',
-                'Alternatively, attend your local ASL or Agenzia delle Entrate counter in person',
-                'Wait for your replacement card to arrive by post at your registered Anagrafe residence',
+                'After theft or loss the Agency advises filing a report with the authorities',
+                'Sign in to the Agenzia delle Entrate reserved area with SPID, CIE or CNS and open the service “Riemissione della Tessera Sanitaria” (health card reissue)',
+                'Check the delivery address and send the request (an address other than your residence is allowed only in particular cases)',
+                'While waiting, print a preview of the new card or download the paper certificate (reserved area, Sistema TS or ASL)',
+                'Without SPID, CIE or CNS: send form AA4/8 and a copy of your ID by PEC to an Agency office (no copy needed if you sign digitally)',
+                'Alternatively, go to an Agenzia delle Entrate office by appointment, or to your ASL',
+            ],
+            officialLinksV2: [
+                {
+                    label: 'Health card: replacement (Agenzia delle Entrate, in Italian)',
+                    ente: 'Agenzia delle Entrate',
+                    useWhen: 'To read the rules and reach the online request',
+                    beforeOpening: ['SPID, CIE or CNS'],
+                },
+                {
+                    label: 'Sistema Tessera Sanitaria: new card and certificate (in Italian)',
+                    ente: 'Sistema Tessera Sanitaria',
+                    useWhen: 'To download a copy of the card; a replacement with microchip is requested from the Agenzia delle Entrate',
+                    beforeOpening: ['SPID, CIE or an activated TS-CNS'],
+                },
+                {
+                    label: 'Codice Fiscale card duplicate without login (in Italian)',
+                    ente: 'Agenzia delle Entrate',
+                    useWhen: 'Only if you hold the Codice Fiscale card and not the health card',
+                    beforeOpening: [
+                        'Codice Fiscale or personal details',
+                        'Details of the previous year’s tax return',
+                    ],
+                },
             ],
             commonErrors: [
-                'Paying unofficial private websites for a duplicate card that is completely free on Agenzia delle Entrate.',
-                'Failing to file a police loss/theft report if other ID documents went missing with it.',
-                'Forgetting that your Codice Fiscale number never changes: you do not need to apply for a brand-new tax code.',
+                'Mixing up the health card with the green Codice Fiscale card, which gives no right to health care',
+                'Carrying on using the old TS-CNS as an online identity: the duplicate request deactivates it',
+                'Paying private websites for the duplicate: the health card is free',
+                'Waiting for the new card before buying medicines: for the National Health Service the Codice Fiscale on the prescription is what counts',
+            ],
+            ifYouHaveProblems: [
+                'You must travel abroad without the card: ask your ASL for the replacement certificate of the European card (TEAM)',
+                'The new card does not arrive: check your address in the tax register; you can also request a reissue for non-delivery',
+                'The card shows wrong details: residents should contact the Comune; if the error is only on the card, the Agenzia delle Entrate',
+            ],
+            whoCanHelp: [
+                'Agenzia delle Entrate: 800.90.96.96',
+                'Sistema Tessera Sanitaria: toll-free number 800 030 070, Monday to Saturday 8-20',
+                'Your ASL (local health authority)',
             ],
             checklist: [
-                'Logged in to Agenzia delle Entrate',
-                'Duplicate request submitted',
-                'Registered address verified',
+                'I filed a report, if it was theft or loss',
+                'I sent the duplicate request',
+                'I checked the delivery address',
+                'I printed the copy or certificate, if I need it now',
             ],
             faqs: [
                 {
-                    q: '“Lost or stolen Tessera Sanitaria (health card)”: what is the most common mistake to avoid?',
-                    a: 'Paying commercial third-party websites for a duplicate card that is free on Agenzia delle Entrate.',
+                    q: 'How much does a replacement health card cost?',
+                    a: 'Nothing: the Tessera Sanitaria is free.',
                 },
                 {
-                    q: '“Lost or stolen Tessera Sanitaria (health card)”: what is the first step?',
-                    a: 'Sign in to the Agenzia delle Entrate portal with SPID or CIE.',
+                    q: 'How long does the new health card take to arrive?',
+                    a: 'It is sent only by post and takes about 3 to 4 weeks, to the address recorded in the tax register.',
+                },
+                {
+                    q: 'Can I get a copy straight away?',
+                    a: 'Yes: in the Agenzia delle Entrate reserved area you can print a preview of the requested card or the last valid card. The paper certificate can also be downloaded from Sistema TS or requested at the ASL.',
+                },
+                {
+                    q: 'What if I have no SPID, CIE or CNS?',
+                    a: 'Send form AA4/8 with a copy of your ID by PEC (no copy needed if you sign digitally) to an Agenzia delle Entrate office, or go to an office by appointment or to your ASL.',
+                },
+                {
+                    q: 'Can I request a duplicate for my child?',
+                    a: 'Yes, in the same ways. To do it online you must first request authorisation to act on behalf of the child.',
+                },
+                {
+                    q: 'How often can I request a duplicate online?',
+                    a: 'The Sistema Tessera Sanitaria portal states one online request per person per calendar year.',
                 },
             ],
             sources: [
                 {
-                    title: 'Duplicate Tessera Sanitaria request (in Italian)',
+                    title: 'The health card (in Italian)',
                     organization: 'Agenzia delle Entrate',
-                    usedFor: 'Online replacement procedure',
+                    usedFor: 'Free of charge, duplicate, police report, minors, European card, wrong details',
+                },
+                {
+                    title: '“Tessera sanitaria” guide, May 2025 (in Italian)',
+                    organization: 'Agenzia delle Entrate',
+                    usedFor: 'Reissue service, PEC with form AA4/8, deactivation of the TS-CNS',
+                },
+                {
+                    title: 'Codice Fiscale and health card: frequently asked questions (in Italian)',
+                    organization: 'Agenzia delle Entrate',
+                    usedFor: 'Delivery by post in about 3 to 4 weeks, green card',
+                },
+                {
+                    title: 'Request a duplicate health card (in Italian)',
+                    organization: 'Sistema Tessera Sanitaria',
+                    usedFor: 'Online request once per calendar year, TS and TS-CNS, toll-free number',
+                },
+                {
+                    title: 'Duplicate Codice Fiscale card request (in Italian)',
+                    organization: 'Agenzia delle Entrate',
+                    usedFor: 'Service without login, not available to health card holders',
                 },
             ],
         },
@@ -698,7 +780,7 @@ export const EN_MODULO_20: EnglishModuleTranslation = {
                 'Receive the final report at home or by PEC (certified email)',
             ],
             commonErrors: [
-                'Not linking the old certificate to the application by 31 December 2026: after that date it can no longer be used.',
+                'Outside the pilot provinces: not linking a certificate issued under the old rules to the INPS application by 31 December 2026. After that date it can no longer be used.',
                 'Not bringing up-to-date medical documentation to the assessment.',
                 'Not appealing within the deadline if you disagree with the report.',
             ],
@@ -711,7 +793,7 @@ export const EN_MODULO_20: EnglishModuleTranslation = {
             faqs: [
                 {
                     q: '“Civil disability: health assessment overview”: what is the most common mistake to avoid?',
-                    a: 'Not linking the old certificate to the application by 31 December 2026: after that date it can no longer be used.',
+                    a: 'Outside the pilot provinces: not linking a certificate issued under the old rules to the INPS application by 31 December 2026. After that date it can no longer be used.',
                 },
                 {
                     q: '“Civil disability: health assessment overview”: what is the first step?',

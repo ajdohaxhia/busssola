@@ -1444,26 +1444,6 @@ export const LESSON_COMPLETIONS: Record<string, Completion> = {
             }
         ]
     },
-    "it-wallet-documenti-digitali-app-io": {
-        "faqs": [
-            {
-                "q": "«IT-Wallet su App IO: patente e tessera sanitaria digitale»: in quali casi serve?",
-                "a": "Quando vuoi avere i tuoi documenti sempre disponibili sullo smartphone con valore legale o durante i controlli delle forze di polizia."
-            },
-            {
-                "q": "«IT-Wallet su App IO: patente e tessera sanitaria digitale»: qual è l’errore più comune da evitare?",
-                "a": "Credere che basti salvare una foto della patente nella galleria del telefono."
-            },
-            {
-                "q": "«IT-Wallet su App IO: patente e tessera sanitaria digitale»: a chi posso chiedere aiuto?",
-                "a": "Puoi rivolgerti a: assistenza in-app di App IO (PagoPA S.p.A.); motorizzazione Civile (per incongruenze sulla patente); agenzia delle Entrate / Sogei (per anomalie sulla tessera sanitaria). Chiedilo soprattutto se i dati del documento risultano disallineati rispetto alla patente fisica."
-            },
-            {
-                "q": "«IT-Wallet su App IO: patente e tessera sanitaria digitale»: cosa devo avere a portata di mano?",
-                "a": "Identità digitale SPID o carta d'identità elettronica CIE con PIN/PUK; smartphone con sistema operativo aggiornato e fotocamera/biometria attiva; numero della patente o codice fiscale."
-            }
-        ]
-    },
     "tfr-controllo-guida": {
         "faqs": [
             {
@@ -3303,14 +3283,14 @@ export const LESSON_COMPLETIONS: Record<string, Completion> = {
     },
     "invalidita-civile-orientamento": {
         "commonErrors": [
-            "Non abbinare il vecchio certificato alla domanda entro il 31 dicembre 2026: dopo quella data non si può più usare.",
+            "Fuori dalle province in sperimentazione: non abbinare alla domanda INPS entro il 31 dicembre 2026 il certificato rilasciato con le vecchie regole. Dopo quella data non si può più usare.",
             "Non portare alla visita la documentazione sanitaria aggiornata.",
             "Non presentare ricorso entro i termini se il verbale non ti convince."
         ],
         "faqs": [
             {
                 "q": "«Invalidità civile: orientamento sanitario»: qual è l’errore più comune da evitare?",
-                "a": "Non abbinare il vecchio certificato alla domanda entro il 31 dicembre 2026: dopo quella data non si può più usare."
+                "a": "Fuori dalle province in sperimentazione: non abbinare alla domanda INPS entro il 31 dicembre 2026 il certificato rilasciato con le vecchie regole. Dopo quella data non si può più usare."
             },
             {
                 "q": "«Invalidità civile: orientamento sanitario»: qual è il primo passo?",
@@ -3696,26 +3676,6 @@ export const LESSON_COMPLETIONS: Record<string, Completion> = {
             }
         ]
     },
-    "assegno-unico": {
-        "faqs": [
-            {
-                "q": "«Assegno Unico Universale»: quanto tempo serve?",
-                "a": "Tempi indicativi: 15 minuti."
-            },
-            {
-                "q": "«Assegno Unico Universale»: quanto costa?",
-                "a": "Gratuito."
-            },
-            {
-                "q": "«Assegno Unico Universale»: qual è l’errore più comune da evitare?",
-                "a": "Inserire un IBAN errato."
-            },
-            {
-                "q": "«Assegno Unico Universale»: cosa devo avere a portata di mano?",
-                "a": "Codice fiscale componenti famiglia; IBAN per accredito; eventuale ISEE; residenza in Italia."
-            }
-        ]
-    },
     "bonus-nido": {
         "faqs": [
             {
@@ -3948,29 +3908,6 @@ export const LESSON_COMPLETIONS: Record<string, Completion> = {
             }
         ]
     },
-    "730-precompilato-base": {
-        "checklist": [
-            "Dal 30 aprile 2026 accedi all’area riservata dell’Agenzia delle Entrate e apri il 730 precompilato (modalità semplificata o ordinaria).",
-            "Dal 14 maggio 2026 puoi accettare, modificare e inviare. Il termine è il 30 settembre 2026.",
-            "Se il reddito complessivo supera 75.000 euro, la procedura calcola il limite alle detrazioni in base a reddito e figli a carico.",
-            "Puoi presentare anche a sostituto, CAF o professionista; il termine è lo stesso.",
-            "Scarica ricevuta e modello 730-3."
-        ],
-        "faqs": [
-            {
-                "q": "«730 precompilato 2026: calendario e invio»: qual è l’errore più comune da evitare?",
-                "a": "Confondere la data di consultazione (30 aprile) con quella di invio (dal 14 maggio)."
-            },
-            {
-                "q": "«730 precompilato 2026: calendario e invio»: cosa devo avere a portata di mano?",
-                "a": "Certificazione Unica; IBAN; spese da confrontare con la precompilata; SPID, CIE o CNS."
-            },
-            {
-                "q": "«730 precompilato 2026: calendario e invio»: qual è il primo passo?",
-                "a": "Dal 30 aprile 2026 accedi all’area riservata dell’Agenzia delle Entrate e apri il 730 precompilato (modalità semplificata o ordinaria)."
-            }
-        ]
-    },
     "cu-dove-trovarla": {
         "commonErrors": [
             "Fare il 730 senza confrontare i dati della CU con quelli della precompilata.",
@@ -4070,30 +4007,6 @@ export const LESSON_COMPLETIONS: Record<string, Completion> = {
             }
         ]
     },
-    "appuntamento-agenzia-entrate": {
-        "commonErrors": [
-            "Presentarsi senza documenti o deleghe necessari per la pratica.",
-            "Prenotare in ufficio servizi disponibili online o con la videochiamata.",
-            "Non disdire un appuntamento a cui non puoi andare, togliendo il posto ad altri."
-        ],
-        "checklist": [
-            "Vai sul sito ufficiale dell'Agenzia delle Entrate",
-            "Seleziona \"Contatti e assistenza\" > \"Prenota appuntamento\"",
-            "Scegli l'ufficio territoriale più vicino",
-            "Scegli il servizio richiesto e l'orario",
-            "In alternativa, seleziona \"Web Ticket\" per lo stesso giorno o un appuntamento via videochiamata"
-        ],
-        "faqs": [
-            {
-                "q": "«Come prenotare appuntamento Agenzia Entrate»: qual è l’errore più comune da evitare?",
-                "a": "Presentarsi senza documenti o deleghe necessari per la pratica."
-            },
-            {
-                "q": "«Come prenotare appuntamento Agenzia Entrate»: qual è il primo passo?",
-                "a": "Vai sul sito ufficiale dell'Agenzia delle Entrate."
-            }
-        ]
-    },
     "servizi-fiscali-spid-cie": {
         "commonErrors": [
             "Usare SPID o CIE su computer pubblici senza uscire dall'area riservata.",
@@ -4114,26 +4027,6 @@ export const LESSON_COMPLETIONS: Record<string, Completion> = {
             {
                 "q": "«Come usare SPID/CIE per servizi fiscali»: qual è il primo passo?",
                 "a": "Ottieni SPID o usa la tua CIE con l'app CieID."
-            }
-        ]
-    },
-    "secondo-acconto-imposte-f24": {
-        "faqs": [
-            {
-                "q": "«Secondo acconto imposte: scadenza 30 novembre e rate F24»: in quali casi serve?",
-                "a": "Nel mese di novembre, prima del termine perentorio del 30 novembre."
-            },
-            {
-                "q": "«Secondo acconto imposte: scadenza 30 novembre e rate F24»: qual è l’errore più comune da evitare?",
-                "a": "Sbagliare il codice tributo (es. confondere acconto con saldo)."
-            },
-            {
-                "q": "«Secondo acconto imposte: scadenza 30 novembre e rate F24»: a chi posso chiedere aiuto?",
-                "a": "Puoi rivolgerti a: agenzia delle Entrate (assistenza telematica o su appuntamento); commercialista o intermediario abilitato; CAF di riferimento per i lavoratori dipendenti. Chiedilo soprattutto se prevedi un forte calo di fatturato e vuoi applicare il metodo previsionale senza rischiare sanzioni."
-            },
-            {
-                "q": "«Secondo acconto imposte: scadenza 30 novembre e rate F24»: cosa devo avere a portata di mano?",
-                "a": "Modello F24 compilato; credenziali SPID o CIE; codice IBAN del conto corrente."
             }
         ]
     },
@@ -4348,15 +4241,6 @@ export const LESSON_COMPLETIONS: Record<string, Completion> = {
             }
         ]
     },
-    "pensione-vecchiaia-vs-anticipata": {
-        "checklist": [
-            "Ho letto la scheda INPS della prestazione che mi interessa",
-            "Ho confrontato età e contributi con l’estratto ufficiale",
-            "Apri le schede INPS «Pensione di vecchiaia» e «Pensione anticipata»: i requisiti dipendono da quando hai iniziato a versare e dalla gestione.",
-            "Per il 2026 la scheda vecchiaia indica 67 anni di età e almeno 20 anni di contribuzione (con regole diverse per chi ha il primo accredito dal 1996 e per alcune categorie).",
-            "Per l’anticipata ordinaria, fino al 2026: 42 anni e 10 mesi (uomini) e 41 anni e 10 mesi (donne). Nel 2026 la decorrenza è dopo cinque mesi dalla maturazione dei requisiti."
-        ]
-    },
     "estratto-contributivo-inps": {
         "checklist": [
             "Estratto scaricato in PDF",
@@ -4366,15 +4250,6 @@ export const LESSON_COMPLETIONS: Record<string, Completion> = {
             "Confronta datori, periodi e settimane/mesi con buste paga e CU."
         ]
     },
-    "ricostituzione-pensione-inps": {
-        "checklist": [
-            "Scheda ufficiale letta",
-            "Domanda inviata con protocollo",
-            "Leggi la scheda INPS «Ricostituzione della pensione»: serve quando contributi già esistiti non erano stati considerati alla liquidazione.",
-            "Prepara estratto aggiornato e documentazione dei periodi da far valere.",
-            "Invia la domanda dal servizio «Domanda Pensione, Ricostituzione, Ratei, Certificazioni…»."
-        ]
-    },
     "riscatto-laurea-orientamento": {
         "checklist": [
             "Simulazione INPS fatta",
@@ -4382,15 +4257,6 @@ export const LESSON_COMPLETIONS: Record<string, Completion> = {
             "Apri la pagina INPS «Ricongiunzioni e riscatti» e il servizio «Riscatto della laurea ai fini pensionistici».",
             "Usa la «Simulazione del riscatto di laurea» prima di impegnarti: l’onere dipende da gestione, periodo e regole vigenti.",
             "Verifica sul sito ufficiale quali corsi e anni sono riscattabili (corso legale di studi, regole per fuori corso, ecc.)."
-        ]
-    },
-    "cu-inps-pensionati-730": {
-        "checklist": [
-            "CU scaricata",
-            "730 confrontato con la CU",
-            "Controlla le comunicazioni INPS (sito, app, cedolino) per la CU relativa ai redditi da pensione.",
-            "Se non la trovi, accedi al Cassetto fiscale dell’Agenzia delle Entrate e scarica la Certificazione Unica.",
-            "Confronta la CU con il 730 precompilato: consultazione dal 30 aprile 2026, invio dal 14 maggio al 30 settembre 2026."
         ]
     },
     "fascicolo-previdenziale-inps": {
@@ -4540,15 +4406,6 @@ export const LESSON_COMPLETIONS: Record<string, Completion> = {
             "Leggi la scheda INPS «Congedo di paternità obbligatorio».",
             "Se sei dipendente privato con pagamento a conguaglio, comunica per iscritto al datore i giorni, almeno cinque giorni prima dove possibile (o secondo CCNL più favorevole). Non serve la domanda online INPS.",
             "La domanda INPS serve nei casi di pagamento diretto elencati dalla scheda (alcune categorie). I dipendenti pubblici presentano la domanda alla propria amministrazione."
-        ]
-    },
-    "assegno-unico-e-congedi": {
-        "checklist": [
-            "DSU 2026 per AUU",
-            "Congedi gestiti a parte",
-            "AUU: se la domanda è accolta, non rifarla; presenta la DSU 2026. Senza ISEE da marzo: importi minimi. DSU entro 30 giugno 2026: arretrati da marzo.",
-            "Congedo parentale e paternità: domande/comunicazioni diverse, schede diverse.",
-            "Non sospendere l’AUU perché sei in congedo, salvo variazioni di nucleo da comunicare secondo le istruzioni AUU."
         ]
     },
     "curriculum-format-inpa": {

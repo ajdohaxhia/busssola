@@ -135,7 +135,7 @@ export default function EnglishDeadlinesPage() {
             </div>
 
             {/* Interactive Client Deadlines component */}
-            <DeadlinesClient initialDeadlines={EN_DEADLINES} />
+            <DeadlinesClient initialDeadlines={EN_DEADLINES} buildDay={new Date().toISOString().slice(0, 10)} />
 
             {/* FAQ Section */}
             <section className="bg-surface border border-border rounded-xl p-6 md:p-8 space-y-6">

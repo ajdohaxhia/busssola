@@ -102,20 +102,20 @@ export const DECEMBER_HIGHLIGHT_BOX = {
 export const SECURITY_ALERTS_BOX = {
     updatedIsoDate: '2026-12-17',
     regionAriaLabel: {
-        it: 'Allerte di sicurezza informatica e truffe in corso',
-        en: 'Ongoing cybersecurity and scam alerts',
+        it: 'Avvisi di sicurezza informatica e truffe',
+        en: 'Cybersecurity and scam alerts',
     },
     activeBadge: {
-        it: 'Allerta attiva · 17 dicembre 2026',
-        en: 'Active alert · 17 December 2026',
+        it: 'Avvisi di dicembre 2026',
+        en: 'December 2026 alerts',
     },
     sourcesNote: {
         it: 'Fonti: CERT-AGID ed Europol',
         en: 'Sources: CERT-AGID and Europol',
     },
     title: {
-        it: 'Campagne di frode e sicurezza in corso in Italia',
-        en: 'Ongoing fraud and security campaigns in Italy',
+        it: 'Campagne di frode segnalate in Italia',
+        en: 'Fraud campaigns reported in Italy',
     },
     matrixRouteKey: 'comparisonScams' as StaticRouteKey,
     matrixCta: {

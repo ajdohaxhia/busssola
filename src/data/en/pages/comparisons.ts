@@ -98,7 +98,7 @@ export const EN_SPID_CIE_WALLET = {
     verdictBodyEnd: ' as a backup if you ever need to log in from a work computer without a smart-card reader.',
     verdictCta: 'CIE & ID guides',
     tableTitle: 'Full comparison table',
-    updatedBadge: 'Data reviewed November 2026',
+    updatedBadge: 'Data reviewed December 2026',
     courtesyNotice:
         'This is a courtesy translation. The official Italian sources prevail. Legal disclaimer: Busssola is an independent civic guide and does not replace official Italian Public Administration desks or professional legal advice.',
     newcomersNote:
@@ -120,25 +120,25 @@ export const EN_SPID_CIE_WALLET = {
             feature: 'Cost to the user',
             spid: 'Some remain free with online verification; many providers now charge €10–15 for verification or SMS fees',
             cie: 'Fixed municipal issuance fee (~€22.21 for the physical card, valid 10 years). Zero charge for digital login',
-            wallet: 'Completely free (built inside App IO)',
+            wallet: 'Free: activating it requires a CIE, which has a municipal issuance fee',
         },
         {
             feature: 'Maximum security level (eIDAS)',
             spid: 'Level 2 (username + password + OTP code from mobile app or SMS)',
             cie: 'Level 3 (maximum security via cryptographic NFC microchip) + Level 2 with username/password',
-            wallet: 'Level 3 (hardware cryptography inside your smartphone secure enclave with biometrics)',
+            wallet: 'Activated with your CIE. A “Log in with IT-Wallet” button for websites will appear as organisations join',
         },
         {
             feature: 'Hardware requirements',
             spid: 'Any smartphone, tablet or computer with an internet browser',
             cie: 'Smartphone with NFC chip for Level 3. Any smartphone running the CieID app suffices for Levels 1 and 2',
-            wallet: 'Recent iOS or Android smartphone supporting biometrics (Face ID or fingerprint)',
+            wallet: 'NFC smartphone with the IO app, plus your Electronic Identity Card (CIE)',
         },
         {
             feature: 'Supported digital documents',
             spid: 'None: strictly for login and authentication only',
             cie: 'Acts as a physical EU travel ID card and supports Advanced Electronic Signature (FEA)',
-            wallet: 'Italian driving licence, Tessera Sanitaria / EHIC and European Disability Card on smartphone with legal force',
+            wallet: 'Driving licence, Tessera Sanitaria / EHIC, European Disability Card, residence certificate and education records, valid in Italy',
         },
         {
             feature: 'Future outlook & EU alignment',
@@ -157,7 +157,7 @@ export const EN_SPID_CIE_WALLET = {
         {
             number: '2',
             title: 'Download and enable App IO',
-            body: 'Log in to App IO using your CIE. Inside the “Portafoglio” (Wallet) section you can enable IT-Wallet to add your driving licence, Tessera Sanitaria and Disability Card with legal validity.',
+            body: 'Log in to App IO using your CIE and, in the “Portafoglio” (Wallet) section, activate IT-Wallet with your CIE. You can add your driving licence, Tessera Sanitaria, Disability Card, residence certificate and education records.',
         },
         {
             number: '3',
@@ -172,12 +172,16 @@ export const EN_SPID_CIE_WALLET = {
             answer: 'Yes. The Ministry of the Interior introduced security Levels 1 and 2 for CIE. By registering a password and mobile phone number on the official portal (cartaidentita.interno.gov.it), you can log in to INPS, Agenzia delle Entrate and your health record using a username, password and OTP SMS/push code—just like SPID, without tapping the card against your phone.',
         },
         {
+            question: 'Since when has IT-Wallet been available?',
+            answer: 'The public IT-Wallet in the IO app opened gradually from 23 November 2026 and has been available to all citizens and residents since 4 December 2026. You need an NFC smartphone and your CIE to activate it (you can also sign in with SPID, but you still need the CIE). Activation is voluntary. The earlier “Documents on IO” feature (2024) stays available until July 2027.',
+        },
+        {
             question: 'Will SPID be shut down now that IT-Wallet has launched?',
             answer: 'No, there is no sudden shutdown. SPID continues operating as normal to provide a smooth transition for the millions of users who rely on it daily. Over the medium to long term, Italy’s ecosystem is converging toward the EU EUDI Wallet framework with CIE as the State anchor credential.',
         },
         {
             question: 'Do documents inside IT-Wallet (driving licence, health card) carry full legal force?',
-            answer: 'Yes. The digital driving licence and Tessera Sanitaria displayed in App IO carry full legal validity during police roadside checks across Italy thanks to a dynamic anti-counterfeit QR code generated in real time by the app.',
+            answer: 'Yes, in Italy: digital documents can be used instead of the physical ones in the same situations, and the driving licence also works as an identity document. Whoever checks them uses the public app “Valida Documenti”. Abroad, carry the physical documents.',
         },
         {
             question: 'What happens if I lose the PIN or PUK code of my Electronic Identity Card (CIE)?',
@@ -187,6 +191,7 @@ export const EN_SPID_CIE_WALLET = {
     sourcesLabel: 'Verified sources: AgID (Agency for Digital Italy), Official CIE Portal (Ministry of the Interior) and Department for Digital Transformation.',
     sourceCieLabel: 'CIE Portal (in Italian) ↗',
     sourceSpidLabel: 'SPID Portal (in Italian) ↗',
+    sourceWalletLabel: 'IT-Wallet announcement (in Italian) ↗',
 }
 
 export const EN_SCAMS_COMPARISON = {

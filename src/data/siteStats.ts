@@ -1,6 +1,6 @@
 /**
  * AUTO-GENERATED FILE - DO NOT EDIT MANUALLY
- * Generated on: 2026-12-19T22:15:18.678Z
+ * Generated on: 2026-12-21T19:52:39.063Z
  */
 export const siteStats = {
   "totalModules": 49,
@@ -12,9 +12,9 @@ export const siteStats = {
   "needsReviewLessons": 0,
   "learningPaths": 8,
   "categories": 19,
-  "totalSources": 451,
-  "uniqueOrganizations": 116,
-  "totalChecklistItems": 1289,
+  "totalSources": 546,
+  "uniqueOrganizations": 129,
+  "totalChecklistItems": 1285,
   "lastUpdatedAt": "2026-12-17",
   "projectStage": "Public Resource Hub 2026"
 };

@@ -22,86 +22,89 @@ export const EN_MODULO_25: EnglishModuleTranslation = {
     lessons: {
         '730-precompilato-base': {
             id: '730-precompilato-base',
-            title: 'Precompiled 730 (2026): Calendar and Submission',
-            seoTitle: 'Modello 730 Precompilato 2026: Key Dates & Filing Guide',
+            title: 'Precompiled 730 (2026): Deadlines Passed, What to Do Now',
+            seoTitle: 'Modello 730/2026: Missed the Deadline? What to Do Now',
             seoDescription:
-                'Italian precompiled tax return (Modello 730/2026) calendar: view from 30 April, file from 14 May to 30 September 2026 via AdE web or CAF.',
+                'The 2026 Modello 730 closed on 30 September. File a late Redditi PF return by 1 February 2027, correct a return and keep your receipts.',
             audience: ['Citizens', 'Workers'],
             mainEntity: 'Agenzia delle Entrate',
             summary:
-                'Modello 730/2026 (annual employee/pensioner tax return) can be viewed from 30 April. Acceptance and filing run from 14 May to 30 September 2026, via the AdE (Agenzia delle Entrate) web portal or through a CAF (tax assistance centre) / withholding agent.',
-            prerequisites: [
-                'SPID (Public Digital Identity System), CIE (Electronic Identity Card) or CNS (National Services Card)',
-                'Being an employee or pensioner if using Modello 730',
-            ],
+                'Modello 730/2026 had to be filed by 30 September. What you can still do: a late Redditi PF return by 1 February 2027, corrections and receipts.',
+            synthesis:
+                'The 2026 deadlines for Modello 730 have passed: online filing closed on 30 September and the supplementary 730 through a CAF on 26 October. If you had to file and did not, you can still send the Redditi PF form late by 1 February 2027.',
+            whenToDo: 'Now, if no 2026 return is on file or the one sent needs correcting.',
+            whereToDo: 'Agenzia delle Entrate reserved area (SPID, CIE or CNS), or through a CAF or accountant.',
             whatToPrepare: [
-                'Certificazione Unica (CU — annual income and tax withheld certificate)',
-                'IBAN in your name, for any refund',
-                'Receipts of deductible expenses to cross-check with the precompiled return (medical costs, mortgage interest, education)',
-                'Details of dependent family members',
+                'Certificazione Unica 2026 (2025 income)',
+                'The receipt of the return already filed, if any',
+                'Expenses and documents to check (medical costs, mortgage interest, education, dependants)',
             ],
             steps: [
-                'From 30 April 2026 log in to the Agenzia delle Entrate reserved area and open your precompiled 730 (simplified or standard mode).',
-                'From 14 May 2026 you can accept, amend and submit: first check your CU, property, dependants and expenses. The deadline is 30 September 2026.',
-                'If your total income exceeds 75,000 euro, the system calculates the statutory cap on tax deductions based on income and dependent children.',
-                'You can also submit through a withholding agent (sostituto d’imposta), CAF or qualified accountant; the deadline is the same. Remember Form 730-1 to allocate the 8, 5 and 2 per thousand (per mille).',
-                'Download your filing receipt and Form 730-3.',
+                'Log in to the Agenzia delle Entrate reserved area and check whether a 2026 return is on file: download the receipt and Form 730-3.',
+                'If you have a withholding agent (employer or INPS), 730 refunds and charges go through your payslip or pension: compare the amounts with Form 730-3.',
+                'Filed nothing although you had to? Modello 730 can no longer be sent: use the 2026 Redditi PF form, through the web application or the Redditi PF On line 2026 software, by 1 February 2027.',
+                'Sent a wrong return? The supplementary 730 through a CAF had to be filed by 26 October: now you correct it with a supplementary Redditi return, ideally with a CAF.',
+                'For returns filed in 2027 (2026 income), check the calendar on the Agenzia website: the dates are not published yet.',
             ],
             commonErrors: [
-                'Confusing the consultation opening date (30 April) with the filing date (from 14 May)',
-                'Clicking phishing links sent by SMS instead of opening the official institutional portal',
+                'Thinking you can still send Modello 730: after 30 September only the Redditi form remains',
+                'Waiting beyond 1 February 2027: after 90 days the return counts as omitted',
+                'Clicking links sent by SMS instead of using the official website',
+            ],
+            checklist: [
+                'I checked whether my 2026 return is on file',
+                'I saved the receipt and Form 730-3 (or the Redditi receipt)',
+                'If I had to file and did not, I will send the Redditi form by 1 February 2027',
+            ],
+            faqs: [
+                {
+                    q: 'Can I still file Modello 730/2026?',
+                    a: 'No. Filing closed on 30 September 2026 and the supplementary 730 through a CAF on 26 October. If you had to file, use the Redditi PF form.',
+                },
+                {
+                    q: 'What is a late return (dichiarazione tardiva)?',
+                    a: 'A return filed within 90 days of the deadline: for the 2026 Redditi PF form, by 1 February 2027. It is valid, but there is a penalty, which ravvedimento can reduce.',
+                },
+                {
+                    q: 'I did not pay the second advance due on 30 November: what do I do?',
+                    a: 'Pay it with an F24 and ravvedimento operoso: the reduced penalty is 1.25% until 30 December 2026 and 1.39% until the end of February 2027, plus statutory interest.',
+                },
             ],
             officialLinksV2: [
                 {
-                    useWhen: 'For updates and data pre-loaded inside the 2026 precompiled return',
-                    beforeOpening: ['SPID or CIE'],
+                    useWhen: 'For the data in the 2026 precompiled return',
+                    beforeOpening: ['SPID, CIE or CNS'],
                 },
                 {
-                    useWhen: 'For the official filing calendar',
+                    useWhen: 'For the calendar and late filing',
                     beforeOpening: [],
                 },
                 {
-                    useWhen: 'For where and how to file Modello 730',
+                    useWhen: 'For how and where Modello 730 was filed',
                     beforeOpening: [],
                 },
             ],
             sources: [
                 {
-                    title: 'The 2026 Precompiled Return (in Italian)',
+                    title: '2026 Precompiled Return Calendar (in Italian)',
                     organization: 'Agenzia delle Entrate',
-                    usedFor: 'Updates and availability of 730/2026',
-                },
-                {
-                    title: '2026 Precompiled Calendar (in Italian)',
-                    organization: 'Agenzia delle Entrate',
-                    usedFor: 'Viewing and submission dates',
+                    usedFor: '2026 deadlines and late filing',
                 },
                 {
                     title: 'When and How to File 730 2026 (in Italian)',
                     organization: 'Agenzia delle Entrate',
-                    usedFor: 'Submission channels and Form 730-1',
-                },
-            ],
-            faqs: [
-                {
-                    q: '“Precompiled 730 (2026)”: what is the commonest mistake to avoid?',
-                    a: 'Confusing the viewing date (30 April) with the submission start date (from 14 May).',
+                    usedFor: 'Filing channels and withholding agent adjustment',
                 },
                 {
-                    q: '“Precompiled 730 (2026)”: what should I have to hand?',
-                    a: 'Certificazione Unica (CU); IBAN; expenses to check against precompiled figures; SPID, CIE or CNS.',
+                    title: 'The 2026 Precompiled Return (in Italian)',
+                    organization: 'Agenzia delle Entrate',
+                    usedFor: 'Filing window for the Redditi form',
                 },
                 {
-                    q: '“Precompiled 730 (2026)”: what is the first step?',
-                    a: 'From 30 April 2026 log in to the Agenzia delle Entrate reserved area and open the precompiled 730 (simplified or standard view).',
+                    title: 'Ravvedimento Operoso: How to Regularise (in Italian)',
+                    organization: 'Agenzia delle Entrate',
+                    usedFor: 'Late return and reduced penalties',
                 },
-            ],
-            checklist: [
-                'From 30 April 2026 log in to the Agenzia delle Entrate reserved area and open the precompiled 730 (simplified or standard view).',
-                'From 14 May 2026 accept, edit and submit by 30 September 2026.',
-                'Check whether the 75,000 euro income deduction limit applies automatically.',
-                'Optionally file via withholding agent, CAF or professional by the same deadline.',
-                'Download your receipt and Form 730-3.',
             ],
             newcomersNote:
                 'For newcomers to Italy: Modello 730 can only be used if you were tax resident in Italy for the tax year in question and received employment, pension or assimilated income—otherwise (including foreign assets/IVAFE/RW declarations where required or non-resident income) you usually file Modello Redditi PF instead.',
@@ -559,97 +562,157 @@ export const EN_MODULO_25: EnglishModuleTranslation = {
         'appuntamento-agenzia-entrate': {
             id: 'appuntamento-agenzia-entrate',
             title: 'How to Book an Agenzia delle Entrate Appointment',
+            seoTitle: 'Book an Agenzia delle Entrate Appointment (Online or Phone)',
+            seoDescription:
+                'How to book, choose office, video or phone, cancel and bring a delegation: Agenzia delle Entrate appointments, webticket and phone numbers.',
             audience: ['Citizens'],
             mainEntity: 'Agenzia delle Entrate',
             summary:
-                'Avoid the queues: how to book an in-office appointment or a video call with an official.',
+                'Book free online, on 800.90.96.96 or in the AgenziaEntrate app: pick office, day and in-person, video or phone. You need your codice fiscale.',
+            synthesis:
+                'To speak to an official you need an appointment: book it online, by phone or in the AgenziaEntrate app. You can choose the counter, a video call or a phone call, up to three appointments a day. Without one you are only seen in urgent cases.',
+            whenToDo: 'When the online service is not enough: tax returns, refunds, notices, inheritance, registering deeds, duplicates, handing in documents.',
+            whereToDo: 'Agenzia website, AgenziaEntrate app or phone: 800.90.96.96 from landlines, 06.97617689 from mobiles, 0039 06.45470468 from abroad.',
+            timeToComplete: 'Booking is available 24 hours a day online and through the automated phone service.',
+            estimatedCosts: 'Booking is free. From mobiles or abroad you pay the call at your operator’s rate.',
+            whatToPrepare: [
+                'Your codice fiscale (the phone system asks for it too)',
+                'An email address for the confirmation',
+                'If you book for someone else: their codice fiscale, a signed delegation and a copy of their ID',
+                'The documents for your case and your ID for the day of the appointment',
+            ],
             steps: [
-                'Go to the official Agenzia delle Entrate website',
-                'Select “Contatti e assistenza” > “Prenota appuntamento” (Contact and assistance > Book an appointment)',
-                'Choose the nearest local office',
-                'Choose the required service and time',
-                'Alternatively, select “Web Ticket” for the same day or a video-call appointment',
+                'Open the “Prenota un appuntamento” page on the Agenzia delle Entrate website and choose the topic: tax code, VAT numbers and documents; returns, notices and refunds; deeds, leases and inheritance; disability tax relief; land registry and mortgages.',
+                'Choose “Appuntamento per i prossimi giorni” (for the same day there is the webticket) and say whether you book for yourself or for someone else.',
+                'Select the service, office, date and time, and the mode: in person, video call or phone call.',
+                'Enter your contact details, check the summary and confirm: keep the booking number from the email.',
+                'Or call 800.90.96.96 and press 3 to book or cancel: keep your codice fiscale to hand.',
+                'On the day, take your documents (and the delegation). In the app you can check in once you are at the office.',
+            ],
+            commonErrors: [
+                'Choosing the wrong topic and booking a service that does not handle your case',
+                'Turning up without an appointment: only possible in urgent cases',
+                'Going to the counter for a relative without the delegation and a copy of their ID',
+                'Looking here for help with payment notices (cartelle): instalments and payments are handled at Agenzia delle entrate-Riscossione counters',
+            ],
+            dontDo: [
+                'Do not pay websites or intermediaries asking money to “book”: booking is free',
+                'Do not keep spare appointments: cancel the one you do not need',
+            ],
+            checklist: [
+                'I chose topic, office and mode',
+                'I saved the confirmation with the booking number',
+                'I prepared the documents and, if needed, the delegation',
+                'If I cannot go, I cancelled',
+            ],
+            faqs: [
+                {
+                    q: 'Can I go to Agenzia delle Entrate without an appointment?',
+                    a: 'Only in urgent cases. For the same day you can take a webticket, a queue ticket bookable from 6 a.m. until places run out, valid for some services.',
+                },
+                {
+                    q: 'How do I cancel an appointment?',
+                    a: 'Online from the cancellation page, with the ticket number and the codice fiscale of the person who booked, or on 800.90.96.96 giving your codice fiscale and booking number.',
+                },
+                {
+                    q: 'How many appointments can I book?',
+                    a: 'Up to three on the same day. Intermediaries with an agreement with the Agenzia up to four.',
+                },
+                {
+                    q: 'Can I book for a parent or relative?',
+                    a: 'Yes, entering both codici fiscali. At the counter bring the signed delegation with a copy of the ID of the person delegating you.',
+                },
+                {
+                    q: 'Can I have a video call instead of going to the counter?',
+                    a: 'Yes: when booking you can choose a video call or a phone call from the office.',
+                },
+                {
+                    q: 'What about payment notices (cartelle)?',
+                    a: 'Book at an Agenzia delle entrate-Riscossione counter, for the same day or the next 9 working days, or a video call with SPID or CIE.',
+                },
+                {
+                    q: 'When can I speak to an operator?',
+                    a: 'Monday to Friday from 9 to 17 (Italian time), except national holidays. Outside those hours the automated service answers.',
+                },
             ],
             officialLinksV2: [
                 {
                     useWhen: 'To book directly online',
-                    beforeOpening: [
-                        'Choose the appointment reason carefully so you do not end up at the wrong office',
-                    ],
+                    beforeOpening: ['Choose the topic carefully so you get the right service'],
                 },
             ],
             sources: [
                 {
-                    title: 'In-office assistance (in Italian)',
+                    title: 'Book an Appointment (in Italian)',
                     organization: 'Agenzia delle Entrate',
-                    usedFor: 'Booking',
-                },
-            ],
-            faqs: [
-                {
-                    q: '“How to book an Agenzia delle Entrate appointment”: what is the commonest mistake to avoid?',
-                    a: 'Turning up without the documents or delegations required for your case.',
+                    usedFor: 'Topics, modes, webticket and limits',
                 },
                 {
-                    q: '“How to book an Agenzia delle Entrate appointment”: what is the first step?',
-                    a: 'Go to the official Agenzia delle Entrate website.',
+                    title: 'Tax Assistance: Phone Numbers, Hours and App (in Italian)',
+                    organization: 'Agenzia delle Entrate',
+                    usedFor: 'Phone, key 3, cancellation and app',
                 },
-            ],
-            checklist: [
-                'Go to the official Agenzia delle Entrate website',
-                'Select “Contatti e assistenza” > “Prenota appuntamento” (Contact and assistance > Book an appointment)',
-                'Choose the nearest local office',
-                'Choose the required service and time',
-                'Alternatively, select “Web Ticket” for the same day or a video-call appointment',
-            ],
-            commonErrors: [
-                'Turning up without the documents or delegations required for your case.',
-                'Booking an office appointment for services that are available online or by video call.',
-                'Not cancelling an appointment you cannot attend, taking the slot away from someone else.',
+                {
+                    title: 'How to Use Office Counter Services (in Italian)',
+                    organization: 'Agenzia delle Entrate',
+                    usedFor: 'Confirmation email and urgent walk-ins only',
+                },
+                {
+                    title: 'Cancel an Appointment (in Italian)',
+                    organization: 'Agenzia delle Entrate',
+                    usedFor: 'Details needed to cancel',
+                },
+                {
+                    title: 'Local Counter of Agenzia delle entrate-Riscossione (in Italian)',
+                    organization: 'Agenzia delle entrate-Riscossione',
+                    usedFor: 'Appointments for payment notices',
+                },
             ],
         },
         'secondo-acconto-imposte-f24': {
             id: 'secondo-acconto-imposte-f24',
-            title: 'Second Tax Instalment: 30 November Deadline and F24 Correction',
+            title: '2026 Second Tax Advance Missed (30 November): How to Fix It',
+            seoTitle: 'Missed the 30 November Tax Advance? Ravvedimento Guide',
+            seoDescription:
+                'The second IRPEF advance was due on 30 November 2026. Pay the difference with F24 and ravvedimento: reduced penalties and statutory interest.',
             audience: ['Citizens', 'Workers'],
             mainEntity: 'Agenzia delle Entrate',
             summary:
-                'Rules and payment methods for the second IRPEF advance payment, cedolare secca and substitute tax, in a single instalment by 30 November. Ravvedimento operoso (voluntary correction) if the deadline has passed.',
+                'The second advance was due on 30 November. If you did not pay it, fix it with an F24 and ravvedimento: 1.25% penalty until 30 December 2026.',
             synthesis:
-                '30 November is the ordinary deadline for the second or only advance payment of income taxes and cedolare secca. Payment must be made in a single instalment: the January deferral and the 5 instalments applied only to 2023 and 2024.',
-            whenToDo:
-                'In November, before the 30 November deadline. If the deadline has passed, immediately with ravvedimento operoso.',
+                'The 30 November deadline has passed and the second advance had to be paid in one instalment. If you did not pay, or paid too little, pay the difference with the reduced ravvedimento penalty and statutory interest (1.6% in 2026, 3.4% from 2027).',
+            whenToDo: 'Now: the longer you wait, the higher the reduced penalty.',
             scenario:
-                'You have to settle the second tax advance payment resulting from the 2026 income tax return, or you have passed 30 November and want to understand how to regularise the payment.',
+                'You had to pay the second tax advance from your 2026 return by 30 November and did not, or you paid less than due.',
             steps: [
-                'Check the second advance payment amount on your Modello 730 or Modello Redditi 2026',
-                'Choose between the historical method (full amount from the return) and the forecast method (if you expect an income drop in 2026)',
-                'Prepare payment in a single instalment by 30 November: the January deferral and payment in 5 instalments are not available for 2026. Monthly instalments only apply to the balance and the first advance payment',
-                'Complete the Modello F24, Erario section, with the correct tax codes (4034 for IRPEF, 1791 for the flat-rate substitute tax, 1841 for cedolare secca) and reference year 2026',
-                'Send the F24 electronically from the Agenzia delle Entrate reserved area or through your home banking',
-                'If you missed 30 November or paid less than due (for example with a forecast that was too low), regularise with ravvedimento operoso: pay the missing part with the same tax code and the same reference year, plus the reduced penalty and statutory interest, using the codes given in the Agenzia instructions',
+                'Check whether it has already been withheld: with a withholding agent, the November deduction is in your payslip or pension.',
+                'Check the amount due on your 2026 Modello 730 or Redditi return and what you actually paid: ravvedimento applies to the missing part.',
+                'Fill in the F24, Erario section, with the same tax code (4034 for IRPEF, 1791 for the flat-rate substitute tax, 1841 for cedolare secca) and reference year 2026.',
+                'Add the reduced penalty and statutory interest, with the codes given in the Agenzia instructions: 1.25% if you pay by 30 December 2026, 1.39% within 90 days (end of February 2027), then 3.125% until the 2027 return deadline.',
+                'Send the F24 electronically (Agenzia delle Entrate reserved area or home banking) and keep the receipt.',
             ],
             doNow: [
-                'Check the tax due statement calculated by your accountant or tax software',
-                'Check that there are sufficient funds in your bank account for the F24 direct debit',
+                'Look at your November payslip or your accountant’s statement to see whether the advance has been paid',
+                'If it is missing, pay by 30 December to stay in the 1.25% band',
             ],
             dontDo: [
-                'Do not use payment slips or third-party websites: use only the official Agenzia delle Entrate channels or your bank',
-                'Do not forget that non-payment carries an ordinary penalty of 25%, which can be reduced with ravvedimento operoso',
+                'Do not use payment slips or third-party websites: use only official Agenzia delle Entrate channels or your bank',
+                'Do not wait: without ravvedimento the ordinary penalty is 25%, reduced to 12.5% for payments within 90 days',
             ],
             whatToPrepare: [
-                'Completed Modello F24',
-                'SPID or CIE credentials',
-                'IBAN of your current account',
+                'Your 2026 Modello 730 or Redditi return with the advance amount',
+                'SPID or CIE credentials for the reserved area or home banking',
+                'IBAN of the account to debit',
             ],
             commonErrors: [
-                'Using the wrong tax code (e.g. confusing advance payment with balance)',
+                'Paying again an advance already withheld by your employer or INPS',
+                'Using the wrong tax code (e.g. confusing advance and balance)',
+                'Paying the tax without the penalty and interest: the ravvedimento stays incomplete',
                 'Trying to pay with a paper form if you hold a Partita IVA',
-                'Underestimating income with the forecast method: the unpaid part of the advance attracts a penalty and interest, which can be reduced with ravvedimento',
             ],
             askHelpWhen: [
-                'If you expect a sharp drop in revenue and want to apply the forecast method without risking penalties',
-                'If you have tax credits to offset in the F24 form',
+                'If you do not know how much is missing, for example after a forecast-method calculation',
+                'If you have tax credits to offset in the F24',
             ],
             whoCanHelp: [
                 'Agenzia delle Entrate (online assistance or by appointment)',
@@ -658,7 +721,7 @@ export const EN_MODULO_25: EnglishModuleTranslation = {
             ],
             officialLinksV2: [
                 {
-                    useWhen: 'To consult the rules on the second advance payment',
+                    useWhen: 'For the rules on the second advance payment',
                     beforeOpening: [],
                 },
                 {
@@ -667,51 +730,43 @@ export const EN_MODULO_25: EnglishModuleTranslation = {
                 },
             ],
             checklist: [
-                'I checked the second advance payment amount',
-                'I sent the electronic F24 in a single instalment by 30 November',
+                'I checked whether the advance had already been withheld',
+                'I paid the missing part with the reduced penalty and interest by F24',
                 'I saved the electronic receipt',
-            ],
-            sources: [
-                {
-                    title: 'Agenzia delle Entrate — Income taxes (IRPEF, IRES): what they are (in Italian)',
-                    organization: 'Agenzia delle Entrate',
-                    usedFor: '30 November deadline and single-instalment payment',
-                },
-                {
-                    title: 'Agenzia delle Entrate — Ravvedimento operoso: how to regularise (in Italian)',
-                    organization: 'Agenzia delle Entrate',
-                    usedFor: 'Reduced ravvedimento penalties',
-                },
-                {
-                    title: 'Agenzia delle Entrate — Instructions and deadline calendar for income tax advance payments (in Italian)',
-                    organization: 'Agenzia delle Entrate',
-                    usedFor: 'Single-instalment advance payment and F24 tax codes',
-                },
             ],
             faqs: [
                 {
-                    q: '“Second tax instalment: 30 November deadline and F24 instalments”: when is it needed?',
-                    a: 'In November, before the final 30 November deadline.',
-                },
-                {
-                    q: '“Second tax instalment: 30 November deadline and F24 instalments”: what is the commonest mistake to avoid?',
-                    a: 'Using the wrong tax code (e.g. confusing advance payment with balance).',
-                },
-                {
-                    q: '“Second tax instalment: 30 November deadline and F24 instalments”: who can I ask for help?',
-                    a: 'You can turn to: Agenzia delle Entrate (online assistance or by appointment); a commercialista or authorised intermediary; your reference CAF for employees. Ask especially if you expect a sharp drop in revenue and want to apply the forecast method without risking penalties.',
-                },
-                {
-                    q: '“Second tax instalment: 30 November deadline and F24 instalments”: what should I have to hand?',
-                    a: 'Completed F24 form; SPID or CIE credentials; IBAN of your current account.',
-                },
-                {
-                    q: 'When is the whole advance paid in November?',
-                    a: 'If the total advance payment is below 257.52 euro: there is no first instalment and you pay everything in a single instalment by 30 November.',
+                    q: 'I did not pay the second advance by 30 November: what happens?',
+                    a: 'You can fix it with ravvedimento operoso. If you do not, the ordinary penalty is 25% (12.5% for payments within 90 days), plus interest.',
                 },
                 {
                     q: 'How much does ravvedimento cost?',
-                    a: 'For violations from 1 September 2024 (D.Lgs. 87/2024) the ordinary penalty is 25%, falling to 12.5% if you pay within 90 days. With ravvedimento it is reduced to: 0.0833% for each day of delay up to 14 days; 1.25% within 30 days; 1.39% within 90 days; 3.125% after that, up to the tax return deadline. Statutory interest is added.',
+                    a: 'A reduced penalty of 1.25% within 30 days (30 December 2026), 1.39% within 90 days (end of February 2027), 3.125% after that, until the 2027 return deadline. Statutory interest is added: 1.6% a year until 31 December 2026, 3.4% from 1 January 2027.',
+                },
+                {
+                    q: 'Could the second advance be paid in instalments?',
+                    a: 'No: the November advance had to be paid in one go. Monthly instalments only applied to the balance and the first advance.',
+                },
+                {
+                    q: 'When was the whole advance paid in November?',
+                    a: 'When the total advance was below 257.52 euros: no first instalment, one payment by 30 November.',
+                },
+            ],
+            sources: [
+                {
+                    title: 'Income Taxes (IRPEF, IRES): What They Are (in Italian)',
+                    organization: 'Agenzia delle Entrate',
+                    usedFor: '30 November deadline, 257.52 euro threshold and single payment',
+                },
+                {
+                    title: 'Ravvedimento Operoso: How to Regularise (in Italian)',
+                    organization: 'Agenzia delle Entrate',
+                    usedFor: 'Reduced penalties and statutory interest',
+                },
+                {
+                    title: 'How IRPEF Is Paid (in Italian)',
+                    organization: 'Agenzia delle Entrate',
+                    usedFor: 'Advance payments and payment codes',
                 },
             ],
         },

@@ -40,25 +40,25 @@ const COMPARISON_ROWS = [
         feature: 'Costo per il cittadino',
         spid: 'Alcuni gratuiti con identificazione online, molti provider ora richiedono 10-15€ per il riconoscimento o canoni per SMS',
         cie: 'Costo fisso di emissione comunale (~22,21€ per la carta fisica, valida 10 anni). Nessun costo per l’uso digitale',
-        wallet: 'Completamente gratuito (integrato all’interno dell’App IO)',
+        wallet: 'Gratuito: per attivarlo serve la CIE, che ha il costo di rilascio del Comune',
     },
     {
         feature: 'Livello massimo di sicurezza (eIDAS)',
         spid: 'Livello 2 (Nome utente + Password + codice OTP da app o SMS)',
         cie: 'Livello 3 (Massima sicurezza garantita dal microchip crittografico NFC) + Livello 2 con credenziali',
-        wallet: 'Livello 3 (Crittografia hardware del secure enclave dello smartphone con biometria)',
+        wallet: 'Si attiva con la CIE. «Entra con IT-Wallet» per i siti arriverà man mano che gli enti aderiscono',
     },
     {
         feature: 'Requisiti hardware necessari',
         spid: 'Qualsiasi smartphone, tablet o computer con browser internet',
         cie: 'Per il livello 3 serve smartphone con chip NFC. Per il livello 1 e 2 basta qualsiasi smartphone con l’app CieID',
-        wallet: 'Smartphone iOS o Android recente con supporto a biometria (FaceID o impronta digitale)',
+        wallet: 'Smartphone con NFC, app IO e Carta d’Identità Elettronica (CIE)',
     },
     {
         feature: 'Documenti dematerializzati abilitati',
         spid: 'Nessuno: serve esclusivamente per l’autenticazione e il login',
         cie: 'Funge da documento di viaggio fisico UE e permette la firma elettronica avanzata (FEA)',
-        wallet: 'Patente di guida, Tessera Sanitaria / TEAM ed European Disability Card su smartphone con valore legale',
+        wallet: 'Patente, Tessera Sanitaria–TEAM, Carta europea della disabilità, attestato di residenza e titoli di studio, validi in Italia',
     },
     {
         feature: 'Prospettiva futura e transizione europea',
@@ -74,12 +74,16 @@ const FAQS = [
         answer: 'Sì! Il Ministero dell’Interno ha introdotto i livelli di sicurezza 1 e 2 per la CIE. Accedendo al portale ufficiale (cartaidentita.interno.gov.it) puoi impostare una password e associare il tuo numero di cellulare. Da quel momento puoi accedere a INPS, Agenzia delle Entrate e Fascicolo Sanitario semplicemente con nome utente, password e codice OTP ricevuto via SMS o notifica, esattamente come faresti con SPID, senza dover avvicinare la carta al telefono.',
     },
     {
+        question: 'Da quando è disponibile IT-Wallet?',
+        answer: 'Il portafoglio IT-Wallet pubblico sull’app IO è stato aperto gradualmente dal 23 novembre 2026 ed è disponibile per tutti i cittadini e residenti dal 4 dicembre 2026. Per attivarlo servono uno smartphone con NFC e la CIE (puoi accedere anche con SPID, ma devi comunque avere la CIE). L’attivazione è volontaria. La funzione precedente, «Documenti su IO» (2024), resta disponibile fino a luglio 2027.',
+    },
+    {
         question: 'Con l’arrivo di IT-Wallet, lo SPID verrà disattivato?',
         answer: 'No, non c’è alcuna disattivazione improvvisa. Lo SPID continuerà a funzionare regolarmente per consentire una transizione morbida e senza disservizi per i milioni di cittadini che lo utilizzano quotidianamente. Nel medio-lungo termine, l’ecosistema italiano convergerà verso lo standard europeo EUDI Wallet con la CIE come credenziale di riferimento.',
     },
     {
         question: 'I documenti presenti su IT-Wallet (patente, tessera sanitaria) hanno valore legale?',
-        answer: 'Sì. La patente di guida e la tessera sanitaria visualizzate nell’app IO hanno pieno valore legale durante i controlli su strada delle Forze dell’Ordine su tutto il territorio nazionale, grazie al codice QR dinamico anticontraffazione generato in tempo reale dall’applicazione.',
+        answer: 'Sì, in Italia: i documenti digitali si possono usare al posto di quelli fisici negli stessi casi, e la patente vale anche come documento di riconoscimento. Chi controlla li verifica con l’app pubblica «Valida Documenti». All’estero porta i documenti fisici.',
     },
     {
         question: 'Cosa succede se perdo il codice PIN o PUK della mia Carta d’Identità Elettronica?',
@@ -103,7 +107,7 @@ export default function SpidCieWalletPage() {
             name: 'Busssola',
         },
         datePublished: '2026-10-15',
-        dateModified: '2026-11-08',
+        dateModified: '2026-12-21',
     }
 
     const faqSchema = {
@@ -165,7 +169,7 @@ export default function SpidCieWalletPage() {
                     <h2 className="text-xl md:text-2xl font-display font-semibold text-foreground">
                         Tabella comparativa completa
                     </h2>
-                    <span className="text-xs text-muted">Dati aggiornati a novembre 2026</span>
+                    <span className="text-xs text-muted">Dati aggiornati a dicembre 2026</span>
                 </div>
 
                 {/* Desktop Table View */}
@@ -263,7 +267,7 @@ export default function SpidCieWalletPage() {
                         </div>
                         <h3 className="font-semibold text-base text-foreground">Scarica e abilita App IO</h3>
                         <p className="text-xs text-secondary leading-relaxed">
-                            Accedi all&apos;App IO con la tua CIE. Nella sezione &quot;Portafoglio&quot; potrai abilitare IT-Wallet per caricare patente di guida, tessera sanitaria e disability card con validità legale.
+                            Accedi all&apos;app IO e, nella sezione &quot;Portafoglio&quot;, attiva IT-Wallet con la CIE. Puoi aggiungere patente, tessera sanitaria, Carta della disabilità, attestato di residenza e titoli di studio.
                         </p>
                     </div>
 
@@ -315,6 +319,14 @@ export default function SpidCieWalletPage() {
                         className="inline-flex items-center gap-1 font-semibold text-primary hover:underline"
                     >
                         Portale CIE ↗
+                    </a>
+                    <a
+                        href="https://innovazione.gov.it/notizie/articoli/it-wallet-su-io-il-portafoglio-pubblico-digitale-e-disponibile-per-tutti/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 text-muted hover:text-foreground"
+                    >
+                        IT-Wallet (Dipartimento) ↗
                     </a>
                     <a
                         href="https://www.spid.gov.it"

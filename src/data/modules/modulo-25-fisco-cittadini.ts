@@ -2,7 +2,7 @@ import { Module } from '@/types';
 
 export const modulo_25_fisco_cittadini: Module = {
     id: 'modulo-25-fisco-cittadini',
-    lastUpdated: '2026-12-17',
+    lastUpdated: '2026-12-21',
     title: 'Fisco e Cittadini',
     description: 'Guida ai servizi dell\'Agenzia delle Entrate, dichiarazione dei redditi e gestione delle scadenze fiscali.',
     category: 'soldi',
@@ -13,76 +13,56 @@ export const modulo_25_fisco_cittadini: Module = {
         {
             id: '730-precompilato-base',
             slug: '730-precompilato-orientamento-base',
-            title: '730 precompilato 2026: calendario e invio',
+            title: '730 precompilato 2026: scadenze chiuse, cosa fare ora',
             category: 'soldi',
             audience: ['cittadini', 'lavoratori'],
             level: 'base',
-            estimatedMinutes: 15,
+            estimatedMinutes: 10,
             mainEntity: 'Agenzia delle Entrate',
-            summary: 'Il 730/2026 si consulta dal 30 aprile. Accettazione e invio dal 14 maggio al 30 settembre 2026, dal web Ade o tramite CAF/sostituto.',
+            summary: 'Il 730/2026 andava inviato entro il 30 settembre. Cosa puoi ancora fare: Redditi PF tardivo entro il 1° febbraio 2027, correzioni e ricevute.',
             status: 'published',
             qualityGatePassed: true,
-            lastReviewedAt: '2026-08-14',
-            prerequisites: ['SPID, CIE o CNS', 'Essere lavoratori dipendenti o pensionati, se usi il 730'],
+            lastReviewedAt: '2026-12-21',
+            synthesis: 'Le scadenze 2026 del 730 sono passate: l’invio dal web si è chiuso il 30 settembre e il 730 integrativo tramite CAF il 26 ottobre. Se dovevi dichiarare e non l’hai fatto, puoi inviare il modello Redditi PF in ritardo entro il 1° febbraio 2027.',
+            whenToDo: 'Adesso, se non risulta nessuna dichiarazione 2026 o se quella inviata va corretta.',
+            whereToDo: 'Area riservata dell’Agenzia delle Entrate (SPID, CIE o CNS), oppure tramite CAF o professionista.',
             whatToPrepare: [
-                'Certificazione Unica',
-                'IBAN intestato a te, per l’eventuale rimborso',
-                'Spese da confrontare con la precompilata (mediche, interessi del mutuo, istruzione)',
-                'Dati dei familiari a carico',
+                'Certificazione Unica 2026 (redditi 2025)',
+                'La ricevuta della dichiarazione già inviata, se c’è',
+                'Spese e documenti da controllare (mediche, interessi del mutuo, istruzione, familiari a carico)',
             ],
             steps: [
-                'Dal 30 aprile 2026 accedi all’area riservata dell’Agenzia delle Entrate e apri il 730 precompilato (modalità semplificata o ordinaria).',
-                'Dal 14 maggio 2026 puoi accettare, modificare e inviare: prima controlla CU, immobili, familiari a carico e spese. Il termine è il 30 settembre 2026.',
-                'Se il reddito complessivo supera 75.000 euro, la procedura calcola il limite alle detrazioni in base a reddito e figli a carico.',
-                'Puoi presentare anche a sostituto, CAF o professionista; il termine è lo stesso. Ricorda la scheda 730-1 per destinare l’8, il 5 e il 2 per mille.',
-                'Scarica ricevuta e modello 730-3.',
+                'Entra nell’area riservata dell’Agenzia delle Entrate e controlla se risulta una dichiarazione 2026 inviata: scarica ricevuta e modello 730-3.',
+                'Se hai un sostituto d’imposta (datore di lavoro o INPS), rimborsi e trattenute del 730 passano da busta paga o pensione: confronta gli importi con il 730-3.',
+                'Non hai presentato nulla e dovevi farlo? Il 730 non si può più inviare: usa il modello Redditi PF 2026, dall’applicazione web o con il software Redditi PF On line 2026, entro il 1° febbraio 2027.',
+                'La dichiarazione inviata è sbagliata? Il 730 integrativo tramite CAF si presentava entro il 26 ottobre: ora si corregge con un modello Redditi integrativo, meglio con un CAF.',
+                'Per le dichiarazioni del 2027 (redditi 2026) controlla il calendario sul sito dell’Agenzia: le date non sono ancora pubblicate.',
             ],
             commonErrors: [
-                'Confondere la data di consultazione (30 aprile) con quella di invio (dal 14 maggio)',
+                'Credere di poter ancora inviare il 730: dopo il 30 settembre resta il modello Redditi',
+                'Aspettare oltre il 1° febbraio 2027: dopo 90 giorni la dichiarazione si considera omessa',
                 'Usare link arrivati via SMS invece del sito istituzionale',
             ],
+            checklist: [
+                'Ho controllato se la mia dichiarazione 2026 risulta inviata',
+                'Ho salvato ricevuta e modello 730-3 (o la ricevuta del modello Redditi)',
+                'Se dovevo dichiarare e non l’ho fatto, invio il modello Redditi entro il 1° febbraio 2027',
+            ],
+            faqs: [
+                { q: 'Posso ancora inviare il 730/2026?', a: 'No. L’invio si è chiuso il 30 settembre 2026 e il 730 integrativo tramite CAF il 26 ottobre. Se dovevi presentare la dichiarazione, usa il modello Redditi PF.' },
+                { q: 'Che cos’è la dichiarazione tardiva?', a: 'È quella presentata entro 90 giorni dalla scadenza: per il modello Redditi PF 2026 entro il 1° febbraio 2027. È valida, ma c’è una sanzione, che si può ridurre con il ravvedimento.' },
+                { q: 'Non ho pagato il secondo acconto del 30 novembre: cosa faccio?', a: 'Versalo con l’F24 e il ravvedimento operoso: la sanzione ridotta è l’1,25% entro il 30 dicembre 2026 e l’1,39% entro fine febbraio 2027, più gli interessi legali.' },
+            ],
             officialLinksV2: [
-                {
-                    sourceId: 'adePrecompilata2026',
-                    useWhen: 'Per le novità e i dati presenti in precompilata 2026',
-                    beforeOpening: ['SPID o CIE'],
-                },
-                {
-                    sourceId: 'ade730Calendario',
-                    useWhen: 'Per il calendario ufficiale',
-                    beforeOpening: [],
-                },
-                {
-                    sourceId: 'ade730Quando',
-                    useWhen: 'Per come e dove presentare il 730',
-                    beforeOpening: [],
-                },
+                { sourceId: 'adePrecompilata2026', useWhen: 'Per i dati presenti nella precompilata 2026', beforeOpening: ['SPID, CIE o CNS'] },
+                { sourceId: 'ade730Calendario', useWhen: 'Per il calendario e l’invio tardivo', beforeOpening: [] },
+                { sourceId: 'ade730Quando', useWhen: 'Per come e dove si presentava il 730', beforeOpening: [] },
             ],
             sources: [
-                {
-                    title: 'La dichiarazione precompilata 2026',
-                    organization: 'Agenzia delle Entrate',
-                    url: 'https://www.agenziaentrate.gov.it/portale/la-dichiarazione-precompilata-20261',
-                    type: 'official',
-                    usedFor: 'Novità e disponibilità del 730/2026',
-                    lastCheckedAt: '2026-08-14',
-                },
-                {
-                    title: 'Calendario precompilata 2026',
-                    organization: 'Agenzia delle Entrate',
-                    url: 'https://www.agenziaentrate.gov.it/portale/info-assistenza-e-calendario2',
-                    type: 'official',
-                    usedFor: 'Date di consultazione e invio',
-                    lastCheckedAt: '2026-08-14',
-                },
-                {
-                    title: 'Quando e come presentare il 730 2026',
-                    organization: 'Agenzia delle Entrate',
-                    url: 'https://www.agenziaentrate.gov.it/portale/quando-e-come-presentare-il-730-2026-cittadini',
-                    type: 'official',
-                    usedFor: 'Canali di presentazione e scheda 730-1',
-                    lastCheckedAt: '2026-08-14',
-                },
+                { title: 'Calendario precompilata 2026', organization: 'Agenzia delle Entrate', url: 'https://www.agenziaentrate.gov.it/portale/info-assistenza-e-calendario2', type: 'official', usedFor: 'Scadenze 2026 e invio tardivo', lastCheckedAt: '2026-12-21' },
+                { title: 'Quando e come presentare il 730 2026', organization: 'Agenzia delle Entrate', url: 'https://www.agenziaentrate.gov.it/portale/quando-e-come-presentare-il-730-2026-cittadini', type: 'official', usedFor: 'Canali di presentazione e conguaglio del sostituto', lastCheckedAt: '2026-12-21' },
+                { title: 'La dichiarazione precompilata 2026', organization: 'Agenzia delle Entrate', url: 'https://www.agenziaentrate.gov.it/portale/la-dichiarazione-precompilata-20261', type: 'official', usedFor: 'Periodo di invio del modello Redditi', lastCheckedAt: '2026-12-21' },
+                { title: 'Ravvedimento operoso: come regolarizzare', organization: 'Agenzia delle Entrate', url: 'https://www.agenziaentrate.gov.it/portale/it/schede/accertamenti/ravvedimento-operoso/come-regolarizzare-versimpo', type: 'official', usedFor: 'Dichiarazione tardiva e sanzioni ridotte', lastCheckedAt: '2026-12-21' },
             ],
         },
         {
@@ -318,40 +298,70 @@ export const modulo_25_fisco_cittadini: Module = {
         {
             id: 'appuntamento-agenzia-entrate',
             slug: 'come-prenotare-appuntamento-agenzia-entrate',
-            title: 'Come prenotare appuntamento Agenzia Entrate',
+            title: 'Come prenotare un appuntamento all’Agenzia delle Entrate',
             category: 'soldi',
             audience: ['cittadini'],
             level: 'base',
             estimatedMinutes: 5,
-            summary: 'Evita le code: come fissare un appuntamento in ufficio o una videochiamata con un funzionario.',
+            mainEntity: 'Agenzia delle Entrate',
+            summary: 'Si prenota gratis online, al 800.90.96.96 o dall’App AgenziaEntrate: scegli ufficio, giorno e sportello, video o telefono. Serve il codice fiscale.',
             status: 'published',
             qualityGatePassed: true,
-            lastReviewedAt: '2026-05-16',
-            mainEntity: 'Agenzia delle Entrate',
+            lastReviewedAt: '2026-12-21',
+            synthesis: 'Per parlare con un funzionario serve un appuntamento: lo prenoti online, al telefono o dall’App AgenziaEntrate. Puoi scegliere sportello, videochiamata o telefonata, fino a tre appuntamenti al giorno. Senza appuntamento si entra solo in caso di urgenza.',
+            whenToDo: 'Quando il servizio online non basta: dichiarazioni, rimborsi, avvisi, successioni, registrazione di atti, duplicati, consegna di documenti.',
+            whereToDo: 'Sito dell’Agenzia, App AgenziaEntrate o telefono: 800.90.96.96 da rete fissa, 06.97617689 da cellulare, 0039 06.45470468 dall’estero.',
+            timeToComplete: 'Prenotazione disponibile 24 ore al giorno online e con il risponditore automatico.',
+            estimatedCosts: 'La prenotazione è gratuita. Da cellulare o dall’estero paghi la chiamata secondo il tuo operatore.',
+            whatToPrepare: [
+                'Il tuo codice fiscale (lo chiede anche il sistema telefonico)',
+                'Un indirizzo email per ricevere la conferma',
+                'Se prenoti per un’altra persona: il suo codice fiscale, la delega firmata e la copia del suo documento',
+                'I documenti della pratica e il tuo documento di identità per il giorno dell’appuntamento',
+            ],
             steps: [
-                'Vai sul sito ufficiale dell\'Agenzia delle Entrate',
-                'Seleziona "Contatti e assistenza" > "Prenota appuntamento"',
-                'Scegli l\'ufficio territoriale più vicino',
-                'Scegli il servizio richiesto e l\'orario',
-                'In alternativa, seleziona "Web Ticket" per lo stesso giorno o un appuntamento via videochiamata'
+                'Apri la pagina «Prenota un appuntamento» sul sito dell’Agenzia delle Entrate e scegli l’argomento: codice fiscale, partite IVA e documenti; dichiarazioni, comunicazioni e rimborsi; atti, locazioni e successioni; agevolazioni per la disabilità; catasto e ipoteche.',
+                'Scegli «Appuntamento per i prossimi giorni» (per lo stesso giorno c’è il webticket) e indica se prenoti per te o per conto di un’altra persona.',
+                'Seleziona il servizio, l’ufficio, il giorno e l’orario, e la modalità: in presenza, videochiamata o telefonata.',
+                'Inserisci i recapiti, controlla il riepilogo e conferma: conserva il numero di prenotazione che trovi nell’email.',
+                'In alternativa chiama l’800.90.96.96 e premi il tasto 3 per prenotare o disdire: tieni a portata di mano il codice fiscale.',
+                'Il giorno fissato porta i documenti (e la delega). Con l’App puoi fare il check-in quando sei arrivato in ufficio.',
+            ],
+            commonErrors: [
+                'Scegliere l’argomento sbagliato e prenotare un servizio che non tratta il tuo caso',
+                'Presentarsi senza appuntamento: è possibile solo in caso di urgenza',
+                'Andare allo sportello per un familiare senza delega e copia del suo documento',
+                'Cercare qui l’assistenza sulle cartelle: rateizzazioni e pagamenti si trattano agli sportelli di Agenzia delle entrate-Riscossione',
+            ],
+            dontDo: [
+                'Non pagare siti o intermediari che chiedono soldi per “prenotare”: prenotare è gratis',
+                'Non tenere appuntamenti di riserva: disdici quello che non ti serve',
+            ],
+            checklist: [
+                'Ho scelto argomento, ufficio e modalità',
+                'Ho salvato la conferma con il numero di prenotazione',
+                'Ho preparato documenti e, se serve, la delega',
+                'Se non posso andare, ho disdetto',
+            ],
+            faqs: [
+                { q: 'Posso andare all’Agenzia delle Entrate senza appuntamento?', a: 'Solo in caso di urgenza. Per lo stesso giorno puoi prendere un webticket, un biglietto elimina code prenotabile dalle 6 fino a esaurimento, valido per alcuni servizi.' },
+                { q: 'Come si disdice un appuntamento?', a: 'Online dalla pagina di disdetta, con il numero del ticket e il codice fiscale di chi ha prenotato, oppure all’800.90.96.96 comunicando codice fiscale e numero di prenotazione.' },
+                { q: 'Quanti appuntamenti posso prenotare?', a: 'Fino a tre nello stesso giorno. Gli intermediari con un protocollo con l’Agenzia fino a quattro.' },
+                { q: 'Posso prenotare per un genitore o un familiare?', a: 'Sì, inserendo entrambi i codici fiscali. Allo sportello porta la delega firmata con la copia del documento di chi ti delega.' },
+                { q: 'Posso fare la videochiamata invece di andare allo sportello?', a: 'Sì: quando prenoti puoi scegliere videochiamata o telefonata da parte dell’ufficio.' },
+                { q: 'E per le cartelle di pagamento?', a: 'Si prenota allo sportello di Agenzia delle entrate-Riscossione, per il giorno stesso o per i 9 giorni lavorativi successivi, oppure in videochiamata con SPID o CIE.' },
+                { q: 'A che ora risponde un operatore?', a: 'Dal lunedì al venerdì dalle 9 alle 17, escluse le festività nazionali. Fuori orario funziona il risponditore automatico.' },
             ],
             officialLinksV2: [
-                {
-                    sourceId: 'adePrenotazione',
-                    useWhen: 'Per prenotare direttamente online',
-                    beforeOpening: ['Scegli bene il motivo dell\'appuntamento per non sbagliare ufficio']
-                }
+                { sourceId: 'adePrenotazione', useWhen: 'Per prenotare direttamente online', beforeOpening: ['Scegli bene l’argomento per non sbagliare servizio'] },
             ],
             sources: [
-                {
-                    title: 'Assistenza in ufficio',
-                    organization: 'Agenzia delle Entrate',
-                    url: 'https://www.agenziaentrate.gov.it/portale/prenota-un-appuntamento',
-                    type: 'official',
-                    usedFor: 'Prenotazione',
-                    lastCheckedAt: '2026-05-16'
-                }
-            ]
+                { title: 'Prenota un appuntamento', organization: 'Agenzia delle Entrate', url: 'https://www.agenziaentrate.gov.it/portale/prenota-un-appuntamento', type: 'official', usedFor: 'Argomenti, modalità, webticket e limiti', lastCheckedAt: '2026-12-21' },
+                { title: 'Assistenza fiscale: numeri, orari e App', organization: 'Agenzia delle Entrate', url: 'https://www.agenziaentrate.gov.it/portale/contatta/assistenza-fiscale', type: 'official', usedFor: 'Telefono, tasto 3, disdetta e App', lastCheckedAt: '2026-12-21' },
+                { title: 'Come accedere ai servizi di sportello', organization: 'Agenzia delle Entrate', url: 'https://www.agenziaentrate.gov.it/portale/-/come-accedere-ai-servizi-di-sportello-ut', type: 'official', usedFor: 'Email di conferma e accesso senza appuntamento solo se urgente', lastCheckedAt: '2026-12-21' },
+                { title: 'Disdetta appuntamento', organization: 'Agenzia delle Entrate', url: 'https://prenotazioneweb.agenziaentrate.gov.it/PrenotazioneWeb/disdiciAppuntamento.action?languageId=it', type: 'official', usedFor: 'Dati necessari per disdire', lastCheckedAt: '2026-12-21' },
+                { title: 'Lo sportello territoriale', organization: 'Agenzia delle entrate-Riscossione', url: 'https://www.agenziaentrate.gov.it/portale/lo-sportello-territoriale', type: 'official', usedFor: 'Appuntamento per le cartelle', lastCheckedAt: '2026-12-21' },
+            ],
         },
         {
             id: 'servizi-fiscali-spid-cie',
@@ -443,118 +453,77 @@ export const modulo_25_fisco_cittadini: Module = {
         {
             id: 'secondo-acconto-imposte-f24',
             slug: 'secondo-acconto-imposte-f24-novembre',
-            title: 'Secondo acconto imposte: scadenza 30 novembre e ravvedimento F24',
+            title: 'Secondo acconto 2026 scaduto il 30 novembre: come rimediare',
             category: 'soldi',
             audience: ['cittadini', 'lavoratori'],
             level: 'base',
-            estimatedMinutes: 15,
+            estimatedMinutes: 10,
             mainEntity: 'Agenzia delle Entrate',
-            summary: 'Regole e modalità di versamento per il secondo acconto IRPEF, cedolare secca e imposta sostitutiva, in unica soluzione entro il 30 novembre. Ravvedimento operoso se il termine è passato.',
+            summary: 'Il secondo acconto scadeva il 30 novembre. Se non l’hai pagato, rimedi con F24 e ravvedimento: sanzione 1,25% fino al 30 dicembre 2026.',
             status: 'published',
             qualityGatePassed: true,
-            lastReviewedAt: '2026-12-13',
-            synthesis: 'Il 30 novembre è la scadenza ordinaria per il secondo o unico acconto delle imposte sui redditi e della cedolare secca. Il versamento va fatto in unica soluzione: il rinvio a gennaio e le 5 rate hanno valso solo per il 2023 e il 2024.',
-            whenToDo: 'Nel mese di novembre, prima del termine del 30 novembre. Se il termine è passato, subito con il ravvedimento operoso.',
-            scenario: 'Devi saldare il secondo acconto d’imposta risultante dalla dichiarazione dei redditi 2026, oppure hai superato il 30 novembre e vuoi capire come regolarizzare il versamento.',
+            lastReviewedAt: '2026-12-21',
+            synthesis: 'La scadenza del 30 novembre è passata e il secondo acconto andava versato in unica soluzione. Se non hai pagato, o hai pagato meno, versa la differenza con la sanzione ridotta del ravvedimento e gli interessi legali (1,6% nel 2026, 3,4% dal 2027).',
+            whenToDo: 'Subito: più aspetti, più cresce la sanzione ridotta.',
+            scenario: 'Dovevi versare il secondo acconto d’imposta della dichiarazione 2026 entro il 30 novembre e non l’hai fatto, oppure hai versato meno del dovuto.',
             steps: [
-                'Verifica l’importo del secondo acconto sul Modello 730 o Modello Redditi 2026',
-                'Scegli tra metodo storico (importo pieno da dichiarazione) o previsionale (se prevedi un calo di reddito nel 2026)',
-                'Prepara il versamento in unica soluzione entro il 30 novembre: il rinvio a gennaio e la rateizzazione in 5 rate non sono previsti per il 2026. Le rate mensili valgono solo per saldo e primo acconto',
-                'Compila il Modello F24, sezione Erario, con i codici tributo corretti (4034 per l’IRPEF, 1791 per l’imposta sostitutiva dei forfettari, 1841 per la cedolare secca) e anno di riferimento 2026',
-                'Invia l’F24 in modalità telematica dall’area riservata dell’Agenzia delle Entrate o tramite home banking',
-                'Se hai superato il 30 novembre o hai versato meno del dovuto (per esempio con un previsionale troppo basso), regolarizza con il ravvedimento operoso: versa la parte mancante con lo stesso codice tributo e lo stesso anno di riferimento, più la sanzione ridotta e gli interessi legali, con i codici indicati nelle istruzioni dell’Agenzia'
+                'Controlla se l’acconto è già stato trattenuto: con un sostituto d’imposta, la trattenuta di novembre è in busta paga o nella pensione.',
+                'Verifica l’importo dovuto sul 730 o sul modello Redditi 2026 e quanto hai effettivamente versato: il ravvedimento si applica sulla parte mancante.',
+                'Compila il modello F24, sezione Erario, con lo stesso codice tributo (4034 per l’IRPEF, 1791 per l’imposta sostitutiva dei forfettari, 1841 per la cedolare secca) e anno di riferimento 2026.',
+                'Aggiungi sanzione ridotta e interessi legali, con i codici indicati nelle istruzioni dell’Agenzia: 1,25% se paghi entro il 30 dicembre 2026, 1,39% entro 90 giorni (fine febbraio 2027), poi 3,125% fino alla scadenza della dichiarazione del 2027.',
+                'Invia l’F24 in via telematica (area riservata dell’Agenzia delle Entrate o home banking) e conserva la quietanza.',
             ],
             doNow: [
-                'Controlla il prospetto delle imposte dovute calcolato dal commercialista o dal software dichiarativo',
-                'Verifica la disponibilità di fondi sul conto corrente bancario per l’addebito F24'
+                'Guarda il cedolino di novembre o il prospetto del commercialista per capire se l’acconto è già stato pagato',
+                'Se manca, paga entro il 30 dicembre per restare nella fascia dell’1,25%',
             ],
             dontDo: [
-                'Non utilizzare bollettini o siti di terze parti: usa solo i canali ufficiali dell’Agenzia delle Entrate o la tua banca',
-                'Non dimenticare che il mancato versamento comporta una sanzione ordinaria del 25%, riducibile con il ravvedimento operoso'
+                'Non usare bollettini o siti di terze parti: usa solo i canali ufficiali dell’Agenzia delle Entrate o la tua banca',
+                'Non aspettare: senza ravvedimento la sanzione ordinaria è del 25%, ridotta al 12,5% per i versamenti entro 90 giorni',
             ],
             whatToPrepare: [
-                'Modello F24 compilato',
-                'Credenziali SPID o CIE',
-                'Codice IBAN del conto corrente'
+                'Il 730 o il modello Redditi 2026 con l’importo dell’acconto',
+                'Credenziali SPID o CIE per l’area riservata o l’home banking',
+                'IBAN del conto per l’addebito',
             ],
             commonErrors: [
-                'Sbagliare il codice tributo (es. confondere acconto con saldo)',
-                'Tentare di pagare con modello cartaceo se si è titolari di partita IVA',
-                'Sottostimare il reddito con il metodo previsionale: sulla parte di acconto non versata scattano sanzione e interessi, riducibili con il ravvedimento'
+                'Pagare di nuovo un acconto già trattenuto dal datore di lavoro o dall’INPS',
+                'Sbagliare il codice tributo (per esempio confondere acconto e saldo)',
+                'Versare l’imposta senza sanzione e interessi: il ravvedimento resta incompleto',
+                'Tentare di pagare con il modello cartaceo se hai la partita IVA',
             ],
             askHelpWhen: [
-                'Se prevedi un forte calo di fatturato e vuoi applicare il metodo previsionale senza rischiare sanzioni',
-                'Se hai crediti d’imposta da compensare nel modello F24'
+                'Se non sai quanto manca, per esempio dopo un calcolo con il metodo previsionale',
+                'Se hai crediti d’imposta da compensare nel modello F24',
             ],
             whoCanHelp: [
                 'Agenzia delle Entrate (assistenza telematica o su appuntamento)',
                 'Commercialista o intermediario abilitato',
-                'CAF di riferimento per i lavoratori dipendenti'
+                'CAF di riferimento per i lavoratori dipendenti',
             ],
             officialLinks: [
-                'https://www.agenziaentrate.gov.it/portale/schede/pagamenti/imposte-sui-redditi/cosa-imposte-sui-redditi'
+                'https://www.agenziaentrate.gov.it/portale/schede/pagamenti/imposte-sui-redditi/cosa-imposte-sui-redditi',
             ],
             officialLinksV2: [
-                { sourceId: 'adeSecondoAcconto2026', useWhen: 'Per consultare le regole sul secondo acconto', beforeOpening: [] },
-                { sourceId: 'adeF24Versamenti', useWhen: 'Per le istruzioni di versamento F24', beforeOpening: [] }
+                { sourceId: 'adeSecondoAcconto2026', useWhen: 'Per le regole sul secondo acconto', beforeOpening: [] },
+                { sourceId: 'adeF24Versamenti', useWhen: 'Per le istruzioni di versamento F24', beforeOpening: [] },
             ],
             checklist: [
-                'Ho verificato l’importo del secondo acconto',
-                'Ho inviato il modello F24 telematico in unica soluzione entro il 30 novembre',
-                'Ho salvato la quietanza telematica'
+                'Ho controllato se l’acconto è già stato trattenuto',
+                'Ho pagato con F24 la parte mancante, la sanzione ridotta e gli interessi',
+                'Ho salvato la quietanza telematica',
             ],
             faqs: [
-                {
-                    q: "«Secondo acconto imposte: scadenza 30 novembre e rate F24»: in quali casi serve?",
-                    a: "Nel mese di novembre, prima del termine perentorio del 30 novembre."
-                },
-                {
-                    q: "«Secondo acconto imposte: scadenza 30 novembre e rate F24»: qual è l’errore più comune da evitare?",
-                    a: "Sbagliare il codice tributo (es. confondere acconto con saldo)."
-                },
-                {
-                    q: "«Secondo acconto imposte: scadenza 30 novembre e rate F24»: a chi posso chiedere aiuto?",
-                    a: "Puoi rivolgerti a: agenzia delle Entrate (assistenza telematica o su appuntamento); commercialista o intermediario abilitato; CAF di riferimento per i lavoratori dipendenti. Chiedilo soprattutto se prevedi un forte calo di fatturato e vuoi applicare il metodo previsionale senza rischiare sanzioni."
-                },
-                {
-                    q: "«Secondo acconto imposte: scadenza 30 novembre e rate F24»: cosa devo avere a portata di mano?",
-                    a: "Modello F24 compilato; credenziali SPID o CIE; codice IBAN del conto corrente."
-                },
-                {
-                    q: 'Quando l’acconto si paga tutto a novembre?',
-                    a: 'Se l’acconto totale è inferiore a 257,52 euro: non si versa la prima rata e paghi tutto in un’unica soluzione entro il 30 novembre.'
-                },
-                {
-                    q: 'Quanto costa il ravvedimento?',
-                    a: 'Per le violazioni dal 1° settembre 2024 (D.Lgs. 87/2024) la sanzione ordinaria è il 25%, che scende al 12,5% se versi entro 90 giorni. Con il ravvedimento si riduce a: 0,0833% per ogni giorno di ritardo fino a 14 giorni; 1,25% entro 30 giorni; 1,39% entro 90 giorni; 3,125% oltre, fino al termine della dichiarazione. Si aggiungono gli interessi legali.'
-                }
+                { q: 'Non ho pagato il secondo acconto entro il 30 novembre: cosa succede?', a: 'Puoi rimediare con il ravvedimento operoso. Se non lo fai, la sanzione ordinaria è del 25% (12,5% per i versamenti entro 90 giorni), più gli interessi.' },
+                { q: 'Quanto costa il ravvedimento?', a: 'Sanzione ridotta dell’1,25% entro 30 giorni (30 dicembre 2026), dell’1,39% entro 90 giorni (fine febbraio 2027), del 3,125% oltre, fino alla scadenza della dichiarazione del 2027. Si aggiungono gli interessi legali: 1,6% annuo fino al 31 dicembre 2026, 3,4% dal 1° gennaio 2027.' },
+                { q: 'Si poteva rateizzare il secondo acconto?', a: 'No: l’acconto di novembre andava pagato in unica soluzione. Le rate mensili valevano solo per il saldo e il primo acconto.' },
+                { q: 'Quando l’acconto si pagava tutto a novembre?', a: 'Quando l’acconto totale era inferiore a 257,52 euro: nessuna prima rata, un unico versamento entro il 30 novembre.' },
             ],
             sources: [
-                {
-                    title: 'Agenzia delle Entrate — Imposte sui redditi (Irpef, Ires): che cos’è',
-                    organization: 'Agenzia delle Entrate',
-                    url: 'https://www.agenziaentrate.gov.it/portale/schede/pagamenti/imposte-sui-redditi/cosa-imposte-sui-redditi',
-                    type: 'official',
-                    usedFor: 'Scadenza del 30 novembre e versamento in unica soluzione',
-                    lastCheckedAt: '2026-12-13'
-                },
-                {
-                    title: 'Agenzia delle Entrate — Ravvedimento operoso: come regolarizzare',
-                    organization: 'Agenzia delle Entrate',
-                    url: 'https://www.agenziaentrate.gov.it/portale/it/schede/accertamenti/ravvedimento-operoso/come-regolarizzare-versimpo',
-                    type: 'official',
-                    usedFor: 'Sanzioni ridotte del ravvedimento',
-                    lastCheckedAt: '2026-12-13'
-                },
-                {
-                    title: 'Agenzia delle Entrate — Istruzioni e calendario scadenze acconto imposte sui redditi',
-                    organization: 'Agenzia delle Entrate',
-                    url: 'https://www.agenziaentrate.gov.it/portale/come-si-paga-l-irpef',
-                    type: 'official',
-                    usedFor: 'Acconto in unica soluzione e codici tributo F24',
-                    lastCheckedAt: '2026-11-29'
-                }
-            ]
+                { title: 'Imposte sui redditi (Irpef, Ires): che cos’è', organization: 'Agenzia delle Entrate', url: 'https://www.agenziaentrate.gov.it/portale/schede/pagamenti/imposte-sui-redditi/cosa-imposte-sui-redditi', type: 'official', usedFor: 'Scadenza del 30 novembre, soglia di 257,52 euro e unica soluzione', lastCheckedAt: '2026-12-21' },
+                { title: 'Ravvedimento operoso: come regolarizzare', organization: 'Agenzia delle Entrate', url: 'https://www.agenziaentrate.gov.it/portale/it/schede/accertamenti/ravvedimento-operoso/come-regolarizzare-versimpo', type: 'official', usedFor: 'Sanzioni ridotte e interessi legali', lastCheckedAt: '2026-12-21' },
+                { title: 'Come si paga l’Irpef', organization: 'Agenzia delle Entrate', url: 'https://www.agenziaentrate.gov.it/portale/come-si-paga-l-irpef', type: 'official', usedFor: 'Acconti e codici di versamento', lastCheckedAt: '2026-12-21' },
+            ],
         },
         {
             id: 'controlli-bancari-fisco-diritti',

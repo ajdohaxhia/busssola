@@ -50,7 +50,7 @@ export const BENEFITS_CATALOG: BenefitCriterion[] = [
         whyApplies: 'Il tuo nucleo ha un ISEE presunto entro i 15.000€ e conta almeno 3 componenti.',
         missingCheck: 'Nessuna domanda necessaria: l’INPS stila la graduatoria e il Comune pubblica gli elenchi dei beneficiari.',
         officialEntity: 'MASAF / INPS / Comuni',
-        officialUrl: 'https://www.masaf.gov.it/focus-carta-dedicata-a-te-scadenze-utilizzo',
+        officialUrl: 'https://www.masaf.gov.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/25162',
         guideUrl: '/modelli/carta-dedicata-a-te',
         legalStatus: 'temporary',
         applicabilityYear: '2026-2027',

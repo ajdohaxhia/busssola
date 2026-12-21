@@ -288,14 +288,14 @@ export const EN_MODULO_28: EnglishModuleTranslation = {
             title: 'Rottamazione-quinquies: 2026 Overview',
             seoTitle: 'Rottamazione-quinquies 2026 Tax Settlement Guide',
             seoDescription:
-                'Overview of Italy’s Definizione agevolata (Rottamazione-quinquies) on 2000–2023 collection loads: official dates (31 July, 30 September, 30 November 2026) and AdE/AdeR tools.',
+                'Italy’s Rottamazione-quinquies on 2000–2023 collection loads: the 2027 instalment dates, when you lose the benefits and the official AdE/AdeR tools.',
             audience: ['Citizens'],
             mainEntity: 'Agenzia delle entrate-Riscossione',
             summary:
                 'The 2026 Budget Law introduced Definizione agevolata (tax settlement scheme) on 2000–2023 collection loads. Deadlines, instalments and eligibility must be verified strictly on AdE and AdeR portals.',
             steps: [
-                'Open Agenzia delle Entrate’s “Definizione agevolata” page and AdeR’s “Rottamazione-quinquies” page (l. 199/2025): they cover debts entrusted from 1 January 2000 to 31 December 2023.',
-                'If you joined the scheme, check your official payment summary (Comunicazione delle somme dovute) and AdeR calendar. Single-lump-sum settlement falls on 31 July 2026; alternatively you can pay in up to 54 two-monthly instalments (9 years), with the first three due on 31 July, 30 September and 30 November 2026. Instalments after 1 August 2026 carry interest of 3% a year, and each instalment must be at least 100 euros.',
+                'Open Agenzia delle Entrate’s “Definizione agevolata” page and AdeR’s “Rottamazione-quinquies” page (l. 199/2025): they cover debts entrusted from 1 January 2000 to 31 December 2023. Applications had to be filed by 30 April 2026.',
+                'If you joined, check your payment summary (Comunicazione delle somme dovute). The single payment was due on 31 July 2026; with instalments (up to 54, over 9 years) the first three were due on 31 July, 30 September and 30 November 2026. From 2027 there are six due dates a year: 31 January, 31 March, 31 May, 31 July, 30 September and 30 November, with 3% annual interest and instalments of at least 100 euros.',
                 'Pay solely through AdeR or pagoPA channels. Where enabled on the AdeR website, the ContiTu service lets you select specific tax bills from your settlement plan.',
                 'Do not confuse this relief scheme with ordinary instalment plans (up to 84 monthly instalments on simple request, as described on AdE/AdeR pages).',
             ],
@@ -313,8 +313,12 @@ export const EN_MODULO_28: EnglishModuleTranslation = {
             ],
             faqs: [
                 {
-                    q: 'Can you still join in August 2026?',
-                    a: 'Application windows are published exclusively on the AdeR page. Once enrolment closes, only payments and scheduled instalments remain open for enrolled taxpayers. Check the date on the official site rather than news blogs.',
+                    q: 'Can I still join?',
+                    a: 'No: for the debts covered by Law 199/2025 the application was due by 30 April 2026; for debts of participating municipalities and regions by 15 December 2026. If you joined, you keep paying on the due dates of your plan.',
+                },
+                {
+                    q: 'If I miss an instalment, do I lose the settlement?',
+                    a: 'You lose the benefits if you miss two instalments, even non-consecutive, or the last instalment of the plan (or the only one, if you chose a single payment).',
                 },
                 {
                     q: 'How much of the debt is reduced?',
@@ -346,29 +350,35 @@ export const EN_MODULO_28: EnglishModuleTranslation = {
                     organization: 'Agenzia delle entrate-Riscossione',
                     usedFor: 'Procedure and requirements on the official portal',
                 },
+                {
+                    title: 'Rottamazione-quinquies FAQ: due dates, forfeiture and tolerance (in Italian)',
+                    organization: 'Agenzia delle entrate-Riscossione',
+                    usedFor: '2027 due dates and forfeiture conditions',
+                },
             ],
             newcomersNote:
                 'For newcomers to Italy: Under D.Lgs. 110/2024, ordinary simple-request instalment plans for debts up to €120,000 grant up to 84 monthly instalments for requests filed in 2025–2026 (rising to 96 instalments in 2027–2028 and 108 from 2029 onward), whereas Rottamazione-quinquies removes penalties and default interest, but the plan lapses if two instalments (even non-consecutive) or the last instalment are missed or underpaid.',
         },
         'rottamazione-quater-sesta-rata-tolleranza': {
             id: 'rottamazione-quater-sesta-rata-tolleranza',
-            title: '30 November Rottamazione Deadlines: Quater, Quinquies & Grace Days',
-            seoTitle: '30 November Rottamazione Deadlines & 5-Day Grace Period',
+            title: 'Rottamazione After 30 November: Grace Days and Next Instalments',
+            seoTitle: 'Rottamazione: Grace Period and 2027 Instalment Dates',
             seoDescription:
-                'How 30 November 2026 payment deadlines apply across Rottamazione-quater (instalment 14), readmitted plans (instalment 6) and Quinquies (instalment 3), including the 7 December tolerance rule.',
+                'What happens after the 30 November 2026 Rottamazione instalments: the 7 December grace deadline, forfeiture rules and the 2027 due dates for each plan.',
             audience: ['Citizens', 'Workers'],
             mainEntity: 'Agenzia delle entrate-Riscossione',
             summary:
-                'On 30 November 2026 instalments fall due for Quater (instalment 14), readmitted plans (instalment 6) and Quinquies (instalment 3). Grace days up to 7 December apply to Quater and readmitted plans, while stricter rules govern Quinquies.',
+                '30 November 2026 was the due date for Quater (instalment 14), readmitted plans (6) and Quinquies (3). Grace days ended on 7 December: here is what happens now and the next instalments.',
             steps: [
-                'Check which plan you are paying on 30 November 2026: instalment 14 of Rottamazione-quater (l. 197/2022: debts entrusted from 1 January 2000 to 30 June 2022, up to 18 instalments), instalment 6 of readmitted plans (L. 15/2025) or instalment 3 of Rottamazione-quinquies (2026 Budget Law). For municipal and regional local-authority debts, check instead the local Rottamazione-quinquies application deadline of 15 December 2026.',
-                'For Quater and readmitted plans the 5 grace days apply (timely payment up to Monday 7 December 2026); for Quinquies meet the due date directly without relying on an ordinary grace window.',
-                'Download your pagoPA slip for the instalment from the reserved area of agenziaentrateriscossione.gov.it or via the public area without login by uploading an ID copy.',
-                'Pay via the AdER website, Equiclick app, pagoPA/CBILL home banking, authorised tobacconists, ATMs, Post Offices or participating banks, or at AdER desks by appointment.',
-                'Keep your digital receipt showing the IUV payment code to prove timely payment and prevent forfeiture.',
+                'Check which plan you are paying: Rottamazione-quater (l. 197/2022, up to 18 instalments), readmitted plans (L. 15/2025) or Rottamazione-quinquies (L. 199/2025).',
+                'Quater and readmitted plans: the 30 November instalment, with the 5 grace days, had to be paid by Monday 7 December 2026. Check in your reserved area that it shows as recorded.',
+                'Quinquies: if you missed a single instalment other than the last one you do not lose the plan, but your next payment covers the missed one first. Catch up as soon as you can.',
+                'Note the next dates: Quinquies on 31 January 2027 (a Sunday, so Monday 1 February) and 31 March 2027; Quater and readmitted plans on 28 February 2027, with grace until 8 March.',
+                'Download the pagoPA slip for the instalment from the reserved area of agenziaentrateriscossione.gov.it or from the public area (with an ID document), pay and keep the receipt with the IUV code.',
+                'Debts of participating municipalities and regions: applications closed on 15 December 2026. AdeR sends the outcome by 28 February 2027 and the first payment is due on 31 March 2027.',
             ],
             commonErrors: [
-                'Paying Quater or readmitted instalments after 7 December 2026, or assuming the 5-day grace rule automatically applies to intermediate Quinquies instalments',
+                'Thinking the grace days apply to every Quinquies instalment: they only apply to a single payment and to the last instalment',
                 'Making only a partial payment (statute requires paying the full instalment)',
                 'Paying by generic bank transfer instead of using the pagoPA notice code for the instalment',
             ],
@@ -376,27 +386,27 @@ export const EN_MODULO_28: EnglishModuleTranslation = {
                 'Do not open email or SMS links promising extra discounts on tax settlement plans',
             ],
             checklist: [
-                'Instalment pagoPA slip downloaded',
-                'Due date verified (30 November / grace up to 7 December for Quater and readmitted plans only)',
+                'November payment checked in the reserved area',
+                'Next instalment in your diary (31 January or 28 February 2027)',
                 'Receipt with IUV code saved',
             ],
             faqs: [
                 {
-                    q: 'What happens if I pay late?',
-                    a: 'For Quater and readmitted plans, paying after the 5 grace days means you forfeit the settlement plan: sums already paid remain treated as partial payments on account, and normal enforcement restarts on the remaining balance including penalties and interest. For Quinquies, according to FiscoOggi, the plan lapses when two instalments, even non-consecutive, or the last instalment are not paid or are underpaid.',
+                    q: 'I paid after 7 December: what happens?',
+                    a: 'For Quater and readmitted plans, paying after the 5 grace days means losing the plan: sums already paid count as an advance and enforcement restarts on the remaining debt with penalties and interest. Quinquies lapses with two unpaid instalments, even non-consecutive, or if the last one is not paid.',
                 },
                 {
                     q: 'Can I pay by SDD direct debit?',
-                    a: 'Yes, provided you activate bank direct debit on the AdER portal at least 30 days before the due date.',
+                    a: 'Yes, provided you activate bank direct debit on the AdER website at least 30 days before the due date.',
                 },
             ],
             officialLinksV2: [
                 {
-                    useWhen: 'AdE clarifications on the 30 November deadlines across plans',
+                    useWhen: 'Clarifications on the 30 November deadline for quinquies, quater and readmitted plans',
                     beforeOpening: [],
                 },
                 {
-                    useWhen: '2026 tax-settlement due dates calendar',
+                    useWhen: 'Calendar of tax-settlement due dates',
                     beforeOpening: [],
                 },
                 {
@@ -408,17 +418,22 @@ export const EN_MODULO_28: EnglishModuleTranslation = {
                 {
                     title: 'AdER Press Release 26/11/2026 — 30 November Instalments (in Italian)',
                     organization: 'Agenzia delle entrate-Riscossione',
-                    usedFor: 'Procedure and requirements on the official portal',
+                    usedFor: 'November instalments and grace days',
                 },
                 {
                     title: 'Rottamazione-quater — Deadlines and Grace Days (in Italian)',
                     organization: 'Agenzia delle entrate-Riscossione',
-                    usedFor: 'Procedure and requirements on the official portal',
+                    usedFor: 'Rules for Quater and readmitted plans',
+                },
+                {
+                    title: 'Rottamazione-quinquies FAQ: due dates, forfeiture and tolerance (in Italian)',
+                    organization: 'Agenzia delle entrate-Riscossione',
+                    usedFor: '2027 due dates and forfeiture conditions',
                 },
                 {
                     title: 'FiscoOggi — 30 November Deadline for Quinquies, Quater and Readmitted Plans (in Italian)',
                     organization: 'Agenzia delle Entrate',
-                    usedFor: 'Procedure and requirements on the official portal',
+                    usedFor: '30 November deadline',
                 },
             ],
         },

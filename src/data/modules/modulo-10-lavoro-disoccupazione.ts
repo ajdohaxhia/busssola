@@ -2,7 +2,7 @@ import { Module } from '@/types';
 
 export const modulo_10_lavoro_disoccupazione: Module = {
     id: 'modulo-10-lavoro-disoccupazione',
-    lastUpdated: '2026-11-30',
+    lastUpdated: '2026-12-21',
     title: 'Lavoro e Disoccupazione',
     description: 'Guida ai principali servizi digitali legati al mondo del lavoro, al sostegno al reddito e alla cessazione dei rapporti lavorativi.',
     category: 'lavoro',
@@ -77,7 +77,7 @@ export const modulo_10_lavoro_disoccupazione: Module = {
                 'So che la domanda vale già come DID e che entro 15 giorni devo andare al Centro per l\'impiego per il patto di servizio'
             ],
             faqs: [
-                { q: 'Entro quando va fatta la domanda NASpI?', a: 'Hai 68 giorni di tempo dalla data di cessazione del rapporto di lavoro. Se la fai entro 8 giorni, la disoccupazione parte subito; altrimenti parte dal giorno dopo la domanda.' },
+                { q: 'Entro quando va fatta la domanda NASpI?', a: 'Hai 68 giorni di tempo dalla data di cessazione del rapporto di lavoro. Se la fai entro l’ottavo giorno, la NASpI spetta dall’ottavo giorno dopo la fine del lavoro; se la fai più tardi, dal giorno successivo alla domanda.' },
                 { q: 'Cosa succede se trovo un nuovo lavoro?', a: 'Se il lavoro è breve (sotto i 6 mesi) la NASpI viene sospesa. Se superi certi limiti di reddito o durata, decade. Va sempre comunicato all\'INPS tramite NASpI-COM.' },
                 { q: 'La NASpI vale per i dipendenti pubblici?', a: 'No, la NASpI è per i lavoratori del settore privato con contratto subordinato. I dipendenti pubblici a tempo indeterminato non ne hanno diritto.' },
                 { q: 'Mi sono dimesso e poi mi hanno licenziato: ho diritto alla NASpI?', a: 'Dipende. Se ti eri dimesso da un contratto a tempo indeterminato nei 12 mesi prima del licenziamento, servono almeno 13 settimane di contributi maturate dopo quelle dimissioni. La regola non si applica, per esempio, alle dimissioni per giusta causa o nel periodo protetto di maternità e paternità (L. 207/2024, Circolare INPS 98/2025).' }
@@ -111,60 +111,138 @@ export const modulo_10_lavoro_disoccupazione: Module = {
             audience: ['lavoratori'],
             level: 'base',
             estimatedMinutes: 5,
-            summary: 'Come verificare se la tua domanda è stata accolta e quando arriveranno i pagamenti.',
+            summary: 'Entra con SPID, CIE o CNS nel servizio NASpI di INPS e guarda lo stato della domanda: in lavorazione, accolta o respinta. È gratis.',
             status: 'published',
             qualityGatePassed: true,
-            lastReviewedAt: '2026-05-14',
-            prerequisites: [
-                'Domanda NASpI già inviata',
-                'Credenziali SPID, CIE o CNS'
-            ],
-            whatToPrepare: [
-                'Credenziali di accesso',
-                'Numero di protocollo della domanda (opzionale)'
-            ],
+            lastReviewedAt: '2026-12-21',
+            question: 'Dove vedo se la NASpI è stata accolta e quando mi pagano?',
+            synthesis: 'Lo stato si vede in "Consultazione domande", nel servizio NASpI del sito INPS. Quando la domanda è definita, INPS invia una lettera con l\'esito e un SMS che ti invita a controllare MyINPS. Per il primo pagamento non c\'è una data fissa ufficiale: il termine ordinario per decidere è di 30 giorni.',
+            whenToDo: 'Dopo aver inviato la domanda e ogni volta che ricevi un SMS o una lettera dell\'INPS.',
+            whereToDo: 'Online (sito INPS, area MyINPS) o con l\'app INPS Mobile; in alternativa Contact Center o patronato.',
             estimatedCosts: 'Gratuito',
             timeToComplete: '5 minuti',
+            prerequisites: ['Aver compilato o inviato la domanda di NASpI', 'SPID, CIE o CNS'],
+            whatToPrepare: [
+                'Le tue credenziali SPID, la CIE o la CNS',
+                'Il numero di protocollo della domanda (è sulla ricevuta), utile se contatti l\'INPS'
+            ],
             steps: [
-                'Accedi al portale INPS',
-                'Cerca "Fascicolo Previdenziale del Cittadino"',
-                'Dal menu a sinistra, seleziona "Prestazioni" e poi "Pagamenti"',
-                'Verifica lo stato della domanda in "Le mie domande"',
-                'Controlla la sezione "Notifiche" per eventuali comunicazioni dell\'INPS'
+                'Vai su inps.it, cerca "NASpI" e apri la scheda "NASpI: indennità mensile di disoccupazione"',
+                'Premi "Utilizza il servizio" ed entra con SPID, CIE o CNS',
+                'Apri "Consultazione domande": per ogni domanda vedi data di invio, protocollo, data di cessazione, stato e azioni',
+                'Leggi la colonna "Stato": Bozza (salvata ma non inviata), in lavorazione, Accolta in pagamento oppure Respinta',
+                'Se è "Accolta in pagamento", apri il "Dettaglio pagamento" (pulsante con il simbolo dell\'euro) per importo, durata e calcolo',
+                'Controlla le notifiche di MyINPS e la "Cassetta postale online": lì trovi la lettera con l\'esito o la richiesta di documenti'
             ],
             officialLinksV2: [
                 {
-                    sourceId: 'inpsHome',
-                    label: 'Fascicolo Previdenziale',
-                    useWhen: 'Per vedere lo storico dei pagamenti e lo stato pratiche',
-                    beforeOpening: ['Entra con SPID', 'Vai nell\'area personale']
+                    sourceId: 'naspiServizio',
+                    label: 'NASpI: scheda e servizio online',
+                    useWhen: 'Per vedere lo stato della domanda, l\'esito e il dettaglio dei pagamenti',
+                    beforeOpening: ['SPID, CIE o CNS']
+                },
+                {
+                    sourceId: 'naspiCom',
+                    label: 'NASpI-Com: invio comunicazioni',
+                    useWhen: 'Se inizi un lavoro o cambi residenza, domicilio, IBAN o reddito mentre hai la NASpI',
+                    beforeOpening: ['SPID, CIE o CNS', 'I dati del cambiamento da comunicare']
+                },
+                {
+                    sourceId: 'inpsRicorsiAmministrativi',
+                    label: 'Ricorsi amministrativi INPS',
+                    useWhen: 'Se la domanda è respinta e vuoi chiedere il riesame o presentare ricorso',
+                    beforeOpening: ['La lettera con l\'esito', 'SPID o CNS']
                 }
             ],
+            preserveEvidence: [
+                'Ricevuta della domanda con protocollo e data di invio',
+                'Lettera con l\'esito (la trovi anche nella Cassetta postale online)',
+                'Ricevute delle comunicazioni inviate con NASpI-Com'
+            ],
             commonErrors: [
-                'Cercare il pagamento il giorno dopo la domanda (servono solitamente 30-45 giorni)',
-                'Non controllare le comunicazioni di "Sospensione" per mancanza documenti'
+                'Lasciare la domanda in "Bozza": non è stata inviata e la NASpI va chiesta entro 68 giorni dalla cessazione',
+                'Non aprire la lettera o le notifiche: se INPS chiede documenti puoi caricarli dalla colonna "Azioni"',
+                'Non comunicare con NASpI-Com un nuovo lavoro, il reddito previsto o il cambio di residenza, domicilio o IBAN',
+                'Dimenticare il Centro per l\'impiego: dopo la domanda hai 15 giorni per il patto di servizio'
             ],
             dontDo: [
-                'Non chiamare l\'INPS ogni giorno: i tempi di lavorazione sono standard',
-                'Non ignorare SMS o email dall\'INPS: potrebbero chiederti integrazioni'
+                'Non cliccare link arrivati per SMS o email: entra sempre da inps.it o dall\'app INPS Mobile',
+                'Non dare per scontato che "Respinta" sia la fine: leggi la motivazione e valuta riesame o ricorso'
             ],
             ifYouHaveProblems: [
-                'Usa il servizio "INPS Risponde" online per chiedere chiarimenti sulla tua pratica',
-                'Verifica se il tuo IBAN è stato validato dalla banca'
+                'La domanda resta "in lavorazione" oltre 30 giorni: scrivi con INPS Risponde, chiama il Contact Center o rivolgiti a un patronato',
+                'È "Accolta in pagamento" ma non vedi l\'accredito: controlla il "Dettaglio pagamento" e che il conto o libretto sia intestato o cointestato a te',
+                'È "Respinta": in genere hai 90 giorni dalla notifica per il ricorso, oppure puoi chiedere il riesame'
+            ],
+            whoCanHelp: [
+                'Contact Center INPS: 803 164 (gratis da fisso) o 06 164 164 (da cellulare, a pagamento), lun-ven 8-20, sabato 8-14',
+                'INPS Risponde (servizio online)',
+                'Un patronato'
             ],
             checklist: [
-                'Ho effettuato l\'accesso al Fascicolo Previdenziale',
-                'Ho controllato la sezione Pagamenti',
-                'Ho verificato se ci sono richieste di documenti integrativi'
+                'La domanda risulta inviata (non è in "Bozza")',
+                'Ho letto lo stato in "Consultazione domande"',
+                'Ho controllato notifiche e Cassetta postale online',
+                'Ho verificato l\'IBAN indicato per il pagamento',
+                'Ho preso contatto con il Centro per l\'impiego'
             ],
+            faqs: [
+                { q: 'Che cosa significa "in lavorazione" sulla domanda NASpI?', a: 'La domanda è stata inviata ma INPS non l\'ha ancora definita. Il termine ordinario per decidere è di 30 giorni (in alcuni casi la legge può fissare termini diversi). Puoi caricare altri documenti dalla colonna "Azioni".' },
+                { q: 'Che cosa significa "Accolta in pagamento"?', a: 'La domanda è stata accolta. Puoi aprire il "Dettaglio pagamento" e vedere importo mensile lordo, durata e dati usati per il calcolo.' },
+                { q: 'Quando arriva il primo pagamento della NASpI?', a: 'INPS non indica una data fissa. La NASpI si paga ogni mese e spetta dall\'ottavo giorno dopo la fine del lavoro se fai domanda entro l\'ottavo giorno, altrimenti dal giorno dopo la domanda (per il licenziamento per giusta causa il riferimento è il trentottesimo giorno). Con malattia, maternità, infortunio o preavviso i giorni si contano dalla fine di quel periodo.' },
+                { q: 'La NASpI di questo mese è più bassa: è normale?', a: 'Può esserlo: l\'indennità si riduce del 3% al mese dal primo giorno del sesto mese di fruizione (dall\'ottavo se avevi compiuto 55 anni quando hai presentato la domanda).' },
+                { q: 'La domanda NASpI è stata respinta: che cosa posso fare?', a: 'Leggi la motivazione nella lettera. Puoi chiedere il riesame in autotutela o presentare ricorso amministrativo, online sul sito INPS o tramite patronato, in genere entro 90 giorni dalla notifica.' },
+                { q: 'Posso sapere lo stato della NASpI per telefono?', a: 'Sì, al Contact Center INPS: 803 164 (gratis da fisso) o 06 164 164 (da cellulare, a pagamento). Per i dati personali serve il PIN telefonico, che generi in MyINPS nella sezione "Contatta INPS".' }
+            ],
+            relatedLessons: ['naspi-domanda', 'naspi-com-variazioni', 'cpi-iscrizione-guida'],
             sources: [
                 {
-                    title: 'Manuale Fascicolo Previdenziale',
+                    title: 'NASpI: indennità mensile di disoccupazione (scheda INPS)',
                     organization: 'INPS',
-                    url: 'https://www.inps.it/',
+                    url: 'https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.50593.naspi-indennit-mensile-di-disoccupazione.html',
                     type: 'official',
-                    usedFor: 'Istruzioni navigazione portale',
-                    lastCheckedAt: '2026-05-14'
+                    usedFor: 'Decorrenza, pagamento mensile, termine di 30 giorni, riduzione del 3%, patto di servizio',
+                    lastCheckedAt: '2026-12-21'
+                },
+                {
+                    title: 'NASpI/Dis-coll: invio domanda e consultazione (tutorial INPS)',
+                    organization: 'INPS',
+                    url: 'https://www.inps.it/content/dam/inps-site/pdf/allegati/INPS_Template_Tutorial%20del%20servizio_NASpI_Dis-coll_Consultazione_domande.pdf',
+                    type: 'official',
+                    usedFor: 'Accesso, colonne e stati della domanda, dettaglio pagamento e allegati',
+                    lastCheckedAt: '2026-12-21'
+                },
+                {
+                    title: 'Come verificare l\'esito della domanda NASpI e gli importi spettanti',
+                    organization: 'INPS',
+                    url: 'https://www.inps.it/it/it/inps-comunica/dossier/la-naspi/come-verificare-l-esito-della-domanda-e-gli-importi-spettanti.html',
+                    type: 'official',
+                    usedFor: 'Esito, importo, durata, lettera, SMS e Cassetta postale online',
+                    lastCheckedAt: '2026-12-21'
+                },
+                {
+                    title: 'NASpI: domande frequenti',
+                    organization: 'INPS',
+                    url: 'https://www.inps.it/it/it/inps-comunica/dossier/la-naspi/faq---domande-frequenti-sulla-naspi.html',
+                    type: 'official',
+                    usedFor: 'Scadenza di 68 giorni e comunicazioni con NASpI-Com',
+                    lastCheckedAt: '2026-12-21'
+                },
+                {
+                    title: 'Ricorsi amministrativi INPS',
+                    organization: 'INPS',
+                    url: 'https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.ricorsi-amministrativi.html',
+                    type: 'official',
+                    usedFor: 'Ricorso entro 90 giorni e istanza di riesame',
+                    lastCheckedAt: '2026-12-21'
+                },
+                {
+                    title: 'Contact Center Multicanale INPS',
+                    organization: 'INPS',
+                    url: 'https://www.inps.it/it/it/sedi-e-contatti/contatti/contact-center-multicanale.html',
+                    type: 'official',
+                    usedFor: 'Numeri, orari e PIN telefonico',
+                    lastCheckedAt: '2026-12-21'
                 }
             ]
         },

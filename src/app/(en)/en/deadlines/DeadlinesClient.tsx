@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useMemo } from 'react'
+import { Fragment, useState, useMemo, useEffect } from 'react'
 import { LocalizedLink } from '@/components/ui/LocalizedLink'
 import {
     Calendar,
@@ -21,6 +21,8 @@ import { EN_DEADLINE_CATEGORY_LABELS, EN_DEADLINES_UI } from '@/data/en/pages/de
 interface DeadlinesClientProps {
     initialDeadlines: CivicDeadline[]
     defaultYearFilter?: 'all' | '2026' | '2027'
+    /** Build day (YYYY-MM-DD): the static HTML already marks past deadlines. */
+    buildDay?: string
 }
 
 const CATEGORY_ORDER: Array<'all' | CivicDeadline['category']> = [
@@ -44,10 +46,22 @@ function formatDateEN(dateStr: string): string {
     })
 }
 
+function localDay(date: Date): string {
+    const month = String(date.getMonth() + 1).padStart(2, '0')
+    const day = String(date.getDate()).padStart(2, '0')
+    return `${date.getFullYear()}-${month}-${day}`
+}
+
 export function DeadlinesClient({
     initialDeadlines,
     defaultYearFilter = 'all',
+    buildDay,
 }: DeadlinesClientProps) {
+    const [today, setToday] = useState<string | undefined>(buildDay)
+    useEffect(() => {
+        setToday(localDay(new Date()))
+    }, [])
+    const isPast = (date: string) => today !== undefined && date < today
     const [searchQuery, setSearchQuery] = useState('')
     const [selectedCategory, setSelectedCategory] = useState<'all' | CivicDeadline['category']>('all')
     const [yearFilter, setYearFilter] = useState<'all' | '2026' | '2027'>(defaultYearFilter)
@@ -75,6 +89,17 @@ export function DeadlinesClient({
             return true
         })
     }, [initialDeadlines, yearFilter, selectedCategory, searchQuery])
+
+    const sortedDeadlines = useMemo(() => {
+        const upcoming = filteredDeadlines
+            .filter((item) => today === undefined || item.date >= today)
+            .sort((a, b) => a.date.localeCompare(b.date))
+        const past = filteredDeadlines
+            .filter((item) => today !== undefined && item.date < today)
+            .sort((a, b) => b.date.localeCompare(a.date))
+        return [...upcoming, ...past]
+    }, [filteredDeadlines, today])
+    const firstPastId = sortedDeadlines.find((item) => isPast(item.date))?.id
 
     const copyReminder = (deadline: CivicDeadline) => {
         const text = `${EN_DEADLINES_UI.reminderLead} ${deadline.title} ${EN_DEADLINES_UI.reminderDeadline} ${formatDateEN(deadline.date)}. ${EN_DEADLINES_UI.reminderEntity} ${deadline.entity}. ${EN_DEADLINES_UI.reminderDetails} ${EN_DEADLINES_UI.reminderUrl}`
@@ -203,22 +228,34 @@ export function DeadlinesClient({
                 </div>
             ) : (
                 <div className="grid gap-6">
-                    {filteredDeadlines.map((item) => {
+                    {sortedDeadlines.map((item) => {
                         const is2027 = item.date.startsWith('2027')
+                        const past = isPast(item.date)
                         return (
+                            <Fragment key={item.id}>
+                            {item.id === firstPastId && (
+                                <p className="mt-4 border-t border-border pt-6 text-sm font-semibold text-muted">
+                                    {EN_DEADLINES_UI.pastHeading}
+                                </p>
+                            )}
                             <article
-                                key={item.id}
                                 id={item.id}
                                 className="group relative bg-surface border border-border rounded-xl p-6 hover:border-primary/60 transition-all duration-200 shadow-sm hover:shadow-md"
                             >
                                 <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 border-b border-border/50 pb-4 mb-4">
                                     <div className="space-y-1.5">
                                         <div className="flex flex-wrap items-center gap-2">
-                                            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-accent/15 text-accent border border-accent/20">
+                                            <span
+                                                className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold border ${
+                                                    past
+                                                        ? 'bg-surface-muted text-muted border-border'
+                                                        : 'bg-accent/15 text-accent border-accent/20'
+                                                }`}
+                                            >
                                                 <Calendar className="w-3.5 h-3.5" aria-hidden="true" />
-                                                {EN_DEADLINES_UI.deadlineBefore} {formatDateEN(item.date)}
+                                                {past ? EN_DEADLINES_UI.pastBefore : EN_DEADLINES_UI.deadlineBefore} {formatDateEN(item.date)}
                                             </span>
-                                            {is2027 ? (
+                                            {past ? null : is2027 ? (
                                                 <span className="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20">
                                                     {EN_DEADLINES_UI.badge2027}
                                                 </span>
@@ -238,6 +275,7 @@ export function DeadlinesClient({
                                     </div>
 
                                     {/* Copy Reminder Button */}
+                                    {!past && (
                                     <button
                                         type="button"
                                         onClick={() => copyReminder(item)}
@@ -256,6 +294,7 @@ export function DeadlinesClient({
                                             </>
                                         )}
                                     </button>
+                                    )}
                                 </div>
 
                                 <p className="text-sm text-secondary leading-relaxed mb-4">
@@ -273,7 +312,7 @@ export function DeadlinesClient({
                                     <div className="space-y-1">
                                         <div className="flex items-center gap-1.5 font-semibold text-foreground">
                                             <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" aria-hidden="true" />
-                                            <span>{EN_DEADLINES_UI.whatToDo}</span>
+                                            <span>{past ? EN_DEADLINES_UI.whatToDoNow : EN_DEADLINES_UI.whatToDo}</span>
                                         </div>
                                         <p className="text-secondary leading-normal">{item.whatToDo}</p>
                                     </div>
@@ -283,7 +322,9 @@ export function DeadlinesClient({
                                 <div className="flex items-start gap-2.5 p-3 rounded-lg bg-amber-500/10 border border-amber-500/20 text-xs mb-4">
                                     <AlertTriangle className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" aria-hidden="true" />
                                     <div>
-                                        <strong className="font-semibold text-amber-900 dark:text-amber-200">{EN_DEADLINES_UI.whatHappensIfNot} </strong>
+                                        <strong className="font-semibold text-amber-900 dark:text-amber-200">
+                                            {past ? EN_DEADLINES_UI.ifYouMissed : EN_DEADLINES_UI.whatHappensIfNot}{' '}
+                                        </strong>
                                         <span className="text-amber-800 dark:text-amber-300/90">{item.whatHappensIfNot}</span>
                                     </div>
                                 </div>
@@ -327,6 +368,7 @@ export function DeadlinesClient({
                                     )}
                                 </div>
                             </article>
+                            </Fragment>
                         )
                     })}
                 </div>

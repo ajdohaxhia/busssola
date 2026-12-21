@@ -412,59 +412,78 @@ export const EN_MODULO_29: EnglishModuleTranslation = {
         },
         'concordato-preventivo-biennale-cpb': {
             id: 'concordato-preventivo-biennale-cpb',
-            title: 'Two-Year Preventive Tax Settlement (CPB): Rules and 2 November Deadline',
+            title: 'Two-Year Preventive Tax Settlement (CPB) 2026-2027: What to Do Now',
             audience: ['Workers'],
             mainEntity: 'Agenzia delle Entrate',
             summary:
-                'Two-year agreement with the tax authority for VAT numbers subject to the ISA. Flat-rate taxpayers cannot join: since 2025 the Concordato is no longer available to them. Agreed income, with excess amounts untaxed, no compliance visa and special voluntary correction.',
+                'A two-year agreement with the tax authority for VAT holders subject to the ISA. Joining for 2026-2027 closed on 2 November 2026: here is what to do now, whether you joined or not.',
             steps: [
-                'Log in to your Cassetto Fiscale on the Agenzia delle Entrate website or consult your adviser to view the agreed-income proposal drawn up for 2026 and 2027.',
-                'Check that you do not have tax or social-security debts above 5,000 euro (except compliant instalment plans, which still allow access).',
-                'Assess the economic advantage: if you accept, actual income above the agreed amount is not taxed and does not generate higher taxes.',
-                'Take advantage of the reward benefits: exemption from the compliance visa for offsetting VAT credits (up to €100,000) and direct taxes (up to €70,000), plus a 2-year reduction in the tax assessment limitation period and exclusion from assessments based on simple presumptions.',
-                'Submit your adherence by Monday 2 November 2026 (31 October falls on a Saturday, triggering the automatic postponement) as an attachment to the Modello Redditi 2026.',
+                'If you joined by 2 November 2026, keep the submission receipt and the accepted proposal: the agreed income applies to 2026 and 2027.',
+                'Work out taxes and contributions on the agreed income. If you earn more, the excess is not taxed; if you earn less, you still pay on the agreed amount.',
+                'Use the benefits: no compliance visa to offset VAT credits up to €70,000 and direct taxes and IRAP up to €50,000 a year, VAT refunds up to €70,000 without visa or guarantee, no assessments based on simple presumptions, and assessment time limits shortened by at least one year.',
+                'If you had also joined for 2024-2025, the limits rise to €100,000 (VAT credits and refunds) and €70,000 (direct taxes and IRAP) and the time limits shrink by two years. You can also settle 2020-2023 with a substitute tax, in one payment from 1 January to 15 March 2027 or in up to 10 monthly instalments with interest.',
+                'If you did not join, you declare and pay tax on your actual income, as usual. As of 21 December 2026 no reopening for 2026-2027 has been announced.',
             ],
             commonErrors: [
-                'Thinking the CPB is mandatory: it is an optional choice for the taxpayer',
-                'Forgetting to check unpaid prior tax debts before submitting',
+                'Thinking you can still join for 2026-2027: the deadline passed on 2 November 2026',
+                'Applying the higher renewal limits to someone joining for the first time',
             ],
             dontDo: [
-                'Do not join blindly without estimating your revenue for the next two years: the agreed income is due even if turnover falls',
+                'Do not ignore notices from the Agency: if you do not pay the amounts from the automated check within 60 days, you lose the settlement',
+                'Do not declare figures different from those used to calculate the proposal: it is a ground for forfeiture',
             ],
             checklist: [
-                'CPB proposal downloaded from the Cassetto Fiscale',
-                'Tax debts below €5,000 checked',
-                'Adherence submitted electronically by 2 November',
+                'Submission receipt with the CPB acceptance (by 2 November 2026) saved',
+                'Balance and advance payments calculated on the agreed income',
+                'Only if you renewed: decision on the 2020-2023 settlement taken before 15 March 2027',
             ],
             faqs: [
                 {
+                    q: 'Can I still join the CPB for 2026-2027?',
+                    a: 'No. The deadline, moved to 2 November 2026 because 31 October was a Saturday, has passed and as of 21 December no reopening has been announced. Normally the deadline is 30 September of the first year of the two-year period.',
+                },
+                {
                     q: 'What happens if I earn more than the agreed amount?',
-                    a: 'The higher income earned compared with the amount agreed with the Agenzia delle Entrate is not subject to further income taxes or further social security contributions, unless you choose to pay contributions on your actual income.',
+                    a: 'Income above the agreed amount is not subject to further income taxes or social security contributions, unless you choose to pay contributions on your actual income.',
+                },
+                {
+                    q: 'What if I earn much less?',
+                    a: 'You still pay on the agreed income. The settlement ends only for the extraordinary events listed in the ministerial decree, if they reduce your income or production value by more than 30% compared with the agreed figure.',
                 },
                 {
                     q: 'Can flat-rate taxpayers join the Two-Year Preventive Tax Settlement?',
-                    a: 'No. The Concordato is reserved for VAT numbers subject to the ISA. It is no longer available to taxpayers under the flat-rate regime.',
+                    a: 'No. The settlement is reserved for VAT holders subject to the ISA. It is no longer available to taxpayers under the flat-rate regime.',
                 },
                 {
                     q: 'Can I regularise previous years?',
-                    a: 'Yes: joining the CPB gives access to the special voluntary correction with a reduced substitute tax for the years from 2020 to 2023.',
+                    a: 'Only if you had joined for 2024-2025 and renewed for 2026-2027: you can settle 2020-2023 with a substitute tax, payable from 1 January to 15 March 2027 or in up to 10 monthly instalments. For 2020 and 2021 the tax is reduced by 30%.',
                 },
             ],
             officialLinksV2: [
                 {
-                    useWhen: 'Circular and instructions for the Two-Year Preventive Tax Settlement',
+                    useWhen: 'Official page and circular on the Two-Year Preventive Tax Settlement',
                     beforeOpening: [],
                 },
                 {
-                    useWhen: 'Flat-rate requirements and CPB',
+                    useWhen: 'Flat-rate regime requirements (excluded from the CPB)',
                     beforeOpening: [],
                 },
             ],
             sources: [
                 {
-                    title: 'Two-Year Preventive Tax Settlement — Circular No. 8/E (in Italian)',
+                    title: 'Circular No. 8/E of 6 October 2026: Two-Year Preventive Tax Settlement (in Italian)',
                     organization: 'Agenzia delle Entrate',
-                    usedFor: 'Operating instructions and reward rules',
+                    usedFor: 'Benefits, forfeiture, termination and the 2020-2023 settlement',
+                },
+                {
+                    title: 'CPB 2026-2027: join by 2 November (in Italian)',
+                    organization: 'Agenzia delle Entrate',
+                    usedFor: 'Deadline to join',
+                },
+                {
+                    title: 'Two-Year Preventive Tax Settlement (in Italian)',
+                    organization: 'Agenzia delle Entrate',
+                    usedFor: 'Official page',
                 },
             ],
         },

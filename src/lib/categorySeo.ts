@@ -171,7 +171,7 @@ export const CATEGORY_SEO_PROFILES: Record<CategoryID, CategorySeoProfile> = {
         entities: ['Ministero Infrastrutture e Trasporti (Portale Automobilista)', 'ACI / PRA', 'App IO (IT-Wallet)', 'PagoPA / SEND'],
         documentsChecklist: ['Patente di guida in corso o prossima alla scadenza', 'Carta di circolazione / Documento Unico (DU) e targa veicolo', 'SPID o CIE per accesso al Portale dell’Automobilista'],
         faqs: [
-            { q: 'La patente su IT-Wallet dell’App IO sostituisce già quella fisica?', a: 'Su territorio nazionale i documenti caricati in IT-Wallet (patente e Tessera Sanitaria) hanno validità legale di esibizione secondo il regolamento App IO, ma all’estero resta obbligatoria la tessera fisica.' },
+            { q: 'La patente su IT-Wallet dell’App IO sostituisce già quella fisica?', a: 'In Italia sì: la patente digitale di IT-Wallet si può usare al posto di quella fisica, anche come documento di riconoscimento, e chi controlla la verifica con l’app «Valida Documenti». All’estero porta con te il documento fisico.' },
             { q: 'Dove verifico i punti residui della patente gratuitamente?', a: 'Accedendo con SPID o CIE al Portale dell’Automobilista (ilportaledellautomobilista.it) o tramite l’app iPatente ufficiale.' },
         ],
     },

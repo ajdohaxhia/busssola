@@ -8,16 +8,16 @@ import { absoluteUrl } from '@/lib/seo-core'
 
 const FAQS = [
     {
-        question: 'Cosa succede se pago il secondo acconto delle imposte in ritardo?',
-        answer: 'Per le violazioni commesse dal 1° settembre 2024 la sanzione ordinaria è il 25% e scende al 12,5% se il versamento avviene entro 90 giorni. Con il ravvedimento operoso la sanzione è dello 0,0833% per ogni giorno di ritardo fino al 14 dicembre 2026, dell’1,25% dal 15 al 30 dicembre 2026 e dell’1,39% dal 31 dicembre 2026 al 28 febbraio 2027. Si aggiungono gli interessi legali all’1,6% annuo. Dopo il termine della dichiarazione la sanzione ridotta sale al 3,125%.',
+        question: 'Non ho pagato il secondo acconto del 30 novembre 2026: cosa succede?',
+        answer: 'La sanzione ordinaria è il 25% e scende al 12,5% se versi entro 90 giorni. Con il ravvedimento operoso, per questa scadenza, è dell’1,25% fino al 30 dicembre 2026, dell’1,39% dal 31 dicembre 2026 al 28 febbraio 2027 e del 3,125% dopo, fino al termine per la dichiarazione. Si aggiungono gli interessi legali: 1,6% annuo fino al 31 dicembre 2026 e 3,4% dal 1° gennaio 2027.',
     },
     {
-        question: 'Come verificare se devo pagare il saldo IMU entro il 16 dicembre?',
-        answer: 'Il saldo IMU è dovuto dai proprietari di seconde case, aree fabbricabili e immobili commerciali, o dai possessori di prima casa classificata come di lusso (categorie catastali A/1, A/8, A/9). La prima casa non di lusso è totalmente esente. L’importo da versare a saldo tiene conto delle aliquote definitive deliberate dal Comune e pubblicate sul portale del Dipartimento delle Finanze entro il 28 ottobre.',
+        question: 'Non ho pagato il saldo IMU del 16 dicembre: cosa faccio?',
+        answer: 'Il saldo è dovuto dai proprietari di seconde case, aree fabbricabili e immobili commerciali e da chi ha come prima casa un immobile di lusso (categorie A/1, A/8, A/9); la prima casa non di lusso è esente. Se dovevi pagare, versa con F24 imposta, sanzione ridotta e interessi (ravvedimento operoso): la sanzione è dello 0,0833% al giorno fino al 30 dicembre 2026 e dell’1,25% fino al 15 gennaio 2027.',
     },
     {
         question: 'Quando scade l’attestazione ISEE in corso e quando rinnovare la DSU?',
-        answer: 'Tutte le attestazioni ISEE ordinarie e correnti scadono inderogabilmente il 31 dicembre di ogni anno solare. Dal 1° gennaio 2027 è possibile presentare la nuova Dichiarazione Sostitutiva Unica (DSU) per ottenere l’ISEE 2027, basato su redditi e patrimoni dell’anno 2025. Per non subire la sospensione o il ricalcolo al minimo dell’Assegno Unico da marzo 2027, la DSU va rinnovata entro la fine di febbraio 2027.',
+        answer: 'Le DSU presentate nel 2026, e l’ISEE ordinario che ne deriva, scadono il 31 dicembre 2026. Dal 1° gennaio 2027 è possibile presentare la nuova Dichiarazione Sostitutiva Unica (DSU) per ottenere l’ISEE 2027, basato su redditi e patrimoni dell’anno 2025. Per non subire la sospensione o il ricalcolo al minimo dell’Assegno Unico da marzo 2027, la DSU va rinnovata entro la fine di febbraio 2027.',
     },
     {
         question: 'Posso rateizzare il secondo acconto di novembre?',
@@ -29,7 +29,7 @@ const FAQS = [
     },
     {
         question: 'Quando aprono le iscrizioni a scuola per il 2027/2028?',
-        answer: 'Al 17 dicembre 2026 il Ministero non ha ancora pubblicato le date. Per il 2026/2027 le domande sono state aperte dal 13 gennaio al 21 febbraio 2026. Controlla unica.istruzione.gov.it prima di fidarti di una data trovata online.',
+        answer: 'Le date le fissa il Ministero dell’Istruzione e del Merito con una nota annuale (quella per il 2026/2027 è del 17 dicembre 2025): le trovi su unica.istruzione.gov.it e sul sito del Ministero. Per il 2026/2027 le domande sono state aperte dal 13 gennaio al 21 febbraio 2026. Non fidarti di date 2027 trovate su siti non ufficiali.',
     },
 ]
 
@@ -119,7 +119,7 @@ export default function ScadenzePage() {
             </div>
 
             {/* Interactive Client Deadlines component */}
-            <DeadlinesClient initialDeadlines={CIVIC_DEADLINES} />
+            <DeadlinesClient initialDeadlines={CIVIC_DEADLINES} buildDay={new Date().toISOString().slice(0, 10)} />
 
             {/* FAQ Section */}
             <section className="bg-surface border border-border rounded-xl p-6 md:p-8 space-y-6">

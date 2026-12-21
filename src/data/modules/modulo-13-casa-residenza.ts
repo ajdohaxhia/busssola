@@ -2,7 +2,7 @@ import { Module } from '@/types';
 
 export const modulo_13_casa_residenza: Module = {
     id: 'modulo-13-casa-residenza',
-    lastUpdated: '2026-11-08',
+    lastUpdated: '2026-12-21',
     title: 'Casa e Residenza',
     description: 'Gestione del contratto di affitto, utenze domestiche, agevolazioni fiscali e diritti abitativi.',
     category: 'casa',
@@ -18,69 +18,202 @@ export const modulo_13_casa_residenza: Module = {
             audience: ['cittadini', 'studenti'],
             level: 'base',
             estimatedMinutes: 20,
-            summary: 'Gli elementi essenziali da verificare in un contratto di locazione prima della firma per evitare brutte sorprese.',
+            summary: 'Prima di firmare controlla durata, canone, spese, deposito (massimo 3 mensilità), recesso, APE e registrazione entro 30 giorni.',
             status: 'published',
             qualityGatePassed: true,
-            lastReviewedAt: '2026-05-16',
+            lastReviewedAt: '2026-12-21',
             mainEntity: 'Agenzia delle Entrate',
-            synthesis: 'Verifica della tipologia contrattuale (4+4, 3+2, transitorio), canone, spese e deposito cauzionale.',
-            whenToDo: 'Prima di firmare il contratto di locazione e consegnare la caparra.',
-            scenario: 'Hai trovato una casa in affitto e il proprietario ti ha inviato la bozza del contratto. Vuoi evitare clausole vessatorie o costi nascosti.',
-            steps: [
-                'Verifica la durata del contratto e le modalità di disdetta (recesso)',
-                'Controlla l\'importo del canone e se le spese condominiali sono incluse',
-                'Verifica l\'entità del deposito cauzionale (per legge massimo 3 mensilità)',
-                'Assicurati che sia prevista la registrazione del contratto a carico di entrambi',
-                'Controlla la presenza del verbale di consegna con lo stato dell\'immobile'
-            ],
-            doNow: [
-                'Controlla la durata e il preavviso di recesso',
-                'Verifica le spese condominiali e il deposito',
-                'Chiedi se il contratto è in cedolare secca'
-            ],
-            dontDo: [
-                'Non accettare accordi verbali per pagamenti in nero',
-                'Non firmare se non è presente l\'APE (Attestazione Prestazione Energetica)',
-                'Non accettare clausole che pongono a tuo carico la manutenzione straordinaria'
-            ],
+            question: 'Che cosa devo controllare prima di firmare un contratto d’affitto?',
+            synthesis: 'Il contratto deve essere scritto e registrato entro 30 giorni. Controlla tipo e durata, canone, spese a tuo carico, deposito (massimo 3 mensilità), recesso e APE. Un accordo per pagare più del canone registrato è nullo.',
+            whenToDo: 'Prima di firmare e prima di consegnare soldi.',
+            whereToDo: 'Sulla bozza del contratto; per registrazione e imposte, sul sito dell’Agenzia delle Entrate.',
+            scenario: 'Hai trovato una casa in affitto e il proprietario ti ha inviato la bozza del contratto. Vuoi evitare clausole irregolari o costi nascosti.',
+            estimatedCosts: 'Controllare la bozza è gratis; alla registrazione si pagano imposta di registro e bollo, salvo cedolare secca',
+            timeToComplete: 'Circa 20 minuti di lettura attenta',
+            prerequisites: ['Avere la bozza scritta del contratto prima di pagare'],
             whatToPrepare: [
                 'Bozza del contratto',
+                'APE (attestato di prestazione energetica) dell’immobile',
                 'Documento di identità e codice fiscale',
-                'Verbale di inventario (se casa arredata)'
+                'Elenco dei mobili, se la casa è arredata'
+            ],
+            steps: [
+                'Controlla che siano indicati le parti (nomi e codici fiscali), l’indirizzo e i dati catastali dell’immobile',
+                'Guarda il tipo di contratto: libero 4+4, concordato 3+2, transitorio (fino a 18 mesi, con un motivo documentato) o per studenti (da 6 a 36 mesi)',
+                'Controlla canone, scadenze e spese condominiali: salvo patto diverso paghi pulizia, ascensore, acqua, luce e riscaldamento dei servizi comuni',
+                'Verifica il deposito: non può superare 3 mensilità del canone e produce interessi legali',
+                'Leggi le regole su disdetta e recesso: per gravi motivi puoi andartene con 6 mesi di preavviso',
+                'Fatti consegnare l’APE e controlla la clausola in cui dichiari di averlo ricevuto',
+                'Chiedi se c’è la cedolare secca e chi registra: il proprietario deve registrare entro 30 giorni e dartene prova nei 60 giorni successivi',
+                'Alla consegna delle chiavi firma un verbale con foto e letture dei contatori'
+            ],
+            officialLinksV2: [
+                {
+                    sourceId: 'adeRegistrazioneContratto',
+                    label: 'Agenzia delle Entrate: registrare un contratto',
+                    useWhen: 'Per termini, modalità e imposte di registrazione',
+                    beforeOpening: ['Bozza o copia del contratto']
+                },
+                {
+                    sourceId: 'cedolareSeccaAde',
+                    label: 'Cedolare secca: regole',
+                    useWhen: 'Se il proprietario sceglie la cedolare secca',
+                    beforeOpening: ['Tipo di contratto']
+                }
+            ],
+            preserveEvidence: [
+                'Contratto firmato e prova della registrazione',
+                'Ricevute tracciabili di deposito e canoni',
+                'Verbale di consegna con foto'
             ],
             commonErrors: [
-                'Sottovalutare l\'importanza del preavviso per il recesso (solitamente 6 mesi)',
-                'Non distinguere tra spese ordinarie (inquilino) e straordinarie (proprietario)',
-                'Dimenticare di allegare le planimetrie catastali'
+                'Confondere il tuo recesso per gravi motivi con la disdetta del proprietario alla scadenza',
+                'Accettare tutte le riparazioni a tuo carico: di regola paghi solo la piccola manutenzione',
+                'Non farsi dare la prova della registrazione',
+                'Non documentare lo stato della casa all’ingresso'
             ],
-            askHelpWhen: [
-                'Se il proprietario rifiuta di registrare il contratto',
-                'Se vengono richieste somme non giustificate prima della firma'
+            dontDo: [
+                'Non pagare caparra o canoni senza un contratto scritto',
+                'Non accettare di pagare una parte in nero: un canone più alto di quello registrato non è dovuto',
+                'Non firmare fogli in bianco o clausole che non capisci'
             ],
-            whoCanHelp: ['Sindacati Inquilini (SUNIA, SICET, UNIAT)', 'Associazioni della proprietà edilizia', 'Agenzia delle Entrate'],
-            officialLinks: ['https://www.agenziaentrate.gov.it/'],
+            ifYouHaveProblems: [
+                'Il proprietario non registra il contratto nei termini: puoi chiedere al giudice di ricondurlo alle condizioni di legge',
+                'Hai pagato più del canone registrato: puoi chiedere la restituzione entro 6 mesi dalla riconsegna della casa',
+                'Ti chiedono somme non giustificate prima della firma: fatti spiegare tutto per iscritto e senti un sindacato inquilini'
+            ],
+            whoCanHelp: [
+                'Sindacati inquilini (SUNIA, SICET, UNIAT)',
+                'Associazioni della proprietà edilizia',
+                'Agenzia delle Entrate (registrazione e imposte)'
+            ],
             checklist: [
-                'Tipologia contratto corretta',
-                'Canone e spese specificati',
-                'Deposito cauzionale indicato',
-                'Modalità di recesso chiare',
-                'APE allegata',
-                'Verbale di consegna pronto'
+                'Parti, indirizzo e dati catastali indicati',
+                'Tipo e durata del contratto corretti',
+                'Canone, spese e deposito scritti',
+                'Recesso e disdetta chiari',
+                'APE ricevuto e citato nel contratto',
+                'Registrazione entro 30 giorni e prova ricevuta',
+                'Verbale di consegna con foto'
             ],
             faqs: [
-                { q: 'Quanto può essere al massimo il deposito cauzionale?', a: 'Per legge, il deposito cauzionale (spesso chiamato impropriamente caparra) non può superare le tre mensilità del canone.' },
-                { q: 'Chi paga le spese di registrazione del contratto?', a: 'Le spese di registrazione (imposta di registro e di bollo) sono divise al 50% tra proprietario (locatore) e inquilino (conduttore), a meno che non si scelga la cedolare secca.' },
-                { q: 'Posso andarmene prima della scadenza?', a: 'Sì, ma devi dare il preavviso stabilito nel contratto (generalmente 6 mesi) e avere un giustificato motivo (gravi motivi), a meno che non sia prevista una clausola di recesso libero.' }
+                { q: 'Quanto può essere al massimo il deposito cauzionale?', a: 'Non più di 3 mensilità del canone. Produce interessi legali che il proprietario ti deve pagare alla fine di ogni anno.' },
+                { q: 'Chi paga la registrazione del contratto?', a: 'Per legge proprietario e inquilino in parti uguali; verso il fisco rispondono insieme dell’intera somma. Con la cedolare secca non si pagano imposta di registro e di bollo.' },
+                { q: 'Quanto costa registrare un contratto d’affitto?', a: 'L’imposta di registro è il 2% del canone annuo per ogni anno, con almeno 67 € per la prima annualità. Il bollo è di 16 € ogni 4 facciate o 100 righe, per ogni copia.' },
+                { q: 'Posso andare via prima della scadenza?', a: 'Sì, per gravi motivi con 6 mesi di preavviso, anche se il contratto non lo dice. Il contratto può inoltre prevedere un recesso libero.' },
+                { q: 'Il proprietario può non rinnovare alla prima scadenza?', a: 'Solo per i motivi previsti dalla legge (per esempio se vuole usare la casa per sé o per i familiari, o venderla a certe condizioni) e con 6 mesi di preavviso.' },
+                { q: 'Chi paga le riparazioni?', a: 'Il proprietario paga le riparazioni necessarie; l’inquilino solo quelle di piccola manutenzione (codice civile, art. 1576).' },
+                { q: 'Che cosa succede se il contratto non è registrato?', a: 'Se la registrazione è obbligatoria e manca, il contratto è nullo (legge 311/2004); secondo la Cassazione la registrazione, anche tardiva, lo sana. Se il proprietario non registra nei termini, puoi chiedere al giudice di ricondurlo alle condizioni di legge: un sindacato inquilini può aiutarti.' }
             ],
-            relatedLessons: ['registrazione-locazione', 'gestione-cauzione-non-restituita'],
+            relatedLessons: [
+                'registrazione-locazione',
+                'gestione-cauzione-non-restituita',
+                'subentro-utenze'
+            ],
             sources: [
                 {
-                    title: 'Locazione immobili: guida alla registrazione',
-                    organization: 'Agenzia delle Entrate',
-                    url: 'https://www.agenziaentrate.gov.it/',
+                    title: 'L. 431/1998, art. 1 (forma scritta)',
+                    organization: 'Normattiva',
+                    url: 'https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1998-12-09;431~art1',
                     type: 'official',
-                    usedFor: 'Regole registrazione e tipologie',
-                    lastCheckedAt: '2026-05-14'
+                    usedFor: 'Obbligo di forma scritta',
+                    lastCheckedAt: '2026-12-21'
+                },
+                {
+                    title: 'L. 431/1998, art. 13 (patti contrari alla legge)',
+                    organization: 'Normattiva',
+                    url: 'https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1998-12-09;431~art13',
+                    type: 'official',
+                    usedFor: 'Canone registrato, termini di registrazione e tutele dell’inquilino',
+                    lastCheckedAt: '2026-12-21'
+                },
+                {
+                    title: 'L. 431/1998, art. 2 (tipi di contratto)',
+                    organization: 'Normattiva',
+                    url: 'https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1998-12-09;431~art2',
+                    type: 'official',
+                    usedFor: 'Contratti 4+4 e 3+2 e rinnovi',
+                    lastCheckedAt: '2026-12-21'
+                },
+                {
+                    title: 'L. 431/1998, art. 3 (disdetta e recesso)',
+                    organization: 'Normattiva',
+                    url: 'https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1998-12-09;431~art3',
+                    type: 'official',
+                    usedFor: 'Disdetta del proprietario e recesso per gravi motivi',
+                    lastCheckedAt: '2026-12-21'
+                },
+                {
+                    title: 'DM 16 gennaio 2017 (contratti transitori e per studenti)',
+                    organization: 'Ministero delle Infrastrutture e dei Trasporti',
+                    url: 'https://www.mit.gov.it/normativa/decreto-interministeriale-n-15-del-16012017',
+                    type: 'official',
+                    usedFor: 'Durate dei contratti transitori e per studenti',
+                    lastCheckedAt: '2026-12-21'
+                },
+                {
+                    title: 'L. 392/1978, art. 8 (spese di registrazione)',
+                    organization: 'Normattiva',
+                    url: 'https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1978-07-27;392~art8',
+                    type: 'official',
+                    usedFor: 'Ripartizione delle spese di registrazione',
+                    lastCheckedAt: '2026-12-21'
+                },
+                {
+                    title: 'L. 392/1978, art. 9 (oneri accessori)',
+                    organization: 'Normattiva',
+                    url: 'https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1978-07-27;392~art9',
+                    type: 'official',
+                    usedFor: 'Spese condominiali a carico dell’inquilino',
+                    lastCheckedAt: '2026-12-21'
+                },
+                {
+                    title: 'L. 392/1978, art. 11 (deposito cauzionale)',
+                    organization: 'Normattiva',
+                    url: 'https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1978-07-27;392~art11',
+                    type: 'official',
+                    usedFor: 'Limite di 3 mensilità e interessi',
+                    lastCheckedAt: '2026-12-21'
+                },
+                {
+                    title: 'Codice civile, art. 1576 (riparazioni)',
+                    organization: 'Normattiva',
+                    url: 'https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art1576',
+                    type: 'official',
+                    usedFor: 'Riparazioni a carico di proprietario e inquilino',
+                    lastCheckedAt: '2026-12-21'
+                },
+                {
+                    title: 'd.lgs. 192/2005, art. 6 (APE)',
+                    organization: 'Normattiva',
+                    url: 'https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2005-08-19;192~art6',
+                    type: 'official',
+                    usedFor: 'Consegna dell’APE e clausola nel contratto',
+                    lastCheckedAt: '2026-12-21'
+                },
+                {
+                    title: 'Il contratto di locazione nullo torna in vita con la registrazione',
+                    organization: 'FiscoOggi (Agenzia delle Entrate)',
+                    url: 'https://www.fiscooggi.it/portale/-/il-contratto-di-locazione-nullo-torna-in-vita-con-la-registrazione',
+                    type: 'official',
+                    usedFor: 'Nullità del contratto non registrato e registrazione tardiva',
+                    lastCheckedAt: '2026-12-21'
+                },
+                {
+                    title: 'Registrazione di un nuovo contratto di locazione',
+                    organization: 'Agenzia delle Entrate',
+                    url: 'https://www.agenziaentrate.gov.it/portale/schede/fabbricatiterreni/registrazione-di-un-nuovo-contratto/schedainfo-regime-ordinario',
+                    type: 'official',
+                    usedFor: 'Termine di 30 giorni e modalità',
+                    lastCheckedAt: '2026-12-21'
+                },
+                {
+                    title: 'Registrazione: quanto si paga',
+                    organization: 'Agenzia delle Entrate',
+                    url: 'https://www.agenziaentrate.gov.it/portale/schede/fabbricatiterreni/registrazione-di-un-nuovo-contratto/quanto-si-paga-regime-ordinario',
+                    type: 'official',
+                    usedFor: 'Imposta di registro e di bollo',
+                    lastCheckedAt: '2026-12-21'
                 }
             ]
         },
@@ -457,66 +590,146 @@ export const modulo_13_casa_residenza: Module = {
         {
             id: 'bonus-affitto-comunali',
             slug: 'come-cercare-bonus-affitto-comunali',
-            title: 'Come cercare bonus affitto comunali',
+            title: 'Bonus affitto del Comune: dove trovarlo e come chiederlo',
             category: 'casa',
             audience: ['cittadini', 'famiglie'],
             level: 'base',
             estimatedMinutes: 15,
-            summary: 'Come individuare e richiedere i contributi economici messi a disposizione dai comuni per pagare l\'affitto.',
+            summary: 'Non c’è un bonus affitto nazionale per tutti: gli aiuti passano dai bandi di Comuni e Regioni. Dove cercarli e cosa puoi ancora chiedere.',
             status: 'published',
             qualityGatePassed: true,
-            lastReviewedAt: '2026-05-16',
+            lastReviewedAt: '2026-12-21',
             mainEntity: 'Comune',
-            synthesis: 'Bandi periodici che offrono rimborsi parziali del canone di locazione basati sul reddito ISEE.',
-            whenToDo: 'Periodicamente, verificando i bandi solitamente pubblicati tra autunno e primavera.',
-            scenario: 'Fai fatica a pagare l\'affitto ogni mese e vuoi sapere se il tuo Comune offre aiuti economici.',
-            steps: [
-                'Vai sul sito ufficiale del tuo Comune di residenza',
-                'Cerca nella sezione "Sociale" o "Bandi" parole come "Contributo affitto" o "Sostegno locazione"',
-                'Leggi attentamente il bando per verificare la soglia ISEE richiesta',
-                'Assicurati di avere un contratto di affitto regolarmente registrato',
-                'Compila la domanda online o presso i CAF convenzionati nei tempi previsti'
-            ],
-            doNow: [
-                'Controlla l\'ISEE attuale',
-                'Iscriviti alla newsletter del tuo Comune'
-            ],
-            dontDo: [
-                'Non aspettare la scadenza del bando: spesso servono molti documenti',
-                'Non presentare domanda se il contratto non è registrato (requisito fondamentale)'
+            question: 'Come trovo il bonus affitto del mio Comune?',
+            synthesis: 'Dal 2023 lo Stato non rifinanzia il Fondo nazionale per l’affitto: se c’è un contributo, lo decide la tua Regione o il tuo Comune con un bando, con requisiti e scadenze locali. Restano le detrazioni nel 730 e alcuni aiuti mirati.',
+            whenToDo: 'Quando il bando è aperto: le date cambiano da Comune a Comune.',
+            whereToDo: 'Sito del Comune (Casa, Servizi sociali o Bandi) e sito della Regione.',
+            scenario: 'Fai fatica a pagare l’affitto e vuoi sapere se il tuo Comune offre un aiuto.',
+            estimatedCosts: 'La domanda al Comune è di norma gratuita: controlla il bando',
+            timeToComplete: 'Circa 30 minuti, se hai già l’ISEE',
+            prerequisites: [
+                'Un contratto di affitto registrato',
+                'Un ISEE valido, se il bando lo chiede'
             ],
             whatToPrepare: [
                 'Attestazione ISEE',
-                'Contratto di locazione registrato',
-                'Ricevute di pagamento dell\'affitto dell\'anno corrente',
-                'Copia documento identità'
+                'Contratto di affitto con gli estremi di registrazione',
+                'Ricevute dei canoni pagati',
+                'Documento, codice fiscale e IBAN'
+            ],
+            steps: [
+                'Cerca sul sito del Comune "contributo affitto" o "sostegno alla locazione"',
+                'Se non trovi nulla, chiedi all’URP o ai servizi sociali se sono previsti fondi o bandi regionali',
+                'Leggi il bando: chi può chiedere, soglia ISEE, contratti ammessi, scadenza e documenti',
+                'Presenta o rinnova la DSU per l’ISEE, online sul sito INPS o tramite un CAF',
+                'Invia la domanda nel modo indicato dal bando e conserva la ricevuta o il protocollo',
+                'Controlla le graduatorie e rispondi alle richieste di integrazione'
+            ],
+            officialLinksV2: [
+                {
+                    sourceId: 'mitAccessoAbitazione',
+                    label: 'Ministero: accesso all’abitazione',
+                    useWhen: 'Per capire quali fondi statali per la casa esistono',
+                    beforeOpening: ['Il tuo Comune di residenza']
+                },
+                {
+                    sourceId: 'inpsPortaleIsee',
+                    label: 'INPS: ISEE',
+                    useWhen: 'Per presentare la DSU e avere l’ISEE',
+                    beforeOpening: ['SPID, CIE o CNS', 'Dati del nucleo familiare']
+                }
             ],
             commonErrors: [
-                'Mancato aggiornamento dell\'ISEE',
-                'Non allegare la ricevuta di registrazione del contratto',
-                'Sbagliare l\'IBAN per l\'accredito del contributo'
+                'Usare un ISEE scaduto: quello presentato in un anno vale fino al 31 dicembre',
+                'Non allegare gli estremi di registrazione del contratto',
+                'Sbagliare l’IBAN per l’accredito'
             ],
-            askHelpWhen: [
-                'Se il sito del Comune è poco chiaro',
-                'Se non sai come calcolare l\'incidenza del canone sul reddito'
+            dontDo: [
+                'Non aspettare l’ultimo giorno del bando: servono diversi documenti',
+                'Non pagare chi promette di farti avere il bonus: la domanda si fa secondo il bando'
             ],
-            whoCanHelp: ['Ufficio Relazioni con il Pubblico (URP) del Comune', 'CAF', 'Sindacati Inquilini'],
-            officialLinks: ['https://www.comuni-italiani.it/'],
+            ifYouHaveProblems: [
+                'Nessun bando aperto: guarda le detrazioni nel 730 e, se rientri, il contributo per genitori separati o quello per studenti fuori sede',
+                'Rischi lo sfratto per morosità: chiedi subito ai servizi sociali se ci sono fondi per la morosità incolpevole',
+                'Escluso dalla graduatoria: leggi il motivo e i termini per chiedere la revisione indicati nel bando'
+            ],
+            whoCanHelp: [
+                'URP e servizi sociali del Comune',
+                'CAF (ISEE e dichiarazione dei redditi)',
+                'Sindacati inquilini'
+            ],
             checklist: [
-                'Bando individuato',
-                'Requisiti verificati',
-                'Documentazione scansionata',
-                'Domanda inviata',
-                'Ricevuta di protocollo conservata'
+                'Bando letto e requisiti verificati',
+                'ISEE valido',
+                'Contratto registrato e ricevute dei canoni',
+                'Domanda inviata entro la scadenza',
+                'Ricevuta o protocollo conservati'
             ],
+            faqs: [
+                { q: 'Esiste un bonus affitto nazionale?', a: 'Non per tutti: dal 2023 il Fondo nazionale per l’affitto non riceve nuovi soldi dallo Stato. Possono esserci bandi di Regioni e Comuni; alcuni aiuti statali sono riservati a categorie precise.' },
+                { q: 'Come so se il mio Comune ha un bando aperto?', a: 'Cerca sul sito del Comune, nelle sezioni Casa, Servizi sociali o Bandi, oppure chiedi all’URP. Guarda anche il sito della Regione.' },
+                { q: 'Quale detrazione per l’affitto posso avere nel 730?', a: 'Nel 730/2026 (redditi 2025), per l’abitazione principale: 300 € con reddito fino a 15.493,71 € e 150 € fino a 30.987,41 €; con canone concordato 495,80 € o 247,90 €. Le detrazioni non si sommano.' },
+                { q: 'Ho meno di 31 anni: che cosa mi spetta?', a: 'Tra 20 e 31 anni non compiuti, con reddito fino a 15.493,71 €, detrai il 20% del canone (da 991,60 € a 2.000 €) per i primi 4 anni di contratto, se la casa è diversa da quella dei genitori.' },
+                { q: 'Sono un genitore separato: c’è un contributo?', a: 'Il contributo del Ministero delle Infrastrutture copre il 50% del canone fino a 6.000 € l’anno, con reddito fino a 35.000 € e altri requisiti. La finestra 2026 (7-28 ottobre) è chiusa; il fondo 2027 sale a 50 milioni, ma il nuovo avviso non è ancora uscito.' },
+                { q: 'C’è un aiuto per gli studenti fuori sede?', a: 'Sì, per gli iscritti a università statali con ISEE fino a 20.000 € e requisiti di merito: la domanda va al proprio ateneo secondo il bando. Nel 730 c’è anche una detrazione del 19% su canoni fino a 2.633 €, se l’università dista almeno 100 km ed è in un’altra provincia.' }
+            ],
+            relatedLessons: ['isee-cose-serve', 'dsu-precompilata', 'registrazione-locazione'],
             sources: [
                 {
-                    title: 'Fondo nazionale per il sostegno all\'accesso alle abitazioni in locazione',
-                    organization: 'Ministero delle Infrastrutture e dei Trasporti',
-                    url: 'https://www.mit.gov.it/',
+                    title: 'Fondo per l’affitto: atto di indirizzo (dicembre 2025)',
+                    organization: 'Assemblea legislativa Regione Emilia-Romagna',
+                    url: 'https://demetra.regione.emilia-romagna.it/al/articolo?urn=er%3Aassemblealegislativa%3Aattoindirizzoapprovato%3A12%3B1775',
                     type: 'official',
-                    usedFor: 'Normativa generale bandi',
-                    lastCheckedAt: '2026-05-14'
+                    usedFor: 'Fondo nazionale non rifinanziato dal 2023',
+                    lastCheckedAt: '2026-12-21'
+                },
+                {
+                    title: 'Accesso all’abitazione',
+                    organization: 'Ministero delle Infrastrutture e dei Trasporti',
+                    url: 'https://www.mit.gov.it/temi/casa/accesso-allabitazione',
+                    type: 'official',
+                    usedFor: 'Fondi statali per la casa',
+                    lastCheckedAt: '2026-12-21'
+                },
+                {
+                    title: 'Genitori separati: requisiti del contributo (FAQ URP)',
+                    organization: 'Ministero delle Infrastrutture e dei Trasporti',
+                    url: 'https://mit.gov.it/urp-domande-frequenti',
+                    type: 'official',
+                    usedFor: 'Requisiti e importo del contributo',
+                    lastCheckedAt: '2026-12-21'
+                },
+                {
+                    title: 'Genitori separati: completati tutti i pagamenti',
+                    organization: 'Ministero delle Infrastrutture e dei Trasporti',
+                    url: 'https://www.mit.gov.it/comunicazione/news/genitori-separati-mit-completati-tutti-i-pagamenti',
+                    type: 'official',
+                    usedFor: 'Pagamenti 2026 e fondo 2027',
+                    lastCheckedAt: '2026-12-21'
+                },
+                {
+                    title: 'DM 630 del 10/9/2025: studenti fuori sede',
+                    organization: 'Ministero dell’Università e della Ricerca',
+                    url: 'https://www.mur.gov.it/it/atti-e-normativa/decreto-ministeriale-n-630-del-10-9-2025',
+                    type: 'official',
+                    usedFor: 'Contributo affitto per studenti fuori sede',
+                    lastCheckedAt: '2026-12-21'
+                },
+                {
+                    title: 'Istruzioni 730/2026',
+                    organization: 'Agenzia delle Entrate',
+                    url: 'https://www.agenziaentrate.gov.it/portale/documents/20143/9764684/730_2026_istruzioni_+agg+28+05+2026.pdf/0965387c-8738-287a-9378-1d038b997833',
+                    type: 'official',
+                    usedFor: 'Detrazioni per gli inquilini',
+                    lastCheckedAt: '2026-12-21'
+                },
+                {
+                    title: 'Portale unico ISEE',
+                    organization: 'INPS',
+                    url: 'https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.Portale-unico-ISEE.html',
+                    type: 'official',
+                    usedFor: 'DSU e validità dell’ISEE',
+                    lastCheckedAt: '2026-12-21'
                 }
             ]
         },

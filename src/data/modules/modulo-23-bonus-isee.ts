@@ -2,7 +2,7 @@ import { Module } from '@/types';
 
 export const modulo_23_bonus_isee: Module = {
     id: 'modulo-23-bonus-isee',
-    lastUpdated: '2026-08-27',
+    lastUpdated: '2026-12-21',
     title: 'Bonus, ISEE e Agevolazioni',
     description: 'Guida pratica per preparare l\'ISEE, richiedere bonus sociali, assegno unico e altre agevolazioni economiche per famiglie e cittadini in Italia.',
     category: 'bonus',
@@ -22,7 +22,7 @@ export const modulo_23_bonus_isee: Module = {
             summary: 'L’ISEE 2026 si ottiene con la DSU. Per AUU, nido, ADI, SFL e bonus nuovi nati vale l’ISEE per prestazioni familiari (franchigia casa 91.500 euro, 120.000 in capoluoghi di Città metropolitane).',
             status: 'published',
             qualityGatePassed: true,
-            lastReviewedAt: '2026-08-14',
+            lastReviewedAt: '2026-12-21',
             prerequisites: ['SPID, CIE o CNS', 'Dati del nucleo'],
             whatToPrepare: ['Codici fiscali del nucleo', 'Dati sulla casa di abitazione', 'Eventuali saldi se non usi la precompilata', 'Contratto di affitto, se vivi in affitto'],
             estimatedCosts: 'Gratuito',
@@ -32,6 +32,7 @@ export const modulo_23_bonus_isee: Module = {
                 'Scegli la DSU precompilata se possibile: INPS e Ade precaricano redditi e patrimoni (anno d’imposta 2024).',
                 'Verifica nucleo, casa e patrimoni. Titoli di Stato, BFP e libretti postali fino a 50.000 euro sono esclusi in automatico in precompilata. Se la DSU è autodichiarata, indicali tu.',
                 'Invia e scarica l’attestazione. L’INPS ha ricalcolato d’ufficio le DSU 2026 dopo i nuovi modelli (messaggio 799/2026).',
+                'L’ISEE 2026 scade il 31 dicembre 2026: dal 1° gennaio 2027 presenta una nuova DSU, che usa redditi e patrimoni del 2025.',
             ],
             commonErrors: [
                 'Dimenticare di dichiarare tutti i componenti della famiglia',
@@ -52,7 +53,7 @@ export const modulo_23_bonus_isee: Module = {
                 'Ho scaricato l\'ISEE in PDF'
             ],
             faqs: [
-                { q: 'Quanto dura l\'ISEE 2026?', a: 'L’attestazione ISEE 2026 vale fino al 31 dicembre 2026 e va rinnovata ogni anno, presentando una nuova DSU.' },
+                { q: 'Quanto dura l\'ISEE 2026?', a: 'L’attestazione ISEE 2026 vale fino al 31 dicembre 2026 e va rinnovata ogni anno: dal 1° gennaio 2027 presenta una nuova DSU.' },
                 { q: 'Posso fare l\'ISEE per un familiare?', a: 'Puoi presentare la DSU per il nucleo secondo le regole INPS; per deleghe usa i canali ufficiali, non condividere lo SPID.' },
                 { q: 'L’ISEE per prestazioni familiari vale per tutti i bonus?', a: 'No. Dal 1° gennaio 2026 vale per Assegno unico, ADI, SFL, bonus asilo nido e bonus nuovi nati; per le altre prestazioni restano gli indicatori già in uso. È più favorevole per chi ha figli o una casa di proprietà: alla franchigia sulla casa si aggiungono 2.500 euro per ogni figlio convivente dopo il primo.' }
             ],
@@ -84,18 +85,19 @@ export const modulo_23_bonus_isee: Module = {
             level: 'base',
             estimatedMinutes: 12,
             mainEntity: 'INPS',
-            summary: 'Contributo mensile INPS per i figli. Nel 2026 la domanda accolta continua d’ufficio. Senza ISEE da marzo: importi minimi. DSU entro il 30 giugno 2026 per gli arretrati da marzo.',
+            summary: 'Contributo mensile INPS per i figli: la domanda accolta nel 2026 è proseguita d’ufficio. Rinnova l’ISEE ogni anno per non ricevere solo il minimo.',
             status: 'published',
             qualityGatePassed: true,
-            lastReviewedAt: '2026-08-14',
+            lastReviewedAt: '2026-12-21',
             prerequisites: ['Residenza in Italia', 'Figlio/a di età compresa tra 0 e 21 anni', 'Codice fiscale del figlio'],
             whatToPrepare: ['Codice fiscale componenti famiglia', 'IBAN per accredito', 'Eventuale ISEE'],
             estimatedCosts: 'Gratuito',
             timeToComplete: '15 minuti',
             steps: [
                 'Se hai già una domanda in stato accolta, non presentarla di nuovo: l’INPS eroga in continuità (circolare n. 7/2026).',
-                'Presenta la DSU 2026. Da marzo l’importo usa l’ISEE per prestazioni familiari.',
-                'Se la DSU arriva entro il 30 giugno 2026, gli importi da marzo vengono ricalcolati con arretrati.',
+                'Rinnova l’ISEE con una nuova DSU ogni anno: senza un ISEE valido, da marzo spettano gli importi minimi.',
+                'Nel 2026 la DSU presentata entro il 30 giugno dava diritto agli arretrati da marzo; chi l’ha presentata dopo non li recupera.',
+                'Nuova domanda (mai presentata): se la invii dal 1° marzo al 30 giugno gli arretrati partono da marzo; dopo, l’assegno decorre dal mese successivo alla domanda.',
                 'Controlla IBAN e composizione del nucleo sul servizio INPS.',
             ],
             commonErrors: [
@@ -116,6 +118,12 @@ export const modulo_23_bonus_isee: Module = {
                 'Ho inviato la domanda e salvato il numero di pratica',
                 'Ho controllato la data di accredito'
             ],
+            faqs: [
+                { q: 'Devo rifare la domanda ogni anno?', a: 'Nel 2026 le domande accolte sono proseguite d’ufficio (salvo quelle decadute, revocate o respinte). Per il 2027 controlla il messaggio INPS dei primi mesi dell’anno.' },
+                { q: 'Che succede se non presento l’ISEE?', a: 'Spettano gli importi minimi: nel 2026, 58,30 € al mese per ogni figlio minorenne.' },
+                { q: 'Ho presentato la DSU 2026 dopo il 30 giugno: perdo qualcosa?', a: 'Non hai diritto agli arretrati da marzo 2026.' },
+                { q: 'Quanto spetta al massimo?', a: 'Nel 2026 fino a 203,80 € al mese per figlio minorenne con ISEE fino a 17.468,51 €, più le maggiorazioni che ti spettano.' },
+            ],
             sources: [
                 {
                     title: 'Assegno unico 2026: domanda e importi',
@@ -123,15 +131,15 @@ export const modulo_23_bonus_isee: Module = {
                     url: 'https://www.inps.it/it/it/inps-comunica/notizie/dettaglio-news-page.news.2026.02.assegno-unico-2026-presentazione-domanda-e-aggiornamento-importi.html',
                     type: 'official',
                     usedFor: 'Continuità domanda, rivalutazione 1,4%, termine 30 giugno',
-                    lastCheckedAt: '2026-08-14',
+                    lastCheckedAt: '2026-12-21',
                 },
                 {
                     title: 'Scheda Assegno unico e universale',
                     organization: 'INPS',
                     url: 'https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.assegno-unico-e-universale-per-i-figli-a-carico-55984.assegno-unico-e-universale-per-i-figli-a-carico.html',
                     type: 'official',
-                    usedFor: 'Regole di decorrenza e arretrati',
-                    lastCheckedAt: '2026-08-14',
+                    usedFor: 'Regole di decorrenza, arretrati e importi 2026',
+                    lastCheckedAt: '2026-12-21',
                 },
             ]
         },

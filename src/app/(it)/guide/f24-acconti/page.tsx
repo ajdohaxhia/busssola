@@ -68,8 +68,8 @@ const FAQS = [
         answer: 'No. La rateizzazione mensile riguarda il saldo e la prima rata di acconto; il secondo acconto di novembre va pagato in unica soluzione. Il rinvio al 16 gennaio con 5 rate mensili ha valso solo per il periodo d’imposta 2023 (art. 4 D.L. 145/2023) e per il 2024 (art. 7-quater D.L. 155/2024) e non è stato riproposto per il 2026.',
     },
     {
-        question: 'Quanto costa il ravvedimento operoso se pago l’F24 dopo il termine del 30 novembre?',
-        answer: 'Per le violazioni commesse dal 1° settembre 2024 la sanzione ordinaria è il 25% e scende al 12,5% entro 90 giorni. Con il ravvedimento: 0,0833% per ogni giorno di ritardo fino al 14 dicembre 2026 (1,16% al 14° giorno), 1,25% dal 15 al 30 dicembre 2026, 1,39% dal 31 dicembre 2026 al 28 febbraio 2027, 3,125% dopo fino al termine della dichiarazione. Si aggiungono gli interessi legali all’1,6% annuo (codice tributo 1989).',
+        question: 'Non ho pagato entro il 30 novembre 2026: quanto costa il ravvedimento?',
+        answer: 'La sanzione ordinaria è il 25% (12,5% entro 90 giorni). Con il ravvedimento, per il secondo acconto del 30 novembre 2026 è dell’1,25% se paghi entro il 30 dicembre 2026, dell’1,39% dal 31 dicembre 2026 al 28 febbraio 2027 e del 3,125% dopo, fino al termine per la dichiarazione. Si aggiungono gli interessi legali per i giorni di ritardo: 1,6% annuo fino al 31 dicembre 2026 e 3,4% dal 1° gennaio 2027 (codice tributo 1989).',
     },
 ]
 
@@ -141,13 +141,13 @@ export default function F24AccontiGuidePage() {
             <div className="bg-surface border border-border rounded-xl p-5 shadow-sm flex flex-col md:flex-row gap-4 items-start md:items-center justify-between">
                 <div className="space-y-1">
                     <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
-                        Scadenza Ordinaria: 30 Novembre
+                        Secondo acconto 2026: scaduto il 30 novembre
                     </span>
                     <h2 className="text-lg font-display font-semibold text-foreground">
                         Obbligo di versamento telematico per titolari di Partita IVA
                     </h2>
                     <p className="text-xs md:text-sm text-secondary max-w-xl">
-                        Tutti i titolari di partita IVA devono presentare l&apos;F24 esclusivamente in modalità telematica (tramite home banking o F24 web dell&apos;Agenzia delle Entrate). I privati non titolari di partita IVA possono pagare anche tramite banca o posta.
+                        Se non hai versato il secondo acconto entro il 30 novembre 2026, pagalo ora con il ravvedimento operoso. I titolari di partita IVA presentano l&apos;F24 solo per via telematica (home banking o F24 web dell&apos;Agenzia delle Entrate); i privati possono pagare anche in banca o in posta.
                     </p>
                 </div>
                 <Link

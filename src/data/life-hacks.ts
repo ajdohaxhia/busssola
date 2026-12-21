@@ -617,41 +617,57 @@ export const LIFE_HACKS: LifeHack[] = [
         badges: ["Evita errore", "Documenti"]
     },
     {
-        title: "Stampare in PDF le conferme",
+        title: "Salvare in PDF conferme e ricevute online",
         slug: "stampare-pdf-conferme",
         category: "documenti",
         target: ["cittadini", "studenti"],
         difficulty: "facile",
-        time: "30 secondi",
-        benefit: "Hai una copia digitale immutabile di quello che hai fatto",
-        summary: "Invece di fare solo screenshot, usa la funzione 'Stampa -> Salva come PDF' della pagina di conferma.",
-        whyUseful: "Il PDF conserva i link cliccabili e tutto il testo selezionabile, a differenza di una foto, facilitando ricerche future.",
+        time: "1 minuto",
+        benefit: "Conservi la prova di quello che hai fatto",
+        summary: "Sulla pagina di conferma premi Ctrl+P (Cmd+P su Mac) e scegli «Salva come PDF». Dal telefono si fa dal menu Stampa o Condividi. Gratis, in 1 minuto.",
+        whyUseful: "Il PDF si archivia, si invia e si ritrova meglio di uno screenshot. Si può però modificare: se il servizio offre una ricevuta ufficiale, scarica quella.",
         steps: [
-            "Una volta conclusa la pratica, premi Ctrl+P (o Cmd+P)",
-            "Nella scelta della stampante, seleziona 'Salva come PDF' o 'Microsoft Print to PDF'",
-            "Salva il file con un nome intelligente",
-            "Verifica che il file si apra correttamente"
+            "Se c'è un pulsante «Scarica ricevuta» o «Scarica PDF», usalo: è il documento del servizio, di solito con protocollo o numero d'ordine.",
+            "Altrimenti, dal computer premi Ctrl+P (Cmd+P su Mac) sulla pagina di conferma e scegli come destinazione «Salva come PDF» (su Windows anche «Microsoft Print to PDF»).",
+            "Android con Chrome: tocca il menu in alto a destra, poi Condividi e Stampa; scegli «Salva come PDF» e la cartella.",
+            "iPhone con Safari: tocca Condividi, poi «Modifica»; dal menu scegli «Salva file su», dai un nome al file e tocca Salva.",
+            "Chiama il file in modo riconoscibile: data, ente e pratica, per esempio 2026-12-21_INPS_NASpI.pdf.",
+            "Apri il PDF e controlla che si leggano data, numero di pratica o d'ordine ed eventuale importo. Tieni una seconda copia altrove.",
         ],
-        whatYouNeed: ["Browser", "PC o Smartphone"],
-        officialLinks: ["anprHome"],
+        whatYouNeed: [
+            "Un browser su computer o telefono",
+            "La pagina di conferma ancora aperta",
+        ],
+        officialLinks: ["googleChromeStampa", "appleSalvaPdf"],
         commonErrors: [
-            "Chiudere la scheda prima di aver salvato",
-            "Dimenticare dove si è salvato il file"
+            "Chiudere la pagina di conferma prima di salvare: a volte non si riapre",
+            "Affidarsi a uno screenshot senza data né numero di pratica",
+            "Non controllare che il PDF si apra e sia completo",
         ],
         limitations: [
-            "Alcune pagine web protette potrebbero non visualizzarsi bene in stampa PDF"
+            "La stampa di una pagina web non è una ricevuta ufficiale: nelle contestazioni conta soprattutto il documento rilasciato dal servizio",
+            "Alcune pagine si stampano male: controlla che non manchino parti",
         ],
+        relatedGuides: ["modulo-18-consumatori/come-salvare-prove-acquisto-scontrini"],
         sources: [
             {
-                title: "Gestione documenti digitali",
-                organization: "AgID",
-                url: "https://www.agid.gov.it/",
+                title: "Stampa da Chrome",
+                organization: "Google",
+                url: "https://support.google.com/chrome/answer/1069693?hl=it",
                 type: "official",
-                usedFor: "Consigli tecnici",
-                lastCheckedAt: "2026-05-15"
-            }
+                usedFor: "Stampa e salvataggio in PDF da computer e Android",
+                lastCheckedAt: "2026-12-21"
+            },
+            {
+                title: "Annotare e salvare una pagina web come PDF in Safari su iPhone",
+                organization: "Apple",
+                url: "https://support.apple.com/it-it/guide/iphone/iphfd5b616b5/ios",
+                type: "official",
+                usedFor: "Salvataggio in PDF da iPhone",
+                lastCheckedAt: "2026-12-21"
+            },
         ],
-        lastReviewedAt: "2026-05-15",
+        lastReviewedAt: "2026-12-21",
         badges: ["Risparmia tempo", "Documenti"]
     },
     {
@@ -883,41 +899,66 @@ export const LIFE_HACKS: LifeHack[] = [
         badges: ["Risparmia tempo", "Documenti"]
     },
     {
-        title: "Bloccare la carta dall'app",
+        title: "Carta persa o rubata: bloccala subito dall'app",
         slug: "bloccare-carta-da-app",
         category: "soldi",
         target: ["cittadini"],
         difficulty: "facile",
-        time: "1 minuto",
-        benefit: "Reazione immediata in caso di furto o smarrimento",
-        summary: "Impara a trovare il tasto 'Blocca carta' o 'Freeze' nell'app della tua banca PRIMA che ti serva.",
-        whyUseful: "In preda al panico, cercare il numero verde da chiamare è difficile. L'app è il modo più veloce per impedire pagamenti non autorizzati.",
+        time: "2 minuti",
+        benefit: "Fermi i pagamenti non autorizzati e limiti le perdite",
+        summary: "Apri l'app della banca e blocca la carta: blocco temporaneo se pensi di ritrovarla, definitivo se è rubata o clonata. Poi avvisa la banca. Bastano 2 minuti.",
+        whyUseful: "Dopo che hai avvisato la banca, l'uso da parte di altri della carta persa o rubata non è a tuo carico, salvo tua frode. Prima dell'avviso puoi perdere fino a 50 euro, o tutto in caso di colpa grave.",
         steps: [
-            "Apri l'app della tua banca",
-            "Vai nella sezione 'Carte' o 'Gestione'",
-            "Individua l'opzione per il blocco temporaneo o definitivo",
-            "Prova a 'congelarla' e 'scongelarla' se la funzione lo permette"
+            "Apri l'app della banca, vai alla sezione carte e scegli quella giusta. Se pensi di ritrovarla usa il blocco temporaneo, se c'è; se è stata rubata o clonata scegli il blocco definitivo.",
+            "Non riesci a entrare nell'app? Chiama il numero per il blocco indicato dalla banca o dall'emittente (sito, estratto conto o contratto). Salvalo in rubrica oggi stesso.",
+            "Controlla i movimenti. Se vedi pagamenti che non hai fatto, contestali subito, meglio per iscritto: di regola la banca li rimborsa entro la fine del giorno lavorativo successivo, salvo un motivato sospetto di frode.",
+            "Se la carta è stata rubata o usata da altri, fai denuncia ai Carabinieri o alla Polizia e conserva la copia.",
+            "Ti hanno preso anche il telefono? Chiama la banca da un altro apparecchio e fai bloccare anche le carte salvate nel portafoglio digitale.",
+            "Con la nuova carta aggiorna abbonamenti, bollette e pagamenti salvati.",
         ],
-        whatYouNeed: ["Smartphone", "App della Banca"],
-        officialLinks: ["bancaItaliaSicurezza"],
+        whatYouNeed: [
+            "L'app della banca o il numero per il blocco",
+            "La data dell'ultimo pagamento che hai fatto tu, per riconoscere quelli sospetti",
+        ],
+        officialLinks: ["bdiGuidaPagamentiOnline", "psSegnalaOnline", "abfHome"],
         commonErrors: [
-            "Aspettare di arrivare a casa al PC per bloccare la carta",
-            "Dimenticare il PIN dell'app nel momento del bisogno"
+            "Aspettare di tornare a casa: prima dell'avviso le perdite possono restare a tuo carico",
+            "Usare solo il blocco temporaneo con una carta rubata o clonata",
+            "Comunicare PIN, password o codici temporanei a chi ti chiama dicendo di essere la banca",
         ],
         limitations: [
-            "Richiede connessione internet e accesso all'app"
+            "Il blocco temporaneo non esiste in tutte le app",
+            "Il blocco non annulla i pagamenti già fatti: quelli non autorizzati vanno contestati al più presto, e comunque entro 13 mesi",
+            "Merce non consegnata o difettosa è un'altra cosa: c'è il chargeback, se il circuito della carta lo prevede",
         ],
+        relatedGuides: ["modulo-14-soldi-banche-truffe/come-bloccare-una-carta-clonata"],
         sources: [
             {
-                title: "Sicurezza dei pagamenti",
-                organization: "Banca d'Italia",
-                url: "https://www.bancaditalia.it/",
+                title: "D.Lgs. 27 gennaio 2010, n. 11 (artt. 7, 9, 11, 12)",
+                organization: "Normattiva",
+                url: "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2010-01-27;11",
                 type: "official",
-                usedFor: "Educazione finanziaria",
-                lastCheckedAt: "2026-05-15"
-            }
+                usedFor: "Obbligo di avviso, rimborso e limite di 50 euro",
+                lastCheckedAt: "2026-12-21"
+            },
+            {
+                title: "I pagamenti nel commercio elettronico in parole semplici",
+                organization: "Banca d'Italia",
+                url: "https://www.bancaditalia.it/pubblicazioni/guide-bi/guida-pagamenti-comm-elettronico/guide-BI-i-pagamenti-nel-commercio-elettronico-ITA.pdf",
+                type: "official",
+                usedFor: "Contestazioni entro 13 mesi e chargeback",
+                lastCheckedAt: "2026-12-21"
+            },
+            {
+                title: "Truffe: come difendersi",
+                organization: "Banca d'Italia - Economia per tutti",
+                url: "https://economiapertutti.bancaditalia.it/aree-tematiche/pagamenti/truffe-nei-pagamenti-e-cybersicurezza/",
+                type: "official",
+                usedFor: "Cosa fare in caso di furto o smarrimento della carta",
+                lastCheckedAt: "2026-12-21"
+            },
         ],
-        lastReviewedAt: "2026-05-15",
+        lastReviewedAt: "2026-12-21",
         badges: ["Sicurezza", "Urgente"]
     },
     {
@@ -1035,42 +1076,74 @@ export const LIFE_HACKS: LifeHack[] = [
         badges: ["Sicurezza", "Soldi"]
     },
     {
-        title: "Usare carte virtuali per siti nuovi",
+        title: "Carta virtuale per comprare su siti che non conosci",
         slug: "carte-virtuali-siti-nuovi",
         category: "soldi",
         target: ["cittadini", "studenti"],
         difficulty: "media",
-        time: "2 minuti",
-        benefit: "I tuoi dati bancari reali restano segreti",
-        summary: "Genera una carta di credito virtuale (usa e getta o di durata limitata) per acquisti su siti che non conosci bene.",
-        whyUseful: "Se il sito viene hackerato o è una truffa, la carta virtuale scadrà subito o avrà un budget limitato, proteggendo il tuo conto principale.",
+        time: "5 minuti",
+        benefit: "I dati della tua carta principale non finiscono sul sito",
+        summary: "Prima controlla chi vende, poi paga con una carta virtuale o prepagata caricata solo con quanto serve. Si fa dall'app della banca, se offre il servizio.",
+        whyUseful: "Una carta virtuale usa e getta, o con un limite basso, riduce quello che può spendere chi ruba i dati. Non ti protegge però da un venditore che non spedisce.",
         steps: [
-            "Apri l'app della tua banca (es. Revolut, Intesa, Hype)",
-            "Seleziona 'Crea carta virtuale'",
-            "Scegli 'Usa e getta' (scade dopo un acquisto) o 'Durata' (es. 1 mese)",
-            "Usa quei dati per pagare",
-            "La carta si autodistruggerà o potrà essere eliminata manualmente"
+            "Cerca chi vende: un negozio online con sede in Italia deve indicare nome o ragione sociale, sede, un contatto email, iscrizione al registro imprese o REA e partita IVA.",
+            "Controlla la partita IVA con il servizio dell'Agenzia delle Entrate: dice se è attiva, sospesa o cessata e a chi è intestata.",
+            "Diffida dei prezzi troppo bassi e cerca recensioni anche fuori dal sito. Il lucchetto e https non bastano: anche i siti falsi possono averli.",
+            "Nell'app della banca crea una carta virtuale e, se puoi, scegli usa e getta o un limite pari all'importo. Senza questo servizio usa una prepagata ricaricata solo per quell'acquisto.",
+            "Paga con carta o portafoglio digitale, mai con ricariche o bonifici a uno sconosciuto: lì non c'è il chargeback delle carte.",
+            "Salva conferma d'ordine, ricevuta e pagina del prodotto. Per gli acquisti a distanza di norma hai 14 giorni dalla consegna per recedere, con eccezioni.",
+            "La merce non arriva? Contesta il pagamento con la banca, chiedendo il chargeback se il circuito lo prevede, e segnala il sito alla Polizia Postale.",
         ],
-        whatYouNeed: ["Banca che supporta carte virtuali"],
-        officialLinks: ["bancaItaliaSicurezza"],
+        whatYouNeed: [
+            "Un'app bancaria con carte virtuali, oppure una prepagata",
+            "La partita IVA del venditore (di solito è in fondo alla pagina)",
+        ],
+        officialLinks: ["adeVerificaPiva", "bdiGuidaPagamentiOnline", "psSegnalaOnline"],
         commonErrors: [
-            "Usare la carta virtuale per abbonamenti ricorrenti (falliranno al rinnovo)",
-            "Pensare che la carta virtuale protegga dalla mancata spedizione del prodotto"
+            "Usare una carta usa e getta per un abbonamento: il rinnovo fallisce",
+            "Credere che la carta virtuale faccia arrivare il prodotto o ti rimborsi da sola",
+            "Fidarsi solo del lucchetto nel browser",
         ],
         limitations: [
-            "Non tutte le banche offrono questo servizio gratuitamente"
+            "Non tutte le banche offrono carte virtuali o usa e getta, e possono avere un costo: controlla prima",
+            "Il chargeback segue le regole del circuito della carta e non è garantito",
         ],
+        relatedGuides: ["modulo-18-consumatori/chargeback-contestare-pagamento-carta"],
         sources: [
             {
-                title: "Shopping online sicuro",
-                organization: "Polizia Postale",
-                url: "https://www.commissariatodips.it/",
+                title: "D.Lgs. 9 aprile 2003, n. 70 (art. 7)",
+                organization: "Normattiva",
+                url: "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2003-04-09;70~art7",
                 type: "official",
-                usedFor: "Consigli acquisti",
-                lastCheckedAt: "2026-05-15"
-            }
+                usedFor: "Informazioni che il venditore online deve indicare",
+                lastCheckedAt: "2026-12-21"
+            },
+            {
+                title: "Calendario dell'avvento cyber: i consigli per acquistare online in sicurezza",
+                organization: "Polizia Postale",
+                url: "https://www.commissariatodips.it/notizie/articolo/calendario-dellavvento-cyber-i-consigli-per-acquistare-online-in-sicurezza/index.html",
+                type: "official",
+                usedFor: "Recensioni, prezzi troppo bassi e carta prepagata",
+                lastCheckedAt: "2026-12-21"
+            },
+            {
+                title: "I pagamenti nel commercio elettronico in parole semplici",
+                organization: "Banca d'Italia",
+                url: "https://www.bancaditalia.it/pubblicazioni/guide-bi/guida-pagamenti-comm-elettronico/guide-BI-i-pagamenti-nel-commercio-elettronico-ITA.pdf",
+                type: "official",
+                usedFor: "Chargeback e sicurezza dei pagamenti online",
+                lastCheckedAt: "2026-12-21"
+            },
+            {
+                title: "Codice del consumo (artt. 52 e 59)",
+                organization: "Normattiva",
+                url: "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2005-09-06;206",
+                type: "official",
+                usedFor: "Recesso di 14 giorni negli acquisti a distanza",
+                lastCheckedAt: "2026-12-21"
+            },
         ],
-        lastReviewedAt: "2026-05-15",
+        lastReviewedAt: "2026-12-21",
         badges: ["Sicurezza", "Privacy"]
     },
     {
@@ -1341,41 +1414,75 @@ export const LIFE_HACKS: LifeHack[] = [
         badges: ["Evita errore", "Soldi"]
     },
     {
-        title: "Controllare abbonamenti Apple/Google/PayPal",
+        title: "Disdire abbonamenti Apple, Google Play e PayPal",
         slug: "controllare-abbonamenti-digitali",
         category: "soldi",
         target: ["cittadini", "studenti"],
         difficulty: "facile",
         time: "5 minuti",
-        benefit: "Smetti di pagare per servizi che non usi",
-        summary: "Verifica periodicamente le liste di pagamenti ricorrenti nascoste nelle impostazioni dei tuoi account.",
-        whyUseful: "Spesso attiviamo prove gratuite e dimentichiamo di disdirle. 5€ al mese per 3 anni sono 180€ buttati.",
+        benefit: "Trovi i rinnovi attivi e smetti di pagare quello che non usi",
+        summary: "Su iPhone: Impostazioni, il tuo nome, Abbonamenti. Su Android: Google Play. Su PayPal: Pagamenti automatici. È gratis e bastano 5 minuti.",
+        whyUseful: "Una prova gratuita non disdetta diventa un addebito a ogni rinnovo. Per esempio: 5 euro al mese dimenticati per 3 anni sono 180 euro.",
         steps: [
-            "Su iPhone: Impostazioni -> Tuo Nome -> Abbonamenti",
-            "Su Android: Play Store -> Profilo -> Pagamenti e abbonamenti",
-            "Su PayPal: Impostazioni -> Pagamenti -> Pagamenti automatici",
-            "Disdici tutto quello che non ricordi di usare quotidianamente"
+            "iPhone o iPad: apri Impostazioni, tocca il tuo nome e poi «Abbonamenti». Scegli l'abbonamento e tocca «Annulla abbonamento»: se il tasto non c'è o vedi una scadenza scritta in rosso, è già annullato.",
+            "Senza iPhone: per un abbonamento fatturato da Apple entra su account.apple.com con il tuo Apple Account e segui le istruzioni.",
+            "Android: apri Google Play con l'account Google giusto, tocca l'icona del profilo, poi «Pagamenti e abbonamenti» e «Abbonamenti». Scegli il servizio e tocca «Annulla abbonamento».",
+            "PayPal: dal sito apri Impostazioni, Pagamenti, «Pagamenti automatici», scegli il commerciante e annulla. Poi controlla se con lui hai ancora un contratto attivo.",
+            "Abbonamenti presi sul sito di un servizio (streaming, palestra, software) e pagati con carta o conto: disdici lì, secondo il contratto, e salva la conferma. Con la banca puoi revocare l'autorizzazione ai pagamenti successivi, ma il contratto non si chiude da solo.",
+            "Addebito diretto sul conto (SDD): di norma puoi farti rimborsare entro 8 settimane dall'addebito. Per fermare il prossimo, revoca l'ordine entro la fine del giorno lavorativo prima.",
+            "Contratto appena concluso online: di norma hai 14 giorni per recedere, con eccezioni (per esempio un contenuto digitale che hai chiesto di avere subito). Nei contratti online conclusi dal 19 giugno 2026 in poi il sito deve offrire la funzione «recedere dal contratto qui».",
         ],
-        whatYouNeed: ["Smartphone", "Account PayPal"],
-        officialLinks: ["paypalRisoluzioni"],
+        whatYouNeed: [
+            "Il telefono o il computer con i tuoi account",
+            "Le credenziali Apple, Google o PayPal",
+            "Per gli abbonamenti presi sul sito di un servizio: l'email di conferma o il contratto",
+        ],
+        officialLinks: ["appleAnnullaAbbonamento", "appleRimborsi", "googlePlayAbbonamenti"],
         commonErrors: [
-            "Cercare di disdire dall'app del servizio invece che dal gestore pagamenti",
-            "Pensare che basti cancellare l'app per fermare il pagamento"
+            "Cancellare l'app e credere di aver disdetto: l'abbonamento resta attivo",
+            "Cercare nell'account sbagliato: un secondo Apple Account o un altro indirizzo Google",
+            "Disdire una prova gratuita all'ultimo minuto: Apple chiede di annullare almeno 24 ore prima della fine",
         ],
         limitations: [
-            "Alcuni abbonamenti fatti via web non appaiono in queste liste"
+            "Le liste di Apple e Google mostrano solo quello che paghi tramite loro",
+            "Disdire ferma i rinnovi ma non restituisce quanto già pagato. Per un addebito Apple puoi chiedere il rimborso su reportaproblem.apple.com: la richiesta non è sempre accolta",
         ],
+        relatedGuides: ["modulo-18-consumatori/recesso-entro-14-giorni-guida"],
         sources: [
             {
-                title: "Gestione abbonamenti",
-                organization: "Altroconsumo",
-                url: "https://www.altroconsumo.it/",
-                type: "nonprofit",
-                usedFor: "Consigli risparmio",
-                lastCheckedAt: "2026-05-15"
-            }
+                title: "Annullare un abbonamento Apple",
+                organization: "Apple",
+                url: "https://support.apple.com/it-it/118428",
+                type: "official",
+                usedFor: "Percorsi su iPhone e web, prova gratuita",
+                lastCheckedAt: "2026-12-21"
+            },
+            {
+                title: "Annullare, sospendere o modificare un abbonamento su Google Play",
+                organization: "Google",
+                url: "https://support.google.com/googleplay/answer/7018481?hl=it",
+                type: "official",
+                usedFor: "Disdetta su Android, app disinstallata, account giusto",
+                lastCheckedAt: "2026-12-21"
+            },
+            {
+                title: "D.Lgs. 27 gennaio 2010, n. 11 (artt. 5, 13, 14, 17)",
+                organization: "Normattiva",
+                url: "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2010-01-27;11",
+                type: "official",
+                usedFor: "Revoca dei pagamenti e rimborso degli addebiti diretti",
+                lastCheckedAt: "2026-12-21"
+            },
+            {
+                title: "Codice del consumo (artt. 52, 54-bis, 59)",
+                organization: "Normattiva",
+                url: "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2005-09-06;206",
+                type: "official",
+                usedFor: "Recesso nei contratti a distanza e funzione di recesso online",
+                lastCheckedAt: "2026-12-21"
+            },
         ],
-        lastReviewedAt: "2026-05-15",
+        lastReviewedAt: "2026-12-21",
         badges: ["Soldi", "Risparmia tempo"]
     },
     {
@@ -1758,41 +1865,76 @@ export const LIFE_HACKS: LifeHack[] = [
         badges: ["Evita errore", "Documenti"]
     },
     {
-        title: "Cambio password dopo phishing",
+        title: "Hai cliccato un link di phishing? Cosa fare subito",
         slug: "cambio-password-dopo-phishing",
         category: "sicurezza",
         target: ["cittadini", "victims"],
         difficulty: "media",
-        time: "5 minuti",
-        benefit: "Blocchi l'hacker prima che possa fare danni",
-        summary: "Se hai cliccato su un link sospetto e inserito i dati, devi agire in pochi secondi.",
-        whyUseful: "Molti truffatori non usano i dati subito, ma aspettano la notte. Se cambi la password immediatamente e attivi la 2FA, rendi i dati rubati inutili.",
+        time: "10 minuti",
+        benefit: "Chiudi l'accesso a chi ha avuto i tuoi dati",
+        summary: "Hai inserito la password? Cambiala subito dall'app o dal sito veri, a partire dall'email, e attiva l'accesso in due passaggi. Con i dati della carta chiama la banca.",
+        whyUseful: "Con la password un truffatore può entrare, cambiare email e telefono di recupero e usare il tuo account per colpire altri. Più fai in fretta, meno danni può fare.",
         steps: [
-            "Vai sul sito VERO (non quello del link!) e cambia la password",
-            "Se il sito è lo stesso di altri servizi (es. stessa password per email e social), cambiale tutte",
-            "Disconnetti tutte le sessioni attive",
-            "Controlla se sono stati aggiunti numeri di telefono o email di recupero non tuoi"
+            "Solo cliccato, senza scrivere dati né aprire file? Chiudi la pagina. Se hai scaricato o aperto qualcosa, fai prima una scansione antivirus.",
+            "Cambia la password entrando dall'app o digitando tu l'indirizzo del sito, mai dal link ricevuto.",
+            "Cambia prima la password dell'email, perché serve a recuperare gli altri account, poi quelle uguali o simili usate altrove.",
+            "Nelle impostazioni di sicurezza esci dai dispositivi che non riconosci e controlla email e telefono di recupero, inoltri e risposte automatiche della posta.",
+            "Attiva l'accesso in due passaggi o una passkey, dove disponibile.",
+            "Hai dato i dati della carta o dell'home banking? Chiama la banca, blocca la carta e controlla i movimenti.",
+            "Hai inserito le credenziali SPID? Chiedi subito la sospensione al tuo gestore di identità digitale, poi fai denuncia e mandagliene copia entro 30 giorni: se non la riceve, riattiva l'identità.",
+            "Conserva il messaggio con mittente e link e segnalalo alla Polizia Postale. Se hai avuto un danno, sporgi denuncia: la segnalazione online non la sostituisce.",
         ],
-        whatYouNeed: ["Accesso al sito ufficiale"],
-        officialLinks: ["commissariatodips"],
+        whatYouNeed: [
+            "Un dispositivo di cui ti fidi",
+            "L'accesso all'app o al sito ufficiale",
+            "Il numero della banca, se hai dato dati di pagamento",
+        ],
+        officialLinks: ["psSegnalaOnline", "garantePhishing", "googleAccountCompromesso", "microsoftAccountCompromesso", "spidAssistenzaIdp"],
         commonErrors: [
-            "Pensare 'vabbè, ormai hanno i dati' e non fare nulla",
-            "Cambiare solo la password del sito fake (che non serve a nulla)"
+            "Cambiare la password dal link del messaggio: consegni anche quella nuova",
+            "Cambiare solo la password del sito imitato e lasciare la stessa su email e altri servizi",
+            "Fidarsi di chi chiama subito dopo, dicendosi della banca o della polizia, e chiede codici o bonifici",
         ],
         limitations: [
-            "Se l'hacker è stato più veloce di te a cambiarti l'email di recupero, devi contattare l'assistenza"
+            "Se non riesci più a entrare, usa la procedura di recupero del servizio: Google e Microsoft hanno pagine dedicate",
+            "Cambiare password non annulla messaggi o pagamenti già partiti: avvisa i contatti e controlla conto e carta",
         ],
+        relatedGuides: ["modulo-03-truffe-phishing/riconoscere-phishing-basi"],
         sources: [
             {
-                title: "Cosa fare in caso di phishing",
-                organization: "Polizia Postale",
-                url: "https://www.commissariatodips.it/",
+                title: "Phishing",
+                organization: "Garante per la protezione dei dati personali",
+                url: "https://www.garanteprivacy.it/temi/cybersecurity/phishing",
                 type: "official",
-                usedFor: "Guida emergenza",
-                lastCheckedAt: "2026-05-15"
-            }
+                usedFor: "Come riconoscere il phishing e proteggere le credenziali",
+                lastCheckedAt: "2026-12-21"
+            },
+            {
+                title: "Proteggi un Account Google violato o compromesso",
+                organization: "Google",
+                url: "https://support.google.com/accounts/answer/6294825?hl=it",
+                type: "official",
+                usedFor: "Dispositivi, recupero e verifica in due passaggi",
+                lastCheckedAt: "2026-12-21"
+            },
+            {
+                title: "Come ripristinare un account Microsoft violato o compromesso",
+                organization: "Microsoft",
+                url: "https://support.microsoft.com/it-it/accounts-billing/manage/how-to-recover-a-hacked-or-compromised-microsoft-account",
+                type: "official",
+                usedFor: "Antivirus, password, inoltri e risposte automatiche",
+                lastCheckedAt: "2026-12-21"
+            },
+            {
+                title: "Obblighi dei gestori e dei titolari SPID",
+                organization: "AgID",
+                url: "https://www.agid.gov.it/sites/default/files/repository_files/regole_tecniche/obblighi_dei_gestori_e_dei_titolari.pdf",
+                type: "official",
+                usedFor: "Sospensione dell'identità digitale e denuncia entro 30 giorni",
+                lastCheckedAt: "2026-12-21"
+            },
         ],
-        lastReviewedAt: "2026-05-15",
+        lastReviewedAt: "2026-12-21",
         badges: ["Sicurezza", "Urgente"]
     },
     {
@@ -2554,41 +2696,58 @@ export const LIFE_HACKS: LifeHack[] = [
         badges: ["Documenti", "Evita errore"]
     },
     {
-        title: "Ricevuta NASpI (Disoccupazione)",
+        title: "Ricevuta NASpI: dove trovarla sul sito INPS",
         slug: "ricevuta-naspi",
         category: "lavoro",
         target: ["lavoratori"],
         difficulty: "facile",
-        time: "2 minuti",
-        benefit: "Verifica immediata che la domanda sia partita",
-        summary: "Dopo aver fatto domanda di disoccupazione, scarica la ricevuta col protocollo INPS.",
-        whyUseful: "Serve per dimostrare al centro per l'impiego che sei disoccupato e per controllare quando arriverà il primo pagamento.",
+        time: "3 minuti",
+        benefit: "Hai la prova che la domanda è arrivata all'INPS",
+        summary: "Nel servizio NASpI dell'INPS apri «Consultazione domande» e scarica il PDF «Ricevuta della Domanda Inviata», con il protocollo. Serve SPID, CIE o CNS.",
+        whyUseful: "La ricevuta mostra la data di invio e il protocollo: ti servono per seguire la pratica, parlare con il patronato e fare reclamo se qualcosa non torna.",
         steps: [
-            "Accedi al portale INPS",
-            "Vai in 'Le mie domande'",
-            "Scarica il PDF della ricevuta NASpI",
-            "Controlla che lo stato sia 'Inviata' o 'In lavorazione'"
+            "Sul sito INPS cerca «NASpI», apri la scheda «NASpI: indennità mensile di disoccupazione», premi «Utilizza il servizio» e accedi con SPID, CIE o CNS.",
+            "Apri «Consultazione domande»: l'elenco mostra data di invio, protocollo, data di fine lavoro, stato e chi ha inviato la domanda (tu, patronato o Contact Center).",
+            "Nella colonna «Azioni» premi il pulsante con la freccia e scarica il PDF «Ricevuta della Domanda Inviata».",
+            "Controlla lo stato: se la domanda è in bozza non è stata inviata. Riaprila dal servizio di invio e trasmettila.",
+            "Domanda fatta con un patronato? Chiedi la ricevuta con il protocollo e controlla comunque che compaia nell'elenco.",
+            "L'esito arriva con una lettera all'indirizzo indicato e un SMS; la lettera è anche nella Cassetta postale online. Dall'app INPS Mobile, «Esiti NASpI», puoi vedere esito e calcolo.",
+            "Ricorda le scadenze: di regola la domanda va presentata entro 68 giorni dalla fine del lavoro, e nei 15 giorni dopo l'invio vai al Centro per l'impiego per il patto di servizio.",
         ],
-        whatYouNeed: ["SPID o CIE"],
-        officialLinks: ["naspiServizio"],
+        whatYouNeed: [
+            "SPID, CIE o CNS",
+            "La domanda NASpI già inviata, o il nome del patronato che l'ha inviata",
+        ],
+        officialLinks: ["naspiServizio", "inpsTutorialNaspiRicevuta", "naspiDomanda", "inpsElencoPatronati"],
         commonErrors: [
-            "Pensare che la domanda fatta al CAF sia automatica (controlla sempre sul tuo profilo INPS)",
-            "Perdere il numero di protocollo"
+            "Salvare la domanda in bozza e credere di averla inviata",
+            "Affidarsi al patronato senza controllare che la domanda risulti inviata",
+            "Non salvare il PDF: il protocollo serve anche dopo",
         ],
         limitations: [
-            "I tempi di elaborazione possono essere lunghi (anche 1-2 mesi)"
+            "La ricevuta prova l'invio, non l'accoglimento: l'esito arriva con il provvedimento dell'INPS",
+            "L'INPS indica un termine ordinario di 30 giorni per il provvedimento: se passa senza notizie, chiedi al patronato o al Contact Center (803 164 gratis da rete fissa, 06 164 164 da mobile)",
         ],
+        relatedGuides: ["modulo-10-lavoro-disoccupazione/come-fare-domanda-naspi"],
         sources: [
             {
-                title: "Guida NASpI",
+                title: "NASpI: indennità mensile di disoccupazione",
                 organization: "INPS",
-                url: "https://www.inps.it/",
+                url: "https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.50593.naspi-indennit-mensile-di-disoccupazione.html",
                 type: "official",
-                usedFor: "Procedura",
-                lastCheckedAt: "2026-05-15"
-            }
+                usedFor: "Termini della domanda, centro per l'impiego e tempi",
+                lastCheckedAt: "2026-12-21"
+            },
+            {
+                title: "Tutorial NASpI: consultazione domande",
+                organization: "INPS",
+                url: "https://www.inps.it/content/dam/inps-site/pdf/allegati/INPS_Template_Tutorial%20del%20servizio_NASpI_Dis-coll_Consultazione_domande.pdf",
+                type: "official",
+                usedFor: "Ricevuta, stato della domanda, esito e app",
+                lastCheckedAt: "2026-12-21"
+            },
         ],
-        lastReviewedAt: "2026-05-15",
+        lastReviewedAt: "2026-12-21",
         badges: ["Lavoro", "Soldi"]
     },
     {

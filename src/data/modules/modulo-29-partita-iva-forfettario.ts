@@ -3,7 +3,7 @@ import { published, src, ol } from './civicPublished';
 
 export const modulo_29_partita_iva_forfettario: Module = {
     id: 'modulo-29-partita-iva-forfettario',
-    lastUpdated: '2026-11-25',
+    lastUpdated: '2026-12-21',
     title: 'Partita IVA e forfettario',
     description: 'Apertura, variazione e chiusura della partita IVA, orientamento al regime forfetario, F24 telematico e iscrizione alla Gestione separata INPS. Procedure da completare sui siti Ade e INPS.',
     category: 'soldi',
@@ -194,48 +194,56 @@ export const modulo_29_partita_iva_forfettario: Module = {
                 src('Estratto conto contributivo', 'INPS', 'https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.consultazione-estratto-conto-contributivo-previdenziale-50119.consultazione-estratto-conto-contributivo-previdenziale.html'),
             ],
         }),
-        published({
-            id: 'concordato-preventivo-biennale-cpb',
-            slug: 'concordato-preventivo-biennale-cpb-regole-scadenze',
-            title: 'Concordato Preventivo Biennale: regole e scadenza al 2 novembre',
-            category: 'soldi',
-            audience: ['lavoratori'],
-            level: 'intermedia',
-            estimatedMinutes: 14,
-            mainEntity: 'Agenzia delle Entrate',
-            summary: 'Patto biennale con il fisco per le partite IVA soggette agli ISA. I forfettari non possono aderire: dal 2025 il Concordato non è più disponibile per loro. Reddito concordato detassato sulle eccedenze, stop visti di conformità e ravvedimento speciale.',
-            steps: [
-                'Accedi al tuo Cassetto Fiscale sul sito dell’Agenzia delle Entrate o consulta il tuo consulente per visualizzare la proposta di reddito concordato formulata per gli anni 2026 e 2027.',
-                'Verifica di non avere debiti tributari o previdenziali superiori a 5.000 euro (salvo rateizzazioni in regola, che consentono comunque l’accesso).',
-                'Valuta il vantaggio economico: se accetti, il reddito effettivo superiore a quello concordato non viene tassato né genera maggiori imposte.',
-                'Approfitta dei benefici premiali: esonero dal visto di conformità per compensazioni di crediti IVA (fino a 100.000€) e imposte dirette (fino a 70.000€), oltre a una riduzione di 2 anni dei termini per gli accertamenti tributari e all’esclusione dagli accertamenti basati su presunzioni semplici.',
-                'Invia l’adesione entro lunedì 2 novembre 2026 (il 31 ottobre cade di sabato, determinando lo slittamento automatico) tramite allegato al Modello Redditi 2026.',
-            ],
-            commonErrors: [
-                'Pensare che il CPB sia obbligatorio: è una facoltà facoltativa del contribuente',
-                'Dimenticare di verificare debiti fiscali pregressi non saldati prima dell’invio',
-            ],
-            dontDo: [
-                'Non aderire alla cieca senza aver stimato le entrate del prossimo biennio: il reddito concordato è dovuto anche in caso di calo del fatturato',
-            ],
-            checklist: [
-                'Proposta CPB scaricata dal Cassetto Fiscale',
-                'Debiti tributari inferiori a 5.000€ verificati',
-                'Adesione inviata telematicamente entro il 2 novembre',
-            ],
-            faqs: [
-                { q: 'Cosa succede se guadagno di più rispetto alla cifra concordata?', a: 'Il maggior reddito conseguito rispetto a quello concordato con l’Agenzia delle Entrate non è soggetto a ulteriori imposte sui redditi né a ulteriori contributi previdenziali, salvo che tu scelga di versarli sul reddito effettivo.' },
-                { q: 'I forfettari possono aderire al Concordato Preventivo Biennale?', a: 'No. Il Concordato è riservato alle partite IVA soggette agli ISA. Per i contribuenti in regime forfettario non è più disponibile.' },
-                { q: 'Posso regolarizzare gli anni passati?', a: 'Sì: l’adesione al CPB permette di accedere al ravvedimento speciale con imposta sostitutiva agevolata per gli anni dal 2020 al 2023.' },
-            ],
-            officialLinksV2: [
-                ol('adeConcordatoPreventivo2026', 'Circolare e istruzioni Concordato Preventivo Biennale', []),
-                ol('adeForfettario', 'Requisiti forfettario e CPB', []),
-            ],
-            sources: [
-                src('Concordato Preventivo Biennale — Circolare n. 8/E', 'Agenzia delle Entrate', 'https://www.agenziaentrate.gov.it/portale/concordato-preventivo-biennale', 'Istruzioni operative e regole premiali'),
-            ],
-        }),
+        {
+            ...published({
+                id: 'concordato-preventivo-biennale-cpb',
+                slug: 'concordato-preventivo-biennale-cpb-regole-scadenze',
+                title: 'Concordato Preventivo Biennale 2026-2027: regole e cosa fare ora',
+                category: 'soldi',
+                audience: ['lavoratori'],
+                level: 'intermedia',
+                estimatedMinutes: 14,
+                mainEntity: 'Agenzia delle Entrate',
+                summary: 'Patto biennale con il Fisco per le partite IVA con ISA. L’adesione per il 2026-2027 si è chiusa il 2 novembre 2026: ecco cosa fare ora, che tu abbia aderito o no.',
+                steps: [
+                    'Se hai aderito entro il 2 novembre 2026, conserva la ricevuta di invio e la proposta accettata: il reddito concordato vale per il 2026 e il 2027.',
+                    'Calcola imposte e contributi sul reddito concordato. Se guadagni di più, l’eccedenza non è tassata; se guadagni meno, paghi comunque sul concordato.',
+                    'Usa i benefici: niente visto di conformità per compensare crediti IVA fino a 70.000 € e imposte dirette e IRAP fino a 50.000 € l’anno, rimborsi IVA fino a 70.000 € senza visto né garanzia, niente accertamenti basati su presunzioni semplici e termini di accertamento ridotti di almeno un anno.',
+                    'Se avevi aderito anche per il 2024-2025 le soglie salgono a 100.000 € (crediti e rimborsi IVA) e 70.000 € (imposte dirette e IRAP) e i termini si riducono di due anni. Puoi anche sanare il 2020-2023 con un’imposta sostitutiva, in unica soluzione dal 1° gennaio al 15 marzo 2027 o in massimo 10 rate mensili con interessi.',
+                    'Se non hai aderito, dichiari e paghi le imposte sul reddito effettivo, come sempre. Al 21 dicembre 2026 non risultano riaperture per il 2026-2027.',
+                ],
+                commonErrors: [
+                    'Credere di poter ancora aderire per il 2026-2027: il termine è scaduto il 2 novembre 2026',
+                    'Applicare le soglie più alte del rinnovo anche a chi aderisce per la prima volta',
+                ],
+                dontDo: [
+                    'Non ignorare le comunicazioni dell’Agenzia: se non paghi entro 60 giorni le somme chieste dal controllo automatico, decadi dal Concordato',
+                    'Non dichiarare dati diversi da quelli usati per calcolare la proposta: è una causa di decadenza',
+                ],
+                checklist: [
+                    'Ricevuta dell’invio con l’adesione (entro il 2 novembre 2026) conservata',
+                    'Saldo e acconti calcolati sul reddito concordato',
+                    'Solo se hai rinnovato: deciso sul ravvedimento 2020-2023 entro il 15 marzo 2027',
+                ],
+                faqs: [
+                    { q: 'Posso ancora aderire al Concordato 2026-2027?', a: 'No. Il termine, spostato al 2 novembre 2026 perché il 31 ottobre era sabato, è scaduto e al 21 dicembre non risultano riaperture. Di norma il termine per aderire è il 30 settembre del primo anno del biennio.' },
+                    { q: 'Cosa succede se guadagno di più rispetto alla cifra concordata?', a: 'Il maggior reddito rispetto a quello concordato non è soggetto a ulteriori imposte sui redditi né a ulteriori contributi previdenziali, salvo che tu scelga di versare i contributi sul reddito effettivo.' },
+                    { q: 'E se guadagno molto meno?', a: 'Paghi comunque sul reddito concordato. Il Concordato cessa solo per gli eventi straordinari indicati dal decreto ministeriale, se riducono il reddito o il valore della produzione di oltre il 30% rispetto a quanto concordato.' },
+                    { q: 'I forfettari possono aderire al Concordato Preventivo Biennale?', a: 'No. Il Concordato è riservato alle partite IVA soggette agli ISA. Per i contribuenti in regime forfettario non è più disponibile.' },
+                    { q: 'Posso regolarizzare gli anni passati?', a: 'Solo se avevi aderito per il 2024-2025 e hai rinnovato per il 2026-2027: puoi sanare il 2020-2023 con un’imposta sostitutiva, da pagare dal 1° gennaio al 15 marzo 2027 o in massimo 10 rate mensili. Per il 2020 e il 2021 l’imposta è ridotta del 30%.' },
+                ],
+                officialLinksV2: [
+                    ol('adeConcordatoPreventivo2026', 'Pagina e circolare sul Concordato Preventivo Biennale', []),
+                    ol('adeForfettario', 'Requisiti del regime forfettario, escluso dal CPB', []),
+                ],
+                sources: [
+                    { title: 'Circolare n. 8/E del 6 ottobre 2026: Concordato Preventivo Biennale', organization: 'Agenzia delle Entrate', url: 'https://www.agenziaentrate.gov.it/portale/documents/20143/10360006/Circolare+n.+8+del+6+ottobre+2026+(CBP).pdf/b9eb6625-912e-36f2-6895-c889f500b8a1?t=1791276708518', type: 'official', usedFor: 'Benefici, decadenza, cessazione e ravvedimento 2020-2023', lastCheckedAt: '2026-12-21' },
+                    { title: 'Concordato preventivo biennale 2026-2027: adesione entro il 2 novembre', organization: 'Agenzia delle Entrate', url: 'https://www.agenziaentrate.gov.it/portale/-/concordato-preventivo-biennale-pronta-la-circolare-guida-dell-agenzia.-per-il-biennio-2026-2027-adesione-entro-il-prossimo-2-novembre', type: 'official', usedFor: 'Termine di adesione', lastCheckedAt: '2026-12-21' },
+                    { title: 'Concordato Preventivo Biennale', organization: 'Agenzia delle Entrate', url: 'https://www.agenziaentrate.gov.it/portale/concordato-preventivo-biennale', type: 'official', usedFor: 'Pagina ufficiale dell’istituto', lastCheckedAt: '2026-12-21' },
+                ],
+            }),
+            lastReviewedAt: '2026-12-21',
+        },
         published({
             id: 'fatturazione-elettronica-specifiche-1-10',
             slug: 'fatturazione-elettronica-2027-specifiche-1-10-codice-rf21',

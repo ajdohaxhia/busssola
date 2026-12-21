@@ -36,7 +36,7 @@ export default function EnglishSpidCieWalletPage() {
         author: { '@type': 'Person', name: 'Adelajdo Haxhiaj' },
         publisher: { '@type': 'Organization', name: 'Busssola' },
         datePublished: '2026-10-15',
-        dateModified: '2026-11-08',
+        dateModified: '2026-12-21',
     }
 
     const faqSchema = {
@@ -236,6 +236,14 @@ export default function EnglishSpidCieWalletPage() {
                         className="inline-flex items-center gap-1 text-muted hover:text-foreground"
                     >
                         {c.sourceSpidLabel}
+                    </a>
+                    <a
+                        href="https://innovazione.gov.it/notizie/articoli/it-wallet-su-io-il-portafoglio-pubblico-digitale-e-disponibile-per-tutti/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 text-muted hover:text-foreground"
+                    >
+                        {c.sourceWalletLabel}
                     </a>
                 </div>
             </div>

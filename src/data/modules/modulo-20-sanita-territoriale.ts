@@ -2,7 +2,7 @@ import { Module } from '@/types';
 
 export const modulo_20_sanita_territoriale: Module = {
     id: 'modulo-20-sanita-territoriale',
-    lastUpdated: '2026-11-25',
+    lastUpdated: '2026-12-21',
     title: 'Modulo 20: Sanità Territoriale',
     description: 'Guida ai servizi sanitari di base e specialistici vicini a te: dal medico di famiglia ai centri di salute mentale.',
     category: 'sanita',
@@ -513,37 +513,136 @@ export const modulo_20_sanita_territoriale: Module = {
         {
             id: 'tessera-sanitaria-smarrita',
             slug: 'tessera-sanitaria-smarrita-cosa-fare',
-            title: 'Tessera sanitaria smarrita',
+            title: 'Tessera sanitaria smarrita o rubata: come rifarla',
             category: 'sanita',
             audience: ['cittadini'],
             level: 'base',
             estimatedMinutes: 5,
-            summary: 'Come richiedere il duplicato della tessera sanitaria o del tesserino del codice fiscale.',
+            summary: 'Il duplicato è gratuito: lo chiedi online nell\'area riservata dell\'Agenzia delle Entrate con SPID, CIE o CNS, oppure via PEC, in ufficio o all\'ASL.',
             status: 'published',
             qualityGatePassed: true,
-            lastReviewedAt: '2026-05-16',
+            lastReviewedAt: '2026-12-21',
             mainEntity: 'Agenzia delle Entrate',
-            synthesis: 'Procedura per ottenere una nuova tessera in caso di furto, smarrimento o deterioramento.',
+            question: 'Ho perso la tessera sanitaria: come ne ottengo una nuova?',
+            synthesis: 'Per furto, smarrimento, deterioramento o mancato recapito puoi chiedere una nuova tessera. Arriva per posta in circa 3/4 settimane; nel frattempo puoi stampare la copia o il certificato.',
+            whenToDo: 'Subito dopo furto o smarrimento, oppure se la tessera è rovinata o non ti è mai arrivata.',
+            whereToDo: 'Online (area riservata dell\'Agenzia delle Entrate), via PEC, in un ufficio dell\'Agenzia su appuntamento o alla tua ASL.',
+            estimatedCosts: 'Gratuito',
+            timeToComplete: 'Circa 3/4 settimane per la consegna per posta',
+            prerequisites: [
+                'Avere già il codice fiscale e l\'iscrizione al Servizio sanitario nazionale'
+            ],
+            whatToPrepare: [
+                'SPID, CIE o CNS per la richiesta online',
+                'Senza identità digitale: modello AA4/8 compilato e copia di un documento',
+                'L\'eventuale denuncia di furto o smarrimento'
+            ],
             steps: [
-                'Accedi al sito dell\'Agenzia delle Entrate con SPID/CIE',
-                'Cerca il servizio "Richiesta duplicato della Tessera Sanitaria"',
-                'Inserisci il codice fiscale e conferma i dati',
-                'In alternativa, recati presso uno sportello della tua ASL o dell\'Agenzia delle Entrate',
-                'La nuova tessera verrà spedita all\'indirizzo di residenza registrato'
+                'In caso di furto o smarrimento l\'Agenzia consiglia di fare denuncia alle autorità',
+                'Entra nell\'area riservata dell\'Agenzia delle Entrate con SPID, CIE o CNS e apri il servizio "Riemissione della Tessera Sanitaria"',
+                'Controlla l\'indirizzo di consegna e invia la richiesta (un indirizzo diverso dalla residenza è ammesso solo in casi particolari)',
+                'Mentre aspetti, stampa l\'anteprima della nuova tessera o scarica il certificato cartaceo (area riservata, Sistema TS o ASL)',
+                'Senza SPID, CIE o CNS: invia via PEC a un ufficio dell\'Agenzia il modello AA4/8 con la copia del documento (non serve se firmi digitalmente)',
+                'In alternativa vai in un ufficio dell\'Agenzia delle Entrate con appuntamento, oppure alla tua ASL'
+            ],
+            officialLinksV2: [
+                {
+                    sourceId: 'adeTesseraSanitaria',
+                    label: 'Tessera sanitaria: duplicato (Agenzia delle Entrate)',
+                    useWhen: 'Per leggere le regole e accedere alla richiesta online',
+                    beforeOpening: ['SPID, CIE o CNS']
+                },
+                {
+                    sourceId: 'sistemaTsDuplicato',
+                    label: 'Sistema Tessera Sanitaria: nuova tessera e certificato',
+                    useWhen: 'Per scaricare la copia della tessera; il duplicato con microchip si chiede all\'Agenzia delle Entrate',
+                    beforeOpening: ['SPID, CIE o TS-CNS attivata']
+                },
+                {
+                    sourceId: 'adeDuplicatoTsCf',
+                    label: 'Duplicato del tesserino del codice fiscale senza accesso',
+                    useWhen: 'Solo se hai il tesserino del codice fiscale e non la tessera sanitaria',
+                    beforeOpening: [
+                        'Codice fiscale o dati anagrafici',
+                        'Dati della dichiarazione dell\'anno precedente'
+                    ]
+                }
+            ],
+            commonErrors: [
+                'Confondere la tessera sanitaria con il tesserino verde del codice fiscale, che non dà diritto all\'assistenza sanitaria',
+                'Continuare a usare la vecchia TS-CNS come identità online: la richiesta di duplicato la disattiva',
+                'Pagare siti privati per il duplicato: la tessera sanitaria è gratuita',
+                'Aspettare la nuova tessera per comprare i farmaci: per il Servizio sanitario nazionale conta il codice fiscale sulla ricetta'
+            ],
+            ifYouHaveProblems: [
+                'Devi partire per l\'estero senza tessera: chiedi alla ASL il certificato sostitutivo della tessera europea (TEAM)',
+                'La nuova tessera non arriva: controlla l\'indirizzo in Anagrafe Tributaria; puoi chiedere la riemissione anche per mancato recapito',
+                'Sulla tessera ci sono dati sbagliati: se sei residente rivolgiti al Comune; se l\'errore è solo sulla tessera, all\'Agenzia delle Entrate'
+            ],
+            whoCanHelp: [
+                'Agenzia delle Entrate: 800.90.96.96',
+                'Sistema Tessera Sanitaria: numero verde 800 030 070, lun-sab 8-20',
+                'La tua ASL'
             ],
             checklist: [
-                'Accesso effettuato',
-                'Richiesta inviata',
-                'Indirizzo verificato'
+                'Ho fatto denuncia, se è stato un furto o uno smarrimento',
+                'Ho inviato la richiesta del duplicato',
+                'Ho controllato l\'indirizzo di consegna',
+                'Ho stampato la copia o il certificato, se mi serve subito'
+            ],
+            faqs: [
+                { q: 'Quanto costa il duplicato della tessera sanitaria?', a: 'Niente: la tessera sanitaria è gratuita.' },
+                { q: 'In quanto tempo arriva la nuova tessera sanitaria?', a: 'Arriva solo per posta, in circa 3/4 settimane, all\'indirizzo registrato in Anagrafe Tributaria.' },
+                { q: 'Posso avere subito una copia della tessera?', a: 'Sì: nell\'area riservata dell\'Agenzia delle Entrate puoi stampare l\'anteprima della tessera richiesta o l\'ultima tessera valida. Il certificato cartaceo si scarica anche da Sistema TS o si chiede alla ASL.' },
+                { q: 'Come faccio senza SPID, CIE o CNS?', a: 'Invia via PEC il modello AA4/8 con la copia di un documento (non serve se firmi digitalmente) a un ufficio dell\'Agenzia delle Entrate, oppure vai in ufficio con appuntamento o alla tua ASL.' },
+                { q: 'Posso chiedere il duplicato per mio figlio minorenne?', a: 'Sì, con le stesse modalità. Per farlo online devi prima chiedere l\'abilitazione a operare per conto del minore.' },
+                { q: 'Quante richieste di duplicato online posso fare?', a: 'Il portale Sistema Tessera Sanitaria indica una sola richiesta online per la stessa persona nello stesso anno solare.' }
+            ],
+            relatedLessons: [
+                'tessera-sanitaria-europea',
+                'tessera-sanitaria-ssn',
+                'codice-fiscale-fiscale-focus'
             ],
             sources: [
                 {
-                    title: 'Duplicato Tessera Sanitaria',
+                    title: 'La tessera sanitaria',
                     organization: 'Agenzia delle Entrate',
-                    url: 'https://www.agenziaentrate.gov.it/',
+                    url: 'https://www.agenziaentrate.gov.it/portale/la-tessera-sanitaria1',
                     type: 'official',
-                    usedFor: 'Procedura duplicato',
-                    lastCheckedAt: '2026-05-16'
+                    usedFor: 'Gratuità, duplicato, denuncia, minori, tessera europea, errori nei dati',
+                    lastCheckedAt: '2026-12-21'
+                },
+                {
+                    title: 'Guida "Tessera sanitaria" (maggio 2025)',
+                    organization: 'Agenzia delle Entrate',
+                    url: 'https://www.agenziaentrate.gov.it/portale/documents/d/guest/guida_tessera_sanitaria_052025',
+                    type: 'official',
+                    usedFor: 'Servizio di riemissione, PEC con modello AA4/8, disattivazione della TS-CNS',
+                    lastCheckedAt: '2026-12-21'
+                },
+                {
+                    title: 'Codice fiscale e tessera sanitaria: domande frequenti',
+                    organization: 'Agenzia delle Entrate',
+                    url: 'https://www.agenziaentrate.gov.it/portale/codice-fiscale-e-tessera-sanitaria/risposte-alle-domande-piu-frequenti',
+                    type: 'official',
+                    usedFor: 'Consegna per posta in circa 3/4 settimane, tesserino verde',
+                    lastCheckedAt: '2026-12-21'
+                },
+                {
+                    title: 'Richiedere il duplicato della tessera sanitaria',
+                    organization: 'Sistema Tessera Sanitaria',
+                    url: 'https://sistemats1.sanita.finanze.it/portale/it/richiedere-il-duplicato-cittadini-ts',
+                    type: 'official',
+                    usedFor: 'Richiesta online una volta per anno solare, TS e TS-CNS, numero verde',
+                    lastCheckedAt: '2026-12-21'
+                },
+                {
+                    title: 'Richiesta duplicato del tesserino di codice fiscale',
+                    organization: 'Agenzia delle Entrate',
+                    url: 'https://telematici.agenziaentrate.gov.it/RichiestaDuplicatoWeb/ScegliModalita.jsp',
+                    type: 'official',
+                    usedFor: 'Servizio senza accesso, non utilizzabile da chi ha la tessera sanitaria',
+                    lastCheckedAt: '2026-12-21'
                 }
             ]
         },

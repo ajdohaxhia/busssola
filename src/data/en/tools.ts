@@ -278,7 +278,7 @@ export const EN_BENEFITS_CATALOG: BenefitCriterion[] = [
         missingCheck:
             'No application needed: INPS draws up the ranking and the municipality publishes the lists of beneficiaries.',
         officialEntity: 'MASAF / INPS / Municipalities',
-        officialUrl: 'https://www.masaf.gov.it/focus-carta-dedicata-a-te-scadenze-utilizzo',
+        officialUrl: 'https://www.masaf.gov.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/25162',
         guideUrl: '/modelli/carta-dedicata-a-te',
         legalStatus: 'temporary',
         applicabilityYear: '2026-2027',

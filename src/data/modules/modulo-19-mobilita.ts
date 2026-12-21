@@ -2,7 +2,7 @@ import { Module } from '@/types';
 
 export const modulo_19_mobilita: Module = {
     id: 'modulo-19-mobilita',
-    lastUpdated: '2026-08-27',
+    lastUpdated: '2026-12-21',
     title: 'Modulo 19: Mobilità e Veicoli',
     description: 'Gestisci le scadenze e gli adempimenti legati all\'auto e alla guida: multe, bollo e patente senza stress.',
     category: 'mobilita',
@@ -13,81 +13,156 @@ export const modulo_19_mobilita: Module = {
         {
             id: 'leggere-verbale-multa',
             slug: 'multa-come-leggere-il-verbale',
-            title: 'Multa: come leggere il verbale',
-            mainEntity: 'Comune',
+            title: 'Multa: come leggere il verbale, scadenze e ricorso',
+            mainEntity: 'Organo che ha emesso il verbale',
             category: 'mobilita',
             audience: ['cittadini'],
             level: 'base',
-            estimatedMinutes: 5,
-            summary: 'Capire le voci di una sanzione amministrativa e i termini per il pagamento ridotto.',
+            estimatedMinutes: 6,
+            estimatedCosts: 'Ricorso al Prefetto gratis; al Giudice di Pace contributo unificato da 43 €',
+            summary: 'Controlla data di notifica, violazione e punti. Hai 5 giorni per lo sconto del 30%, 60 per pagare o per il Prefetto, 30 per il Giudice di Pace.',
             status: 'published',
             qualityGatePassed: true,
-            lastReviewedAt: '2026-05-16',
-            synthesis: 'Il verbale di contravvenzione contiene informazioni cruciali: la norma violata, l\'importo della sanzione, i punti decurtati e le modalità di ricorso. È fondamentale distinguere tra la sanzione base e le spese di notifica/accertamento.',
-            prerequisites: ['Ricezione di un verbale di contestazione'],
-            whenToDo: 'Appena ricevi una multa per posta o trovi l\'avviso sul parabrezza.',
+            lastReviewedAt: '2026-12-21',
+            synthesis: 'Il verbale dice che cosa ti viene contestato: norma violata, data e luogo, importo, punti e modi per pagare o ricorrere. I termini partono dalla notifica, non dal giorno dell\'infrazione.',
+            prerequisites: [
+                'Un verbale di multa notificato (o un avviso trovato sull\'auto)'
+            ],
+            whenToDo: 'Subito: lo sconto del 30% dura solo 5 giorni.',
             doNow: [
-                'Cerca la "Data di notifica" (quella in cui hai ricevuto la raccomandata, non quella dell\'infrazione).',
-                'Verifica se è previsto lo sconto del 30% se paghi entro 5 giorni.',
-                'Controlla se c\'è l\'obbligo di comunicare i dati del conducente (per i punti della patente).',
-                'Identifica l\'organo accertatore (Polizia Locale, Carabinieri, Polizia Stradale).',
-                'Controlla la targa e il modello del veicolo per escludere errori di persona.'
+                'Segna la data di notifica',
+                'Controlla se devi comunicare i dati del conducente'
             ],
             steps: [
-                'Cerca la "Data di notifica" (quella in cui hai ricevuto la raccomandata, non quella dell\'infrazione).',
-                'Verifica se è previsto lo sconto del 30% se paghi entro 5 giorni.',
-                'Controlla se c\'è l\'obbligo di comunicare i dati del conducente (per i punti della patente).',
-                'Identifica l\'organo accertatore (Polizia Locale, Carabinieri, Polizia Stradale).',
-                'Controlla la targa e il modello del veicolo per escludere errori di persona.'
+                'Trova la data di notifica: è il giorno in cui ricevi la raccomandata. Se non la ritiri, la notifica vale comunque dopo 10 giorni dalla spedizione dell\'avviso di deposito. Con SEND conta quando apri il documento e, se non lo apri, scatta dopo un termine fisso.',
+                'Controlla che sia arrivata in tempo: di regola va notificata entro 90 giorni dall\'infrazione (100 al proprietario se il conducente è stato fermato subito, 360 per chi risiede all\'estero). Se è tardi, non pagare: fallo valere con un ricorso.',
+                'Controlla targa, modello, data, ora, luogo, articolo violato e, se c\'è una foto che non ti è chiara, chiedila all\'ufficio indicato sul verbale.',
+                'Leggi l\'importo: sanzione minima più spese di accertamento e notifica. Entro 5 giorni la sanzione (non le spese) è ridotta del 30%, salvo quando sono previste sospensione della patente o confisca del veicolo. Entro 60 giorni paghi il minimo senza sconto.',
+                'Controlla i punti: se la violazione li toglie e il conducente non è stato fermato, comunica chi guidava entro 60 giorni dalla notifica, anche se paghi e anche se guidavi tu. Se non lo fai rischi una sanzione da 291 a 1.166 €.',
+                'Scegli una strada: paga, oppure fai ricorso al Prefetto entro 60 giorni (gratis) o al Giudice di Pace entro 30. Se paghi in misura ridotta non puoi più ricorrere.',
+                'Se paghi, usa i canali indicati sul verbale (per esempio pagoPA, posta o banca), per l\'intero importo, e conserva la ricevuta per almeno 5 anni.'
             ],
             dontDo: [
-                'Non ignorare la multa sperando che vada in prescrizione (ci vogliono 5 anni e l\'importo raddoppia in breve tempo).',
-                'Non pagare l\'importo ridotto se sono passati più di 5 giorni dalla notifica.',
-                'Non dimenticare di comunicare i dati del conducente se richiesto, anche se paghi subito (rischi un\'altra multa pesante).'
+                'Non ignorare la multa: senza pagamento né ricorso entro 60 giorni diventa esecutiva per la metà del massimo più le spese',
+                'Non fare ricorso al Prefetto e anche al Giudice di Pace: il secondo sarebbe inammissibile',
+                'Non pagare tramite link arrivati per SMS o email: usa solo i canali indicati sul verbale o il sito dell\'ente'
             ],
             commonErrors: [
-                'Confondere l\'avviso di accertamento (sul vetro) con il verbale notificato (a casa).',
-                'Pagare solo la sanzione dimenticando le spese di notifica.',
-                'Sbagliare il calcolo dei giorni (si conta dal giorno successivo alla notifica).'
+                'Confondere l\'avviso sul parabrezza con il verbale notificato',
+                'Contare i giorni dall\'infrazione invece che dalla notifica',
+                'Pagare meno del dovuto (per esempio senza spese o con lo sconto oltre i 5 giorni): la somma vale solo come acconto',
+                'Pagare e dimenticare di comunicare i dati del conducente'
+            ],
+            ifYouHaveProblems: [
+                'Avevi già venduto il veicolo: comunicalo all\'ufficio che ha emesso il verbale con gli estremi dell\'atto di vendita',
+                'La targa non è la tua per un errore di lettura: chiedi l\'archiviazione allo stesso ufficio entro 60 giorni',
+                'Il veicolo circolava contro la tua volontà (per esempio rubato): allega la denuncia',
+                'Importo oltre 200 € e reddito del nucleo fino a 10.628,16 € (più 1.032,91 € per ogni familiare convivente): puoi chiedere le rate entro 30 giorni, ma rinunci al ricorso'
             ],
             askHelpWhen: [
-                'Se ritieni che la multa sia ingiusta e vuoi fare ricorso.',
-                'Se ricevi una multa per un\'auto che hai già venduto.'
+                'Arriva una cartella per una multa che non hai mai ricevuto: i termini per opporsi sono brevi',
+                'Non sai quale ricorso scegliere: senti un\'associazione di consumatori o un avvocato'
             ],
             whoCanHelp: [
-                'Ufficio Contravvenzioni dell\'ente accertatore',
-                'Prefettura (per ricorso gratuito)',
-                'Giudice di Pace (per ricorso a pagamento)'
+                'L\'ufficio indicato sul verbale (Polizia Locale, Carabinieri, Polizia Stradale)',
+                'Prefettura (ricorso gratuito)',
+                'Giudice di Pace del luogo dell\'infrazione'
             ],
-            whereToDo: 'A casa, analizzando il documento ricevuto.',
+            whereToDo: 'Sul verbale trovi l\'ufficio, i canali di pagamento e le indicazioni per il ricorso.',
             timeToComplete: '10 minuti.',
-            practicalDisclaimer: 'Se il postino lascia un avviso di giacenza, la notifica si perfeziona dopo 10 giorni anche se non ritiri la busta.',
+            practicalDisclaimer: 'I termini partono dalla notifica anche se non ritiri la raccomandata o non apri il messaggio. In caso di dubbio non aspettare.',
+            officialLinksV2: [
+                {
+                    sourceId: 'sendNotificheDigitali',
+                    useWhen: 'La multa è una notifica digitale: leggi il documento e la data che conta',
+                    beforeOpening: ['SPID o CIE']
+                }
+            ],
             sources: [
                 {
-                    title: 'Codice della Strada',
-                    organization: 'ACI',
-                    url: 'https://www.aci.it/i-servizi/normative/codice-della-strada.html',
+                    title: 'Codice della Strada (artt. 126-bis, 195, 196, 198, 201-204-bis)',
+                    organization: 'Normattiva',
+                    url: 'https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1992-04-30;285',
                     type: 'official',
-                    usedFor: 'Quadro normativo sanzioni.',
-                    lastCheckedAt: '2026-05-14'
+                    usedFor: 'Notifica, importi, sconto, punti, rate, ricorsi, adeguamento delle sanzioni',
+                    lastCheckedAt: '2026-12-21'
                 },
                 {
-                    title: 'Guida alle multe',
+                    title: 'D.Lgs. 150/2011, art. 7: opposizione al verbale',
+                    organization: 'Normattiva',
+                    url: 'https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2011-09-01;150~art7',
+                    type: 'official',
+                    usedFor: 'Ricorso al Giudice di Pace entro 30 giorni',
+                    lastCheckedAt: '2026-12-21'
+                },
+                {
+                    title: 'Regolamento del Codice della Strada, art. 386',
+                    organization: 'Normattiva',
+                    url: 'https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1992-12-16;495~art386',
+                    type: 'official',
+                    usedFor: 'Veicolo venduto o targa letta male',
+                    lastCheckedAt: '2026-12-21'
+                },
+                {
+                    title: 'Testo unico sulle spese di giustizia, art. 13',
+                    organization: 'Normattiva',
+                    url: 'https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:2002-05-30;115~art13',
+                    type: 'official',
+                    usedFor: 'Contributo unificato',
+                    lastCheckedAt: '2026-12-21'
+                },
+                {
+                    title: 'Quando si perfeziona una notifica SEND',
+                    organization: 'PagoPA S.p.A.',
+                    url: 'https://notifichedigitali.it/perfezionamento',
+                    type: 'official',
+                    usedFor: 'Data di notifica digitale',
+                    lastCheckedAt: '2026-12-21'
+                },
+                {
+                    title: 'Polizia Stradale: sanzioni e sconto del 30%',
                     organization: 'Polizia di Stato',
                     url: 'https://www.poliziadistato.it/articolo/46',
                     type: 'official',
-                    usedFor: 'Modalità di notifica e pagamento.',
-                    lastCheckedAt: '2026-05-14'
+                    usedFor: 'Pagamento ridotto entro 5 giorni',
+                    lastCheckedAt: '2026-12-21'
                 }
             ],
             checklist: [
-                'Data notifica segnata',
-                'Importo ridotto (-30%) calcolato',
-                'Comunicazione dati conducente verificata',
-                'Targa e modello corretti',
-                'Scadenza 60gg per ricorso segnata'
+                'Data di notifica segnata',
+                'Notifica nei termini controllata',
+                'Importo: con sconto entro 5 giorni, senza sconto entro 60',
+                'Dati del conducente comunicati entro 60 giorni, se richiesti',
+                'Ricorso presentato oppure ricevuta di pagamento conservata'
             ],
-            relatedGlossaryTerms: ['Notifica', 'Ricorso', 'Punti patente']
+            relatedGlossaryTerms: ['Notifica', 'Ricorso', 'Punti patente'],
+            relatedLessons: ['multa-ricorso', 'pagare-multa-online', 'patente-punti-verifica'],
+            faqs: [
+                {
+                    q: 'Da quando si contano i 5 giorni per lo sconto del 30%?',
+                    a: 'Dalla contestazione immediata o dalla notifica del verbale, non dalla data dell\'infrazione.'
+                },
+                {
+                    q: 'Una multa arrivata dopo 90 giorni è valida?',
+                    a: 'Se non è stata notificata nei termini l\'obbligo di pagare si estingue, ma devi farlo valere con un ricorso: se non fai nulla il verbale diventa esecutivo.'
+                },
+                {
+                    q: 'Devo comunicare i dati del conducente anche se pago?',
+                    a: 'Sì, se la violazione toglie punti e il conducente non è stato identificato: hai 60 giorni dalla notifica, anche se eri tu alla guida.'
+                },
+                {
+                    q: 'Più multe ZTL nello stesso giorno: le pago tutte?',
+                    a: 'Per i passaggi rilevati dalle telecamere nella stessa ZTL o area pedonale, o sullo stesso tratto con lo stesso divieto, si applica una sola sanzione per giorno di calendario.'
+                },
+                {
+                    q: 'Meglio il Prefetto o il Giudice di Pace?',
+                    a: 'Il Prefetto è gratuito, ma se respinge il ricorso paghi almeno il doppio del minimo. Il Giudice di Pace richiede il contributo unificato e decide la sanzione tra il minimo e il massimo.'
+                },
+                {
+                    q: 'Le multe aumentano nel 2027?',
+                    a: 'Per legge gli importi si adeguano all\'inflazione ogni due anni. L\'adeguamento è stato sospeso fino al 2026 e il prossimo è previsto dal 1° gennaio 2027, ma al 21 dicembre 2026 non risultano pubblicati né i nuovi importi né un nuovo rinvio. Conta l\'importo scritto sul verbale.'
+                }
+            ]
         },
         {
             id: 'pagare-multa-online',
@@ -453,69 +528,121 @@ export const modulo_19_mobilita: Module = {
         {
             id: 'cambio-residenza-patente',
             slug: 'cambio-residenza-su-patente-libretto',
-            title: 'Cambio residenza su patente/libretto',
-            mainEntity: 'Comune / ANPR',
+            title: 'Cambio di residenza: cosa fare per patente e libretto',
+            mainEntity: 'Comune e Motorizzazione Civile',
             category: 'mobilita',
             audience: ['cittadini'],
             level: 'base',
             estimatedMinutes: 4,
-            summary: 'Come aggiornare i dati di residenza sui documenti del veicolo in modo automatico e gratuito.',
+            estimatedCosts: 'Gratis',
+            summary: 'Non devi rifare patente e libretto: indica i veicoli quando cambi residenza in Comune. È gratis, senza adesivi; poi controlla l\'attestato online.',
             status: 'published',
             qualityGatePassed: true,
-            lastReviewedAt: '2026-05-16',
-            synthesis: 'Quando cambi residenza, l\'aggiornamento della patente e del libretto (DU) è contestuale alla domanda in Comune. Non vengono più inviati adesivi da applicare; i database vengono aggiornati telematicamente.',
-            prerequisites: ['Nuovo indirizzo di residenza', 'Targhe dei veicoli intestati'],
-            whenToDo: 'Contestualmente alla richiesta di cambio residenza presso il nuovo Comune.',
+            lastReviewedAt: '2026-12-21',
+            synthesis: 'La richiesta si fa insieme al cambio di residenza: il Comune comunica il nuovo indirizzo, la Motorizzazione aggiorna l\'Archivio nazionale dei veicoli e il PRA riceve i dati. Non arrivano adesivi né nuovi documenti.',
+            prerequisites: [
+                'Nuovo indirizzo di residenza',
+                'Numero di patente e targhe dei veicoli intestati a te'
+            ],
+            whenToDo: 'Insieme alla domanda di residenza nel nuovo Comune, o quando cambi casa nello stesso Comune.',
             doNow: [
-                'Comunica i dati della patente e le targhe dei veicoli al momento della domanda di cambio residenza in Comune o su ANPR.',
-                'Il Comune trasmette i dati alla Motorizzazione Civile.',
-                'Verifica l\'avvenuto aggiornamento sul Portale dell\'Automobilista dopo circa 30 giorni.',
-                'Scarica dal portale l\'attestazione di avvenuta variazione (da tenere insieme ai documenti se desiderato, ma non obbligatorio).'
+                'Tieni a portata di mano patente e targhe quando presenti la domanda di residenza'
             ],
             steps: [
-                'Comunica i dati della patente e le targhe dei veicoli al momento della domanda di cambio residenza in Comune o su ANPR.',
-                'Il Comune trasmette i dati alla Motorizzazione Civile.',
-                'Verifica l\'avvenuto aggiornamento sul Portale dell\'Automobilista dopo circa 30 giorni.',
-                'Scarica dal portale l\'attestazione di avvenuta variazione (da tenere insieme ai documenti se desiderato, ma non obbligatorio).'
+                'Quando chiedi il cambio di residenza (o di abitazione) in Comune, o con il servizio online di ANPR se disponibile, indica patente e targhe dei veicoli intestati a te.',
+                'Il Comune comunica la variazione al Ministero, che aggiorna l\'Archivio nazionale dei veicoli. Non arriva nessun adesivo e non si rifà la patente.',
+                'Dopo qualche settimana accedi al Portale dell\'Automobilista con SPID o CIE, scegli «Accesso ai servizi» e poi «Attestato di residenza».',
+                'Se l\'indirizzo è ancora quello vecchio, chiama il numero verde 800 232323 (lunedì–venerdì 8:00–20:00, sabato 8:00–14:00) o scrivi a uco.dgmot@mit.gov.it con dati anagrafici, numero di patente, targhe, data del cambio e nuovo indirizzo.',
+                'Se è aggiornata la Motorizzazione ma non il PRA, invia via PEC o email all\'ufficio PRA della tua provincia targa, documento di identità e attestato di residenza (ACI indica di norma 2–4 giorni lavorativi).'
             ],
             dontDo: [
-                'Non cercare più gli adesivi per posta: la procedura è stata semplificata e non prevede più l\'invio di etichette cartacee.',
-                'Non dimenticare di aggiornare anche l\'assicurazione (cambiare provincia di residenza può variare il premio RCA).'
+                'Non aspettare adesivi per posta: non vengono più inviati per patente, auto, moto e ciclomotori',
+                'Non chiedere una nuova patente solo per il cambio di indirizzo'
             ],
             commonErrors: [
-                'Dimenticare di inserire le targhe di moto o rimorchi nella domanda.',
-                'Pensare che la patente vada rifatta: la residenza non è più stampata sulla nuova tessera plastificata.'
+                'Dimenticare le targhe di moto, ciclomotori o rimorchi nella domanda',
+                'Pensare che valga anche per autobus, taxi, NCC o autocarri sopra 6 tonnellate: per i veicoli professionali la richiesta va fatta alla Motorizzazione',
+                'Credere che il cambio di residenza aggiorni anche il contratto di assicurazione'
+            ],
+            ifYouHaveProblems: [
+                'L\'attestato mostra il vecchio indirizzo: contatta il numero verde 800 232323 o uco.dgmot@mit.gov.it',
+                'Il veicolo è in leasing o noleggio a lungo termine: chiedi alla società come aggiornare i dati'
             ],
             askHelpWhen: [
-                'Se dopo 60 giorni i dati sul Portale dell\'Automobilista risultano ancora quelli vecchi.',
-                'Se il veicolo è in leasing o a noleggio (procedura diversa via società di noleggio).'
+                'Il PRA non si aggiorna: scrivi all\'ufficio PRA della tua provincia',
+                'Hai una macchina agricola: comunica il cambio entro 30 giorni all\'Ufficio della Motorizzazione (modello TT 2119)'
             ],
             whoCanHelp: [
-                'Ufficio Anagrafe del Comune',
-                'Motorizzazione Civile (numero verde 800 23 23 23)',
-                'Portale dell\'Automobilista'
+                'Ufficio anagrafe del Comune',
+                'Numero verde 800 232323 (Portale dell\'Automobilista)',
+                'Ufficio PRA della tua provincia (ACI)'
             ],
-            whereToDo: 'Comune (fisicamente o tramite portale ANPR).',
-            timeToComplete: '5 minuti (all\'interno della pratica di residenza).',
-            practicalDisclaimer: 'L\'aggiornamento è gratuito e obbligatorio per evitare problemi con la notifica di multe o atti ufficiali.',
+            whereToDo: 'Comune di residenza (o ANPR online); controllo sul Portale dell\'Automobilista.',
+            timeToComplete: 'Pochi minuti, insieme alla pratica di residenza.',
+            practicalDisclaimer: 'La procedura è gratuita. Avvisa anche l\'assicurazione: la provincia di residenza può cambiare il premio RC auto.',
+            officialLinksV2: [
+                {
+                    sourceId: 'portaleAutomobilista',
+                    useWhen: 'Scaricare l\'attestato di residenza registrato per patente e veicoli',
+                    beforeOpening: ['SPID o CIE']
+                }
+            ],
             sources: [
                 {
-                    title: 'Variazione indirizzo su patente',
-                    organization: 'Il Portale dell\'Automobilista',
-                    url: 'https://www.ilportaledellautomobilista.it/',
+                    title: 'Cambio di residenza: documento di circolazione e PRA',
+                    organization: 'ACI',
+                    url: 'https://aci.gov.it/pratica-auto/cambio-di-residenza/',
                     type: 'official',
-                    usedFor: 'Informazioni e verifica stato.',
-                    lastCheckedAt: '2026-05-16'
+                    usedFor: 'Aggiornamento automatico, gratuità, PRA',
+                    lastCheckedAt: '2026-12-21'
+                },
+                {
+                    title: 'Trasferimento di residenza degli intestatari di veicoli (avviso UMC)',
+                    organization: 'Ministero delle Infrastrutture e dei Trasporti',
+                    url: 'https://www.ilportaledellautomobilista.it/gms/dettaglioavviso.downloadallegato:download/175632/AVVISO$0020TRASFERIMENTO$0020RESIDENZA$0020O$0020SEDE.pdf',
+                    type: 'official',
+                    usedFor: 'Attestato di residenza, adesivi, veicoli professionali e società',
+                    lastCheckedAt: '2026-12-21'
+                },
+                {
+                    title: 'Aggiornamento della carta di circolazione per variazione di residenza',
+                    organization: 'Il Portale dell\'Automobilista',
+                    url: 'https://www.ilportaledellautomobilista.it/web/portale-automobilista/aggiornamento-carta-circolazione-variazione-residenza',
+                    type: 'official',
+                    usedFor: 'Numero verde e orari',
+                    lastCheckedAt: '2026-12-21'
                 }
             ],
             checklist: [
-                'Targhe indicate nella domanda',
-                'Patente indicata nella domanda',
+                'Patente e targhe indicate nella domanda di residenza',
                 'Ricevuta del Comune conservata',
-                'Verifica su Portale fatta dopo 30gg',
-                'Assicurazione avvisata'
+                'Attestato di residenza controllato sul Portale',
+                'Compagnia di assicurazione avvisata'
             ],
-            relatedGlossaryTerms: ['ANPR', 'DU (Documento Unico)', 'Motorizzazione']
+            relatedGlossaryTerms: ['ANPR', 'DU (Documento Unico)', 'Motorizzazione'],
+            relatedLessons: ['anpr-residenza', 'passaggio-proprieta-veicolo'],
+            faqs: [
+                {
+                    q: 'Devo cambiare la patente quando cambio residenza?',
+                    a: 'No: la nuova residenza viene registrata negli archivi della Motorizzazione, senza nuova patente e senza adesivi.'
+                },
+                {
+                    q: 'Devo aggiornare il libretto (Documento unico)?',
+                    a: 'No: il cambio di residenza non richiede di aggiornare il documento di circolazione.'
+                },
+                {
+                    q: 'Quanto costa?',
+                    a: 'Niente: la procedura è gratuita.'
+                },
+                {
+                    q: 'Come dimostro la nuova residenza se me la chiedono?',
+                    a: 'Scarica l\'attestato di residenza dal Portale dell\'Automobilista, con SPID o CIE.'
+                },
+                {
+                    q: 'E se l\'intestatario è una società?',
+                    a: 'La società o l\'ente deve chiedere l\'aggiornamento direttamente alla Motorizzazione entro 60 giorni dal cambio di sede.'
+                }
+            ]
         },
         {
             id: 'pass-disabili-richiesta',

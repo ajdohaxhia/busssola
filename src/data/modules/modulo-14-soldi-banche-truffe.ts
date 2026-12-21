@@ -2,7 +2,7 @@ import { Module } from '@/types';
 
 export const modulo_14_soldi_banche_truffe: Module = {
     id: 'modulo-14-soldi-banche-truffe',
-    lastUpdated: '2026-11-27',
+    lastUpdated: '2026-12-21',
     title: 'Soldi, Banche e Truffe',
     description: 'Protezione dei risparmi, gestione delle frodi bancarie e tutela negli acquisti online.',
     category: 'soldi',
@@ -292,60 +292,134 @@ export const modulo_14_soldi_banche_truffe: Module = {
             audience: ['adults', 'victims'],
             level: 'base',
             estimatedMinutes: 10,
-            summary: 'Guida all\'uso del Centro Risoluzioni PayPal per ottenere rimborsi su acquisti non ricevuti o non conformi.',
+            summary: 'Nel Centro risoluzioni hai 180 giorni dal pagamento (30 dalla consegna se l\'oggetto è diverso). È gratis; il reclamo va aperto entro 20 giorni.',
             status: 'published',
             qualityGatePassed: true,
-            lastReviewedAt: '2026-05-14',
+            lastReviewedAt: '2026-12-21',
             mainEntity: 'PayPal',
-            synthesis: 'Hai 180 giorni di tempo per aprire una contestazione, ma agisci appena possibile.',
-            whenToDo: 'Quando l\'oggetto non arriva, è rotto o è diverso dalla descrizione.',
-            scenario: 'Hai comprato un vestito online pagando con PayPal, ma hai ricevuto un pacco vuoto o un oggetto totalmente diverso.',
-            prerequisites: ['Aver effettuato il pagamento tramite PayPal (opzione "Beni e Servizi")'],
-            whatToPrepare: ['ID transazione PayPal', 'Foto dell\'oggetto ricevuto', 'Screenshot della descrizione originale', 'Prove di contatto col venditore'],
-            estimatedCosts: 'Gratuito',
-            timeToComplete: '15 minuti per l\'apertura, fino a 20 giorni per la risoluzione',
+            question: 'Ho pagato con PayPal ma qualcosa non va: come chiedo il rimborso?',
+            synthesis: 'Apri una contestazione nel Centro risoluzioni e parla con il venditore. Se non risolvete, convertila in reclamo entro 20 giorni: altrimenti si chiude da sola e non si può riaprire.',
+            whenToDo: 'Quando l\'oggetto non arriva o è notevolmente diverso dalla descrizione. Un addebito che non hai autorizzato va segnalato subito, con la voce dedicata.',
+            whereToDo: 'Nel Centro risoluzioni del tuo conto PayPal (sito o app).',
+            scenario: 'Hai comprato un vestito online pagando con PayPal e il pacco arriva vuoto, o con un oggetto completamente diverso.',
+            estimatedCosts: 'Gratuito (le eventuali spese di reso sono a tuo carico)',
+            timeToComplete: '15 minuti per aprirla; la decisione sul reclamo arriva in genere entro 14 giorni',
+            prerequisites: [
+                'Aver pagato dal tuo conto PayPal un acquisto con "Beni e servizi", non con "Amici e familiari"',
+                'Non aver già ricevuto il rimborso in un altro modo'
+            ],
+            whatToPrepare: [
+                'ID della transazione PayPal',
+                'Annuncio o descrizione originale (screenshot)',
+                'Foto del pacco e dell\'oggetto ricevuto',
+                'Messaggi scambiati con il venditore'
+            ],
             steps: [
-                'Accedi al tuo conto PayPal e vai nel "Centro risoluzioni"',
-                'Clicca su "Segnala un problema" e seleziona la transazione interessata',
-                'Scegli il tipo di contestazione (es. "Oggetto non ricevuto" o "Notevolmente diverso")',
-                'Invia un messaggio al venditore tramite la piattaforma PayPal',
-                'Se il venditore non risponde o non risolve, clicca su "Converti in reclamo" entro 20 giorni'
-            ],
-            doNow: [
-                'Apri la contestazione nel Centro Risoluzioni',
-                'Raccogli le foto delle prove'
-            ],
-            dontDo: [
-                'Non chiudere mai la contestazione finché non hai i soldi (non potrai riaprirla)',
-                'Non accettare rimborsi parziali fuori da PayPal'
-            ],
-            commonErrors: [
-                'Dimenticare di convertire la contestazione in reclamo (se non lo fai, la pratica si chiude da sola)',
-                'Aver usato l\'opzione "Amici e Familiari" (che non offre protezione acquisti)'
-            ],
-            ifYouHaveProblems: [
-                'Se PayPal rigetta il reclamo e hai pagato con carta, puoi provare il chargeback tramite la tua banca'
+                'Scrivi al venditore: spesso basta per avere un rimborso o una nuova spedizione',
+                'Nel Centro risoluzioni clicca "Segnala un problema", scegli il pagamento e il tipo di problema (non ricevuto o notevolmente non conforme)',
+                'Dentro la contestazione scrivi al venditore e allega le prove',
+                'Se non risolvete, clicca "Converti in reclamo PayPal" entro 20 giorni dall\'apertura (PayPal può chiedere di aspettare almeno 7 giorni dal pagamento)',
+                'Rispondi in tempo se PayPal ti chiede altre informazioni',
+                'Se PayPal ti chiede di rispedire l\'oggetto, usa una spedizione con prova di consegna: il reso lo paghi tu'
             ],
             officialLinksV2: [
                 {
                     sourceId: 'paypalRisoluzioni',
-                    useWhen: 'Per aprire ufficialmente la pratica di rimborso',
-                    beforeOpening: ['Prepara le credenziali di accesso']
+                    label: 'Centro risoluzioni PayPal',
+                    useWhen: 'Per aprire la contestazione e seguirla',
+                    beforeOpening: ['Accesso al conto PayPal', 'ID della transazione']
+                },
+                {
+                    sourceId: 'paypalProtezioneAcquisti',
+                    label: 'Protezione acquisti PayPal: condizioni',
+                    useWhen: 'Per controllare scadenze, esclusioni e spese di reso',
+                    beforeOpening: ['Tipo di problema e data del pagamento']
                 }
             ],
+            preserveEvidence: [
+                'Screenshot dell\'annuncio e della descrizione',
+                'Messaggi con il venditore',
+                'Foto del pacco e dell\'oggetto, tracciamento e ricevute di spedizione'
+            ],
+            commonErrors: [
+                'Aspettare troppo: per un oggetto diverso contano i 30 giorni dalla consegna',
+                'Non convertire la contestazione in reclamo entro 20 giorni: si chiude da sola',
+                'Aver pagato con "Amici e familiari": quei pagamenti non sono coperti',
+                'Contestare lo stesso pagamento sia con PayPal sia con la banca: bisogna scegliere una strada'
+            ],
+            dontDo: [
+                'Non chiudere la contestazione finché non hai il rimborso: non potrai riaprirla',
+                'Non accettare promesse di rimborso fuori da PayPal in cambio della chiusura'
+            ],
+            ifYouHaveProblems: [
+                'Pagamento che non hai fatto: "Segnala un problema", scegli l\'attività non autorizzata. Il limite è 13 mesi, ma agisci subito',
+                'PayPal respinge il reclamo e avevi pagato con carta: chiedi alla banca o alla società della carta il chargeback',
+                'Acquisto escluso (per esempio veicoli, immobili o buoni regalo): la Protezione acquisti non copre, restano le tutele del consumatore'
+            ],
+            whoCanHelp: [
+                'Assistenza PayPal, dal Centro risoluzioni',
+                'La tua banca o la società della carta',
+                'Un\'associazione di consumatori'
+            ],
             checklist: [
-                'Contestazione aperta',
-                'Messaggio inviato al venditore',
-                'Data di scadenza per reclamo segnata in calendario'
+                'Contestazione aperta entro la scadenza giusta',
+                'Prove allegate',
+                'Scadenza di 20 giorni per il reclamo segnata sul calendario',
+                'Reso con tracciamento, se PayPal lo chiede'
+            ],
+            faqs: [
+                { q: 'Entro quando posso contestare un pagamento PayPal?', a: 'Per un oggetto non ricevuto entro 180 giorni dal pagamento. Per un oggetto notevolmente non conforme entro 30 giorni dalla consegna o 180 giorni dal pagamento, quello che scade prima.' },
+                { q: 'Che differenza c\'è tra contestazione e reclamo?', a: 'La contestazione serve a risolvere con il venditore. Con il reclamo chiedi a PayPal di esaminare il caso e decidere: va aperto entro 20 giorni dalla contestazione.' },
+                { q: 'Quanto ci mette PayPal a decidere?', a: 'In genere entro 14 giorni, ma alcune pratiche richiedono più di 30 giorni.' },
+                { q: 'Ho pagato con "Amici e familiari": posso contestare?', a: 'La Protezione acquisti non copre i pagamenti tra privati inviati così. Se è una truffa, segnalala a PayPal, alla tua banca e alla Polizia Postale.' },
+                { q: 'Posso fare insieme il reclamo PayPal e il chargeback?', a: 'No, va scelta una strada: se contesti con la carta, PayPal chiude la sua pratica. Dopo una decisione sfavorevole di PayPal puoi ancora rivolgerti alla società della carta.' },
+                { q: 'Ho diritti anche verso il venditore?', a: 'Sì, se il venditore è un\'azienda e tu compri come consumatore: per gli acquisti online hai in genere 14 giorni per il recesso e la garanzia legale per i difetti che si manifestano entro 2 anni dalla consegna.' }
+            ],
+            relatedLessons: [
+                'salvare-prove-truffa-online',
+                'reagire-truffa-marketplace',
+                'marketplace-buyer-protection'
             ],
             sources: [
                 {
-                    title: 'Protezione acquisti PayPal',
-                    organization: 'PayPal Italia',
-                    url: 'https://www.paypal.com/it/webapps/mpp/ua/buyer-protection',
+                    title: 'Programma Protezione acquisti PayPal',
+                    organization: 'PayPal',
+                    url: 'https://www.paypal.com/it/legalhub/paypal/buyer-protection',
                     type: 'platform',
-                    usedFor: 'Termini del servizio',
-                    lastCheckedAt: '2026-05-14'
+                    usedFor: 'Scadenze di 180 e 30 giorni, esclusioni, spese di reso e chargeback',
+                    lastCheckedAt: '2026-12-21'
+                },
+                {
+                    title: 'Come convertire una contestazione PayPal in reclamo',
+                    organization: 'PayPal',
+                    url: 'https://www.paypal.com/it/cshelp/article/come-faccio-a-convertire-una-contestazione-paypal-in-reclamo-help367',
+                    type: 'platform',
+                    usedFor: 'Termine di 20 giorni, attesa di 7 giorni e tempi di decisione',
+                    lastCheckedAt: '2026-12-21'
+                },
+                {
+                    title: 'Segnalare una transazione non autorizzata',
+                    organization: 'PayPal',
+                    url: 'https://www.paypal.com/it/cshelp/article/come-faccio-a-segnalare-una-transazione-o-unattivit%C3%A0-non-autorizzata-sul-conto-help136',
+                    type: 'platform',
+                    usedFor: 'Termine di 13 mesi per i pagamenti non autorizzati',
+                    lastCheckedAt: '2026-12-21'
+                },
+                {
+                    title: 'Codice del consumo, art. 52 (diritto di recesso)',
+                    organization: 'Normattiva',
+                    url: 'https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2005-09-06;206~art52',
+                    type: 'official',
+                    usedFor: 'Recesso di 14 giorni per gli acquisti a distanza',
+                    lastCheckedAt: '2026-12-21'
+                },
+                {
+                    title: 'Codice del consumo, art. 133 (responsabilità del venditore)',
+                    organization: 'Normattiva',
+                    url: 'https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2005-09-06;206~art133',
+                    type: 'official',
+                    usedFor: 'Difetti che si manifestano entro 2 anni dalla consegna',
+                    lastCheckedAt: '2026-12-21'
                 }
             ]
         },

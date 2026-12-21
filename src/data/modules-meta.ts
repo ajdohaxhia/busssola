@@ -229,7 +229,7 @@ export const MODULES_MAP: ModuleMetadata[] = [
     "difficulty": "base",
     "icon": "Briefcase",
     "category": "lavoro",
-    "lastUpdated": "2026-11-30",
+    "lastUpdated": "2026-12-21",
     "featuredType": "none"
   },
   {
@@ -241,7 +241,7 @@ export const MODULES_MAP: ModuleMetadata[] = [
     "difficulty": "intermedia",
     "icon": "FileText",
     "category": "documenti",
-    "lastUpdated": "2026-10-26",
+    "lastUpdated": "2026-12-21",
     "featuredType": "none"
   },
   {
@@ -265,7 +265,7 @@ export const MODULES_MAP: ModuleMetadata[] = [
     "difficulty": "base",
     "icon": "Home",
     "category": "casa",
-    "lastUpdated": "2026-11-08",
+    "lastUpdated": "2026-12-21",
     "featuredType": "none"
   },
   {
@@ -277,7 +277,7 @@ export const MODULES_MAP: ModuleMetadata[] = [
     "difficulty": "intermedia",
     "icon": "ShieldAlert",
     "category": "soldi",
-    "lastUpdated": "2026-11-27",
+    "lastUpdated": "2026-12-21",
     "featuredType": "none"
   },
   {
@@ -313,7 +313,7 @@ export const MODULES_MAP: ModuleMetadata[] = [
     "difficulty": "base",
     "icon": "Globe",
     "category": "immigrazione",
-    "lastUpdated": "2026-08-27",
+    "lastUpdated": "2026-12-21",
     "featuredType": "none"
   },
   {
@@ -337,7 +337,7 @@ export const MODULES_MAP: ModuleMetadata[] = [
     "difficulty": "base",
     "icon": "Car",
     "category": "mobilita",
-    "lastUpdated": "2026-08-27",
+    "lastUpdated": "2026-12-21",
     "featuredType": "none"
   },
   {
@@ -349,7 +349,7 @@ export const MODULES_MAP: ModuleMetadata[] = [
     "difficulty": "base",
     "icon": "Stethoscope",
     "category": "sanita",
-    "lastUpdated": "2026-11-25",
+    "lastUpdated": "2026-12-21",
     "featuredType": "none"
   },
   {
@@ -361,7 +361,7 @@ export const MODULES_MAP: ModuleMetadata[] = [
     "difficulty": "base",
     "icon": "HeartHandshake",
     "category": "anziani",
-    "lastUpdated": "2026-12-17",
+    "lastUpdated": "2026-12-21",
     "featuredType": "none"
   },
   {
@@ -384,7 +384,7 @@ export const MODULES_MAP: ModuleMetadata[] = [
     "difficulty": "base",
     "icon": "Banknote",
     "category": "bonus",
-    "lastUpdated": "2026-08-27",
+    "lastUpdated": "2026-12-21",
     "featuredType": "none"
   },
   {
@@ -408,7 +408,7 @@ export const MODULES_MAP: ModuleMetadata[] = [
     "difficulty": "base",
     "icon": "Receipt",
     "category": "soldi",
-    "lastUpdated": "2026-12-17",
+    "lastUpdated": "2026-12-21",
     "featuredType": "none"
   },
   {
@@ -420,7 +420,7 @@ export const MODULES_MAP: ModuleMetadata[] = [
     "difficulty": "base",
     "icon": "Mail",
     "category": "documenti",
-    "lastUpdated": "2026-05-16",
+    "lastUpdated": "2026-12-21",
     "featuredType": "none"
   },
   {
@@ -432,7 +432,7 @@ export const MODULES_MAP: ModuleMetadata[] = [
     "difficulty": "intermedia",
     "icon": "Landmark",
     "category": "lavoro",
-    "lastUpdated": "2026-11-29",
+    "lastUpdated": "2026-12-21",
     "featuredType": "none",
     "mainEntity": "INPS"
   },
@@ -445,7 +445,7 @@ export const MODULES_MAP: ModuleMetadata[] = [
     "difficulty": "intermedia",
     "icon": "FileWarning",
     "category": "soldi",
-    "lastUpdated": "2026-11-29",
+    "lastUpdated": "2026-12-21",
     "featuredType": "none",
     "mainEntity": "Agenzia delle entrate-Riscossione"
   },
@@ -458,7 +458,7 @@ export const MODULES_MAP: ModuleMetadata[] = [
     "difficulty": "intermedia",
     "icon": "Briefcase",
     "category": "soldi",
-    "lastUpdated": "2026-11-25",
+    "lastUpdated": "2026-12-21",
     "featuredType": "none",
     "mainEntity": "Agenzia delle Entrate"
   },
@@ -497,7 +497,7 @@ export const MODULES_MAP: ModuleMetadata[] = [
     "difficulty": "intermedia",
     "icon": "Users",
     "category": "famiglia",
-    "lastUpdated": "2026-10-21",
+    "lastUpdated": "2026-12-21",
     "featuredType": "none",
     "mainEntity": "INPS"
   },
@@ -549,7 +549,7 @@ export const MODULES_MAP: ModuleMetadata[] = [
     "difficulty": "base",
     "icon": "PawPrint",
     "category": "famiglia",
-    "lastUpdated": "2026-08-27",
+    "lastUpdated": "2026-12-21",
     "featuredType": "none",
     "mainEntity": "Ministero della Salute"
   },

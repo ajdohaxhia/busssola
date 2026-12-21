@@ -32,28 +32,28 @@ const BONUS_CATALOG = [
     {
         name: 'Assegno Unico e Universale 2027',
         category: 'Famiglia e Figli',
-        iseeThreshold: 'Importo massimo con ISEE fino a 17.468,51€; minimo senza ISEE o oltre 46.582,71€',
-        amount: 'Da 58,30€ a 203,80€ al mese per figlio minorenne, più maggiorazioni per non autosufficienza e famiglie numerose',
-        channel: 'Automatico previa presentazione DSU ISEE entro febbraio 2027 (oppure domanda sul portale INPS)',
-        summary: 'Il sostegno universale per ogni figlio a carico dal 7° mese di gravidanza fino ai 21 anni. L’importo viene rivalutato annualmente all’inflazione ISTAT.',
+        iseeThreshold: 'Soglie 2026: importo massimo con ISEE fino a 17.468,51€, minimo senza ISEE o oltre 46.582,71€. Nel 2027 vengono rivalutate',
+        amount: 'Nel 2026 da 58,30€ a 203,80€ al mese per figlio minorenne, più le maggiorazioni (per esempio figli con disabilità o famiglie numerose)',
+        channel: 'La domanda accolta continua da sola: serve la nuova DSU',
+        summary: 'Il sostegno per ogni figlio a carico, dal 7° mese di gravidanza fino a 21 anni (senza limiti di età per i figli con disabilità). Importi e soglie sono rivalutati ogni anno.',
         detailsLink: '/moduli/modulo-23-bonus-isee',
     },
     {
         name: 'Carta "Dedicata a Te" 2027',
         category: 'Spesa Alimentare',
-        iseeThreshold: 'Fino a 15.000€ ISEE (nuclei di almeno 3 persone, con priorità ai nuclei con figli piccoli)',
-        amount: '500€ nel 2027, dopo i 500€ del 2026: 1.000€ totali sul biennio',
-        channel: 'Assegnazione automatica da INPS e Comuni (nessuna domanda da compilare)',
-        summary: 'Carta prepagata per l’acquisto di beni alimentari di prima necessità, esclusi gli alcolici. Nel 2026 e nel 2027 non copre carburanti e trasporti.',
+        iseeThreshold: 'ISEE fino a 15.000€. Le carte sono limitate: precedenza alle famiglie di almeno 3 persone con minori e, a parità di fascia, all’ISEE più basso',
+        amount: '500€ per il 2027 (ricarica da aprile), dopo i 500€ del 2026: 1.000€ nel biennio',
+        channel: 'Nessuna domanda: INPS e Comuni formano gli elenchi',
+        summary: 'Carta prepagata di Poste per beni alimentari di prima necessità, esclusi gli alcolici. L’elenco è unico per 2026 e 2027. Sono esclusi, tra gli altri, i nuclei con Assegno di inclusione, Carta acquisti, NASpI, DIS-COLL o cassa integrazione.',
         detailsLink: '/modelli/carta-dedicata-a-te',
     },
     {
         name: 'Bonus Asilo Nido e Supporto Domiciliare',
         category: 'Infanzia ed Educazione',
-        iseeThreshold: 'Fino a 40.000€ ISEE (rimborso scaglionato per fasce)',
+        iseeThreshold: 'Spetta anche senza ISEE: l’importo cambia secondo l’ISEE per i minorenni',
         amount: 'Fino a 3.600€/anno per i nati dal 1° gennaio 2024 con ISEE fino a 40.000€; 1.500€ oltre la soglia. Per i nati prima del 2024: 3.000€, 2.500€ o 1.500€ secondo l’ISEE.',
-        channel: 'Domanda online sul portale INPS con allegate le ricevute di pagamento delle rette',
-        summary: 'Rimborso per le rette di asili nido pubblici e privati autorizzati, erogato mensilmente dall’INPS su presentazione delle fatture quietanzate.',
+        channel: 'Domanda INPS; ricevute entro il 30 aprile dell’anno dopo',
+        summary: 'Rimborso delle rette di asili nido pubblici e privati autorizzati. Dal 2026 la domanda resta valida fino ad agosto dell’anno in cui il bambino compie 3 anni. Le ricevute di un anno vanno inviate entro il 30 aprile dell’anno successivo.',
         detailsLink: '/moduli/modulo-23-bonus-isee',
     },
     {
@@ -71,16 +71,16 @@ const BONUS_CATALOG = [
         iseeThreshold: 'Fino a 9.796€ ISEE dal 1° gennaio 2026 (elevato a 20.000€ con almeno 4 figli a carico)',
         amount: 'Sconto diretto e continuativo applicato sulle bollette energetiche per 12 mesi',
         channel: 'Completamente automatico dopo l’attestazione della DSU ISEE',
-        summary: 'Sconto automatico sulla spesa per l’energia elettrica, il gas naturale e il servizio idrico integrato, gestito tramite il sistema informativo SGAte.',
+        summary: 'Sconto automatico su luce, gas e acqua per 12 mesi. Dopo la DSU le forniture vengono verificate dal Sistema Informativo Integrato (luce e gas) e dal gestore idrico.',
         detailsLink: '/moduli/modulo-23-bonus-isee',
     },
     {
-        name: 'Carta Valore (dal 2027)',
+        name: 'Bonus Valore Cultura (dal 2027)',
         category: 'Giovani e Cultura',
-        iseeThreshold: 'Nessun limite ISEE e nessun requisito di voto',
-        amount: 'Importo da definire ogni anno con decreto: la legge non fissa 500€',
-        channel: 'Piattaforma telematica del Ministero della Cultura con credenziali SPID o CIE',
-        summary: 'Dal 2027 sostituisce la Carta Cultura Giovani e la Carta del Merito. Spetta a chi si diploma entro l’anno in cui compie 19 anni, senza ISEE e senza voto. I primi beneficiari sono i diplomati del 2026, che la usano nel 2027.',
+        iseeThreshold: 'Nessun limite ISEE',
+        amount: 'Lo stabilisce un decreto del Ministro della cultura: la legge non fissa una cifra',
+        channel: 'Carta giovani nazionale, l’anno dopo il diploma',
+        summary: 'Credito per libri, cinema, teatro, musei, musica e altri consumi culturali. Spetta a chi, dal 2026, prende il diploma di scuola superiore entro l’anno in cui compie 19 anni: i diplomati del 2026 lo usano nel 2027. Sostituisce la Carta Cultura Giovani e la Carta del Merito.',
         detailsLink: '/moduli/modulo-22-universita-giovani',
     },
 ]
@@ -88,23 +88,23 @@ const BONUS_CATALOG = [
 const FAQS = [
     {
         question: 'Devo rifare la domanda dell’Assegno Unico ogni anno?',
-                        answer: 'No. Chi percepisce già l’Assegno Unico e non ha subito variazioni nel nucleo familiare non deve ripresentare la domanda all’INPS. Tuttavia, è obbligatorio presentare la nuova DSU per ottenere l’ISEE 2027 entro l’ultimo giorno di febbraio 2027. Se non lo fai, da marzo 2027 l’assegno scende all’importo minimo di 58,30€ a figlio.',
+        answer: 'No: la domanda accolta continua da sola, salvo variazioni da comunicare all’INPS. Serve però la nuova DSU: senza un ISEE valido, da marzo 2027 spetta l’importo minimo. Se presenti la DSU entro il 30 giugno 2027, l’INPS ricalcola l’assegno con gli arretrati da marzo.',
     },
     {
         question: 'Come posso sapere se sono nella lista della Carta Dedicata a Te?',
-        answer: 'L’INPS invia le liste dei nuclei beneficiari direttamente ai Comuni di residenza. Ciascun Comune pubblica sul proprio sito istituzionale la graduatoria definitiva (anonimizzata con il numero di protocollo della DSU ISEE) e invia una comunicazione ai beneficiari per il ritiro della carta presso gli uffici postali.',
+        answer: 'Gli elenchi li preparano INPS e Comuni, senza domanda. Il tuo Comune li pubblica e spiega come ritirare la carta in un ufficio postale abilitato. Chi aveva già la carta ed è confermato riceve la ricarica su quella. Per il 2026 il primo acquisto andava fatto entro il 16 dicembre 2026.',
     },
     {
         question: 'Qual è la differenza per le detrazioni edilizie tra prima casa e seconda casa nel 2027?',
-                        answer: 'Con la legge in vigore a dicembre 2026, per le spese del 2027 la detrazione è del 36% per l’abitazione principale e del 30% per gli altri immobili, su un massimale di 96.000 euro in entrambi i casi. La manovra 2027 propone di mantenere il 50% per la prima casa e il 36% per le altre, ma il testo non è ancora legge.',
+        answer: 'Secondo la legge vigente, per le spese del 2027 la detrazione è del 36% per l’abitazione principale e del 30% per gli altri immobili, fino a 96.000 euro per unità. Il disegno di legge di bilancio 2027 propone il 50% per l’abitazione principale e il 36% per gli altri: vale solo se è nel testo pubblicato in Gazzetta Ufficiale.',
     },
     {
         question: 'I titoli di Stato (BTP, Buoni Fruttiferi) vengono conteggiati nell’ISEE 2027?',
-        answer: 'La legge di bilancio ha stabilito l’esclusione dei titoli di Stato italiani (BTP, BOT, CCT) e dei prodotti finanziari di raccolta del risparmio con obbligo di rimborso assistito dalla garanzia dello Stato (come i Buoni Postali Fruttiferi) dal calcolo dell’ISEE fino a un valore complessivo di 50.000 euro.',
+        answer: 'Fino a 50.000 euro per nucleo, no: dal 2025 titoli di Stato (BTP, BOT, CCT), buoni fruttiferi postali e libretti di risparmio postale sono esclusi dal patrimonio mobiliare dell’ISEE. La parte che supera 50.000 euro va invece considerata.',
     },
     {
         question: 'Cosa prevede la manovra 2027 per famiglie e lavoratori?',
-        answer: 'Al 17 dicembre 2026 il disegno di legge di bilancio (A.C. 3174-bis) è ancora alla Camera e va approvato entro il 31 dicembre. Propone il Bonus mamme da 60 a 100 euro al mese dal 2027, per madri lavoratrici con almeno due figli e reddito da lavoro fino a 40.000 euro, e un fondo «Valore nuovi nati» da 100 euro l’anno fino ai 18 anni per chi nasce dal 1° gennaio 2027. Per il solo 2027 lo scaglione IRPEF al 33% arriverebbe a 55.000 euro. Sono proposte: valgono solo dopo la pubblicazione in Gazzetta Ufficiale.',
+        answer: 'Il disegno di legge di bilancio (A.C. 3174-bis) propone il Bonus mamme da 100 euro al mese dal 2027 per le lavoratrici con due o più figli (il limite di 40.000 euro di reddito da lavoro vale solo per chi ne ha due), il fondo «Valore nuovi nati» con 100 euro l’anno fino ai 18 anni per chi nasce dal 1° gennaio 2027 e, per il solo 2027, lo scaglione IRPEF al 33% fino a 55.000 euro. Controlla che siano nel testo pubblicato in Gazzetta Ufficiale: solo quello vale.',
     },
 ]
 
@@ -124,7 +124,7 @@ export default function Bonus2027Page() {
             name: 'Busssola',
         },
         datePublished: '2026-11-01',
-        dateModified: '2026-12-13',
+        dateModified: '2026-12-21',
     }
 
     const faqSchema = {
@@ -149,7 +149,7 @@ export default function Bonus2027Page() {
                 badge="Guida Completa 2027"
                 icon={Gift}
                 title="Tutti i Bonus 2027: Requisiti, Soglie ISEE e Come Richiederli"
-                description="La guida verificata e senza tecnicismi per orientarsi tra i sostegni economici pubblici del 2027: Assegno Unico rivalutato, Carta Dedicata a Te, Bonus Nido, sconti in bolletta e agevolazioni per la casa."
+                description="La guida verificata e senza tecnicismi per orientarsi tra i sostegni economici pubblici del 2027: Assegno Unico, Carta Dedicata a Te, Bonus Nido, sconti in bolletta e agevolazioni per la casa."
             />
 
             {/* Crucial Timing Alert */}
@@ -160,7 +160,7 @@ export default function Bonus2027Page() {
                         <span>Regola fondamentale: Rinnova la DSU a gennaio 2027</span>
                     </div>
                     <p className="text-xs md:text-sm text-amber-900/80 dark:text-amber-200/90 max-w-2xl leading-relaxed">
-                        Quasi tutti i bonus dipendono dall&apos;ISEE. Il tuo ISEE attuale scade il 31 dicembre. Per non subire il taglio dell&apos;Assegno Unico al minimo o la sospensione dei bonus sociali, compila la nuova DSU subito dopo Capodanno.
+                        Quasi tutti i bonus dipendono dall&apos;ISEE. L&apos;ISEE 2026 scade il 31 dicembre 2026: presenta la nuova DSU da gennaio 2027, per non avere l&apos;Assegno Unico al minimo da marzo e per rinnovare i bonus sociali alla scadenza.
                     </p>
                 </div>
                 <Link
@@ -262,7 +262,7 @@ export default function Bonus2027Page() {
                             3. Contratto di locazione
                         </strong>
                         <p className="text-secondary leading-relaxed">
-                            Se risiedi in affitto, tieni a portata di mano gli estremi di registrazione del contratto all&apos;Agenzia delle Entrate per beneficiare delle detrazioni per canone.
+                            Se sei in affitto, tieni a portata di mano gli estremi di registrazione del contratto: servono per detrarre il canone nel calcolo dell&apos;ISEE.
                         </p>
                     </div>
                 </div>

@@ -164,7 +164,7 @@ export const EN_CATEGORY_PROFILES: Record<CategoryID, CategorySeoProfile> = {
         entities: ['Ministry of Infrastructure and Transport (Portale dell’Automobilista)', 'ACI / PRA', 'IO app (IT-Wallet)', 'PagoPA / SEND'],
         documentsChecklist: ['Driving licence, valid or close to expiry', 'Registration certificate / Documento Unico (DU) and number plate', 'SPID or CIE for the Portale dell’Automobilista'],
         faqs: [
-            { q: 'Does the licence on the IO app’s IT-Wallet already replace the physical one?', a: 'In Italy, documents loaded in IT-Wallet (driving licence and health card) can legally be shown under the IO app rules, but abroad you still need the physical card.' },
+            { q: 'Does the licence on the IO app’s IT-Wallet already replace the physical one?', a: 'In Italy, yes: the digital licence in IT-Wallet can be used instead of the physical one, also as identification, and whoever checks it uses the “Valida Documenti” app. Abroad, carry the physical document.' },
             { q: 'Where can I check my remaining licence points for free?', a: 'On the Portale dell’Automobilista (ilportaledellautomobilista.it) with SPID or CIE, or through the official iPatente app.' },
         ],
     },

@@ -252,34 +252,36 @@ export const EN_MODULO_32: EnglishModuleTranslation = {
             title: 'Child Allowance and Leave: Do Not Mix Them Up',
             seoTitle: 'Assegno Unico and Parental Leave: Two Different Things',
             seoDescription:
-                'The child allowance is a cash benefit for children and continues if the application was approved; leave is time off work. File the ISEE by 30 June 2026 for back payments.',
+                'The child allowance is a cash benefit for children and continues if the application was approved; leave is time off work. Renew your ISEE every year.',
             audience: ['famiglie'],
             mainEntity: 'INPS',
             summary:
-                'The AUU is a cash benefit for children, continuing if the application is already approved. Leave is time off work. ISEE by 30 June 2026 for AUU back payments from March.',
+                'The AUU is a cash benefit for children and an approved claim continues automatically; leave is time off work. The ISEE must be renewed every year.',
             // The site builder appends the first three steps to short checklists; keep the same shape.
             steps: [
-                'AUU: if the application is approved, do not submit it again; file the 2026 DSU. With no ISEE from March: minimum amounts. DSU by 30 June 2026: back payments from March.',
+                'AUU: if the application is approved, do not submit it again; renew your ISEE with a new DSU every year. Without a valid ISEE, from March you get the minimum amounts.',
                 'Parental and paternity leave: different applications and notices, different sheets.',
                 'Do not suspend the AUU because you are on leave, except for household changes to report under the AUU instructions.',
             ],
             commonErrors: ['Submitting the AUU application again every year when there is no need'],
             dontDo: ['Do not use the same protocol number for different benefits'],
             checklist: [
-                '2026 DSU for the AUU',
+                'ISEE renewed with a new DSU',
+                'Approved AUU claim checked in the INPS service',
                 'Leave handled separately',
-                'AUU: if the application is approved, do not submit it again; file the 2026 DSU. With no ISEE from March: minimum amounts. DSU by 30 June 2026: back payments from March.',
-                'Parental and paternity leave: different applications and notices, different sheets.',
-                'Do not suspend the AUU because you are on leave, except for household changes to report under the AUU instructions.',
             ],
             faqs: [
                 {
                     q: 'Does leave increase the AUU?',
-                    a: 'The AUU amount depends on the 2026 family ISEE and on INPS rules, not on being on leave. See the AUU sheet.',
+                    a: 'No: the amount depends on the ISEE for family benefits and on INPS rules, not on being on leave.',
+                },
+                {
+                    q: 'Why did the 2026 DSU have to be filed by 30 June?',
+                    a: 'By that date INPS granted arrears from March. Those who filed later are not entitled to arrears from March.',
                 },
                 {
                     q: 'Where do I check the AUU?',
-                    a: 'INPS Assegno Unico services; the 2026 news on continuity of the application.',
+                    a: 'In the INPS “Assegno unico e universale” service, where you see your claim, amounts and payments.',
                 },
             ],
             officialLinksV2: [
@@ -289,8 +291,8 @@ export const EN_MODULO_32: EnglishModuleTranslation = {
                     beforeOpening: ['SPID, CIE or CNS credentials', 'Your family ISEE'],
                 },
                 {
-                    label: '2026 changes and 30 June deadline',
-                    useWhen: 'To check the continuity of the application and the 2026 ISEE deadline of 30 June.',
+                    label: '2026 changes: claim continuity',
+                    useWhen: 'To check that an approved claim continued in 2026.',
                     beforeOpening: [],
                 },
                 {
@@ -303,35 +305,37 @@ export const EN_MODULO_32: EnglishModuleTranslation = {
                 {
                     title: 'Assegno unico 2026',
                     organization: 'INPS',
-                    usedFor: 'Application continuity and updated amounts',
+                    usedFor: 'Claim continuity and the 30 June 2026 deadline',
                 },
                 {
                     title: 'AUU sheet',
                     organization: 'INPS',
-                    usedFor: 'Requirements and application rules',
+                    usedFor: 'Minimum amounts, ISEE and arrears',
                 },
             ],
         },
         'nuovo-bonus-mamme-2026': {
             id: 'nuovo-bonus-mamme-2026',
             title: 'New Working Mothers Bonus 2026: Requirements and INPS Application',
-            seoTitle: 'Working Mothers Bonus 2026: Requirements and INPS Application',
+            seoTitle: 'Working Mothers Bonus 2026: Requirements and Deadline',
             seoDescription:
-                'A 60 euro monthly contribution (up to 720 euro a year) for mothers with at least 2 children, open to self-employed and Gestione Separata workers. Apply by 31 December 2026.',
+                '60 euros a month (up to 720) for working mothers with at least 2 children and work income up to 40,000 euros. Apply to INPS by 31 December 2026.',
             audience: ['famiglie', 'lavoratori'],
             mainEntity: 'INPS',
             summary:
-                'A €60 monthly contribution (up to €720 a year) for mothers with at least 2 children, extended to self-employed and Gestione Separata workers. Exempt from IRPEF and not counted for ISEE. Applications by 31 December 2026.',
+                '60 euros a month (up to 720) for working mothers with at least 2 children and work income up to 40,000 euros. Apply by 31 December 2026.',
             steps: [
-                'Check the personal requirements: being a working mother with at least 2 children (up to year 10 of the youngest, or year 18 for 3 or more children), employed, self-employed or enrolled in Gestione Separata or a professional fund.',
-                'Access the inps.it online portal with your SPID level 2, CIE or CNS credentials.',
-                'Look for the service “Bonus lavoratrici madri 2026”, activated by INPS message no. 3343 of 20 October 2026.',
-                'Enter the tax codes of the dependent children (the system checks them automatically with the ANPR national registry). If you are self-employed or enrolled in a professional fund, attach the declaration of enrolment and of contribution compliance.',
-                'Send the application by 31 December 2026 (or by 31 January 2027 for births and events in December 2026) to get the monthly credit on your bank or post office account.',
+                'Check the requirements: two children with the youngest under 10, or three or more with the youngest under 18; 2026 work income not above 40,000 euros.',
+                'Check your type of work: employee (not domestic work) or self-employed, including professional funds and Gestione Separata. With three or more children and a permanent contract the bonus is not paid for those months.',
+                'Log in to inps.it with SPID, CIE, CNS or eIDAS and open “Nuovo Bonus mamme 2026”, or call the Contact Center (803 164 or 06 164 164) or go to a patronato.',
+                'Enter your children’s details, declare the requirements and choose payment to an IBAN or bonifico domiciliato (collection at a post office).',
+                'Submit by 31 December 2026; if the requirement is met in December 2026 you have until 31 January 2027.',
+                '2026 amounts are paid in one go in December 2026 if processing is finished, otherwise from January 2027. If rejected, you can ask for a review online.',
             ],
             commonErrors: [
-                'Thinking it is only for permanent employees: the 2026 edition is also open to self-employed workers and Gestione Separata members',
-                'Believing it raises your ISEE income: the bonus is fully neutral and does not count towards taxes',
+                'Thinking it is only for employees: self-employed workers and Gestione Separata members can also get it',
+                'Forgetting the 40,000 euro work income limit',
+                'Fearing effects on tax or ISEE: the bonus is not taxable and does not count towards ISEE',
             ],
             dontDo: [
                 'Do not pay outside agencies to submit the application: the procedure on the INPS site is free and direct',
@@ -344,12 +348,16 @@ export const EN_MODULO_32: EnglishModuleTranslation = {
             ],
             faqs: [
                 {
-                    q: 'How much is paid per month?',
-                    a: 'The contribution is 60 euro per month paid over 12 months, up to a maximum of 720 euro a year.',
+                    q: 'How much is paid?',
+                    a: '60 euros for each month, or part of a month, of work in 2026, up to 12 months and 720 euros.',
+                },
+                {
+                    q: 'What if I do not apply by 31 December 2026?',
+                    a: 'The 2026 amounts must be claimed by that date (31 January 2027 only if the requirements are met in December). For 2027 the budget bill proposes new rules, not approved yet.',
                 },
                 {
                     q: 'What if I have only one child?',
-                    a: 'The measure requires at least two dependent children. For the first child the Assegno Unico Universale and the nursery bonus are still available.',
+                    a: 'The measure requires at least two children. For the first child the Assegno Unico Universale and the nursery bonus are still available.',
                 },
             ],
             officialLinksV2: [
@@ -366,9 +374,14 @@ export const EN_MODULO_32: EnglishModuleTranslation = {
             ],
             sources: [
                 {
-                    title: 'INPS Circular no. 106 — Working Mothers Bonus 2026',
+                    title: 'INPS Circular no. 106 of 16 October 2026 (in Italian)',
                     organization: 'INPS',
-                    usedFor: 'Operational instructions for the working mothers bonus',
+                    usedFor: 'Requirements, 40,000 euro limit and tax treatment',
+                },
+                {
+                    title: 'INPS Message no. 3343 of 20 October 2026 (in Italian)',
+                    organization: 'INPS',
+                    usedFor: 'Application service and 2026 deadlines',
                 },
             ],
         },

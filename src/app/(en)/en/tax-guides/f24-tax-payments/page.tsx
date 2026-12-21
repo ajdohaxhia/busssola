@@ -78,9 +78,9 @@ const FAQS = [
             'No. The monthly payment option applies to the balance and the first advance instalment; the November second instalment must be paid in a single payment. The deferral to 16 January with five monthly instalments from January to May applied only to tax period 2023 (Article 4 of Decree-Law 145/2023) and 2024 (Article 7-quater of Decree-Law 155/2024) and was not reintroduced for 2026.',
     },
     {
-        question: 'What does voluntary correction cost if I pay the F24 after the 30 November deadline?',
+        question: 'I did not pay by 30 November 2026: what does voluntary correction cost?',
         answer:
-            'For infringements committed from 1 September 2024, Legislative Decree 87/2024 sets the ordinary penalty at 25%, reduced to 12.5% if paid within 90 days. Under the 14-day “sprint” correction (days 1–14): 0.0833% for each day of delay up to 14 December 2026 (1.16% on day 14), 1.25% from day 15 to day 30 (15–30 December 2026), 1.39% from day 31 to day 90 (31 December 2026 to 28 February 2027), and 3.125% from day 91 until the tax return deadline. Legal interest at 1.6% per year for 2026 is added (tax code 1989).',
+            'The ordinary penalty is 25% (12.5% if paid within 90 days). With voluntary correction, for the second advance due on 30 November 2026 it is 1.25% if you pay by 30 December 2026, 1.39% from 31 December 2026 to 28 February 2027 and 3.125% after that, until the deadline for the tax return. Add legal interest for the days of delay: 1.6% a year until 31 December 2026 and 3.4% from 1 January 2027 (tax code 1989).',
     },
 ]
 
@@ -96,7 +96,7 @@ export default function EnglishF24TaxPaymentsPage() {
         author: { '@type': 'Person', name: 'Adelajdo Haxhiaj' },
         publisher: { '@type': 'Organization', name: 'Busssola' },
         datePublished: '2026-12-13',
-        dateModified: '2026-12-13',
+        dateModified: '2026-12-21',
     }
 
     const faqSchema = {
@@ -153,16 +153,16 @@ export default function EnglishF24TaxPaymentsPage() {
             <div className="bg-surface border border-border rounded-xl p-5 shadow-sm flex flex-col md:flex-row gap-4 items-start md:items-center justify-between">
                 <div className="space-y-1">
                     <Badge className="normal-case tracking-normal text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-transparent hover:bg-emerald-500/10">
-                        Standard deadline: 30 November 2026
+                        2026 second advance: was due on 30 November
                     </Badge>
                     <h2 className="text-lg font-display font-semibold text-foreground pt-1">
                         Electronic payment is mandatory for VAT-registered taxpayers
                     </h2>
                     <p className="text-xs md:text-sm text-secondary max-w-xl">
-                        The second advance instalment for 2026 is due on 30 November 2026 and must be paid
-                        in a single payment. All VAT-registered taxpayers must file Form F24 exclusively
-                        online (through online banking or the Agenzia delle Entrate F24 web service).
-                        Individuals without a VAT number may also pay through a bank or post office.
+                        If you did not pay the second advance by 30 November 2026, pay it now with
+                        voluntary correction. VAT-registered taxpayers must file Form F24 exclusively
+                        online (through online banking or the Agenzia delle Entrate F24 web service);
+                        individuals without a VAT number may also pay through a bank or post office.
                     </p>
                 </div>
                 <Link
@@ -361,7 +361,7 @@ export default function EnglishF24TaxPaymentsPage() {
                         </span>
                     </div>
                     <span>
-                        Last reviewed: <strong>13 December 2026</strong>
+                        Last reviewed: <strong>21 December 2026</strong>
                     </span>
                 </div>
                 <p className="text-xs text-secondary leading-relaxed border-t border-border/40 pt-2">

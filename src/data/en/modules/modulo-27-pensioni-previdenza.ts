@@ -104,21 +104,22 @@ export const EN_MODULO_27: EnglishModuleTranslation = {
             title: 'Old-Age Pension and Early Retirement Pension',
             seoTitle: 'Italian Old-Age vs Early Retirement Pension Rules',
             seoDescription:
-                'Age (67 in 2026) and contribution rules (20 years; or 42 years 10 months men / 41 years 10 months women for early pension) on INPS.',
+                'Age (67 in 2026, one month more in 2027) and contributions (20 years; or 42 years 10 months men / 41 and 10 women for early pension).',
             audience: ['Citizens', 'Workers', 'Older Adults'],
             mainEntity: 'INPS',
             summary:
-                'In 2026 the old-age pension requires age 67 and 20 years of contributions. Ordinary early retirement remains 42 years and 10 months (men) and 41 years and 10 months (women), with a five-month waiting window.',
+                'Old-age pension at 67 in 2026 (67 and one month in 2027) with 20 years of contributions; early pension with 42 years 10 months (men) or 41 and 10 (women), one month more in 2027.',
             steps: [
                 'Read INPS’s “Pensione di vecchiaia” and “Pensione anticipata” information sheets: eligibility depends on when your first contribution was paid and which fund you belong to.',
                 'For 2026 the old-age sheet specifies age 67 and at least 20 years of contributions (with distinct rules for workers whose first credit began from 1996 onward and specific groups). Contributions from work, buy-back (riscatto), voluntary payments and notional (figurative) periods all count; the exceptions with 15 years of contributions (d.lgs. 503/1992) and the reduced requirements for people with at least 80% disability still apply.',
-                'For ordinary early retirement up to 2026: 42 years and 10 months (men) and 41 years and 10 months (women). In 2026 payment starts five months after meeting those requirements.',
+                'For ordinary early retirement up to 2026: 42 years and 10 months (men) and 41 years and 10 months (women); one month more in 2027 and three months more in 2028. The pension starts after a 3-month window. For members of the public-sector funds CPDEL, CPS, CPI and CPUG the window is 5 months in 2026, 7 in 2027 and 9 from 2028 (3 with cumulo).',
                 'Do not add up foreign periods or private professional funds yourself: check your statement and, where needed, ask a patronato.',
                 'Submit your application only after confirming the criteria on the INPS sheet that applies to your fund.',
             ],
             commonErrors: [
                 'Applying 2027 life-expectancy rules to a 2026 application',
                 'Overlooking the waiting window (finestra mobile) on early retirement',
+                'Believing the window is 5 months for everyone: it is 3, except for some public-sector funds',
             ],
             dontDo: [
                 'Do not rely on unofficial calculators for pension amounts or start dates',
@@ -126,9 +127,7 @@ export const EN_MODULO_27: EnglishModuleTranslation = {
             checklist: [
                 'I read the official INPS sheet for the pension I want to claim',
                 'I compared my age and contributions against my official statement',
-                'Read INPS’s “Pensione di vecchiaia” and “Pensione anticipata” sheets to check fund rules.',
-                'Confirm the 2026 old-age thresholds (age 67 and at least 20 years’ contributions; separate rules for post-1996 first credits).',
-                'Check ordinary early-retirement totals up to 2026 (42 years and 10 months men / 41 years and 10 months women) and the 2026 five-month window.',
+                'I worked out the start date, taking the waiting window into account',
             ],
             faqs: [
                 {
@@ -142,6 +141,10 @@ export const EN_MODULO_27: EnglishModuleTranslation = {
                 {
                     q: 'What changes if your first contribution dates from 1996?',
                     a: 'If your first contribution was credited on or after 1 January 1996, in 2026 you need age 67 and 20 years of contributions, with a pension at least equal to the assegno sociale. Alternatively, age 71 with 5 years of actual contributions (excluding notional periods) is enough, whatever the amount.',
+                },
+                {
+                    q: 'When does the early pension start?',
+                    a: 'For private-sector employees and the self-employed, 3 months after meeting the requirements (never before the month after the application). For public employees the window is longer for the CPDEL, CPS, CPI and CPUG funds; school staff start on 1 September (AFAM 1 November) of the year they meet the requirement.',
                 },
                 {
                     q: 'When does the old-age pension start?',
@@ -162,12 +165,12 @@ export const EN_MODULO_27: EnglishModuleTranslation = {
                 {
                     title: 'Old-Age Pension (in Italian)',
                     organization: 'INPS',
-                    usedFor: 'Procedure and requirements on the official portal',
+                    usedFor: 'Age and contributions 2026-2028',
                 },
                 {
                     title: 'Early Retirement Pension (in Italian)',
                     organization: 'INPS',
-                    usedFor: 'Procedure and requirements on the official portal',
+                    usedFor: 'Requirements and start-date windows',
                 },
             ],
             newcomersNote:
@@ -175,54 +178,58 @@ export const EN_MODULO_27: EnglishModuleTranslation = {
         },
         'ape-sociale-orientamento-2026': {
             id: 'ape-sociale-orientamento-2026',
-            title: 'APE Sociale 2026: Checking Eligibility',
-            seoTitle: 'APE Sociale 2026 Bridge Allowance: Deadlines & INPS Claim',
+            title: 'APE Sociale 2026: Applications Closed, What Happens Now',
+            seoTitle: 'APE Sociale 2026: Applications Closed and 2027 Proposal',
             seoDescription:
-                'INPS guide to APE Sociale extension to 31 December 2026: verification application windows (31 March, 15 July and 30 November 2026).',
+                'The 2026 APE Sociale eligibility check closed on 30 November. What happens to filed applications, when to claim and what the 2027 budget bill proposes.',
             audience: ['Workers', 'Citizens'],
             mainEntity: 'INPS',
             summary:
-                'The scheme is extended to 31 December 2026. Applications to verify eligibility close on 31 March, 15 July and no later than 30 November 2026.',
+                'The 2026 APE Sociale eligibility check closed on 30 November. What happens to filed applications, when to claim the benefit and what is proposed for 2027.',
             steps: [
-                'Read the INPS press release and Message no. 128 of 14 January 2026: APE Sociale is extended for workers qualifying in 2026.',
-                'Submit the “Verifica delle condizioni di accesso all’APE sociale” application under Pensione e Previdenza > Domanda di pensione.',
-                'Keep to the three deadlines: 31 March 2026, 15 July 2026 and in any event no later than 30 November 2026.',
-                'If you already meet all conditions when filing verification, INPS reminds you to also file the APE Sociale benefit application itself so you do not lose monthly instalments.',
-                'Eligible groups (unemployed, carers, disability, arduous jobs) and contribution years are set out in the law referenced by the message: never guess them—check the INPS PDF. Before applying, compare the required years with your contribution statement.',
+                'If you filed the eligibility check, follow the outcome in your INPS reserved area or through a patronato. Applications sent after 15 July (by 30 November 2026) count only if funds remain, and the outcome arrives by 31 December 2026.',
+                'If you already meet every requirement and have stopped working, also file the APE Sociale claim without waiting for the outcome: the allowance starts the month after the claim, so every month of delay is an instalment lost.',
+                'Did not file the check? It can no longer be filed for 2026. The trial period ends on 31 December 2026.',
+                'The 2027 budget bill proposes extending it to 31 December 2027, from age 63 and 6 months: it only applies if approved and published in the Official Gazette.',
+                'If the extension becomes law, wait for the INPS message with the 2027 deadlines and recheck your contribution statement.',
             ],
             commonErrors: [
-                'Filing only the verification request and forgetting the payment application when already eligible',
-                'Missing the final 30 November 2026 deadline',
+                'Filing only the eligibility check and forgetting the APE Sociale claim when the requirements are already met',
+                'Treating the 2027 extension as certain before the budget law is published',
             ],
             dontDo: [
-                'Do not assume APE Sociale ended before 2026: INPS confirms the Budget Law 2026 extended the scheme',
+                'Do not resign counting on APE Sociale 2027: the 2027 rules are not law yet',
             ],
             checklist: [
-                'I read INPS Message 128/2026',
-                'I selected the nearest deadline window',
-                'I saved the protocol filing receipt',
+                'I have the receipt of my 2026 eligibility check (if I filed it)',
+                'I filed the APE Sociale claim if I already meet every requirement',
+                'I am following the approval of the 2027 budget law',
             ],
             faqs: [
                 {
-                    q: 'Can I apply for APE if I met the criteria in earlier years?',
-                    a: 'Yes—INPS confirms that anyone who satisfied the criteria in previous years without having submitted a request may still apply, provided the qualifying status still applies.',
+                    q: 'Can I still file the eligibility check for 2026?',
+                    a: 'No: the final deadline was 30 November 2026.',
                 },
                 {
-                    q: 'Do I need a patronato?',
-                    a: 'No, it is not mandatory. You can log in with SPID Level 2, CNS, CIE 3.0 or eIDAS; the INPS Contact Center and patronati remain official options.',
+                    q: 'What were the requirements in 2026?',
+                    a: 'Age 63 and 5 months or more and one of the legal conditions: unemployment, caring for at least 6 months for a family member with a severe disability (l. 104/1992), civil invalidity of at least 74% or arduous work. As a rule at least 30 years of contributions, 36 for arduous jobs (32 for some groups); for women the requirement drops by 12 months per child, up to 2 years.',
                 },
                 {
-                    q: 'What are the requirements?',
-                    a: 'You must be at least 63 years and 5 months old and meet one of the conditions of l. 232/2016: unemployment, caring for at least 6 months for a family member with a severe disability (l. 104/1992), civil invalidity of at least 74%, or arduous work. As a rule you need at least 30 years of contributions, 36 for arduous jobs; for women the requirement drops by 12 months for each child, up to 2 years. APE Sociale is paid until you reach the old-age pension age.',
+                    q: 'What about people who met the requirements in earlier years?',
+                    a: 'In 2026 INPS also accepted people who had met them earlier and had not applied yet, if the conditions still applied. For 2027 you need the law and a new INPS message.',
+                },
+                {
+                    q: 'How long is APE Sociale paid?',
+                    a: 'Until you reach the old-age pension age.',
                 },
             ],
             officialLinksV2: [
                 {
-                    useWhen: 'Official press release with 2026 deadlines',
+                    useWhen: 'Press release with the 2026 deadlines',
                     beforeOpening: [],
                 },
                 {
-                    useWhen: 'Message no. 128/2026 with portal path',
+                    useWhen: 'Message no. 128/2026 with the application path',
                     beforeOpening: [],
                 },
             ],
@@ -230,12 +237,32 @@ export const EN_MODULO_27: EnglishModuleTranslation = {
                 {
                     title: 'APE Sociale 2026 Extension & Deadlines (in Italian)',
                     organization: 'INPS',
-                    usedFor: 'Procedure and requirements on the official portal',
+                    usedFor: '2026 deadlines and requirements',
                 },
                 {
                     title: 'INPS Message No. 128 of 14 January 2026 (in Italian)',
                     organization: 'INPS',
-                    usedFor: 'Procedure and requirements on the official portal',
+                    usedFor: '2026 deadlines and claiming so as not to lose instalments',
+                },
+                {
+                    title: 'APE Sociale: Eligibility Check Service Page (in Italian)',
+                    organization: 'INPS',
+                    usedFor: 'Start date, reduction for mothers and contribution requirements',
+                },
+                {
+                    title: 'DPCM 88/2017, art. 4: Late Applications (in Italian)',
+                    organization: 'Normattiva',
+                    usedFor: 'Late applications and available funds',
+                },
+                {
+                    title: 'DPCM 88/2017, art. 6: Outcome Notices (in Italian)',
+                    organization: 'Normattiva',
+                    usedFor: 'Outcome of late applications by 31 December',
+                },
+                {
+                    title: '2027 Budget Bill, A.C. 3174-bis Committee Text (in Italian)',
+                    organization: 'Chamber of Deputies',
+                    usedFor: 'Proposed extension to 2027',
                 },
             ],
         },
@@ -305,42 +332,78 @@ export const EN_MODULO_27: EnglishModuleTranslation = {
         },
         'ricostituzione-pensione-inps': {
             id: 'ricostituzione-pensione-inps',
-            title: 'How to Request a Pension Recalculation (Ricostituzione)',
+            title: 'How to Request an INPS Pension Recalculation (Ricostituzione)',
             seoTitle: 'INPS Pension Recalculation (Ricostituzione della Pensione)',
             seoDescription:
-                'When previously omitted contributions prior to your pension start date qualify for INPS recalculation (ricostituzione) via MyINPS.',
+                'How to ask INPS to recalculate your pension for missing contributions or incomes: online, Contact Center or patronato, processing times and deadlines.',
             audience: ['Older Adults', 'Citizens'],
             mainEntity: 'INPS',
             summary:
-                'A pension recalculation (ricostituzione) adjusts your pension if pre-retirement contributions (credited, mandatory or bought-back) were missing when your pension was first calculated. You file it from the same INPS pension portal.',
+                'File it online with INPS, through the Contact Center or a patronato to have your pension recalculated with missing contributions or incomes. It is free.',
+            synthesis:
+                'A ricostituzione is the recalculation of a pension already awarded. The most common cases: contributions dated before the pension start that were not counted (contribution-based) and incomes to declare or correct for income-linked amounts such as the minimum top-up, social increases and the 14th month (income-based).',
+            whenToDo: 'When contributions from before the start date are missing, when INPS asks for your incomes or when a supplement already paid needs correcting.',
+            whereToDo: 'On the INPS website (SPID, CIE or CNS), through the Contact Center on 803 164 (free from landlines) or 06 164 164 from mobiles, or through a patronato.',
+            timeToComplete: 'INPS processing: 85 days for contribution-based or document-based recalculations, 115 for pensions under international agreements.',
+            estimatedCosts: 'Applying to INPS is free.',
+            whatToPrepare: [
+                'SPID, CIE or CNS, or a patronato filing for you',
+                'The details of the pension to recalculate, shown in your INPS reserved area',
+                'An up-to-date contribution statement',
+                'Documents for the periods or incomes to count (payslips, CU, certificates, tax returns)',
+            ],
             steps: [
-                'Read INPS’s “Ricostituzione della pensione” sheet: it applies when contributions that already existed before retirement were left out of the initial award.',
-                'Gather an updated contribution statement and proof of the periods to be included.',
-                'Submit the claim under “Domanda Pensione, Ricostituzione, Ratei, Certificazioni…”.',
-                'Bear in mind the statutory limitation rules explained on the sheet (in certain cases three years from the initial award where the error involved facts already known to INPS).',
-                'Follow the outcome in Fascicolo Previdenziale; note that an updated calculation can occasionally reduce the pension if it changes entitlement tiers.',
+                'Work out which application you need: contribution-based recalculation (contributions before the start date), income-based (incomes for the minimum top-up, increases or 14th month) or a supplemento if you paid contributions after retiring.',
+                'Compare your contribution statement with the award decision and note the missing periods or data.',
+                'Sign in to the INPS website and open “Ricostituzione pensione - Domanda” (Pensione e Previdenza > Domanda di pensione), or call the Contact Center or visit a patronato.',
+                'Choose the type of recalculation, fill in the form, attach the documents and submit.',
+                'Save the receipt with the protocol number and check the status in your reserved area.',
+                'Read the decision: new amount, arrears and any sums owed. If you disagree, talk to a patronato or a lawyer straight away.',
             ],
             commonErrors: [
-                'Requesting a ricostituzione for events occurring after your pension began, which require a different type of application',
+                'Asking for a recalculation for contributions paid after retiring: that needs a supplemento',
+                'Waiting too long: for errors in the first calculation on data INPS already had, the limit is 3 years',
+                'Assuming a recalculation always increases the pension: it can also reduce it',
+                'Ignoring INPS reminders about your incomes: the linked amounts can be revoked',
             ],
             dontDo: [
-                'Do not assume a recalculation automatically increases your pension: INPS re-computes the award under full statutory rules',
+                'Do not apply without checking your statement first: if periods already counted are dropped, you can lose entitlement to the pension',
+                'Do not hand over SPID or documents to anyone promising guaranteed increases',
             ],
             checklist: [
-                'Official INPS sheet read',
-                'Application submitted and receipt reference saved',
-                'Checked the “Ricostituzione della pensione” guide for pre-retirement omissions.',
-                'Prepared updated contribution statement and period evidence.',
-                'Submitted via “Domanda Pensione, Ricostituzione, Ratei, Certificazioni…”.',
+                'I know whether I need a recalculation or a supplemento',
+                'I compared my contribution statement with the pension award',
+                'I collected the documents for the periods or incomes',
+                'I saved the receipt with the protocol number',
             ],
             faqs: [
                 {
-                    q: 'From when does an adjustment take effect?',
-                    a: 'According to the INPS sheet, contribution-based recalculations run from the original pension start date, including annual inflation adjustments from that date.',
+                    q: 'What is the difference between ricostituzione and supplemento?',
+                    a: 'A ricostituzione reviews the calculation for contributions before the start date or for incomes. A supplemento adds contributions paid after retiring: normally after 5 years (once after 2 if you have reached pension age); in the Gestione Separata the first time after 2 years. If a supplemento already paid is wrong, there is the “Ricostituzione per variazione dati supplemento”.',
+                },
+                {
+                    q: 'Is there a deadline?',
+                    a: 'If a pension awarded from 6 July 2011 was wrong from the start on data INPS already knew, you have 3 years from the award decision (or from the first payment if you do not have it). For later events there is no forfeiture, but arrears are time-barred after 5 years.',
+                },
+                {
+                    q: 'From when does an increase apply?',
+                    a: 'From the original pension start date, with inflation adjustments applied from that date. Arrears are paid within the 5-year limitation period.',
+                },
+                {
+                    q: 'Can a recalculation reduce my pension?',
+                    a: 'Yes. INPS recalculates under the rules in force at the original start date: the amount can go up or down. Overpaid sums can be recovered (10-year limitation).',
+                },
+                {
+                    q: 'INPS asked for my incomes: what do I do?',
+                    a: 'Send them with an income-based recalculation by the date in the notice. In 2026, for 2022 incomes, INPS withheld 5% of the pension from people who had not replied and provided for the linked amounts to be revoked after 15 September.',
+                },
+                {
+                    q: 'I did not receive the 14th month: do I need a recalculation?',
+                    a: 'If you are at least 64, your income is up to twice the minimum pension and you think you are entitled, you can use the “Ricostituzione reddituale quattordicesima - Domanda” service.',
                 },
                 {
                     q: 'Do I need a lawyer?',
-                    a: 'Not to submit the administrative request. If a claim is rejected and you consider court action, consult a lawyer or patronato; time limits are listed on the INPS sheet.',
+                    a: 'Not for the administrative application. To challenge a refusal in court, talk to a lawyer or patronato: the forfeiture time limits are on the INPS page.',
                 },
             ],
             officialLinksV2: [
@@ -348,12 +411,41 @@ export const EN_MODULO_27: EnglishModuleTranslation = {
                     useWhen: 'Guide and online application for pension recalculation',
                     beforeOpening: ['SPID, CIE or CNS if reserved login is needed'],
                 },
+                {
+                    useWhen: 'Checking contributions and the outcome',
+                    beforeOpening: ['SPID, CIE or CNS if reserved login is needed'],
+                },
             ],
             sources: [
                 {
                     title: 'Pension Recalculation (Ricostituzione) (in Italian)',
                     organization: 'INPS',
-                    usedFor: 'Procedure and requirements on the official portal',
+                    usedFor: 'Who can apply, start date, forfeiture, limitation and channels',
+                },
+                {
+                    title: 'Pension Supplement for Pensioners Still Paying Contributions (in Italian)',
+                    organization: 'INPS',
+                    usedFor: 'Difference from a recalculation',
+                },
+                {
+                    title: 'Table of INPS Processing Time Limits (in Italian)',
+                    organization: 'INPS',
+                    usedFor: 'Processing times',
+                },
+                {
+                    title: 'August 2026 Pension Payslip: Withholding for 2022 Incomes (in Italian)',
+                    organization: 'INPS',
+                    usedFor: 'Income-based recalculation and reminders',
+                },
+                {
+                    title: '14th Month Payment (Quattordicesima) (in Italian)',
+                    organization: 'INPS',
+                    usedFor: 'Income-based recalculation for the 14th month',
+                },
+                {
+                    title: 'INPS Message No. 1027 of 11 March 2024 (in Italian)',
+                    organization: 'INPS',
+                    usedFor: 'Correcting a supplement already paid',
                 },
             ],
         },
@@ -431,7 +523,7 @@ export const EN_MODULO_27: EnglishModuleTranslation = {
             steps: [
                 'Check your INPS messages (website, mobile app, monthly payslip) for the pension-income CU.',
                 'If you cannot locate it, log in to Agenzia delle Entrate’s Cassetto Fiscale and download the Certificazione Unica.',
-                'Compare your CU against the precompiled 730: viewing from 30 April 2026, submission from 14 May to 30 September 2026.',
+                'Compare your CU against the precompiled return. For 2026 the 730 had to be sent by 30 September; the Redditi PF form by 2 November, or late by 1 February 2027.',
                 'To update the bank IBAN where your pension is paid, use INPS’s “Cambiare le coordinate di accredito della pensione” service—never click an SMS link.',
             ],
             commonErrors: [
@@ -443,10 +535,8 @@ export const EN_MODULO_27: EnglishModuleTranslation = {
             ],
             checklist: [
                 'CU PDF downloaded',
-                'Modello 730 cross-checked against CU figures',
-                'Checked INPS website, mobile app or payslip notice for your pension CU.',
-                'If unavailable there, downloaded CU inside Agenzia delle Entrate Cassetto Fiscale.',
-                'Checked precompiled 730 dates (view 30 April 2026; submit 14 May to 30 September 2026).',
+                'Return cross-checked against CU figures',
+                'Any differences checked with INPS or a CAF',
             ],
             faqs: [
                 {
@@ -455,7 +545,11 @@ export const EN_MODULO_27: EnglishModuleTranslation = {
                 },
                 {
                     q: 'Do I have to file a 730 if pension is my only income?',
-                    a: 'It depends on additional income, properties and deductions. The AdE precompiled return displays what is on file—check it or ask a CAF/accountant. The 2026 calendar is on agenziaentrate.gov.it.',
+                    a: 'It depends on additional income, properties and deductions. The AdE precompiled return displays what is on file—check it or ask a CAF/accountant.',
+                },
+                {
+                    q: 'I did not file a return and I had to: is it too late?',
+                    a: 'For 2025 income you can file the 2026 Redditi PF form late by 1 February 2027 (90 days after the 2 November deadline): it is valid, but there is a penalty. Ask a CAF.',
                 },
             ],
             officialLinksV2: [
@@ -468,7 +562,7 @@ export const EN_MODULO_27: EnglishModuleTranslation = {
                     beforeOpening: ['SPID, CIE or CNS if reserved login is needed'],
                 },
                 {
-                    useWhen: 'Modello 730/2026 official calendar',
+                    useWhen: '2026 precompiled return calendar',
                     beforeOpening: [],
                 },
             ],
@@ -486,7 +580,7 @@ export const EN_MODULO_27: EnglishModuleTranslation = {
                 {
                     title: '2026 Precompiled Return Calendar (in Italian)',
                     organization: 'Agenzia delle Entrate',
-                    usedFor: 'Procedure and requirements on the official portal',
+                    usedFor: '2026 deadlines and late filing',
                 },
             ],
         },

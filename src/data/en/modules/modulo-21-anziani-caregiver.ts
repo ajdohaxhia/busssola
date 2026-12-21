@@ -444,52 +444,147 @@ export const EN_MODULO_21: EnglishModuleTranslation = {
         },
         'cedolino-pensione-inps-anziani': {
             id: 'cedolino-pensione-inps-anziani',
-            title: 'How to Read the INPS Pension Slip',
-            seoTitle: 'How to Read the INPS Pension Slip',
-            seoDescription:
-                'Where to find the monthly pension slip, how to check the credited amount and the IBAN, and why you must never dictate an SPID PIN to a caller.',
+            title: 'INPS pension slip: how to read every line',
+            seoTitle: 'Italian INPS pension slip (cedolino): how to read it',
+            seoDescription: 'Read your Italian pension slip: gross and net, tax and recovery lines, 2027 payment dates, access for relatives and how to spot fake INPS messages.',
             audience: ['anziani', 'caregiver'],
             mainEntity: 'INPS',
-            summary:
-                'The monthly pension slip and the “change payment details” services are in the social security file. Never give your IBAN to someone who pretends to be INPS on the phone.',
+            summary: 'Read it online with SPID or CIE: compare gross and net and check the deductions. January 2027 payment: 4 January at post offices, 5 January at banks.',
+            synthesis: 'The slip shows how much you receive and why the amount changes: gross, deductions (taxes, surcharges, adjustments, recoveries) and net. It is not the Certificazione Unica.',
+            whenToDo: 'Every month, especially in January and March, when the amount often changes.',
+            whereToDo: 'INPS website (MyINPS), also from a smartphone, with SPID, CIE or CNS.',
+            timeToComplete: '5–10 minutes.',
+            estimatedCosts: 'Free',
+            whatToPrepare: [
+                'SPID, CIE or CNS (or a delegation, if you help a relative)',
+                'Last month’s slip, to compare',
+                'Your current payment details',
+            ],
+            doNow: [
+                'Open last month’s slip',
+                'Check the net amount, deductions and payment date',
+            ],
             steps: [
-                'Open the social security file or the INPS Mobile app with SPID or CIE, or use an INPS delegation.',
-                'Open the pension slip and compare the credited amount with the IBAN.',
-                'To change the payment details, use only the INPS service in the file, never a link received by SMS.',
-                'The yearly CU for the 730 tax return is available from INPS or the Revenue Agency tax drawer.',
+                'Open the “Cedolino della pensione” service on the INPS website (also from a smartphone) with SPID, CIE, CNS or eIDAS. In MyINPS you can also switch on free email delivery.',
+                'Choose the month and compare “Pensione lorda” (gross) with “Importo netto del pagamento” (net paid): the difference is the deductions.',
+                'Read the tax lines: IRPEF, regional and municipal surcharges “a debito” (as a rule 11 instalments, January to November), the municipal surcharge advance (9 instalments, March to November) and any “Conguaglio IRPEF a debito” (tax adjustment).',
+                'Check the other lines: “Recupero indebiti” (overpayments), “Recupero obbligatorio” (usually a court garnishment), “Trattenuta obbligatoria” (for example a salary-backed loan), “Contributo associativo” (union fee).',
+                'Check the payment date and method. January is paid on the second banking day: in 2027, 4 January at post offices and 5 January at banks, unless the budget law changes it.',
+                'To change account use only the INPS service “Cambiare le coordinate di accredito della pensione”, never a link received by text or email.',
             ],
-            commonErrors: ['Confusing the pension slip with the Certificazione Unica'],
-            dontDo: ['Do not dictate your SPID PIN to an “INPS operator” who calls your mobile'],
-            checklist: [
-                'Slip opened from the official site or app',
-                'IBAN checked',
-                'Open the social security file or the INPS Mobile app with SPID or CIE, or use an INPS delegation.',
-                'Open the pension slip and compare the credited amount with the IBAN.',
-                'To change the payment details, use only the INPS service in the file, never a link received by SMS.',
+            commonErrors: [
+                'Confusing the monthly slip with the Certificazione Unica',
+                'Looking only at the net amount: surcharges and adjustments explain many differences',
+                'Not reading the year next to each line: it may refer to the previous year',
             ],
-            faqs: [
-                {
-                    q: 'Can the caregiver see it?',
-                    a: 'Yes, with an INPS delegation, not with your credentials.',
-                },
-                {
-                    q: 'Is it needed for the 730?',
-                    a: 'The tax return needs the CU, not just the pension slip. The 730/2026 calendar is on the Revenue Agency website.',
-                },
+            dontDo: [
+                'Do not give PINs, passwords, one-time codes or your IBAN to anyone who calls or writes claiming to be INPS',
+                'Do not click links in texts or emails about confirming data or refunds: INPS does not send them',
+                'Do not use the pensioner’s login: helpers use a delegation',
+            ],
+            ifYouHaveProblems: [
+                'A recovery you do not understand: read the INPS letter, check “Visualizzazione indebiti” and, if it does not add up, go to a Patronato',
+                'The pension has not arrived: check your payment details and call the Contact Center',
+                'You think you gave details to a scammer: change your passwords, tell your bank and report it to the police',
+            ],
+            askHelpWhen: [
+                'You find deductions you do not recognise',
+                'A relative can no longer use online services: consider a delegation or, if needed, a support administrator',
+            ],
+            whoCanHelp: [
+                'INPS Contact Center: 803 164 from landlines, 06 164 164 from mobiles',
+                'Patronati',
+                'INPS office by appointment',
             ],
             officialLinksV2: [
                 {
-                    useWhen: 'Pension slip and credited amount',
-                    beforeOpening: ['SPID, CIE or an INPS delegation'],
+                    useWhen: 'View the pension slip',
+                    beforeOpening: ['SPID, CIE, CNS or an INPS delegation'],
                 },
                 {
-                    useWhen: 'If a family member manages it for you',
+                    useWhen: 'If a family member takes care of it',
                     beforeOpening: [],
+                },
+                {
+                    useWhen: 'Certificazione Unica and other services',
+                    beforeOpening: ['SPID, CIE or CNS'],
+                },
+            ],
+            checklist: [
+                'Slip opened from the official INPS website',
+                'Gross, net and deductions checked',
+                'Payment date and method checked',
+                'Payment details correct',
+                'Delegation set up if a relative helps you',
+            ],
+            faqs: [
+                {
+                    q: 'When is the pension paid in 2027?',
+                    a: 'INPS calendar (value date): 4 January at post offices and 5 at banks, 1 February, 1 March, 1 April, 3 May, 1 June, 1 July, 2 August, 1 September, 1 October, 2 November, 1 December. January may change with the budget law.',
+                },
+                {
+                    q: 'Why is the January 2027 pension different?',
+                    a: 'The provisional 3.2% revaluation applies (at a reduced rate for higher pensions). The slip also shows IRPEF, surcharges and any 2026 adjustments: refunds are paid in January; debts are recovered in January and February, or until November if the yearly pension is up to €18,000 and the debt exceeds €100.',
+                },
+                {
+                    q: 'Is the slip needed for the 730 tax return?',
+                    a: 'No: the return needs the Certificazione Unica. The CU 2027 must be delivered by 16 March 2027.',
+                },
+                {
+                    q: 'Can a relative see the slip?',
+                    a: 'Yes, with an INPS digital identity delegation. Each person can have one delegate and a delegate can help at most three people (the limit does not apply to guardians and support administrators).',
+                },
+                {
+                    q: 'How do I check without SPID or CIE?',
+                    a: 'Call 803 164 (landline) or 06 164 164 (mobile), ask for the “Cedolino” and give your tax code: the details are posted to your home.',
+                },
+                {
+                    q: 'Can I collect the pension in cash?',
+                    a: 'Only if the total does not exceed €1,000 net. Above that you must give INPS an account.',
+                },
+                {
+                    q: 'Why is there no IRPEF line?',
+                    a: 'If tax credits are equal to or higher than the tax due, no withholding is applied.',
                 },
             ],
             sources: [
                 {
-                    title: 'Citizens’ social security file',
+                    title: 'Pensioners: the January 2027 pension slip (in Italian)',
+                    organization: 'INPS',
+                    usedFor: 'Access, 2027 payments, cash, revaluation, adjustments',
+                },
+                {
+                    title: 'The June 2026 slip: deductions on pensions (in Italian)',
+                    organization: 'INPS',
+                    usedFor: 'Lines on the slip',
+                },
+                {
+                    title: 'Pension slip service page (in Italian)',
+                    organization: 'INPS',
+                    usedFor: 'Online service',
+                },
+                {
+                    title: 'Digital identity delegation (in Italian)',
+                    organization: 'INPS',
+                    usedFor: 'Access by a relative',
+                },
+                {
+                    title: 'Smishing with AI: scams are getting more dangerous (in Italian)',
+                    organization: 'INPS',
+                    usedFor: 'Fake messages',
+                },
+                {
+                    title: 'Guide to automated phone services (in Italian)',
+                    organization: 'INPS',
+                    usedFor: 'Slip by post via the Contact Center',
+                },
+                {
+                    title: 'D.P.R. 322/1998, art. 4: Certificazione Unica (in Italian)',
+                    organization: 'Normattiva',
+                    usedFor: 'CU delivered by 16 March',
+                },
+                {
+                    title: 'Citizens’ social security file (in Italian)',
                     organization: 'INPS',
                     usedFor: 'Pension slip and pensioner services',
                 },

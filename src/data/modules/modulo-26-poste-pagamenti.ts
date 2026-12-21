@@ -2,7 +2,7 @@ import { Module } from '@/types';
 
 export const modulo_26_poste_pagamenti: Module = {
     id: 'modulo-26-poste-pagamenti',
-    lastUpdated: '2026-05-16',
+    lastUpdated: '2026-12-21',
     title: 'Poste, Pagamenti e Certificati',
     description: 'Guida pratica all\'uso dei servizi postali, dei sistemi di pagamento della Pubblica Amministrazione e alla gestione di deleghe e autocertificazioni.',
     category: 'documenti',
@@ -146,88 +146,269 @@ export const modulo_26_poste_pagamenti: Module = {
         {
             id: 'raccomandata-ar-guida',
             slug: 'come-fare-raccomandata-ar-poste',
-            title: 'Raccomandata A/R: guida pratica',
+            title: 'Raccomandata A/R: come spedirla, costi e tempi',
             category: 'documenti',
             audience: ['cittadini'],
             level: 'base',
             estimatedMinutes: 10,
-            summary: 'Come spedire una raccomandata con ricevuta di ritorno, sia dall\'ufficio postale che online.',
+            summary: 'Allo sportello la raccomandata con ricevuta di ritorno costa 7,05 € fino a 20 g, online da 5,37 €. Consegna in genere in 5 giorni lavorativi.',
             status: 'published',
             qualityGatePassed: true,
-            lastReviewedAt: '2026-05-16',
+            lastReviewedAt: '2026-12-21',
             mainEntity: 'Poste Italiane',
-            synthesis: 'Servizio postale con prova di invio e di ricezione da parte del destinatario.',
-            whenToDo: 'Quando devi inviare documenti fisici che richiedono una prova di ricezione legale.',
-            steps: [
-                'Prepara la busta chiusa con indirizzo mittente e destinatario',
-                'Compila il modulo "Raccomandata" e la "Cartolina di ritorno" (colore ARANCIONE)',
-                'In alternativa, usa il sito di Poste Italiane per fare la raccomandata online (Poste la stampa e la consegna per te)',
-                'Conserva la ricevuta con il codice di tracciamento'
+            question: 'Come spedisco una raccomandata con ricevuta di ritorno?',
+            synthesis: 'La raccomandata ti dà una ricevuta di spedizione con valore legale. Con l\'avviso di ricevimento ti torna, per posta ordinaria, la conferma di consegna con data e firma di chi l\'ha ricevuta.',
+            whenToDo: 'Quando ti serve la prova di spedizione e di consegna, per esempio per una disdetta o un reclamo.',
+            whereToDo: 'In ufficio postale (lun-sab) o online sul sito di Poste Italiane (tutti i giorni).',
+            estimatedCosts: '7,05 € allo sportello con avviso di ricevimento (fino a 20 g); online da 5,37 €',
+            timeToComplete: 'Consegna in genere in 5 giorni lavorativi',
+            whatToPrepare: [
+                'Il documento da spedire (massimo 2 kg)',
+                'Indirizzo completo del destinatario, con CAP',
+                'Il tuo indirizzo, per far tornare l\'avviso di ricevimento',
+                'Per l\'invio online: un file (per esempio .pdf o .doc, massimo 50 fogli e 10 MB) e una carta di pagamento'
             ],
-            doNow: [
-                'Valuta se puoi usare la PEC (risparmi tempo e soldi)',
-                'Se usi la posta fisica, assicurati di scrivere bene il CAP'
+            steps: [
+                'Se il destinatario ha una PEC, valuta di scrivergli dalla tua PEC: ha lo stesso valore legale della raccomandata con avviso di ricevimento',
+                'Allo sportello porta la busta con mittente e destinatario e chiedi la raccomandata con avviso di ricevimento',
+                'Compila la cartolina in stampatello: sul fronte chi deve riaverla, sul retro i dati del destinatario',
+                'In alternativa, online: scrivi o carica il documento su poste.it (fogli A4 con margine di 1 cm), aggiungi l\'avviso di ricevimento e paga',
+                'Conserva la ricevuta di spedizione: ha il codice che serve per seguire l\'invio e per un eventuale reclamo',
+                'Controlla dove si trova con "Cerca spedizioni" o ai numeri 803 160 (gratis da fisso) e 06 4526 3160'
+            ],
+            officialLinksV2: [
+                {
+                    sourceId: 'posteRaccomandata',
+                    label: 'Raccomandata: formati, regole e spedizione online',
+                    useWhen: 'Per spedire online o controllare formati e condizioni',
+                    beforeOpening: ['File pronto', 'Carta di pagamento']
+                },
+                {
+                    sourceId: 'posteCercaSpedizioni',
+                    label: 'Cerca spedizioni',
+                    useWhen: 'Per sapere dove si trova la raccomandata',
+                    beforeOpening: ['Il codice sulla ricevuta di spedizione']
+                },
+                {
+                    sourceId: 'posteReclami',
+                    label: 'Reclami Poste Italiane',
+                    useWhen: 'Se arriva in ritardo, si perde o è danneggiata',
+                    beforeOpening: ['La ricevuta di spedizione']
+                }
+            ],
+            preserveEvidence: [
+                'La ricevuta di spedizione (con il codice)',
+                'L\'avviso di ricevimento firmato, quando torna',
+                'Una copia del documento spedito'
+            ],
+            commonErrors: [
+                'Buttare la ricevuta di spedizione: serve per seguire l\'invio e per fare reclamo',
+                'Aspettarsi la cartolina subito: l\'avviso di ricevimento torna per posta ordinaria',
+                'Usare una busta quadrata o più spessa di 2,5 cm: fino a 1 kg si paga lo scaglione di peso successivo',
+                'Mettere oltre 2 kg: serve un altro prodotto di Poste'
+            ],
+            dontDo: [
+                'Non spedire denaro, oggetti preziosi o carte di valore al portatore: non è consentito',
+                'Non spedire un documento importante senza tenerne una copia'
+            ],
+            ifYouHaveProblems: [
+                'Il destinatario non c\'è: la raccomandata resta in giacenza gratuita 30 giorni, poi torna al mittente',
+                'Non risulta consegnata: dal 10° giorno lavorativo dopo la spedizione (due giorni in più se online) e non oltre 3 mesi puoi fare reclamo',
+                'L\'avviso di ricevimento non torna: puoi chiedere un duplicato gratuito entro 3 anni dalla spedizione'
+            ],
+            whoCanHelp: [
+                'L\'ufficio postale',
+                'Poste Italiane: 803 160 (gratis da fisso) o 06 4526 3160, lun-sab 8-20, festivi esclusi',
+                'Un\'associazione di consumatori, per la conciliazione'
             ],
             checklist: [
-                'Indirizzi mittente/destinatario verificati',
-                'Modulo AR compilato correttamente',
-                'Ricevuta di invio conservata',
-                'Tracciamento effettuato online (opzionale)',
-                'Ricevuta di ritorno (cartolina arancione) ricevuta e conservata'
+                'Indirizzi e CAP controllati',
+                'Avviso di ricevimento richiesto, se mi serve la prova di consegna',
+                'Ricevuta di spedizione conservata',
+                'Consegna controllata con "Cerca spedizioni"'
             ],
-            officialLinks: ['https://www.poste.it/prodotti/raccomandata.html'],
+            faqs: [
+                { q: 'Quanto costa una raccomandata con ricevuta di ritorno?', a: 'Allo sportello, per l\'Italia: 6,00 € fino a 20 g più 1,05 € per l\'avviso di ricevimento (7,05 € in tutto). Il prezzo sale con il peso: 7,75 € da 20 a 50 g e 8,35 € da 50 a 100 g, sempre più l\'avviso. Online con A/R si parte da 5,37 € (listino di maggio 2026).' },
+                { q: 'Quanto ci mette una raccomandata ad arrivare?', a: 'Lo standard di Poste è 5 giorni lavorativi nel 90% dei casi e 6 giorni nel 98%, senza contare sabato e festivi. Online si aggiunge un giorno di stampa se spedisci entro le 14 dal lunedì al venerdì.' },
+                { q: 'Che cosa succede se il destinatario non ritira la raccomandata?', a: 'Resta in giacenza gratuita per 30 giorni all\'ufficio postale indicato sull\'avviso, poi torna al mittente per compiuta giacenza. Conserva la busta restituita.' },
+                { q: 'L\'avviso di ricevimento non è tornato: che cosa faccio?', a: 'Il ritardo o lo smarrimento dell\'avviso non dà diritto a un indennizzo, ma puoi chiedere un duplicato senza costi entro 3 anni dalla spedizione.' },
+                { q: 'La PEC vale come una raccomandata A/R?', a: 'Sì, se il messaggio parte da una casella PEC e arriva a un\'altra casella PEC: ha lo stesso valore legale della raccomandata con avviso di ricevimento.' },
+                { q: 'La raccomandata è in ritardo: ho diritto a un rimborso?', a: 'Per l\'Italia, con il reclamo: oltre il 10° giorno lavorativo il costo di spedizione; oltre il 20° giorno 15,00 € più il costo; oltre il 30° giorno, o per mancato recapito, 30,00 € più il costo. Online i termini si allungano di due giorni.' }
+            ],
+            relatedLessons: ['pec-guida-pratica', 'pec-disdetta-reclamo'],
             sources: [
                 {
-                    title: 'Poste Italiane - Raccomandata',
+                    title: 'Raccomandata: caratteristiche, tempi e invio online',
                     organization: 'Poste Italiane',
-                    url: 'https://www.poste.it/',
+                    url: 'https://www.poste.it/posta-raccomandata/raccomandata/',
                     type: 'official',
-                    usedFor: 'Procedure postali',
-                    lastCheckedAt: '2026-05-16'
+                    usedFor: 'Tempi di consegna, giacenza, invio online, limiti, avviso di ricevimento',
+                    lastCheckedAt: '2026-12-21'
+                },
+                {
+                    title: 'Listino dei prodotti del servizio universale (maggio 2026)',
+                    organization: 'Poste Italiane',
+                    url: 'https://www.media.poste.it/93dc336c-6a17-4111-ac4c-81a8b074489e/web/prodotti-servizio-universale-listino',
+                    type: 'official',
+                    usedFor: 'Tariffe per peso, avviso di ricevimento e giacenza',
+                    lastCheckedAt: '2026-12-21'
+                },
+                {
+                    title: 'Listino Raccomandata online per privati',
+                    organization: 'Poste Italiane',
+                    url: 'https://www.media.poste.it/828e7ffc-0546-471a-bafe-e8a3318b1388/file/listino_postaonline_consumer',
+                    type: 'official',
+                    usedFor: 'Prezzi online con avviso di ricevimento',
+                    lastCheckedAt: '2026-12-21'
+                },
+                {
+                    title: 'Carta dei Servizi Postali Universali',
+                    organization: 'Poste Italiane',
+                    url: 'https://www.media.poste.it/c919f7cf-8236-428e-82fc-f8b2be8428b8/web/carta-servizi-universali',
+                    type: 'official',
+                    usedFor: 'Duplicato dell\'avviso, reclami, indennizzi e conciliazione',
+                    lastCheckedAt: '2026-12-21'
+                },
+                {
+                    title: 'Avviso di ricevimento: come si compila',
+                    organization: 'Poste Italiane',
+                    url: 'https://www.media.poste.it/b9d9d0a9-0375-4a0a-9db7-de1bda86c14b/file/avviso_ricevimento_fronte_retro',
+                    type: 'official',
+                    usedFor: 'Compilazione della cartolina',
+                    lastCheckedAt: '2026-12-21'
+                },
+                {
+                    title: 'Posta elettronica certificata (PEC)',
+                    organization: 'AgID',
+                    url: 'https://www.agid.gov.it/it/piattaforme/posta-elettronica-certificata',
+                    type: 'official',
+                    usedFor: 'Valore legale della PEC',
+                    lastCheckedAt: '2026-12-21'
                 }
             ]
         },
         {
             id: 'posteid-spid-recupero',
             slug: 'recupero-credenziali-posteid-spid',
-            title: 'PosteID/SPID: recupero credenziali',
+            title: 'Recupero password PosteID (SPID di Poste Italiane)',
             category: 'documenti',
             audience: ['cittadini', 'anziani'],
             level: 'base',
             estimatedMinutes: 10,
-            summary: 'Dimenticato la password o il codice PosteID? Ecco come ripristinare l\'accesso allo SPID più usato in Italia.',
+            summary: 'Password: chiama il 06 4526 3893 dal cellulare certificato o usa il link su posteid.poste.it. Il codice PosteID si ricrea dall\'app.',
             status: 'published',
             qualityGatePassed: true,
-            lastReviewedAt: '2026-05-16',
+            lastReviewedAt: '2026-12-21',
             mainEntity: 'Poste Italiane',
-            synthesis: 'Procedura di reset password e ripristino codice di sicurezza per l\'Identità Digitale PosteID.',
-            whenToDo: 'Quando non ricordi la password o se l\'App PosteID ti chiede un codice che non ricordi.',
-            steps: [
-                'Vai sulla pagina di login di PosteID',
-                'Clicca su "Hai dimenticato il nome utente o la password?"',
-                'Inserisci il tuo codice fiscale e segui le istruzioni via mail o SMS',
-                'Per il "Codice PosteID" dell\'app, potresti dover resettare l\'app e riconfigurarla con le nuove credenziali'
+            question: 'Ho dimenticato la password o il codice PosteID: come li recupero?',
+            synthesis: 'La password si reimposta con un link che arriva via email: lo ottieni chiamando il 06 4526 3893 dal cellulare associato, oppure con i tuoi dati e il codice via SMS. Il codice PosteID si ricrea dall\'app; il PIN SPID 3 non si recupera, se ne sceglie uno nuovo.',
+            whenToDo: 'Quando non ricordi nome utente, password, codice PosteID o PIN SPID 3.',
+            whereToDo: 'Su posteid.poste.it, nell\'app PosteID o in un ufficio postale.',
+            estimatedCosts: 'Il canone SPID di Poste è di 6 € l\'anno dopo il primo anno, con alcune esenzioni',
+            timeToComplete: 'Pochi minuti',
+            prerequisites: [
+                'Avere il cellulare e l\'email associati alla tua identità digitale'
             ],
-            doNow: [
-                'Tieni a portata di mano il cellulare associato allo SPID',
-                'Controlla la tua mail'
+            whatToPrepare: [
+                'Il cellulare certificato associato a PosteID',
+                'L\'accesso alla tua casella email',
+                'Codice fiscale e documento di identità, se devi andare in ufficio postale'
+            ],
+            steps: [
+                'Nome utente dimenticato: su posteid.poste.it premi "Hai dimenticato il nome utente o la password?" e segui le istruzioni',
+                'Password (se sei maggiorenne): chiama il 06 4526 3893 dal cellulare certificato. La chiamata si chiude da sola e ricevi un\'email con il link per scegliere la nuova password',
+                'In alternativa apri la pagina di recupero, inserisci i dati richiesti e il codice ricevuto via SMS: il link arriva via email',
+                'Codice PosteID dimenticato: apri l\'app PosteID, scegli "Non ricordo il codice PosteID" e segui le istruzioni',
+                'PIN SPID 3 dimenticato: in Area Personale scegli "Non ricordo il PIN" e usa l\'ultimo codice di attivazione SPID 3 ricevuto via SMS',
+                'Se non riesci online o devi cambiare i contatti forniti in ufficio (per esempio il numero), vai in un ufficio postale'
+            ],
+            officialLinksV2: [
+                {
+                    sourceId: 'posteIdAccesso',
+                    label: 'PosteID: accesso e recupero credenziali',
+                    useWhen: 'Per premere "Hai dimenticato il nome utente o la password?"',
+                    beforeOpening: ['Cellulare certificato', 'Email associata']
+                },
+                {
+                    sourceId: 'posteIdFaq',
+                    label: 'PosteID: domande frequenti',
+                    useWhen: 'Per le procedure di password, codice PosteID, PIN SPID 3 e minorenni',
+                    beforeOpening: ['Il tipo di credenziale che hai perso']
+                },
+                {
+                    sourceId: 'posteSicurezzaOnline',
+                    label: 'Poste: sicurezza online',
+                    useWhen: 'Se ricevi SMS, telefonate o email sospette',
+                    beforeOpening: ['Non aprire link sospetti']
+                }
+            ],
+            commonErrors: [
+                'Chiamare il numero di recupero da un cellulare diverso da quello certificato',
+                'Chiedere una nuova identità invece di recuperare quella che hai già',
+                'Pensare che il canone non pagato cancelli lo SPID: l\'identità resta attiva, ma l\'accesso ai servizi è sospeso fino al pagamento'
+            ],
+            dontDo: [
+                'Non dare password, codice PosteID o codici SMS a chi ti contatta: Poste non li chiede mai',
+                'Non installare app "di sicurezza" su richiesta di un presunto operatore'
+            ],
+            ifYouHaveProblems: [
+                'Non ricevi l\'email o l\'SMS: controlla di usare i contatti associati e chiama il 06 977 977 77',
+                'Telefono rubato o accesso sospetto: chiama il 06 977 977 77 per sospendere le credenziali (il servizio per la sospensione è attivo 24 ore al giorno)',
+                'Accesso SPID sospeso per canone non pagato: paga su posteid.poste.it o in ufficio postale',
+                'Messaggio sospetto a nome di Poste: segnalalo a antiphishing@posteitaliane.it'
+            ],
+            whoCanHelp: [
+                'Poste Italiane: 06 977 977 77, lun-sab 8-20 (sospensione delle credenziali 24 ore al giorno)',
+                'Un ufficio postale'
             ],
             checklist: [
-                'Codice fiscale inserito',
-                'Link di reset ricevuto via mail',
-                'Nuova password impostata',
-                'App PosteID riattivata',
-                'Test di accesso effettuato'
+                'Cellulare certificato e email a portata di mano',
+                'Nuova password impostata dal link ricevuto',
+                'Codice PosteID ricreato nell\'app, se serviva',
+                'Accesso provato su un servizio con SPID',
+                'Scadenza del canone controllata in Area Personale o nell\'app'
             ],
-            officialLinks: ['https://posteid.poste.it/'],
+            faqs: [
+                { q: 'Come recupero la password di PosteID?', a: 'Se sei maggiorenne, chiama il 06 4526 3893 dal cellulare certificato: la telefonata si chiude da sola e ricevi via email il link per la nuova password. In alternativa usa la pagina di recupero con il codice via SMS.' },
+                { q: 'Come recupero il codice PosteID dell\'app?', a: 'Nell\'app scegli "Non ricordo il codice PosteID". In alternativa puoi cancellarlo chiamando il 06 977 977 77 o dalla sezione "Dispositivi e sicurezza" del profilo su poste.it, poi crearne uno nuovo.' },
+                { q: 'Si può recuperare il PIN SPID 3?', a: 'No. Puoi sceglierne uno nuovo da Area Personale, voce "Non ricordo il PIN", con l\'ultimo codice di attivazione SPID 3 ricevuto via SMS.' },
+                { q: 'Come recupera la password un minorenne?', a: 'Il genitore che ha richiesto l\'identità può reimpostarla dalla sua Area Personale o chiamando il 06 977 977 77. Se il minorenne ha un cellulare certificato diverso da quello del genitore, può chiamare il 06 4526 3893.' },
+                { q: 'Quanto costa lo SPID di Poste?', a: 'Dal 01/01/2026, dopo il primo anno il canone è di 6 € l\'anno (IVA inclusa). Non pagano i minorenni, chi ha almeno 75 anni, i residenti all\'estero e chi ha l\'identità a uso professionale. Si paga su posteid.poste.it o in ufficio postale.' },
+                { q: 'Che cosa succede se non pago il canone?', a: 'L\'identità resta attiva, ma l\'accesso ai servizi SPID è sospeso finché non paghi. Puoi pagare in qualsiasi momento, entro la validità prevista dal contratto.' }
+            ],
+            relatedLessons: ['spid-recupero-credenziali', 'spid-cie-anziani'],
             sources: [
                 {
-                    title: 'Assistenza PosteID',
+                    title: 'PosteID: domande frequenti',
                     organization: 'Poste Italiane',
-                    url: 'https://posteid.poste.it/assistenza.shtml',
+                    url: 'https://www.poste.it/assistenza/faq-poste-id',
                     type: 'official',
-                    usedFor: 'Procedure recupero',
-                    lastCheckedAt: '2026-05-16'
+                    usedFor: 'Recupero di nome utente, password, codice PosteID e PIN, canone e sospensione',
+                    lastCheckedAt: '2026-12-21'
+                },
+                {
+                    title: 'PosteID: pagina di accesso',
+                    organization: 'Poste Italiane',
+                    url: 'https://posteid.poste.it/',
+                    type: 'official',
+                    usedFor: 'Recupero delle credenziali, numero di assistenza e orari',
+                    lastCheckedAt: '2026-12-21'
+                },
+                {
+                    title: 'PosteID abilitato a SPID',
+                    organization: 'Poste Italiane',
+                    url: 'https://www.poste.it/posteid',
+                    type: 'official',
+                    usedFor: 'Canone annuale ed esenzioni',
+                    lastCheckedAt: '2026-12-21'
+                },
+                {
+                    title: 'Sicurezza online',
+                    organization: 'Poste Italiane',
+                    url: 'https://www.poste.it/sicurezza-online',
+                    type: 'official',
+                    usedFor: 'Truffe, richieste di credenziali e segnalazioni',
+                    lastCheckedAt: '2026-12-21'
                 }
             ]
         },

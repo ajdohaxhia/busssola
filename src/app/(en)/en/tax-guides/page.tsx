@@ -13,7 +13,7 @@ import { absoluteUrl, breadcrumbStructuredData, buildSeoMetadata } from '@/lib/s
 export const metadata: Metadata = buildSeoMetadata({
     title: 'Tax guides: F24 payments and AdER tax bill instalments',
     description:
-        'Practical English guides to Italian tax payments: the F24 second advance instalment due 30 November 2026 and AdER tax bill payment plans of up to 84 or 96 instalments.',
+        'Practical English guides to Italian tax payments: a missed 30 November 2026 F24 second advance and AdER tax bill payment plans of up to 84 or 96 instalments.',
     path: STATIC_ROUTES.taxGuides.en,
     locale: 'en',
     keywords: [
@@ -42,10 +42,10 @@ const GUIDES = [
         slug: 'f24-tax-payments',
         title: 'F24 Advance Tax Payments: Codes, Completion and Late-Payment Relief',
         category: 'Tax and Duties',
-        badge: 'Deadline 30 November 2026',
+        badge: 'Was due on 30 November 2026',
         description:
             'A complete guide to the Erario section of Form F24 for the second IRPEF, flat-rate regime and cedolare secca advance payment. Codes 4034, 1791 and 1841, historical versus forecast method, and voluntary correction at the reduced penalties.',
-        updatedAt: '13 December 2026',
+        updatedAt: '21 December 2026',
         href: STATIC_ROUTES.taxGuideF24.en,
         entity: 'Agenzia delle Entrate',
     },

@@ -44,6 +44,7 @@ export const EN_MODULO_23: EnglishModuleTranslation = {
                 'Choose the precompiled DSU where possible: INPS (social security institute) and Agenzia delle Entrate (AdE, Revenue Agency) pre-load income and assets (tax year 2024).',
                 'Check household composition, home and assets. Italian government bonds (Titoli di Stato), BFP (postal savings bonds) and postal savings books up to 50,000 euro are excluded automatically in precompiled mode. If you self-declare the DSU, you must enter them yourself.',
                 'Submit and download the certificate. INPS recalculated 2026 DSUs automatically following the updated forms (Message 799/2026).',
+                'ISEE 2026 expires on 31 December 2026: from 1 January 2027 file a new DSU, which uses 2025 income and assets.',
             ],
             commonErrors: [
                 'Forgetting to declare all family members living in the household',
@@ -66,7 +67,7 @@ export const EN_MODULO_23: EnglishModuleTranslation = {
             faqs: [
                 {
                     q: 'How long does an ISEE 2026 remain valid?',
-                    a: 'An ISEE 2026 certificate remains valid until 31 December 2026 and must be renewed every year by submitting a new DSU.',
+                    a: 'An ISEE 2026 certificate remains valid until 31 December 2026 and must be renewed every year: from 1 January 2027 file a new DSU.',
                 },
                 {
                     q: 'Can I file an ISEE on behalf of a family member?',
@@ -95,13 +96,13 @@ export const EN_MODULO_23: EnglishModuleTranslation = {
         'assegno-unico': {
             id: 'assegno-unico',
             title: 'Assegno Unico Universale (Child Allowance)',
-            seoTitle: 'Assegno Unico 2026: Continuity, ISEE & Arrears Deadline',
+            seoTitle: 'Assegno Unico: Continuity, ISEE Renewal and Arrears',
             seoDescription:
-                'How Italy’s monthly Assegno Unico child allowance works: automatic renewal if already approved, ISEE deadline for March payments and 30 June 2026 arrears.',
+                'How Italy’s monthly Assegno Unico works: claims approved in 2026 continued automatically, why to renew the ISEE every year and how arrears work.',
             audience: ['Families', 'Parents'],
             mainEntity: 'INPS',
             summary:
-                'Monthly INPS child allowance for families. In 2026 an already approved claim continues automatically. Without ISEE from March: minimum base rate applies. Submit DSU by 30 June 2026 for arrears from March.',
+                'Monthly INPS child allowance: claims approved in 2026 continued automatically. Renew your ISEE every year or you only get the minimum.',
             estimatedCosts: 'Free',
             timeToComplete: '15 minutes',
             prerequisites: [
@@ -116,8 +117,9 @@ export const EN_MODULO_23: EnglishModuleTranslation = {
             ],
             steps: [
                 'If you already have an approved claim (“Accolta”), do not submit a new application: INPS pays continuously (Circular no. 7/2026).',
-                'File your DSU 2026. From March, the allowance uses the ISEE for family benefits.',
-                'If the DSU arrives by 30 June 2026, instalments from March are recalculated with backdated arrears.',
+                'Renew your ISEE with a new DSU every year: without a valid ISEE, from March you get the minimum amounts.',
+                'In 2026 a DSU filed by 30 June gave arrears from March; those who filed later do not recover them.',
+                'New claim (never filed before): sent between 1 March and 30 June, arrears start from March; later, payments start the month after the claim.',
                 'Check your IBAN and household composition on the INPS service.',
             ],
             commonErrors: [
@@ -140,20 +142,20 @@ export const EN_MODULO_23: EnglishModuleTranslation = {
             ],
             faqs: [
                 {
-                    q: '“Assegno Unico Universale”: how long does it take?',
-                    a: 'Approximate time: 15 minutes.',
+                    q: 'Do I have to reapply every year?',
+                    a: 'In 2026 approved claims continued automatically (except lapsed, revoked or rejected ones). For 2027, check the INPS message early in the year.',
                 },
                 {
-                    q: '“Assegno Unico Universale”: how much does it cost?',
-                    a: 'Free.',
+                    q: 'What if I do not file the ISEE?',
+                    a: 'You get the minimum amounts: in 2026, €58.30 a month for each minor child.',
                 },
                 {
-                    q: '“Assegno Unico Universale”: what is the commonest mistake to avoid?',
-                    a: 'Entering an incorrect IBAN.',
+                    q: 'I filed my 2026 DSU after 30 June: do I lose anything?',
+                    a: 'You are not entitled to arrears from March 2026.',
                 },
                 {
-                    q: '“Assegno Unico Universale”: what should I have to hand?',
-                    a: 'Codice Fiscale of family members; IBAN for payment; ISEE (if available); residence in Italy.',
+                    q: 'What is the maximum amount?',
+                    a: 'In 2026 up to €203.80 a month per minor child with an ISEE up to €17,468.51, plus any increases you are entitled to.',
                 },
             ],
             sources: [
@@ -165,7 +167,7 @@ export const EN_MODULO_23: EnglishModuleTranslation = {
                 {
                     title: 'Assegno Unico e Universale Official Sheet (in Italian)',
                     organization: 'INPS',
-                    usedFor: 'Start dates and backdated arrears rules',
+                    usedFor: 'Start dates, arrears rules and 2026 amounts',
                 },
             ],
             newcomersNote:

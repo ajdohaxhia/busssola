@@ -465,14 +465,6 @@ export const OFFICIAL_SOURCES: Record<string, OfficialSource> = {
     category: "mobilita",
     type: "servizio ufficiale"
   },
-  comuneTariSaldo: {
-    id: 'comuneTariSaldo',
-    name: "Comune di Milano e Comuni italiani — Tassa Rifiuti (TARI) saldo, conguaglio e scadenze",
-    ente: "Comune di Milano — Direzione Tributi",
-    url: "https://www.comune.milano.it/servizi/tari-tassa-rifiuti",
-    category: "casa",
-    type: "servizio ufficiale"
-  },
   mitFondoMorositaIncolpevole: {
     id: 'mitFondoMorositaIncolpevole',
     name: "Ministero Infrastrutture e Trasporti — Fondo nazionale morosità incolpevole e bandi comunali",
@@ -1483,9 +1475,9 @@ export const OFFICIAL_SOURCES: Record<string, OfficialSource> = {
   },
   innovazioneItWallet: {
     id: 'innovazioneItWallet',
-    name: "Dipartimento per la trasformazione digitale — IT-Wallet su App IO",
+    name: "Dipartimento per la trasformazione digitale — IT-Wallet su IO disponibile per tutti (4 dicembre 2026)",
     ente: "Presidenza del Consiglio dei Ministri",
-    url: "https://innovazione.gov.it/notizie/articoli/it-wallet-il-portafoglio-digitale-degli-italiani/",
+    url: "https://innovazione.gov.it/notizie/articoli/it-wallet-su-io-il-portafoglio-pubblico-digitale-e-disponibile-per-tutti/",
     category: "identita-digitale",
     type: "servizio ufficiale"
   },
@@ -1495,14 +1487,6 @@ export const OFFICIAL_SOURCES: Record<string, OfficialSource> = {
     ente: "PagoPA S.p.A.",
     url: "https://io.italia.it/",
     category: "identita-digitale",
-    type: "servizio ufficiale"
-  },
-  masafDedicataATe: {
-    id: 'masafDedicataATe',
-    name: "MASAF — Carta Dedicata a Te 2026-2027",
-    ente: "Ministero dell'Agricoltura, Sovranità Alimentare e Foreste",
-    url: "https://www.masaf.gov.it/focus-carta-dedicata-a-te",
-    category: "bonus",
     type: "servizio ufficiale"
   },
   inlPatenteCrediti: {
@@ -1569,14 +1553,6 @@ export const OFFICIAL_SOURCES: Record<string, OfficialSource> = {
     category: "lavoro",
     type: "ente istituzionale"
   },
-  inpsBonusPsicologo: {
-    id: 'inpsBonusPsicologo',
-    name: "INPS — Contributo sessioni di psicoterapia",
-    ente: "INPS",
-    url: "https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.contributo-sessioni-psicoterapia-58830.contributo-sessioni-psicoterapia.html",
-    category: "bonus",
-    type: "servizio ufficiale"
-  },
   inpsBonusMammeCirc82: {
     id: 'inpsBonusMammeCirc82',
     name: "Circolare INPS n. 82 del 29 luglio 2026 — Sostegno madri lavoratrici e decontribuzione",
@@ -1631,14 +1607,6 @@ export const OFFICIAL_SOURCES: Record<string, OfficialSource> = {
     ente: "Banca d'Italia",
     url: "https://www.arbitrobancariofinanziario.it/",
     category: "soldi",
-    type: "servizio ufficiale"
-  },
-  governoItWalletRollout2026: {
-    id: 'governoItWalletRollout2026',
-    name: "Dipartimento per la trasformazione digitale — Estensione sperimentazione IT-Wallet su App IO",
-    ente: "Presidenza del Consiglio dei Ministri",
-    url: "https://innovazione.gov.it/notizie/articoli/it-wallet-fase-pilota-estensione-nazionale-2026/",
-    category: "identita-digitale",
     type: "servizio ufficiale"
   },
   poliziaPostaleQuishing2026: {
@@ -1705,14 +1673,6 @@ export const OFFICIAL_SOURCES: Record<string, OfficialSource> = {
     category: "soldi",
     type: "servizio ufficiale"
   },
-  governoItWalletSecondoScaglione2026: {
-    id: 'governoItWalletSecondoScaglione2026',
-    name: "Dipartimento per la trasformazione digitale — IT-Wallet: abilitazione secondo scaglione da 1 milione di cittadini",
-    ente: "Presidenza del Consiglio dei Ministri",
-    url: "https://innovazione.gov.it/notizie/articoli/it-wallet-seconda-fase-pilota-un-milione-italiani-novembre-2026/",
-    category: "identita-digitale",
-    type: "servizio ufficiale"
-  },
   poliziaPostaleTruffeNovembre2026: {
     id: 'poliziaPostaleTruffeNovembre2026',
     name: "Polizia Postale — Allarme campagne phishing falso fisco e smishing pacchi e-commerce",
@@ -1776,14 +1736,6 @@ export const OFFICIAL_SOURCES: Record<string, OfficialSource> = {
     url: "https://www.inps.it/it/it/inps-comunica/notizie/dettaglio-news-page.news.2026.01.nuovi-criteri-isee-per-l-inclusione-sociale-aggiornamento-procedure.html",
     category: "bonus",
     type: "servizio ufficiale"
-  },
-  masafScadenzaCartaDedicata2026: {
-    id: 'masafScadenzaCartaDedicata2026',
-    name: "MASAF — Termine primo acquisto e scadenze utilizzo Carta Dedicata a Te",
-    ente: "MASAF",
-    url: "https://www.masaf.gov.it/focus-carta-dedicata-a-te-scadenze-utilizzo",
-    category: "bonus",
-    type: "ente istituzionale"
   },
   mimAllarmeScuole2026: {
     id: 'mimAllarmeScuole2026',
@@ -2352,5 +2304,293 @@ export const OFFICIAL_SOURCES: Record<string, OfficialSource> = {
     url: "https://www.arera.it/comunicati-stampa/dettaglio/energia-nel-2025-erogati-oltre-43-milioni-di-bonus-sociali-aumentano-quelli-per-disagio-fisico",
     category: "consumatori",
     type: "ente istituzionale"
+  },
+  inpsCartaDedicata2627: {
+    id: 'inpsCartaDedicata2627',
+    name: "INPS — Carta «Dedicata a te»: modalità operative 2026-2027",
+    ente: "INPS",
+    url: "https://www.inps.it/it/it/inps-comunica/notizie/dettaglio-news-page.news.2026.09.carta-dedicata-a-te-modalit-operative-per-il-2026-2027.html",
+    category: "bonus",
+    type: "assistenza ufficiale"
+  },
+  masafCartaDedicata2627: {
+    id: 'masafCartaDedicata2627',
+    name: "MASAF — Carta Dedicata a Te, Fondo alimentare 2026 e 2027",
+    ente: "MASAF",
+    url: "https://www.masaf.gov.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/25162",
+    category: "bonus",
+    type: "ente istituzionale"
+  },
+  posteCartaDedicataATe: {
+    id: 'posteCartaDedicataATe',
+    name: "Poste Italiane — Carta Dedicata a Te: uso, saldo e smarrimento",
+    ente: "Poste Italiane",
+    url: "https://www.poste.it/carta-dedicata-a-te.html",
+    category: "bonus",
+    type: "assistenza ufficiale"
+  },
+  adeRavvedimentoRegolarizzare: {
+    id: 'adeRavvedimentoRegolarizzare',
+    name: "Agenzia delle Entrate — Ravvedimento operoso: come regolarizzare",
+    ente: "Agenzia delle Entrate",
+    url: "https://www.agenziaentrate.gov.it/portale/schede/accertamenti/ravvedimento-operoso/come-regolarizzare-versimpo",
+    category: "soldi",
+    type: "assistenza ufficiale"
+  },
+  adeRedditiTardivo2026: {
+    id: 'adeRedditiTardivo2026',
+    name: "Agenzia delle Entrate — Redditi correttivo, integrativo e tardivo",
+    ente: "Agenzia delle Entrate",
+    url: "https://infoprecompilata.agenziaentrate.gov.it/portale/redditi-aggiuntivo-e-correttivo/integrativo",
+    category: "soldi",
+    type: "assistenza ufficiale"
+  },
+  inpsSegnalazioneContributiva: {
+    id: 'inpsSegnalazioneContributiva',
+    name: "INPS — Segnalazione contributiva: correggere l’estratto conto",
+    ente: "INPS",
+    url: "https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.richiedere-la-rettifica-del-proprio-estratto-conto-contributivo-segnalazione-contributiva--50582.richiedere-la-rettifica-del-proprio-estratto-conto-contributivo-segnalazione-contributiva-.html",
+    category: "lavoro",
+    type: "servizio ufficiale"
+  },
+  inpsRicorsiAmministrativi: {
+    id: 'inpsRicorsiAmministrativi',
+    name: "INPS — Ricorsi amministrativi",
+    ente: "INPS",
+    url: "https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.ricorsi-amministrativi.html",
+    category: "lavoro",
+    type: "servizio ufficiale"
+  },
+  adeTesseraSanitaria: {
+    id: 'adeTesseraSanitaria',
+    name: "Agenzia delle Entrate — La tessera sanitaria",
+    ente: "Agenzia delle Entrate",
+    url: "https://www.agenziaentrate.gov.it/portale/la-tessera-sanitaria1",
+    category: "sanita",
+    type: "servizio ufficiale"
+  },
+  sistemaTsDuplicato: {
+    id: 'sistemaTsDuplicato',
+    name: "Sistema Tessera Sanitaria — Richiedere il duplicato",
+    ente: "Ministero dell'Economia e delle Finanze (Sistema TS)",
+    url: "https://sistemats1.sanita.finanze.it/portale/it/richiedere-il-duplicato-cittadini-ts",
+    category: "sanita",
+    type: "servizio ufficiale"
+  },
+  posteRaccomandata: {
+    id: 'posteRaccomandata',
+    name: "Poste Italiane — Raccomandata",
+    ente: "Poste Italiane",
+    url: "https://www.poste.it/posta-raccomandata/raccomandata/",
+    category: "altro",
+    type: "servizio ufficiale"
+  },
+  posteCercaSpedizioni: {
+    id: 'posteCercaSpedizioni',
+    name: "Poste Italiane — Cerca spedizioni",
+    ente: "Poste Italiane",
+    url: "https://www.poste.it/cerca/index.html",
+    category: "altro",
+    type: "servizio ufficiale"
+  },
+  posteReclami: {
+    id: 'posteReclami',
+    name: "Poste Italiane — Reclami",
+    ente: "Poste Italiane",
+    url: "https://www.poste.it/reclami/",
+    category: "consumatori",
+    type: "assistenza ufficiale"
+  },
+  posteIdFaq: {
+    id: 'posteIdFaq',
+    name: "Poste Italiane — Domande frequenti su PosteID",
+    ente: "Poste Italiane",
+    url: "https://www.poste.it/assistenza/faq-poste-id",
+    category: "identita-digitale",
+    type: "assistenza ufficiale"
+  },
+  posteSicurezzaOnline: {
+    id: 'posteSicurezzaOnline',
+    name: "Poste Italiane — Sicurezza online",
+    ente: "Poste Italiane",
+    url: "https://www.poste.it/sicurezza-online",
+    category: "sicurezza",
+    type: "assistenza ufficiale"
+  },
+  paypalProtezioneAcquisti: {
+    id: 'paypalProtezioneAcquisti',
+    name: "PayPal — Protezione acquisti (condizioni)",
+    ente: "PayPal",
+    url: "https://www.paypal.com/it/legalhub/paypal/buyer-protection",
+    category: "soldi",
+    type: "ente istituzionale"
+  },
+  mitAccessoAbitazione: {
+    id: 'mitAccessoAbitazione',
+    name: "MIT — Accesso all'abitazione: misure di sostegno",
+    ente: "Ministero delle Infrastrutture e dei Trasporti",
+    url: "https://www.mit.gov.it/temi/casa/accesso-allabitazione",
+    category: "casa",
+    type: "ente istituzionale"
+  },
+  adeRegistrazioneContratto: {
+    id: 'adeRegistrazioneContratto',
+    name: "Agenzia delle Entrate — Registrazione di un nuovo contratto di locazione",
+    ente: "Agenzia delle Entrate",
+    url: "https://www.agenziaentrate.gov.it/portale/schede/fabbricatiterreni/registrazione-di-un-nuovo-contratto/schedainfo-regime-ordinario",
+    category: "casa",
+    type: "servizio ufficiale"
+  },
+  posteIdAccesso: {
+    id: 'posteIdAccesso',
+    name: "PosteID — Accesso e recupero delle credenziali",
+    ente: "Poste Italiane",
+    url: "https://posteid.poste.it/",
+    category: "identita-digitale",
+    type: "servizio ufficiale"
+  },
+  ueTeamSoggiorni: {
+    id: 'ueTeamSoggiorni',
+    name: "Your Europe — Cure durante un soggiorno temporaneo (TEAM)",
+    ente: "Unione Europea",
+    url: "https://europa.eu/youreurope/citizens/health/unplanned-healthcare/temporary-stays/index_it.htm",
+    category: "sanita",
+    type: "ente istituzionale"
+  },
+  agidFirmaQualificata: {
+    id: 'agidFirmaQualificata',
+    name: "AgID — Firma elettronica qualificata (firma digitale)",
+    ente: "AgID",
+    url: "https://www.agid.gov.it/it/piattaforme/firma-elettronica-qualificata",
+    category: "identita-digitale",
+    type: "ente istituzionale"
+  },
+  areraBonusRifiuti: {
+    id: 'areraBonusRifiuti',
+    name: "ARERA — Bonus sociale rifiuti (TARI): requisiti e sconto del 25%",
+    ente: "ARERA",
+    url: "https://www.arera.it/consumatori/bonus-sociale/bonus-sociale-per-disagio-economico/bonus-sociale-rifiuti-2-1",
+    category: "bonus",
+    type: "ente istituzionale"
+  },
+  inpsBonusPsicologoScheda: {
+    id: 'inpsBonusPsicologoScheda',
+    name: "INPS — Bonus psicologo: scheda del servizio",
+    ente: "INPS",
+    url: "https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.contributo-per-sostenere-le-spese-relative-a-sessioni-di-psicoterapia-bonus-psicologo.html",
+    category: "sanita",
+    type: "servizio ufficiale"
+  },
+  poliziaPermessoCosti: {
+    id: 'poliziaPermessoCosti',
+    name: "Polizia di Stato — Permesso di soggiorno: come, dove e quanto costa",
+    ente: "Polizia di Stato",
+    url: "https://www.poliziadistato.it/articolo/come-dove-e-quanto-costa",
+    category: "immigrazione",
+    type: "ente istituzionale"
+  },
+  appleAnnullaAbbonamento: {
+    id: 'appleAnnullaAbbonamento',
+    name: "Annullare un abbonamento Apple",
+    ente: "Apple",
+    url: "https://support.apple.com/it-it/118428",
+    category: "soldi",
+    type: "assistenza ufficiale"
+  },
+  appleRimborsi: {
+    id: 'appleRimborsi',
+    name: "Richiedere un rimborso ad Apple",
+    ente: "Apple",
+    url: "https://support.apple.com/it-it/118223",
+    category: "consumatori",
+    type: "assistenza ufficiale"
+  },
+  googlePlayAbbonamenti: {
+    id: 'googlePlayAbbonamenti',
+    name: "Annullare un abbonamento su Google Play",
+    ente: "Google",
+    url: "https://support.google.com/googleplay/answer/7018481?hl=it",
+    category: "soldi",
+    type: "assistenza ufficiale"
+  },
+  garantePhishing: {
+    id: 'garantePhishing',
+    name: "Phishing: come difendersi",
+    ente: "Garante per la protezione dei dati personali",
+    url: "https://www.garanteprivacy.it/temi/cybersecurity/phishing",
+    category: "sicurezza",
+    type: "ente istituzionale"
+  },
+  googleAccountCompromesso: {
+    id: 'googleAccountCompromesso',
+    name: "Proteggere un Account Google compromesso",
+    ente: "Google",
+    url: "https://support.google.com/accounts/answer/6294825?hl=it",
+    category: "sicurezza",
+    type: "assistenza ufficiale"
+  },
+  microsoftAccountCompromesso: {
+    id: 'microsoftAccountCompromesso',
+    name: "Recuperare un account Microsoft compromesso",
+    ente: "Microsoft",
+    url: "https://support.microsoft.com/it-it/accounts-billing/manage/how-to-recover-a-hacked-or-compromised-microsoft-account",
+    category: "sicurezza",
+    type: "assistenza ufficiale"
+  },
+  inpsTutorialNaspiRicevuta: {
+    id: 'inpsTutorialNaspiRicevuta',
+    name: "Tutorial: consultare la domanda NASpI (PDF)",
+    ente: "INPS",
+    url: "https://www.inps.it/content/dam/inps-site/pdf/allegati/INPS_Template_Tutorial%20del%20servizio_NASpI_Dis-coll_Consultazione_domande.pdf",
+    category: "lavoro",
+    type: "assistenza ufficiale"
+  },
+  adeVerificaPiva: {
+    id: 'adeVerificaPiva',
+    name: "Verifica della partita IVA",
+    ente: "Agenzia delle Entrate",
+    url: "https://telematici.agenziaentrate.gov.it/VerificaPIVA/Scegli.do",
+    category: "consumatori",
+    type: "servizio ufficiale"
+  },
+  bdiGuidaPagamentiOnline: {
+    id: 'bdiGuidaPagamentiOnline',
+    name: "I pagamenti nel commercio elettronico in parole semplici (PDF)",
+    ente: "Banca d'Italia",
+    url: "https://www.bancaditalia.it/pubblicazioni/guide-bi/guida-pagamenti-comm-elettronico/guide-BI-i-pagamenti-nel-commercio-elettronico-ITA.pdf",
+    category: "soldi",
+    type: "ente istituzionale"
+  },
+  appleSalvaPdf: {
+    id: 'appleSalvaPdf',
+    name: "Salvare una pagina web in PDF su iPhone",
+    ente: "Apple",
+    url: "https://support.apple.com/it-it/guide/iphone/iphfd5b616b5/ios",
+    category: "altro",
+    type: "supporto tecnico"
+  },
+  googleChromeStampa: {
+    id: 'googleChromeStampa',
+    name: "Stampare e salvare in PDF da Chrome",
+    ente: "Google",
+    url: "https://support.google.com/chrome/answer/1069693?hl=it",
+    category: "altro",
+    type: "supporto tecnico"
+  },
+  sinacAnagrafeAnimali: {
+    id: 'sinacAnagrafeAnimali',
+    name: "SINAC — Banca dati nazionale degli animali da compagnia",
+    ente: "Ministero della Salute",
+    url: "https://sinac.vetinfo.it/",
+    category: "sanita",
+    type: "servizio ufficiale"
+  },
+  poliziaControllaPermesso: {
+    id: 'poliziaControllaPermesso',
+    name: "Polizia di Stato — Controlla online il permesso di soggiorno",
+    ente: "Polizia di Stato",
+    url: "https://www.poliziadistato.it/articolo/15002",
+    category: "immigrazione",
+    type: "servizio ufficiale"
   }
 };
