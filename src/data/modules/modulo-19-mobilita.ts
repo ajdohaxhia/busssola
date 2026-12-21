@@ -397,27 +397,27 @@ export const modulo_19_mobilita: Module = {
             summary: 'Come controllare il saldo punti della propria patente e come recuperare i punti persi.',
             status: 'published',
             qualityGatePassed: true,
-            lastReviewedAt: '2026-05-16',
+            lastReviewedAt: '2026-12-21',
             synthesis: 'Ogni patente parte con 20 punti. In assenza di infrazioni, si riceve un bonus di 2 punti ogni 2 anni (fino a un massimo di 30). In caso di infrazioni, i punti vengono decurtati. È possibile controllare il saldo online o via telefono.',
             prerequisites: ['SPID o CIE per l\'accesso online'],
             whenToDo: 'Periodicamente per monitorare il proprio stato o dopo aver ricevuto una multa che comporta decurtazione.',
             doNow: [
                 'Accedi al "Portale dell\'Automobilista" con SPID o CIE.',
                 'Vai nella sezione "Estratto conto punti" per vedere il saldo attuale e lo storico.',
-                'In alternativa, chiama il numero 06 45775962 (attivo 24h) da telefono fisso.',
+                'In alternativa, chiama lo 06 45775962: è un servizio automatico attivo 24h, al costo di una telefonata urbana.',
                 'Se hai perso punti, verifica se hai diritto al recupero automatico (2 anni senza infrazioni riportano a 20 punti se ne avevi meno).',
                 'Valuta l\'iscrizione a un corso di recupero punti presso un\'autoscuola se il saldo è critico.'
             ],
             steps: [
                 'Accedi al "Portale dell\'Automobilista" con SPID o CIE.',
                 'Vai nella sezione "Estratto conto punti" per vedere il saldo attuale e lo storico.',
-                'In alternativa, chiama il numero 06 45775962 (attivo 24h) da telefono fisso.',
+                'In alternativa, chiama lo 06 45775962: è un servizio automatico attivo 24h, al costo di una telefonata urbana.',
                 'Se hai perso punti, verifica se hai diritto al recupero automatico (2 anni senza infrazioni riportano a 20 punti se ne avevi meno).',
                 'Valuta l\'iscrizione a un corso di recupero punti presso un\'autoscuola se il saldo è critico.'
             ],
             dontDo: [
                 'Non aspettare di arrivare a zero punti: scatta l\'obbligo di revisione della patente (nuovo esame teorico e pratico).',
-                'Non dimenticare di comunicare i dati del conducente se ricevi una multa a casa: in mancanza, perdi 286€ ma non i punti, ma se sei tu alla guida è un obbligo legale.'
+                'Non dimenticare di comunicare i dati del conducente, se il verbale li chiede, entro 60 giorni dalla notifica: senza un motivo giustificato e documentato paghi un\'altra sanzione, da 291 € a 1.166 € (art. 126-bis del Codice della Strada).'
             ],
             commonErrors: [
                 'Pensare che i punti si recuperino pagando la multa (il pagamento e la decurtazione sono processi diversi).',
@@ -439,10 +439,18 @@ export const modulo_19_mobilita: Module = {
                 {
                     title: 'Verifica Punti Patente',
                     organization: 'Il Portale dell\'Automobilista',
-                    url: 'https://www.ilportaledellautomobilista.it/',
+                    url: 'https://www.ilportaledellautomobilista.it/web/portale-automobilista/saldo-punti-patente',
                     type: 'official',
-                    usedFor: 'Servizio di verifica saldo online.',
-                    lastCheckedAt: '2026-05-16'
+                    usedFor: 'Saldo online e servizio telefonico automatico',
+                    lastCheckedAt: '2026-12-21'
+                },
+                {
+                    title: 'Art. 126-bis del Codice della Strada (punti e dati del conducente)',
+                    organization: 'Normattiva',
+                    url: 'https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1992-04-30;285~art126bis',
+                    type: 'official',
+                    usedFor: 'Termine e sanzione per i dati del conducente',
+                    lastCheckedAt: '2026-12-21'
                 }
             ],
             checklist: [
@@ -552,7 +560,7 @@ export const modulo_19_mobilita: Module = {
                 'Quando chiedi il cambio di residenza (o di abitazione) in Comune, o con il servizio online di ANPR se disponibile, indica patente e targhe dei veicoli intestati a te.',
                 'Il Comune comunica la variazione al Ministero, che aggiorna l\'Archivio nazionale dei veicoli. Non arriva nessun adesivo e non si rifà la patente.',
                 'Dopo qualche settimana accedi al Portale dell\'Automobilista con SPID o CIE, scegli «Accesso ai servizi» e poi «Attestato di residenza».',
-                'Se l\'indirizzo è ancora quello vecchio, chiama il numero verde 800 232323 (lunedì–venerdì 8:00–20:00, sabato 8:00–14:00) o scrivi a uco.dgmot@mit.gov.it con dati anagrafici, numero di patente, targhe, data del cambio e nuovo indirizzo.',
+                'Se l\'indirizzo è ancora quello vecchio, chiama l\'800 232323 da fisso (gratuito) o lo 06 45 77 59 27 da cellulare (a pagamento), lunedì–venerdì 8:00–20:00 e sabato 8:00–14:00, oppure scrivi a uco.dgmot@mit.gov.it con dati anagrafici, numero di patente, targhe, data del cambio e nuovo indirizzo.',
                 'Se è aggiornata la Motorizzazione ma non il PRA, invia via PEC o email all\'ufficio PRA della tua provincia targa, documento di identità e attestato di residenza (ACI indica di norma 2–4 giorni lavorativi).'
             ],
             dontDo: [
@@ -565,7 +573,7 @@ export const modulo_19_mobilita: Module = {
                 'Credere che il cambio di residenza aggiorni anche il contratto di assicurazione'
             ],
             ifYouHaveProblems: [
-                'L\'attestato mostra il vecchio indirizzo: contatta il numero verde 800 232323 o uco.dgmot@mit.gov.it',
+                'L\'attestato mostra il vecchio indirizzo: contatta l\'800 232323 (da cellulare lo 06 45 77 59 27) o uco.dgmot@mit.gov.it',
                 'Il veicolo è in leasing o noleggio a lungo termine: chiedi alla società come aggiornare i dati'
             ],
             askHelpWhen: [
@@ -574,7 +582,7 @@ export const modulo_19_mobilita: Module = {
             ],
             whoCanHelp: [
                 'Ufficio anagrafe del Comune',
-                'Numero verde 800 232323 (Portale dell\'Automobilista)',
+                'Portale dell\'Automobilista: 800 232323 da fisso, 06 45 77 59 27 da cellulare',
                 'Ufficio PRA della tua provincia (ACI)'
             ],
             whereToDo: 'Comune di residenza (o ANPR online); controllo sul Portale dell\'Automobilista.',
@@ -610,6 +618,14 @@ export const modulo_19_mobilita: Module = {
                     url: 'https://www.ilportaledellautomobilista.it/web/portale-automobilista/aggiornamento-carta-circolazione-variazione-residenza',
                     type: 'official',
                     usedFor: 'Numero verde e orari',
+                    lastCheckedAt: '2026-12-21'
+                },
+                {
+                    title: 'Contatti del Portale dell\'Automobilista',
+                    organization: 'Il Portale dell\'Automobilista',
+                    url: 'https://www.ilportaledellautomobilista.it/web/portale-automobilista/contatti',
+                    type: 'official',
+                    usedFor: 'Numero da chiamare da cellulare',
                     lastCheckedAt: '2026-12-21'
                 }
             ],
@@ -987,7 +1003,7 @@ export const modulo_19_mobilita: Module = {
                 'Se il sistema non riconosce la tua patente nonostante sia valida.'
             ],
             whoCanHelp: [
-                'Assistenza tecnica del Portale (800 23 23 23)',
+                'Assistenza tecnica del Portale (800 23 23 23 da fisso, 06 45 77 59 27 da cellulare)',
                 'Uffici della Motorizzazione Civile territoriale'
             ],
             whereToDo: 'Online sul sito www.ilportaledellautomobilista.it.',

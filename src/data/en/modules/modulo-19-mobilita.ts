@@ -341,20 +341,20 @@ export const EN_MODULO_19: EnglishModuleTranslation = {
             doNow: [
                 'Log in to the “Portale dell’Automobilista” with SPID or CIE.',
                 'Open the “Points statement” section to see the current balance and history.',
-                'Alternatively, call 06 45775962 (active 24h) from a landline.',
+                'Alternatively, call 06 45775962: an automated service available 24h, at the cost of a local call.',
                 'If you have lost points, check whether you are entitled to automatic recovery (2 years without offences brings you back to 20 points if you had fewer).',
                 'Consider a point-recovery course at a driving school if the balance is critical.',
             ],
             steps: [
                 'Log in to the “Portale dell’Automobilista” with SPID or CIE.',
                 'Open the “Points statement” section to see the current balance and history.',
-                'Alternatively, call 06 45775962 (active 24h) from a landline.',
+                'Alternatively, call 06 45775962: an automated service available 24h, at the cost of a local call.',
                 'If you have lost points, check whether you are entitled to automatic recovery (2 years without offences brings you back to 20 points if you had fewer).',
                 'Consider a point-recovery course at a driving school if the balance is critical.',
             ],
             dontDo: [
                 'Do not wait until you reach zero points: the licence must then be reviewed (new theory and practical exam).',
-                'Do not forget to report the driver’s details if you receive a fine at home: if you do not, you lose €286 but not the points, although reporting is a legal duty when you were driving.',
+                'Do not forget to send the driver’s details, if the ticket asks for them, within 60 days of service: without a justified and documented reason you pay a further fine of €291 to €1,166 (Article 126-bis of the Highway Code).',
             ],
             commonErrors: [
                 'Thinking points come back when you pay the fine (payment and deduction are separate processes).',
@@ -398,7 +398,12 @@ export const EN_MODULO_19: EnglishModuleTranslation = {
                 {
                     title: 'Licence points check',
                     organization: 'Il Portale dell’Automobilista',
-                    usedFor: 'Online balance service',
+                    usedFor: 'Online balance and automated phone service',
+                },
+                {
+                    title: 'Article 126-bis of the Highway Code (points and driver details, in Italian)',
+                    organization: 'Normattiva',
+                    usedFor: 'Deadline and penalty for the driver’s details',
                 },
             ],
         },
@@ -423,7 +428,7 @@ export const EN_MODULO_19: EnglishModuleTranslation = {
                 'When you apply for a change of residence (or of home address) at the town hall, or through the ANPR online service where available, give your licence details and the plates of vehicles registered to you.',
                 'The town hall reports the change to the Ministry, which updates the national vehicle register. No sticker arrives and the licence is not reissued.',
                 'After a few weeks log in to the Portale dell’Automobilista with SPID or CIE, choose “Accesso ai servizi” and then “Attestato di residenza” (certificate of residence).',
-                'If the old address still shows, call the free number 800 232323 (Monday to Friday 8:00–20:00, Saturday 8:00–14:00) or email uco.dgmot@mit.gov.it with your personal details, licence number, plates, date of the move and new address.',
+                'If the old address still shows, call 800 232323 from a landline (free) or 06 45 77 59 27 from a mobile (charged), Monday to Friday 8:00–20:00 and Saturday 8:00–14:00, or email uco.dgmot@mit.gov.it with your personal details, licence number, plates, date of the move and new address.',
                 'If the Motorisation record is updated but the PRA one is not, send your provincial PRA office by certified or ordinary email the plate, ID and residence certificate (ACI says it usually takes 2–4 working days).',
             ],
             commonErrors: [
@@ -436,7 +441,7 @@ export const EN_MODULO_19: EnglishModuleTranslation = {
                 'Do not apply for a new licence just because your address changed',
             ],
             ifYouHaveProblems: [
-                'The certificate shows the old address: contact 800 232323 or uco.dgmot@mit.gov.it',
+                'The certificate shows the old address: contact 800 232323 (06 45 77 59 27 from a mobile) or uco.dgmot@mit.gov.it',
                 'The vehicle is leased or on long-term rental: ask the company how to update the data',
             ],
             askHelpWhen: [
@@ -445,7 +450,7 @@ export const EN_MODULO_19: EnglishModuleTranslation = {
             ],
             whoCanHelp: [
                 'Town hall registry office',
-                'Free number 800 232323 (Portale dell’Automobilista)',
+                'Portale dell’Automobilista: 800 232323 from a landline, 06 45 77 59 27 from a mobile',
                 'Your provincial PRA office (ACI)',
             ],
             whereToDo: 'Town hall of residence (or ANPR online); check on the Portale dell’Automobilista.',
@@ -503,6 +508,11 @@ export const EN_MODULO_19: EnglishModuleTranslation = {
                     title: 'Updating the vehicle document after a change of residence (in Italian)',
                     organization: 'Il Portale dell’Automobilista',
                     usedFor: 'Free number and opening hours',
+                },
+                {
+                    title: 'Portale dell’Automobilista contacts (in Italian)',
+                    organization: 'Il Portale dell’Automobilista',
+                    usedFor: 'Number to call from a mobile',
                 },
             ],
         },
@@ -888,7 +898,7 @@ export const EN_MODULO_19: EnglishModuleTranslation = {
                 'If the system does not recognise your licence even though it is valid.',
             ],
             whoCanHelp: [
-                'Portal technical support (800 23 23 23)',
+                'Portal technical support (800 23 23 23 from a landline, 06 45 77 59 27 from a mobile)',
                 'Local motorisation offices',
             ],
             whereToDo: 'Online at www.ilportaledellautomobilista.it.',
