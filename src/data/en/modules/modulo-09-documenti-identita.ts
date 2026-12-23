@@ -285,14 +285,14 @@ export const EN_MODULO_09: EnglishModuleTranslation = {
                 'Payment method (card, bank account or app)',
             ],
             whatToPrepare: [
-                '18-digit IUV (Notice Code / Codice Avviso)',
+                '18-digit Notice Code (Codice Avviso)',
                 'Codice Fiscale of the creditor public body',
             ],
             estimatedCosts: 'Variable commission fee (from €0 to around €2)',
             timeToComplete: '2 minutes',
             steps: [
                 'Scan the notice QR code with App IO (Italy’s public services app) or your bank’s app',
-                'Alternatively, enter the Notice Code / IUV manually on the creditor’s website or in your online banking',
+                'Alternatively, type the Notice Code (Codice Avviso) and the creditor body’s tax code (Codice Fiscale dell’Ente Creditore) on the pagoPA website, in App IO or in your bank’s app',
                 'Check the amount due and the recipient public body',
                 'Choose your preferred payment method',
                 'Confirm the payment and download the digital receipt',
@@ -330,6 +330,39 @@ export const EN_MODULO_09: EnglishModuleTranslation = {
                     title: 'How to pay with pagoPA (in Italian)',
                     organization: 'pagoPA S.p.A.',
                     usedFor: 'Payment methods and channels',
+                },
+                {
+                    title: 'Scanning the QR code on a pagoPA notice (in Italian)',
+                    organization: 'pagoPA S.p.A.',
+                    usedFor: 'What to do if the QR code does not work',
+                },
+                {
+                    title: 'How to pay if you have not received a notice (in Italian)',
+                    organization: 'pagoPA S.p.A.',
+                    usedFor: 'Notices created on the body’s website',
+                },
+                {
+                    title: 'Why you have to pay a commission (in Italian)',
+                    organization: 'pagoPA S.p.A.',
+                    usedFor: 'Who sets the cost',
+                },
+            ],
+            faqs: [
+                {
+                    q: 'If I scan the QR code, do I also have to enter the IUV?',
+                    a: 'No. The amount and the public body already appear: check them and pay. But scan it from App IO, the pagoPA website or your bank’s app, not with your phone camera.',
+                },
+                {
+                    q: 'I have to pay today but the QR code is missing or unreadable: what do I do?',
+                    a: 'Type in the Notice Code and the creditor body’s tax code (Codice Fiscale dell’Ente Creditore). Some banks ask for the CBILL code instead: everything is on the notice. If you do not have the notice, ask the public body for it; in some cases you can create it on its website.',
+                },
+                {
+                    q: 'What is the difference between the IUV and the Notice Code?',
+                    a: 'The IUV is the number that identifies the payment and is already inside the Notice Code (Codice Avviso). To pay you need the latter, which has 18 digits.',
+                },
+                {
+                    q: 'Why do I pay a commission with pagoPA?',
+                    a: 'It is charged by whoever processes the payment, for example the bank, not by pagoPA. With App IO, on the pagoPA website or on the public body’s site, you can choose the provider that costs least.',
                 },
             ],
             newcomersNote:

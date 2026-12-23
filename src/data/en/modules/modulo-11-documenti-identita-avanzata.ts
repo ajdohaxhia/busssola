@@ -315,7 +315,7 @@ export const EN_MODULO_11: EnglishModuleTranslation = {
                 },
             ],
             newcomersNote:
-                'Under Italian law, public bodies (such as schools, INPS or police desks) must accept your signed self-declaration (autocertificazione) rather than asking you for paid certificates; banks, landlords and private companies can ask for a formal ANPR certificate. You must already have registered municipal residence (residenza) in Italy to access ANPR certificates.',
+                'Under Italian law, public bodies (such as schools, INPS or police desks) must accept your signed self-declaration (autocertificazione) rather than asking you for paid certificates. Since 2020 private parties, such as banks and landlords, have had to accept it too. You must already have registered municipal residence (residenza) in Italy to access ANPR certificates.',
         },
         'codice-fiscale-richiesta': {
             id: 'codice-fiscale-richiesta',
@@ -647,7 +647,7 @@ export const EN_MODULO_11: EnglishModuleTranslation = {
                 'Assess whether you need a PEC address (typical cost around €5–10/year)',
                 'Choose an accredited PEC provider',
                 'Activate your address (e.g. name.surname@pec.it)',
-                'Register your address on INAD (Italy’s National Index of Digital Domiciles)',
+                'If you want to receive fines and notices from public bodies there, register the address on INAD (Italy’s National Index of Digital Domiciles)',
                 'When sending, look up the recipient’s PEC address on INI-PEC or on their official website, and keep the acceptance and delivery receipts',
             ],
             doNow: [
@@ -673,24 +673,42 @@ export const EN_MODULO_11: EnglishModuleTranslation = {
             checklist: [
                 'PEC mailbox activated',
                 'Password stored securely',
-                'INAD updated with your PEC address',
+                'INAD updated, if you chose to register',
                 'Notifications to ordinary email enabled',
             ],
             sources: [
                 {
-                    title: 'Posta Elettronica Certificata — AgID (in Italian)',
+                    title: 'Certified email (in Italian)',
                     organization: 'AgID',
-                    usedFor: 'Official PEC definition and statutory rules',
+                    usedFor: 'Receipts, delivery and obligations',
                 },
                 {
-                    title: 'National Index of Digital Domiciles — INAD (in Italian)',
-                    organization: 'Department for Digital Transformation',
-                    usedFor: 'Registering your personal digital domicile',
+                    title: 'INAD, National Index of Digital Domiciles (in Italian)',
+                    organization: 'AgID',
+                    usedFor: 'Registration, changes and public search',
                 },
                 {
-                    title: 'National Index of PEC Addresses — INI-PEC (in Italian)',
+                    title: 'INI-PEC, National Index of PEC Addresses (in Italian)',
                     organization: 'Ministry of Enterprises and Made in Italy',
-                    usedFor: 'Looking up PEC addresses',
+                    usedFor: 'Looking up the addresses of businesses and professionals',
+                },
+            ],
+            faqs: [
+                {
+                    q: 'If I do not open my PEC, does the message still count?',
+                    a: 'Yes. It counts as delivered as soon as it reaches the mailbox, even if you do not read it.',
+                },
+                {
+                    q: 'Can I write from a PEC to an ordinary email address?',
+                    a: 'Yes, but you do not get the delivery receipt: you cannot prove that the message arrived.',
+                },
+                {
+                    q: 'Do private citizens have to have a PEC?',
+                    a: 'No, for private citizens it is optional: businesses, professionals and public bodies must have one. If you register it on INAD, however, fines and other legally binding notices will arrive there too: do it only if you check it often.',
+                },
+                {
+                    q: 'Who can see my PEC on INAD?',
+                    a: 'Anyone who searches for your tax code (codice fiscale): the search is public. Registration is free and you can change or delete the address whenever you like, logging in with SPID, CIE or CNS.',
                 },
             ],
             newcomersNote:

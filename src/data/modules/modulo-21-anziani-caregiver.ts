@@ -22,7 +22,7 @@ export const modulo_21_anziani_caregiver: Module = {
             summary: 'Come aiutare un anziano a ottenere l\'identità digitale indispensabile per INPS e Sanità.',
             status: 'published',
             qualityGatePassed: true,
-            lastReviewedAt: '2026-05-16',
+            lastReviewedAt: '2026-12-23',
             synthesis: 'L\'identità digitale (SPID o CIE) è obbligatoria per accedere ai servizi della Pubblica Amministrazione. Per un anziano non tecnologico, il caregiver può fare da supporto operativo per la creazione e la gestione delle credenziali, nel rispetto della titolarità dell\'identità.',
             prerequisites: ['Smartphone dell\'anziano (o con SIM dedicata)', 'Documento d\'identità valido', 'Email'],
             whenToDo: 'Quando l\'anziano deve consultare il cedolino della pensione o accedere al fascicolo sanitario.',
@@ -64,21 +64,47 @@ export const modulo_21_anziani_caregiver: Module = {
             practicalDisclaimer: 'Ricorda che lo SPID è personale e non cedibile per legge.',
             sources: [
                 {
-                    title: 'SPID per i cittadini',
-                    organization: 'AgID',
-                    url: 'https://www.spid.gov.it/',
+                    title: 'Posso attivare l’identità per un mio parente?',
+                    organization: 'Help Desk SPID',
+                    url: 'https://helpdesk.spid.gov.it/knowledgebase.php?article=16',
                     type: 'official',
-                    usedFor: 'Procedure di rilascio e gestori.',
-                    lastCheckedAt: '2026-05-14'
+                    usedFor: 'Telefono, email e aiuto a un familiare',
+                    lastCheckedAt: '2026-12-23',
                 },
                 {
-                    title: 'Guida all\'identità digitale per anziani',
-                    organization: 'FNP CISL',
-                    url: 'https://www.pensionati.cisl.it/',
-                    type: 'nonprofit',
-                    usedFor: 'Consigli pratici per la terza età.',
-                    lastCheckedAt: '2026-05-14'
-                }
+                    title: 'SPID, Sistema Pubblico di Identità Digitale',
+                    organization: 'AgID',
+                    url: 'https://www.agid.gov.it/it/piattaforme/spid',
+                    type: 'official',
+                    usedFor: 'Gestori e documenti richiesti',
+                    lastCheckedAt: '2026-12-23',
+                },
+                {
+                    title: 'PosteID: domande frequenti',
+                    organization: 'Poste Italiane',
+                    url: 'https://www.poste.it/assistenza/faq-poste-id',
+                    type: 'platform',
+                    usedFor: 'Documenti accettati, scadenze e canone',
+                    lastCheckedAt: '2026-12-23',
+                },
+            ],
+            faqs: [
+                {
+                    q: 'Per lo SPID di mio padre serve un numero di telefono intestato a lui?',
+                    a: 'No, ma deve usarlo lui e deve essere diverso da quello del tuo SPID. Lo stesso vale per l’email.',
+                },
+                {
+                    q: 'Mio padre ha ancora la carta d’identità di carta: può fare lo SPID?',
+                    a: 'Con Poste no, dal 4 agosto 2026: serve la carta d’identità elettronica, la patente o il passaporto, più la tessera sanitaria.',
+                },
+                {
+                    q: 'La carta d’identità di mio padre non ha scadenza: che data scrivo per lo SPID?',
+                    a: 'Con Poste scrivi 01/01/2099, sia quando lo registri sia quando aggiorni il documento.',
+                },
+                {
+                    q: 'Come faccio a sapere quando scade lo SPID?',
+                    a: 'Con Poste trovi la data nell’app PosteID o nell’area personale su posteid.poste.it: è il termine per pagare il canone, che chi ha almeno 75 anni non paga. Se invece scade il documento d’identità, l’accesso si ferma finché non inserisci quello nuovo.',
+                },
             ],
             checklist: [
                 'Documento e Tessera Sanitaria pronti',
@@ -424,7 +450,7 @@ export const modulo_21_anziani_caregiver: Module = {
             summary: 'Come gestire le ricette elettroniche, consultare i referti e monitorare le terapie online.',
             status: 'published',
             qualityGatePassed: true,
-            lastReviewedAt: '2026-05-16',
+            lastReviewedAt: '2026-12-23',
             synthesis: 'Il Fascicolo Sanitario Elettronico (FSE) raccoglie tutta la storia clinica del paziente. Per un anziano, il caregiver può accedere (tramite delega) per scaricare ricette, prenotare visite e controllare l\'esito degli esami senza spostarsi da casa.',
             prerequisites: ['Delega al Fascicolo Sanitario attivata', 'SPID/CIE del caregiver'],
             whenToDo: 'Dopo una visita medica o quando serve una ricetta ripetitiva per farmaci cronici.',
@@ -444,7 +470,7 @@ export const modulo_21_anziani_caregiver: Module = {
             ],
             dontDo: [
                 'Non dimenticare che per alcuni farmaci (es. stupefacenti o particolari terapie) serve ancora la ricetta cartacea rossa o bianca.',
-                'Non ignorare il consenso alla consultazione: se non lo presti, i medici del pronto soccorso non potranno vedere la storia clinica in emergenza.'
+                'Non ignorare il consenso alla consultazione: senza, i medici che ti curano non vedono la tua storia clinica, tranne in un’emergenza grave in cui non puoi rispondere.'
             ],
             commonErrors: [
                 'Cercare referti di strutture private non convenzionate (spesso non caricano i dati sul FSE).',
@@ -471,7 +497,41 @@ export const modulo_21_anziani_caregiver: Module = {
                     type: 'official',
                     usedFor: 'Informazioni generali e collegamenti regionali.',
                     lastCheckedAt: '2026-05-16'
+                },
+                {
+                    title: 'Domande frequenti sul Fascicolo sanitario elettronico',
+                    organization: 'Garante per la protezione dei dati personali',
+                    url: 'https://www.garanteprivacy.it/faq/fascicolo-sanitario',
+                    type: 'official',
+                    usedFor: 'Consenso, oscuramento e chi non può accedere',
+                    lastCheckedAt: '2026-12-23',
+                },
+                {
+                    title: 'Informativa sul Fascicolo sanitario elettronico',
+                    organization: 'Ministero della Salute',
+                    url: 'https://www.fascicolosanitario.gov.it/portale/documents/20118/43997/All1_FSE_ModelloInformativa.pdf/3b4164bc-fc74-449f-5215-576805f319d4',
+                    type: 'official',
+                    usedFor: 'Accesso in emergenza e deleghe',
+                    lastCheckedAt: '2026-12-23',
                 }
+            ],
+            faqs: [
+                {
+                    q: 'Non ho dato il consenso: il pronto soccorso può aprire il fascicolo?',
+                    a: 'Sì, se non sei in grado di rispondere e c’è un rischio grave e immediato. Vede prima il riassunto scritto dal medico di famiglia e, se serve, il resto, ma mai i documenti che hai oscurato.',
+                },
+                {
+                    q: 'Quante persone posso delegare al mio Fascicolo sanitario?',
+                    a: 'Fino a tre, anche fuori dalla famiglia. La delega dura due anni, si può rinnovare e puoi toglierla quando vuoi. Decidi tu se far vedere solo i documenti o permettere tutto.',
+                },
+                {
+                    q: 'Posso nascondere un referto agli altri medici?',
+                    a: 'Sì, si chiama oscuramento: lo vedi solo tu e chi lo ha scritto. Gli altri medici non sanno che hai nascosto qualcosa, e puoi ripensarci in ogni momento.',
+                },
+                {
+                    q: 'Il datore di lavoro o l’assicurazione possono vedere il mio Fascicolo?',
+                    a: 'No. Sono esclusi anche i periti e i medici che valutano l’idoneità al lavoro.',
+                },
             ],
             checklist: [
                 'Accesso portale regionale fatto',

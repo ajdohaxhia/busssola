@@ -184,9 +184,9 @@ export const modulo_19_mobilita: Module = {
             summary: 'Come saldare le contravvenzioni tramite PagoPA, app IO o siti comunali.',
             status: 'published',
             qualityGatePassed: true,
-            lastReviewedAt: '2026-05-16',
+            lastReviewedAt: '2026-12-23',
             synthesis: 'Oggi la maggior parte delle multe può essere pagata digitalmente tramite il sistema PagoPA. Questo garantisce la certezza della ricezione e l\'aggiornamento immediato della tua posizione debitoria.',
-            prerequisites: ['Verbale con codice IUV o avviso PagoPA', 'App IO o accesso Home Banking'],
+            prerequisites: ['Verbale con avviso PagoPA (QR code o Codice Avviso)', 'App IO o accesso Home Banking'],
             whenToDo: 'Entro 5 giorni per lo sconto del 30%, o entro 60 giorni per l\'importo base.',
             doNow: [
                 'Inquadra il codice QR presente sull\'avviso PagoPA con l\'App IO o l\'app della tua banca.',
@@ -226,24 +226,58 @@ export const modulo_19_mobilita: Module = {
             practicalDisclaimer: 'Il pagamento online effettuato nei giorni festivi o dopo l\'orario di cut-off bancario viene registrato il giorno lavorativo successivo.',
             sources: [
                 {
-                    title: 'Come pagare con PagoPA',
-                    organization: 'PagoPA S.p.A.',
-                    url: 'https://www.pagopa.gov.it/',
+                    title: 'Pagare con pagoPA',
+                    organization: 'pagoPA S.p.A.',
+                    url: 'https://assistenza.pagopa.gov.it/hc/it/articles/31958790454417-Pagare-con-pagoPA',
                     type: 'official',
-                    usedFor: 'Istruzioni sul sistema di pagamento nazionale.',
-                    lastCheckedAt: '2026-05-16'
+                    usedFor: 'Modi per pagare online e di persona',
+                    lastCheckedAt: '2026-12-23',
                 },
                 {
-                    title: 'Servizi App IO',
-                    organization: 'App IO',
-                    url: 'https://io.italia.it/',
+                    title: 'Codice della strada, art. 202',
+                    organization: 'Normattiva',
+                    url: 'https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1992-04-30;285~art202',
                     type: 'official',
-                    usedFor: 'Integrazione multe e pagamenti.',
-                    lastCheckedAt: '2026-05-16'
-                }
+                    usedFor: 'Sconto del 30% e scadenze',
+                    lastCheckedAt: '2026-12-23',
+                },
+                {
+                    title: 'Codice della strada, art. 202-bis',
+                    organization: 'Normattiva',
+                    url: 'https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1992-04-30;285~art202bis',
+                    type: 'official',
+                    usedFor: 'Pagamento a rate',
+                    lastCheckedAt: '2026-12-23',
+                },
+                {
+                    title: 'Codice della strada, art. 203',
+                    organization: 'Normattiva',
+                    url: 'https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1992-04-30;285~art203',
+                    type: 'official',
+                    usedFor: 'Ricorso e mancato pagamento',
+                    lastCheckedAt: '2026-12-23',
+                },
+            ],
+            faqs: [
+                {
+                    q: 'Pago la multa online il quinto giorno: ho ancora lo sconto del 30%?',
+                    a: 'Sì, se i soldi arrivano all’ente entro due giorni dalla scadenza. Lo sconto però non c’è quando la violazione prevede la sospensione della patente o la confisca del veicolo.',
+                },
+                {
+                    q: 'Posso pagare una multa a rate?',
+                    a: 'Sì, se il verbale supera 200 euro e il reddito imponibile della famiglia non supera 10.628,16 euro, più 1.032,91 euro per ogni familiare che vive con te. Fai domanda entro 30 giorni dalla notifica: al Comune se la multa è della polizia locale, al prefetto se è di Polizia o Carabinieri. Così rinunci al ricorso; se entro 90 giorni non ti rispondono, la domanda è respinta.',
+                },
+                {
+                    q: 'Dopo aver pagato la multa posso ancora fare ricorso?',
+                    a: 'No, il pagamento chiude la questione. Se il verbale toglie punti, li perdi anche se hai pagato subito.',
+                },
+                {
+                    q: 'Sono passati 60 giorni e non ho pagato la multa né fatto ricorso: quanto devo?',
+                    a: 'La metà del massimo previsto per quella violazione, più le spese: molto più di quanto avresti pagato in tempo. Chiedi la cifra aggiornata all’ufficio che ha fatto il verbale.',
+                },
             ],
             checklist: [
-                'Codice IUV individuato',
+                'QR code o Codice Avviso individuato',
                 'Importo corretto inserito',
                 'Transazione confermata',
                 'Ricevuta scaricata',
@@ -405,7 +439,7 @@ export const modulo_19_mobilita: Module = {
             summary: 'Come controllare il saldo punti della propria patente e come recuperare i punti persi.',
             status: 'published',
             qualityGatePassed: true,
-            lastReviewedAt: '2026-12-21',
+            lastReviewedAt: '2026-12-23',
             synthesis: 'Ogni patente parte con 20 punti. In assenza di infrazioni, si riceve un bonus di 2 punti ogni 2 anni (fino a un massimo di 30). In caso di infrazioni, i punti vengono decurtati. È possibile controllare il saldo online o via telefono.',
             prerequisites: ['SPID o CIE per l\'accesso online'],
             whenToDo: 'Periodicamente per monitorare il proprio stato o dopo aver ricevuto una multa che comporta decurtazione.',
@@ -459,7 +493,33 @@ export const modulo_19_mobilita: Module = {
                     type: 'official',
                     usedFor: 'Termine e sanzione per i dati del conducente',
                     lastCheckedAt: '2026-12-21'
+                },
+                {
+                    title: 'Patente a punti',
+                    organization: 'Ministero delle Infrastrutture e dei Trasporti',
+                    url: 'https://www.mit.gov.it/come-fare-per/patenti-mezzi-e-abilitazioni/patente-punti',
+                    type: 'official',
+                    usedFor: 'Errori nel saldo, avvisi e corsi di recupero',
+                    lastCheckedAt: '2026-12-23',
                 }
+            ],
+            faqs: [
+                {
+                    q: 'Perché il mio saldo punti non è aggiornato?',
+                    a: 'I punti si tolgono solo dopo che hai pagato, che i ricorsi sono finiti o che sono scaduti i termini per farli. Da allora la polizia ha 30 giorni per registrare la perdita.',
+                },
+                {
+                    q: 'Il saldo punti è sbagliato: a chi mi rivolgo?',
+                    a: 'All’ufficio di polizia che ha fatto il verbale: è l’unico che può correggere il punteggio, anche quando hai vinto il ricorso e i punti non sono tornati.',
+                },
+                {
+                    q: 'Quanti punti recupero con un corso?',
+                    a: '6 con le patenti A e B, 9 con quelle professionali come C, D e CQC. Puoi iscriverti solo se ti resta almeno un punto.',
+                },
+                {
+                    q: 'Mi avvisano quando perdo punti?',
+                    a: 'Dal 1° ottobre 2020 la lettera a casa non arriva più. Ricevi un’email solo se sei registrato al Portale dell’Automobilista, dove trovi anche la comunicazione in PDF.',
+                },
             ],
             checklist: [
                 'Accesso Portale effettuato',

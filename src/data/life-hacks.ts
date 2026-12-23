@@ -203,12 +203,12 @@ export const LIFE_HACKS: LifeHack[] = [
         difficulty: "facile",
         time: "2 minuti",
         benefit: "Eviti di pagare truffe mascherate da avvisi",
-        summary: "Ogni avviso di pagamento pagoPA ha un codice IUV unico. Verifica sempre l'attendibilità prima di pagare.",
+        summary: "Ogni avviso di pagamento pagoPA ha un Codice Avviso unico. Verifica sempre l'attendibilità prima di pagare.",
         whyUseful: "Esistono tentativi di phishing che simulano avvisi di pagamento. Usare l'app ufficiale o il sito della banca è più sicuro.",
         steps: [
             "Prendi l'avviso cartaceo o digitale",
-            "Cerca il codice IUV (Identificativo Unico di Versamento)",
-            "Inseriscilo nell'app IO o nel sito della tua banca",
+            "Cerca il Codice Avviso, di 18 cifre",
+            "Inseriscilo nell'app IO o nel sito della tua banca, con il Codice Fiscale dell'Ente Creditore",
             "Se i dati (ente, importo) corrispondono, puoi procedere",
             "Non pagare mai tramite link arrivati via SMS sospetti"
         ],
@@ -216,7 +216,7 @@ export const LIFE_HACKS: LifeHack[] = [
         officialLinks: ["pagopaHome"],
         commonErrors: [
             "Pagare tramite link diretti in email senza controllare",
-            "Sbagliare a digitare lo IUV"
+            "Sbagliare a digitare il Codice Avviso"
         ],
         limitations: [
             "Alcuni enti piccoli potrebbero non mostrare subito tutti i dettagli online"

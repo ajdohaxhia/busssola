@@ -21,7 +21,7 @@ export const modulo_22_universita_giovani: Module = {
             summary: 'L\'indicatore economico necessario per ridurre le tasse universitarie e accedere ai servizi.',
             status: 'published',
             qualityGatePassed: true,
-            lastReviewedAt: '2026-05-14',
+            lastReviewedAt: '2026-12-23',
             synthesis: 'L\'ISEE Università è una variante del modello ISEE standard specifica per le prestazioni del diritto allo studio. Serve a determinare la fascia di contribuzione (tasse) e l\'accesso a borse di studio e collaborazioni studentesche (150 ore).',
             prerequisites: ['DSU (Dichiarazione Sostitutiva Unica) compilata', 'Codice fiscale dei componenti del nucleo familiare'],
             whenToDo: 'Solitamente tra gennaio e ottobre di ogni anno, per l\'iscrizione all\'anno accademico successivo.',
@@ -40,8 +40,8 @@ export const modulo_22_universita_giovani: Module = {
                 'Una volta ottenuta l\'attestazione, controlla che indichi che si applica alle prestazioni universitarie e verifica che l\'università la acquisisca automaticamente (solitamente tramite consenso nel portale studenti).'
             ],
             dontDo: [
-                'Non aspettare l\'ultimo giorno prima della scadenza delle tasse: il rilascio dell\'ISEE richiede circa 10-15 giorni.',
-                'Non sbagliare la composizione del nucleo familiare (specialmente se lo studente è residente fuori casa ma non è "indipendente" per il fisco). Lo studente conta come "autonomo" solo se ha un reddito proprio e vive fuori casa da almeno 2 anni.',
+                'Non aspettare l’ultimo giorno prima della scadenza delle tasse: l’ISEE arriva di solito entro 10 giorni lavorativi.',
+                'Non sbagliare la composizione del nucleo familiare: anche se abiti altrove, di regola conti ancora con i tuoi genitori.',
                 'Non presentare l\'ISEE ordinario se l\'università richiede specificamente quello "per prestazioni universitarie".'
             ],
             commonErrors: [
@@ -60,24 +60,58 @@ export const modulo_22_universita_giovani: Module = {
             ],
             whereToDo: 'Online sul sito INPS o presso un CAF.',
             timeToComplete: '1 ora per raccogliere i dati, 15 minuti per l\'invio online.',
-            practicalDisclaimer: 'Per l\'università l\'ISEE scade solitamente il 31 dicembre, ma le scadenze per le tasse variano da ateneo ad ateneo.',
+            practicalDisclaimer: 'L’ISEE scade il 31 dicembre. Le scadenze per le tasse cambiano da ateneo ad ateneo: controlla il bando.',
             sources: [
                 {
-                    title: 'ISEE Precompilato',
+                    title: 'ISEE: come si ottiene e in quanto tempo',
                     organization: 'INPS',
                     url: 'https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.Portale-unico-ISEE.html',
                     type: 'official',
-                    usedFor: 'Procedura di richiesta online.',
-                    lastCheckedAt: '2026-05-14'
+                    usedFor: 'Domanda online e tempi',
+                    lastCheckedAt: '2026-12-23',
                 },
                 {
-                    title: 'Guida all\'ISEE Università',
-                    organization: 'Andisu',
-                    url: 'https://www.mur.gov.it/it/aree-tematiche/universita',
-                    type: 'nonprofit',
-                    usedFor: 'Dettagli normativi sul diritto allo studio.',
-                    lastCheckedAt: '2026-05-14'
-                }
+                    title: 'ISEE per l’università (decreto 159/2013, articolo 8)',
+                    organization: 'Normattiva',
+                    url: 'https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.del.consiglio.dei.ministri:2013-12-05;159~art8',
+                    type: 'official',
+                    usedFor: 'Studente indipendente e genitori non conviventi',
+                    lastCheckedAt: '2026-12-23',
+                },
+                {
+                    title: 'Domande frequenti sul diritto allo studio',
+                    organization: 'Ministero dell’Università',
+                    url: 'https://www.mur.gov.it/it/urp/argomenti-piu-richiesti-faq/faq-diritto-allo-studio',
+                    type: 'official',
+                    usedFor: 'Soglia di 9.000 euro per lo studente indipendente',
+                    lastCheckedAt: '2026-12-23',
+                },
+                {
+                    title: 'Nota sugli ISEE con omissioni nelle università',
+                    organization: 'Ministero del Lavoro',
+                    url: 'https://www.lavoro.gov.it/strumenti-e-servizi/ISEE/Documents/Nota-ISEE-26102020.pdf',
+                    type: 'official',
+                    usedFor: 'Validità degli ISEE con omissioni',
+                    lastCheckedAt: '2026-12-23',
+                },
+            ],
+            faqs: [
+                {
+                    q: 'Vivo da solo: posso fare l’ISEE senza i miei genitori?',
+                    a: 'Solo se da almeno due anni hai la residenza fuori casa, in un alloggio che non è della tua famiglia, e guadagni con il tuo lavoro almeno 9.000 euro l’anno. Servono tutte e due le cose: altrimenti nell’ISEE entrano anche i tuoi genitori.',
+                },
+                {
+                    q: 'I miei genitori sono separati: chi entra nell’ISEE?',
+                    a: 'Se sono separati legalmente o divorziati e vivono in case diverse, solo quello con cui stai. Se non sono mai stati sposati e non vivono insieme, di regola contano tutti e due; cambia, per esempio, se un giudice ha stabilito l’assegno di mantenimento.',
+                },
+                {
+                    q: 'L’università può rifiutare un ISEE con omissioni o difformità?',
+                    a: 'Per il Ministero del Lavoro no: una nota del 2020 dice che è valido e che l’ateneo può solo chiederti i documenti. Alcuni atenei però accettano soltanto ISEE senza omissioni: leggi il bando e, se serve, presenta subito una nuova DSU.',
+                },
+                {
+                    q: 'Il reddito di casa è sceso: posso usare l’ISEE corrente per le tasse?',
+                    a: 'Sì, se rientri nei casi previsti, per esempio un lavoro perso o un reddito sceso di oltre il 25%. Di solito devi mandarlo tu all’università, nei modi e nei tempi del bando.',
+                },
             ],
             checklist: [
                 'Giacenze medie conti raccolte',

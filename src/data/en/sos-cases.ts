@@ -329,7 +329,7 @@ export const SOS_CASES_EN: SosCase[] = [
         ],
         doNow: [
             'Change your online banking password from a different, safe device.',
-            'File a police report: you will need it for a bank refund claim.',
+            'File a police report: it is not required for the refund, but the bank may ask for it.',
             'Report the scam to Polizia Postale.',
         ],
         doNot: ['Do not call back the phone number in the SMS', 'Do not share any further codes'],

@@ -28,13 +28,13 @@ export const EN_MODULO_01: EnglishModuleTranslation = {
             prerequisites: ['Suspected or confirmed hacked account'],
             whatToPrepare: [
                 'Access to your recovery email account',
-                'Identity document (in case video-selfie verification is required)',
+                'The email address or phone number you signed up with: you may be asked for them to prove who you are',
             ],
             estimatedCosts: 'Free',
             timeToComplete: '10 minutes for the initial actions',
             steps: [
                 'Try changing your password right away: if you can still sign in, log out all other active sessions immediately',
-                'Use official recovery portals only: instagram.com/hacked or facebook.com/hacked',
+                'Use official recovery portals only: instagram.com/hacked or facebook.com/hacked. For WhatsApp, register your number in the app again',
                 'Check your email inbox: search for “Password changed” or “Email changed” notices and click “This wasn’t me”',
                 'Warn your contacts through another channel (WhatsApp, SMS): the attacker may message them asking for money in your name',
                 'If you handed over OTP codes, also block any bank cards or accounts linked to the same phone number straight away',
@@ -63,9 +63,38 @@ export const EN_MODULO_01: EnglishModuleTranslation = {
             ],
             sources: [
                 {
-                    title: 'Compromised Account Recovery (in Italian)',
+                    title: 'How to recover a compromised account (in Italian)',
+                    organization: 'WhatsApp',
+                    usedFor: 'WhatsApp recovery',
+                },
+                {
+                    title: 'Message history on linked devices (in Italian)',
+                    organization: 'WhatsApp',
+                    usedFor: 'Chats visible from a linked device',
+                },
+                {
+                    title: 'Recovering and securing a hacked Instagram profile (in Italian)',
+                    organization: 'Instagram',
+                    usedFor: 'Changed email address and video selfie',
+                },
+                {
+                    title: 'State Police online station (in Italian)',
                     organization: 'Polizia Postale',
-                    usedFor: 'Emergency response protocol',
+                    usedFor: 'Reports and complaints',
+                },
+            ],
+            faqs: [
+                {
+                    q: 'Can whoever stole my WhatsApp read my old chats?',
+                    a: 'Not if they registered your number on another phone: the conversations stay saved on yours. But if they linked a device to your account, they can see the recent ones: open “Linked devices” and log out any you do not recognise.',
+                },
+                {
+                    q: 'They changed the email address on my Instagram: can I undo it?',
+                    a: 'Often, yes. Look in your inbox for a message from security@mail.instagram.com and choose the option to secure your account. If that does not work, request a login link or follow the instructions on instagram.com/hacked.',
+                },
+                {
+                    q: 'Instagram is asking me for a video selfie: can I trust it?',
+                    a: 'Yes, if it asks during recovery in the app or on instagram.com/hacked. It is used to confirm that it is you, it is not published and it is deleted within 30 days.',
                 },
             ],
         },
@@ -107,7 +136,7 @@ export const EN_MODULO_01: EnglishModuleTranslation = {
                 'Do not trust the caller if they ring back claiming “it was a mistake”',
             ],
             ifYouHaveProblems: [
-                'If money has already been stolen, an official police report is indispensable when applying for bank reimbursement',
+                'If money has already been stolen, dispute the transactions with your bank straight away and file a police report',
             ],
             checklist: [
                 'Bank account/cards blocked',
@@ -117,9 +146,33 @@ export const EN_MODULO_01: EnglishModuleTranslation = {
             ],
             sources: [
                 {
-                    title: 'Social Engineering Security Alert (in Italian)',
-                    organization: 'National Cybersecurity Agency (ACN)',
-                    usedFor: 'Risk definition and response framework',
+                    title: 'Payment scams and cybersecurity (in Italian)',
+                    organization: 'Banca d’Italia',
+                    usedFor: 'Refunds when details were given out by phone',
+                },
+                {
+                    title: 'How to recover a compromised account (in Italian)',
+                    organization: 'WhatsApp',
+                    usedFor: '6-digit code and PIN',
+                },
+                {
+                    title: 'Prime Ministerial Decree of 24 October 2014 on SPID (in Italian)',
+                    organization: 'AgID',
+                    usedFor: 'Suspension and revocation after unlawful use',
+                },
+            ],
+            faqs: [
+                {
+                    q: 'I gave the OTP over the phone: will the bank refund me?',
+                    a: 'Often not: according to Banca d’Italia, people who give out their account access details by phone are usually not entitled to a refund. Dispute the transaction anyway, because it is up to the bank to prove gross negligence.',
+                },
+                {
+                    q: 'I gave out my WhatsApp code: how do I get my account back?',
+                    a: 'Log in again with your number and enter the 6-digit code you receive: whoever got in is logged out. If you are asked for a PIN you do not know, wait 7 days and try again. In the meantime warn your contacts: someone may be writing in your place.',
+                },
+                {
+                    q: 'I had my SPID suspended: how long does it stay blocked?',
+                    a: 'At most 30 days, if you report unlawful use. If during that time you send your provider a copy of the police report, the SPID is revoked and you must get a new one; otherwise it becomes active again.',
                 },
             ],
         },

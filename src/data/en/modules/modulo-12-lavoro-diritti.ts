@@ -78,7 +78,7 @@ export const EN_MODULO_12: EnglishModuleTranslation = {
             steps: [
                 'Update your CV and print at least 2 copies (one for you, one for the interviewer)',
                 'Assemble a neat document folder keeping everything in order',
-                'Carry a copy of your ID and Codice Fiscale (sometimes needed for building security check-in)',
+                'Bring an identity document and your Codice Fiscale: you may be asked to show them',
                 'If your CV mentions specialist training certificates, bring copies along',
                 'Write down questions you want to ask the company in your notebook',
             ],
@@ -91,7 +91,7 @@ export const EN_MODULO_12: EnglishModuleTranslation = {
             ],
             commonErrors: [
                 'Bringing an outdated CV or one with spelling errors',
-                'Forgetting a copy of your identity document',
+                'Arriving without an identity document',
                 'Hunting for PDFs on your phone at the last second because nothing was printed',
             ],
             dontDo: [
@@ -111,13 +111,56 @@ export const EN_MODULO_12: EnglishModuleTranslation = {
             ],
             sources: [
                 {
-                    title: 'Job search guide (in Italian)',
-                    organization: 'Ministero del Lavoro',
-                    usedFor: 'Career preparation tips',
+                    title: 'Employment agencies: no copies of identity documents (in Italian)',
+                    organization: 'Garante per la protezione dei dati personali',
+                    usedFor: 'Copying your document at an interview',
+                },
+                {
+                    title: 'L. 300/1970, art. 8 (in Italian)',
+                    organization: 'Normattiva',
+                    usedFor: 'Questions employers may not ask',
+                },
+                {
+                    title: 'D.Lgs. 276/2003, art. 10 (in Italian)',
+                    organization: 'Normattiva',
+                    usedFor: 'Questions agencies may not ask',
+                },
+                {
+                    title: 'D.Lgs. 198/2006, art. 27 (in Italian)',
+                    organization: 'Normattiva',
+                    usedFor: 'Ban on rejecting candidates for pregnancy or family reasons',
+                },
+                {
+                    title: 'What to do before hiring a domestic worker (in Italian)',
+                    organization: 'INPS',
+                    usedFor: 'Documents and residence permit',
+                },
+                {
+                    title: 'Decree on the TFR3 form (in Italian)',
+                    organization: 'Ministry of Labour',
+                    usedFor: 'Severance pay choice when first hired',
+                },
+            ],
+            faqs: [
+                {
+                    q: 'What documents do I need if they hire me?',
+                    a: 'A valid identity document and your Codice Fiscale. If you are not an EU citizen you also need your residence permit, or the receipt if you applied to renew it on time.',
+                },
+                {
+                    q: 'What is the TFR3 form?',
+                    a: 'It is the form you use to choose where your severance pay (TFR) goes when a private company hires you. If it is your first job you have 60 days: if you do not choose, you automatically join the pension fund set by your contract. You can also opt out and change your mind later.',
+                },
+                {
+                    q: 'Can they ask at an interview whether I am pregnant or want children?',
+                    a: 'No. Employers cannot look into facts that have nothing to do with the job, and the law bans them from rejecting you because of pregnancy or family. They cannot ask about politics, religion or trade unions either.',
+                },
+                {
+                    q: 'Can they keep a copy of my identity card after an interview?',
+                    a: 'Usually not. The agency can ask you to show it and note its details, but for Italy’s privacy authority (Garante privacy) a copy is excessive unless a rule requires it.',
                 },
             ],
             newcomersNote:
-                'Foreign nationals attending interviews should also carry their valid Permesso di soggiorno (or postal renewal receipt) if asked to confirm right to work in Italy. The Italian source now points to the Ministry of Labour; use the European Europass portal above to build an Italian/English CV.',
+                'Foreign nationals attending interviews should also carry their valid Permesso di soggiorno (or postal renewal receipt) if asked to confirm right to work in Italy. Use the European Europass portal above to build an Italian/English CV.',
         },
         'contratto-lavoro-controllo-guida': {
             id: 'contratto-lavoro-controllo-guida',
@@ -305,9 +348,9 @@ export const EN_MODULO_12: EnglishModuleTranslation = {
             estimatedCosts: 'Variable (often free for members or at reduced rates)',
             timeToComplete: '5 minutes of reading',
             steps: [
-                'Choose the **CAF** for TAX matters: income tax return (730), ISEE, IMU, inheritance',
-                'Choose the **Patronato** for SOCIAL SECURITY matters: pensions, NASpI, maternity, disability, family allowances',
-                'Choose the **trade union** for CONTRACTUAL matters: payslip checks, disputes, dismissals, mobbing',
+                'CAF for taxes: income tax return (730), ISEE, IMU, inheritance',
+                'Patronato for pensions, NASpI, maternity, disability and family allowances',
+                'Trade union for your employment contract: payslip checks, disputes, dismissals, workplace bullying',
                 'Check whether the body you have chosen requires an appointment or membership (card)',
             ],
             officialLinksV2: [
@@ -336,9 +379,29 @@ export const EN_MODULO_12: EnglishModuleTranslation = {
             ],
             sources: [
                 {
-                    title: 'Rules governing Patronati',
+                    title: 'Patronato services and free assistance (Law 152/2001, Article 8, in Italian)',
+                    organization: 'Normattiva',
+                    usedFor: 'Free help without membership',
+                },
+                {
+                    title: 'Services for which a contribution may be requested (Law 152/2001, Article 10, in Italian)',
+                    organization: 'Normattiva',
+                    usedFor: 'Procedures not funded by the State',
+                },
+                {
+                    title: 'Patronati: reference legislation (in Italian)',
                     organization: 'Ministry of Labour',
-                    usedFor: 'Definition of roles',
+                    usedFor: 'Rules and decrees on patronati',
+                },
+            ],
+            faqs: [
+                {
+                    q: 'Do I need a trade union card to get help from a Patronato?',
+                    a: 'No. By law a Patronato helps everyone, including people who do not belong to any organisation.',
+                },
+                {
+                    q: 'Does a Patronato charge a fee?',
+                    a: 'Usually not: the services funded by the State are always free. For some other procedures, listed in a 2015 decree, it may ask you for a contribution: check before you sign the authorisation.',
                 },
             ],
         },

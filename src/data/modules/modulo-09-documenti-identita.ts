@@ -297,17 +297,17 @@ export const modulo_09_documenti_identita: Module = {
             summary: 'Pagare multe, tasse scolastiche o tributi verso lo Stato in modo sicuro e tracciabile.',
             status: 'published',
             qualityGatePassed: true,
-            lastReviewedAt: '2026-05-14',
+            lastReviewedAt: '2026-12-23',
             prerequisites: ['Avviso di pagamento (cartaceo o digitale)', 'Strumento di pagamento (carta, conto, app)'],
             whatToPrepare: [
-                'Codice IUV (Codice Avviso) di 18 cifre',
+                'Codice Avviso di 18 cifre',
                 'Codice fiscale dell\'ente creditore'
             ],
             estimatedCosts: 'Costo commissione variabile (da 0€ a circa 2€)',
             timeToComplete: '2 minuti',
             steps: [
                 'Inquadra il QR code dell\'avviso con l\'app IO o con l\'app della tua banca',
-                'In alternativa, inserisci manualmente il codice IUV sul sito del creditore o del tuo home banking',
+                'In alternativa, scrivi a mano il Codice Avviso e il Codice Fiscale dell’Ente Creditore sul sito di pagoPA, nell’app IO o nell’app della tua banca',
                 'Verifica l\'importo e l\'ente destinatario',
                 'Scegli il metodo di pagamento preferito',
                 'Conferma l\'operazione e scarica la ricevuta telematica',
@@ -350,7 +350,49 @@ export const modulo_09_documenti_identita: Module = {
                     type: 'official',
                     usedFor: 'Metodi di pagamento e canali',
                     lastCheckedAt: '2026-08-27'
+                },
+                {
+                    title: 'Inquadrare il codice QR di un avviso pagoPA',
+                    organization: 'pagoPA S.p.A.',
+                    url: 'https://assistenza.pagopa.gov.it/hc/it/articles/34578368277777-Inquadrare-il-codice-QR-di-un-avviso-pagoPA',
+                    type: 'official',
+                    usedFor: 'Che cosa fare se il QR code non funziona',
+                    lastCheckedAt: '2026-12-23',
+                },
+                {
+                    title: 'Come pagare se non hai ricevuto un avviso',
+                    organization: 'pagoPA S.p.A.',
+                    url: 'https://assistenza.pagopa.gov.it/hc/it/articles/32186564689169-Come-pagare-se-non-hai-ricevuto-un-avviso-pagoPA',
+                    type: 'official',
+                    usedFor: 'Avvisi creati sul sito dell’ente',
+                    lastCheckedAt: '2026-12-23',
+                },
+                {
+                    title: 'Perché bisogna pagare le commissioni',
+                    organization: 'pagoPA S.p.A.',
+                    url: 'https://assistenza.pagopa.gov.it/hc/it/articles/31958813866769-Perch%C3%A9-bisogna-pagare-le-commissioni',
+                    type: 'official',
+                    usedFor: 'Chi decide il costo',
+                    lastCheckedAt: '2026-12-23',
                 }
+            ],
+            faqs: [
+                {
+                    q: 'Se inquadro il QR code devo inserire anche lo IUV?',
+                    a: 'No. Compaiono già importo ed ente: controllali e paga. Inquadralo però dall’app IO, dal sito di pagoPA o dall’app della banca, non con la fotocamera del telefono.',
+                },
+                {
+                    q: 'Devo pagare oggi ma il QR code manca o non si legge: come faccio?',
+                    a: 'Scrivi a mano il Codice Avviso e il Codice Fiscale dell’Ente Creditore. Alcune banche chiedono invece il codice CBILL: trovi tutto sull’avviso. Se non hai l’avviso, chiedilo all’ente; in certi casi puoi crearlo sul suo sito.',
+                },
+                {
+                    q: 'Che differenza c’è tra IUV e Codice Avviso?',
+                    a: 'Lo IUV è il numero che identifica il pagamento ed è già dentro il Codice Avviso. Per pagare ti serve quest’ultimo, che ha 18 cifre.',
+                },
+                {
+                    q: 'Perché pago una commissione con pagoPA?',
+                    a: 'La applica chi gestisce il pagamento, per esempio la banca, non pagoPA. Con l’app IO, sul sito di pagoPA o su quello dell’ente puoi scegliere il gestore che costa meno.',
+                },
             ]
         },
     ]

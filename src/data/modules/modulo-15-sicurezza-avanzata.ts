@@ -236,14 +236,14 @@ export const modulo_15_sicurezza_avanzata: Module = {
             summary: 'Perso l\'accesso a Google, iCloud, Facebook o Instagram? Ecco i link diretti e i consigli per dimostrare che l\'account è tuo.',
             status: 'published',
             qualityGatePassed: true,
-            lastReviewedAt: '2026-05-16',
+            lastReviewedAt: '2026-12-23',
             synthesis: 'Utilizzo dei canali ufficiali di recupero identità dei principali fornitori di servizi digitali.',
             whenToDo: 'Quando hai dimenticato la password o l\'account è stato hackerato e i dati di accesso modificati.',
             steps: [
                 'Usa un dispositivo o una rete Wi-Fi che l\'account riconosce (es. il Wi-Fi di casa)',
                 'Per Google: vai su g.co/recover',
                 'Per Apple: vai su iforgot.apple.com',
-                'Per Meta (FB/IG): vai su facebook.com/hacked',
+                'Per Facebook: vai su facebook.com/hacked. Per Instagram: vai su instagram.com/hacked',
                 'Rispondi con precisione alle domande di sicurezza o usa i codici ricevuti via SMS/Email alternativa'
             ],
             doNow: [
@@ -269,13 +269,51 @@ export const modulo_15_sicurezza_avanzata: Module = {
             ],
             sources: [
                 {
-                    title: 'Guida al recupero account',
-                    organization: 'ACN',
-                    url: 'https://www.acn.gov.it/',
-                    type: 'official',
-                    usedFor: 'Best practices',
-                    lastCheckedAt: '2026-05-16'
-                }
+                    title: 'Completare la procedura di recupero dell’account',
+                    organization: 'Google',
+                    url: 'https://support.google.com/accounts/answer/7299973?hl=it',
+                    type: 'platform',
+                    usedFor: 'Consigli se Google non ti riconosce',
+                    lastCheckedAt: '2026-12-23',
+                },
+                {
+                    title: 'Perché la richiesta di recupero subisce un ritardo',
+                    organization: 'Google',
+                    url: 'https://support.google.com/accounts/answer/9412469?hl=it',
+                    type: 'platform',
+                    usedFor: 'Tempi di attesa',
+                    lastCheckedAt: '2026-12-23',
+                },
+                {
+                    title: 'Cosa aspettarsi durante il recupero dell’account',
+                    organization: 'Apple',
+                    url: 'https://support.apple.com/it-it/118574',
+                    type: 'platform',
+                    usedFor: 'Tempi di attesa e uso dei dispositivi',
+                    lastCheckedAt: '2026-12-23',
+                },
+                {
+                    title: 'Recuperare un profilo Instagram hackerato',
+                    organization: 'Instagram',
+                    url: 'https://help.instagram.com/149494825257596',
+                    type: 'platform',
+                    usedFor: 'Recupero di Instagram',
+                    lastCheckedAt: '2026-12-23',
+                },
+            ],
+            faqs: [
+                {
+                    q: 'Google dice che non riesce a verificare che l’account è mio: posso riprovare?',
+                    a: 'Sì. Non saltare nessuna domanda: se non sei sicuro, scrivi la risposta più probabile, perché un errore non blocca la procedura. Usa il dispositivo, il browser e il posto da cui entri di solito.',
+                },
+                {
+                    q: 'Perché devo aspettare giorni per riavere l’account?',
+                    a: 'Per dare al vero proprietario il tempo di fermare una richiesta falsa. Con Google possono volerci ore o giorni. Apple ti scrive entro 72 ore la data in cui potrai rientrare, e l’assistenza non può accorciare l’attesa.',
+                },
+                {
+                    q: 'Posso usare l’iPhone mentre aspetto Apple?',
+                    a: 'Sì, se hai avviato il recupero da quell’iPhone e ha almeno iOS 17. Se lo hai avviato dal web, spegni tutti i dispositivi Apple: usarli annulla la richiesta. Se uno è ancora collegato al tuo account, prova a cambiare la password da lì: rientri subito.',
+                },
             ]
         },
         {
@@ -549,7 +587,7 @@ export const modulo_15_sicurezza_avanzata: Module = {
             summary: 'La strategia d\'oro per non perdere mai i tuoi file, foto e documenti importanti.',
             status: 'published',
             qualityGatePassed: true,
-            lastReviewedAt: '2026-05-16',
+            lastReviewedAt: '2026-12-23',
             mainEntity: 'ACN / AgID',
             synthesis: '3 copie dei dati, su 2 supporti diversi, di cui 1 copia fuori sede (cloud).',
             whenToDo: 'Subito, per prevenire perdite dovute a guasti, furti o virus (Ransomware).',
@@ -594,21 +632,59 @@ export const modulo_15_sicurezza_avanzata: Module = {
             ],
             sources: [
                 {
-                    title: 'Importanza del backup',
-                    organization: 'AgID - CERT-AGID',
-                    url: 'https://www.garanteprivacy.it/it/home/doveri',
-                    type: 'official',
-                    usedFor: 'Linee guida protezione dati',
-                    lastCheckedAt: '2026-05-16'
+                    title: 'Data Backup Options (in inglese)',
+                    organization: 'CISA, agenzia USA per la sicurezza informatica',
+                    url: 'https://www.cisa.gov/sites/default/files/publications/data_backup_options.pdf',
+                    type: 'institutional',
+                    usedFor: 'Regola 3-2-1',
+                    lastCheckedAt: '2026-12-23',
                 },
                 {
-                    title: 'Giornata Mondiale del Backup',
-                    organization: 'World Backup Day',
-                    url: 'https://www.worldbackupday.com/',
-                    type: 'expert',
-                    usedFor: 'Metodologia',
-                    lastCheckedAt: '2026-05-15'
-                }
+                    title: 'Cosa include il backup di iCloud?',
+                    organization: 'Apple',
+                    url: 'https://support.apple.com/it-it/108770',
+                    type: 'platform',
+                    usedFor: 'Foto e durata delle copie',
+                    lastCheckedAt: '2026-12-23',
+                },
+                {
+                    title: 'Eliminare le foto su iPhone o iPad',
+                    organization: 'Apple',
+                    url: 'https://support.apple.com/it-it/104967',
+                    type: 'platform',
+                    usedFor: 'Recupero delle foto cancellate',
+                    lastCheckedAt: '2026-12-23',
+                },
+                {
+                    title: 'Gestire lo spazio di archiviazione su iCloud',
+                    organization: 'Apple',
+                    url: 'https://support.apple.com/it-it/108922',
+                    type: 'platform',
+                    usedFor: 'Spazio esaurito',
+                    lastCheckedAt: '2026-12-23',
+                },
+                {
+                    title: 'Ripristina foto e video eliminati di recente',
+                    organization: 'Google',
+                    url: 'https://support.google.com/photos/answer/9343482?hl=it',
+                    type: 'platform',
+                    usedFor: 'Cestino di Google Foto',
+                    lastCheckedAt: '2026-12-23',
+                },
+            ],
+            faqs: [
+                {
+                    q: 'Ho cancellato una foto per sbaglio: quanto tempo ho per recuperarla?',
+                    a: '30 giorni, sia su iPhone sia su Google Foto: cercala nell’album «Eliminati di recente» o nel cestino. Se però lo spazio di iCloud è pieno, la foto sparisce subito.',
+                },
+                {
+                    q: 'Il backup di iCloud salva anche le foto?',
+                    a: 'No, se usi Foto di iCloud: le foto sono sincronizzate e restano fuori dal backup. Se ne cancelli una, sparisce da tutti i tuoi dispositivi: tienine una copia anche su un disco.',
+                },
+                {
+                    q: 'Se spengo il backup di iCloud, perdo subito le copie?',
+                    a: 'No, restano per 180 giorni e poi vengono cancellate.',
+                },
             ]
         },
         {
@@ -665,14 +741,14 @@ export const modulo_15_sicurezza_avanzata: Module = {
             summary: 'Quando invii la foto della tua carta d\'identità, scrivi sopra "Solo per uso X". Eviterai che venga riutilizzata per truffe a tuo nome.',
             status: 'published',
             qualityGatePassed: true,
-            lastReviewedAt: '2026-05-16',
+            lastReviewedAt: '2026-12-23',
             synthesis: 'Apposizione di una scritta sovrapposta digitale o manuale sulle copie dei documenti per impedirne l\'uso improprio.',
             whenToDo: 'Ogni volta che devi inviare una scansione o foto di un documento a un servizio online, hotel o privato.',
             steps: [
                 'Usa l\'editor di foto dello smartphone o del PC',
                 'Aggiungi un testo semitrasparente sopra la foto (non coprire i dati importanti)',
                 'Scrivi: "Copia per uso [Nome Servizio] - Data [GG/MM/AA]"',
-                'Salva e invia solo la versiona modificata'
+                'Salva e invia solo la versione modificata'
             ],
             doNow: [
                 'Prova a mettere un watermark su una foto d\'esempio',
@@ -690,13 +766,31 @@ export const modulo_15_sicurezza_avanzata: Module = {
             ],
             sources: [
                 {
-                    title: 'Prevenzione furto identità',
-                    organization: 'ACN',
-                    url: 'https://www.acn.gov.it/',
+                    title: 'Documenti di identità degli ospiti di alberghi: nota di chiarimento',
+                    organization: 'Garante per la protezione dei dati personali',
+                    url: 'https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10244289',
                     type: 'official',
-                    usedFor: 'Suggerimento pratico',
-                    lastCheckedAt: '2026-05-16'
-                }
+                    usedFor: 'Che cosa possono fare hotel e B&B',
+                    lastCheckedAt: '2026-12-23',
+                },
+                {
+                    title: 'Quando identificare e fotocopiare i documenti dei clienti',
+                    organization: 'Garante per la protezione dei dati personali',
+                    url: 'https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/1189435',
+                    type: 'official',
+                    usedFor: 'Copie chieste da banche e uffici postali',
+                    lastCheckedAt: '2026-12-23',
+                },
+            ],
+            faqs: [
+                {
+                    q: 'L’hotel o il B&B può tenere una foto del mio documento?',
+                    a: 'No. Deve comunicare i tuoi dati alla polizia e poi cancellare la copia. Secondo il Garante privacy non dovrebbe nemmeno fotografarlo con il telefono o chiedertelo su WhatsApp.',
+                },
+                {
+                    q: 'La banca può chiedermi una copia del documento?',
+                    a: 'Sì, ma solo se una norma lo prevede o se deve dimostrare di averti riconosciuto con più attenzione. Se ne ha già una, non dovrebbe chiedertela di nuovo.',
+                },
             ]
         },
         {
@@ -947,13 +1041,13 @@ export const modulo_15_sicurezza_avanzata: Module = {
             summary: 'Migliorare la privacy della navigazione e proteggersi su reti Wi-Fi pubbliche.',
             status: 'published',
             qualityGatePassed: true,
-            lastReviewedAt: '2026-05-16',
+            lastReviewedAt: '2026-12-23',
             mainEntity: 'ACN',
             synthesis: 'Utilizzo di DNS criptati e tunnel VPN per nascondere il traffico dati a terzi.',
             whenToDo: 'Quando usi Wi-Fi di bar, aeroporti o hotel, o quando vuoi evitare il tracciamento del tuo provider internet.',
             scenario: 'Sei in aeroporto e devi accedere alla tua banca usando il Wi-Fi gratuito. Hai paura che qualcuno possa "intercettare" i tuoi dati.',
             steps: [
-                'Attiva il "DNS privato" o "DNS sicuro" nelle impostazioni del browser o dello smartphone',
+                'Controlla che sia attivo il «DNS privato» su Android o «Usa DNS sicuro» in Chrome',
                 'Usa fornitori affidabili (es. Cloudflare 1.1.1.1, Google 8.8.8.8, Quad9)',
                 'Attiva una VPN affidabile se devi trasmettere dati molto sensibili',
                 'Verifica che il sito visitato abbia il lucchetto (HTTPS)'
@@ -991,13 +1085,43 @@ export const modulo_15_sicurezza_avanzata: Module = {
             ],
             sources: [
                 {
-                    title: 'Privacy e reti Wi-Fi',
-                    organization: 'Garante Privacy',
-                    url: 'https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/1523496',
+                    title: 'Wi-Fi gratuito, ma con prudenza',
+                    organization: 'Garante per la protezione dei dati personali',
+                    url: 'https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10328484',
                     type: 'official',
-                    usedFor: 'Rischi reti pubbliche',
-                    lastCheckedAt: '2026-05-16'
-                }
+                    usedFor: 'Reti pubbliche, conto in banca e VPN',
+                    lastCheckedAt: '2026-12-23',
+                },
+                {
+                    title: 'DNS privato su Android',
+                    organization: 'Google',
+                    url: 'https://support.google.com/android/answer/9654714?hl=it',
+                    type: 'platform',
+                    usedFor: 'Attivazione e limiti',
+                    lastCheckedAt: '2026-12-23',
+                },
+                {
+                    title: 'DNS sicuro in Chrome',
+                    organization: 'Google',
+                    url: 'https://support.google.com/chrome/answer/10468685?hl=it&co=GENIE.Platform%3DDesktop',
+                    type: 'platform',
+                    usedFor: 'Attivazione sul computer',
+                    lastCheckedAt: '2026-12-23',
+                },
+            ],
+            faqs: [
+                {
+                    q: 'Il DNS sicuro è già attivo sul mio telefono?',
+                    a: 'Su Android di solito sì, con le reti che lo permettono. Lo controlli in Impostazioni, «Rete e internet», «DNS privato»: Google consiglia di lasciarlo acceso. Anche Chrome sul computer lo usa in automatico.',
+                },
+                {
+                    q: 'Che cosa protegge il DNS sicuro?',
+                    a: 'Solo la ricerca degli indirizzi dei siti, che viaggia cifrata. Google avverte che non protegge nient’altro.',
+                },
+                {
+                    q: 'Posso entrare nel conto in banca con il Wi-Fi dell’hotel?',
+                    a: 'Se non sei sicuro della rete, meglio di no. Il Garante privacy consiglia di non entrare in conto, email e social e di non pagare con la carta. Una VPN aiuta, perché cifra i dati, ma non ti protegge da tutto.',
+                },
             ]
         },
         {

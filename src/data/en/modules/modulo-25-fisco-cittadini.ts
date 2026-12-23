@@ -198,7 +198,7 @@ export const EN_MODULO_25: EnglishModuleTranslation = {
             steps: [
                 'If you have an employer, the refund arrives directly in your payslip (usually in July)',
                 'If you have no withholding agent, Agenzia delle Entrate pays you directly',
-                'Register your IBAN on the Agenzia website to speed up payment and avoid postal cheques',
+                'Register your IBAN on the Agenzia website to speed up payment and avoid cheques: the account must be in your name',
                 'Monitor the refund status inside your Cassetto Fiscale',
             ],
             dontDo: [
@@ -215,6 +215,39 @@ export const EN_MODULO_25: EnglishModuleTranslation = {
                     title: 'Tax Refunds Guidance (in Italian)',
                     organization: 'Agenzia delle Entrate',
                     usedFor: 'Refund payment rules',
+                },
+                {
+                    title: 'Refunds: frequently asked questions (in Italian)',
+                    organization: 'Agenzia delle Entrate',
+                    usedFor: 'Cheque, IBAN and heirs',
+                },
+                {
+                    title: 'Refunds: what to do if the payment fails (in Italian)',
+                    organization: 'Agenzia delle Entrate',
+                    usedFor: 'Second payment and tax bills',
+                },
+                {
+                    title: 'Paying debts by offsetting (in Italian)',
+                    organization: 'Agenzia delle Entrate-Riscossione',
+                    usedFor: 'Offset proposal, 60 days and seizure',
+                },
+            ],
+            faqs: [
+                {
+                    q: 'I did not give an IBAN: how will I get my refund?',
+                    a: 'By a Poste Italiane cheque sent by registered post. You have 60 days from the issue date to cash it at a post office or pay it into an account in your name.',
+                },
+                {
+                    q: 'The refund cheque has expired: have I lost the money?',
+                    a: 'No, the Agenzia tries to pay you a second time by itself. If you do not cash that one either, you must apply to your office.',
+                },
+                {
+                    q: 'My father has died: does his refund go to the heirs?',
+                    a: 'Yes. If you have filed the inheritance declaration (dichiarazione di successione) and there is no will, each heir automatically receives their share. Otherwise the office asks for documents proving that you are heirs.',
+                },
+                {
+                    q: 'I have unpaid tax bills (cartelle): will the refund still arrive?',
+                    a: 'Not straight away, if they exceed 1,500 euros in total: Agenzia delle Entrate-Riscossione first proposes using the refund to pay them. If you refuse or do not reply within 60 days, it can seize the refund (pignoramento), with extra costs charged to you.',
                 },
             ],
         },
@@ -356,6 +389,34 @@ export const EN_MODULO_25: EnglishModuleTranslation = {
                     title: 'Online Services Login Guide (in Italian)',
                     organization: 'Agenzia delle Entrate',
                     usedFor: 'Sign-in instructions',
+                },
+                {
+                    title: 'If using a computer is complicated (in Italian)',
+                    organization: 'Agenzia delle Entrate',
+                    usedFor: 'Trusted person and delegation to CAFs and accountants',
+                },
+                {
+                    title: 'Accessing the reserved area (in Italian)',
+                    organization: 'Agenzia delle Entrate',
+                    usedFor: 'Who can still use Fisconline',
+                },
+            ],
+            faqs: [
+                {
+                    q: 'Can I log in to the reserved area on behalf of my father?',
+                    a: 'Yes, if he appoints you as his trusted person (persona di fiducia). He can do it from his reserved area, or with a form sent by PEC, taken to an office or submitted by video call. You then log in with your own SPID or CIE and choose “Cambia utenza” (change user).',
+                },
+                {
+                    q: 'How long does the appointment of a trusted person last?',
+                    a: 'Until the date he sets, at the latest 31 December of the second year after activation. If he sets no date, it expires on 31 December of the same year. Each person can have only one trusted person.',
+                },
+                {
+                    q: 'Can I still use Fisconline credentials?',
+                    a: 'No, if you are a private citizen without a VAT number: since 2021 you need SPID, CIE or CNS. They remain for people with a VAT number, for those authorised to act for others and for foreign taxpayers.',
+                },
+                {
+                    q: 'Can a CAF or accountant see my tax data?',
+                    a: 'Only if you give them a delegation. You can give it to two intermediaries at most: it expires on 31 December of the fourth following year and you can withdraw it whenever you like, from “Il tuo profilo” (your profile) in the reserved area.',
                 },
             ],
             checklist: [

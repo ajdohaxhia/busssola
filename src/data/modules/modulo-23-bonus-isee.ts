@@ -221,7 +221,7 @@ export const modulo_23_bonus_isee: Module = {
             summary: 'La DSU precompilata contiene dati già inseriti da INPS e Agenzia delle Entrate, rendendo l\'ISEE più veloce e meno soggetto a errori.',
             status: 'published',
             qualityGatePassed: true,
-            lastReviewedAt: '2026-05-16',
+            lastReviewedAt: '2026-12-23',
             prerequisites: ['SPID, CIE o CNS', 'Dati su saldi e giacenze medie non ancora precompilati (se necessari)'],
             whatToPrepare: ['Dati dei componenti il nucleo familiare', 'Elementi di riscontro (es. saldo contabile di un conto corrente se richiesto per sicurezza)'],
             steps: [
@@ -261,7 +261,45 @@ export const modulo_23_bonus_isee: Module = {
                     type: 'official',
                     usedFor: 'Procedura ufficiale',
                     lastCheckedAt: '2026-11-25'
+                },
+                {
+                    title: 'ISEE: come si ottiene e in quanto tempo',
+                    organization: 'INPS',
+                    url: 'https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.Portale-unico-ISEE.html',
+                    type: 'official',
+                    usedFor: 'Tempi dell’attestazione',
+                    lastCheckedAt: '2026-12-23',
+                },
+                {
+                    title: 'DSU precompilata: dati di controllo (messaggio 96/2020)',
+                    organization: 'INPS',
+                    url: 'https://servizi2.inps.it/servizi/Bussola/VisualizzaDoc.aspx?sVirtualURL=%2FMessaggi%2FMessaggio+numero+96+del+13-01-2020.htm',
+                    type: 'official',
+                    usedFor: 'Familiari senza SPID e termine per accettare i dati',
+                    lastCheckedAt: '2026-12-23',
+                },
+                {
+                    title: 'ISEE in ritardo o in scadenza (decreto 159/2013, articolo 11)',
+                    organization: 'Normattiva',
+                    url: 'https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.del.consiglio.dei.ministri:2013-12-05;159~art11',
+                    type: 'official',
+                    usedFor: 'Domanda con la ricevuta della DSU e ISEE provvisorio',
+                    lastCheckedAt: '2026-12-23',
                 }
+            ],
+            faqs: [
+                {
+                    q: 'Un familiare non ha lo SPID: posso usare lo stesso la DSU precompilata?',
+                    a: 'Sì. Al posto della sua autorizzazione inserisci due dati di controllo di due anni prima. Per il reddito, il rigo «differenza» del suo 730 o modello Redditi, oppure «assenza di dichiarazione». Per i risparmi, se al 31 dicembre erano sotto 10.000 euro basta dire se aveva conti; da 10.000 euro in su serve il saldo di un conto.',
+                },
+                {
+                    q: 'La domanda scade e l’ISEE non è ancora pronto: che cosa faccio?',
+                    a: 'Presentala con la ricevuta della DSU: l’ente recupera l’ISEE dall’INPS. Di solito arriva entro 10 giorni lavorativi. Se dopo 15 non c’è ancora, puoi autodichiarare i dati con il modulo integrativo e avere un ISEE provvisorio.',
+                },
+                {
+                    q: 'Entro quando devo confermare i dati della DSU precompilata?',
+                    a: 'Entro tre mesi da quando li ricevi. Dopo vengono cancellati e devi ricominciare da capo.',
+                },
             ]
         },
         {
@@ -311,13 +349,13 @@ export const modulo_23_bonus_isee: Module = {
             summary: 'Le nuove misure che hanno sostituito il Reddito di Cittadinanza: chi ha diritto all\'Assegno di Inclusione e chi al Supporto Formazione Lavoro.',
             status: 'published',
             qualityGatePassed: true,
-            lastReviewedAt: '2026-05-16',
+            lastReviewedAt: '2026-12-23',
             mainEntity: 'INPS',
-            synthesis: 'L\'ADI è per nuclei con fragilità (minori, disabili, over 60); lo SFL è per singoli occupabili tra 18 e 59 anni.',
+            synthesis: 'L’ADI è per le famiglie con minori, persone con disabilità, persone con almeno 60 anni o seguite dai servizi sociali e sanitari perché in condizione di svantaggio; l’SFL è per i singoli tra 18 e 59 anni che possono lavorare.',
             steps: [
                 'Verifica il tuo ISEE (soglia ADI 10.140€)',
-                'Controlla se nel nucleo ci sono minori, disabili o persone con oltre 60 anni (diritto ADI)',
-                'Se sei occupabile senza fragilità in famiglia, valuta lo SFL (500€ al mese, ISEE fino a 10.140€, per max 12 mesi)',
+                'Controlla se nel nucleo ci sono minori, persone con disabilità, con almeno 60 anni o in condizione di svantaggio seguite dai servizi pubblici (diritto ADI)',
+                'Se puoi lavorare e in famiglia non ci sono queste condizioni, valuta l’SFL: 500€ al mese, ISEE fino a 10.140€, per 12 mesi, prorogabili di altri 12 se stai ancora seguendo un corso',
                 'Presenta domanda online sul sito INPS',
                 'Iscriviti al portale SIISL e sottoscrivi il PAD (Patto Attivazione Digitale)'
             ],
@@ -339,13 +377,47 @@ export const modulo_23_bonus_isee: Module = {
             ],
             sources: [
                 {
-                    title: 'Assegno di Inclusione',
+                    title: 'Assegno di Inclusione (ADI)',
                     organization: 'INPS',
                     url: 'https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.assegno-di-inclusione-adi.html',
                     type: 'official',
-                    usedFor: 'Dettagli ADI',
-                    lastCheckedAt: '2026-05-16'
-                }
+                    usedFor: 'Requisiti, durata, rinnovo e comunicazioni sul lavoro',
+                    lastCheckedAt: '2026-12-23',
+                },
+                {
+                    title: 'Supporto per la Formazione e il Lavoro (SFL)',
+                    organization: 'INPS',
+                    url: 'https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.supporto-per-la-formazione-e-il-lavoro-sfl-.html',
+                    type: 'official',
+                    usedFor: 'Importo, durata e chi vive in una famiglia con l’ADI',
+                    lastCheckedAt: '2026-12-23',
+                },
+                {
+                    title: 'Assegno di Inclusione: addio al mese di stop',
+                    organization: 'INPS',
+                    url: 'https://www.inps.it/it/it/inps-comunica/notizie/dettaglio-news-page.news.2026.03.assegno-di-inclusione-addio-al-mese-di-stop.html',
+                    type: 'official',
+                    usedFor: 'Rinnovo nel 2026',
+                    lastCheckedAt: '2026-12-23',
+                },
+            ],
+            faqs: [
+                {
+                    q: 'Come si rinnova l’Assegno di Inclusione dopo 18 mesi?',
+                    a: 'Con una nuova domanda all’INPS, già dal mese dopo l’ultimo pagamento. Il rinnovo dura 12 mesi. Dal 2026 non c’è più il mese di stop, ma la prima mensilità del rinnovo è pagata al 50%.',
+                },
+                {
+                    q: 'ADI-Com ridotto o esteso: quale devo mandare?',
+                    a: 'Il ridotto insieme alla domanda, se qualcuno in famiglia lavora già o ha finito un lavoro che nell’ISEE non risulta per tutto l’anno. L’esteso quando un lavoro inizia o cambia mentre prendi l’ADI: entro 30 giorni se è da dipendente, entro il giorno prima dell’inizio se è un’attività autonoma.',
+                },
+                {
+                    q: 'Se trovo un lavoro perdo l’ADI?',
+                    a: 'Non subito. Finché i nuovi redditi da lavoro della famiglia non superano 3.000 euro lordi l’anno, l’assegno non cambia. Se però non comunichi un lavoro da dipendente il pagamento si ferma e, dopo tre mesi dall’inizio, perdi l’ADI; se è un’attività autonoma lo perdi subito.',
+                },
+                {
+                    q: 'In famiglia prendiamo l’ADI: posso chiedere anche l’SFL?',
+                    a: 'Sì, se non sei contato nel calcolo dell’ADI e scegli tu di partecipare ai percorsi di lavoro senza esserne obbligato. La stessa persona non può essere pagata per entrambi.',
+                },
             ]
         },
         {
@@ -418,33 +490,63 @@ export const modulo_23_bonus_isee: Module = {
             summary: 'Cosa fare se ti accorgi di un errore dopo aver inviato la DSU o se l\'attestazione presenta omissioni o difformità.',
             status: 'published',
             qualityGatePassed: true,
-            lastReviewedAt: '2026-05-16',
+            lastReviewedAt: '2026-12-23',
             mainEntity: 'INPS',
             whenToDo: 'Quando l\'attestazione ISEE riporta la dicitura "Omissioni o Difformità" o se hai inserito un dato errato per sbaglio.',
             steps: [
                 'Se la DSU è stata appena inviata ma non ancora attestata, prova a chiederne l\'annullamento (se possibile online)',
-                'Se l\'attestazione è già uscita, presenta una "DSU Integrativa" per correggere i dati autodichiarati',
-                'Se l\'errore è nei dati precompilati (es. un conto corrente non tuo), contatta l\'Agenzia delle Entrate o la banca per la rettifica',
-                'Puoi anche presentare una nuova DSU completa (l\'ultima presentata sovrascrive la precedente)'
+                'Se l’attestazione è già uscita e hai sbagliato o dimenticato un dato, presenta una nuova DSU completa con i dati giusti',
+                'Se è sbagliato un dato preso dagli archivi di INPS o Agenzia delle Entrate (per esempio un conto non tuo), correggilo con il modulo integrativo o manda osservazioni scritte con i documenti entro dieci giorni dall’attestazione',
+                'Se la DSU l’ha inviata un CAF e l’errore è suo, chiedi al CAF di rettificarla'
             ],
             commonErrors: [
-                'Ignorare le "omissioni" segnalate (i bonus potrebbero essere bloccati)',
+                'Ignorare le "omissioni" segnalate: l’ente può chiederti i documenti e, se non li dai, fermare il bonus',
                 'Pensare che l\'errore si corregga da solo l\'anno dopo'
             ],
             checklist: [
                 'Ho letto il modulo di attestazione con le segnalazioni di errore',
                 'Ho verificato con la banca i dati segnalati come omessi',
-                'Ho presentato una nuova DSU o integrativa'
+                'Ho presentato una nuova DSU, il modulo integrativo o ho chiesto la rettifica al CAF'
             ],
             sources: [
                 {
-                    title: 'FAQ ISEE Difformità',
-                    organization: 'INPS',
-                    url: 'https://www.inps.it/',
+                    title: 'ISEE: omissioni e difformità',
+                    organization: 'Ministero del Lavoro',
+                    url: 'https://www.lavoro.gov.it/strumenti-e-servizi/isee/pagine/default',
                     type: 'official',
-                    usedFor: 'Gestione errori',
-                    lastCheckedAt: '2026-05-16'
-                }
+                    usedFor: 'Le tre strade per chi ha un ISEE con omissioni',
+                    lastCheckedAt: '2026-12-23',
+                },
+                {
+                    title: 'Domande frequenti sugli ISEE con omissioni o difformità',
+                    organization: 'INPS',
+                    url: 'https://servizi2.inps.it/servizi/Iseeriforma/docs/info/Faq/FAQ%20attestazione%20ISEE%20omissioni.pdf',
+                    type: 'official',
+                    usedFor: 'Documenti della banca e rettifica del CAF',
+                    lastCheckedAt: '2026-12-23',
+                },
+                {
+                    title: 'Attestazione ISEE e correzioni (decreto 159/2013, articolo 11)',
+                    organization: 'Normattiva',
+                    url: 'https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.del.consiglio.dei.ministri:2013-12-05;159~art11',
+                    type: 'official',
+                    usedFor: 'Validità dell’ISEE, osservazioni e modulo integrativo',
+                    lastCheckedAt: '2026-12-23',
+                },
+            ],
+            faqs: [
+                {
+                    q: 'Posso usare un ISEE con omissioni o difformità?',
+                    a: 'Sì, è valido. L’ente a cui lo presenti può però chiederti i documenti che dimostrano i dati giusti.',
+                },
+                {
+                    q: 'L’errore nell’ISEE l’ha fatto il CAF: chi lo corregge?',
+                    a: 'Il CAF che ha inviato la DSU. La correzione vale dalla data della prima DSU, quindi non perdi i mesi già passati.',
+                },
+                {
+                    q: 'Nell’ISEE risulta un conto con il saldo sbagliato: quale documento serve?',
+                    a: 'Quello della banca o di Poste, cioè di chi ha comunicato il conto all’Agenzia delle Entrate. Lo chiedi tu e lo consegni all’ente, se te lo domanda.',
+                },
             ]
         },
         {

@@ -207,7 +207,7 @@ export const LESSON_COMPLETIONS: Record<string, Completion> = {
     },
     "paypal-reclamo": {
         "commonErrors": [
-            "Lasciar passare i 180 giorni dal pagamento entro cui aprire una contestazione.",
+            "Lasciar passare i termini per aprire la contestazione: 180 giorni dal pagamento se l’oggetto non arriva; se è diverso dalla descrizione, 30 giorni dalla consegna (e mai oltre 180 dal pagamento).",
             "Pagare con 'Amici e familiari': quei pagamenti non hanno la Protezione acquisti.",
             "Comunicare con il venditore fuori da PayPal, perdendo traccia delle prove nel Centro risoluzioni."
         ]
@@ -330,8 +330,8 @@ export const LESSON_COMPLETIONS: Record<string, Completion> = {
     "adi-sfl-orientamento": {
         "checklist": [
             "Verifica il tuo ISEE (soglia ADI 10.140€)",
-            "Controlla se nel nucleo ci sono minori, disabili o persone con oltre 60 anni (diritto ADI)",
-            "Se sei occupabile senza fragilità in famiglia, valuta lo SFL (500€ al mese, ISEE fino a 10.140€, per max 12 mesi)",
+            "Controlla se nel nucleo ci sono minori, persone con disabilità, con almeno 60 anni o in condizione di svantaggio seguite dai servizi pubblici (diritto ADI)",
+            "Se puoi lavorare e in famiglia non ci sono queste condizioni, valuta l’SFL: 500€ al mese, ISEE fino a 10.140€, per 12 mesi, prorogabili di altri 12 se stai ancora seguendo un corso",
             "Presenta domanda online sul sito INPS",
             "Iscriviti al portale SIISL e sottoscrivi il PAD (Patto Attivazione Digitale)"
         ]

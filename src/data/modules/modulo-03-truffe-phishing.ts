@@ -310,7 +310,7 @@ export const modulo_03_truffe_phishing: Module = {
                 'Ho usato l\'app di sosta ufficiale'
             ],
             faqs: [
-                { q: 'Ho trovato una multa con un QR code sul parabrezza: come la pago senza rischi?', a: 'Non inquadrare il QR code: paga digitando tu il codice IUV dell’avviso sul portale del tuo Comune, nell’app della tua banca o in App IO. I falsi avvisi di multa arrivano anche nella buca delle lettere, con loghi falsi del Comune o della Polizia Locale.' },
+                { q: 'Ho trovato una multa con un QR code sul parabrezza: come la pago senza rischi?', a: 'Non inquadrare il QR code: paga digitando tu il Codice Avviso sul portale del tuo Comune, nell’app della tua banca o in App IO. I falsi avvisi di multa arrivano anche nella buca delle lettere, con loghi falsi del Comune o della Polizia Locale.' },
             ],
             sources: [
                 {

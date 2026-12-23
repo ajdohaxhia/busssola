@@ -451,7 +451,7 @@ export const EN_MODULO_17: EnglishModuleTranslation = {
             synthesis: 'Enrolment may be mandatory (for workers) or voluntary.',
             steps: [
                 'Visit the doctor-registration desk (Scelta e Revoca) of your local ASL (health authority)',
-                'Present your Permesso di soggiorno and Codice Fiscale',
+                'Present your Permesso di soggiorno or the receipt of your application, identity document, Codice Fiscale and a self-declaration of residence or actual abode',
                 'Choose your general practitioner (medico di medicina generale) from the available list',
                 'Collect your temporary enrolment certificate and wait for your plastic Tessera Sanitaria',
             ],
@@ -462,14 +462,47 @@ export const EN_MODULO_17: EnglishModuleTranslation = {
             ],
             checklist: [
                 'Codice Fiscale obtained',
-                'Permesso di soggiorno ready',
-                'Certificate of residence or hospitality declaration',
+                'Permesso di soggiorno or application receipt ready',
+                'Self-declaration of residence or actual abode',
             ],
             sources: [
                 {
-                    title: 'Healthcare for foreign citizens — Ministry of Health (in Italian)',
+                    title: 'SSN enrolment for non-EU citizens: questions and answers (in Italian)',
                     organization: 'Ministry of Health',
-                    usedFor: 'Entitlements and SSN registration rules',
+                    usedFor: 'Documents to take to the ASL',
+                },
+                {
+                    title: 'How do you get medical care in Italy? (in Italian)',
+                    organization: 'Integration of Migrants Portal',
+                    usedFor: 'Voluntary enrolment and STP card',
+                },
+                {
+                    title: 'D.Lgs. 286/1998, art. 34 (in Italian)',
+                    organization: 'Normattiva',
+                    usedFor: 'Contribution for voluntary enrolment',
+                },
+                {
+                    title: 'D.Lgs. 286/1998, art. 35 (in Italian)',
+                    organization: 'Normattiva',
+                    usedFor: 'Care for people without a permit',
+                },
+            ],
+            faqs: [
+                {
+                    q: 'I only have the receipt for my residence permit: can I enrol in the health service?',
+                    a: 'Yes, whether it is your first permit or a renewal. If you are waiting for your first work permit, also take copies of the clearance (nulla osta) and of the residence contract (contratto di soggiorno); for family reunification, a copy of the nulla osta is enough.',
+                },
+                {
+                    q: 'How much does voluntary enrolment in the health service cost?',
+                    a: 'At least 2,000 euros a year, dependent relatives included. It is 700 euros for students and 1,200 euros for au pairs, but in these two cases relatives are not covered.',
+                },
+                {
+                    q: 'My father is over 65 and came through family reunification: is he covered?',
+                    a: 'Not automatically. He can enrol voluntarily, also taking to the ASL the receipt for the contribution paid with an F24 form, or have private health insurance.',
+                },
+                {
+                    q: 'I do not have a residence permit: can I get medical care?',
+                    a: 'Yes, for urgent or essential care, in hospitals and outpatient clinics. Ask the ASL for the STP card, which is valid for six months and can be renewed. Those who treat you cannot report you to the authorities, except where a medical report would be compulsory for an Italian too.',
                 },
             ],
             newcomersNote:

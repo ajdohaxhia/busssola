@@ -1,5 +1,27 @@
 # Changelog
 
+## [Domande frequenti vere] - 2026-12-23
+### Added
+- Domande frequenti in 34 guide che ne erano rimaste senza, in italiano e in inglese: 116 domande prese da ricerche reali e da FAQ ufficiali, con le risposte controllate sulla fonte il 23 dicembre.
+
+### Changed
+- Nelle stesse guide molte fonti generiche sono diventate il link alla pagina precisa da cui viene il dato.
+
+### Fixed
+- Frodi in banca: la denuncia non è obbligatoria per avere il rimborso. Un bonifico istantaneo non si può revocare: si può solo chiedere il richiamo.
+- Autocertificazione: dal 2020 devono accettarla anche i privati, come le banche.
+- pagoPA: per pagare senza QR code servono il Codice Avviso e il Codice Fiscale dell'Ente Creditore, non lo IUV.
+- ISEE con errori: si corregge con una nuova DSU, con il modulo integrativo o con la rettifica del CAF, secondo dove sta l'errore.
+- ADI: spetta anche alle famiglie con una persona di almeno 60 anni o in condizione di svantaggio seguita dai servizi. SFL: 12 mesi, prorogabili di altri 12 per chi sta ancora seguendo un corso.
+- PayPal: 180 giorni per contestare se l'oggetto non arriva, 30 dalla consegna se è diverso dalla descrizione.
+- Iscrizione al Servizio sanitario per stranieri: basta la ricevuta del permesso di soggiorno, e la residenza si autocertifica.
+- Fascicolo sanitario: in un'emergenza grave i medici possono aprirlo anche senza consenso.
+- Rimborsi fiscali: il conto deve essere intestato a chi riceve il rimborso.
+- Residenza senza una casa: non si chiede dal portale ANPR. Tolto dai contatti il Garante dei detenuti, che non se ne occupa.
+- Denuncia online: la pre-denuncia della Polizia per ora è in prova solo in alcuni uffici del Lazio. In tutta Italia si può segnalare online uno smarrimento alla Polizia, oppure iniziare online dai Carabinieri la denuncia di un furto o di uno smarrimento, da confermare di persona entro 2 giorni. La scheda sulla CIE rubata o smarrita ora indica tutti e due i servizi.
+- Notizia sui rimborsi IRPEF: senza IBAN arriva un assegno di Poste Italiane, non un vaglia della Banca d'Italia. In cima c'è la nota di correzione.
+- Stesse correzioni nelle altre pagine che dicevano il contrario: SOS sui codici dati al telefono, trucco e guide sugli avvisi pagoPA, guida sulle truffe nei marketplace, nota inglese sui certificati anagrafici.
+
 ## [Aggiornamento del 23 dicembre] - 2026-12-23
 ### Added
 - Cinque notizie in italiano e in inglese, con fonti ufficiali: esenzione dal bollo auto 2027 fino a 80 kW; falso rimborso INPS via email; età minima di 15 anni per i social, norma non ancora operativa; carta d'identità cartacea; tasso degli interessi legali dal 2027.

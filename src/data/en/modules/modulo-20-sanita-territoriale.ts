@@ -72,7 +72,7 @@ export const EN_MODULO_20: EnglishModuleTranslation = {
             whereToDo: 'Online on your regional health portal or at local ASL offices.',
             timeToComplete: '10 minutes online, 1 hour at the counter.',
             practicalDisclaimer:
-                'If you are unhappy with your chosen doctor, you can switch to another available GP even the very next day.',
+                'If you are not happy with your doctor you can change, but how and how fast depends on your Region.',
             checklist: [
                 'Tessera Sanitaria to hand',
                 'SPID or CIE login ready',
@@ -82,14 +82,42 @@ export const EN_MODULO_20: EnglishModuleTranslation = {
             ],
             sources: [
                 {
-                    title: 'Choosing and changing your doctor (in Italian)',
-                    organization: 'Ministry of Health',
-                    usedFor: 'General legal rights on GP selection.',
+                    title: 'Law 833/1978, article 25 (in Italian)',
+                    organization: 'Normattiva',
+                    usedFor: 'When the relationship with the doctor can end',
                 },
                 {
-                    title: 'Guide to local healthcare services (in Italian)',
-                    organization: 'Regione Lombardia / Italian Regions',
-                    usedFor: 'Example of a regional online GP-selection portal.',
+                    title: 'Choosing or changing your family doctor (in Italian)',
+                    organization: 'ASL Città di Torino',
+                    usedFor: 'Changing, refusal by the doctor and health domicile',
+                },
+                {
+                    title: 'Choosing a family doctor (in Italian)',
+                    organization: 'Regione Toscana',
+                    usedFor: 'How long the choice lasts and out-of-area choice',
+                },
+                {
+                    title: 'Choosing a doctor or paediatrician (in Italian)',
+                    organization: 'ASL Roma 1',
+                    usedFor: 'Temporary registration and reasons for refusal',
+                },
+            ],
+            faqs: [
+                {
+                    q: 'I study or work in another city: can I have a doctor there?',
+                    a: 'Yes, if you stay more than three months for study, work or health. Ask the local ASL for temporary registration: it lasts up to a year and can be renewed. You may need the document proving that you gave up your previous doctor.',
+                },
+                {
+                    q: 'How many times can I change doctor?',
+                    a: 'As many as you need: you can revoke your choice at any time. If you do nothing, it renews itself every year.',
+                },
+                {
+                    q: 'Can the doctor refuse to treat me?',
+                    a: 'Yes, if trust has broken down, but they must explain the reason in writing. You then choose another one.',
+                },
+                {
+                    q: 'Can I choose a doctor in another area?',
+                    a: 'Yes, but only through the “scelta in deroga” (out-of-area choice): you submit an application and the ASL assesses it.',
                 },
             ],
             newcomersNote:

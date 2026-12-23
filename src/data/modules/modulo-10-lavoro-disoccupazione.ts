@@ -258,7 +258,7 @@ export const modulo_10_lavoro_disoccupazione: Module = {
             summary: 'Procedura per comunicare all\'INPS cambi di reddito, nuovi lavori o altre variazioni per non perdere la disoccupazione.',
             status: 'published',
             qualityGatePassed: true,
-            lastReviewedAt: '2026-05-14',
+            lastReviewedAt: '2026-12-23',
             prerequisites: [
                 'Essere percettore di NASpI',
                 'Nuovo evento da comunicare (es. inizio nuovo lavoro, reddito annuo presunto)'
@@ -305,13 +305,39 @@ export const modulo_10_lavoro_disoccupazione: Module = {
             ],
             sources: [
                 {
-                    title: 'Guida NASpI-COM',
+                    title: 'NASpI: indennità mensile di disoccupazione',
                     organization: 'INPS',
-                    url: 'https://www.inps.it/',
+                    url: 'https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.50593.naspi-indennit-mensile-di-disoccupazione.html',
                     type: 'official',
-                    usedFor: 'Istruzioni tecniche',
-                    lastCheckedAt: '2026-05-14'
-                }
+                    usedFor: 'Limiti di reddito, riduzione dell’indennità e scadenze',
+                    lastCheckedAt: '2026-12-23',
+                },
+                {
+                    title: 'Domande frequenti sulla NASpI',
+                    organization: 'INPS',
+                    url: 'https://www.inps.it/it/it/inps-comunica/dossier/la-naspi/faq---domande-frequenti-sulla-naspi.html',
+                    type: 'official',
+                    usedFor: 'Partita IVA, lavoro occasionale e cambio IBAN',
+                    lastCheckedAt: '2026-12-23',
+                },
+            ],
+            faqs: [
+                {
+                    q: 'Se apro la partita IVA perdo la NASpI?',
+                    a: 'No, se prevedi di guadagnare al massimo 5.500 euro in un anno. Comunica il reddito previsto entro 30 giorni dall’inizio dell’attività: l’indennità si riduce dell’80% di quella cifra. Se non lo comunichi, la perdi.',
+                },
+                {
+                    q: 'Il mio reddito è zero: devo comunicarlo lo stesso all’INPS?',
+                    a: 'Sì, se hai la partita IVA, sei iscritto alla Gestione separata, artigiani o commercianti, oppure hai una carica in una società. Va fatto con la domanda o entro 30 giorni, e poi ogni anno entro il 31 gennaio.',
+                },
+                {
+                    q: 'Devo comunicare all’INPS anche un lavoretto occasionale?',
+                    a: 'Non se ti pagano con il Libretto Famiglia e resti entro 5.000 euro l’anno: in quel caso tieni la NASpI intera.',
+                },
+                {
+                    q: 'Come cambio l’IBAN su cui ricevo la NASpI?',
+                    a: 'Sempre con la NASpI-Com. Il conto deve essere intestato o cointestato a te; il vecchio modulo SR163 non serve più.',
+                },
             ]
         },
         {
@@ -614,10 +640,11 @@ export const modulo_10_lavoro_disoccupazione: Module = {
             summary: 'L\'accordo tra cittadino e Centro per l\'Impiego che definisce le attività da svolgere per trovare lavoro.',
             status: 'published',
             qualityGatePassed: true,
-            lastReviewedAt: '2026-05-16',
+            lastReviewedAt: '2026-12-23',
             mainEntity: 'Centro per l\'Impiego',
             steps: [
-                'Vieni convocato dal CPI dopo aver rilasciato la DID',
+                'Contatta il Centro per l’Impiego entro 15 giorni dalla domanda di NASpI, o entro 30 giorni dalla DID se non la prendi: se non lo fai, ti convoca lui',
+                'Se prendi la NASpI, entra sul SIISL (siisl.lavoro.gov.it): hai 15 giorni per completare il curriculum e firmare il patto di attivazione digitale',
                 'Svolgi un colloquio di profilazione con un operatore',
                 'Sottoscrivi il Patto di Servizio Personalizzato (PSP)',
                 'Rispetta gli impegni presi (corsi, colloqui, ricerca attiva) per non perdere i sussidi'
@@ -629,13 +656,55 @@ export const modulo_10_lavoro_disoccupazione: Module = {
             ],
             sources: [
                 {
-                    title: 'Politiche attive del lavoro',
-                    organization: 'Ministero del Lavoro',
-                    url: 'https://www.lavoro.gov.it/',
+                    title: 'Patto di servizio personalizzato (decreto legislativo 150/2015, articolo 20)',
+                    organization: 'Normattiva',
+                    url: 'https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2015-09-14;150~art20',
                     type: 'official',
-                    usedFor: 'Descrizione PSP',
-                    lastCheckedAt: '2026-05-16'
-                }
+                    usedFor: 'Contenuto del patto e termine di 30 giorni',
+                    lastCheckedAt: '2026-12-23',
+                },
+                {
+                    title: 'Obblighi e sanzioni per chi prende la NASpI (decreto legislativo 150/2015, articolo 21)',
+                    organization: 'Normattiva',
+                    url: 'https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2015-09-14;150~art21',
+                    type: 'official',
+                    usedFor: 'Termine di 15 giorni, convocazioni e sanzioni',
+                    lastCheckedAt: '2026-12-23',
+                },
+                {
+                    title: 'Offerta di lavoro congrua (decreto legislativo 150/2015, articolo 25)',
+                    organization: 'Normattiva',
+                    url: 'https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2015-09-14;150~art25',
+                    type: 'official',
+                    usedFor: 'Quando un’offerta è adatta a te',
+                    lastCheckedAt: '2026-12-23',
+                },
+                {
+                    title: 'Indicazioni operative per chi prende NASpI e DIS-COLL sul SIISL',
+                    organization: 'Ministero del Lavoro',
+                    url: 'https://www.lavoro.gov.it/stampa-e-media/prime-indicazioni-operative-percettori-naspi-discoll.pdf',
+                    type: 'official',
+                    usedFor: 'Iscrizione al SIISL e patto firmato online',
+                    lastCheckedAt: '2026-12-23',
+                },
+            ],
+            faqs: [
+                {
+                    q: 'Che cosa c’è scritto nel patto di servizio?',
+                    a: 'Chi è il tuo operatore, che cosa devi fare per cercare lavoro ed entro quando, ogni quanto vi sentite e come dimostri quello che hai fatto. Con la firma ti dichiari disponibile a laboratori, corsi e offerte di lavoro adatte a te.',
+                },
+                {
+                    q: 'Posso rifiutare un corso o un lavoro che mi propongono?',
+                    a: 'Solo con un motivo valido. Se prendi la NASpI e salti un corso previsto dal patto, perdi una mensilità la prima volta e tutta l’indennità la seconda. Se rifiuti un lavoro «congruo» la perdi subito. Per capire se è congruo contano le tue esperienze, la distanza da casa, da quanto sei disoccupato e la paga, che deve superare di almeno il 20% l’ultima indennità.',
+                },
+                {
+                    q: 'Il patto di servizio si può firmare online?',
+                    a: 'Dipende dal tuo Centro per l’Impiego. Può preparare il patto con i dati che hai inserito sul SIISL e concluderlo a distanza, avvisandoti, oppure chiamarti in sede.',
+                },
+                {
+                    q: 'Con quanto anticipo mi convoca il Centro per l’Impiego?',
+                    a: 'Da 24 a 72 ore prima, nei giorni feriali. Vale per le convocazioni in più rispetto agli appuntamenti già fissati nel patto.',
+                },
             ]
         },
         {

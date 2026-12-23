@@ -14,8 +14,8 @@ export const siteStats = {
   "needsReviewLessons": 0,
   "learningPaths": 8,
   "categories": 19,
-  "totalSources": 577,
-  "uniqueOrganizations": 130,
+  "totalSources": 651,
+  "uniqueOrganizations": 134,
   "totalChecklistItems": 1285,
   "lastUpdatedAt": "2026-12-23"
 };

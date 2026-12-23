@@ -521,7 +521,7 @@ export const modulo_11_documenti_identita_avanzata: Module = {
             summary: 'Cos\'è la Posta Elettronica Certificata e perché è utile per i cittadini anche se non obbligatoria.',
             status: 'published',
             qualityGatePassed: true,
-            lastReviewedAt: '2026-05-14',
+            lastReviewedAt: '2026-12-23',
             mainEntity: 'AgID',
             synthesis: 'La PEC ha lo stesso valore legale di una raccomandata con ricevuta di ritorno.',
             whenToDo: 'Per disdire contratti, inviare comunicazioni formali alla PA, partecipare a concorsi pubblici o gestire controversie.',
@@ -530,7 +530,7 @@ export const modulo_11_documenti_identita_avanzata: Module = {
                 'Valuta se ti serve una PEC (costo circa 5-10€/anno)',
                 'Scegli un gestore autorizzato',
                 'Attiva il tuo indirizzo (es. nome.cognome@pec.it)',
-                'Registra l\'indirizzo sull\'Indice Nazionale dei Domicili Digitali (INAD)',
+                'Se vuoi ricevere lì multe e avvisi degli enti pubblici, registra l’indirizzo sull’INAD, l’Indice Nazionale dei Domicili Digitali',
                 'Quando invii, cerca la PEC del destinatario su INI-PEC o sul suo sito ufficiale e conserva le ricevute di accettazione e di consegna'
             ],
             doNow: [
@@ -562,7 +562,7 @@ export const modulo_11_documenti_identita_avanzata: Module = {
             checklist: [
                 'PEC attivata',
                 'Password salvata in modo sicuro',
-                'INAD aggiornato con la propria PEC',
+                'INAD aggiornato, se hai scelto di registrarti',
                 'Notifiche su email ordinaria attivate'
             ],
             sources: [
@@ -571,25 +571,43 @@ export const modulo_11_documenti_identita_avanzata: Module = {
                     organization: 'AgID',
                     url: 'https://www.agid.gov.it/it/piattaforme/posta-elettronica-certificata',
                     type: 'official',
-                    usedFor: 'Definizione e regole PEC',
-                    lastCheckedAt: '2026-05-14'
+                    usedFor: 'Ricevute, consegna e obblighi',
+                    lastCheckedAt: '2026-12-23',
                 },
                 {
-                    title: 'Indice Nazionale dei Domicili Digitali',
-                    organization: 'Dipartimento per la trasformazione digitale',
-                    url: 'https://www.agid.gov.it/it/piattaforme',
+                    title: 'INAD, Indice Nazionale dei Domicili Digitali',
+                    organization: 'AgID',
+                    url: 'https://domiciliodigitale.gov.it/dgit/home/public/',
                     type: 'official',
-                    usedFor: 'Registrazione domicilio digitale',
-                    lastCheckedAt: '2026-05-14'
+                    usedFor: 'Registrazione, modifica e ricerca pubblica',
+                    lastCheckedAt: '2026-12-23',
                 },
                 {
-                    title: 'Indice Nazionale Indirizzi PEC',
+                    title: 'INI-PEC, Indice Nazionale degli Indirizzi PEC',
                     organization: 'Ministero delle Imprese e del Made in Italy',
                     url: 'https://www.inipec.gov.it/',
                     type: 'official',
-                    usedFor: 'Ricerca indirizzi',
-                    lastCheckedAt: '2026-05-15'
-                }
+                    usedFor: 'Ricerca degli indirizzi di imprese e professionisti',
+                    lastCheckedAt: '2026-12-23',
+                },
+            ],
+            faqs: [
+                {
+                    q: 'Se non apro la PEC, il messaggio vale lo stesso?',
+                    a: 'Sì. Si considera consegnato appena arriva nella casella, anche se non lo leggi.',
+                },
+                {
+                    q: 'Posso scrivere da una PEC a un’email normale?',
+                    a: 'Sì, ma non ricevi la ricevuta di consegna: non puoi dimostrare che il messaggio è arrivato.',
+                },
+                {
+                    q: 'Un cittadino è obbligato ad avere la PEC?',
+                    a: 'No, per i cittadini è facoltativa: sono obbligati le imprese, i professionisti e gli enti pubblici. Se però la registri sull’INAD, ci arrivano anche multe e altri avvisi con valore legale: fallo solo se la controlli spesso.',
+                },
+                {
+                    q: 'Chi può vedere la mia PEC sull’INAD?',
+                    a: 'Chiunque cerchi il tuo codice fiscale: la ricerca è pubblica. L’iscrizione è gratuita e puoi cambiare o cancellare l’indirizzo quando vuoi, entrando con SPID, CIE o CNS.',
+                },
             ]
         },
         {

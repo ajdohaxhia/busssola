@@ -288,7 +288,7 @@ export const EN_MODULO_03: EnglishModuleTranslation = {
             faqs: [
                 {
                     q: 'I found a fine with a QR code on my windscreen: how do I pay it safely?',
-                    a: 'Do not scan the QR code: type the notice’s IUV code yourself on your Comune’s website, in your banking app or in App IO. Fake fine notices also turn up in letterboxes, with fake Comune or Polizia Locale logos.',
+                    a: 'Do not scan the QR code: type the Notice Code (Codice Avviso) yourself on your Comune’s website, in your banking app or in App IO. Fake fine notices also turn up in letterboxes, with fake Comune or Polizia Locale logos.',
                 },
             ],
         },

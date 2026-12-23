@@ -22,7 +22,7 @@ export const modulo_20_sanita_territoriale: Module = {
             summary: 'Come scegliere o cambiare il Medico di Medicina Generale o il Pediatra.',
             status: 'published',
             qualityGatePassed: true,
-            lastReviewedAt: '2026-05-16',
+            lastReviewedAt: '2026-12-23',
             synthesis: 'Il Medico di Medicina Generale (MMG) è il primo punto di contatto con il Servizio Sanitario Nazionale. Ogni cittadino ha diritto a sceglierne uno tra quelli disponibili nel proprio distretto di residenza. La scelta può essere fatta online o agli sportelli ASL.',
             prerequisites: ['Iscrizione al Servizio Sanitario Nazionale', 'Tessera Sanitaria valida'],
             whenToDo: 'Quando ti trasferisci, quando il tuo medico va in pensione o quando vuoi cambiarlo per motivi personali.',
@@ -61,24 +61,58 @@ export const modulo_20_sanita_territoriale: Module = {
             ],
             whereToDo: 'Online sul portale regionale o presso gli uffici ASL.',
             timeToComplete: '10 minuti online, 1 ora allo sportello.',
-            practicalDisclaimer: 'Se il medico scelto non ti soddisfa, puoi cambiarlo di nuovo anche il giorno dopo.',
+            practicalDisclaimer: 'Se il medico non ti soddisfa puoi cambiarlo, ma i modi e i tempi dipendono dalla tua Regione.',
             sources: [
                 {
-                    title: 'Scelta e revoca del medico',
-                    organization: 'Ministero della Salute',
-                    url: 'https://www.salute.gov.it/portale/esenzioni/dettaglioContenutiEsenzioni.jsp?area=esenzioni&id=1016&lingua=italiano',
+                    title: 'Legge 833/1978, articolo 25',
+                    organization: 'Normattiva',
+                    url: 'https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1978-12-23;833~art25',
                     type: 'official',
-                    usedFor: 'Informazioni generali sul diritto al medico.',
-                    lastCheckedAt: '2026-05-14'
+                    usedFor: 'Quando può finire il rapporto con il medico',
+                    lastCheckedAt: '2026-12-23',
                 },
                 {
-                    title: 'Guida ai servizi territoriali',
-                    organization: 'Regione Lombardia / Altre Regioni',
-                    url: 'https://www.regione.lombardia.it/',
-                    type: 'institutional',
-                    usedFor: 'Esempio di portale per la scelta online.',
-                    lastCheckedAt: '2026-05-14'
-                }
+                    title: 'Scegliere o revocare il medico di famiglia',
+                    organization: 'ASL Città di Torino',
+                    url: 'https://www.aslcittaditorino.it/come-fare-per/scegliere-o-revocare-il-medico-di-famiglia-o-il-pediatra/',
+                    type: 'official',
+                    usedFor: 'Cambio, rifiuto del medico e domicilio sanitario',
+                    lastCheckedAt: '2026-12-23',
+                },
+                {
+                    title: 'Scegliere il medico di base',
+                    organization: 'Regione Toscana',
+                    url: 'https://www.regione.toscana.it/scegliere-il-medico-di-base',
+                    type: 'official',
+                    usedFor: 'Durata della scelta e scelta in deroga',
+                    lastCheckedAt: '2026-12-23',
+                },
+                {
+                    title: 'Scegliere il medico o il pediatra',
+                    organization: 'ASL Roma 1',
+                    url: 'https://www.aslroma1.it/scegliere-il-medico-pediatra',
+                    type: 'official',
+                    usedFor: 'Iscrizione temporanea e motivi del rifiuto',
+                    lastCheckedAt: '2026-12-23',
+                },
+            ],
+            faqs: [
+                {
+                    q: 'Studio o lavoro in un’altra città: posso avere lì il medico?',
+                    a: 'Sì, se ci resti più di tre mesi per studio, lavoro o salute. Chiedi l’iscrizione temporanea alla ASL del posto: dura fino a un anno e si può rinnovare. Può servirti il documento che prova la revoca del medico di prima.',
+                },
+                {
+                    q: 'Quante volte posso cambiare medico?',
+                    a: 'Tutte quelle che ti servono: la scelta si può revocare in qualsiasi momento. Se non fai nulla, si rinnova da sola ogni anno.',
+                },
+                {
+                    q: 'Il medico può rifiutarsi di seguirmi?',
+                    a: 'Sì, se è venuta meno la fiducia, ma deve spiegarne il motivo per iscritto. A quel punto ne scegli un altro.',
+                },
+                {
+                    q: 'Posso scegliere un medico di un’altra zona?',
+                    a: 'Sì, ma solo con la «scelta in deroga»: presenti una domanda e la ASL la valuta.',
+                },
             ],
             checklist: [
                 'Tessera sanitaria a portata di mano',

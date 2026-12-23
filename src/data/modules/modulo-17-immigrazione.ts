@@ -452,29 +452,71 @@ export const modulo_17_immigrazione: Module = {
             summary: 'Come iscriversi al Servizio Sanitario Nazionale e ottenere il medico di base per cittadini stranieri.',
             status: 'published',
             qualityGatePassed: true,
-            lastReviewedAt: '2026-05-16',
+            lastReviewedAt: '2026-12-23',
             mainEntity: 'ASL / Ministero della Salute',
             synthesis: 'L\'iscrizione può essere obbligatoria (per chi lavora) o volontaria.',
             steps: [
                 'Recati allo sportello scelta e revoca della ASL territoriale',
-                'Presenta il permesso di soggiorno e il codice fiscale',
+                'Presenta permesso di soggiorno o ricevuta della richiesta, documento d’identità, codice fiscale e autocertificazione di residenza o di dimora',
                 'Scegli il medico di medicina generale tra quelli disponibili',
                 'Ritira il certificato d\'iscrizione e attendi la tessera sanitaria plastificata'
             ],
             checklist: [
                 'Codice fiscale ottenuto',
-                'Permesso di soggiorno pronto',
-                'Certificato residenza o ospitalità'
+                'Permesso di soggiorno o ricevuta della richiesta pronti',
+                'Autocertificazione di residenza o di dimora'
             ],
             sources: [
                 {
-                    title: 'Assistenza sanitaria cittadini stranieri',
+                    title: 'Iscrizione al SSN per cittadini extra-UE: domande e risposte',
                     organization: 'Ministero della Salute',
-                    url: 'https://www.salute.gov.it/',
+                    url: 'https://www.salute.gov.it/new/it/faq/faq-cittadini-stranieri-con-regolare-permesso-di-soggiorno-che-non-appartengono-ai-paesi/?tema=Assistenza+sanitaria+paesi+extra+UE',
                     type: 'official',
-                    usedFor: 'Diritto alla salute',
-                    lastCheckedAt: '2026-05-16'
-                }
+                    usedFor: 'Documenti da portare alla ASL',
+                    lastCheckedAt: '2026-12-23',
+                },
+                {
+                    title: 'Come si fa a curarsi in Italia?',
+                    organization: 'Portale Integrazione Migranti',
+                    url: 'https://integrazionemigranti.gov.it/it-it/Ricerca-news/Dettaglio-news/id/2641/Come-si-fa-a-curarsi-in-Italia-Gli-stranieri-possono-iscriversi-al-Servizio-Sanitario-Nazionale',
+                    type: 'official',
+                    usedFor: 'Iscrizione volontaria e tesserino STP',
+                    lastCheckedAt: '2026-12-23',
+                },
+                {
+                    title: 'D.Lgs. 286/1998, art. 34',
+                    organization: 'Normattiva',
+                    url: 'https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1998-07-25;286~art34',
+                    type: 'official',
+                    usedFor: 'Contributo per l’iscrizione volontaria',
+                    lastCheckedAt: '2026-12-23',
+                },
+                {
+                    title: 'D.Lgs. 286/1998, art. 35',
+                    organization: 'Normattiva',
+                    url: 'https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1998-07-25;286~art35',
+                    type: 'official',
+                    usedFor: 'Cure per chi non ha il permesso',
+                    lastCheckedAt: '2026-12-23',
+                },
+            ],
+            faqs: [
+                {
+                    q: 'Ho solo la ricevuta del permesso di soggiorno: posso iscrivermi al Servizio sanitario?',
+                    a: 'Sì, vale sia per il primo permesso sia per il rinnovo. Se aspetti il primo permesso per lavoro porta anche le copie del nulla osta e del contratto di soggiorno; per il ricongiungimento familiare basta quella del nulla osta.',
+                },
+                {
+                    q: 'Quanto costa l’iscrizione volontaria al Servizio sanitario?',
+                    a: 'Almeno 2.000 euro l’anno, compresi i familiari a carico. Per chi studia sono 700 euro e per chi lavora alla pari 1.200 euro, ma in questi due casi i familiari non sono coperti.',
+                },
+                {
+                    q: 'Mio padre ha più di 65 anni ed è arrivato con il ricongiungimento: è coperto?',
+                    a: 'Non in automatico. Può fare l’iscrizione volontaria, portando alla ASL anche la ricevuta del contributo pagato con F24, oppure avere un’assicurazione sanitaria privata.',
+                },
+                {
+                    q: 'Non ho il permesso di soggiorno: posso farmi curare?',
+                    a: 'Sì, per le cure urgenti o essenziali, in ospedale e in ambulatorio. Chiedi alla ASL il tesserino STP, che vale sei mesi e si può rinnovare. Chi ti cura non può segnalarti alle autorità, salvo i casi in cui il referto è obbligatorio anche per un italiano.',
+                },
             ]
         },
         {

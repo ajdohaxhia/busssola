@@ -78,14 +78,37 @@ export const EN_MODULO_21: EnglishModuleTranslation = {
             ],
             sources: [
                 {
-                    title: 'SPID for citizens',
-                    organization: 'AgID',
-                    usedFor: 'Issue procedures and identity providers',
+                    title: 'Can I activate an identity for a relative? (in Italian)',
+                    organization: 'SPID Help Desk',
+                    usedFor: 'Phone, email and helping a relative',
                 },
                 {
-                    title: 'Digital identity guide for older people',
-                    organization: 'FNP CISL',
-                    usedFor: 'Practical advice for older people',
+                    title: 'SPID, Public Digital Identity System (in Italian)',
+                    organization: 'AgID',
+                    usedFor: 'Identity providers and documents required',
+                },
+                {
+                    title: 'PosteID: frequently asked questions (in Italian)',
+                    organization: 'Poste Italiane',
+                    usedFor: 'Accepted documents, expiry dates and annual fee',
+                },
+            ],
+            faqs: [
+                {
+                    q: 'Does my father’s SPID need a phone number in his name?',
+                    a: 'No, but he must be the one using it and it must be different from the one on your own SPID. The same goes for the email address.',
+                },
+                {
+                    q: 'My father still has a paper identity card: can he get SPID?',
+                    a: 'Not with Poste, since 4 August 2026: he needs an electronic identity card, a driving licence or a passport, plus his health card (tessera sanitaria).',
+                },
+                {
+                    q: 'My father’s identity card has no expiry date: what should I enter for SPID?',
+                    a: 'With Poste, enter 01/01/2099, both when you register him and when you update the document.',
+                },
+                {
+                    q: 'How do I find out when SPID expires?',
+                    a: 'With Poste the date is in the PosteID app or in the personal area on posteid.poste.it: it is the deadline for paying the annual fee, which people aged 75 or over do not pay. If the identity document expires instead, access stops until you enter the new one.',
                 },
             ],
         },
@@ -187,7 +210,7 @@ export const EN_MODULO_21: EnglishModuleTranslation = {
             ],
             dontDo: [
                 'Do not forget that some medicines (for example narcotics or special therapies) still need the red or white paper prescription.',
-                'Do not ignore the consent to consultation: without it, emergency doctors cannot see the clinical history in an emergency.',
+                'Do not ignore the consent to consultation: without it, the doctors treating you cannot see your clinical history, except in a serious emergency in which you cannot respond.',
             ],
             commonErrors: [
                 'Looking for results from private facilities without an agreement (they often do not upload data to the FSE).',
@@ -220,6 +243,34 @@ export const EN_MODULO_21: EnglishModuleTranslation = {
                     title: 'Electronic Health Record',
                     organization: 'Ministero della Salute',
                     usedFor: 'General information and regional links',
+                },
+                {
+                    title: 'Frequently asked questions on the Electronic Health Record (in Italian)',
+                    organization: 'Garante per la protezione dei dati personali',
+                    usedFor: 'Consent, hiding documents and who cannot have access',
+                },
+                {
+                    title: 'Privacy notice on the Electronic Health Record (in Italian)',
+                    organization: 'Ministero della Salute',
+                    usedFor: 'Emergency access and delegations',
+                },
+            ],
+            faqs: [
+                {
+                    q: 'I have not given consent: can the emergency department open the record?',
+                    a: 'Yes, if you are unable to respond and there is a serious and immediate risk. Staff first see the summary written by the family doctor and, if needed, the rest, but never the documents you have hidden.',
+                },
+                {
+                    q: 'How many people can I delegate for my health record?',
+                    a: 'Up to three, including people outside the family. The delegation lasts two years, can be renewed and you can withdraw it whenever you like. You decide whether to show only the documents or allow everything.',
+                },
+                {
+                    q: 'Can I hide a test result from other doctors?',
+                    a: 'Yes, it is called “oscuramento”: only you and whoever wrote it can see it. Other doctors do not know that you have hidden something, and you can change your mind at any time.',
+                },
+                {
+                    q: 'Can my employer or insurance company see my health record?',
+                    a: 'No. Expert assessors and doctors who assess fitness for work are excluded too.',
                 },
             ],
         },

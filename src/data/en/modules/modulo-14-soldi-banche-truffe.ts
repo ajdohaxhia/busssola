@@ -24,11 +24,11 @@ export const EN_MODULO_14: EnglishModuleTranslation = {
             title: 'How to React to a Scam Bank Transfer (First 10 min)',
             seoTitle: 'Scam Bank Transfer in Italy: First 10 Minutes & SEPA Recall',
             seoDescription:
-                'Immediate actions in Italy after sending a credit transfer to a scammer: cancel via app, request a SEPA recall and contact Polizia Postale.',
+                'What to do in Italy right after sending a transfer to a scammer: call your bank, try to cancel it, ask for a SEPA recall and report it to the police.',
             audience: ['Adults', 'Victims'],
             mainEntity: 'Polizia Postale',
             summary: 'Immediate actions to take in the first minutes after sending money to a scammer by bank transfer.',
-            synthesis: 'Speed is everything: a standard bank transfer can sometimes be revoked within hours, whereas an instant transfer requires an immediate “recall”.',
+            synthesis: 'Speed is everything: an ordinary transfer can be revoked only until it has been executed. An instant one is irrevocable: all you can do is ask your bank for a “recall” straight away.',
             whenToDo: 'Immediately after realising that the recipient is a scammer.',
             scenario: 'You have just sent a bank transfer for an online purchase or to “help a relative” and realise you were deceived.',
             prerequisites: ['Have the transfer TRN or CRO (Italian interbank transaction reference) code to hand'],
@@ -75,9 +75,34 @@ export const EN_MODULO_14: EnglishModuleTranslation = {
             ],
             sources: [
                 {
-                    title: 'Bank Transfer Scams',
-                    organization: 'Polizia Postale',
-                    usedFor: 'Operational advice',
+                    title: 'Instant credit transfers (in Italian)',
+                    organization: 'Banca d’Italia',
+                    usedFor: 'Why they cannot be cancelled',
+                },
+                {
+                    title: 'Payment scams and cybersecurity (in Italian)',
+                    organization: 'Banca d’Italia',
+                    usedFor: 'What to do and when a refund is due',
+                },
+                {
+                    title: 'Instant transfers: benefits, risks and protections (in Italian)',
+                    organization: 'Banca d’Italia',
+                    usedFor: 'Share of money returned by banks',
+                },
+                {
+                    title: 'SEPA transfer: revocation and recall (in Italian)',
+                    organization: 'Poste Italiane',
+                    usedFor: 'Deadline and conditions for a recall',
+                },
+            ],
+            faqs: [
+                {
+                    q: 'What is a transfer recall? Does it always work?',
+                    a: 'No. It is the request to return the money that your bank sends to the recipient’s bank, and it succeeds only if the recipient agrees. At Poste Italiane, for example, you must ask within 10 working days of the transfer.',
+                },
+                {
+                    q: 'I made the transfer to the scammer myself: does the bank have to refund me?',
+                    a: 'Usually not: the refund required by law covers payments you did not authorise, and the Banking and Financial Ombudsman (ABF) does not handle those made with your consent. Ask anyway: in the second half of 2024 banks returned 29% of the money lost to transfer scams.',
                 },
             ],
             newcomersNote:
@@ -146,6 +171,26 @@ export const EN_MODULO_14: EnglishModuleTranslation = {
                     title: 'Polizia Postale — Commissariato di P.S. Online: Reports and Complaints',
                     organization: 'Polizia di Stato',
                     usedFor: 'Fake Nexi SMS messages and the official reporting channel',
+                },
+                {
+                    title: 'Blocking of calls with a fake number (in Italian)',
+                    organization: 'AGCOM',
+                    usedFor: 'Which calls are stopped and which are not',
+                },
+                {
+                    title: 'Beware of spoofing scams (in Italian)',
+                    organization: 'Polizia di Stato',
+                    usedFor: 'Faked numbers and fake officers',
+                },
+            ],
+            faqs: [
+                {
+                    q: 'Now that fake numbers are blocked, can I trust the one on my display?',
+                    a: 'No. Since 19 November 2025, calls from abroad showing an Italian number have been stopped, except those from people who are really travelling. But the trick can also start from within Italy: the number on the display does not prove who is calling you.',
+                },
+                {
+                    q: 'They put me through to the Polizia Postale to confirm: is it real?',
+                    a: 'No, it is part of the scam. The display may show the genuine number of a police office, and they even invite you to check it on the Internet. Hang up and call your bank or 112 yourself.',
                 },
             ],
         },
@@ -307,7 +352,7 @@ export const EN_MODULO_14: EnglishModuleTranslation = {
                 'Tap “I have an issue” or “Dispute” on the order page',
                 'Report the user to the marketplace customer-support team',
                 'Save the entire chat history (take screenshots before the seller can delete messages or get suspended)',
-                'If the loss exceeds a few tens of euros, file an online report with the Polizia Postale',
+                'If the loss exceeds a few tens of euros, file a police report with the Polizia Postale or the Carabinieri',
             ],
             doNow: [
                 'Freeze the payout inside the marketplace app',
@@ -326,7 +371,7 @@ export const EN_MODULO_14: EnglishModuleTranslation = {
             ],
             officialLinksV2: [
                 {
-                    useWhen: 'To report the fraud if the platform does not resolve it',
+                    useWhen: 'To report the seller if the platform does not resolve it: it does not replace a police report',
                     beforeOpening: ['Prepare the seller’s details and payment records'],
                 },
             ],
@@ -537,7 +582,7 @@ export const EN_MODULO_14: EnglishModuleTranslation = {
             title: 'How to dispute an unauthorised bank transaction',
             seoTitle: 'Disputing a fraudulent card payment in Italy: refund and ABF',
             seoDescription:
-                'Formal procedure to dispute fraudulent payments and claim a refund from your bank in Italy: police report, dispute form, PEC or recorded post and the 13-month deadline.',
+                'How to dispute fraudulent payments and claim a refund from your bank in Italy: dispute form, documents to attach, PEC or recorded post and the 13-month deadline.',
             audience: ['adults', 'victims'],
             mainEntity: 'Banking and Financial Ombudsman (ABF)',
             summary:
@@ -550,10 +595,9 @@ export const EN_MODULO_14: EnglishModuleTranslation = {
                 'You have blocked your card because it was cloned and now need to formalise the claim to get back the €200 that was taken from you.',
             prerequisites: [
                 'You have already blocked the card (and your online banking access, if that is where the fraud started)',
-                'You have filed a police report',
             ],
             whatToPrepare: [
-                'Copy of the police report',
+                'Copy of the police report, if you have already filed one',
                 'The card’s blocking code',
                 'Dispute form (provided by the bank)',
                 'Statement with the transaction highlighted',
@@ -563,22 +607,22 @@ export const EN_MODULO_14: EnglishModuleTranslation = {
             timeToComplete:
                 '30 minutes for the claim; the bank must refund by the next working day, unless fraud is suspected',
             steps: [
-                'Go to a police station (Carabinieri or Polizia) to file a report',
                 'Download the dispute form from your bank’s website or ask for it at the branch',
                 'Complete the form stating the date, time, amount and type of the fraudulent transaction',
-                'Attach a copy of the police report and your identity document',
+                'Attach your identity document and, if you have already filed one, a copy of the police report',
                 'Send everything by PEC or recorded delivery to the bank, or hand it in at the branch and ask for a stamped copy as receipt',
+                'File a report with the Polizia or Carabinieri: it is not required for the refund, but the bank may ask for it later',
             ],
             doNow: [
-                'File the police report',
                 'Send the dispute form by PEC',
+                'File the police report',
             ],
             dontDo: [
                 'Do not send the claim by ordinary email',
                 'Do not wait: dispute it immediately, and in any case within 13 months of the charge',
             ],
             commonErrors: [
-                'Not attaching the police report (required for a refund)',
+                'Putting off the dispute because you have not filed a police report yet',
                 'Forgetting to sign the form',
             ],
             ifYouHaveProblems: [
@@ -591,16 +635,44 @@ export const EN_MODULO_14: EnglishModuleTranslation = {
                 },
             ],
             checklist: [
-                'Police report filed',
                 'Form completed and signed',
                 'Trackable dispatch made (PEC or recorded delivery)',
                 'Copy of all the documentation saved',
+                'Police report filed',
             ],
             sources: [
                 {
-                    title: 'How to dispute a transaction',
-                    organization: 'Banking and Financial Ombudsman',
-                    usedFor: 'Refund rules',
+                    title: 'Unauthorised payment transactions (in Italian)',
+                    organization: 'Banca d’Italia',
+                    usedFor: 'Refund, police report and re-charging',
+                },
+                {
+                    title: 'D.Lgs. 11/2010, art. 10 (in Italian)',
+                    organization: 'Normattiva',
+                    usedFor: 'What the bank has to prove',
+                },
+                {
+                    title: 'The ABF in plain language (in Italian)',
+                    organization: 'Banking and Financial Ombudsman (ABF)',
+                    usedFor: 'Cost and deadlines of the appeal',
+                },
+            ],
+            faqs: [
+                {
+                    q: 'Do I have to file a police report to get a refund from the bank?',
+                    a: 'No. The law does not require it and the bank cannot demand it to open the claim, although it may ask for it later.',
+                },
+                {
+                    q: 'The bank says my code was used: do I lose the refund?',
+                    a: 'Not for that reason. The use of the code alone does not prove that you authorised the payment or were careless: it is up to the bank to prove fraud or gross negligence.',
+                },
+                {
+                    q: 'The bank has already refunded me: can it take the money back?',
+                    a: 'Yes, if after its checks it concludes that you acted with fraud or gross negligence, for example by giving your codes to someone. If you disagree you can complain and then appeal.',
+                },
+                {
+                    q: 'How much does an appeal to the Banking and Financial Ombudsman (ABF) cost?',
+                    a: '20 euros, which the bank gives back if you win even in part. You do not need a lawyer. You have 12 months from your complaint to the bank.',
                 },
             ],
         },
@@ -643,7 +715,7 @@ export const EN_MODULO_14: EnglishModuleTranslation = {
             ],
             officialLinksV2: [
                 {
-                    useWhen: 'To start the report procedure attaching the evidence',
+                    useWhen: 'To send an online pre-report: for now it is on trial only at some offices in Lazio',
                     beforeOpening: ['Make sure you have all the files ready'],
                 },
             ],
@@ -655,9 +727,24 @@ export const EN_MODULO_14: EnglishModuleTranslation = {
             ],
             sources: [
                 {
-                    title: 'Preservation of digital evidence',
+                    title: 'Reporting online crimes (in Italian)',
                     organization: 'Polizia Postale',
-                    usedFor: 'Evidence standards',
+                    usedFor: 'Online pre-report and offices in the trial',
+                },
+                {
+                    title: 'The criminal complaint (in Italian)',
+                    organization: 'Polizia di Stato',
+                    usedFor: 'Deadline and contents of the complaint',
+                },
+            ],
+            faqs: [
+                {
+                    q: 'Where do I report an online scam?',
+                    a: 'At a Polizia di Stato office, including the Polizia Postale, or at a Carabinieri station. The police’s online pre-report (pre-denuncia) is for now on trial only at some offices in Lazio, and you still have to confirm it in person within 48 hours.',
+                },
+                {
+                    q: 'How long do I have to file a criminal complaint (querela)?',
+                    a: 'Three months from when you discover the scam. Usually, without a querela, the offender is not prosecuted: so state clearly that you are asking for them to be punished.',
                 },
             ],
         },

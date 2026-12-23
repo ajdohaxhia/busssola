@@ -17,7 +17,7 @@ export const EN_MODULO_26: EnglishModuleTranslation = {
             title: 'PagoPA: How to Pay Safely',
             seoTitle: 'PagoPA: Safe Payments to Public Bodies',
             seoDescription:
-                'How to pay taxes, fines and school fees online or in shops with PagoPA, read the IUV code and keep a valid digital receipt.',
+                'How to pay taxes, fines and school fees online or in shops with PagoPA, use the notice code and keep a valid digital receipt.',
             audience: ['cittadini'],
             mainEntity: 'pagoPA S.p.A.',
             summary:
@@ -26,7 +26,7 @@ export const EN_MODULO_26: EnglishModuleTranslation = {
             whenToDo: 'When you receive a payment notice with the PagoPA logo (fines, waste tax, car tax, school meals).',
             steps: [
                 'Scan the QR code on the notice with the IO app or your banking app',
-                'Alternatively, enter the IUV code (Unique Payment Identifier) on the body’s website',
+                'Alternatively, type the Notice Code (Codice Avviso) and the creditor body’s tax code (Codice Fiscale dell’Ente Creditore) on the pagoPA website or in your bank’s app',
                 'Choose the payment method (card, bank account, shops)',
                 'Keep the digital receipt: it is valid proof of payment',
             ],
@@ -39,12 +39,36 @@ export const EN_MODULO_26: EnglishModuleTranslation = {
                 'Paying the same notice twice through different channels.',
                 'Not keeping the payment receipt.',
             ],
-            checklist: ['PagoPA logo checked', 'IUV code entered correctly', 'Payment made', 'Receipt downloaded and saved'],
+            checklist: ['PagoPA logo checked', 'Notice Code entered correctly', 'Payment made', 'Receipt downloaded and saved'],
             sources: [
                 {
-                    title: 'What pagoPA is',
+                    title: 'Payment notice not found (in Italian)',
                     organization: 'pagoPA S.p.A.',
-                    usedFor: 'Service description',
+                    usedFor: 'Causes of the error and who to contact',
+                },
+                {
+                    title: 'How to know whether a payment went through (in Italian)',
+                    organization: 'pagoPA S.p.A.',
+                    usedFor: 'Checking a notice that has already been paid',
+                },
+                {
+                    title: 'Disputes about pagoPA payments (in Italian)',
+                    organization: 'pagoPA S.p.A.',
+                    usedFor: 'Who refunds a mistaken payment',
+                },
+            ],
+            faqs: [
+                {
+                    q: 'The pagoPA notice shows as “not found”: who can sort it out?',
+                    a: 'The body asking you for the money: its contact details are at the top left of the notice. First check the data you typed. If they are right, the body may have removed the notice because it has expired or has already been paid.',
+                },
+                {
+                    q: 'How do I know whether a notice has already been paid?',
+                    a: 'Scan it again with the IO app or on the pagoPA website. If the payment went through you will read “Questo avviso è stato già pagato!” (this notice has already been paid); if that does not appear, it still has to be paid.',
+                },
+                {
+                    q: 'I paid a notice by mistake: who refunds me?',
+                    a: 'The body that received the money. pagoPA is only a go-between: it does not collect the amounts and does not return them.',
                 },
             ],
         },
@@ -387,7 +411,7 @@ export const EN_MODULO_26: EnglishModuleTranslation = {
             title: 'Payment Slips and PagoPA Notices',
             seoTitle: 'Postal Slips vs PagoPA Notices: Differences',
             seoDescription:
-                'How to tell a white or pre-printed postal slip from a PagoPA notice by the logo, the 18-digit IUV code and the postal account number.',
+                'How to tell a white or pre-printed postal slip from a PagoPA notice by the logo, the 18-digit Notice Code and the postal account number.',
             audience: ['cittadini', 'anziani'],
             mainEntity: 'pagoPA S.p.A.',
             summary: 'White postal slip, pre-printed slip or PagoPA notice? Learn to tell them apart so you do not use the wrong desk or app.',
@@ -395,7 +419,7 @@ export const EN_MODULO_26: EnglishModuleTranslation = {
             whenToDo: 'When you have a paper form in your hand and must decide how to pay it.',
             steps: [
                 'Look for the PagoPA logo (two arrows meeting): if it is there, use PagoPA',
-                'Look for the 18-digit numeric code (IUV): typical of PagoPA',
+                'Look for the 18-digit Notice Code (Codice Avviso): typical of PagoPA',
                 'If you find a postal account number (for example 12345678), it is a classic slip',
                 'White slips must be filled in by hand; pre-printed ones already carry your details',
             ],
@@ -404,7 +428,7 @@ export const EN_MODULO_26: EnglishModuleTranslation = {
                 'Changing amounts by hand on a pre-printed slip.',
                 'Not keeping the receipt, the only proof of payment in case of dispute.',
             ],
-            checklist: ['Logo identified', 'IUV or account number found', 'Payment method chosen (app or tobacconist)', 'Receipt obtained'],
+            checklist: ['Logo identified', 'Notice Code or account number found', 'Payment method chosen (app or tobacconist)', 'Receipt obtained'],
             sources: [
                 {
                     title: 'Payments guide',
@@ -466,8 +490,8 @@ export const EN_MODULO_26: EnglishModuleTranslation = {
             whenToDo: 'Before confirming a transfer, especially the first time you pay that recipient.',
             steps: [
                 'Check that the IBAN starts with “IT” for Italy',
-                'Use an online IBAN calculator to check the formal correctness of the code',
                 'Enter the recipient’s name (beneficiary) correctly',
+                'Read your bank’s message before confirming: it tells you whether name and IBAN match',
                 'Check the payment reference carefully: it is essential to trace the payment',
             ],
             dontDo: [
@@ -483,9 +507,33 @@ export const EN_MODULO_26: EnglishModuleTranslation = {
             ],
             sources: [
                 {
-                    title: 'Payment security',
+                    title: 'New rules on transfers to fight scams (in Italian)',
                     organization: 'Banca d’Italia',
-                    usedFor: 'Security standards',
+                    usedFor: 'Name and IBAN check',
+                },
+                {
+                    title: 'Credit transfers (in Italian)',
+                    organization: 'Banca d’Italia',
+                    usedFor: 'Wrong IBAN and what a receipt is worth',
+                },
+                {
+                    title: 'D.Lgs. 11/2010, art. 24 (in Italian)',
+                    organization: 'Normattiva',
+                    usedFor: 'The bank’s duties when the IBAN is wrong',
+                },
+            ],
+            faqs: [
+                {
+                    q: 'My bank warns me that name and IBAN do not match: what do I do?',
+                    a: 'Stop and ask the recipient to confirm, using a contact you already had. Since 9 October 2025 this check has been mandatory for ordinary and instant transfers: if the bank does not do it and the money goes to the wrong person, it must refund you.',
+                },
+                {
+                    q: 'I got the IBAN wrong: will I get my money back?',
+                    a: 'If the IBAN does not exist, the transfer is not sent. If it belongs to someone else, tell your bank straight away: it is not responsible for the mistake, but it must try to recover the money. If it fails, ask it in writing for the information you need to claim it back.',
+                },
+                {
+                    q: 'I was sent the transfer receipt: can I ship the item?',
+                    a: 'Wait until you see the money in your account. The receipt with the CRO number does not prove that it has arrived: the transfer can still be revoked.',
                 },
             ],
         },
@@ -538,33 +586,66 @@ export const EN_MODULO_26: EnglishModuleTranslation = {
             summary: 'Save time and money: for many documents you do not need to go to an office. A signed statement is enough.',
             synthesis: 'A substitutive declaration of certification under DPR 445/2000.',
             whenToDo:
-                'To declare residence, household status, education qualification or birth to public offices or public service providers.',
+                'To declare residence, household status, education qualification or birth to public offices, public service providers and private parties such as banks.',
             steps: [
                 'Download a self-certification form (for example from the ANPR website or your municipality’s site)',
                 'Fill in the fields with your real details',
                 'Sign the document (no stamp duty is needed)',
-                'Remember: public administrations are OBLIGED to accept it instead of certificates',
+                'Remember: public offices must accept it instead of certificates and, since 2020, so must private parties',
             ],
             doNow: [
                 'Download the certificate or self-certification from ANPR with SPID',
-                'Check whether the recipient is a public office',
+                'Check that the certificate requested can be replaced',
             ],
             dontDo: [
                 'Do not declare false information: it is a criminal offence',
-                'Do not use self-certification with private parties (banks, insurers) unless they explicitly accept it',
+                'Do not use it instead of medical certificates: it is not valid',
             ],
             checklist: [
                 'Correct form chosen',
                 'Complete personal details',
                 'Handwritten signature added',
                 'Identity document ready to show or attach',
-                'Recipient confirmed as a public body or public service provider',
+                'If you hand it to a private party, consent to the data check signed',
             ],
             sources: [
                 {
-                    title: 'Substitutive declarations',
-                    organization: 'Dipartimento della Funzione Pubblica',
-                    usedFor: 'Legal reference',
+                    title: 'Filling in a self-certification (in Italian)',
+                    organization: 'Municipality of Turin',
+                    usedFor: 'Private parties must accept it too',
+                },
+                {
+                    title: 'DPR 445/2000, art. 49 (in Italian)',
+                    organization: 'Normattiva',
+                    usedFor: 'Certificates that cannot be replaced',
+                },
+                {
+                    title: 'DPR 445/2000, art. 71 (in Italian)',
+                    organization: 'Normattiva',
+                    usedFor: 'Checks and mistakes to correct',
+                },
+                {
+                    title: 'DPR 445/2000, art. 3 (in Italian)',
+                    organization: 'Normattiva',
+                    usedFor: 'Use by non-EU citizens',
+                },
+            ],
+            faqs: [
+                {
+                    q: 'Can the bank refuse my self-certification?',
+                    a: 'No, if it concerns data the law lets you declare, such as residence, household status or qualifications. Since 2020 private parties have had to accept it too. But the bank can ask for your consent to have the data checked by the office that holds them.',
+                },
+                {
+                    q: 'What cannot be self-certified?',
+                    a: 'Medical, health and veterinary certificates, certificates of origin and CE conformity, trade marks and patents: here you need the actual document, unless special sector rules apply.',
+                },
+                {
+                    q: 'I made an honest mistake in my self-certification: what happens?',
+                    a: 'If the office notices a mistake or an omission it tells you, and you must correct or complete the declaration. If you do not, the procedure stops.',
+                },
+                {
+                    q: 'I am a non-EU citizen: can I use self-certification?',
+                    a: 'Yes, if you are legally staying in Italy, but only for data that an Italian public office can confirm. For anything else you usually need the certificate from your country, with a translation authenticated by the Italian consulate.',
                 },
             ],
         },

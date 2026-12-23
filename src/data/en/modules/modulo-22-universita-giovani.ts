@@ -272,8 +272,8 @@ export const EN_MODULO_22: EnglishModuleTranslation = {
                 'Once you have the certificate, check that it states it applies to university benefits and that the university acquires it automatically (usually via consent on the student portal).',
             ],
             dontDo: [
-                'Do not wait until the last day before the tuition deadline: issuing the ISEE takes about 10-15 days.',
-                'Do not get the household composition wrong (especially if the student lives away from home but is not “independent” for tax purposes). The student counts as “independent” only with their own income and after living away from home for at least 2 years.',
+                'Do not wait until the last day before the tuition deadline: the ISEE usually arrives within 10 working days.',
+                'Do not get the household composition wrong: even if you live elsewhere, as a rule you still count with your parents.',
                 'Do not submit the ordinary ISEE if the university specifically requires the one “for university benefits”.',
             ],
             commonErrors: [
@@ -293,17 +293,45 @@ export const EN_MODULO_22: EnglishModuleTranslation = {
             whereToDo: 'Online on the INPS website or at a CAF.',
             timeToComplete: '1 hour to collect the data, 15 minutes to submit online.',
             practicalDisclaimer:
-                'For university purposes the ISEE usually expires on 31 December, but tuition deadlines vary from university to university.',
+                'The ISEE expires on 31 December. Tuition deadlines vary from university to university: check the call for applications.',
             sources: [
                 {
-                    title: 'ISEE Precompilato (in Italian)',
+                    title: 'ISEE: how to get it and how long it takes (in Italian)',
                     organization: 'INPS',
-                    usedFor: 'Online application procedure.',
+                    usedFor: 'Online application and timing',
                 },
                 {
-                    title: 'Guide to the University ISEE (in Italian)',
-                    organization: 'Andisu',
-                    usedFor: 'Regulatory details on study rights.',
+                    title: 'ISEE for university (Decree 159/2013, Article 8, in Italian)',
+                    organization: 'Normattiva',
+                    usedFor: 'Independent students and parents who do not live together',
+                },
+                {
+                    title: 'Frequently asked questions on study rights (in Italian)',
+                    organization: 'Ministry of University',
+                    usedFor: '9,000-euro threshold for independent students',
+                },
+                {
+                    title: 'Note on ISEE certificates with omissions at universities (in Italian)',
+                    organization: 'Ministry of Labour',
+                    usedFor: 'Validity of ISEE certificates with omissions',
+                },
+            ],
+            faqs: [
+                {
+                    q: 'I live on my own: can I get an ISEE without my parents?',
+                    a: 'Only if for at least two years you have been registered as resident away from home, in housing your family does not own, and you earn at least 9,000 euros a year from your own work. You need both: otherwise your parents are included in the ISEE too.',
+                },
+                {
+                    q: 'My parents are separated: who is included in the ISEE?',
+                    a: 'If they are legally separated or divorced and live in different homes, only the one you live with. If they were never married and do not live together, as a rule both count; this changes, for example, if a judge has ordered maintenance payments.',
+                },
+                {
+                    q: 'Can the university refuse an ISEE with omissions or discrepancies?',
+                    a: 'Not according to the Ministry of Labour: a 2020 note says it is valid and the university can only ask you for documents. Some universities, however, accept only an ISEE without omissions: read the call for applications and, if needed, file a new DSU straight away.',
+                },
+                {
+                    q: 'Our household income has dropped: can I use the ISEE corrente for tuition fees?',
+                    a: 'Yes, if you fall within the cases allowed, for example a lost job or income down by more than 25%. You usually have to send it to the university yourself, in the way and by the date set in the call.',
                 },
             ],
             checklist: [

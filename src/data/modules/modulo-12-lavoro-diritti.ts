@@ -88,7 +88,7 @@ export const modulo_12_lavoro_diritti: Module = {
             summary: 'Cosa portare con sé a un colloquio di lavoro per dare un\'impressione professionale e completa.',
             status: 'published',
             qualityGatePassed: true,
-            lastReviewedAt: '2026-05-14',
+            lastReviewedAt: '2026-12-23',
             prerequisites: [
                 'Avere un colloquio fissato'
             ],
@@ -104,7 +104,7 @@ export const modulo_12_lavoro_diritti: Module = {
             steps: [
                 'Aggiorna il CV e stampane almeno 2 copie (una per te, una per l\'intervistatore)',
                 'Prepara una cartellina pulita con tutti i documenti ordinati',
-                'Porta una copia del tuo documento di identità e codice fiscale (potrebbero servire per l\'ingresso in azienda)',
+                'Porta un documento di identità e il codice fiscale: possono chiederti di mostrarli',
                 'Se hai attestati di corsi specifici citati nel CV, portali con te',
                 'Segnati le domande che vuoi fare all\'azienda sul tuo taccuino'
             ],
@@ -119,7 +119,7 @@ export const modulo_12_lavoro_diritti: Module = {
             ],
             commonErrors: [
                 'Portare un CV vecchio o con errori di battitura',
-                'Non avere una copia del proprio documento',
+                'Arrivare senza un documento di identità',
                 'Cercare i file sul telefono all\'ultimo momento perché non sono stati stampati'
             ],
             dontDo: [
@@ -139,13 +139,71 @@ export const modulo_12_lavoro_diritti: Module = {
             ],
             sources: [
                 {
-                    title: 'Guida alla ricerca del lavoro',
-                    organization: 'Ministero del Lavoro',
-                    url: 'https://www.lavoro.gov.it/',
+                    title: 'Agenzie per il lavoro: no alle copie dei documenti di identità',
+                    organization: 'Garante per la protezione dei dati personali',
+                    url: 'https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/2502591',
                     type: 'official',
-                    usedFor: 'Consigli carriera',
-                    lastCheckedAt: '2026-05-14'
-                }
+                    usedFor: 'Copia del documento al colloquio',
+                    lastCheckedAt: '2026-12-23',
+                },
+                {
+                    title: 'L. 300/1970, art. 8',
+                    organization: 'Normattiva',
+                    url: 'https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1970-05-20;300~art8',
+                    type: 'official',
+                    usedFor: 'Domande vietate a chi assume',
+                    lastCheckedAt: '2026-12-23',
+                },
+                {
+                    title: 'D.Lgs. 276/2003, art. 10',
+                    organization: 'Normattiva',
+                    url: 'https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2003-09-10;276~art10',
+                    type: 'official',
+                    usedFor: 'Domande vietate alle agenzie',
+                    lastCheckedAt: '2026-12-23',
+                },
+                {
+                    title: 'D.Lgs. 198/2006, art. 27',
+                    organization: 'Normattiva',
+                    url: 'https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2006-04-11;198~art27',
+                    type: 'official',
+                    usedFor: 'Divieto di scartare per gravidanza o famiglia',
+                    lastCheckedAt: '2026-12-23',
+                },
+                {
+                    title: 'Cosa fare prima dell’assunzione di un lavoratore domestico',
+                    organization: 'INPS',
+                    url: 'https://www.inps.it/it/it/dettaglio-approfondimento.schede-informative.49834.cosa-fare-prima-dell-assunzione-di-un-lavoratore-domestico.html',
+                    type: 'official',
+                    usedFor: 'Documenti e permesso di soggiorno',
+                    lastCheckedAt: '2026-12-23',
+                },
+                {
+                    title: 'Decreto sul modulo TFR3',
+                    organization: 'Ministero del Lavoro',
+                    url: 'https://lavoro.gov.it/documenti-e-norme/normativa/DI-del-04092026',
+                    type: 'official',
+                    usedFor: 'Scelta sul TFR alla prima assunzione',
+                    lastCheckedAt: '2026-12-23',
+                },
+            ],
+            faqs: [
+                {
+                    q: 'Quali documenti servono se mi assumono?',
+                    a: 'Un documento d’identità valido e il codice fiscale. Se non sei cittadino europeo serve anche il permesso di soggiorno, o la ricevuta se ne hai chiesto il rinnovo in tempo.',
+                },
+                {
+                    q: 'Che cos’è il modulo TFR3?',
+                    a: 'È il foglio con cui scegli dove mettere il TFR, cioè la liquidazione, quando ti assume un’azienda privata. Se è il tuo primo lavoro hai 60 giorni: se non scegli, entri in automatico nel fondo pensione del contratto. Puoi anche rinunciare e cambiare idea più avanti.',
+                },
+                {
+                    q: 'Al colloquio possono chiedermi se sono incinta o se voglio figli?',
+                    a: 'No. Chi assume non può indagare su fatti che non c’entrano con il lavoro, e la legge vieta di scartarti per la gravidanza o la famiglia. Non può chiederti nemmeno di politica, religione o sindacato.',
+                },
+                {
+                    q: 'Dopo il colloquio possono tenere una copia della mia carta d’identità?',
+                    a: 'Di solito no. L’agenzia può chiederti di mostrarla e segnarsi gli estremi, ma per il Garante privacy la copia è eccessiva, se una norma non la prevede.',
+                },
             ]
         },
         {
@@ -160,7 +218,7 @@ export const modulo_12_lavoro_diritti: Module = {
             summary: 'Guida rapida per distinguere i vari enti di assistenza e scegliere quello giusto per le tue esigenze.',
             status: 'published',
             qualityGatePassed: true,
-            lastReviewedAt: '2026-05-14',
+            lastReviewedAt: '2026-12-23',
             prerequisites: [
                 'Necessità di assistenza fiscale, previdenziale o lavorativa'
             ],
@@ -170,9 +228,9 @@ export const modulo_12_lavoro_diritti: Module = {
             estimatedCosts: 'Variabile (spesso gratuito per gli iscritti o con tariffe agevolate)',
             timeToComplete: '5 minuti di lettura',
             steps: [
-                'Scegli il **CAF** per questioni FISCALI: dichiarazione dei redditi (730), ISEE, IMU, successioni',
-                'Scegli il **Patronato** per questioni PREVIDENZIALI: pensioni, NASpI, maternità, invalidità, assegni familiari',
-                'Scegli il **Sindacato** per questioni CONTRATTUALI: controllo busta paga, vertenze, licenziamenti, mobbing',
+                'CAF per le tasse: dichiarazione dei redditi (730), ISEE, IMU, successioni',
+                'Patronato per pensioni, NASpI, maternità, invalidità e assegni familiari',
+                'Sindacato per il contratto di lavoro: controllo busta paga, vertenze, licenziamenti, mobbing',
                 'Controlla se l\'ente scelto richiede un appuntamento o l\'iscrizione (tessera)'
             ],
             officialLinksV2: [
@@ -203,13 +261,39 @@ export const modulo_12_lavoro_diritti: Module = {
             ],
             sources: [
                 {
-                    title: 'Disciplina dei Patronati',
-                    organization: 'Ministero del Lavoro',
-                    url: 'https://www.lavoro.gov.it/',
+                    title: 'Attività dei patronati e gratuità (legge 152/2001, articolo 8)',
+                    organization: 'Normattiva',
+                    url: 'https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2001-03-30;152~art8',
                     type: 'official',
-                    usedFor: 'Definizione ruoli',
-                    lastCheckedAt: '2026-05-14'
-                }
+                    usedFor: 'Aiuto gratuito e senza tessera',
+                    lastCheckedAt: '2026-12-23',
+                },
+                {
+                    title: 'Servizi per cui si può chiedere un contributo (legge 152/2001, articolo 10)',
+                    organization: 'Normattiva',
+                    url: 'https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2001-03-30;152~art10',
+                    type: 'official',
+                    usedFor: 'Pratiche non finanziate dallo Stato',
+                    lastCheckedAt: '2026-12-23',
+                },
+                {
+                    title: 'Patronati: normativa di riferimento',
+                    organization: 'Ministero del Lavoro',
+                    url: 'https://www.lavoro.gov.it/temi-e-priorita/previdenza/focus-on/vigilanza-istituti-patronato/pagine/normativa-di-riferimento',
+                    type: 'official',
+                    usedFor: 'Regole e decreti sui patronati',
+                    lastCheckedAt: '2026-12-23',
+                },
+            ],
+            faqs: [
+                {
+                    q: 'Per farmi aiutare da un patronato devo avere la tessera del sindacato?',
+                    a: 'No. Per legge il patronato aiuta tutti, anche chi non è iscritto a nessuna organizzazione.',
+                },
+                {
+                    q: 'Il patronato si paga?',
+                    a: 'Di solito no: i servizi che lo Stato finanzia sono sempre gratuiti. Per alcune altre pratiche, elencate in un decreto del 2015, può chiederti un contributo: domandalo prima di firmare la delega.',
+                },
             ]
         },
         {

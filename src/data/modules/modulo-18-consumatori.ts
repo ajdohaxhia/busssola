@@ -357,7 +357,7 @@ export const modulo_18_consumatori: Module = {
             summary: 'Come usare la protezione acquisti di PayPal per riavere i tuoi soldi.',
             status: 'published',
             qualityGatePassed: true,
-            lastReviewedAt: '2026-05-16',
+            lastReviewedAt: '2026-12-23',
             mainEntity: 'PayPal',
             synthesis: 'Protezione per prodotti non ricevuti o notevolmente diversi dalla descrizione.',
             steps: [
@@ -374,13 +374,51 @@ export const modulo_18_consumatori: Module = {
             ],
             sources: [
                 {
+                    title: 'Posso annullare un pagamento?',
+                    organization: 'PayPal',
+                    url: 'https://www.paypal.com/it/cshelp/article/voglio-farmi-rimborsare-posso-annullare-un-pagamento-help106',
+                    type: 'platform',
+                    usedFor: 'Pagamenti già completati',
+                    lastCheckedAt: '2026-12-23',
+                },
+                {
+                    title: 'Pagamento in sospeso o non riscosso',
+                    organization: 'PayPal',
+                    url: 'https://www.paypal.com/it/cshelp/article/perch%C3%A9-il-pagamento-che-ho-inviato-risulta-in-sospeso-o-non-riscosso-posso-annullarlo-help111',
+                    type: 'platform',
+                    usedFor: 'Quando si può annullare e tempi del rimborso',
+                    lastCheckedAt: '2026-12-23',
+                },
+                {
+                    title: 'Convertire una contestazione in reclamo',
+                    organization: 'PayPal',
+                    url: 'https://www.paypal.com/it/cshelp/article/come-faccio-a-convertire-una-contestazione-paypal-in-reclamo-help367',
+                    type: 'platform',
+                    usedFor: 'Tempi minimi e massimi',
+                    lastCheckedAt: '2026-12-23',
+                },
+                {
                     title: 'Protezione acquisti PayPal',
                     organization: 'PayPal',
-                    url: 'https://www.paypal.it/',
+                    url: 'https://www.paypal.com/it/legalhub/paypal/buyer-protection',
                     type: 'platform',
-                    usedFor: 'Regole protezione',
-                    lastCheckedAt: '2026-05-16'
-                }
+                    usedFor: 'Casi coperti e termini',
+                    lastCheckedAt: '2026-12-23',
+                },
+            ],
+            faqs: [
+                {
+                    q: 'Posso annullare un pagamento PayPal già inviato?',
+                    a: 'Di solito no: i soldi arrivano subito al venditore. Chiedi a lui il rimborso; se non risponde o rifiuta, apri una contestazione nel Centro risoluzioni.',
+                },
+                {
+                    q: 'Il pagamento PayPal è in sospeso: posso annullarlo?',
+                    a: 'Sì, se l’email o il numero del destinatario non sono collegati a un conto verificato: vai in Cronologia e scegli Annulla. I soldi tornano entro cinque giorni lavorativi sul conto corrente, fino a 30 giorni sulla carta. Se invece il destinatario deve solo accettare il pagamento non puoi annullarlo: ha 30 giorni, poi si annulla da solo.',
+                },
+                {
+                    q: 'Perché non riesco a trasformare la contestazione PayPal in reclamo?',
+                    a: 'Forse è presto: devono passare almeno sette giorni dal pagamento. Ma non aspettare troppo: dopo 20 giorni la contestazione si chiude e non puoi riaprirla.',
+                },
             ]
         },
         {

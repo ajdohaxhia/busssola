@@ -228,7 +228,7 @@ export const modulo_13_casa_residenza: Module = {
             summary: 'La procedura passo-passo per rendere valido il contratto di affitto presso l\'Agenzia delle Entrate.',
             status: 'published',
             qualityGatePassed: true,
-            lastReviewedAt: '2026-05-16',
+            lastReviewedAt: '2026-12-23',
             mainEntity: 'Agenzia delle Entrate',
             synthesis: 'Procedura telematica (RLI) o fisica entro 30 giorni dalla firma per dare validità fiscale al contratto.',
             whenToDo: 'Entro 30 giorni dalla data di stipula o dalla data di decorrenza (se anteriore).',
@@ -273,13 +273,47 @@ export const modulo_13_casa_residenza: Module = {
             ],
             sources: [
                 {
-                    title: 'Registrazione contratti di locazione',
+                    title: 'Registrazione di un nuovo contratto di locazione',
                     organization: 'Agenzia delle Entrate',
-                    url: 'https://www.agenziaentrate.gov.it/',
+                    url: 'https://www.agenziaentrate.gov.it/portale/schede/fabbricatiterreni/registrazione-di-un-nuovo-contratto/schedainfo-regime-ordinario',
                     type: 'official',
-                    usedFor: 'Istruzioni RLI',
-                    lastCheckedAt: '2026-05-14'
-                }
+                    usedFor: 'Chi deve registrare e quando',
+                    lastCheckedAt: '2026-12-23',
+                },
+                {
+                    title: 'Registrazione del contratto: domande frequenti',
+                    organization: 'Agenzia delle Entrate',
+                    url: 'https://www.agenziaentrate.gov.it/portale/schede/fabbricatiterreni/registrazione-di-un-nuovo-contratto/faq',
+                    type: 'official',
+                    usedFor: 'Modello RLI scartato e dati catastali',
+                    lastCheckedAt: '2026-12-23',
+                },
+                {
+                    title: 'Risoluzione n. 56 del 13 ottobre 2025',
+                    organization: 'Agenzia delle Entrate',
+                    url: 'https://www.agenziaentrate.gov.it/portale/documents/20143/8413112/Sanzione_Tardiva_Registrazione_Locazione_Risoluzione+n.+56+del+13+ottobre+2015.pdf/f285985c-6cf0-94b2-cca0-96a114eff280?t=1760350709661',
+                    type: 'official',
+                    usedFor: 'Sanzioni per chi registra in ritardo',
+                    lastCheckedAt: '2026-12-23',
+                },
+            ],
+            faqs: [
+                {
+                    q: 'L’inquilino può registrare il contratto di affitto?',
+                    a: 'Sì. Se il proprietario non lo fa puoi registrarlo tu, online o in un qualsiasi ufficio dell’Agenzia delle Entrate.',
+                },
+                {
+                    q: 'Perché il modello RLI è stato scartato?',
+                    a: 'Spesso per un errore nei dati catastali, nel quadro C. Confrontali con la visura, che il proprietario può scaricare gratis dal sito dell’Agenzia delle Entrate, e invia di nuovo il modello.',
+                },
+                {
+                    q: 'Registro l’affitto dopo i 30 giorni: quanto pago?',
+                    a: 'Se registri entro altri 30 giorni la sanzione è il 45% dell’imposta dovuta, con un minimo di 150 euro; più tardi sale al 120%, con un minimo di 250 euro. Se paghi l’imposta anno per anno, si calcola solo sul primo anno. Se ti metti in regola da solo con il ravvedimento può ridursi.',
+                },
+                {
+                    q: 'Devo registrare anche un affitto di poche settimane?',
+                    a: 'No, se in un anno gli affitti tra voi due non superano 30 giorni in tutto.',
+                },
             ]
         },
         {
@@ -995,14 +1029,14 @@ export const modulo_13_casa_residenza: Module = {
             summary: 'Il diritto alla residenza per chi non ha un\'abitazione stabile e come richiedere la residenza in "via fittizia".',
             status: 'published',
             qualityGatePassed: true,
-            lastReviewedAt: '2026-05-16',
+            lastReviewedAt: '2026-12-23',
             mainEntity: 'Comune',
             synthesis: 'Iscrizione anagrafica nel luogo del domicilio abituale per garantire i diritti civili fondamentali.',
             whenToDo: 'Quando si vive in strada, in centri di accoglienza o in situazioni di precarietà abitativa estrema.',
-            scenario: 'Hai perso la casa e vivi in una sistemazione temporanea. Senza residenza non puoi avere il medico, votare o ricevere documenti.',
+            scenario: 'Hai perso la casa e vivi in una sistemazione temporanea. Senza residenza è difficile avere il medico di famiglia, votare o ricevere documenti.',
             steps: [
                 'Individua il Comune dove dimori abitualmente',
-                'Recati all\'Ufficio Anagrafe o ai servizi sociali comunali',
+                'Vai all’Ufficio Anagrafe o ai servizi sociali del Comune: dal portale ANPR questa richiesta non si può fare',
                 'Dichiara di essere senza fissa dimora e chiedi l\'iscrizione in una "via fittizia" (es. Via della Casa Comunale)',
                 'Fornisci un recapito per ricevere le notifiche'
             ],
@@ -1029,7 +1063,7 @@ export const modulo_13_casa_residenza: Module = {
                 'Se l\'ufficio anagrafe rifiuta l\'iscrizione nonostante la dichiarazione',
                 'Se non conosci le associazioni che collaborano col Comune per la domiciliazione'
             ],
-            whoCanHelp: ['Servizi Sociali del Comune', 'Associazioni di tutela dei senzatetto (es. avvocato di strada)', 'Garante dei diritti delle persone private della libertà'],
+            whoCanHelp: ['Servizi Sociali del Comune', 'Associazioni di tutela dei senzatetto (es. avvocato di strada)'],
             officialLinks: ['https://www.anagrafenazionale.interno.it/'],
             checklist: [
                 'Comune di domicilio abituale identificato',
@@ -1040,13 +1074,39 @@ export const modulo_13_casa_residenza: Module = {
             ],
             sources: [
                 {
-                    title: 'Iscrizione anagrafica dei senza fissa dimora',
-                    organization: 'Ministero dell\'Interno',
-                    url: 'https://www.interno.gov.it/',
+                    title: 'L’iscrizione anagrafica per domicilio: persone senza fissa dimora',
+                    organization: 'Istat',
+                    url: 'https://www.istat.it/wp-content/uploads/2026/03/Iscrizione-anagrafica.-Persone-senza-fissa-dimora-Ebook.pdf',
                     type: 'official',
-                    usedFor: 'Circolari e normativa anagrafica',
-                    lastCheckedAt: '2026-05-14'
-                }
+                    usedFor: 'Prove del domicilio, servizi sociali e controlli',
+                    lastCheckedAt: '2026-12-23',
+                },
+                {
+                    title: 'L. 1228/1954, art. 2',
+                    organization: 'Normattiva',
+                    url: 'https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1954-12-24;1228~art2',
+                    type: 'official',
+                    usedFor: 'Residenza nel Comune del domicilio',
+                    lastCheckedAt: '2026-12-23',
+                },
+            ],
+            faqs: [
+                {
+                    q: 'In quale Comune posso chiedere la residenza se non ho una casa?',
+                    a: 'In quello dove hai i tuoi legami: il lavoro, il medico, un parente, un’associazione che ti segue, o anche solo il posto dove vivi di solito. Non serve un indirizzo vero. Il Comune di nascita (dei genitori, se sei nato all’estero) vale solo se non riesci a provare nessun legame.',
+                },
+                {
+                    q: 'Per avere la residenza devo essere seguito dai servizi sociali?',
+                    a: 'No, e il Comune non può rifiutare la domanda per questo. Una loro relazione però aiuta: basta da sola a provare dove hai i tuoi legami.',
+                },
+                {
+                    q: 'Come dimostro di avere dei legami con quel Comune?',
+                    a: 'Con la tessera di un’associazione, un contratto di lavoro, l’iscrizione a un corso, un conto corrente o una casella postale in zona. Se non hai niente di tutto questo, spiega dove ti trovi di solito: il Comune deve verificarlo.',
+                },
+                {
+                    q: 'Senza una casa, quanto tempo ci vuole per avere la residenza?',
+                    a: 'L’iscrizione si fa entro due giorni lavorativi e vale dal giorno della domanda. Poi il Comune ha 45 giorni per i controlli: se in quel tempo non ti scrive, l’iscrizione è confermata.',
+                },
             ]
         },
         {

@@ -363,16 +363,45 @@ export const EN_MODULO_18: EnglishModuleTranslation = {
                 'Let PayPal decide after reviewing the evidence',
             ],
             commonErrors: [
-                'Letting the 180 days after payment pass without opening a dispute.',
+                'Missing the deadline to open a dispute: 180 days from payment if the item never arrives; if it does not match the description, 30 days from delivery (and never more than 180 from payment).',
                 'Paying with “Friends and family”: those payments have no Buyer Protection.',
                 'Talking to the seller outside PayPal, losing the evidence trail in the Resolution Centre.',
             ],
             checklist: ['Dispute opened', 'Deadlines met', 'Dispute converted into a claim'],
             sources: [
                 {
-                    title: 'PayPal buyer protection',
+                    title: 'Can I cancel a payment? (in Italian)',
                     organization: 'PayPal',
-                    usedFor: 'Protection rules',
+                    usedFor: 'Payments already completed',
+                },
+                {
+                    title: 'Pending or unclaimed payment (in Italian)',
+                    organization: 'PayPal',
+                    usedFor: 'When you can cancel and refund times',
+                },
+                {
+                    title: 'Turning a dispute into a claim (in Italian)',
+                    organization: 'PayPal',
+                    usedFor: 'Minimum and maximum times',
+                },
+                {
+                    title: 'PayPal Buyer Protection (in Italian)',
+                    organization: 'PayPal',
+                    usedFor: 'Cases covered and deadlines',
+                },
+            ],
+            faqs: [
+                {
+                    q: 'Can I cancel a PayPal payment I have already sent?',
+                    a: 'Usually not: the money reaches the seller straight away. Ask them for a refund; if they do not reply or refuse, open a dispute in the Resolution Centre.',
+                },
+                {
+                    q: 'My PayPal payment is pending: can I cancel it?',
+                    a: 'Yes, if the recipient’s email or phone number is not linked to a verified account: go to Activity and choose Cancel. The money returns within five working days to a bank account, up to 30 days to a card. If the recipient only has to accept the payment, you cannot cancel it: they have 30 days, then it is cancelled automatically.',
+                },
+                {
+                    q: 'Why can’t I turn my PayPal dispute into a claim?',
+                    a: 'It may be too early: at least seven days must have passed since the payment. But do not wait too long: after 20 days the dispute closes and you cannot reopen it.',
                 },
             ],
         },

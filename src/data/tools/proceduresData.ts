@@ -29,7 +29,7 @@ export const CIVIC_PROCEDURES: CivicProcedureItem[] = [
             'Mi hanno rubato il portafoglio con la CIE',
             'La mia carta d’identità è scaduta o scade a breve',
         ],
-        firstAction: 'In caso di furto o smarrimento: fai subito denuncia ai Carabinieri o alla Polizia di Stato (anche online con pre-denuncia). Poi blocca la CIE chiamando l’800 098558. Se sta solo per scadere, puoi rinnovarla da 180 giorni prima della scadenza.',
+        firstAction: 'In caso di furto o smarrimento: fai subito denuncia ai Carabinieri o alla Polizia di Stato. Lo smarrimento si segnala anche online su denunceonline.poliziadistato.it, senza andare in ufficio. Per il furto puoi iniziare su denunciaviaweb.carabinieri.it e confermare la denuncia di persona dai Carabinieri entro 2 giorni. Poi blocca la CIE chiamando l’800 098558. Se sta solo per scadere, puoi rinnovarla da 180 giorni prima della scadenza.',
         estimatedTime: 'Appuntamento in Comune: 15 minuti. Consegna a casa: 6 giorni lavorativi.',
         cost: '16,79 euro, più i diritti fissi e di segreteria se il Comune li prevede.',
         documentsNeeded: [

@@ -189,18 +189,18 @@ export const EN_TIPS_MONEY: Record<string, EnglishTipTranslation> = {
     'verificare-comunicazione-pagopa': {
         slug: 'check-pagopa-notice',
         title: 'Check a pagoPA notice',
-        summary: 'Every pagoPA payment notice has a unique IUV code. Always check it is genuine before paying.',
+        summary: 'Every pagoPA payment notice has a unique Notice Code (Codice Avviso). Always check it is genuine before paying.',
         benefit: 'Avoid paying scams disguised as notices',
         whyUseful: 'Phishing attempts fake payment notices. The official app or your bank site is safer.',
         steps: [
             'Take the paper or digital notice',
-            'Find the IUV code (Unique Payment Identifier)',
-            'Enter it in the IO app or on your bank website',
+            'Find the Notice Code, which has 18 digits',
+            'Enter it in the IO app or on your bank website, with the creditor body’s tax code (Codice Fiscale dell’Ente Creditore)',
             'If the body and amount match, you can proceed',
             'Never pay through links in suspicious SMS messages',
         ],
         whatYouNeed: ['Payment notice', 'IO app or home banking'],
-        commonErrors: ['Paying through direct links in emails without checking', 'Typing the IUV wrong'],
+        commonErrors: ['Paying through direct links in emails without checking', 'Typing the Notice Code wrong'],
         limitations: ['Some small bodies may not show all details online at once'],
     },
     'pagare-verificare-bollo-auto-senza-truffe': {

@@ -224,7 +224,7 @@ export const EN_MODULO_15: EnglishModuleTranslation = {
                 'Use a device or Wi-Fi network the account recognises (for example your home Wi-Fi)',
                 'For Google: go to g.co/recover',
                 'For Apple: go to iforgot.apple.com',
-                'For Meta (FB/IG): go to facebook.com/hacked',
+                'For Facebook: go to facebook.com/hacked. For Instagram: go to instagram.com/hacked',
                 'Answer the security questions accurately, or use the codes received by SMS or alternative email',
             ],
             doNow: [
@@ -245,9 +245,38 @@ export const EN_MODULO_15: EnglishModuleTranslation = {
             ],
             sources: [
                 {
-                    title: 'Account recovery guide',
-                    organization: 'ACN',
-                    usedFor: 'Best practices',
+                    title: 'Completing the account recovery steps (in Italian)',
+                    organization: 'Google',
+                    usedFor: 'Tips if Google does not recognise you',
+                },
+                {
+                    title: 'Why your recovery request is delayed (in Italian)',
+                    organization: 'Google',
+                    usedFor: 'Waiting times',
+                },
+                {
+                    title: 'What to expect during account recovery (in Italian)',
+                    organization: 'Apple',
+                    usedFor: 'Waiting times and using your devices',
+                },
+                {
+                    title: 'Recovering a hacked Instagram profile (in Italian)',
+                    organization: 'Instagram',
+                    usedFor: 'Instagram recovery',
+                },
+            ],
+            faqs: [
+                {
+                    q: 'Google says it cannot verify that the account is mine: can I try again?',
+                    a: 'Yes. Do not skip any questions: if you are not sure, give the most likely answer, because a wrong guess does not stop the procedure. Use the device, browser and place you usually sign in from.',
+                },
+                {
+                    q: 'Why do I have to wait for days to get my account back?',
+                    a: 'To give the real owner time to stop a false request. With Google it can take hours or days. Apple writes to you within 72 hours with the date when you will be able to get back in, and support cannot shorten the wait.',
+                },
+                {
+                    q: 'Can I use my iPhone while I wait for Apple?',
+                    a: 'Yes, if you started the recovery from that iPhone and it has at least iOS 17. If you started it on the web, turn off all your Apple devices: using them cancels the request. If one of them is still signed in to your account, try changing the password from there: you get back in straight away.',
                 },
             ],
         },
@@ -530,14 +559,43 @@ export const EN_MODULO_15: EnglishModuleTranslation = {
             ],
             sources: [
                 {
-                    title: 'The importance of backups',
-                    organization: 'AgID — CERT-AGID',
-                    usedFor: 'Data protection guidelines',
+                    title: 'Data Backup Options',
+                    organization: 'CISA, US cybersecurity agency',
+                    usedFor: '3-2-1 rule',
                 },
                 {
-                    title: 'World Backup Day',
-                    organization: 'World Backup Day',
-                    usedFor: 'Methodology',
+                    title: 'What does iCloud Backup include? (in Italian)',
+                    organization: 'Apple',
+                    usedFor: 'Photos and how long copies are kept',
+                },
+                {
+                    title: 'Deleting photos on iPhone or iPad (in Italian)',
+                    organization: 'Apple',
+                    usedFor: 'Recovering deleted photos',
+                },
+                {
+                    title: 'Managing iCloud storage (in Italian)',
+                    organization: 'Apple',
+                    usedFor: 'Storage full',
+                },
+                {
+                    title: 'Restoring recently deleted photos and videos (in Italian)',
+                    organization: 'Google',
+                    usedFor: 'Google Photos bin',
+                },
+            ],
+            faqs: [
+                {
+                    q: 'I deleted a photo by mistake: how long do I have to recover it?',
+                    a: '30 days, both on iPhone and in Google Photos: look in the “Recently Deleted” album or in the bin. If your iCloud storage is full, however, the photo disappears straight away.',
+                },
+                {
+                    q: 'Does iCloud Backup save photos too?',
+                    a: 'Not if you use iCloud Photos: photos are synchronised and stay out of the backup. If you delete one, it disappears from all your devices: keep a copy on a drive as well.',
+                },
+                {
+                    q: 'If I turn off iCloud Backup, do I lose the copies straight away?',
+                    a: 'No, they are kept for 180 days and then deleted.',
                 },
             ],
         },
@@ -618,9 +676,24 @@ export const EN_MODULO_15: EnglishModuleTranslation = {
             ],
             sources: [
                 {
-                    title: 'Identity theft prevention',
-                    organization: 'ACN',
-                    usedFor: 'Practical tip',
+                    title: 'Identity documents of hotel guests: clarification note (in Italian)',
+                    organization: 'Garante per la protezione dei dati personali',
+                    usedFor: 'What hotels and B&Bs may do',
+                },
+                {
+                    title: 'When to identify customers and photocopy their documents (in Italian)',
+                    organization: 'Garante per la protezione dei dati personali',
+                    usedFor: 'Copies requested by banks and post offices',
+                },
+            ],
+            faqs: [
+                {
+                    q: 'Can a hotel or B&B keep a photo of my document?',
+                    a: 'No. It must report your details to the police and then delete the copy. According to Italy’s privacy authority (Garante privacy), it should not even photograph it with a phone or ask you for it on WhatsApp.',
+                },
+                {
+                    q: 'Can a bank ask me for a copy of my document?',
+                    a: 'Yes, but only if a rule requires it or if it must prove that it identified you more carefully. If it already has one, it should not ask you again.',
                 },
             ],
         },
@@ -854,7 +927,7 @@ export const EN_MODULO_15: EnglishModuleTranslation = {
             scenario:
                 'You are at the airport and must check your bank account on the free Wi-Fi. You are afraid someone may “intercept” your data.',
             steps: [
-                'Turn on “Private DNS” or “Secure DNS” in your browser or phone settings',
+                'Check that “Private DNS” on Android or “Use secure DNS” in Chrome is turned on',
                 'Use reliable providers (for example Cloudflare 1.1.1.1, Google 8.8.8.8, Quad9)',
                 'Turn on a reliable VPN if you must transmit very sensitive data',
                 'Check that the site you visit shows the padlock (HTTPS)',
@@ -885,9 +958,33 @@ export const EN_MODULO_15: EnglishModuleTranslation = {
             ],
             sources: [
                 {
-                    title: 'Privacy and Wi-Fi networks',
-                    organization: 'Garante Privacy',
-                    usedFor: 'Public network risks',
+                    title: 'Free Wi-Fi, but with caution (in Italian)',
+                    organization: 'Garante per la protezione dei dati personali',
+                    usedFor: 'Public networks, bank accounts and VPNs',
+                },
+                {
+                    title: 'Private DNS on Android (in Italian)',
+                    organization: 'Google',
+                    usedFor: 'How to turn it on and its limits',
+                },
+                {
+                    title: 'Secure DNS in Chrome (in Italian)',
+                    organization: 'Google',
+                    usedFor: 'How to turn it on on a computer',
+                },
+            ],
+            faqs: [
+                {
+                    q: 'Is secure DNS already active on my phone?',
+                    a: 'On Android usually yes, with networks that allow it. You can check in Settings, “Network & internet”, “Private DNS”: Google recommends leaving it on. Chrome on a computer also uses it automatically.',
+                },
+                {
+                    q: 'What does secure DNS protect?',
+                    a: 'Only the lookup of website addresses, which travels encrypted. Google warns that it protects nothing else.',
+                },
+                {
+                    q: 'Can I log in to my bank account on hotel Wi-Fi?',
+                    a: 'If you are not sure about the network, better not. Italy’s privacy authority (Garante privacy) advises against logging in to bank accounts, email and social media, and against paying by card. A VPN helps, because it encrypts your data, but it does not protect you from everything.',
                 },
             ],
         },

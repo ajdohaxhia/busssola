@@ -412,7 +412,7 @@ export const EN_CIVIC_PROCEDURES: CivicProcedureItem[] = [
             'My identity card has expired or is about to expire',
         ],
         firstAction:
-            'In case of theft or loss, report it immediately to the Carabinieri or State Police (you can also file an online pre-report). Then block the CIE by calling 800 098558. If the card is only about to expire, you can renew it from 180 days before the expiry date.',
+            'In case of theft or loss, report it immediately to the Carabinieri or State Police. A loss can also be reported online at denunceonline.poliziadistato.it, without going to a police station. For a theft you can start at denunciaviaweb.carabinieri.it and confirm the report in person with the Carabinieri within 2 days. Then block the CIE by calling 800 098558. If the card is only about to expire, you can renew it from 180 days before the expiry date.',
         estimatedTime:
             'Appointment at the town hall: 15 minutes. Home delivery: 6 working days.',
         cost:

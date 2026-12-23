@@ -225,6 +225,35 @@ export const EN_MODULO_23: EnglishModuleTranslation = {
                     organization: 'INPS',
                     usedFor: 'Official procedure',
                 },
+                {
+                    title: 'ISEE: how to get it and how long it takes (in Italian)',
+                    organization: 'INPS',
+                    usedFor: 'How long the certificate takes',
+                },
+                {
+                    title: 'Precompiled DSU: verification details (Message 96/2020, in Italian)',
+                    organization: 'INPS',
+                    usedFor: 'Relatives without SPID and the deadline to accept the data',
+                },
+                {
+                    title: 'Late ISEE or close deadlines (Decree 159/2013, Article 11, in Italian)',
+                    organization: 'Normattiva',
+                    usedFor: 'Applying with the DSU receipt and provisional ISEE',
+                },
+            ],
+            faqs: [
+                {
+                    q: 'A family member has no SPID: can I still use the precompiled DSU?',
+                    a: 'Yes. Instead of their authorisation, enter two verification details from two years earlier. For income, the “differenza” line of their 730 or Redditi tax return, or “assenza di dichiarazione” (no tax return). For savings, if they were below 10,000 euros on 31 December you only say whether they had accounts; from 10,000 euros up you need the balance of one account.',
+                },
+                {
+                    q: 'My application deadline is close and the ISEE is not ready: what do I do?',
+                    a: 'Submit it with the DSU receipt: the office gets the ISEE from INPS. It usually arrives within 10 working days. If it is still missing after 15, you can declare the data yourself with the modulo integrativo (supplementary form) and get a provisional ISEE.',
+                },
+                {
+                    q: 'By when do I have to confirm the data in the precompiled DSU?',
+                    a: 'Within three months of receiving them. After that they are deleted and you have to start again.',
+                },
             ],
             newcomersNote:
                 'For newcomers to Italy: Every adult member of your registered household (even a spouse or adult child) must confirm their own data—either using their own SPID/CIE login in INPS, or by letting you enter verification items from their tax return/bank statement.',
@@ -294,24 +323,48 @@ export const EN_MODULO_23: EnglishModuleTranslation = {
                 'Whenever your ISEE certificate carries the “Omissioni o Difformità” notice or you entered a figure by mistake.',
             steps: [
                 'If the DSU has just been sent and not yet certified, try requesting cancellation (where available online)',
-                'If the certificate has already been issued, submit a “DSU Integrativa” (Supplementary DSU) to amend self-declared entries',
-                'If the error sits in pre-loaded data (for example, an account you no longer hold), contact Agenzia delle Entrate or the bank for correction',
-                'You can also file a brand-new full DSU (the most recent submission overrides the previous one)',
+                'If the certificate has already been issued and you got something wrong or left something out, file a complete new DSU with the right data',
+                'If the wrong figure comes from INPS or Agenzia delle Entrate records (for example an account that is not yours), correct it with the modulo integrativo (supplementary form) or send written comments with documents within ten days of the certificate',
+                'If a CAF sent the DSU and the mistake is theirs, ask the CAF to rectify it',
             ],
             commonErrors: [
-                'Ignoring flagged “omissions” (benefit payments may be frozen or refused)',
+                'Ignoring flagged “omissions”: the office can ask you for documents and stop the benefit if you do not provide them',
                 'Assuming the error will automatically disappear the next year',
             ],
             checklist: [
                 'I read the error notice attached to the ISEE certificate',
                 'I verified the flagged missing accounts/balances with my bank',
-                'I filed a new or supplementary DSU',
+                'I filed a new DSU or the supplementary form, or asked the CAF to rectify it',
             ],
             sources: [
                 {
-                    title: 'ISEE Discrepancies FAQ (in Italian)',
+                    title: 'ISEE: omissions and discrepancies (in Italian)',
+                    organization: 'Ministry of Labour',
+                    usedFor: 'The three options if your ISEE shows omissions',
+                },
+                {
+                    title: 'FAQ on ISEE certificates with omissions or discrepancies (in Italian)',
                     organization: 'INPS',
-                    usedFor: 'Handling certificate discrepancies',
+                    usedFor: 'Bank documents and CAF corrections',
+                },
+                {
+                    title: 'ISEE certificate and corrections (Decree 159/2013, Article 11, in Italian)',
+                    organization: 'Normattiva',
+                    usedFor: 'Validity of the ISEE, comments and supplementary form',
+                },
+            ],
+            faqs: [
+                {
+                    q: 'Can I use an ISEE that shows omissions or discrepancies?',
+                    a: 'Yes, it is valid. But the office you give it to can ask you for documents proving the correct figures.',
+                },
+                {
+                    q: 'The CAF made a mistake in my ISEE: who corrects it?',
+                    a: 'The CAF that sent the DSU. The correction counts from the date of the first DSU, so you do not lose the months already gone by.',
+                },
+                {
+                    q: 'My ISEE shows an account with the wrong balance: which document do I need?',
+                    a: 'One from the bank or Poste Italiane, that is, whoever reported the account to Agenzia delle Entrate. You ask for it yourself and give it to the office if it requests it.',
                 },
             ],
         },
@@ -488,11 +541,11 @@ export const EN_MODULO_23: EnglishModuleTranslation = {
             summary:
                 'The new measures that replaced the Reddito di Cittadinanza: who is entitled to the Assegno di Inclusione and who to the Support for Training and Employment.',
             synthesis:
-                'ADI is for households with fragilities (minors, disabled people, people over 60); SFL is for single employable people aged between 18 and 59.',
+                'ADI is for households with minors, people with disabilities, people aged at least 60, or people in disadvantaged conditions followed by social and health services; SFL is for individuals aged between 18 and 59 who are able to work.',
             steps: [
                 'Check your ISEE (ADI threshold €10,140)',
-                'Check whether the household includes minors, disabled people or people over 60 (ADI entitlement)',
-                'If you are employable with no fragilities in the family, consider SFL (€500 per month, ISEE up to €10,140, for max 12 months)',
+                'Check whether the household includes minors, people with disabilities, people aged at least 60, or people in disadvantaged conditions followed by public services (ADI entitlement)',
+                'If you can work and none of these conditions apply in your household, consider SFL: €500 per month, ISEE up to €10,140, for 12 months, extendable by another 12 if you are still attending a course',
                 'Submit the application online on the INPS website',
                 'Register on the SIISL portal and sign the PAD (Patto di Attivazione Digitale — digital activation agreement)',
             ],
@@ -514,15 +567,43 @@ export const EN_MODULO_23: EnglishModuleTranslation = {
             ],
             sources: [
                 {
-                    title: 'Assegno di Inclusione (in Italian)',
+                    title: 'Inclusion Allowance (ADI, in Italian)',
                     organization: 'INPS',
-                    usedFor: 'ADI details',
+                    usedFor: 'Requirements, duration, renewal and reporting work',
+                },
+                {
+                    title: 'Support for Training and Work (SFL, in Italian)',
+                    organization: 'INPS',
+                    usedFor: 'Amount, duration and members of ADI households',
+                },
+                {
+                    title: 'Inclusion Allowance: no more gap month (in Italian)',
+                    organization: 'INPS',
+                    usedFor: 'Renewal in 2026',
+                },
+            ],
+            faqs: [
+                {
+                    q: 'How do I renew the Inclusion Allowance after 18 months?',
+                    a: 'With a new application to INPS, from the month after the last payment. The renewal lasts 12 months. Since 2026 there is no longer a one-month gap, but the first month of the renewal is paid at 50%.',
+                },
+                {
+                    q: 'ADI-Com ridotto or esteso: which one do I send?',
+                    a: 'The ridotto (short form) with the application, if someone in the household already works or has finished a job that does not appear in the ISEE for the whole year. The esteso (full form) when a job starts or changes while you receive ADI: within 30 days for employment, by the day before it starts for self-employment.',
+                },
+                {
+                    q: 'If I find a job, do I lose ADI?',
+                    a: 'Not straight away. As long as the household’s new earnings from work do not exceed 3,000 euros gross a year, the allowance does not change. But if you do not report an employed job the payment stops and, three months after it started, you lose ADI; if it is self-employment, you lose it straight away.',
+                },
+                {
+                    q: 'My household receives ADI: can I also apply for SFL?',
+                    a: 'Yes, if you are not counted in the ADI calculation and you choose to join the work programmes without being required to. The same person cannot be paid for both.',
                 },
             ],
             checklist: [
                 'Check your ISEE (ADI threshold €10,140)',
-                'Check whether the household includes minors, disabled people or people over 60 (ADI entitlement)',
-                'If you are employable with no fragilities in the family, consider SFL (€500 per month, ISEE up to €10,140, for max 12 months)',
+                'Check whether the household includes minors, people with disabilities, people aged at least 60, or people in disadvantaged conditions followed by public services (ADI entitlement)',
+                'If you can work and none of these conditions apply in your household, consider SFL: €500 per month, ISEE up to €10,140, for 12 months, extendable by another 12 if you are still attending a course',
                 'Submit the application online on the INPS website',
                 'Register on the SIISL portal and sign the PAD (Patto di Attivazione Digitale — digital activation agreement)',
             ],

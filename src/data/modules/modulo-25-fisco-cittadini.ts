@@ -147,12 +147,12 @@ export const modulo_25_fisco_cittadini: Module = {
             summary: 'Come ricevere i soldi se il tuo 730 è a credito o se hai diritto a un rimborso d\'imposta.',
             status: 'published',
             qualityGatePassed: true,
-            lastReviewedAt: '2026-05-16',
+            lastReviewedAt: '2026-12-23',
             mainEntity: 'Agenzia delle Entrate',
             steps: [
                 'Se hai un datore di lavoro, il rimborso arriva direttamente in busta paga (solitamente a luglio)',
                 'Se non hai un sostituto d\'imposta, l\'Agenzia ti pagherà direttamente',
-                'Comunica il tuo IBAN sul sito dell\'Agenzia per accelerare i tempi ed evitare assegni postali',
+                'Comunica il tuo IBAN sul sito dell’Agenzia per accelerare i tempi ed evitare gli assegni: il conto deve essere intestato a te',
                 'Controlla lo stato del rimborso nel tuo Cassetto Fiscale'
             ],
             dontDo: [
@@ -172,7 +172,49 @@ export const modulo_25_fisco_cittadini: Module = {
                     type: 'official',
                     usedFor: 'Modalità di rimborso',
                     lastCheckedAt: '2026-11-25'
-                }
+                },
+                {
+                    title: 'Rimborsi: domande frequenti',
+                    organization: 'Agenzia delle Entrate',
+                    url: 'https://www.agenziaentrate.gov.it/portale/faq-richrimb-generico',
+                    type: 'official',
+                    usedFor: 'Assegno, IBAN ed eredi',
+                    lastCheckedAt: '2026-12-23',
+                },
+                {
+                    title: 'Rimborsi: che cosa fare se il pagamento non riesce',
+                    organization: 'Agenzia delle Entrate',
+                    url: 'https://www.agenziaentrate.gov.it/portale/schede/rimborsi/richiesta-rimborso/cosa-fare',
+                    type: 'official',
+                    usedFor: 'Secondo pagamento e cartelle',
+                    lastCheckedAt: '2026-12-23',
+                },
+                {
+                    title: 'Pagare attraverso una compensazione',
+                    organization: 'Agenzia delle Entrate-Riscossione',
+                    url: 'https://www.agenziaentrateriscossione.gov.it/it/i-servizi-di-ader-a-portata-di-click/parte-seconda-quali-sono-i-servizi-di-ader/pagare-attraverso-una-compensazione/',
+                    type: 'official',
+                    usedFor: 'Proposta di compensazione, 60 giorni e pignoramento',
+                    lastCheckedAt: '2026-12-23',
+                },
+            ],
+            faqs: [
+                {
+                    q: 'Non ho dato l’IBAN: come mi arriva il rimborso?',
+                    a: 'Con un assegno di Poste Italiane, spedito per raccomandata. Hai 60 giorni dalla data di emissione per incassarlo in un ufficio postale o versarlo su un conto a tuo nome.',
+                },
+                {
+                    q: 'L’assegno del rimborso è scaduto: ho perso i soldi?',
+                    a: 'No, l’Agenzia prova da sola a pagarti una seconda volta. Se non incassi neanche quella, devi presentare una domanda al tuo ufficio.',
+                },
+                {
+                    q: 'Mio padre è morto: il suo rimborso arriva agli eredi?',
+                    a: 'Sì. Se avete presentato la dichiarazione di successione e non c’è un testamento, ognuno riceve da solo la sua quota. Negli altri casi l’ufficio chiede i documenti che provano che siete eredi.',
+                },
+                {
+                    q: 'Ho cartelle non pagate: il rimborso arriva lo stesso?',
+                    a: 'Non subito, se in tutto superano 1.500 euro: prima l’Agenzia delle Entrate-Riscossione ti propone di usare il rimborso per pagarle. Se rifiuti o non rispondi entro 60 giorni può pignorare il rimborso, con altre spese a tuo carico.',
+                },
             ]
         },
         {
@@ -366,7 +408,7 @@ export const modulo_25_fisco_cittadini: Module = {
             summary: 'L\'accesso digitale è ormai l\'unico modo per gestire la propria posizione fiscale in autonomia.',
             status: 'published',
             qualityGatePassed: true,
-            lastReviewedAt: '2026-05-16',
+            lastReviewedAt: '2026-12-23',
             mainEntity: 'Agenzia delle Entrate',
             steps: [
                 'Ottieni SPID o usa la tua CIE con l\'app CieID',
@@ -390,7 +432,41 @@ export const modulo_25_fisco_cittadini: Module = {
                     type: 'official',
                     usedFor: 'Istruzioni accesso',
                     lastCheckedAt: '2026-05-16'
+                },
+                {
+                    title: 'Se usare il pc è complicato',
+                    organization: 'Agenzia delle Entrate',
+                    url: 'https://www.agenziaentrate.gov.it/portale/se-usare-il-pc-%C3%A8-complicato',
+                    type: 'official',
+                    usedFor: 'Persona di fiducia e delega a CAF e commercialisti',
+                    lastCheckedAt: '2026-12-23',
+                },
+                {
+                    title: 'Accedere all’area riservata',
+                    organization: 'Agenzia delle Entrate',
+                    url: 'https://assistenza.agenziaentrate.gov.it/portale/accedere-all-area-riservata',
+                    type: 'official',
+                    usedFor: 'Chi può ancora usare Fisconline',
+                    lastCheckedAt: '2026-12-23',
                 }
+            ],
+            faqs: [
+                {
+                    q: 'Posso entrare nell’area riservata al posto di mio padre?',
+                    a: 'Sì, se ti nomina persona di fiducia. Può farlo dalla sua area riservata, oppure con un modulo da mandare per PEC, portare in un ufficio o presentare in videochiamata. Poi entri con il tuo SPID o la tua CIE e scegli «Cambia utenza».',
+                },
+                {
+                    q: 'Quanto dura la nomina della persona di fiducia?',
+                    a: 'Fino alla data che lui indica, al massimo il 31 dicembre del secondo anno dopo l’attivazione. Se non indica nulla, scade il 31 dicembre dello stesso anno. Ognuno può avere una sola persona di fiducia.',
+                },
+                {
+                    q: 'Posso ancora usare le credenziali Fisconline?',
+                    a: 'No, se sei un cittadino senza partita IVA: dal 2021 servono SPID, CIE o CNS. Restano per chi ha una partita IVA, per chi è autorizzato a operare per altri e per i contribuenti stranieri.',
+                },
+                {
+                    q: 'Il CAF o il commercialista può vedere i miei dati fiscali?',
+                    a: 'Solo se gli dai una delega. Puoi darla al massimo a due intermediari: scade il 31 dicembre del quarto anno successivo e puoi toglierla quando vuoi, da «Il tuo profilo» nell’area riservata.',
+                },
             ]
         },
         {

@@ -105,7 +105,7 @@ export const EN_MODULO_19: EnglishModuleTranslation = {
             summary: 'How to pay fines through PagoPA, the IO app or town websites.',
             synthesis:
                 'Most fines can now be paid digitally through PagoPA. This guarantees that the payment is received and your position updated immediately.',
-            prerequisites: ['Report with an IUV code or a PagoPA notice', 'IO app or home banking access'],
+            prerequisites: ['Report with a PagoPA notice (QR code or Notice Code)', 'IO app or home banking access'],
             whenToDo: 'Within 5 days for the 30% discount, or within 60 days for the full amount.',
             doNow: [
                 'Scan the QR code on the PagoPA notice with the IO app or your bank app.',
@@ -145,7 +145,7 @@ export const EN_MODULO_19: EnglishModuleTranslation = {
             practicalDisclaimer:
                 'Online payments made on public holidays or after the bank cut-off time are recorded on the next working day.',
             checklist: [
-                'IUV code found',
+                'QR code or Notice Code found',
                 'Correct amount entered',
                 'Transaction confirmed',
                 'Receipt downloaded',
@@ -153,14 +153,42 @@ export const EN_MODULO_19: EnglishModuleTranslation = {
             ],
             sources: [
                 {
-                    title: 'How to pay with PagoPA',
-                    organization: 'PagoPA S.p.A.',
-                    usedFor: 'Instructions on the national payment system',
+                    title: 'Paying with pagoPA (in Italian)',
+                    organization: 'pagoPA S.p.A.',
+                    usedFor: 'Ways to pay online and in person',
                 },
                 {
-                    title: 'IO app services',
-                    organization: 'App IO',
-                    usedFor: 'Fines and payments integration',
+                    title: 'Highway Code, art. 202 (in Italian)',
+                    organization: 'Normattiva',
+                    usedFor: '30% discount and deadlines',
+                },
+                {
+                    title: 'Highway Code, art. 202-bis (in Italian)',
+                    organization: 'Normattiva',
+                    usedFor: 'Paying in instalments',
+                },
+                {
+                    title: 'Highway Code, art. 203 (in Italian)',
+                    organization: 'Normattiva',
+                    usedFor: 'Appeals and unpaid fines',
+                },
+            ],
+            faqs: [
+                {
+                    q: 'I am paying the fine online on the fifth day: do I still get the 30% discount?',
+                    a: 'Yes, if the money reaches the public body within two days of the deadline. But there is no discount when the offence carries a driving licence suspension or confiscation of the vehicle.',
+                },
+                {
+                    q: 'Can I pay a fine in instalments?',
+                    a: 'Yes, if the report exceeds 200 euros and the family’s taxable income does not exceed 10,628.16 euros, plus 1,032.91 euros for each relative living with you. Apply within 30 days of receiving the fine: to the municipality if it was issued by the local police, to the prefect if it was issued by the Polizia or Carabinieri. By doing so you give up the right to appeal; if you get no reply within 90 days, the application is rejected.',
+                },
+                {
+                    q: 'Can I still appeal after paying the fine?',
+                    a: 'No, payment closes the matter. If the report takes away points, you lose them even if you paid straight away.',
+                },
+                {
+                    q: 'More than 60 days have passed and I have neither paid the fine nor appealed: how much do I owe?',
+                    a: 'Half of the maximum set for that offence, plus costs: much more than you would have paid on time. Ask the office that issued the report for the updated amount.',
                 },
             ],
         },
@@ -355,6 +383,29 @@ export const EN_MODULO_19: EnglishModuleTranslation = {
                     title: 'Article 126-bis of the Highway Code (points and driver details, in Italian)',
                     organization: 'Normattiva',
                     usedFor: 'Deadline and penalty for the driver’s details',
+                },
+                {
+                    title: 'Points-based driving licence (in Italian)',
+                    organization: 'Ministry of Infrastructure and Transport',
+                    usedFor: 'Errors in the balance, notices and recovery courses',
+                },
+            ],
+            faqs: [
+                {
+                    q: 'Why is my points balance not up to date?',
+                    a: 'Points are deducted only after you have paid, after appeals have ended or after the time limit for appealing has passed. From then on the police have 30 days to record the loss.',
+                },
+                {
+                    q: 'My points balance is wrong: who do I contact?',
+                    a: 'The police office that issued the report: it is the only one that can correct the score, including when you won your appeal and the points have not come back.',
+                },
+                {
+                    q: 'How many points do I recover with a course?',
+                    a: '6 with A and B licences, 9 with professional ones such as C, D and CQC. You can enrol only if you have at least one point left.',
+                },
+                {
+                    q: 'Am I notified when I lose points?',
+                    a: 'Since 1 October 2020 the letter is no longer sent to your home. You receive an email only if you are registered on the Portale dell’Automobilista, where you can also find the notice as a PDF.',
                 },
             ],
         },

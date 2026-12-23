@@ -334,9 +334,37 @@ export const EN_MODULO_13: EnglishModuleTranslation = {
             ],
             sources: [
                 {
-                    title: 'Registration of tenancy agreements (in Italian)',
+                    title: 'Registering a new tenancy agreement (in Italian)',
                     organization: 'Agenzia delle Entrate',
-                    usedFor: 'RLI Web registration instructions',
+                    usedFor: 'Who has to register and when',
+                },
+                {
+                    title: 'Registering the contract: frequently asked questions (in Italian)',
+                    organization: 'Agenzia delle Entrate',
+                    usedFor: 'Rejected RLI form and cadastral data',
+                },
+                {
+                    title: 'Resolution no. 56 of 13 October 2025 (in Italian)',
+                    organization: 'Agenzia delle Entrate',
+                    usedFor: 'Penalties for late registration',
+                },
+            ],
+            faqs: [
+                {
+                    q: 'Can the tenant register the rental contract?',
+                    a: 'Yes. If the landlord does not do it you can register it yourself, online or at any Agenzia delle Entrate office.',
+                },
+                {
+                    q: 'Why was my RLI form rejected?',
+                    a: 'Often because of a mistake in the cadastral data, in section C (quadro C). Compare them with the cadastral record (visura), which the landlord can download free from the Agenzia delle Entrate website, and send the form again.',
+                },
+                {
+                    q: 'I am registering the rental after the 30 days: how much do I pay?',
+                    a: 'If you register within another 30 days the penalty is 45% of the tax due, with a minimum of 150 euros; later it rises to 120%, with a minimum of 250 euros. If you pay the tax year by year, it is calculated on the first year only. If you put things right yourself through “ravvedimento” (voluntary correction) it can be reduced.',
+                },
+                {
+                    q: 'Do I also have to register a rental of a few weeks?',
+                    a: 'No, if in one year the rentals between the two of you do not exceed 30 days in total.',
                 },
             ],
             newcomersNote:
@@ -1034,10 +1062,10 @@ export const EN_MODULO_13: EnglishModuleTranslation = {
                 'Registry enrolment in the municipality where you normally stay so essential civic rights remain protected.',
             whenToDo: 'When living rough, in shelters or in severe housing insecurity.',
             scenario:
-                'You lost your housing and stay in temporary accommodation. Without Anagrafe residence you cannot keep a GP, vote or receive official post.',
+                'You lost your housing and stay in temporary accommodation. Without registered residence it is hard to have a family doctor, vote or receive official post.',
             steps: [
                 'Identify the Comune where you habitually stay',
-                'Go to the municipal Anagrafe office or local Social Services',
+                'Go to the municipal Anagrafe office or local Social Services: this application cannot be made on the ANPR portal',
                 'Declare no fixed address and ask to register under a “via fittizia” (virtual street such as Via della Casa Comunale)',
                 'Provide a reliable contact address or desk to receive official notifications',
             ],
@@ -1067,7 +1095,6 @@ export const EN_MODULO_13: EnglishModuleTranslation = {
             whoCanHelp: [
                 'Municipal Social Services',
                 'Homeless-rights associations (such as Avvocato di Strada)',
-                'Local Ombudsperson for persons deprived of liberty / social rights desks',
             ],
             checklist: [
                 'Habitual municipality identified',
@@ -1078,9 +1105,32 @@ export const EN_MODULO_13: EnglishModuleTranslation = {
             ],
             sources: [
                 {
-                    title: 'Municipal registration of persons with no fixed address (in Italian)',
-                    organization: 'Ministry of the Interior',
-                    usedFor: 'Official Anagrafe circulars and law',
+                    title: 'Registering residence by domicile: people with no fixed address (in Italian)',
+                    organization: 'Istat',
+                    usedFor: 'Proof of domicile, Social Services and checks',
+                },
+                {
+                    title: 'L. 1228/1954, art. 2 (in Italian)',
+                    organization: 'Normattiva',
+                    usedFor: 'Residence in the Comune of domicile',
+                },
+            ],
+            faqs: [
+                {
+                    q: 'In which Comune can I apply for residence if I have no home?',
+                    a: 'The one where your ties are: work, a doctor, a relative, an organisation that supports you, or even just the place where you usually live. You do not need a real address. The Comune where you were born (or your parents, if you were born abroad) counts only if you cannot prove any ties.',
+                },
+                {
+                    q: 'Do I need to be supported by Social Services to get residence?',
+                    a: 'No, and the Comune cannot refuse your application for that reason. A report from them does help, though: on its own it is enough to prove where your ties are.',
+                },
+                {
+                    q: 'How do I prove that I have ties with that Comune?',
+                    a: 'With a membership card from an organisation, an employment contract, enrolment on a course, a bank account or a PO box in the area. If you have none of these, explain where you usually stay: the Comune must check it.',
+                },
+                {
+                    q: 'Without a home, how long does it take to get residence?',
+                    a: 'Registration is made within two working days and counts from the day you apply. The Comune then has 45 days for its checks: if it does not write to you in that time, the registration is confirmed.',
                 },
             ],
         },

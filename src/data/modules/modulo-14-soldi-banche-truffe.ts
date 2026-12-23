@@ -86,33 +86,35 @@ export const modulo_14_soldi_banche_truffe: Module = {
             summary: 'Procedura formale per contestare pagamenti fraudolenti e richiedere il rimborso alla banca.',
             status: 'published',
             qualityGatePassed: true,
-            lastReviewedAt: '2026-12-13',
+            lastReviewedAt: '2026-12-23',
             mainEntity: 'Arbitro Bancario Finanziario',
             synthesis: 'La banca deve rimborsarti le operazioni che non hai autorizzato. Può trattenere al massimo 50€ in alcuni casi di carta smarrita o rubata, e nulla se non potevi accorgertene prima; non rimborsa in caso di dolo o colpa grave (D.Lgs. 11/2010).',
             whenToDo: 'Subito, appena scopri l’addebito. Il termine di legge per disconoscere un’operazione è di 13 mesi dalla data dell’addebito; la banca rimborsa entro il primo giorno lavorativo successivo al disconoscimento, salvo dolo o colpa grave.',
             scenario: 'Hai bloccato la carta per clonazione e ora devi formalizzare la richiesta per riavere indietro i 200€ che ti hanno sottratto.',
-            prerequisites: ['Aver già bloccato la carta (e l\'accesso all\'home banking, se la frode è partita da lì)', 'Aver sporto denuncia'],
-            whatToPrepare: ['Copia della denuncia alle autorità', 'Codice di blocco della carta', 'Modulo di disconoscimento (fornito dalla banca)', 'Estratto conto con l\'operazione evidenziata', 'Screenshot completi di SMS, email o messaggi ingannevoli che hai ricevuto (in caso di phishing)'],
+            prerequisites: [
+                'Aver già bloccato la carta (e l’accesso all’home banking, se la frode è partita da lì)',
+            ],
+            whatToPrepare: ['Copia della denuncia, se l’hai già fatta', 'Codice di blocco della carta', 'Modulo di disconoscimento (fornito dalla banca)', 'Estratto conto con l\'operazione evidenziata', 'Screenshot completi di SMS, email o messaggi ingannevoli che hai ricevuto (in caso di phishing)'],
             estimatedCosts: 'Gratuito',
             timeToComplete: '30 minuti per la pratica; la banca deve rimborsare entro il giorno lavorativo successivo, salvo sospetto di frode',
             steps: [
-                'Recati presso una caserma (Carabinieri o Polizia) per sporgere denuncia',
                 'Scarica il modulo di disconoscimento dal sito della tua banca o richiedilo in filiale',
-                'Compila il modulo indicando data, ora, importo e tipologia dell\'operazione fraudolenta',
-                'Allega la copia della denuncia e del tuo documento di identità',
-                'Invia tutto via PEC o raccomandata A/R alla banca, oppure consegnalo a mano in filiale facendoti timbrare una copia per ricevuta'
+                'Compila il modulo indicando data, ora, importo e tipologia dell’operazione fraudolenta',
+                'Allega il documento di identità e, se l’hai già fatta, la copia della denuncia',
+                'Invia tutto via PEC o raccomandata A/R alla banca, oppure consegnalo a mano in filiale facendoti timbrare una copia per ricevuta',
+                'Fai denuncia a Polizia o Carabinieri: non è obbligatoria per il rimborso, ma la banca può chiedertela in seguito',
             ],
             doNow: [
+                'Invia il modulo di disconoscimento via PEC',
                 'Fai la denuncia alle autorità',
-                'Invia il modulo di disconoscimento via PEC'
             ],
             dontDo: [
                 'Non inviare la richiesta tramite semplice email ordinaria',
                 'Non aspettare: contesta subito, e comunque entro 13 mesi dall\'addebito'
             ],
             commonErrors: [
-                'Non allegare la denuncia (obbligatoria per il rimborso)',
-                'Dimenticare di firmare il modulo'
+                'Rimandare la contestazione perché non hai ancora fatto denuncia',
+                'Dimenticare di firmare il modulo',
             ],
             ifYouHaveProblems: [
                 'Se la banca rifiuta il rimborso o non risponde entro 15 giorni lavorativi, puoi fare ricorso online all\'ABF. Ricorda che spetta alla banca dimostrare un\'eventuale tua colpa grave (D.Lgs. 11/2010)'
@@ -125,20 +127,54 @@ export const modulo_14_soldi_banche_truffe: Module = {
                 }
             ],
             checklist: [
-                'Denuncia effettuata',
                 'Modulo compilato e firmato',
                 'Invio tracciabile effettuato (PEC/Raccomandata)',
-                'Copia di tutta la documentazione salvata'
+                'Copia di tutta la documentazione salvata',
+                'Denuncia effettuata',
             ],
             sources: [
                 {
-                    title: 'Come contestare un\'operazione',
-                    organization: 'Arbitro Bancario Finanziario',
-                    url: 'https://www.arbitrobancariofinanziario.it/',
+                    title: 'Operazioni di pagamento non autorizzate',
+                    organization: 'Banca d’Italia',
+                    url: 'https://economiapertutti.bancaditalia.it/notizie-e-rubriche/notizie/operazioni-di-pagamento-non-autorizzate/',
                     type: 'official',
-                    usedFor: 'Regole di rimborso',
-                    lastCheckedAt: '2026-05-14'
-                }
+                    usedFor: 'Rimborso, denuncia e riaddebito',
+                    lastCheckedAt: '2026-12-23',
+                },
+                {
+                    title: 'D.Lgs. 11/2010, art. 10',
+                    organization: 'Normattiva',
+                    url: 'https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2010-01-27;11~art10',
+                    type: 'official',
+                    usedFor: 'Che cosa deve dimostrare la banca',
+                    lastCheckedAt: '2026-12-23',
+                },
+                {
+                    title: 'ABF in parole semplici',
+                    organization: 'Arbitro Bancario Finanziario',
+                    url: 'https://www.arbitrobancariofinanziario.it/presentare-ricorso/guide-e-moduli/abf-in-parole-semplici.pdf',
+                    type: 'official',
+                    usedFor: 'Costo e termini del ricorso',
+                    lastCheckedAt: '2026-12-23',
+                },
+            ],
+            faqs: [
+                {
+                    q: 'Devo per forza fare denuncia perché la banca mi rimborsi?',
+                    a: 'No. La legge non la richiede e la banca non può pretenderla per aprire la pratica, anche se può chiederla più avanti.',
+                },
+                {
+                    q: 'La banca dice che è stato usato il mio codice: perdo il rimborso?',
+                    a: 'Non per questo. L’uso del codice, da solo, non dimostra che hai autorizzato il pagamento o che sei stato imprudente: la frode o la colpa grave deve provarla la banca.',
+                },
+                {
+                    q: 'La banca mi ha già rimborsato: può riprendersi i soldi?',
+                    a: 'Sì, se dopo i controlli conclude che hai agito con frode o colpa grave, per esempio dando i tuoi codici a qualcuno. Se non sei d’accordo puoi fare reclamo e poi ricorso.',
+                },
+                {
+                    q: 'Quanto costa il ricorso all’Arbitro Bancario Finanziario?',
+                    a: '20 euro, che la banca ti restituisce se hai ragione anche solo in parte. Non serve un avvocato. Hai 12 mesi di tempo dal reclamo alla banca.',
+                },
             ]
         },
         {
@@ -152,9 +188,9 @@ export const modulo_14_soldi_banche_truffe: Module = {
             summary: 'Azioni immediate da compiere nei primi minuti dopo aver inviato denaro a un truffatore tramite bonifico.',
             status: 'published',
             qualityGatePassed: true,
-            lastReviewedAt: '2026-05-14',
+            lastReviewedAt: '2026-12-23',
             mainEntity: 'Polizia Postale',
-            synthesis: 'La velocità è tutto: un bonifico ordinario può essere revocato in poche ore, uno istantaneo richiede un "recall" immediato.',
+            synthesis: 'La velocità è tutto: un bonifico ordinario si può revocare solo finché non è stato eseguito. Quello istantaneo è irrevocabile: puoi solo chiedere subito alla banca il richiamo («recall»).',
             whenToDo: 'Immediatamente dopo aver realizzato che il destinatario è un truffatore.',
             scenario: 'Hai appena inviato un bonifico per un acquisto o per "aiutare un parente" e ti accorgi di essere stato ingannato.',
             prerequisites: ['Avere sottomano il TRN o CRO del bonifico'],
@@ -198,13 +234,47 @@ export const modulo_14_soldi_banche_truffe: Module = {
             ],
             sources: [
                 {
-                    title: 'Truffe tramite bonifico',
-                    organization: 'Polizia Postale',
-                    url: 'https://www.commissariatodips.it/',
+                    title: 'Bonifico istantaneo',
+                    organization: 'Banca d’Italia',
+                    url: 'https://economiapertutti.bancaditalia.it/aree-tematiche/pagamenti/bonifico-istantaneo/index.html',
                     type: 'official',
-                    usedFor: 'Consigli operativi',
-                    lastCheckedAt: '2026-05-14'
-                }
+                    usedFor: 'Perché non si può annullare',
+                    lastCheckedAt: '2026-12-23',
+                },
+                {
+                    title: 'Truffe nei pagamenti e cybersicurezza',
+                    organization: 'Banca d’Italia',
+                    url: 'https://economiapertutti.bancaditalia.it/aree-tematiche/pagamenti/truffe-nei-pagamenti-e-cybersicurezza/index.html',
+                    type: 'official',
+                    usedFor: 'Che cosa fare e quando spetta il rimborso',
+                    lastCheckedAt: '2026-12-23',
+                },
+                {
+                    title: 'Bonifici istantanei: vantaggi, rischi e tutele',
+                    organization: 'Banca d’Italia',
+                    url: 'https://economiapertutti.bancaditalia.it/notizie-e-rubriche/notizie/bonifici-istantanei-vantaggi-rischi-e-tutele/',
+                    type: 'official',
+                    usedFor: 'Quota di denaro restituita dalle banche',
+                    lastCheckedAt: '2026-12-23',
+                },
+                {
+                    title: 'Bonifico SEPA: revoca e recall',
+                    organization: 'Poste Italiane',
+                    url: 'https://www.poste.it/support-layer/postepay-poste-it/ppay/private/pages/bonifico-sepa/',
+                    type: 'official',
+                    usedFor: 'Termini e condizioni del richiamo',
+                    lastCheckedAt: '2026-12-23',
+                },
+            ],
+            faqs: [
+                {
+                    q: 'Che cos’è il recall di un bonifico? Funziona sempre?',
+                    a: 'No. È la richiesta di restituire i soldi che la tua banca manda a quella del destinatario, e riesce solo se lui accetta. Alle Poste, per esempio, va chiesto entro 10 giorni lavorativi dal bonifico.',
+                },
+                {
+                    q: 'Ho fatto io il bonifico al truffatore: la banca deve rimborsarmi?',
+                    a: 'Di solito no: il rimborso previsto dalla legge riguarda i pagamenti che non hai autorizzato, e l’Arbitro Bancario Finanziario non tratta quelli fatti con il tuo consenso. Chiedilo lo stesso: nella seconda metà del 2024 le banche hanno restituito il 29% delle somme perse con i bonifici truffa.',
+                },
             ]
         },
         {
@@ -218,7 +288,7 @@ export const modulo_14_soldi_banche_truffe: Module = {
             summary: 'Riconoscere le tecniche di "Vishing" (Voice Phishing) usate dai truffatori che fingono di essere operatori bancari.',
             status: 'published',
             qualityGatePassed: true,
-            lastReviewedAt: '2026-05-14',
+            lastReviewedAt: '2026-12-23',
             mainEntity: 'CERTFin',
             synthesis: 'La banca vera non ti chiederà mai codici OTP o di spostare soldi per "sicurezza".',
             whenToDo: 'Ogni volta che ricevi una chiamata inaspettata dalla "banca", anche se il numero sembra quello vero.',
@@ -281,7 +351,33 @@ export const modulo_14_soldi_banche_truffe: Module = {
                     type: 'official',
                     usedFor: 'Falsi SMS a nome Nexi e canale ufficiale di segnalazione',
                     lastCheckedAt: '2026-12-02'
+                },
+                {
+                    title: 'Blocco delle chiamate con numero falso',
+                    organization: 'AGCOM',
+                    url: 'https://www.agcom.it/comunicazione/comunicati-stampa/comunicato-stampa-63',
+                    type: 'official',
+                    usedFor: 'Quali chiamate vengono fermate e quali no',
+                    lastCheckedAt: '2026-12-23',
+                },
+                {
+                    title: 'Attenzione alle truffe tramite spoofing',
+                    organization: 'Polizia di Stato',
+                    url: 'https://www.poliziadistato.it/articolo/la-polizia-postale-informa--attenzione-alle-truffe-tramite-spoofing',
+                    type: 'official',
+                    usedFor: 'Numeri falsificati e finti agenti',
+                    lastCheckedAt: '2026-12-23',
                 }
+            ],
+            faqs: [
+                {
+                    q: 'Ora che i numeri falsi vengono bloccati, posso fidarmi di quello che leggo sul display?',
+                    a: 'No. Dal 19 novembre 2025 vengono fermate le chiamate dall’estero che mostrano un numero italiano, tranne quelle di chi è davvero in viaggio. Il trucco però può partire anche dall’Italia: il numero sul display non prova chi ti sta chiamando.',
+                },
+                {
+                    q: 'Mi passano la Polizia Postale come conferma: è vera?',
+                    a: 'No, fa parte della truffa. Sul display può comparire il numero vero di un ufficio di polizia, e ti invitano pure a controllarlo su Internet. Chiudi e chiama tu la banca o il 112.',
+                },
             ]
         },
         {
@@ -448,7 +544,7 @@ export const modulo_14_soldi_banche_truffe: Module = {
                 'Clicca su "Ho un problema" o "Contesta" nella pagina dell\'ordine',
                 'Segnala l\'utente al supporto clienti del marketplace',
                 'Salva tutta la chat (fai degli screenshot prima che l\'utente possa cancellarli o essere bloccato)',
-                'Se il danno è superiore a poche decine di euro, fai denuncia online alla Polizia Postale'
+                'Se il danno è superiore a poche decine di euro, fai denuncia alla Polizia Postale o ai Carabinieri'
             ],
             doNow: [
                 'Blocca il pagamento nell\'app del marketplace',
@@ -468,7 +564,7 @@ export const modulo_14_soldi_banche_truffe: Module = {
             officialLinksV2: [
                 {
                     sourceId: 'psSegnalaOnline',
-                    useWhen: 'Per sporgere denuncia se la piattaforma non risolve',
+                    useWhen: 'Per segnalare il venditore se la piattaforma non risolve: non sostituisce la denuncia',
                     beforeOpening: ['Prepara i dati del venditore e del pagamento']
                 }
             ],
@@ -573,7 +669,7 @@ export const modulo_14_soldi_banche_truffe: Module = {
             summary: 'Metodologia corretta per raccogliere prove digitali valide per una denuncia o una richiesta di rimborso.',
             status: 'published',
             qualityGatePassed: true,
-            lastReviewedAt: '2026-05-14',
+            lastReviewedAt: '2026-12-23',
             mainEntity: 'Polizia Postale',
             synthesis: 'Non cancellare nulla: gli screenshot e le ricevute sono le tue uniche armi legali.',
             whenToDo: 'Appena sospetti di essere vittima di una truffa, prima che il truffatore sparisca.',
@@ -607,7 +703,7 @@ export const modulo_14_soldi_banche_truffe: Module = {
             officialLinksV2: [
                 {
                     sourceId: 'psDenunceWeb',
-                    useWhen: 'Per iniziare la procedura di denuncia allegando le prove',
+                    useWhen: 'Per inviare una pre-denuncia: per ora è in prova solo in alcuni uffici del Lazio',
                     beforeOpening: ['Assicurati di avere tutti i file pronti']
                 }
             ],
@@ -619,13 +715,31 @@ export const modulo_14_soldi_banche_truffe: Module = {
             ],
             sources: [
                 {
-                    title: 'Conservazione delle prove informatiche',
+                    title: 'Denuncia per reati telematici',
                     organization: 'Polizia Postale',
-                    url: 'https://www.commissariatodips.it/',
+                    url: 'https://www.commissariatodips.it/special/denuncia-per-reati-telematici/index.html',
                     type: 'official',
-                    usedFor: 'Standard di prova',
-                    lastCheckedAt: '2026-05-14'
-                }
+                    usedFor: 'Pre-denuncia online e uffici in prova',
+                    lastCheckedAt: '2026-12-23',
+                },
+                {
+                    title: 'La querela',
+                    organization: 'Polizia di Stato',
+                    url: 'https://www.poliziadistato.it/articolo/1098/',
+                    type: 'official',
+                    usedFor: 'Termine e contenuto della querela',
+                    lastCheckedAt: '2026-12-23',
+                },
+            ],
+            faqs: [
+                {
+                    q: 'Dove si denuncia una truffa online?',
+                    a: 'In un ufficio della Polizia di Stato, anche della Polizia Postale, o dai Carabinieri. La pre-denuncia online della Polizia per ora è in prova solo in alcuni uffici del Lazio, e va comunque confermata di persona entro 48 ore.',
+                },
+                {
+                    q: 'Quanto tempo ho per fare querela?',
+                    a: 'Tre mesi da quando scopri la truffa. Di solito, senza querela, il colpevole non viene processato: scrivi quindi in modo chiaro che chiedi di punirlo.',
+                },
             ]
         },
         {

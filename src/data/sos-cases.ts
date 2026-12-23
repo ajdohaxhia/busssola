@@ -374,7 +374,7 @@ export const SOS_CASES: SosCase[] = [
         ],
         doNow: [
             'Cambia password home banking da un altro dispositivo.',
-            'Denuncia: serve per il rimborso.',
+            'Fai denuncia: non è obbligatoria per il rimborso, ma la banca può chiedertela.',
             'Polizia Postale per la segnalazione.',
         ],
         doNot: ['Non richiamare il numero del SMS', 'Non dare altri OTP'],

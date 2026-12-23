@@ -21,13 +21,13 @@ export const modulo_26_poste_pagamenti: Module = {
             summary: 'Tutto quello che devi sapere per pagare tasse, multe e rette scolastiche online o sul territorio con il sistema PagoPA.',
             status: 'published',
             qualityGatePassed: true,
-            lastReviewedAt: '2026-05-16',
+            lastReviewedAt: '2026-12-23',
             mainEntity: 'pagoPA S.p.A.',
             synthesis: 'Sistema unico di pagamenti verso la Pubblica Amministrazione, tracciabile e sicuro.',
             whenToDo: 'Quando ricevi un avviso di pagamento con il logo PagoPA (multe, TARI, bollo auto, mense).',
             steps: [
                 'Inquadra il QR code sull\'avviso con l\'App IO o con la tua App bancaria',
-                'In alternativa, inserisci il codice IUV (Identificativo Unico di Versamento) sul sito dell\'ente',
+                'In alternativa, scrivi il Codice Avviso e il Codice Fiscale dell’Ente Creditore sul sito di pagoPA o nell’app della banca',
                 'Scegli il metodo di pagamento (carta, conto corrente, punti vendita)',
                 'Conserva la ricevuta digitale che vale come quietanza di pagamento'
             ],
@@ -37,20 +37,50 @@ export const modulo_26_poste_pagamenti: Module = {
             ],
             checklist: [
                 'Logo PagoPA verificato',
-                'Codice IUV inserito correttamente',
+                'Codice Avviso inserito correttamente',
                 'Pagamento effettuato',
                 'Ricevuta scaricata e salvata'
             ],
             officialLinks: ['https://www.pagopa.gov.it/'],
             sources: [
                 {
-                    title: 'Cos\'è pagoPA',
+                    title: 'Avviso di pagamento non trovato',
                     organization: 'pagoPA S.p.A.',
-                    url: 'https://www.pagopa.gov.it/',
+                    url: 'https://assistenza.pagopa.gov.it/hc/it/articles/31958823493393-Avviso-di-pagamento-non-trovato',
                     type: 'official',
-                    usedFor: 'Descrizione servizio',
-                    lastCheckedAt: '2026-05-16'
-                }
+                    usedFor: 'Cause dell’errore e chi contattare',
+                    lastCheckedAt: '2026-12-23',
+                },
+                {
+                    title: 'Come sapere se il pagamento è andato a buon fine',
+                    organization: 'pagoPA S.p.A.',
+                    url: 'https://assistenza.pagopa.gov.it/hc/it/articles/31958822685585-Come-sapere-se-il-pagamento-%C3%A8-andato-a-buon-fine',
+                    type: 'official',
+                    usedFor: 'Controllo di un avviso già pagato',
+                    lastCheckedAt: '2026-12-23',
+                },
+                {
+                    title: 'Contestazioni sui pagamenti pagoPA',
+                    organization: 'pagoPA S.p.A.',
+                    url: 'https://assistenza.pagopa.gov.it/hc/it/articles/40847946287761-Contestazioni-Pagamenti-pagoPA',
+                    type: 'official',
+                    usedFor: 'Chi rimborsa un pagamento sbagliato',
+                    lastCheckedAt: '2026-12-23',
+                },
+            ],
+            faqs: [
+                {
+                    q: 'L’avviso pagoPA risulta «non trovato»: chi può risolvere?',
+                    a: 'L’ente che ti chiede i soldi: i suoi recapiti sono sull’avviso, in alto a sinistra. Prima ricontrolla i dati che hai scritto. Se sono giusti, l’ente può aver tolto l’avviso perché è scaduto o già pagato.',
+                },
+                {
+                    q: 'Come so se un avviso è già stato pagato?',
+                    a: 'Inquadralo di nuovo con l’app IO o sul sito di pagoPA. Se il pagamento è riuscito leggi «Questo avviso è stato già pagato!»; se non compare, è ancora da pagare.',
+                },
+                {
+                    q: 'Ho pagato un avviso per errore: chi mi rimborsa?',
+                    a: 'L’ente che ha ricevuto i soldi. pagoPA fa solo da tramite: non incassa gli importi e non li restituisce.',
+                },
             ]
         },
         {
@@ -428,13 +458,13 @@ export const modulo_26_poste_pagamenti: Module = {
             whenToDo: 'Quando hai un foglio in mano e devi decidere come pagarlo.',
             steps: [
                 'Cerca il logo PagoPA (due frecce che si incontrano): se c\'è, usa PagoPA',
-                'Cerca il codice numerico a 18 cifre (IUV): tipico di PagoPA',
+                'Cerca il Codice Avviso, di 18 cifre: è tipico di PagoPA',
                 'Se trovi un numero di conto corrente postale (es. 12345678) è un bollettino classico',
                 'I bollettini bianchi vanno compilati a mano, quelli premarcati hanno già i tuoi dati'
             ],
             checklist: [
                 'Logo identificato',
-                'Codice IUV o CC individuato',
+                'Codice Avviso o conto corrente individuato',
                 'Metodo di pagamento scelto (App vs Tabaccaio)',
                 'Quietanza ottenuta'
             ],
@@ -504,14 +534,14 @@ export const modulo_26_poste_pagamenti: Module = {
             summary: 'Come leggere un IBAN e come essere sicuri di non inviare soldi al destinatario sbagliato.',
             status: 'published',
             qualityGatePassed: true,
-            lastReviewedAt: '2026-05-16',
+            lastReviewedAt: '2026-12-23',
             synthesis: 'Struttura dell\'International Bank Account Number e controlli di sicurezza pre-invio.',
             whenToDo: 'Prima di confermare un bonifico, specialmente se è la prima volta verso quel destinatario.',
             steps: [
-                'Verifica che l\'IBAN inizi con "IT" per l\'Italia',
-                'Usa un calcolatore di IBAN online per verificare la correttezza formale del codice',
+                'Verifica che l’IBAN inizi con «IT» per l’Italia',
                 'Inserisci correttamente il nome del destinatario (beneficiario)',
-                'Controlla bene la causale: è fondamentale per rintracciare il pagamento'
+                'Leggi l’avviso della banca prima di confermare: ti dice se nome e IBAN corrispondono',
+                'Controlla bene la causale: è fondamentale per rintracciare il pagamento',
             ],
             dontDo: [
                 'Non fidarti di IBAN inviati via SMS o mail senza una conferma vocale (rischio truffa Man-in-the-mail)',
@@ -526,13 +556,43 @@ export const modulo_26_poste_pagamenti: Module = {
             ],
             sources: [
                 {
-                    title: 'Sicurezza pagamenti',
-                    organization: 'Banca d\'Italia',
-                    url: 'https://www.bancaditalia.it/',
+                    title: 'Nuove regole sui bonifici contro le truffe',
+                    organization: 'Banca d’Italia',
+                    url: 'https://economiapertutti.bancaditalia.it/notizie-e-rubriche/notizie/entrano-in-vigore-nuove-regole-sui-bonifici-per-aiutarci-contro-le-truffe/',
                     type: 'official',
-                    usedFor: 'Standard di sicurezza',
-                    lastCheckedAt: '2026-05-16'
-                }
+                    usedFor: 'Controllo tra nome e IBAN',
+                    lastCheckedAt: '2026-12-23',
+                },
+                {
+                    title: 'Il bonifico',
+                    organization: 'Banca d’Italia',
+                    url: 'https://economiapertutti.bancaditalia.it/aree-tematiche/pagamenti/bonifico/index.html',
+                    type: 'official',
+                    usedFor: 'IBAN sbagliato e valore della ricevuta',
+                    lastCheckedAt: '2026-12-23',
+                },
+                {
+                    title: 'D.Lgs. 11/2010, art. 24',
+                    organization: 'Normattiva',
+                    url: 'https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2010-01-27;11~art24',
+                    type: 'official',
+                    usedFor: 'Obblighi della banca se l’IBAN è sbagliato',
+                    lastCheckedAt: '2026-12-23',
+                },
+            ],
+            faqs: [
+                {
+                    q: 'La banca mi avvisa che nome e IBAN non corrispondono: che cosa faccio?',
+                    a: 'Fermati e chiedi conferma al destinatario, usando un contatto che avevi già. Dal 9 ottobre 2025 questo controllo è obbligatorio per i bonifici ordinari e istantanei: se la banca non lo fa e i soldi vanno alla persona sbagliata, deve rimborsarti.',
+                },
+                {
+                    q: 'Ho sbagliato IBAN: riavrò i soldi?',
+                    a: 'Se l’IBAN non esiste, il bonifico non parte. Se è di un’altra persona avvisa subito la banca: non è responsabile dell’errore, ma deve provare a recuperare i soldi. Se non ci riesce, chiedile per iscritto le informazioni che ti servono per farteli restituire.',
+                },
+                {
+                    q: 'Mi hanno mandato la ricevuta del bonifico: posso spedire l’oggetto?',
+                    a: 'Aspetta di vedere i soldi sul conto. La ricevuta con il numero CRO non prova che siano arrivati: il bonifico può essere ancora revocato.',
+                },
             ]
         },
         {
@@ -589,41 +649,83 @@ export const modulo_26_poste_pagamenti: Module = {
             summary: 'Risparmia tempo e soldi: per molti documenti non serve andare in ufficio, basta una tua dichiarazione firmata.',
             status: 'published',
             qualityGatePassed: true,
-            lastReviewedAt: '2026-05-16',
+            lastReviewedAt: '2026-12-23',
             mainEntity: 'Ministro per la Pubblica Amministrazione',
             synthesis: 'Dichiarazione sostitutiva di certificazione prevista dal DPR 445/2000.',
-            whenToDo: 'Per dichiarare residenza, stato di famiglia, titolo di studio o nascita verso uffici pubblici o gestori di servizi pubblici.',
+            whenToDo: 'Per dichiarare residenza, stato di famiglia, titolo di studio o nascita a uffici pubblici, gestori di servizi pubblici e privati come le banche.',
             steps: [
                 'Scarica un modulo di autocertificazione (es. dal sito ANPR o dal sito del tuo Comune)',
                 'Compila i campi con i tuoi dati reali',
                 'Firma il documento (non serve la marca da bollo)',
-                'Ricorda: la Pubblica Amministrazione è OBBLIGATA ad accettarla al posto dei certificati'
+                'Ricorda: gli uffici pubblici devono accettarla al posto dei certificati e, dal 2020, anche i privati'
             ],
             doNow: [
                 'Scarica il certificato/autocertificazione dall\'ANPR con SPID',
-                'Verifica se il destinatario è un ufficio pubblico'
+                'Verifica che il certificato richiesto si possa sostituire'
             ],
             dontDo: [
                 'Non dichiarare il falso: è un reato penale',
-                'Non usare l\'autocertificazione verso i privati (banche, assicurazioni) a meno che non lo accettino esplicitamente'
+                'Non usarla al posto dei certificati medici: non vale'
             ],
             checklist: [
                 'Modulo corretto scelto',
                 'Dati anagrafici completi',
                 'Firma autografa apposta',
                 'Documento d\'identità pronto da esibire/allegare',
-                'Verifica che il destinatario sia un ente pubblico o gestore di pubblico servizio'
+                'Se la consegni a un privato, consenso al controllo dei dati firmato'
             ],
             officialLinks: ['https://www.anagrafenazionale.interno.it/area-cittadino/certificati/'],
             sources: [
                 {
-                    title: 'Dichiarazioni sostitutive',
-                    organization: 'Dipartimento della Funzione Pubblica',
-                    url: 'https://www.funzionepubblica.gov.it/',
+                    title: 'Compilare un’autocertificazione',
+                    organization: 'Comune di Torino',
+                    url: 'https://www.comune.torino.it/servizi/compilare-unautocertificazione',
                     type: 'official',
-                    usedFor: 'Riferimento normativo',
-                    lastCheckedAt: '2026-05-16'
-                }
+                    usedFor: 'Obbligo di accettarla anche per i privati',
+                    lastCheckedAt: '2026-12-23',
+                },
+                {
+                    title: 'DPR 445/2000, art. 49',
+                    organization: 'Normattiva',
+                    url: 'https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:2000-12-28;445~art49',
+                    type: 'official',
+                    usedFor: 'Certificati che non si possono sostituire',
+                    lastCheckedAt: '2026-12-23',
+                },
+                {
+                    title: 'DPR 445/2000, art. 71',
+                    organization: 'Normattiva',
+                    url: 'https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:2000-12-28;445~art71',
+                    type: 'official',
+                    usedFor: 'Controlli ed errori da correggere',
+                    lastCheckedAt: '2026-12-23',
+                },
+                {
+                    title: 'DPR 445/2000, art. 3',
+                    organization: 'Normattiva',
+                    url: 'https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:2000-12-28;445~art3',
+                    type: 'official',
+                    usedFor: 'Uso da parte dei cittadini extra-UE',
+                    lastCheckedAt: '2026-12-23',
+                },
+            ],
+            faqs: [
+                {
+                    q: 'La banca può rifiutare la mia autocertificazione?',
+                    a: 'No, se riguarda dati che la legge permette di dichiarare, come residenza, stato di famiglia o titolo di studio. Dal 2020 devono accettarla anche i privati. Può però chiederti il consenso per far controllare i dati all’ufficio che li conserva.',
+                },
+                {
+                    q: 'Che cosa non si può autocertificare?',
+                    a: 'I certificati medici, sanitari e veterinari, quelli di origine e di conformità CE, i marchi e i brevetti: qui serve il documento vero, salvo regole particolari di settore.',
+                },
+                {
+                    q: 'Ho sbagliato l’autocertificazione in buona fede: che cosa succede?',
+                    a: 'Se l’ufficio si accorge di un errore o di una dimenticanza ti avvisa, e devi correggere o completare la dichiarazione. Se non lo fai, la pratica si ferma.',
+                },
+                {
+                    q: 'Sono un cittadino extra-UE: posso fare l’autocertificazione?',
+                    a: 'Sì, se il tuo soggiorno in Italia è regolare, ma solo per i dati che un ufficio pubblico italiano può confermare. Per il resto di solito serve il certificato del tuo Paese, con la traduzione autenticata dal consolato italiano.',
+                },
             ]
         }
     ]

@@ -211,9 +211,32 @@ export const EN_MODULO_10: EnglishModuleTranslation = {
             ],
             sources: [
                 {
-                    title: 'NASpI-COM user guide (in Italian)',
+                    title: 'NASpI: monthly unemployment benefit (in Italian)',
                     organization: 'INPS',
-                    usedFor: 'Technical reporting instructions',
+                    usedFor: 'Income limits, reductions and deadlines',
+                },
+                {
+                    title: 'NASpI frequently asked questions (in Italian)',
+                    organization: 'INPS',
+                    usedFor: 'VAT number, occasional work and IBAN changes',
+                },
+            ],
+            faqs: [
+                {
+                    q: 'If I open a Partita IVA, do I lose NASpI?',
+                    a: 'No, if you expect to earn no more than 5,500 euros in a year. Report your expected income within 30 days of starting: the benefit is reduced by 80% of that amount. If you do not report it, you lose NASpI.',
+                },
+                {
+                    q: 'My income is zero: do I still have to report it to INPS?',
+                    a: 'Yes, if you have a Partita IVA, are registered with the Gestione Separata or the craftsmen’s or traders’ schemes, or hold a position in a company. Do it in the application or within 30 days, and then every year by 31 January.',
+                },
+                {
+                    q: 'Do I have to report occasional work to INPS too?',
+                    a: 'Not if you are paid through the Libretto Famiglia and stay within 5,000 euros a year: in that case you keep the full NASpI.',
+                },
+                {
+                    q: 'How do I change the IBAN that receives my NASpI?',
+                    a: 'With NASpI-Com as well. The account must be in your name, alone or jointly; the old SR163 form is no longer needed.',
                 },
             ],
         },
@@ -292,7 +315,8 @@ export const EN_MODULO_10: EnglishModuleTranslation = {
             summary:
                 'The formal agreement between jobseekers and the local public employment centre setting out training, interviews and job-search duties.',
             steps: [
-                'Attend your summons from the Centro per l’Impiego (CPI) after submitting a DID',
+                'Contact the Centro per l’Impiego (job centre) within 15 days of your NASpI application, or within 30 days of the DID if you do not receive NASpI: if you do not, it will summon you',
+                'If you receive NASpI, log in to SIISL (siisl.lavoro.gov.it): you have 15 days to complete your CV and sign the digital activation agreement',
                 'Complete a skills profiling interview with an employment adviser',
                 'Sign your Personalised Service Pact (Patto di Servizio Personalizzato — PSP)',
                 'Fulfil all agreed commitments (training courses, interviews, active job search) to keep benefits safe',
@@ -309,9 +333,42 @@ export const EN_MODULO_10: EnglishModuleTranslation = {
             ],
             sources: [
                 {
-                    title: 'Active labour market policies (in Italian)',
-                    organization: 'Ministry of Labour and Social Policies',
-                    usedFor: 'Official PSP framework and rules',
+                    title: 'Personalised service pact (Legislative Decree 150/2015, Article 20, in Italian)',
+                    organization: 'Normattiva',
+                    usedFor: 'Contents of the pact and the 30-day limit',
+                },
+                {
+                    title: 'Duties and penalties for NASpI recipients (Legislative Decree 150/2015, Article 21, in Italian)',
+                    organization: 'Normattiva',
+                    usedFor: '15-day limit, appointments and penalties',
+                },
+                {
+                    title: 'Suitable job offer (Legislative Decree 150/2015, Article 25, in Italian)',
+                    organization: 'Normattiva',
+                    usedFor: 'When an offer is suitable for you',
+                },
+                {
+                    title: 'Instructions for NASpI and DIS-COLL recipients on SIISL (in Italian)',
+                    organization: 'Ministry of Labour',
+                    usedFor: 'SIISL registration and signing the pact online',
+                },
+            ],
+            faqs: [
+                {
+                    q: 'What does the service pact say?',
+                    a: 'Who your adviser is, what you must do to look for work and by when, how often you are in touch, and how you prove what you have done. By signing you declare that you are available for workshops, courses and job offers that suit you.',
+                },
+                {
+                    q: 'Can I turn down a course or a job they offer me?',
+                    a: 'Only with a valid reason. If you receive NASpI and miss a course set out in the pact, you lose one monthly payment the first time and the whole benefit the second. If you refuse a “suitable” job you lose it straight away. Whether a job is suitable depends on your experience, the distance from home, how long you have been unemployed and the pay, which must be at least 20% higher than your latest benefit payment.',
+                },
+                {
+                    q: 'Can the service pact be signed online?',
+                    a: 'It depends on your Centro per l’Impiego. It can prepare the pact using the data you entered on SIISL and complete it remotely, letting you know, or it can call you in.',
+                },
+                {
+                    q: 'How much notice does the Centro per l’Impiego give when it calls me in?',
+                    a: 'From 24 to 72 hours, on working days. This applies to extra calls beyond the appointments already set in the pact.',
                 },
             ],
             newcomersNote:
