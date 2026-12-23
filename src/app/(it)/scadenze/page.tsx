@@ -1,8 +1,11 @@
 import Link from 'next/link'
 import { Calendar, ArrowRight, ShieldCheck, HelpCircle } from 'lucide-react'
 import { CIVIC_DEADLINES } from '@/data/deadlines'
-import { DeadlinesClient } from './DeadlinesClient'
+import { DeadlinesBrowser } from '@/components/reference/DeadlinesBrowser'
+import { toDeadlineCards } from '@/lib/deadlineCards'
 import { PageHeader } from '@/components/ui/PageHeader'
+import { Disclaimers } from '@/components/ui/Disclaimers'
+import { AiNote } from '@/components/ui/AiNote'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { absoluteUrl } from '@/lib/seo-core'
 
@@ -38,7 +41,7 @@ export default function ScadenzePage() {
         '@context': 'https://schema.org',
         '@type': 'ItemList',
         name: 'Calendario Scadenze Civiche e Fiscali 2026-2027',
-        description: 'Elenco cronologico delle scadenze e degli adempimenti ufficiali per cittadini italiani verificati con Agenzia delle Entrate, INPS e Ministeri.',
+        description: 'Elenco in ordine di data delle scadenze per i cittadini, con la fonte ufficiale di ognuna.',
         url: absoluteUrl('/scadenze/'),
         numberOfItems: CIVIC_DEADLINES.length,
         itemListElement: CIVIC_DEADLINES.map((item, index) => ({
@@ -69,22 +72,22 @@ export default function ScadenzePage() {
             <JsonLd data={faqSchema} />
 
             <PageHeader
-                badge="Scadenzario Ufficiale"
+                badge="Scadenzario"
                 icon={Calendar}
                 title="Scadenze Civiche e Fiscali 2026–2027"
-                description="Calendario verificato di tasse, adempimenti tributari, rinnovi ISEE, bonus, scadenze scolastiche e contributi INPS. Tutti i dati sono estratti direttamente dai bollettini ufficiali di Agenzia delle Entrate, INPS, MEF e Ministero dell'Istruzione."
-            />
+                description="Tasse, rinnovi ISEE, bonus, scuola e contributi INPS, con la fonte ufficiale di ogni scadenza."
+            >
+                <AiNote />
+            </PageHeader>
 
-            {/* Quick Navigation Cards */}
+            <DeadlinesBrowser deadlines={toDeadlineCards(CIVIC_DEADLINES, 'it')} buildDay={new Date().toISOString().slice(0, 10)} />
+
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <Link
                     href="/confronti/spid-cie-it-wallet"
                     className="p-5 rounded-xl bg-surface border border-border hover:border-primary transition-all group flex flex-col justify-between"
                 >
                     <div className="space-y-2">
-                        <span className="inline-block text-xs font-semibold px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
-                            Guida Pratica
-                        </span>
                         <h3 className="font-display font-semibold text-foreground group-hover:text-primary transition-colors">
                             SPID vs CIE vs IT-Wallet
                         </h3>
@@ -102,9 +105,6 @@ export default function ScadenzePage() {
                     className="p-5 rounded-xl bg-surface border border-border hover:border-primary transition-all group flex flex-col justify-between"
                 >
                     <div className="space-y-2">
-                        <span className="inline-block text-xs font-semibold px-2 py-0.5 rounded bg-purple-500/10 text-purple-600 dark:text-purple-400">
-                            Guida Operativa
-                        </span>
                         <h3 className="font-display font-semibold text-foreground group-hover:text-primary transition-colors">
                             Fisco per Cittadini
                         </h3>
@@ -117,9 +117,6 @@ export default function ScadenzePage() {
                     </span>
                 </Link>
             </div>
-
-            {/* Interactive Client Deadlines component */}
-            <DeadlinesClient initialDeadlines={CIVIC_DEADLINES} buildDay={new Date().toISOString().slice(0, 10)} />
 
             {/* FAQ Section */}
             <section className="bg-surface border border-border rounded-xl p-6 md:p-8 space-y-6">
@@ -153,6 +150,8 @@ export default function ScadenzePage() {
                     Consulta l&apos;archivio fonti primarie ↗
                 </Link>
             </div>
+
+            <Disclaimers ids={['legale']} />
         </div>
     )
 }

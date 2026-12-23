@@ -36,7 +36,7 @@ export const modulo_34_aire_esteri: Module = {
                 { q: 'Ho 90 giorni di tempo?', a: 'Il DAIT indica di rivolgersi al Consolato entro 90 giorni dall’espatrio, ma si può (e si deve) regolarizzare anche dopo. L’iscrizione può avvenire anche d’ufficio.' },
                 { q: 'A cosa serve?', a: 'Documenti consolari, voto, e cancellazione dall’APR in Italia. MAECI e Interno lo collegano ai servizi per i residenti all’estero.' },
                 { q: 'Chi non deve iscriversi?', a: 'Chi resta all’estero meno di 12 mesi, i lavoratori stagionali e il personale dello Stato in servizio all’estero con i familiari conviventi, nei casi elencati dal MAECI. Dal 19 febbraio 2026 (legge n. 11/2026) l’iscrizione è facoltativa per chi conserva il domicilio fiscale in Italia e lavora all’estero per l’Unione europea o per organizzazioni internazionali di cui l’Italia fa parte.' },
-                { q: 'Da iscritto AIRE posso fare la CIE in Italia?', a: 'Sì. Dal 1° giugno 2026 puoi chiederla in qualsiasi Comune italiano, con nulla osta del Comune AIRE (circolare DAIT n. 54/2026), oppure in Consolato; la consegna può essere in Italia o all’estero. Le carte d’identità cartacee non sono più valide dal 3 agosto 2026.' },
+                { q: 'Da iscritto AIRE posso fare la CIE in Italia?', a: 'Sì. Dal 1° giugno 2026 puoi chiederla in qualsiasi Comune italiano, con nulla osta del Comune AIRE (circolare DAIT n. 54/2026), oppure in Consolato; la consegna può essere in Italia o all’estero. La carta d’identità di carta non vale più per l’estero dal 3 agosto 2026; in Italia, se non è scaduta, si può usare ancora fino al 31 gennaio 2027.' },
             ],
             officialLinksV2: [
                 ol('esteriAire', 'Cos’è l’AIRE e Fast-It', []),

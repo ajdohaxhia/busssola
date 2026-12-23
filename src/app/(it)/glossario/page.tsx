@@ -1,4 +1,4 @@
-import { GlossaryPageView } from '@/components/pages/ReferenceClientViews'
+import { GlossaryPageView } from '@/components/pages/ReferenceViews'
 
 export default function GlossaryPage() {
     return <GlossaryPageView locale="it" />

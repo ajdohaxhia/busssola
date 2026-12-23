@@ -126,7 +126,7 @@ export const EN_MODULO_30: EnglishModuleTranslation = {
                 },
                 {
                     q: 'I missed the deadline: what should I do?',
-                    a: 'Pay as soon as you can with the voluntary correction (ravvedimento operoso), without waiting for the Comune’s assessment notice, which applies the full penalty. With ravvedimento the penalty is reduced (0.0833% a day for the first 14 days of delay) and legal interest is added.',
+                    a: 'Pay as soon as you can with the voluntary correction (ravvedimento operoso), without waiting for the Comune’s assessment notice, which applies the full penalty. With ravvedimento the penalty is reduced (0.0833% a day for the first 14 days of delay) and legal interest is added: 1.6% a year until 31 December 2026, 3.4% from 1 January 2027.',
                 },
             ],
             officialLinksV2: [

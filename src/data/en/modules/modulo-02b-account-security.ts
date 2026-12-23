@@ -82,20 +82,6 @@ export const EN_MODULO_02B: EnglishModuleTranslation = {
                     usedFor: 'Technical instructions for clearing browsing and search activity.',
                 },
             ],
-            faqs: [
-                {
-                    q: '“Google Privacy Checkup: Full Data Clean-Up”: what is the commonest mistake to avoid?',
-                    a: 'Do not leave permanent location history turned on if you only need live navigation occasionally.',
-                },
-                {
-                    q: '“Google Privacy Checkup: Full Data Clean-Up”: who can I ask for help?',
-                    a: 'You can turn to Google Safety Centre; Garante Privacy (Tracking Guidance); digital privacy specialists—especially if you spot locations or searches in your history that you are certain you never made (a sign of unauthorised account access).',
-                },
-                {
-                    q: '“Google Privacy Checkup: Full Data Clean-Up”: what is the first step?',
-                    a: 'Open “Data & privacy” inside your Google Account.',
-                },
-            ],
         },
         'digital-inheritance-setup': {
             id: 'digital-inheritance-setup',
@@ -153,20 +139,6 @@ export const EN_MODULO_02B: EnglishModuleTranslation = {
                     title: 'About Inactive Account Manager',
                     organization: 'Google Help',
                     usedFor: 'Google account inactivity planning procedure.',
-                },
-            ],
-            faqs: [
-                {
-                    q: '“Digital Inheritance: Setting Up a Trusted Legacy Contact”: what is the commonest mistake to avoid?',
-                    a: 'Do not leave passwords written on loose paper in unsafe drawers: official legacy tools are safer and legally valid.',
-                },
-                {
-                    q: '“Digital Inheritance: Setting Up a Trusted Legacy Contact”: who can I ask for help?',
-                    a: 'You can turn to Apple Support / Google Support; Notaries experienced in Digital Inheritance—especially if you hold cryptocurrencies or digital financial assets requiring estate planning: consult a specialist Italian notary (notaio).',
-                },
-                {
-                    q: '“Digital Inheritance: Setting Up a Trusted Legacy Contact”: what is the first step?',
-                    a: 'On iPhone: go to Settings > [Your Name] > Sign-In & Security > Legacy Contact and add a trusted person.',
                 },
             ],
         },

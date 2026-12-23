@@ -105,27 +105,26 @@ export const EN_MODULO_09: EnglishModuleTranslation = {
                 'How to register a change of address or move Comune online for free via ANPR using SPID, CIE or CNS, what documents you need and the 45-day check.',
             audience: ['residents & citizens', 'families'],
             mainEntity: 'Ministry of the Interior / ANPR',
-            summary:
-                'You can transfer your registered residence to another Comune (municipality) or change your address online without visiting an office.',
+            summary: 'How to report a move to another Comune, or to another home in the same Comune, on the national population register website, without going to an office.',
             prerequisites: [
                 'Active SPID (Italy’s Public Digital Identity System), CIE (Electronic Identity Card) or CNS (National Services Card)',
                 'Details of your new address',
             ],
             whatToPrepare: [
-                'Cadastral details of the property (dati catastali) or tenancy contract details',
-                'Personal details of all family members moving with you',
-                'Identity document',
+                'Cadastral details (dati catastali) if you own the home, or the contract details and the owner’s identity document',
+                'Details of the family members moving with you',
+                'Identity document (for non-EU citizens, also the residence permit)',
             ],
             estimatedCosts: 'Free',
-            timeToComplete: '20–30 minutes to submit, around 45 days for the file to close',
+            timeToComplete: '20–30 minutes to submit; registration within 2 working days and up to 45 days for the checks',
             steps: [
-                'Sign in to the ANPR (National Resident Population Register) portal with SPID or CIE',
-                'Select “Registry Services” (“Servizi Anagrafici”) and then “Change of Residence” (“Cambio di Residenza”)',
-                'Choose whether you are moving to a new Comune or within the same one',
-                'Enter the new address details and basis of occupancy (ownership or rental) and attach the documents requested, such as the tenancy contract or deed of ownership',
-                'Add any family members who are moving with you',
-                'Submit the declaration and save the official receipt reference number (numero di protocollo)',
-                'Wait for the local municipal police check (within 45 days)',
+                'Sign in to the ANPR services with SPID, CIE or CNS and choose “Cambio di residenza” (change of residence)',
+                'Choose “Nuova residenza” (new residence), or “Residenza in famiglia esistente” (joining an existing household) if someone you have a family or emotional bond with already lives there',
+                'Select the family members moving with you',
+                'Enter the new address and on what basis you occupy the home (ownership, rental or other)',
+                'Attach useful documents, such as the rental contract, and check the summary',
+                'Submit the declaration: if other adults are involved, they must first confirm the data from their own account',
+                'Follow the case under “Le tue richieste” (your requests): the Comune has 45 days for its checks, including at your home',
             ],
             officialLinksV2: [
                 {
@@ -156,20 +155,16 @@ export const EN_MODULO_09: EnglishModuleTranslation = {
             ],
             faqs: [
                 {
-                    q: '“How to apply for a change of residence online”: how long does it take?',
-                    a: 'Indicative time: 20–30 minutes to submit, around 45 days for the file to close.',
+                    q: 'From when is the new residence valid?',
+                    a: 'From the day you submit the declaration, if the checks go well. The Comune registers it within 2 working days.',
                 },
                 {
-                    q: '“How to apply for a change of residence online”: how much does it cost?',
-                    a: 'Free.',
+                    q: 'What do I risk if I report it late?',
+                    a: 'You have 20 days from the move. The fine ranges from 100 to 500 euros, but drops to 10 euros if you put it right within 90 days and the Comune has not already started its checks.',
                 },
                 {
-                    q: '“How to apply for a change of residence online”: what is the most common mistake to avoid?',
-                    a: 'Forgetting to enter the cadastral property details.',
-                },
-                {
-                    q: '“How to apply for a change of residence online”: what do I need to have to hand?',
-                    a: 'Cadastral property details (or tenancy contract details); details of all family members relocating with you; an identity document; and an active SPID, CIE or CNS.',
+                    q: 'I am moving in with someone who already lives there: what do I choose?',
+                    a: '“Residenza in famiglia esistente” if you have a family or emotional bond. “Nuova residenza” if you only share the home, as students do.',
                 },
             ],
             sources: [
@@ -177,6 +172,16 @@ export const EN_MODULO_09: EnglishModuleTranslation = {
                     title: 'ANPR Portal — Change of Residence (in Italian)',
                     organization: 'Ministry of the Interior',
                     usedFor: 'Official online procedure',
+                },
+                {
+                    title: 'Real-time change of residence (Decree-Law 5/2012, Article 5, in Italian)',
+                    organization: 'Normattiva',
+                    usedFor: '20-day limit and registration within 2 working days',
+                },
+                {
+                    title: 'Registry fines (Law 1228/1954, Article 11, in Italian)',
+                    organization: 'Normattiva',
+                    usedFor: 'Amount of the fine for late declarations',
                 },
             ],
             newcomersNote:
@@ -190,15 +195,17 @@ export const EN_MODULO_09: EnglishModuleTranslation = {
                 'Lost the PIN or PUK for your Italian Electronic Identity Card? Recover them through the CieID app with NFC or at your Comune.',
             audience: ['residents & citizens'],
             mainEntity: 'Ministry of the Interior',
-            summary:
-                'If you have lost the codes for your Electronic Identity Card, you can recover them online or at your Comune.',
-            prerequisites: ['Physical CIE', 'Access to the CieID app or CIE portal'],
+            summary: 'If you have lost the codes of your electronic identity card, you can recover the PUK from the CieID app in 48 hours, or have them reprinted at a Comune.',
+            prerequisites: [
+                'The card, to use the app',
+                'A smartphone with an NFC reader',
+            ],
             whatToPrepare: [
-                'CIE number',
-                'Email address or mobile phone number provided when you applied',
+                'Card serial number (top right)',
+                'Email address or mobile number you gave the Comune when you applied for the card',
             ],
             estimatedCosts: 'Free',
-            timeToComplete: '5 minutes (online) or waiting time at the counter',
+            timeToComplete: '5 minutes plus a 48-hour wait',
             steps: [
                 'Download or update the CieID app on a smartphone with an NFC reader',
                 'Open “PUK recovery” from the app menu and hold the CIE near the phone',
@@ -209,12 +216,12 @@ export const EN_MODULO_09: EnglishModuleTranslation = {
             ],
             officialLinksV2: [
                 {
-                    useWhen: 'To recover your PUK code online.',
-                    beforeOpening: ['CIE card number', 'Codice Fiscale'],
+                    useWhen: 'To read the recovery procedure.',
+                    beforeOpening: [],
                 },
                 {
                     useWhen: 'To understand how you receive the two halves of the PIN and PUK and when the PIN gets blocked.',
-                    beforeOpening: ['None'],
+                    beforeOpening: [],
                 },
             ],
             commonErrors: [
@@ -226,7 +233,10 @@ export const EN_MODULO_09: EnglishModuleTranslation = {
                 'Do not throw away the Comune receipt (first half of the PIN and PUK) or the letter that came with your CIE (second half)',
                 'Do not write the PIN and PUK on the card or on a note in your wallet: join the two halves and save them in a password manager or a password-protected file',
             ],
-            ifYouHaveProblems: ['Go to your Comune’s Anagrafe office'],
+            ifYouHaveProblems: [
+                'Call the CIE helpline on 06 4298 5699 or write to cie.cittadini@interno.it',
+                'Go to the registry office (anagrafe) of any Comune',
+            ],
             checklist: [
                 'I found my card number',
                 'I tried the online recovery procedure',
@@ -235,27 +245,28 @@ export const EN_MODULO_09: EnglishModuleTranslation = {
             ],
             sources: [
                 {
-                    title: 'CIE Code Recovery (in Italian)',
+                    title: 'How to recover the CIE PUK (in Italian)',
                     organization: 'Ministry of the Interior',
-                    usedFor: 'Code recovery procedure',
+                    usedFor: 'Recovery procedure and 48-hour wait',
+                },
+                {
+                    title: 'PIN and PUK security codes (in Italian)',
+                    organization: 'Ministry of the Interior',
+                    usedFor: 'What the codes are for and when the PIN gets blocked',
                 },
             ],
             faqs: [
                 {
-                    q: '“How to recover your CIE PIN/PUK codes”: how long does it take?',
-                    a: 'Indicative time: 5 minutes (online) or waiting time at the counter.',
+                    q: 'How long does it take to get the PUK back?',
+                    a: '48 hours from the request in the CieID app. Then you get a text message or email to finish the procedure and read the code.',
                 },
                 {
-                    q: '“How to recover your CIE PIN/PUK codes”: how much does it cost?',
-                    a: 'Free.',
+                    q: 'What if I did not leave an email address or mobile number?',
+                    a: 'Go to the registry office of any Comune: they update your contact details and, if needed, reprint the PIN and PUK.',
                 },
                 {
-                    q: '“How to recover your CIE PIN/PUK codes”: what is the most common mistake to avoid?',
-                    a: 'Confusing the PIN with the PUK.',
-                },
-                {
-                    q: '“How to recover your CIE PIN/PUK codes”: what do I need to have to hand?',
-                    a: 'The CIE number; the email address or mobile phone number provided when you applied; the physical CIE; and access to the CieID app or CIE portal.',
+                    q: 'I have only lost the PIN: do I have to go to the Comune?',
+                    a: 'No, if you have the PUK. Set a new PIN from the CieID app on your phone or from the Software CIE on your computer.',
                 },
             ],
         },
@@ -313,24 +324,6 @@ export const EN_MODULO_09: EnglishModuleTranslation = {
                 'I checked the amount due',
                 'I completed the payment',
                 'I saved the receipt',
-            ],
-            faqs: [
-                {
-                    q: '“How to pay a pagoPA notice”: how long does it take?',
-                    a: 'Indicative time: 2 minutes.',
-                },
-                {
-                    q: '“How to pay a pagoPA notice”: how much does it cost?',
-                    a: 'Variable commission fee (from €0 to around €2).',
-                },
-                {
-                    q: '“How to pay a pagoPA notice”: what is the most common mistake to avoid?',
-                    a: 'Forgetting to download the receipt.',
-                },
-                {
-                    q: '“How to pay a pagoPA notice”: what do I need to have to hand?',
-                    a: 'The 18-digit IUV (Notice Code); the creditor public body’s Codice Fiscale; the payment notice (paper or digital); and a payment method (card, bank account or app).',
-                },
             ],
             sources: [
                 {

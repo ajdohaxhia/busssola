@@ -53,20 +53,6 @@ export const EN_MODULO_15: EnglishModuleTranslation = {
                 'Duplicate passwords removed',
                 'Manager recovery kit printed or saved offline',
             ],
-            faqs: [
-                {
-                    q: '“Password Manager”: when is it needed?',
-                    a: 'Straight away, especially if you reuse the same password on several sites or your passwords are easy to guess.',
-                },
-                {
-                    q: '“Password Manager”: what is the commonest mistake to avoid?',
-                    a: 'Do not use the Master Password for other accounts.',
-                },
-                {
-                    q: '“Password Manager”: what is the first step?',
-                    a: 'Choose a reliable manager (for example Bitwarden, KeePass, or the ones built into Apple and Google).',
-                },
-            ],
             sources: [
                 {
                     title: 'Advice for strong passwords',
@@ -110,20 +96,6 @@ export const EN_MODULO_15: EnglishModuleTranslation = {
                 'Backup codes saved offline',
                 'Authenticator app configured',
                 'Sign-in notifications turned on',
-            ],
-            faqs: [
-                {
-                    q: '“Two-Factor Authentication (2FA)”: when is it needed?',
-                    a: 'On every main account: email, banking, social networks, Amazon.',
-                },
-                {
-                    q: '“Two-Factor Authentication (2FA)”: what is the commonest mistake to avoid?',
-                    a: 'Never share the 2FA codes you receive by SMS.',
-                },
-                {
-                    q: '“Two-Factor Authentication (2FA)”: what is the first step?',
-                    a: 'Open the security settings of your account.',
-                },
             ],
             sources: [
                 {
@@ -183,24 +155,6 @@ export const EN_MODULO_15: EnglishModuleTranslation = {
                 'Account recovery method verified',
                 'Test sign-in completed without a password',
             ],
-            faqs: [
-                {
-                    q: '“Passkeys: A Practical Guide”: when is it needed?',
-                    a: 'When your main accounts (Google, Apple, Microsoft, Amazon) support this technology.',
-                },
-                {
-                    q: '“Passkeys: A Practical Guide”: what is the commonest mistake to avoid?',
-                    a: 'Thinking that a passkey is a password you have to write down.',
-                },
-                {
-                    q: '“Passkeys: A Practical Guide”: who can I ask for help?',
-                    a: 'You can turn to: technical support of the service provider (Google, Apple, etc.); cybersecurity experts — especially if your device is not recognised during creation.',
-                },
-                {
-                    q: '“Passkeys: A Practical Guide”: what should I have to hand?',
-                    a: 'A recent smartphone or a computer with a TPM module; an updated browser (Chrome, Safari, Edge); your main account already active.',
-                },
-            ],
             sources: [
                 {
                     title: 'Passkeys (FIDO Alliance)',
@@ -244,20 +198,6 @@ export const EN_MODULO_15: EnglishModuleTranslation = {
                 'Suspicious automatic forwarding removed',
                 'Active sessions removed',
                 '2FA enabled or restored',
-            ],
-            faqs: [
-                {
-                    q: '“Compromised Email: What to Do First”: when is it needed?',
-                    a: 'If you get suspicious sign-in alerts, if your contacts receive strange emails from you, or if you can no longer sign in.',
-                },
-                {
-                    q: '“Compromised Email: What to Do First”: what is the commonest mistake to avoid?',
-                    a: 'Never use the old password again.',
-                },
-                {
-                    q: '“Compromised Email: What to Do First”: what is the first step?',
-                    a: 'Try to change the password immediately if you can still sign in.',
-                },
             ],
             sources: [
                 {
@@ -303,20 +243,6 @@ export const EN_MODULO_15: EnglishModuleTranslation = {
                 'Recovery details updated',
                 'Access regained',
             ],
-            faqs: [
-                {
-                    q: '“Recovering a Google, Apple or Meta Account”: when is it needed?',
-                    a: 'When you have forgotten the password, or the account was hacked and the sign-in details were changed.',
-                },
-                {
-                    q: '“Recovering a Google, Apple or Meta Account”: what is the commonest mistake to avoid?',
-                    a: 'Searching for support phone numbers on Google (they are often scammers).',
-                },
-                {
-                    q: '“Recovering a Google, Apple or Meta Account”: what is the first step?',
-                    a: 'Use a device or Wi-Fi network the account recognises (for example your home Wi-Fi).',
-                },
-            ],
             sources: [
                 {
                     title: 'Account recovery guide',
@@ -360,20 +286,6 @@ export const EN_MODULO_15: EnglishModuleTranslation = {
                 'IMEI given for the report',
                 'Credit cards (Apple/Google Pay) blocked',
             ],
-            faqs: [
-                {
-                    q: '“Stolen or Lost Smartphone: Urgent Actions”: when is it needed?',
-                    a: 'Immediately after you notice the loss or theft.',
-                },
-                {
-                    q: '“Stolen or Lost Smartphone: Urgent Actions”: what is the commonest mistake to avoid?',
-                    a: 'Do not go alone to recover the phone if it was stolen.',
-                },
-                {
-                    q: '“Stolen or Lost Smartphone: Urgent Actions”: what is the first step?',
-                    a: 'Use “Find My Device” (Android) or “Find My” (iPhone) from another computer.',
-                },
-            ],
             sources: [
                 {
                     title: 'Lost or stolen smartphone',
@@ -412,20 +324,6 @@ export const EN_MODULO_15: EnglishModuleTranslation = {
                 'Bank informed',
                 'Police report filed',
                 'Switch to app-based 2FA (not SMS)',
-            ],
-            faqs: [
-                {
-                    q: '“SIM Swap: What It Is and How to Protect Yourself”: when is it needed?',
-                    a: 'If your phone suddenly loses network coverage (no signal) for no apparent reason.',
-                },
-                {
-                    q: '“SIM Swap: What It Is and How to Protect Yourself”: what is the commonest mistake to avoid?',
-                    a: 'Do not assume it is a simple technical fault if it lasts more than a few minutes.',
-                },
-                {
-                    q: '“SIM Swap: What It Is and How to Protect Yourself”: what is the first step?',
-                    a: 'If you lose signal where you usually get it, call your operator immediately from another phone.',
-                },
             ],
             sources: [
                 {
@@ -472,20 +370,6 @@ export const EN_MODULO_15: EnglishModuleTranslation = {
                 'Reset completed (if needed)',
                 'Main account passwords changed',
             ],
-            faqs: [
-                {
-                    q: '“Spyware and Stalkerware: Active Defence”: when is it needed?',
-                    a: 'If the battery drains too fast, the phone is always warm, or someone knows things you only wrote in private chats.',
-                },
-                {
-                    q: '“Spyware and Stalkerware: Active Defence”: what is the commonest mistake to avoid?',
-                    a: 'Uninstalling the spy app straight away if you are in danger: the person watching you may notice. Think about your safety first, save the evidence and ask an anti-violence centre or 1522 for help.',
-                },
-                {
-                    q: '“Spyware and Stalkerware: Active Defence”: what is the first step?',
-                    a: 'Check the full list of apps (including system apps) in the settings.',
-                },
-            ],
             sources: [
                 {
                     title: 'Guide against stalkerware',
@@ -523,20 +407,6 @@ export const EN_MODULO_15: EnglishModuleTranslation = {
                 'Google removal request filed',
                 'Police report filed',
                 'Social profile privacy increased',
-            ],
-            faqs: [
-                {
-                    q: '“Doxxing: Defending Yourself from Data Exposure”: when is it needed?',
-                    a: 'As soon as you discover that your sensitive data has been shared without consent.',
-                },
-                {
-                    q: '“Doxxing: Defending Yourself from Data Exposure”: what is the commonest mistake to avoid?',
-                    a: 'Replying in public or provoking the person who shared the data: it increases your exposure.',
-                },
-                {
-                    q: '“Doxxing: Defending Yourself from Data Exposure”: what is the first step?',
-                    a: 'Take screenshots or save the evidence (URLs, profiles).',
-                },
             ],
             sources: [
                 {
@@ -584,18 +454,6 @@ export const EN_MODULO_15: EnglishModuleTranslation = {
                 'Unique passwords set everywhere',
             ],
             faqs: [
-                {
-                    q: '“Data Breach: Have Your Data Been Stolen?”: when is it needed?',
-                    a: 'Periodically, or when you hear about attacks on services you use.',
-                },
-                {
-                    q: '“Data Breach: Have Your Data Been Stolen?”: what is the commonest mistake to avoid?',
-                    a: 'Changing only the breached site password and not the others where you reused it.',
-                },
-                {
-                    q: '“Data Breach: Have Your Data Been Stolen?”: what is the first step?',
-                    a: 'Go to the “Have I Been Pwned” website (a safe, recognised service).',
-                },
                 {
                     q: 'If Have I Been Pwned finds nothing, am I safe?',
                     a: 'Not entirely: not every breach ends up in its database, although the main ones do. If a service tells you about a breach, change the password anyway.',
@@ -682,24 +540,6 @@ export const EN_MODULO_15: EnglishModuleTranslation = {
                     usedFor: 'Methodology',
                 },
             ],
-            faqs: [
-                {
-                    q: '“The 3-2-1 Backup Rule Explained”: when is it needed?',
-                    a: 'Straight away, to prevent losses caused by failures, theft or viruses (ransomware).',
-                },
-                {
-                    q: '“The 3-2-1 Backup Rule Explained”: what is the commonest mistake to avoid?',
-                    a: 'Thinking that “synchronisation” is a backup (if you delete a file on the PC, it also disappears from the cloud).',
-                },
-                {
-                    q: '“The 3-2-1 Backup Rule Explained”: who can I ask for help?',
-                    a: 'You can turn to: IT experts; technical support services; official cloud service guides — especially if the amount of data is enormous and you do not know how to manage it.',
-                },
-                {
-                    q: '“The 3-2-1 Backup Rule Explained”: what should I have ready?',
-                    a: 'An external hard drive or NAS; a cloud account with enough space; a stable internet connection.',
-                },
-            ],
         },
         'privacy-smartphone-impostazioni': {
             id: 'privacy-smartphone-impostazioni',
@@ -734,20 +574,6 @@ export const EN_MODULO_15: EnglishModuleTranslation = {
                 'Contacts and microphone access checked',
                 'Privacy Report checked',
                 'Unused apps removed',
-            ],
-            faqs: [
-                {
-                    q: '“Smartphone Privacy: Essential Settings”: when is it needed?',
-                    a: 'Straight away, and after every new app install.',
-                },
-                {
-                    q: '“Smartphone Privacy: Essential Settings”: what is the commonest mistake to avoid?',
-                    a: 'Granting every permission requested at install time without asking whether it is really needed.',
-                },
-                {
-                    q: '“Smartphone Privacy: Essential Settings”: what is the first step?',
-                    a: 'Open “Privacy and security” in the settings.',
-                },
             ],
             sources: [
                 {
@@ -790,20 +616,6 @@ export const EN_MODULO_15: EnglishModuleTranslation = {
                 'Purpose of the send stated in the text',
                 'File saved separately from the original',
             ],
-            faqs: [
-                {
-                    q: '“Document Watermarks: Protecting Copies”: when is it needed?',
-                    a: 'Every time you must send a scan or photo of a document to an online service, hotel or private person.',
-                },
-                {
-                    q: '“Document Watermarks: Protecting Copies”: what is the commonest mistake to avoid?',
-                    a: 'Do not cover the data the recipient actually needs to read (for example document number or expiry date).',
-                },
-                {
-                    q: '“Document Watermarks: Protecting Copies”: what is the first step?',
-                    a: 'Use the photo editor on your phone or computer.',
-                },
-            ],
             sources: [
                 {
                     title: 'Identity theft prevention',
@@ -842,20 +654,6 @@ export const EN_MODULO_15: EnglishModuleTranslation = {
                 'Password sent through a separate channel',
                 'Link expiry set',
                 'Watermark applied to the document (optional)',
-            ],
-            faqs: [
-                {
-                    q: '“Sending Documents More Safely”: when is it needed?',
-                    a: 'When you must send contracts, identity documents or health data.',
-                },
-                {
-                    q: '“Sending Documents More Safely”: what is the commonest mistake to avoid?',
-                    a: 'Do not write the file password in the same email as the file.',
-                },
-                {
-                    q: '“Sending Documents More Safely”: what is the first step?',
-                    a: 'Use services such as WeTransfer (with a password) or ProtonDrive / Google Drive (with an expiring link).',
-                },
             ],
             sources: [
                 {
@@ -926,24 +724,6 @@ export const EN_MODULO_15: EnglishModuleTranslation = {
                     usedFor: 'Access control principles',
                 },
             ],
-            faqs: [
-                {
-                    q: '“Google, Apple and Meta Session Clean-Up”: when is it needed?',
-                    a: 'Every 3-6 months, or if you suspect someone has your password.',
-                },
-                {
-                    q: '“Google, Apple and Meta Session Clean-Up”: what is the commonest mistake to avoid?',
-                    a: 'Confusing a browser sign-in (Chrome/Safari) with a new device.',
-                },
-                {
-                    q: '“Google, Apple and Meta Session Clean-Up”: who can I ask for help?',
-                    a: 'You can turn to: the help centre of the specific account; Polizia Postale (if you find a real intrusion) — especially if a device you removed keeps reappearing.',
-                },
-                {
-                    q: '“Google, Apple and Meta Session Clean-Up”: what should I have ready?',
-                    a: 'Your current smartphone to confirm your identity (2FA); a list of the devices you actually own.',
-                },
-            ],
         },
         'controllo-app-collegate': {
             id: 'controllo-app-collegate',
@@ -988,24 +768,6 @@ export const EN_MODULO_15: EnglishModuleTranslation = {
                 'Unused apps removed',
                 'Suspicious apps reported',
                 'Remaining list checked',
-            ],
-            faqs: [
-                {
-                    q: '“Reviewing Connected Apps”: when is it needed?',
-                    a: 'After trying new online services, or during your regular privacy clean-up.',
-                },
-                {
-                    q: '“Reviewing Connected Apps”: what is the commonest mistake to avoid?',
-                    a: 'Authorising apps that ask to “send email on your behalf”.',
-                },
-                {
-                    q: '“Reviewing Connected Apps”: who can I ask for help?',
-                    a: 'You can turn to: the Garante Privacy; technical support of the main platform — especially if a removed app keeps sending you notifications or emails.',
-                },
-                {
-                    q: '“Reviewing Connected Apps”: what should I have to hand?',
-                    a: 'Your sign-in credentials; your smartphone for verification.',
-                },
             ],
             sources: [
                 {
@@ -1076,24 +838,6 @@ export const EN_MODULO_15: EnglishModuleTranslation = {
                     usedFor: 'Defence techniques',
                 },
             ],
-            faqs: [
-                {
-                    q: '“Spotting a Fake Email”: when is it needed?',
-                    a: 'Every time you receive an unexpected email asking you to act urgently.',
-                },
-                {
-                    q: '“Spotting a Fake Email”: what is the commonest mistake to avoid?',
-                    a: 'Trusting the logo (it is very easy to copy).',
-                },
-                {
-                    q: '“Spotting a Fake Email”: who can I ask for help?',
-                    a: 'You can turn to: Polizia Postale; the customer service of the company named in the email — especially if you have already clicked and entered data (change your password immediately!).',
-                },
-                {
-                    q: '“Spotting a Fake Email”: what should I have ready?',
-                    a: 'A digital magnifying glass (your critical eye); knowledge of the official website of the alleged sender.',
-                },
-            ],
         },
         'dns-sicuro-vpn': {
             id: 'dns-sicuro-vpn',
@@ -1138,24 +882,6 @@ export const EN_MODULO_15: EnglishModuleTranslation = {
                 'VPN kill-switch active (if available)',
                 'IP test completed',
                 'HTTPS browsing verified',
-            ],
-            faqs: [
-                {
-                    q: '“Secure DNS and VPN: When They Help”: when is it needed?',
-                    a: 'When you use bar, airport or hotel Wi-Fi, or when you want to avoid tracking by your internet provider.',
-                },
-                {
-                    q: '“Secure DNS and VPN: When They Help”: what is the commonest mistake to avoid?',
-                    a: 'Thinking a VPN protects against viruses (it does not).',
-                },
-                {
-                    q: '“Secure DNS and VPN: When They Help”: who can I ask for help?',
-                    a: 'You can turn to: technical support of the VPN provider; networking experts — especially if you can no longer browse after changing the DNS.',
-                },
-                {
-                    q: '“Secure DNS and VPN: When They Help”: what should I have to hand?',
-                    a: 'A VPN app (if you choose one); knowledge of your device network settings.',
-                },
             ],
             sources: [
                 {
@@ -1207,24 +933,6 @@ export const EN_MODULO_15: EnglishModuleTranslation = {
                 'Extensions reviewed',
                 'HTTPS-only mode active (if available)',
                 'History cleared periodically',
-            ],
-            faqs: [
-                {
-                    q: '“Browser Privacy Settings”: when is it needed?',
-                    a: 'Straight away, and after every major browser update.',
-                },
-                {
-                    q: '“Browser Privacy Settings”: what is the commonest mistake to avoid?',
-                    a: 'Thinking “Incognito browsing” makes you anonymous (it only hides the history on your computer).',
-                },
-                {
-                    q: '“Browser Privacy Settings”: who can I ask for help?',
-                    a: 'You can turn to: official guides (Google Support, Mozilla Support); digital rights associations — especially if some sites stop working correctly because you may have blocked too much.',
-                },
-                {
-                    q: '“Browser Privacy Settings”: what should I have to hand?',
-                    a: 'Your browser open (PC or smartphone); a few minutes to explore the menus.',
-                },
             ],
             sources: [
                 {

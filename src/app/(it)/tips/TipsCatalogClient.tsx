@@ -1,18 +1,16 @@
 'use client'
 
-import { useEffect, useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 import { Container } from '@/components/ui/Container'
 import { Card } from '@/components/ui/Card'
 import { Button } from '@/components/ui/Button'
-import { LIFE_HACKS } from '@/data/life-hacks'
-import { Search, Filter, ArrowRight, Zap, Info, RotateCcw } from 'lucide-react'
+import { Search, SearchX, Filter, ArrowRight, Zap, Info, RotateCcw } from 'lucide-react'
 import Link from 'next/link'
 import { cn } from '@/lib/utils'
 import { CategoryID, LifeHack } from '@/types'
 import { TIP_BADGES, translateTipBadge, translateTipCategory } from '@/data/en/tips/ui'
 import { PageHeader } from '@/components/ui/PageHeader'
 import { SearchBox } from '@/components/ui/SearchBox'
-import * as Icons from 'lucide-react'
 import { getCategoryLabel } from '@/lib/categories'
 
 const CATEGORIES: { id: CategoryID | 'all'; label: string; labelEn: string }[] = [
@@ -88,37 +86,30 @@ const COPY = {
     },
 } as const
 
+export type TipCard = Pick<LifeHack, 'slug' | 'title' | 'summary' | 'category' | 'badges'>
+
 interface TipsCatalogClientProps {
     locale?: 'it' | 'en'
-    tips?: LifeHack[]
+    tips: TipCard[]
     italianOnlyTips?: { slug: string; title: string }[]
 }
 
 export function TipsCatalogClient({ locale = 'it', tips, italianOnlyTips = [] }: TipsCatalogClientProps) {
     const copy = COPY[locale]
-    const source = tips ?? LIFE_HACKS
     const base = locale === 'en' ? '/en/tips' : '/tips'
     const [searchQuery, setSearchQuery] = useState('')
     const [selectedCategory, setSelectedCategory] = useState<CategoryID | 'all'>('all')
     const [selectedBadge, setSelectedBadge] = useState<string | 'all'>('all')
 
-    useEffect(() => {
-        if (typeof window === 'undefined') return
-        const cat = new URLSearchParams(window.location.search).get('cat')
-        if (cat && CATEGORIES.some((c) => c.id === cat)) {
-            setSelectedCategory(cat as CategoryID)
-        }
-    }, [])
-
     const filteredHacks = useMemo(() => {
-        return source.filter((hack) => {
+        return tips.filter((hack) => {
             const matchesSearch = hack.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
                 hack.summary.toLowerCase().includes(searchQuery.toLowerCase())
             const matchesCategory = selectedCategory === 'all' || hack.category === selectedCategory
             const matchesBadge = selectedBadge === 'all' || (hack.badges as string[]).includes(selectedBadge)
             return matchesSearch && matchesCategory && matchesBadge
         })
-    }, [searchQuery, selectedCategory, selectedBadge, source])
+    }, [searchQuery, selectedCategory, selectedBadge, tips])
 
     const handleReset = () => {
         setSearchQuery('')
@@ -199,7 +190,7 @@ export function TipsCatalogClient({ locale = 'it', tips, italianOnlyTips = [] }:
 
                 {filteredHacks.length === 0 ? (
                     <div className="flex flex-col items-center rounded-xl border border-dashed border-border bg-surface px-6 py-16 text-center">
-                        <Icons.SearchX className="mb-4 h-8 w-8 text-muted" aria-hidden="true" />
+                        <SearchX className="mb-4 h-8 w-8 text-muted" aria-hidden="true" />
                         <h3 className="text-xl font-display font-semibold text-foreground">{copy.emptyTitle}</h3>
                         <p className="mt-2 max-w-sm text-secondary">{copy.emptyText}</p>
                         <Button onClick={handleReset} variant="outline" className="mt-5">{copy.showAll}</Button>

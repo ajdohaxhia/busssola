@@ -9,26 +9,21 @@ import {
     ShieldCheck,
 } from 'lucide-react'
 import { PageHeader } from '@/components/ui/PageHeader'
+import { Disclaimers } from '@/components/ui/Disclaimers'
+import { AiNote } from '@/components/ui/AiNote'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { Badge } from '@/components/ui/Badge'
 import { Card } from '@/components/ui/Card'
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs'
 import { absoluteUrl, breadcrumbStructuredData, buildSeoMetadata } from '@/lib/seo'
 
+const CHECKED_AT = '2026-12-23'
+
 export const metadata: Metadata = buildSeoMetadata({
     title: 'Benefits 2027: ISEE thresholds, Assegno Unico and claims',
     description: 'Benefits and concessions in force for 2027 in Italy, plus the 2027 budget package proposals: Assegno Unico, Carta Dedicata a Te, nursery bonus, property deductions and social utility bonuses.',
     path: '/en/benefits-guide/',
     locale: 'en',
-    keywords: [
-        'benefits 2027 Italy',
-        'ISEE 2027 benefits',
-        'Assegno Unico 2027 amounts',
-        'Carta Dedicata a Te 2027',
-        'nursery bonus 2027',
-        'renovation bonus 2027 36 per cent',
-        'social utility bonuses 2027',
-    ],
 })
 
 type BonusEntry = {
@@ -77,8 +72,17 @@ const BONUS_CATALOG: BonusEntry[] = [
         iseeThreshold: 'No ISEE income limit',
         amount: 'IRPEF deduction of 36% for the main home and 30% for other properties, on a cap of €96,000 in both cases (law in force in December 2026)',
         channel: 'Income tax return (Modello 730 or Redditi PF) with a “bonifico parlante” (itemised bank transfer) and ENEA notification',
-        summary: 'Tax relief for extraordinary maintenance, restoration and building renovation, spread over 10 annual instalments. The 2027 budget package proposes keeping 50% for the main home and 36% for other properties: this is a proposal, not yet law.',
+        summary: 'Tax relief for extraordinary maintenance, restoration and building renovation, spread over 10 annual instalments. The 2027 budget law approved by the Chamber of Deputies on 22 December, now before the Senate, would set the rates at 50% and 36% and confirms the furniture bonus at 50% up to €5,000: it is not in force yet.',
         detailsLink: '/en/guides/housing-and-residence/',
+    },
+    {
+        name: 'Esenzione bollo auto 2027 (car tax exemption)',
+        category: 'Cars and motorcycles',
+        iseeThreshold: 'No ISEE limit',
+        amount: 'No car tax on one vehicle per person, if the payment deadline falls between 1 January and 31 December 2027',
+        channel: 'No national application: follow your Region’s instructions',
+        summary: 'It covers one petrol or diesel car up to 80 kW, also hybrid, or a motorcycle or moped if you have no car within the limit. The vehicle must be insured.',
+        detailsLink: '/en/guides/mobility-and-vehicles/car-tax/',
     },
     {
         name: 'Bonus Sociali Luce, Gas e Acqua',
@@ -111,7 +115,7 @@ const FAQS = [
     },
     {
         question: 'What is the difference between the main home and a second home for property deductions in 2027?',
-        answer: 'Under current law, for 2027 expenses the deduction is 36% for the main home and 30% for other properties, up to 96,000 euros per property. The 2027 budget bill proposes 50% for the main home and 36% for others: this applies only if it is in the text published in the Gazzetta Ufficiale.',
+        answer: 'Under current law, for 2027 expenses the deduction is 36% for the main home and 30% for other properties, up to 96,000 euros per property. The 2027 budget law approved by the Chamber of Deputies on 22 December 2026, now before the Senate, would raise them to 50% and 36%: only the text published in the Gazzetta Ufficiale counts.',
     },
     {
         question: 'Are government securities (BTP, Buoni Fruttiferi) counted in the 2027 ISEE?',
@@ -119,7 +123,7 @@ const FAQS = [
     },
     {
         question: 'What does the 2027 budget package propose for families and workers?',
-        answer: 'The budget bill (A.C. 3174-bis) proposes a Bonus mamme of 100 euros a month from 2027 for working mothers with two or more children (the 40,000 euro work income limit applies only to mothers with two), the “Valore nuovi nati” fund with 100 euros a year until age 18 for children born from 1 January 2027 and, for 2027 only, the 33% IRPEF bracket up to 55,000 euros. Check they are in the text published in the Gazzetta Ufficiale: only that counts.',
+        answer: 'The text approved by the Chamber of Deputies on 22 December 2026, now before the Senate, provides for a Bonus mamme of 100 euros a month for working mothers with two or more children (the 40,000 euro work income limit applies only to mothers with two), 100 euros a year until age 18 for children born from 1 January 2027, one to three more months of parental leave paid at 80% for parents whose maternity or paternity leave ends after 31 December 2026 and, for 2027 only, the 33% IRPEF bracket up to 55,000 euros. It is not law yet: only the text published in the Gazzetta Ufficiale counts.',
     },
 ]
 
@@ -140,7 +144,7 @@ export default function EnglishBenefitsGuidePage() {
             name: 'Busssola',
         },
         datePublished: '2026-11-01',
-        dateModified: '2026-12-21',
+        dateModified: CHECKED_AT,
     }
 
     const faqSchema = {
@@ -174,12 +178,10 @@ export default function EnglishBenefitsGuidePage() {
                 badge="Complete 2027 Guide"
                 icon={Gift}
                 title="All 2027 Benefits: Requirements, ISEE Thresholds and How to Claim"
-                description="The verified, plain-English guide to Italy’s public financial support in 2027: the Assegno Unico, Carta Dedicata a Te, the nursery bonus, household bill discounts and housing tax relief."
-            />
-
-            <p className="text-xs text-secondary rounded-xl border border-border bg-surface p-4">
-                This is a courtesy translation. The official Italian sources prevail. Legal disclaimer: Busssola is an independent civic guide and does not replace official Italian Public Administration desks or professional legal advice.
-            </p>
+                description="The plain-English guide to Italy’s public financial support in 2027: the Assegno Unico, Carta Dedicata a Te, the nursery bonus, household bill discounts and housing tax relief."
+            >
+                <AiNote checkedAt={CHECKED_AT} />
+            </PageHeader>
 
             {/* Crucial timing alert */}
             <div className="bg-amber-500/10 border border-amber-500/25 rounded-xl p-5 text-amber-950 dark:text-amber-100 flex flex-col md:flex-row gap-4 items-start md:items-center justify-between">
@@ -242,7 +244,7 @@ export default function EnglishBenefitsGuidePage() {
                             </div>
 
                             <div className="pt-2 flex items-center justify-between gap-3 flex-wrap">
-                                <span className="text-xs text-muted">Regulatory data verified against MEF and INPS</span>
+                                <span className="text-xs text-muted">Sources: MEF and INPS</span>
                                 <Link
                                     href={b.detailsLink}
                                     className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline"
@@ -316,23 +318,18 @@ export default function EnglishBenefitsGuidePage() {
                 </div>
             </section>
 
-            {/* Disclaimers and institutional source note */}
-            <div className="rounded-xl border border-border bg-surface p-4 text-xs text-secondary space-y-1">
-                <p className="font-semibold text-foreground">Financial information notice</p>
-                <p>
-                    Busssola’s content is educational and informational and does not constitute personalised financial advice within the meaning of the TUF. Before making investment decisions, assess your risk profile or consult an independent adviser registered with the OCF.
-                </p>
-            </div>
-
+            {/* Institutional source note */}
             <div className="p-4 rounded-xl border border-border/60 bg-surface-muted flex items-center justify-between flex-wrap gap-3 text-xs text-secondary">
                 <div className="flex items-center gap-2">
                     <ShieldCheck className="w-4 h-4 text-emerald-500" />
                     <span>Legal references: Budget Law, INPS circulars and ministerial implementing decrees. No sponsored content.</span>
                 </div>
                 <Link href="/en/guides/benefits-and-isee/what-is-isee-and-when-you-need-it/" className="font-semibold text-primary hover:underline">
-                    Download the ISEE document kit ↗
+                    ISEE guide: what it is and when you need it
                 </Link>
             </div>
+
+            <Disclaimers ids={['finanza', 'legale']} locale="en" />
         </div>
     )
 }

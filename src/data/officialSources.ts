@@ -57,6 +57,30 @@ export const OFFICIAL_SOURCES: Record<string, OfficialSource> = {
     category: "identita-digitale",
     type: "servizio ufficiale"
   },
+  dl108CartaCartacea2026: {
+    id: 'dl108CartaCartacea2026',
+    name: "D.L. 26 giugno 2026, n. 108, art. 11 — Validità della carta d’identità cartacea (testo coordinato)",
+    ente: "Gazzetta Ufficiale",
+    url: "https://www.gazzettaufficiale.it/eli/id/2026/08/07/26A04071/sg",
+    category: "identita-digitale",
+    type: "ente istituzionale"
+  },
+  daitCirc58CartaCartacea: {
+    id: 'daitCirc58CartaCartacea',
+    name: "Circolare DAIT n. 58/2026 — Efficacia della carta d’identità cartacea",
+    ente: "Ministero dell'Interno",
+    url: "https://dait.interno.gov.it/documenti/circ-dait-058-servdemo-30-06-2026.pdf",
+    category: "identita-digitale",
+    type: "ente istituzionale"
+  },
+  daitCirc60CieIllimitata: {
+    id: 'daitCirc60CieIllimitata',
+    name: "Circolare DAIT n. 60/2026 — CIE senza scadenza dai 70 anni",
+    ente: "Ministero dell'Interno",
+    url: "https://dait.interno.gov.it/documenti/circ-dait-060-servdemo-24-07-2026.pdf",
+    category: "identita-digitale",
+    type: "ente istituzionale"
+  },
   cieHome: {
     id: 'cieHome',
     name: "CIE - Carta d'Identità Elettronica",
@@ -585,6 +609,14 @@ export const OFFICIAL_SOURCES: Record<string, OfficialSource> = {
     category: "sicurezza",
     type: "servizio ufficiale"
   },
+  certAgidFalsoRimborsoInps: {
+    id: 'certAgidFalsoRimborsoInps',
+    name: "CERT-AGID - Falso rimborso INPS: un operatore guida la vittima in tempo reale (23 dicembre 2026)",
+    ente: "AgID",
+    url: "https://cert-agid.gov.it/news/falso-rimborso-inps-un-operatore-guida-la-vittima-in-tempo-reale/",
+    category: "sicurezza",
+    type: "servizio ufficiale"
+  },
   certAgidFalsaConvocazioneEuropol2026: {
     id: 'certAgidFalsaConvocazioneEuropol2026',
     name: "CERT-AGID - False convocazioni giudiziarie a nome di Polizia Postale ed Europol (16 dicembre 2026)",
@@ -822,6 +854,22 @@ export const OFFICIAL_SOURCES: Record<string, OfficialSource> = {
     url: "https://www.interno.gov.it/it/temi/cittadinanza-e-altri-diritti-civili/cittadinanza",
     category: "immigrazione",
     type: "ente istituzionale"
+  },
+  siislPortale: {
+    id: 'siislPortale',
+    name: "SIISL, piattaforma per l’inclusione sociale e lavorativa",
+    ente: "Ministero del Lavoro e delle Politiche Sociali",
+    url: "https://siisl.lavoro.gov.it/",
+    category: "lavoro",
+    type: "servizio ufficiale"
+  },
+  politicheAttiveLavoro: {
+    id: 'politicheAttiveLavoro',
+    name: "Portale per le politiche attive del lavoro",
+    ente: "Ministero del Lavoro e delle Politiche Sociali",
+    url: "https://politicheattive.lavoro.gov.it/politicheattive",
+    category: "lavoro",
+    type: "servizio ufficiale"
   },
   dimissioniLavoro: {
     id: 'dimissioniLavoro',
@@ -1841,11 +1889,19 @@ export const OFFICIAL_SOURCES: Record<string, OfficialSource> = {
     category: "mobilita",
     type: "ente istituzionale"
   },
+  dl207Bollette2026: {
+    id: 'dl207Bollette2026',
+    name: "D.L. 13 novembre 2026, n. 207 — Riduzione del costo di elettricità e gas (Decreto Bollette)",
+    ente: "Normattiva",
+    url: "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:2026-11-13;207",
+    category: "consumatori",
+    type: "ente istituzionale"
+  },
   areraDecretoBollette2026: {
     id: 'areraDecretoBollette2026',
-    name: "ARERA — Aggiornamento tariffe di tutela della vulnerabilità e verifiche sul mercato libero dell'energia",
+    name: "ARERA — Delibera 333/2026: ispezioni su modifiche di prezzo e rinnovi nel mercato libero",
     ente: "ARERA",
-    url: "https://www.arera.it/consumatori",
+    url: "https://www.arera.it/atti-e-provvedimenti/dettaglio/26/333-26",
     category: "consumatori",
     type: "ente istituzionale"
   },
@@ -2328,6 +2384,38 @@ export const OFFICIAL_SOURCES: Record<string, OfficialSource> = {
     url: "https://www.poste.it/carta-dedicata-a-te.html",
     category: "bonus",
     type: "assistenza ufficiale"
+  },
+  mefInteressiLegali2027: {
+    id: 'mefInteressiLegali2027',
+    name: "Decreto MEF 14 dicembre 2026 — Interessi legali al 3,40% dal 1° gennaio 2027",
+    ente: "Gazzetta Ufficiale",
+    url: "https://www.gazzettaufficiale.it/eli/id/2026/12/15/26A06595/sg",
+    category: "soldi",
+    type: "ente istituzionale"
+  },
+  dl162Bollo2027: {
+    id: 'dl162Bollo2027',
+    name: "D.L. 17 settembre 2026, n. 162, art. 2 — Esenzione dal bollo auto per il 2027",
+    ente: "Normattiva",
+    url: "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:2026;162~art2",
+    category: "mobilita",
+    type: "ente istituzionale"
+  },
+  aciGuidaBollo: {
+    id: 'aciGuidaBollo',
+    name: "ACI — Guida al bollo auto",
+    ente: "ACI",
+    url: "https://aci.gov.it/approfondimento/guida-al-bollo-auto/",
+    category: "mobilita",
+    type: "servizio ufficiale"
+  },
+  legge234Sicurezza2026: {
+    id: 'legge234Sicurezza2026',
+    name: "Legge 18 dicembre 2026, n. 234 — Sicurezza pubblica, minori e accesso ai social",
+    ente: "Gazzetta Ufficiale",
+    url: "https://www.gazzettaufficiale.it/eli/id/2026/12/21/26G00252/sg",
+    category: "famiglia",
+    type: "ente istituzionale"
   },
   adeRavvedimentoRegolarizzare: {
     id: 'adeRavvedimentoRegolarizzare',

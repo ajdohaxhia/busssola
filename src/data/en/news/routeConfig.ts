@@ -4,6 +4,11 @@
  * Kept free of article text because routes.ts is bundled for the browser.
  */
 export const NEWS_EN_SLUGS: Record<string, string> = {
+    'esenzione-bollo-auto-80-kw': 'italian-car-tax-exemption-80-kw',
+    'falso-rimborso-inps-email': 'fake-inps-refund-email',
+    'social-eta-minima-15-anni': 'social-media-minimum-age-italy',
+    'carta-identita-cartacea-validita': 'italian-paper-identity-card-validity',
+    'tasso-interessi-legali': 'legal-interest-rate-italy',
     'congedo-malattie-gravi-contributi-volontari-inps-circolare-121-2026': 'serious-illness-leave-voluntary-contributions-inps',
     'contributi-figurativi-maternita-fuori-rapporto-lavoro-domanda-online-inps-2026': 'maternity-while-not-employed-inps-credited-contributions',
     'assegno-ordinario-invalidita-lavoro-dipendente-riduzione-trattenuta-te10-v-2026': 'assegno-ordinario-invalidita-and-work-cuts-te10-v',

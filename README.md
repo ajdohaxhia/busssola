@@ -45,7 +45,7 @@ Circolari INPS, provvedimenti dell'Agenzia delle Entrate, scadenze AdER, allerte
 <td width="33%" valign="top">
 
 #### 🧭 Fonti verificate
-Ogni guida, scadenza e notizia cita la fonte primaria (INPS, AdE, AdER, ministeri, CERT-AgID, Polizia Postale) con data di ultima verifica.
+Ogni guida, scadenza e notizia cita la fonte primaria (INPS, AdE, AdER, ministeri, CERT-AgID, Polizia Postale) con data di ultima verifica. I testi sono preparati con l'IA, e il sito [lo dichiara](https://busssola.com/metodo-editoriale/#ia).
 
 </td>
 <td width="33%" valign="top">
@@ -65,20 +65,20 @@ Niente hype, niente clickbait, niente paywall. Tono calmo anche sui temi diffici
 
 ## 📚 Cosa trovi dentro
 
-*Dati aggiornati al **30 novembre 2026** (generati da `npm run update-stats` in `src/data/siteStats.ts`).*
+*Dati aggiornati al **23 dicembre 2026** (generati da `npm run update-stats` in `src/data/siteStats.ts`).*
 
 | | Sezione | Percorso | Contenuti |
 | :-: | :--- | :--- | :--- |
-| 📘 | **Moduli e lezioni** | [`/moduli/`](https://busssola.com/moduli/) · [`/percorsi/`](https://busssola.com/percorsi/) | **51 moduli**, **328 lezioni** in **19 categorie** e **8 percorsi guidati**: SPID, CIE, IT-Wallet, ANPR, NASpI, 730, ISEE, pensioni, partita IVA, Legge 104, sicurezza digitale |
-| 🗂️ | **Kit operativi** | [`/modelli/`](https://busssola.com/modelli/) | **53 kit** con documenti da preparare, passaggi e portale ufficiale (F24/IMU, Bonus Natale, 1522 e Reddito di Libertà, denunce) |
-| 📰 | **Novità civiche verificate** | [`/novita/`](https://busssola.com/novita/) · [`/feed.xml`](https://busssola.com/feed.xml) | **114 schede** riscritte da fonti istituzionali, con "cosa cambia", "chi riguarda" e "cosa fare" |
-| 📅 | **Scadenze** | [`/scadenze/`](https://busssola.com/scadenze/) | **19 scadenze** fiscali, previdenziali e scolastiche con la sezione "cosa succede se non lo fai" |
+| 📘 | **Moduli e lezioni** | [`/moduli/`](https://busssola.com/moduli/) · [`/percorsi/`](https://busssola.com/percorsi/) | **49 moduli**, **309 lezioni** in **19 categorie** e **8 percorsi guidati**: SPID, CIE, IT-Wallet, ANPR, NASpI, 730, ISEE, pensioni, partita IVA, Legge 104, sicurezza digitale |
+| 🗂️ | **Kit operativi** | [`/modelli/`](https://busssola.com/modelli/) | **15 kit** con documenti da preparare, passaggi e portale ufficiale |
+| 📰 | **Novità** | [`/novita/`](https://busssola.com/novita/) · [`/feed.xml`](https://busssola.com/feed.xml) | **40 schede** scritte da fonti istituzionali, con "cosa cambia", "chi riguarda" e "cosa fare" |
+| 📅 | **Scadenze** | [`/scadenze/`](https://busssola.com/scadenze/) | **25 scadenze** fiscali, previdenziali e scolastiche con la sezione "cosa succede se non lo fai" |
 | 🧮 | **Strumenti** | [`/tool/`](https://busssola.com/tool/) | **5 calcolatori locali**: stipendio netto, tredicesima, trova-bonus ISEE, trova-procedura, consumo elettrico |
-| 💡 | **Trucchi civici** | [`/tips/`](https://busssola.com/tips/) | **109 scorciatoie** pratiche per evitare errori comuni |
+| 💡 | **Trucchi civici** | [`/tips/`](https://busssola.com/tips/) | **73 scorciatoie** pratiche per evitare errori comuni |
 | ⚖️ | **Confronti e hub** | [`/confronti/`](https://busssola.com/confronti/) · [`/guide/`](https://busssola.com/guide/) | SPID vs CIE vs IT-Wallet, matrice anti-truffa, rateizzazione cartelle, hub Bonus/ISEE/Pensioni 2027, AI, scuole |
 | 🆘 | **Centro SOS** | [`/sos/`](https://busssola.com/sos/) | **17 protocolli** per truffe, account rubati, stalking e violenza, con priorità `112` e rete `1522` |
-| ✅ | **Checklist** | [`/checklist/`](https://busssola.com/checklist/) | **1.206 voci** stampabili e spuntabili |
-| 🏛️ | **Fonti** | [`/fonti/`](https://busssola.com/fonti/) | **434 citazioni** da **117 enti** |
+| ✅ | **Checklist** | [`/checklist/`](https://busssola.com/checklist/) | **1.285 voci** da stampare |
+| 🏛️ | **Fonti** | [`/fonti/`](https://busssola.com/fonti/) | **577 citazioni** da **130 enti** |
 
 ## 🏗️ Come funziona
 
@@ -104,13 +104,13 @@ flowchart LR
 **1. Contenuti come codice (`src/data/`)**
 - `officialSources.ts` — registro centrale delle fonti istituzionali, referenziate per ID da guide, kit e notizie.
 - `editorial/sourceOfTruth.ts` — registro delle norme con ente, atto, stato giuridico (`enacted`, `proposed`, `expired`, `temporary`) e data di verifica.
-- `modules/*.ts` — 51 moduli; ogni lezione ha prerequisiti, passaggi, errori comuni, checklist, FAQ e fonti.
+- `modules/*.ts` — 49 moduli; ogni lezione ha passaggi, errori comuni, checklist e fonti. Le FAQ ci sono solo quando rispondono a domande vere.
 - `news.ts`, `deadlines.ts`, `templates.ts`, `life-hacks.ts`, `sos-cases.ts`, `paths.ts`, `tools/*.ts`.
 
 **2. Build-time (`scripts/`, `src/scripts/`)**
 - `validate-content.ts` controlla struttura, slug univoci, `sourceId` validi e lunghezze SEO.
 - `update-stats.ts` rigenera `siteStats.ts` e `modules-meta.ts`.
-- `build-site-artifacts.ts` produce `public/search-index.json` (688 voci) e `public/feed.xml` (ultime 50 novità).
+- `build-site-artifacts.ts` produce `public/search-index.json` (517 voci) e `public/feed.xml` (ultime novità).
 
 **3. Generazione statica (`next.config.ts`)**
 - `output: "export"`, `trailingSlash: true`, immagini non ottimizzate lato server.
@@ -123,10 +123,10 @@ flowchart LR
 
 **5. Novità: automazione + redazione**
 - `.github/workflows/fetch-news.yml` raccoglie ogni giorno i candidati RSS in `docs/seo/news-candidates.md`.
-- Nessuna notizia va online senza verifica su fonte primaria e riscrittura con passi operativi.
+- Il bot raccoglie solo candidati: non può pubblicare. Una notizia va online dopo il controllo sulla fonte primaria.
 
 **6. Controlli dopo la build**
-- `validate:seo` verifica `<title>`, meta description, `<h1>` unico, canonical e Open Graph in `out/`.
+- `validate:seo` verifica `<title>`, meta description, `<h1>` unico, canonical, Open Graph e link interni in `out/`, poi confronta le guide italiane e inglesi.
 - `validate:rendered-pages` verifica il contenuto delle pagine chiave renderizzate.
 
 </details>
@@ -181,7 +181,7 @@ npm run typecheck && npm run lint && npm test && npm run build && npm run valida
 │   ├── components/                    # layout, UI, SOS, SEO, viste lezione
 │   ├── data/
 │   │   ├── editorial/                 # registro delle norme verificate
-│   │   ├── modules/                   # 51 moduli didattici
+│   │   ├── modules/                   # 49 moduli didattici
 │   │   ├── news.ts · deadlines.ts     # novità e scadenze
 │   │   ├── officialSources.ts         # registro fonti istituzionali
 │   │   └── templates.ts · life-hacks.ts · sos-cases.ts · paths.ts
@@ -208,8 +208,8 @@ npm run typecheck && npm run lint && npm test && npm run build && npm run valida
 
 ## ♿ Accessibilità e privacy
 
-- **WCAG 2.2 livello AA**: landmark semantici, link "salta al contenuto", navigazione completa da tastiera con focus visibile, contrasto minimo 4.5:1, rispetto di `prefers-reduced-motion`.
-- **Zero telemetria**: nessun cookie di sessione, nessun log dei calcoli, CSP che limita script e connessioni a `'self'`.
+- **Obiettivo WCAG 2.2 livello AA**: landmark semantici, link "salta al contenuto", navigazione completa da tastiera con focus visibile, contrasto minimo 4.5:1, rispetto di `prefers-reduced-motion`.
+- **Nessuna statistica e nessuna pubblicità**: i calcoli restano nel browser e la CSP limita script e connessioni a `'self'`. L'unico cookie è `cf_clearance`, quello di sicurezza di Cloudflare ([informativa](https://busssola.com/privacy/)).
 - Segnalazioni di accessibilità: [`info@adelajdo.com`](mailto:info@adelajdo.com).
 
 ## 🤝 Contribuire
@@ -227,7 +227,7 @@ Nessuno sponsor, nessuna affiliazione commerciale o politica. Standard editorial
 
 ## 📄 Licenza e avvertenze
 
-Codice rilasciato con **[licenza MIT](./LICENSE)** · © 2026 Adelajdo Haxhiaj / Busssola.
+Codice rilasciato con **[licenza MIT](./LICENSE)**. I testi seguono i **[termini d'uso](https://busssola.com/termini/)**: si possono usare citando Busssola.com, non per scopi commerciali. © 2026 Adelajdo Haxhiaj / Busssola.
 
 I contenuti hanno scopo esclusivamente informativo e divulgativo: non costituiscono consulenza legale, fiscale, finanziaria (ai sensi del TUF), medica o psicologica. Busssola **non è affiliato** a Governo, Pubblica Amministrazione, INPS, Agenzia delle Entrate o forze dell'ordine; solo i portali istituzionali hanno valore legale.
 

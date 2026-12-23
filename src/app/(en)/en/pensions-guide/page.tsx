@@ -8,6 +8,8 @@ import {
     UserCheck,
 } from 'lucide-react'
 import { PageHeader } from '@/components/ui/PageHeader'
+import { Disclaimers } from '@/components/ui/Disclaimers'
+import { AiNote } from '@/components/ui/AiNote'
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs'
 import { Card } from '@/components/ui/Card'
 import { Badge } from '@/components/ui/Badge'
@@ -17,22 +19,14 @@ import { absoluteUrl, breadcrumbStructuredData, buildSeoMetadata } from '@/lib/s
 
 const PATH = '/en/pensions-guide/'
 
+const CHECKED_AT = '2026-12-23'
+
 export const metadata: Metadata = buildSeoMetadata({
     title: 'Pension 2027: requirements, age and indexation',
     description:
         'Italy 2027 pensions: old-age at 67 years and 1 month, early at 42 years and 11 months (men) or 41 and 11 (women). APE Sociale until 31 December 2026.',
     path: PATH,
     locale: 'en',
-    keywords: [
-        'Italy pension 2027',
-        'Italian pension requirements 2027',
-        'old-age pension 67 years and 1 month',
-        'early pension Italy 2027',
-        'Quota 103 requirements 2027',
-        'Opzione Donna 2027',
-        'APE Sociale requirements',
-        'INPS contribution statement',
-    ],
 })
 
 type ChannelBadgeTone = 'neutral' | 'warning'
@@ -75,7 +69,7 @@ const RETIREMENT_CHANNELS: Array<{
         contributions: 'From 30 to 36 years, depending on the protected category',
         window: 'Paid until the old-age pension age is reached',
         summary:
-            'A State-funded cash allowance for the long-term unemployed, caregivers, people with a civil disability rated 74%, and workers in arduous jobs. The extension runs until 31 December 2026: 2027 requires a new law, and the budget package currently under discussion proposes renewing it, but it has not yet been approved.',
+            'A State-funded cash allowance for the long-term unemployed, caregivers, people with a civil disability rated 74%, and workers in arduous jobs. It runs until 31 December 2026. The 2027 budget law approved by the Chamber of Deputies on 22 December, now before the Senate, would extend it to 31 December 2027 from age 63 and 6 months: it is not in force yet.',
     },
 ]
 
@@ -99,7 +93,12 @@ const FAQS = [
     {
         question: 'Do Quota 103 and Opzione Donna still apply in 2027?',
         answer:
-            'No, they have not been extended. Quota 103 remains available only to those who accrued the requirements by 31 December 2025 (62 years of age and 41 years of contributions). Opzione Donna only to those who accrued them by 31 December 2024 (61 years, reduced with children, and 35 years of contributions, plus being a caregiver, at least 74% disabled or employed by a company in crisis). The 2027 Budget Bill does not reopen them; any amendments are not law.',
+            'No, they have not been extended. Quota 103 remains available only to those who accrued the requirements by 31 December 2025 (62 years of age and 41 years of contributions). Opzione Donna only to those who accrued them by 31 December 2024 (61 years, reduced with children, and 35 years of contributions, plus being a caregiver, at least 74% disabled or employed by a company in crisis). The 2027 budget law text approved by the Chamber of Deputies on 22 December 2026 does not reopen them.',
+    },
+    {
+        question: 'In 2027, can I retire at 64 with 39 years of contributions?',
+        answer:
+            'Not yet. The 2027 budget law approved by the Chamber of Deputies on 22 December 2026, now before the Senate, provides for this route for people who by 31 December 2026 are at least 64 and have 39 years of contributions (38 for women). The claim would have to be filed by 30 April 2027 and the pension would start no earlier than 1 May. It would be calculated entirely on a contributory basis and, until the old-age pension age, capped at four times the minimum pension. Only the text published in the Gazzetta Ufficiale counts.',
     },
     {
         question: 'How can I check how many contributions I have paid to date?',
@@ -142,7 +141,7 @@ export default function EnglishPensionsGuidePage() {
             name: 'Busssola',
         },
         datePublished: '2026-11-03',
-        dateModified: '2026-12-13',
+        dateModified: CHECKED_AT,
     }
 
     const faqSchema = {
@@ -177,13 +176,9 @@ export default function EnglishPensionsGuidePage() {
                 icon={Briefcase}
                 title="Pension 2027: Requirements, Retirement Routes and Indexation"
                 description="Your clear compass for working out when you can retire in 2027: old-age pension at 67 years and 1 month, early pension at 42 years and 11 months for men and 41 and 11 for women, APE Sociale until 31 December 2026. Quota 103 and Opzione Donna are not extended. How to check your contributions on MyINPS."
-            />
-
-            <p className="text-xs text-secondary rounded-xl border border-border bg-surface p-4">
-                This is a courtesy translation. The official Italian sources prevail. Legal disclaimer:
-                Busssola is an independent civic guide and does not replace official Italian Public
-                Administration desks or professional legal advice.
-            </p>
+            >
+                <AiNote checkedAt={CHECKED_AT} />
+            </PageHeader>
 
             {/* Crucial disclaimer */}
             <div className="bg-amber-500/10 border border-amber-500/25 rounded-xl p-5 text-amber-950 dark:text-amber-100 flex items-start gap-3">
@@ -374,10 +369,7 @@ export default function EnglishPensionsGuidePage() {
             <div className="p-4 rounded-xl border border-border/60 bg-surface-muted flex items-center justify-between flex-wrap gap-3 text-xs text-secondary">
                 <div className="flex items-center gap-2">
                     <ShieldCheck className="w-4 h-4 text-emerald-500" aria-hidden="true" />
-                    <span>
-                        Data verified against INPS implementing circulars and the Budget Law. Last
-                        reviewed: 13 December 2026.
-                    </span>
+                    <span>Sources: INPS circulars and the Budget Law.</span>
                 </div>
                 <div className="flex items-center gap-3">
                     <LocalizedLink
@@ -397,6 +389,8 @@ export default function EnglishPensionsGuidePage() {
                     </a>
                 </div>
             </div>
+
+            <Disclaimers ids={['finanza', 'legale']} locale="en" />
         </div>
     )
 }

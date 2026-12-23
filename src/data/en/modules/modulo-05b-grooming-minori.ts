@@ -56,20 +56,6 @@ export const EN_MODULO_05B: EnglishModuleTranslation = {
             ],
             whoCanHelp: ['Polizia Postale', 'Save the Children (guidelines)', 'Telefono Azzurro (1.96.96)'],
             checklist: ['Explain secrets', 'Parental controls', 'Gaming in the living room', 'No webcam'],
-            faqs: [
-                {
-                    q: '“The Bad Secret Rule”: what is the commonest mistake to avoid?',
-                    a: 'Do not demonise technology: the child would stop confiding in you for fear of having the game taken away.',
-                },
-                {
-                    q: '“The Bad Secret Rule”: who can I ask for help?',
-                    a: 'You can turn to: the Polizia Postale; Save the Children (guidelines); Telefono Azzurro (1.96.96) — especially if you discover that your child has already sent photos or videos.',
-                },
-                {
-                    q: '“The Bad Secret Rule”: what is the first step?',
-                    a: 'Teach the rule: “If someone asks you to keep a secret that makes you feel strange, tell me straight away: you will never be told off”.',
-                },
-            ],
             sources: [
                 {
                     title: 'Parents’ guide: grooming',
@@ -123,20 +109,6 @@ export const EN_MODULO_05B: EnglishModuleTranslation = {
             ],
             whoCanHelp: ['114 Childhood Emergency', 'Telefono Azzurro', 'Social Services / School psychologist'],
             checklist: ['Complete reassurance', 'No punishments', 'Call 114', 'Non-judgemental listening'],
-            faqs: [
-                {
-                    q: '“When a Child Is Scared and Stays Silent”: what is the commonest mistake to avoid?',
-                    a: 'Do not react with anger or shock if you find explicit photos or messages: the child would shut down instantly.',
-                },
-                {
-                    q: '“When a Child Is Scared and Stays Silent”: who can I ask for help?',
-                    a: 'You can turn to: 114 Childhood Emergency; Telefono Azzurro; Social Services / School psychologist — and ask always: in these cases professional support from psychologists and security experts is essential.',
-                },
-                {
-                    q: '“When a Child Is Scared and Stays Silent”: what is the first step?',
-                    a: 'Do not confiscate the phone: for the child it is the only link to the problem, and taking it away would increase their panic.',
-                },
-            ],
             sources: [
                 {
                     title: 'What to do if a child is the victim of online abuse',

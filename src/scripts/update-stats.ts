@@ -2,6 +2,9 @@
 import { ALL_MODULES } from '../data/modules';
 import { LEARNING_PATHS } from '../data/paths';
 import { LIFE_HACKS } from '../data/life-hacks';
+import { CIVIC_TEMPLATES } from '../data/templates';
+import { CIVIC_NEWS } from '../data/news';
+import { EDITORIAL_DATE } from '../config/editorialDate';
 import * as fs from 'fs';
 import * as path from 'path';
 
@@ -14,6 +17,8 @@ const stats = {
     totalLessons: lessons.length,
     publishedLessons: publishedLessons.length,
     totalTips: LIFE_HACKS.length,
+    totalTemplates: CIVIC_TEMPLATES.length,
+    totalNews: CIVIC_NEWS.length,
     draftLessons: lessons.filter(l => l.status === 'draft').length,
     needsSourcesLessons: lessons.filter(l => l.status === 'needs_sources').length,
     needsReviewLessons: lessons.filter(l => l.status === 'needs_review').length,
@@ -22,14 +27,13 @@ const stats = {
     totalSources: lessons.reduce((acc, l) => acc + l.sources.length, 0),
     uniqueOrganizations: [...new Set(lessons.flatMap(l => l.sources.map(s => s.organization)))].length,
     totalChecklistItems: lessons.reduce((acc, l) => acc + (l.checklist?.length || 0), 0),
-    lastUpdatedAt: '2026-12-17',
-    projectStage: "Public Resource Hub 2026"
+    lastUpdatedAt: EDITORIAL_DATE,
 };
 
 // Update siteStats.ts
 const statsFileContent = `/**
  * AUTO-GENERATED FILE - DO NOT EDIT MANUALLY
- * Generated on: ${new Date().toISOString()}
+ * To update, run: npm run update-stats
  */
 export const siteStats = ${JSON.stringify(stats, null, 2)};
 `;

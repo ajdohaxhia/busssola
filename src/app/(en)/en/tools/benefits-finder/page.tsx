@@ -9,7 +9,6 @@ export const metadata: Metadata = buildSeoMetadata({
     description: EN_BENEFITS_TOOL.seoDescription,
     path: STATIC_ROUTES.toolBenefitsFinder.en,
     locale: 'en',
-    keywords: [...EN_BENEFITS_TOOL.keywords],
 })
 
 export default function EnglishBenefitsFinderPage() {

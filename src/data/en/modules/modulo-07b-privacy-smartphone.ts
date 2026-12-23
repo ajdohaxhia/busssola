@@ -65,20 +65,6 @@ export const EN_MODULO_07B: EnglishModuleTranslation = {
                     usedFor: 'Technical instructions for checking permissions on Android.',
                 },
             ],
-            faqs: [
-                {
-                    q: '“Permission Audit: Who Is Watching You?”: what is the commonest mistake to avoid?',
-                    a: 'Do not download “Flashlight” or “Calculator” apps that ask for access to your contacts or location.',
-                },
-                {
-                    q: '“Permission Audit: Who Is Watching You?”: who can I ask for help?',
-                    a: 'You can turn to the Polizia Postale; official Android / Apple support; cybersecurity experts — especially if the permissions you revoked switch back on by themselves.',
-                },
-                {
-                    q: '“Permission Audit: Who Is Watching You?”: what is the first step?',
-                    a: 'Open “Settings > Privacy > Permission manager” (Android) or “Settings > Privacy & Security” (iOS).',
-                },
-            ],
         },
         'iphone-lost-protocol': {
             id: 'iphone-lost-protocol',
@@ -123,20 +109,6 @@ export const EN_MODULO_07B: EnglishModuleTranslation = {
                     usedFor: 'Official instructions for remote device locking.',
                 },
             ],
-            faqs: [
-                {
-                    q: '“Stolen iPhone: Emergency Protocol”: what is the commonest mistake to avoid?',
-                    a: 'Do NOT remove the device from your iCloud account.',
-                },
-                {
-                    q: '“Stolen iPhone: Emergency Protocol”: who can I ask for help?',
-                    a: 'You can turn to Apple Support; Polizia Postale; your mobile operator — and ask immediately.',
-                },
-                {
-                    q: '“Stolen iPhone: Emergency Protocol”: what is the first step?',
-                    a: 'Sign in to iCloud.com/find straight away from any browser.',
-                },
-            ],
         },
         'android-lost-protocol': {
             id: 'android-lost-protocol',
@@ -179,20 +151,6 @@ export const EN_MODULO_07B: EnglishModuleTranslation = {
                     title: 'Find, lock or erase a lost Android device',
                     organization: 'Google Help',
                     usedFor: 'Official emergency procedure for Android devices.',
-                },
-            ],
-            faqs: [
-                {
-                    q: '“Lost Android: Lock and Locate”: what is the commonest mistake to avoid?',
-                    a: 'Do not forget to report the theft and bring the IMEI code with you.',
-                },
-                {
-                    q: '“Lost Android: Lock and Locate”: who can I ask for help?',
-                    a: 'You can turn to the Google Help Center; Polizia Postale; your mobile operator — and ask immediately.',
-                },
-                {
-                    q: '“Lost Android: Lock and Locate”: what is the first step?',
-                    a: 'Go to google.com/android/find.',
                 },
             ],
         },

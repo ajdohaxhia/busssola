@@ -55,7 +55,7 @@ export const EN_TIPS_DOCUMENTS: Record<string, EnglishTipTranslation> = {
         title: 'IO app for notices and payments',
         summary: 'The IO app gathers messages from thousands of public bodies in one place.',
         benefit: 'Do not miss a public deadline',
-        whyUseful: 'It warns you when your identity card expires, when a bonus must still be used or when a fine can be paid with a 100% discount.',
+        whyUseful: 'It warns you when your identity card expires, when a bonus must still be used or when a fine can still be paid at the reduced rate.',
         steps: [
             'Download the IO app',
             'Sign in with SPID or CIE',

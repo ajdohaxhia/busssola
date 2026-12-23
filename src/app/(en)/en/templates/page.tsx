@@ -38,7 +38,7 @@ export default function EnglishTemplatesCatalogPage() {
                 '@type': 'CollectionPage',
                 name: 'Document Preparation Kits — Busssola',
                 description:
-                    'Verified English courtesy preparation kits and checklists for Italian public procedures (SPID, CIE, residence, permit kits, PEC and pagoPA).',
+                    'Preparation kits and checklists in English for Italian public procedures (SPID, CIE, residence, permit kits, PEC and pagoPA).',
                 url: absoluteUrl(STATIC_ROUTES.templates.en),
                 inLanguage: 'en-GB',
             },

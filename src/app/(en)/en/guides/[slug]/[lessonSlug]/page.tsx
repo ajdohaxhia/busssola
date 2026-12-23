@@ -12,7 +12,7 @@ import {
 } from '@/i18n/routes'
 import { lessonMetadata, lessonStructuredData } from '@/lib/seo'
 import { JsonLd } from '@/components/seo/JsonLd'
-import LessonReaderClient from '@/components/lessons/LessonReaderClient'
+import { LessonReader } from '@/components/lessons/LessonReader'
 
 type Params = Promise<{ slug: string; lessonSlug: string }>
 
@@ -95,11 +95,10 @@ export default async function EnglishLessonPage({ params }: { params: Params }) 
                     ) as Record<string, unknown>
                 }
             />
-            <LessonReaderClient
+            <LessonReader
                 currentModule={mergedModule}
-                lessonIndex={index}
+                lesson={mergedLesson}
                 locale="en"
-                localizedLesson={mergedLesson}
                 publishedLessonIds={publishedLessonIds}
             />
         </>

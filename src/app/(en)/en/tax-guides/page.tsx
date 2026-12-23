@@ -16,14 +16,6 @@ export const metadata: Metadata = buildSeoMetadata({
         'Practical English guides to Italian tax payments: a missed 30 November 2026 F24 second advance and AdER tax bill payment plans of up to 84 or 96 instalments.',
     path: STATIC_ROUTES.taxGuides.en,
     locale: 'en',
-    keywords: [
-        'Italian tax guides in English',
-        'Form F24 second advance payment',
-        'AdER tax bill instalments',
-        'codice tributo 4034',
-        'Agenzia delle Entrate-Riscossione English guide',
-        'Italy tax deadlines 2026',
-    ],
 })
 
 const GUIDES = [
@@ -88,7 +80,7 @@ export default function EnglishTaxGuidesHubPage() {
                 badge="Civic and Practical Guides"
                 icon={BookOpen}
                 title="Clear Guides to Tax Paperwork and Payment Deadlines"
-                description="Detailed practical paths, without impenetrable ministerial jargon. Every guide opens with a quick answer, includes practical tables, explains what happens if you make a mistake or miss a deadline, and links to verified institutional sources."
+                description="Detailed practical paths, without impenetrable ministerial jargon. Every guide opens with a quick answer, includes practical tables, explains what happens if you make a mistake or miss a deadline, and links to official sources."
             />
 
             <div className="rounded-xl border border-border bg-surface p-4 text-xs text-secondary space-y-1">

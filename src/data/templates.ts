@@ -205,7 +205,7 @@ export const CIVIC_TEMPLATES: CivicTemplate[] = [
             'Sono scaduti anche i pagamenti: saldo e primo acconto il 30 giugno (20 luglio per ISA e forfettari), con lo 0,40% in più entro il 30 luglio (20 agosto con lo 0,80%); il secondo acconto il 30 novembre.',
             'Se non hai inviato nulla, presenta la dichiarazione tardiva entro il 1° febbraio 2027, dall’applicazione web del precompilato o con il software Redditi PF On line 2026.',
             'Paga con F24 la sanzione ridotta di 25 euro (codice tributo 8911), anche se la dichiarazione è a credito.',
-            'Se risulta un debito, versa anche imposta, interessi al tasso legale e sanzione ridotta col ravvedimento: 1,25% da 15 a 30 giorni di ritardo, 1,39% da 31 a 90, 3,125% da 91 giorni a un anno.',
+            'Se risulta un debito, versa anche imposta, interessi al tasso legale (1,6% l’anno nel 2026, 3,4% nel 2027) e sanzione ridotta col ravvedimento: 1,25% da 15 a 30 giorni di ritardo, 1,39% da 31 a 90, 3,125% da 91 giorni a un anno.',
             'Avevi già inviato ma c’è un errore? Presenta Redditi integrativo (fino al 31 dicembre 2031) e paga l’eventuale differenza con interessi e sanzione ridotta.',
         ],
         dontForget: [

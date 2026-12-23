@@ -3,6 +3,9 @@ import { HOLD_ENGLISH_FROM_INDEX, NOINDEX_IT_PATHS } from '../src/data/seo/index
 import { RETIRED_PAGE_REDIRECTS } from '../src/data/seo/redirects'
 import { getAlternateLanguagesForPath } from '../src/i18n/routes'
 
+/** Con « | Busssola» compreso: oltre questa misura Google taglia il titolo. */
+const MAX_TITLE_LENGTH = 68
+
 function attr(html: string, pattern: RegExp) {
     return html.match(pattern)?.[1] ?? null
 }
@@ -198,6 +201,36 @@ function main() {
             console.error(`  ❌ ${linkErrors} links to retired pages (src/data/seo/redirects.ts)`)
             failed = true
         } else console.log('  ✅ No internal links to retired pages')
+    }
+
+    // Pagine che Google può indicizzare: titoli interi, brevi e diversi tra loro,
+    // e nessun link interno con parametri (`?q=`, `?cat=`), che crea copie inutili delle pagine.
+    {
+        const decode = (s: string) => s.replace(/&#x27;|&#39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&')
+        const titles = new Map<string, string>()
+        let pageErrors = 0
+        const report = (message: string) => {
+            if (pageErrors < 30) console.error(`  ❌ ${message}`)
+            pageErrors++
+        }
+        for (const file of listHtmlFiles('./out')) {
+            const html = fs.readFileSync(file, 'utf-8')
+            const withQuery = [...html.matchAll(/<a\b[^>]*\shref="(\/[^"]*\?[^"]*)"/g)].map((m) => m[1])
+            if (withQuery.length) report(`${file} links to a URL with parameters: ${withQuery[0]}`)
+            if ((attr(html, /<meta name="robots" content="(.*?)"/i) ?? '').includes('noindex')) continue
+            if (/<meta http-equiv="refresh"/i.test(html)) continue
+            const title = decode(attr(html, /<title>(.*?)<\/title>/i) ?? '')
+            if (title.length > MAX_TITLE_LENGTH) report(`${file} title is ${title.length} characters (max ${MAX_TITLE_LENGTH}): ${title}`)
+            if (title.includes('…')) report(`${file} title is cut: ${title}`)
+            if (decode(attr(html, /<meta name="description" content="(.*?)"/i) ?? '').endsWith('…')) report(`${file} description is cut`)
+            const twin = titles.get(title)
+            if (twin) report(`${file} has the same title as ${twin}: ${title}`)
+            titles.set(title, file)
+        }
+        if (pageErrors) {
+            console.error(`  ❌ ${pageErrors} title or link errors on indexable pages (short titles go in src/data/seo/snippets.ts)`)
+            failed = true
+        } else console.log(`  ✅ ${titles.size} indexable pages with whole, short and unique titles; no internal links with parameters`)
     }
 
     // Versione inglese fuori dall'indice, per ora (HOLD_ENGLISH_FROM_INDEX in src/data/seo/indexing.ts):

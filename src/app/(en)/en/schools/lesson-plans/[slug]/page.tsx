@@ -36,7 +36,6 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
         description: `${enPlan.summary} Learning objectives, timed steps, activities, assessment and parent note. Free and printable.`,
         path: `${STATIC_ROUTES.schools.en}lesson-plans/${slug}/`,
         locale: 'en',
-        keywords: ['lesson plan', 'digital civic education Italy', 'teacher resources', enPlan.title.toLowerCase()],
         type: 'article',
         modifiedTime: EDUCATION_REVIEWED_AT,
         section: 'Schools',

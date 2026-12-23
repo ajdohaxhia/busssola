@@ -1,314 +1,185 @@
 import { BookOpen, CheckCircle2, ChevronRight, Code, Heart, HelpCircle, Keyboard, Lock, MessagesSquare, ShieldAlert, Type } from 'lucide-react'
 import { Container } from '@/components/ui/Container'
 import { LocalizedLink } from '@/components/ui/LocalizedLink'
-import { siteStats } from '@/config/siteStats'
+import { RichText } from '@/components/ui/RichText'
 import type { Locale } from '@/i18n/locales'
 import { EN_TRUST_PAGES } from '@/data/en/pages/trust'
-import { CONTACT_EMAIL } from '@/lib/seo-core'
+import { LEGAL_UPDATED_AT, PRIVACY, TERMS, type LegalDocument, type LegalSection } from '@/data/legal'
+import { formatDay } from '@/lib/formatDate'
+import { CONTACT_EMAIL, CREATOR_NAME } from '@/lib/seo-core'
+import { cn } from '@/lib/utils'
 
-export function PrivacyPageView({ locale = 'it' }: { locale?: Locale }) {
-    if (locale === 'en') {
-        const en = EN_TRUST_PAGES.privacy
-        return (
-            <Container size="md" className="py-8 md:py-10 space-y-10">
-                <header className="space-y-4">
-                    <h1 className="text-4xl md:text-5xl font-display font-bold text-foreground tracking-tight">{en.title}</h1>
-                    <p className="text-xl text-secondary leading-relaxed">{en.subtitle}</p>
-                </header>
-                <article className="prose prose-slate max-w-none space-y-8 text-secondary leading-relaxed">
-                    <section className="space-y-4">
-                        <h2 className="text-2xl font-bold text-foreground">{en.approachHeading}</h2>
-                        <p>{en.approachBody}</p>
-                    </section>
+function TrustHeader({ title, subtitle }: { title: string; subtitle: string }) {
+    return (
+        <header className="space-y-4">
+            <h1 className="text-4xl md:text-5xl font-display font-bold text-foreground tracking-tight">{title}</h1>
+            <p className="text-xl text-secondary leading-relaxed">{subtitle}</p>
+        </header>
+    )
+}
 
-                    <section className="space-y-4">
-                        <h2 className="text-2xl font-bold text-foreground">{en.collectHeading}</h2>
-                        <p>
-                            <strong>{en.collectNoProfilingStrong}</strong> {en.collectNoProfilingBody}
-                        </p>
-                        <p>{en.collectLogsBody}</p>
-                    </section>
+function LegalSectionView({ section }: { section: LegalSection }) {
+    return (
+        <section className="space-y-4">
+            <h2 className={cn('text-2xl font-bold', section.urgent ? 'text-sos' : 'text-foreground')}>{section.heading}</h2>
+            {section.paragraphs?.map((paragraph) => (
+                <p key={paragraph} className={section.urgent ? 'font-semibold text-foreground' : undefined}>
+                    <RichText text={paragraph} />
+                </p>
+            ))}
+            {section.table && (
+                <div className="overflow-x-auto rounded-xl border border-border bg-surface">
+                    <table className="w-full min-w-[32rem] text-left text-sm">
+                        <thead>
+                            <tr className="border-b border-border">
+                                {section.table.head.map((cell) => (
+                                    <th key={cell} scope="col" className="px-4 py-3 font-semibold text-foreground">
+                                        {cell}
+                                    </th>
+                                ))}
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {section.table.rows.map(([name, ...rest]) => (
+                                <tr key={name} className="border-b border-border last:border-0">
+                                    <th scope="row" className="px-4 py-3 font-mono font-medium text-foreground">
+                                        {name}
+                                    </th>
+                                    {rest.map((cell) => (
+                                        <td key={cell} className="px-4 py-3">
+                                            {cell}
+                                        </td>
+                                    ))}
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
+                </div>
+            )}
+            {section.cards && (
+                <ul className="m-0 list-none space-y-4 p-0">
+                    {section.cards.map((card) => (
+                        <li key={card.label} className="rounded-xl border border-border bg-surface p-4 text-sm">
+                            <strong className="mb-1 block text-foreground">{card.label}</strong>
+                            {card.text}
+                        </li>
+                    ))}
+                </ul>
+            )}
+        </section>
+    )
+}
 
-                    <section className="space-y-4">
-                        <h2 className="text-2xl font-bold text-foreground">{en.progressHeading}</h2>
-                        <p>
-                            {en.progressBeforeStrong} <strong>{en.progressStrong}</strong> {en.progressAfterStrong}
-                        </p>
-                    </section>
-
-                    <section className="space-y-4">
-                        <h2 className="text-2xl font-bold text-foreground">{en.externalHeading}</h2>
-                        <p>{en.externalBody}</p>
-                    </section>
-
-                    <section className="space-y-4">
-                        <h2 className="text-2xl font-bold text-foreground">{en.rightsHeading}</h2>
-                        <p>{en.rightsBody}</p>
-                    </section>
-
-                    <div className="bg-primary/5 border border-primary/10 p-8 rounded-2xl space-y-4">
-                        <p className="text-xs text-muted">
-                            {en.lastUpdatedLabel} {siteStats.lastUpdatedAt}
-                        </p>
-                        <h3 className="text-lg font-bold text-primary">{en.questionsTitle}</h3>
-                        <p className="text-sm">
-                            {en.questionsBody}{' '}
-                            <a href="mailto:info@adelajdo.com" className="font-semibold underline">info@adelajdo.com</a>.
-                        </p>
-                    </div>
-                    <p className="text-xs text-muted-foreground italic">{en.note}</p>
-                    <p className="text-xs text-muted-foreground">{en.courtesyNote}</p>
-                </article>
-            </Container>
-        )
-    }
-
+function LegalDocumentView({ document, locale }: { document: LegalDocument; locale: Locale }) {
     return (
         <Container size="md" className="py-8 md:py-10 space-y-10">
-            <header className="space-y-4">
-                <h1 className="text-4xl md:text-5xl font-display font-bold text-foreground tracking-tight">Privacy Policy</h1>
-                <p className="text-xl text-secondary leading-relaxed">
-                    Trasparenza totale su come gestiamo (e non gestiamo) i tuoi dati.
-                </p>
-            </header>
-
-            <article className="prose prose-slate max-w-none space-y-8 text-secondary leading-relaxed">
-                <section className="space-y-4">
-                    <h2 className="text-2xl font-bold text-foreground">1. Il nostro approccio</h2>
-                    <p>
-                        Busssola è un progetto informativo indipendente nato con una precisa etica della riservatezza. Crediamo che l&apos;educazione digitale non debba costarti il tracciamento della tua vita online. Per questo motivo, abbiamo ridotto al minimo tecnico indispensabile la raccolta di dati.
-                    </p>
-                </section>
-
-                <section className="space-y-4">
-                    <h2 className="text-2xl font-bold text-foreground">2. Quali dati raccogliamo</h2>
-                    <p>
-                        <strong>Nessuna profilazione.</strong> Non ti chiediamo di registrarti, non abbiamo form di login e non utilizziamo cookie di profilazione pubblicitaria.
-                    </p>
-                    <p>
-                        Tuttavia, come ogni sito web moderno, il fornitore dell&apos;infrastruttura (Cloudflare Pages) potrebbe raccogliere log tecnici minimi (indirizzo IP, tipo di browser, data e ora dell&apos;accesso) per garantire la sicurezza del sito e prevenire attacchi informatici. Questi dati non vengono usati da noi per identificarti.
-                    </p>
-                </section>
-
-                <section className="space-y-4">
-                    <h2 className="text-2xl font-bold text-foreground">3. Salvataggio dei progressi</h2>
-                    <p>
-                        Busssola utilizza il <strong>LocalStorage</strong> del tuo browser per memorizzare quali lezioni hai letto e i tuoi progressi nei percorsi. Questi dati rimangono esclusivamente sul tuo dispositivo e non vengono mai inviati ai nostri server. Se cancelli la cache del browser, questi dati verranno rimossi.
-                    </p>
-                </section>
-
-                <section className="space-y-4">
-                    <h2 className="text-2xl font-bold text-foreground">4. Link esterni e Fonti</h2>
-                    <p>
-                        Il sito contiene link a siti ufficiali (Polizia Postale, Garante Privacy, Apple, Google, ecc.). Una volta usciti da Busssola, si applicano le policy del sito di destinazione. Non siamo responsabili per il trattamento dati operato da terze parti.
-                    </p>
-                </section>
-
-                <section className="space-y-4">
-                    <h2 className="text-2xl font-bold text-foreground">5. Diritti dell&apos;utente</h2>
-                    <p>
-                        Poiché non raccogliamo dati identificativi o account, non abbiamo modo di associare una navigazione a una persona fisica. Tuttavia, per qualsiasi domanda riguardante la protezione dei dati, puoi contattarci.
-                    </p>
-                </section>
-
-                <div className="bg-primary/5 border border-primary/10 p-8 rounded-2xl space-y-4">
-                    <p className="text-xs text-muted">Ultimo aggiornamento: {siteStats.lastUpdatedAt}</p>
-                    <h3 className="text-lg font-bold text-primary">Domande sulla privacy?</h3>
-                    <p className="text-sm">Busssola è un progetto informativo. Per comunicazioni relative ai dati: <a href="mailto:info@adelajdo.com" className="font-semibold underline">info@adelajdo.com</a>.</p>
-                </div>
-
-                <p className="text-xs text-muted-foreground italic">
-                    Nota: Questa informativa è una base informativa e va verificata/adattata in caso di aggiunta di analytics, form o altri servizi di raccolta dati.
-                </p>
+            <TrustHeader title={document.title} subtitle={document.subtitle} />
+            <article className="max-w-none space-y-8 text-secondary leading-relaxed">
+                {document.sections.map((section) => (
+                    <LegalSectionView key={section.heading} section={section} />
+                ))}
             </article>
+            <p className="border-t border-border pt-6 text-sm text-muted">
+                {locale === 'en' ? 'Last updated:' : 'Ultimo aggiornamento:'}{' '}
+                <time dateTime={LEGAL_UPDATED_AT}>{formatDay(LEGAL_UPDATED_AT, locale)}</time>
+                {document.courtesyNote && <>. {document.courtesyNote}</>}
+            </p>
         </Container>
     )
+}
+
+export function PrivacyPageView({ locale = 'it' }: { locale?: Locale }) {
+    return <LegalDocumentView document={PRIVACY[locale]} locale={locale} />
 }
 
 export function TermsPageView({ locale = 'it' }: { locale?: Locale }) {
-    if (locale === 'en') {
-        const en = EN_TRUST_PAGES.terms
-        return (
-            <Container size="md" className="py-8 md:py-10 space-y-10">
-                <header className="space-y-4">
-                    <h1 className="text-4xl md:text-5xl font-display font-bold text-foreground tracking-tight">{en.title}</h1>
-                    <p className="text-xl text-secondary leading-relaxed">{en.subtitle}</p>
-                </header>
-                <article className="prose prose-slate max-w-none space-y-8 text-secondary leading-relaxed">
-                    {en.sections.map((s) => (
-                        <section key={s.heading} className={s.isSos ? 'space-y-4 text-sos' : 'space-y-4'}>
-                            <h2 className={s.isSos ? 'text-2xl font-bold' : 'text-2xl font-bold text-foreground'}>{s.heading}</h2>
-                            <p className={s.isSos ? 'font-semibold' : undefined}>{s.body}</p>
-                        </section>
-                    ))}
-                    <section className="space-y-4 border-t border-border pt-8">
-                        <h2 className="text-2xl font-bold text-foreground">{en.officialPrevailHeading}</h2>
-                        <p>{en.officialPrevailBody}</p>
-                    </section>
-                    <section className="space-y-4 border-t border-border pt-8">
-                        <h2 className="text-2xl font-bold text-foreground">{en.disclaimersTitle}</h2>
-                        <ul className="space-y-4">
-                            {en.disclaimers.map((d) => (
-                                <li key={d.label} className="rounded-xl border border-border bg-surface p-4 text-sm">
-                                    <strong className="text-foreground block mb-1">{d.label}</strong>
-                                    {d.text}
-                                </li>
-                            ))}
-                        </ul>
-                    </section>
-                </article>
-            </Container>
-        )
-    }
+    return <LegalDocumentView document={TERMS[locale]} locale={locale} />
+}
 
-    return (
-        <Container size="md" className="py-8 md:py-10 space-y-10">
-            <header className="space-y-4">
-                <h1 className="text-4xl md:text-5xl font-display font-bold text-foreground tracking-tight">Termini d&apos;Uso</h1>
-                <p className="text-xl text-secondary leading-relaxed">
-                    Regole chiare per una piattaforma educativa sicura.
-                </p>
-            </header>
-
-            <article className="prose prose-slate max-w-none space-y-8 text-secondary leading-relaxed">
-                <section className="space-y-4">
-                    <h2 className="text-2xl font-bold text-foreground">1. Scopo del Servizio</h2>
-                    <p>
-                        Busssola è una piattaforma informativa e didattica. I contenuti offerti sono frutto di ricerca e analisi ma hanno uno scopo puramente educativo. Non sostituiscono il parere legale di un avvocato o l&apos;intervento tecnico di un professionista della cybersecurity in caso di attacco in corso.
-                    </p>
-                </section>
-
-                <section className="space-y-4">
-                    <h2 className="text-2xl font-bold text-foreground">2. Limiti di Responsabilità</h2>
-                    <p>
-                        Ci impegniamo a mantenere le informazioni aggiornate, ma non possiamo garantire che ogni tecnica di attacco descritta sia l&apos;unica esistente. Busssola non è responsabile per danni derivanti da un uso improprio delle informazioni fornite o per l&apos;inefficacia di misure di sicurezza applicate dall&apos;utente in autonomia.
-                    </p>
-                </section>
-
-                <section className="space-y-4">
-                    <h2 className="text-2xl font-bold text-foreground">3. Utilizzo dei Contenuti</h2>
-                    <p>
-                        Puoi utilizzare Busssola per scopi personali, familiari o didattici in classe. È vietato copiare i contenuti per scopi commerciali o spacciarli come propri senza citare la fonte (Busssola.com).
-                    </p>
-                </section>
-
-                <section className="space-y-4 text-sos">
-                    <h2 className="text-2xl font-bold">4. Emergenze</h2>
-                    <p className="font-semibold">
-                        In caso di pericolo fisico immediato o di reati gravi in corso, contatta sempre il 112 (Numero Unico Europeo) o la Polizia Postale. Busssola è una bussola, non una caserma.
-                    </p>
-                </section>
-            </article>
-        </Container>
-    )
+const IT_ACCESSIBILITY: typeof EN_TRUST_PAGES.accessibility = {
+    title: 'Dichiarazione di Accessibilità',
+    subtitle: 'Cosa facciamo perché Busssola sia usabile da tutti, e come segnalare un ostacolo.',
+    goalHeading: 'Il nostro obiettivo',
+    goalBody:
+        'Vogliamo che Busssola sia utilizzabile dal maggior numero possibile di persone, qualunque siano le capacità fisiche o sensoriali e il dispositivo. L’obiettivo è il livello AA delle linee guida WCAG 2.2. Questa dichiarazione è volontaria e il sito non ha una certificazione: qualche ostacolo può esserci ancora.',
+    cards: [
+        {
+            title: 'Leggibilità',
+            body: 'Caratteri leggibili, gerarchia chiara e contrasto del testo di almeno 4,5:1, sia nel tema chiaro sia in quello scuro.',
+        },
+        {
+            title: 'Navigazione da tastiera',
+            body: 'Il sito si usa anche senza mouse: c’è un link per saltare al contenuto e un bordo di focus spesso e ad alto contrasto.',
+        },
+    ],
+    featuresHeading: 'Caratteristiche tecniche',
+    features: [
+        {
+            title: 'HTML Semantico:',
+            text: 'Utilizziamo tag corretti per permettere agli screen reader di interpretare la struttura della pagina.',
+        },
+        {
+            title: 'Target di tocco:',
+            text: 'I pulsanti e i link hanno dimensioni adeguate per essere facilmente cliccabili anche su schermi touch piccoli.',
+        },
+        {
+            title: 'Riduzione del movimento:',
+            text: 'Se nel sistema è attiva l’opzione «riduci movimento», animazioni e transizioni vengono disattivate.',
+        },
+        {
+            title: 'Tema chiaro e scuro:',
+            text: 'Il sito segue il tema del tuo dispositivo. Puoi cambiarlo con il pulsante sole/luna in alto: la scelta viene ricordata su questo browser, senza account.',
+        },
+    ],
+    reportTitle: 'Segnala un problema',
+    reportBodyBefore: 'Se una pagina è difficile da usare, scrivi quale e cosa non funziona a',
+    reportBodyAfter: '. Ci aiuti a sistemarla per tutti.',
 }
 
 export function AccessibilityPageView({ locale = 'it' }: { locale?: Locale }) {
-    if (locale === 'en') {
-        const en = EN_TRUST_PAGES.accessibility
-        const icons = [Type, Keyboard]
-        return (
-            <Container size="md" className="py-8 md:py-10 space-y-10">
-                <header className="space-y-4">
-                    <h1 className="text-4xl md:text-5xl font-display font-bold text-foreground tracking-tight">{en.title}</h1>
-                    <p className="text-xl text-secondary leading-relaxed">{en.subtitle}</p>
-                </header>
-                <div className="space-y-12 text-secondary leading-relaxed">
-                    <section className="space-y-6">
-                        <h2 className="text-2xl font-bold text-foreground">{en.goalHeading}</h2>
-                        <p>{en.goalBody}</p>
-                    </section>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        {en.cards.map((card, idx) => {
-                            const Icon = icons[idx]
-                            return (
-                                <div key={card.title} className="p-6 rounded-2xl border border-border bg-surface space-y-3">
-                                    <Icon className="text-primary w-6 h-6" aria-hidden="true" />
-                                    <h3 className="font-bold text-foreground">{card.title}</h3>
-                                    <p className="text-sm">{card.body}</p>
-                                </div>
-                            )
-                        })}
-                    </div>
-                    <section className="space-y-6">
-                        <h2 className="text-2xl font-bold text-foreground">{en.featuresHeading}</h2>
-                        <ul className="space-y-4">
-                            {en.features.map((feat) => (
-                                <li key={feat.title} className="flex items-start gap-3">
-                                    <CheckCircle2 className="w-5 h-5 text-primary shrink-0 mt-0.5" aria-hidden="true" />
-                                    <span><strong>{feat.title}</strong> {feat.text}</span>
-                                </li>
-                            ))}
-                        </ul>
-                    </section>
-                    <section className="bg-surface-muted p-8 rounded-2xl space-y-4">
-                        <h3 className="text-lg font-bold text-foreground">{en.reportTitle}</h3>
-                        <p className="text-sm leading-relaxed">
-                            {en.reportBodyBefore}{' '}
-                            <a href="mailto:info@adelajdo.com" className="font-bold underline">info@adelajdo.com</a>{en.reportBodyAfter}
-                        </p>
-                    </section>
-                </div>
-            </Container>
-        )
-    }
-
+    const t = locale === 'en' ? EN_TRUST_PAGES.accessibility : IT_ACCESSIBILITY
+    const icons = [Type, Keyboard]
     return (
         <Container size="md" className="py-8 md:py-10 space-y-10">
-            <header className="space-y-4">
-                <h1 className="text-4xl md:text-5xl font-display font-bold text-foreground tracking-tight">Dichiarazione di Accessibilità</h1>
-                <p className="text-xl text-secondary leading-relaxed">
-                    Il nostro impegno per rendere la sicurezza digitale alla portata di tutti, senza barriere.
-                </p>
-            </header>
-
+            <TrustHeader title={t.title} subtitle={t.subtitle} />
             <div className="space-y-12 text-secondary leading-relaxed">
                 <section className="space-y-6">
-                    <h2 className="text-2xl font-bold text-foreground">Il nostro obiettivo</h2>
-                    <p>
-                        Vogliamo che Busssola sia utilizzabile dal maggior numero possibile di persone, indipendentemente dalle capacità fisiche o sensoriali o dal dispositivo utilizzato. L&apos;accessibilità non è un&apos;aggiunta, ma parte del nostro metodo editoriale e tecnico.
-                    </p>
+                    <h2 className="text-2xl font-bold text-foreground">{t.goalHeading}</h2>
+                    <p>{t.goalBody}</p>
                 </section>
-
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div className="p-6 rounded-2xl border border-border bg-surface space-y-3">
-                        <Type className="text-primary w-6 h-6" aria-hidden="true" />
-                        <h3 className="font-bold text-foreground">Leggibilità</h3>
-                        <p className="text-sm">Utilizziamo caratteri ad alta leggibilità, contrasti di colore conformi alle linee guida WCAG 2.2 livello AA (almeno 4,5:1 per il testo) sia nel tema chiaro sia in quello scuro, e una gerarchia visiva chiara.</p>
-                    </div>
-                    <div className="p-6 rounded-2xl border border-border bg-surface space-y-3">
-                        <Keyboard className="text-primary w-6 h-6" aria-hidden="true" />
-                        <h3 className="font-bold text-foreground">Navigazione da tastiera</h3>
-                        <p className="text-sm">L&apos;intero sito è navigabile tramite tastiera, con un link per saltare al contenuto e un bordo di focus spesso e ad alto contrasto per aiutare chi non usa il mouse.</p>
-                    </div>
+                    {t.cards.map((card, idx) => {
+                        const Icon = icons[idx]
+                        return (
+                            <div key={card.title} className="p-6 rounded-2xl border border-border bg-surface space-y-3">
+                                <Icon className="text-primary w-6 h-6" aria-hidden="true" />
+                                <h3 className="font-bold text-foreground">{card.title}</h3>
+                                <p className="text-sm">{card.body}</p>
+                            </div>
+                        )
+                    })}
                 </div>
-
                 <section className="space-y-6">
-                    <h2 className="text-2xl font-bold text-foreground">Caratteristiche tecniche</h2>
+                    <h2 className="text-2xl font-bold text-foreground">{t.featuresHeading}</h2>
                     <ul className="space-y-4">
-                        <li className="flex items-start gap-3">
-                            <CheckCircle2 className="w-5 h-5 text-primary shrink-0 mt-0.5" aria-hidden="true" />
-                            <span><strong>HTML Semantico:</strong> Utilizziamo tag corretti per permettere agli screen reader di interpretare la struttura della pagina.</span>
-                        </li>
-                        <li className="flex items-start gap-3">
-                            <CheckCircle2 className="w-5 h-5 text-primary shrink-0 mt-0.5" aria-hidden="true" />
-                            <span><strong>Target di tocco:</strong> I pulsanti e i link hanno dimensioni adeguate per essere facilmente cliccabili anche su schermi touch piccoli.</span>
-                        </li>
-                        <li className="flex items-start gap-3">
-                            <CheckCircle2 className="w-5 h-5 text-primary shrink-0 mt-0.5" aria-hidden="true" />
-                            <span><strong>Riduzione del movimento:</strong> Se nel sistema è attiva l’opzione «riduci movimento», animazioni e transizioni vengono disattivate in tutto il sito.</span>
-                        </li>
-                        <li className="flex items-start gap-3">
-                            <CheckCircle2 className="w-5 h-5 text-primary shrink-0 mt-0.5" aria-hidden="true" />
-                            <span><strong>Tema chiaro e scuro:</strong> Il sito segue il tema del tuo dispositivo. Puoi cambiarlo con il pulsante sole/luna in alto: la scelta viene ricordata su questo browser, senza account.</span>
-                        </li>
+                        {t.features.map((feature) => (
+                            <li key={feature.title} className="flex items-start gap-3">
+                                <CheckCircle2 className="w-5 h-5 text-primary shrink-0 mt-0.5" aria-hidden="true" />
+                                <span>
+                                    <strong>{feature.title}</strong> {feature.text}
+                                </span>
+                            </li>
+                        ))}
                     </ul>
                 </section>
-
                 <section className="bg-surface-muted p-8 rounded-2xl space-y-4">
-                    <h3 className="text-lg font-bold text-foreground">Segnala un problema</h3>
+                    <h3 className="text-lg font-bold text-foreground">{t.reportTitle}</h3>
                     <p className="text-sm leading-relaxed">
-                        Se riscontri difficoltà nell&apos;accesso ad alcuni contenuti o hai suggerimenti per migliorare l&apos;accessibilità di Busssola, scrivici a <a href="mailto:info@adelajdo.com" className="font-bold underline">info@adelajdo.com</a>. La tua esperienza ci aiuta a migliorare.
+                        {t.reportBodyBefore}{' '}
+                        <a href={`mailto:${CONTACT_EMAIL}`} className="font-bold underline">
+                            {CONTACT_EMAIL}
+                        </a>
+                        {t.reportBodyAfter}
                     </p>
                 </section>
             </div>
@@ -352,6 +223,8 @@ const IT_EDITORIAL_METHOD = {
             text: 'Ogni guida risponde alla domanda «cosa devo fare adesso?» con passi concreti, in un linguaggio comprensibile anche a chi non è del mestiere.',
         },
     ],
+    aiHeading: 'Come usiamo l’intelligenza artificiale',
+    aiBody: `I testi di Busssola sono scritti, aggiornati e tradotti con l’aiuto di strumenti di intelligenza artificiale, partendo dalle fonti ufficiali indicate in ogni pagina. L’IA può sbagliare: prima di presentare una domanda o pagare, controlla la fonte. Di ciò che viene pubblicato risponde ${CREATOR_NAME}.`,
     updatesHeading: 'Ogni quanto ricontrolliamo',
     updatesBody:
         'Guide, kit, trucchi e notizie mostrano la data dell’ultimo controllo. Le guide su scadenze, importi e requisiti (fisco, INPS, bonus, lavoro) si ricontrollano quando cambia una norma, una circolare o una scadenza, e comunque almeno una volta l’anno. Le notizie tengono la loro data: quando una scadenza è passata o una misura è finita, lo scriviamo in cima alla pagina.',
@@ -376,10 +249,7 @@ export function EditorialMethodPageView({ locale = 'it' }: { locale?: Locale }) 
     ]
     return (
         <Container size="md" className="py-8 md:py-10 space-y-10">
-            <header className="space-y-4">
-                <h1 className="text-4xl md:text-5xl font-display font-bold text-foreground tracking-tight">{t.title}</h1>
-                <p className="text-xl text-secondary leading-relaxed">{t.subtitle}</p>
-            </header>
+            <TrustHeader title={t.title} subtitle={t.subtitle} />
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                 {t.cards.map((c, idx) => {
                     const Icon = cardMeta[idx].icon
@@ -409,6 +279,10 @@ export function EditorialMethodPageView({ locale = 'it' }: { locale?: Locale }) 
                             </li>
                         ))}
                     </ol>
+                </section>
+                <section id="ia" className="scroll-mt-24 space-y-4">
+                    <h2 className="text-2xl font-bold text-foreground">{t.aiHeading}</h2>
+                    <p>{t.aiBody}</p>
                 </section>
                 <section className="space-y-4">
                     <h2 className="text-2xl font-bold text-foreground">{t.updatesHeading}</h2>
@@ -443,19 +317,34 @@ export function EditorialMethodPageView({ locale = 'it' }: { locale?: Locale }) 
     )
 }
 
+const IT_HELP_FAQS = [
+    {
+        q: 'Dove finiscono i miei progressi?',
+        a: 'Restano nel tuo browser: Busssola non ha account e non ha un database di utenti. Se cambi telefono o cancelli i dati del sito, li perdi. Quali dati tecnici passano a ogni visita è scritto nell’[informativa sulla privacy](/privacy/).',
+    },
+    {
+        q: 'Busssola funziona offline?',
+        a: 'No. Serve la connessione per aprire le pagine che il browser non ha già caricato. Per averne una con te, stampala o salvala in PDF.',
+    },
+    {
+        q: 'Siete affiliati con la Polizia Postale o enti statali?',
+        a: 'No, siamo un progetto indipendente. Indichiamo i siti e i numeri ufficiali per fare una denuncia o una segnalazione quando serve.',
+    },
+    {
+        q: 'Posso usare questi materiali a scuola?',
+        a: 'Sì. Le guide sono gratuite e si possono proiettare sulla LIM o usare nei laboratori. Nella pagina [Scuole](/scuole/) trovi anche i piani di lezione.',
+    },
+    {
+        q: 'Cosa succede se premo il pulsante rosso SOS?',
+        a: 'Si apre un riquadro con i numeri da chiamare: 112, 1522 e 114. Nessuna chiamata parte da sola. Se sei in pericolo chiama subito il 112; per un account rubato, un ricatto o una truffa apri la [pagina SOS](/sos/), senza registrarti.',
+    },
+]
+
 export function HelpPageView({ locale = 'it' }: { locale?: Locale }) {
     const isEn = locale === 'en'
     const en = EN_TRUST_PAGES.help
 
-    const faqs = isEn
-        ? en.faqs
-        : [
-              { q: 'Cosa significa che i miei dati sono al sicuro?', a: "Busssola è progettata senza database utente. Usa il tuo dispositivo (Local Storage) per ricordarsi dove sei arrivato. Se cambi telefono o cancelli la cronologia, perdi i progressi, ma mantieni l'anonimato assoluto al 100%." },
-              { q: 'Busssola funziona offline?', a: 'No. La versione pubblica è un sito statico veloce e leggero, ma richiede connessione per aprire pagine non già caricate dal browser. Abbiamo rimosso la vecchia modalità PWA per privilegiare affidabilità, semplicità e sicurezza.' },
-              { q: 'Siete affiliati con la Polizia Postale o enti statali?', a: 'No, siamo un progetto educativo indipendente. Forniamo solo i link corretti per permetterti di effettuare denunce o segnalazioni quando necessario.' },
-              { q: 'Posso usare questi materiali a scuola?', a: 'Sì. Tutti i nostri moduli sono gratuiti e pensati per essere proiettati su LIM o usati in laboratori scolastici. Guarda la pagina Scuole per maggiori dettagli.' },
-              { q: 'Cosa succede cliccando il bottone rosso SOS?', a: 'Vieni portato a una pagina sicura dove, senza registrazioni o telefonate automatiche immediate, ricevi le istruzioni esatte su cosa (non) fare per arginare un problema prima di chiamare i soccorsi.' },
-          ]
+    const faqs = isEn ? en.faqs : IT_HELP_FAQS
 
     return (
         <Container size="md" className="py-8 md:py-10 space-y-12">
@@ -489,7 +378,7 @@ export function HelpPageView({ locale = 'it' }: { locale?: Locale }) {
                             {f.q}
                         </h3>
                         <p className="text-secondary leading-relaxed pl-12 font-medium">
-                            {f.a}
+                            <RichText text={f.a} />
                         </p>
                     </div>
                 ))}
@@ -501,7 +390,7 @@ export function HelpPageView({ locale = 'it' }: { locale?: Locale }) {
                     locale={locale}
                     className="block p-6 md:p-8 rounded-xl bg-foreground text-background text-center relative overflow-hidden group hover:bg-primary-hover transition-colors"
                 >
-                                        <div className="relative z-10 space-y-3">
+                    <div className="relative z-10 space-y-3">
                         <div className="w-12 h-12 bg-background rounded-full text-foreground flex items-center justify-center mx-auto mb-2">
                             <MessagesSquare size={22} aria-hidden="true" />
                         </div>
@@ -509,7 +398,7 @@ export function HelpPageView({ locale = 'it' }: { locale?: Locale }) {
                             {isEn ? en.contactTitle : 'Non trovi quello che cerchi?'}
                         </h2>
                         <p className="text-background/80 text-lg leading-relaxed max-w-xl mx-auto">
-                            {isEn ? en.contactBody : 'Usa la pagina contatti per inviare una domanda diretta al nostro team. Ti risponderemo il prima possibile.'}
+                            {isEn ? en.contactBody : 'Scrivici dalla pagina contatti. Ti risponderemo il prima possibile.'}
                         </p>
                         <div className="pt-2 font-semibold flex items-center justify-center gap-2">
                             {isEn ? en.contactCta : 'Vai ai Contatti'} <ChevronRight size={18} />
@@ -523,92 +412,55 @@ export function HelpPageView({ locale = 'it' }: { locale?: Locale }) {
     )
 }
 
+const IT_TRANSPARENCY: typeof EN_TRUST_PAGES.transparency = {
+    title: 'Trasparenza',
+    subtitle: 'Busssola è un progetto indipendente. Ecco come stiamo al mondo.',
+    fundingHeading: 'Chi finanzia il progetto?',
+    fundingBody:
+        'Nessuna azienda. Busssola non ospita pubblicità, non vende i dati di chi la visita e non riceve compensi per citare prodotti o servizi. La portano avanti il suo creatore e chi contribuisce su GitHub, come volontari.',
+    paHeading: 'Relazione con la Pubblica Amministrazione',
+    paAlertStrong: 'Busssola NON è un ente pubblico, un ufficio governativo o un’agenzia ufficiale.',
+    paAlertBodyBefore:
+        'Le guide servono a informare e a orientarsi. Partono da fonti ufficiali (AgID, INPS, Comuni, Ministeri), ma ',
+    paAlertBodyStrong: 'solo le fonti istituzionali hanno valore legale',
+    paAlertBodyAfter: '. Verifica sempre la procedura sul sito dell’ente competente prima di procedere.',
+    cards: {
+        noLockInTitle: 'Nessun prodotto sponsorizzato',
+        noLockInBody:
+            'Non ti consiglieremo mai un prodotto (un antivirus, una VPN) perché ci paga chi lo produce. Se citiamo uno strumento, è perché lo riteniamo tecnicamente valido.',
+        codeTitle: 'Codice e testi',
+        codeBody:
+            'Il codice del sito è pubblico su GitHub. I testi sono preparati con l’aiuto dell’intelligenza artificiale, partendo da fonti ufficiali: il metodo editoriale spiega come.',
+    },
+    commitmentHeading: 'Il nostro impegno',
+    commitments: [
+        { title: 'Indipendenza:', text: 'Nessun legame con partiti o aziende di sorveglianza.' },
+        { title: 'Gratuità:', text: 'I contenuti fondamentali resteranno accessibili a tutti.' },
+        { title: 'Etica dei Dati:', text: 'Zero profilazione. Mai.' },
+    ],
+    courtesyNote: '',
+}
+
 export function TransparencyPageView({ locale = 'it' }: { locale?: Locale }) {
-    if (locale === 'en') {
-        const en = EN_TRUST_PAGES.transparency
-        return (
-            <Container size="md" className="py-8 md:py-10 space-y-10">
-                <header className="space-y-4">
-                    <h1 className="text-4xl md:text-5xl font-display font-bold text-foreground tracking-tight">{en.title}</h1>
-                    <p className="text-xl text-secondary leading-relaxed">{en.subtitle}</p>
-                </header>
-
-                <div className="space-y-12 text-secondary leading-relaxed">
-                    <section className="space-y-6">
-                        <h2 className="text-2xl font-bold text-foreground">{en.fundingHeading}</h2>
-                        <p>{en.fundingBody}</p>
-                    </section>
-
-                    <section className="space-y-6">
-                        <h2 className="text-2xl font-bold text-foreground">{en.paHeading}</h2>
-                        <div className="bg-amber-50 border border-amber-100 p-6 rounded-2xl space-y-3">
-                            <p className="text-amber-900 font-semibold">{en.paAlertStrong}</p>
-                            <p className="text-amber-800 text-sm leading-relaxed">
-                                {en.paAlertBodyBefore}
-                                <strong>{en.paAlertBodyStrong}</strong>
-                                {en.paAlertBodyAfter}
-                            </p>
-                        </div>
-                    </section>
-
-                    <section className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                        <div className="p-8 rounded-2xl bg-emerald-50 border border-emerald-100 space-y-4">
-                            <div className="w-12 h-12 rounded-xl bg-emerald-700 text-white flex items-center justify-center">
-                                <Lock size={24} />
-                            </div>
-                            <h3 className="text-xl font-bold text-emerald-900">{en.cards.noLockInTitle}</h3>
-                            <p className="text-emerald-800/80 text-sm">{en.cards.noLockInBody}</p>
-                        </div>
-                        <div className="p-8 rounded-2xl bg-blue-50 border border-blue-100 space-y-4">
-                            <div className="w-12 h-12 rounded-xl bg-blue-700 text-white flex items-center justify-center">
-                                <Code size={24} />
-                            </div>
-                            <h3 className="text-xl font-bold text-blue-900">{en.cards.codeTitle}</h3>
-                            <p className="text-blue-800/80 text-sm">{en.cards.codeBody}</p>
-                        </div>
-                    </section>
-
-                    <section className="space-y-6">
-                        <h2 className="text-2xl font-bold text-foreground">{en.commitmentHeading}</h2>
-                        <ul className="space-y-4">
-                            {en.commitments.map((c) => (
-                                <li key={c.title} className="flex items-start gap-3">
-                                    <CheckCircle2 className="w-6 h-6 text-primary shrink-0" />
-                                    <span><strong>{c.title}</strong> {c.text}</span>
-                                </li>
-                            ))}
-                        </ul>
-                    </section>
-                </div>
-
-                <p className="text-xs text-muted border-t border-border pt-6">{en.courtesyNote}</p>
-            </Container>
-        )
-    }
-
+    const t = locale === 'en' ? EN_TRUST_PAGES.transparency : IT_TRANSPARENCY
     return (
         <Container size="md" className="py-8 md:py-10 space-y-10">
-            <header className="space-y-4">
-                <h1 className="text-4xl md:text-5xl font-display font-bold text-foreground tracking-tight">Trasparenza</h1>
-                <p className="text-xl text-secondary leading-relaxed">
-                    Busssola è un progetto indipendente. Ecco come stiamo al mondo.
-                </p>
-            </header>
+            <TrustHeader title={t.title} subtitle={t.subtitle} />
 
             <div className="space-y-12 text-secondary leading-relaxed">
                 <section className="space-y-6">
-                    <h2 className="text-2xl font-bold text-foreground">Chi finanzia il progetto?</h2>
-                    <p>
-                        Busssola è un&apos;iniziativa civica indipendente a scopo educativo. Non riceviamo finanziamenti da aziende, non ospitiamo pubblicità e non vendiamo i dati degli utenti (semplicemente perché non li raccogliamo). Il progetto è sostenuto dal lavoro volontario del suo creatore e dei contributori su GitHub.
-                    </p>
+                    <h2 className="text-2xl font-bold text-foreground">{t.fundingHeading}</h2>
+                    <p>{t.fundingBody}</p>
                 </section>
 
                 <section className="space-y-6">
-                    <h2 className="text-2xl font-bold text-foreground">Relazione con la Pubblica Amministrazione</h2>
+                    <h2 className="text-2xl font-bold text-foreground">{t.paHeading}</h2>
                     <div className="bg-amber-50 border border-amber-100 p-6 rounded-2xl space-y-3">
-                        <p className="text-amber-900 font-semibold">Busssola NON è un ente pubblico, un ufficio governativo o un&apos;agenzia ufficiale.</p>
+                        <p className="text-amber-900 font-semibold">{t.paAlertStrong}</p>
                         <p className="text-amber-800 text-sm leading-relaxed">
-                            Le informazioni e le guide presenti sul sito hanno esclusivamente scopo informativo e di orientamento civico. Sebbene ci impegniamo al massimo per mantenere i contenuti aggiornati e precisi basandoci su fonti ufficiali (AgID, INPS, Comuni, Ministeri), <strong>solo le fonti istituzionali hanno valore legale</strong>. Ti invitiamo sempre a verificare ogni procedura sui siti ufficiali degli enti competenti prima di procedere.
+                            {t.paAlertBodyBefore}
+                            <strong>{t.paAlertBodyStrong}</strong>
+                            {t.paAlertBodyAfter}
                         </p>
                     </div>
                 </section>
@@ -616,42 +468,36 @@ export function TransparencyPageView({ locale = 'it' }: { locale?: Locale }) {
                 <section className="grid grid-cols-1 md:grid-cols-2 gap-8">
                     <div className="p-8 rounded-2xl bg-emerald-50 border border-emerald-100 space-y-4">
                         <div className="w-12 h-12 rounded-xl bg-emerald-700 text-white flex items-center justify-center">
-                            <Lock size={24} />
+                            <Lock size={24} aria-hidden="true" />
                         </div>
-                        <h3 className="text-xl font-bold text-emerald-900">Nessun Vendor Lock-in</h3>
-                        <p className="text-emerald-800/80 text-sm">
-                            Non ti consiglieremo mai un prodotto specifico (un antivirus, una VPN) perché veniamo pagati dall&apos;azienda produttrice. Se citiamo uno strumento, è perché lo riteniamo tecnicamente valido.
-                        </p>
+                        <h3 className="text-xl font-bold text-emerald-900">{t.cards.noLockInTitle}</h3>
+                        <p className="text-emerald-800/80 text-sm">{t.cards.noLockInBody}</p>
                     </div>
                     <div className="p-8 rounded-2xl bg-blue-50 border border-blue-100 space-y-4">
                         <div className="w-12 h-12 rounded-xl bg-blue-700 text-white flex items-center justify-center">
-                            <Code size={24} />
+                            <Code size={24} aria-hidden="true" />
                         </div>
-                        <h3 className="text-xl font-bold text-blue-900">Codice e Contenuti</h3>
-                        <p className="text-blue-800/80 text-sm">
-                            Busssola è costruita con tecnologie moderne (Next.js, Tailwind) puntando alla massima velocità e sostenibilità digitale (basso consumo di dati).
-                        </p>
+                        <h3 className="text-xl font-bold text-blue-900">{t.cards.codeTitle}</h3>
+                        <p className="text-blue-800/80 text-sm">{t.cards.codeBody}</p>
                     </div>
                 </section>
 
                 <section className="space-y-6">
-                    <h2 className="text-2xl font-bold text-foreground">Il nostro impegno</h2>
+                    <h2 className="text-2xl font-bold text-foreground">{t.commitmentHeading}</h2>
                     <ul className="space-y-4">
-                        <li className="flex items-start gap-3">
-                            <CheckCircle2 className="w-6 h-6 text-primary shrink-0" />
-                            <span><strong>Indipendenza:</strong> Nessun legame con partiti o aziende di sorveglianza.</span>
-                        </li>
-                        <li className="flex items-start gap-3">
-                            <CheckCircle2 className="w-6 h-6 text-primary shrink-0" />
-                            <span><strong>Gratuità:</strong> I contenuti fondamentali resteranno accessibili a tutti.</span>
-                        </li>
-                        <li className="flex items-start gap-3">
-                            <CheckCircle2 className="w-6 h-6 text-primary shrink-0" />
-                            <span><strong>Etica dei Dati:</strong> Zero profilazione. Mai.</span>
-                        </li>
+                        {t.commitments.map((c) => (
+                            <li key={c.title} className="flex items-start gap-3">
+                                <CheckCircle2 className="w-6 h-6 text-primary shrink-0" aria-hidden="true" />
+                                <span>
+                                    <strong>{c.title}</strong> {c.text}
+                                </span>
+                            </li>
+                        ))}
                     </ul>
                 </section>
             </div>
+
+            {t.courtesyNote && <p className="text-xs text-muted border-t border-border pt-6">{t.courtesyNote}</p>}
         </Container>
     )
 }

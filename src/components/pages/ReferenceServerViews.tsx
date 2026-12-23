@@ -23,6 +23,7 @@ import { Card } from '@/components/ui/Card'
 import { Container } from '@/components/ui/Container'
 import { LocalizedLink } from '@/components/ui/LocalizedLink'
 import { PageHeader } from '@/components/ui/PageHeader'
+import { AiNote } from '@/components/ui/AiNote'
 import { FaqAccordionClient } from '@/components/faq/FaqAccordionClient'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { CONTACT_EMAIL } from '@/lib/seo-core'
@@ -45,6 +46,7 @@ import {
     TEMPLATE_ROUTES,
 } from '@/i18n/routes'
 import { CATEGORY_IDS, CATEGORY_LABELS, getCategoryLabel } from '@/lib/categories'
+import { formatDay } from '@/lib/formatDate'
 import { lessonPath } from '@/lib/lessonPath'
 import { displayModuleTitle } from '@/lib/moduleTitle'
 import { faqPageStructuredData, profilePageStructuredData } from '@/lib/seo'
@@ -53,7 +55,7 @@ import { absoluteUrl, breadcrumbStructuredData } from '@/lib/seo-core'
 const IT_FAQS = [
     {
         q: 'Busssola è davvero gratuita?',
-        a: "Sì, totalmente. Non ci sono costi, non ci sono versioni 'premium', non vendiamo corsi e non mostriamo pubblicità. È un servizio offerto alla collettività e sostenuto da lavoro civico indipendente.",
+        a: "Sì, totalmente. Non ci sono costi, non ci sono versioni 'premium', non vendiamo corsi e non mostriamo pubblicità. È un progetto civico indipendente, portato avanti da volontari.",
     },
     {
         q: "Perché il dominio ha tre 's' (busssola.com)?",
@@ -61,7 +63,11 @@ const IT_FAQS = [
     },
     {
         q: 'Busssola è un ente pubblico o governativo?',
-        a: "No. Busssola è un progetto civico indipendente e open-source. Non siamo affiliati ad alcun ministero o ente pubblico, ma utilizziamo esclusivamente fonti ufficiali (come INPS, AgID, Polizia Postale, portali governativi) per garantire l'accuratezza delle informazioni.",
+        a: 'No. Busssola è un progetto civico indipendente, con il codice pubblico su GitHub, e non è affiliata ad alcun ministero o ente. Le guide partono da fonti ufficiali (come INPS, AgID, Polizia Postale, portali governativi) e le indicano, così puoi controllare di persona.',
+    },
+    {
+        q: 'I testi sono scritti con l’intelligenza artificiale?',
+        a: 'Sì, sono scritti, aggiornati e tradotti con l’aiuto dell’intelligenza artificiale, partendo dalle fonti ufficiali indicate in ogni pagina. L’IA può sbagliare: prima di presentare una domanda o pagare, controlla la fonte. Nella pagina «Metodo editoriale» spieghiamo come lavoriamo.',
     },
     {
         q: 'Le guide hanno valore legale?',
@@ -69,7 +75,7 @@ const IT_FAQS = [
     },
     {
         q: 'Ogni quanto vengono aggiornate le guide?',
-        a: "Le guide vengono revisionate periodicamente in base alle novità legislative e tecniche. Ogni scheda riporta la data dell'ultima revisione. Se noti un'inesattezza, puoi segnalarla subito tramite il nostro repository GitHub.",
+        a: "Le guide vengono revisionate periodicamente in base alle novità legislative e tecniche. Ogni scheda riporta la data dell'ultimo controllo. Se noti un'inesattezza, puoi segnalarla per email o su GitHub.",
     },
     {
         q: "Come segnalo un errore o un'informazione obsoleta?",
@@ -81,7 +87,7 @@ const IT_FAQS = [
     },
     {
         q: 'Vengono salvati i miei dati personali?',
-        a: 'No. Busssola non richiede registrazione né login. Non usiamo cookie di profilazione e non raccogliamo dati di navigazione. I tuoi progressi (lezioni completate) restano salvati esclusivamente nel tuo browser (Local Storage) e non vengono mai inviati ai nostri server.',
+        a: 'Busssola non chiede registrazione e non profila chi la visita. Le lezioni completate restano nel tuo browser e non ci vengono mai inviate. Come per ogni sito, a ogni visita passano alcuni dati tecnici, per esempio l’indirizzo IP: servono solo a mostrarti le pagine e a proteggerle dagli attacchi. I dettagli sono nell’informativa sulla privacy.',
     },
     {
         q: 'Cosa devo fare in caso di emergenza?',
@@ -120,12 +126,9 @@ export function FaqPageView({ locale = 'it' }: { locale?: Locale }) {
                             ? EN_FAQ_PAGE.description
                             : "Tutto quello che c'è da sapere su Busssola, sulla tua privacy e sull'uso corretto delle guide civiche."
                     }
-                />
-                {isEn && (
-                    <p className="mx-auto max-w-3xl rounded-lg border border-border bg-surface px-4 py-2 text-xs text-muted">
-                        {EN_FAQ_PAGE.courtesyNotice}
-                    </p>
-                )}
+                >
+                    <AiNote />
+                </PageHeader>
                 <FaqAccordionClient faqs={faqs} />
                 <footer className="mx-auto max-w-3xl">
                     <Card className="space-y-4 p-5 text-left md:p-6">
@@ -136,7 +139,7 @@ export function FaqPageView({ locale = 'it' }: { locale?: Locale }) {
                             <p className="text-secondary">
                                 {isEn
                                     ? EN_FAQ_PAGE.footerBody
-                                    : 'Se non trovi la risposta che cerchi, il nostro team è a disposizione.'}
+                                    : 'Se non trovi la risposta che cerchi, scrivici.'}
                             </p>
                         </div>
                         <div className="flex flex-wrap gap-3">
@@ -290,7 +293,7 @@ const IT_HUBS = [
     { href: '/bonus-2027/', label: 'Guida ai Bonus 2027' },
     { href: '/isee-2027/', label: 'ISEE 2027 e rinnovo DSU' },
     { href: '/pensioni-2027/', label: 'Guida Pensioni 2027' },
-    { href: '/novita/', label: 'Novità verificate' },
+    { href: '/novita/', label: 'Novità' },
     { href: '/confronti/', label: 'Confronti e guide decisionali' },
     { href: '/modelli/', label: 'Modelli e kit documentali' },
     { href: '/tips/', label: 'Trucchi civici' },
@@ -387,7 +390,7 @@ export function SitemapPageView({ locale = 'it' }: { locale?: Locale }) {
             { href: STATIC_ROUTES.paths.en, label: 'Guided Pathways' },
             { href: STATIC_ROUTES.schools.en, label: 'Schools & Teachers' },
             { href: STATIC_ROUTES.schoolsParents.en, label: 'Parent Guide' },
-            { href: STATIC_ROUTES.news.en, label: 'Verified News' },
+            { href: STATIC_ROUTES.news.en, label: 'News' },
             { href: STATIC_ROUTES.tools.en, label: 'Tools & Calculators' },
             { href: STATIC_ROUTES.toolElectricity.en, label: 'Electricity Cost Calculator' },
             { href: STATIC_ROUTES.ai.en, label: 'AI Assistants & Privacy' },
@@ -597,7 +600,7 @@ export function SitemapPageView({ locale = 'it' }: { locale?: Locale }) {
                     badge="Indice"
                     icon={MapIcon}
                     title="Mappa del sito"
-                    description={`Tutte le pagine pubblicate di Busssola in un unico indice: ${ALL_MODULES.length} aree tematiche, ${ALL_MODULES.reduce((total, module) => total + module.lessons.length, 0)} procedure, ${LIFE_HACKS.length} trucchi, ${CIVIC_TEMPLATES.length} modelli e ${CIVIC_NEWS.length} novità verificate.`}
+                    description={`Tutte le pagine pubblicate di Busssola in un unico indice: ${ALL_MODULES.length} aree tematiche, ${ALL_MODULES.reduce((total, module) => total + module.lessons.length, 0)} procedure, ${LIFE_HACKS.length} trucchi, ${CIVIC_TEMPLATES.length} modelli e ${CIVIC_NEWS.length} notizie.`}
                 />
             </div>
 
@@ -694,12 +697,12 @@ export function SitemapPageView({ locale = 'it' }: { locale?: Locale }) {
             </section>
 
             <section className="space-y-6" aria-labelledby="novita">
-                <SectionTitle id="novita">Novità verificate</SectionTitle>
+                <SectionTitle id="novita">Novità</SectionTitle>
                 <ul className="grid gap-x-8 gap-y-2 text-sm sm:grid-cols-2">
                     {sortedNews.map((item) => (
-                        <li key={item.slug} className="flex gap-2">
-                            <span className="shrink-0 font-mono text-xs text-muted">{item.date}</span>
-                            <ItemLink href={`/novita/${item.slug}/`}>{item.title}</ItemLink>
+                        <li key={item.slug}>
+                            <ItemLink href={`/novita/${item.slug}/`}>{item.title}</ItemLink>{' '}
+                            <span className="whitespace-nowrap text-xs text-muted">{formatDay(item.date)}</span>
                         </li>
                     ))}
                 </ul>
@@ -855,13 +858,9 @@ export function AiPageView({ locale = 'it' }: { locale?: Locale }) {
                         ? EN_AI_PAGE.description
                         : 'Una guida indipendente e senza tecnicismi per orientarsi tra ChatGPT, Gemini, Claude, Copilot e modelli locali: cosa offrono gratis, come proteggere la privacy, verificare le fonti ed evitare le allucinazioni.'
                 }
-            />
-
-            {isEn && (
-                <p className="rounded-lg border border-border bg-surface px-4 py-2 text-xs text-muted">
-                    {EN_AI_PAGE.courtesyNotice}
-                </p>
-            )}
+            >
+                <AiNote />
+            </PageHeader>
 
             <div className="flex flex-col items-start justify-between gap-4 rounded-xl border border-accent-border bg-accent-bg p-5 md:flex-row md:items-center">
                 <div className="space-y-1">

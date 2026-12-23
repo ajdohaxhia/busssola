@@ -76,14 +76,6 @@ export const EN_SPID_CIE_WALLET = {
     seoTitle: 'SPID vs CIE vs IT-Wallet: costs and differences',
     seoDescription:
         'Independent comparison between SPID, Italy’s Electronic Identity Card (CIE 3.0) and IT-Wallet on App IO: fees, security levels 1–2–3, NFC chip, digital driving licence and validity.',
-    keywords: [
-        'spid vs cie',
-        'difference between spid and cie',
-        'it-wallet italy how it works',
-        'cie without nfc',
-        'cie level 2 and 3',
-        'digital driving licence italy app io',
-    ],
     breadcrumbAll: 'All comparisons',
     breadcrumbCurrent: 'SPID vs CIE vs IT-Wallet',
     badge: 'Official Comparative Guide',
@@ -99,8 +91,6 @@ export const EN_SPID_CIE_WALLET = {
     verdictCta: 'CIE & ID guides',
     tableTitle: 'Full comparison table',
     updatedBadge: 'Data reviewed December 2026',
-    courtesyNotice:
-        'This is a courtesy translation. The official Italian sources prevail. Legal disclaimer: Busssola is an independent civic guide and does not replace official Italian Public Administration desks or professional legal advice.',
     newcomersNote:
         'For newcomers to Italy: Non-EU residents cannot obtain SPID using only a Permesso di soggiorno—you normally register municipal residence (residenza) at your Comune first, apply for an Italian CIE, and can then either log in directly with CieID or use your CIE to register a SPID. Note also that since recent provider pricing updates, PosteID charges a €6/year renewal fee from the second year (with limited exemptions such as over-75s, minors and AIRE residents), whereas providers such as SielteID or Lepida remain free for ordinary personal use.',
     columns: {
@@ -119,7 +109,7 @@ export const EN_SPID_CIE_WALLET = {
         {
             feature: 'Cost to the user',
             spid: 'Some remain free with online verification; many providers now charge €10–15 for verification or SMS fees',
-            cie: 'Fixed municipal issuance fee (~€22.21 for the physical card, valid 10 years). Zero charge for digital login',
+            cie: '€16.79 for the card, plus any municipal fee; it lasts 10 years at most. Zero charge for digital login',
             wallet: 'Free: activating it requires a CIE, which has a municipal issuance fee',
         },
         {
@@ -198,23 +188,12 @@ export const EN_SCAMS_COMPARISON = {
     seoTitle: 'Scams & phishing: how to spot them and protect yourself',
     seoDescription:
         'How to recognise scam SMS texts (smishing), fake bank security calls (vishing), malicious emails, ClickFix prompts and fake QR codes right away, plus what to do.',
-    keywords: [
-        'how to recognise scam SMS Italy',
-        'fake bank security call Italy',
-        'parcel customs fee SMS scam',
-        'INPS Agenzia delle Entrate phishing',
-        'WhatsApp hi mum lost phone scam',
-        'what to do after clicking scam link',
-        'SMS sender spoofing Italy',
-    ],
     breadcrumbAll: 'All comparisons',
     breadcrumbCurrent: 'Scams & Phishing Matrix',
     badge: 'Fraud Alert & Prevention',
     title: 'Online Scams: How to Spot Them Immediately, Channel by Channel',
     description:
         'Digital self-defence matrix: how to detect spoofed bank SMS texts, calls from fake fraud-prevention officers, lure emails, deceptive WhatsApp messages and fake QR codes right away.',
-    courtesyNotice:
-        'This is a courtesy translation. The official Italian sources prevail. Legal disclaimer: Busssola is an independent civic guide and does not replace official Italian Public Administration desks or professional legal advice.',
     newcomersNote:
         'For newcomers to Italy: Italian banks never ask you to transfer funds to a “technical safe account” or read out OTP (single-use verification code) strings by phone, even if the caller ID matches your bank’s real branch number. If money has been stolen, block your card immediately, keep screenshots of every message and report the incident to the Polizia Postale (Italy’s Cybercrime Police) via Commissariato di PS Online.',
     sosTitle: 'Have you just clicked a link or shared a code?',

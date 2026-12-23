@@ -57,12 +57,6 @@ export const EN_MODULO_22: EnglishModuleTranslation = {
                 { title: 'University residences (in Italian)', organization: 'Ministry of University and Research', usedFor: 'Map of public housing.' },
             ],
             checklist: ['Budget set', 'Residence call checked', 'Room viewed', 'Contract read and signed', 'Hand-over report done'],
-            faqs: [
-                { q: '“Student housing”: when should I start?', a: 'At least 2-3 months before lessons start (May-July is the best period).' },
-                { q: '“Student housing”: where do I look?', a: 'Listing sites, university noticeboards and DSU offices.' },
-                { q: '“Student housing”: how long does it take?', a: 'Approximate time: several weeks of searching.' },
-                { q: '“Student housing”: what is the most common mistake to avoid?', a: 'Signing a contract without an early-termination clause for the student.' },
-            ],
         },
         'tasse-universitarie-guida': {
             id: 'tasse-universitarie-guida',
@@ -114,24 +108,6 @@ export const EN_MODULO_22: EnglishModuleTranslation = {
                 'First instalment and stamp duty paid',
                 'Later deadlines in the calendar',
                 'Regional fee checked',
-            ],
-            faqs: [
-                {
-                    q: '“University Tuition Fees”: when is it needed?',
-                    a: 'Usually three deadlines: October (enrolment), January (second instalment) and May (third instalment).',
-                },
-                {
-                    q: '“University Tuition Fees”: where do I do it?',
-                    a: 'The university student portal.',
-                },
-                {
-                    q: '“University Tuition Fees”: how long does it take?',
-                    a: 'Approximate time: 5 minutes to pay.',
-                },
-                {
-                    q: '“University Tuition Fees”: what is the commonest mistake to avoid?',
-                    a: 'Forgetting to submit the ISEE, so you pay the highest band (even over €3000).',
-                },
             ],
             sources: [
                 {
@@ -191,24 +167,6 @@ export const EN_MODULO_22: EnglishModuleTranslation = {
                 'Stamp duty paid',
                 'Certificate of exams taken requested (before withdrawal)',
                 'Record book handed back',
-            ],
-            faqs: [
-                {
-                    q: '“Withdrawing or Suspending Studies”: when is it needed?',
-                    a: 'When you can no longer follow the course, or want to change degree programme completely.',
-                },
-                {
-                    q: '“Withdrawing or Suspending Studies”: where do I do it?',
-                    a: 'Student registry or online desk.',
-                },
-                {
-                    q: '“Withdrawing or Suspending Studies”: how long does it take?',
-                    a: 'Approximate time: 30 minutes for the procedure, plus administrative time to close it.',
-                },
-                {
-                    q: '“Withdrawing or Suspending Studies”: what is the commonest mistake to avoid?',
-                    a: 'Thinking withdrawal cancels previous debts (they must be paid anyway).',
-                },
             ],
             sources: [
                 {
@@ -273,24 +231,6 @@ export const EN_MODULO_22: EnglishModuleTranslation = {
                 'TEAM checked',
                 'Valid identity document',
                 'OLS test completed',
-            ],
-            faqs: [
-                {
-                    q: '“Erasmus: Basic Documents”: when is it needed?',
-                    a: 'At least 3-6 months before departure (as soon as the rankings are published).',
-                },
-                {
-                    q: '“Erasmus: Basic Documents”: where do I do it?',
-                    a: 'Your university’s Erasmus office and online portals.',
-                },
-                {
-                    q: '“Erasmus: Basic Documents”: how long does it take?',
-                    a: 'Approximate time: several hours to fill in the study plans.',
-                },
-                {
-                    q: '“Erasmus: Basic Documents”: what is the commonest mistake to avoid?',
-                    a: 'Getting the CFU calculation wrong: always check the conversion tables (ECTS).',
-                },
             ],
             sources: [
                 {
@@ -373,24 +313,6 @@ export const EN_MODULO_22: EnglishModuleTranslation = {
                 'Student’s Codice Fiscale entered',
                 'University authorisation checked',
             ],
-            faqs: [
-                {
-                    q: '“University ISEE”: when is it needed?',
-                    a: 'Usually between January and October each year, for enrolment in the following academic year.',
-                },
-                {
-                    q: '“University ISEE”: where do I do it?',
-                    a: 'Online on the INPS website or at a CAF.',
-                },
-                {
-                    q: '“University ISEE”: how long does it take?',
-                    a: 'Approximate time: 1 hour to collect the data, 15 minutes to submit online.',
-                },
-                {
-                    q: '“University ISEE”: what is the commonest mistake to avoid?',
-                    a: 'Forgetting to enter the closing balances and average balances of all current accounts and prepaid cards.',
-                },
-            ],
         },
         'borse-studio-regionali': {
             id: 'borse-studio-regionali',
@@ -463,24 +385,6 @@ export const EN_MODULO_22: EnglishModuleTranslation = {
                 'Required CFU checked',
                 'Rankings checked',
             ],
-            faqs: [
-                {
-                    q: '“Regional study grants”: when is it needed?',
-                    a: 'Between July and September (dates vary by Region and student type: first-year or later years).',
-                },
-                {
-                    q: '“Regional study grants”: where do I do it?',
-                    a: 'The regional study-right agency’s web portal.',
-                },
-                {
-                    q: '“Regional study grants”: how long does it take?',
-                    a: 'Approximate time: 45 minutes.',
-                },
-                {
-                    q: '“Regional study grants”: what is the commonest mistake to avoid?',
-                    a: 'Forgetting to confirm the online application (a final click is often needed after uploading).',
-                },
-            ],
         },
         'cv-primo-lavoro-giovani': {
             id: 'cv-primo-lavoro-giovani',
@@ -550,24 +454,6 @@ export const EN_MODULO_22: EnglishModuleTranslation = {
                 'Spell check done',
                 'GDPR clause included',
             ],
-            faqs: [
-                {
-                    q: '“First-job CV”: when is it needed?',
-                    a: 'Already during your final year of study or immediately after graduating.',
-                },
-                {
-                    q: '“First-job CV”: where do I do it?',
-                    a: 'On a computer.',
-                },
-                {
-                    q: '“First-job CV”: how long does it take?',
-                    a: 'Approximate time: 2-3 hours for a good first version.',
-                },
-                {
-                    q: '“First-job CV”: what is the commonest mistake to avoid?',
-                    a: 'Spelling or grammar mistakes (always have someone proofread).',
-                },
-            ],
         },
         'stage-tirocini-guida': {
             id: 'stage-tirocini-guida',
@@ -633,106 +519,87 @@ export const EN_MODULO_22: EnglishModuleTranslation = {
                 'Expense reimbursement agreed',
                 'Attendance register completed',
             ],
-            faqs: [
-                {
-                    q: '“Internships and traineeships”: when is it needed?',
-                    a: 'During your studies to earn CFU or after graduation to enter the job market.',
-                },
-                {
-                    q: '“Internships and traineeships”: where do I do it?',
-                    a: 'Companies, public bodies or professional firms.',
-                },
-                {
-                    q: '“Internships and traineeships”: how long does it take?',
-                    a: 'Approximate time: from 2 to 6 months.',
-                },
-                {
-                    q: '“Internships and traineeships”: what is the commonest mistake to avoid?',
-                    a: 'Not having a company tutor as a reference point.',
-                },
-            ],
         },
         'garanzia-giovani-orientamento': {
             id: 'garanzia-giovani-orientamento',
-            title: 'Youth Guarantee',
+            title: 'Garanzia Giovani (Youth Guarantee): what is left today and who to contact',
             audience: ['studenti', 'lavoratori'],
             mainEntity: 'Ministero del Lavoro',
-            summary:
-                'The European programme to boost employment among young people under 30 (or 35).',
-            synthesis:
-                'Garanzia Giovani (Youth Guarantee) offers training courses, paid internships and hiring incentives. It targets NEETs (young people not in education, employment or training).',
+            summary: 'Italy’s Garanzia Giovani programme has ended. The European help for people under 30 is still there and goes through the Centro per l’Impiego.',
+            synthesis: 'Italy’s “Garanzia Giovani” programme for the 2014-2020 period has ended. The European Union’s Youth Guarantee is still there: people under 30 should receive an offer of work, study, apprenticeship or traineeship within four months of finishing their studies or losing their job. In Italy the first step is the Centro per l’Impiego (job centre).',
             prerequisites: [
-                'Aged between 15 and 29 (extended to 34 in some regions)',
-                'Being unemployed or not attending a course of study',
+                'Being under 30',
+                'Not working and not following studies or courses',
             ],
-            whenToDo:
-                'Immediately after finishing your studies if you cannot find work.',
+            whenToDo: 'As soon as you finish your studies or lose your job.',
             doNow: [
-                'Register online on the SIISL portal (siisl.lavoro.gov.it) or on the dedicated regional website.',
-                'Go to the Centro per l’Impiego for the “profiling interview”.',
-                'Sign the “Patto di Servizio Personalizzato” (personalised service agreement).',
-                'Choose among the available measures: training, internship, support for self-employment.',
-                'Monitor the dedicated job offers on the portal.',
+                'Make the DID, the statement that you are immediately available for work: online on the Ministry of Labour’s active-labour portal or at the Centro per l’Impiego (job centre).',
+                'Make an appointment with the Centro per l’Impiego in your area.',
+                'At the interview, talk about your studies, your experience and the work you are looking for. Then sign the service agreement (patto di servizio).',
+                'Ask which courses, traineeships and apprenticeships are open now in your region for people under 30.',
+                'If you wish, look abroad too with EURES, the European employment service.',
             ],
             steps: [
-                'Register online on the SIISL portal (siisl.lavoro.gov.it) or on the dedicated regional website.',
-                'Go to the Centro per l’Impiego for the “profiling interview”.',
-                'Sign the “Patto di Servizio Personalizzato” (personalised service agreement).',
-                'Choose among the available measures: training, internship, support for self-employment.',
-                'Monitor the dedicated job offers on the portal.',
+                'Make the DID, the statement that you are immediately available for work: online on the Ministry of Labour’s active-labour portal or at the Centro per l’Impiego (job centre).',
+                'Make an appointment with the Centro per l’Impiego in your area.',
+                'At the interview, talk about your studies, your experience and the work you are looking for. Then sign the service agreement (patto di servizio).',
+                'Ask which courses, traineeships and apprenticeships are open now in your region for people under 30.',
+                'If you wish, look abroad too with EURES, the European employment service.',
             ],
             dontDo: [
-                'Do not refuse more than one suitable offer: you could lose your beneficiary status.',
-                'Do not forget to update your contact details on the portal.',
+                'Do not pay anyone who promises to enrol you in Garanzia Giovani: the Centro per l’Impiego is free.',
+                'Do not miss appointments: if you receive NASpI you can lose part of the money.',
             ],
             commonErrors: [
-                'Thinking it is a direct cash benefit (it is a package of services, not a cheque).',
-                'Registering while still a student (you would be automatically rejected by the checks).',
+                'Looking for enrolment in the old programme, which has ended.',
+                'Thinking it is a payment: it is help in finding work or training.',
             ],
             askHelpWhen: [
-                'If 4 months after registering you have not yet been contacted for the first interview.',
-                'If you have problems accessing the SIISL portal.',
+                'If after four months you have received no offer.',
+                'If you cannot make the DID online.',
             ],
             whoCanHelp: [
                 'Centro per l’Impiego (CPI)',
                 'Accredited employment agencies',
                 'Informagiovani',
             ],
-            whereToDo:
-                'Online (SIISL) and at the local Centro per l’Impiego.',
-            timeToComplete: '15 minutes to register online.',
-            practicalDisclaimer:
-                'The programme is funded by the European Union and managed by the individual Regions.',
+            whereToDo: 'At the Centro per l’Impiego; the DID can also be made online.',
+            timeToComplete: 'The offer should arrive within four months.',
+            practicalDisclaimer: 'Courses, traineeships and requirements vary from region to region.',
             sources: [
                 {
-                    title: 'Garanzia Giovani Italia (in Italian)',
-                    organization: 'Ministry of Labour',
-                    usedFor: 'Programme access and rules.',
+                    title: 'Garanzia Giovani: the 2014-2020 programme and the final report (in Italian)',
+                    organization: 'Ministry of Labour and Social Policies',
+                    usedFor: 'Status of the Italian programme',
+                },
+                {
+                    title: 'Youth Guarantee: how to get help (in Italian)',
+                    organization: 'EURES, European Union',
+                    usedFor: 'Age, timing and where to register',
+                },
+                {
+                    title: 'Unemployment status and the DID (Legislative Decree 150/2015, Article 19, in Italian)',
+                    organization: 'Normattiva',
+                    usedFor: 'First statement to make',
                 },
             ],
             checklist: [
-                'SIISL registration done',
-                'CPI interview completed',
+                'DID made',
+                'Appointment at the Centro per l’Impiego booked',
+                'Interview done',
                 'Service agreement signed',
-                'Profiling obtained',
-                'Course or internship chosen',
+                'Course, traineeship or offer chosen',
             ],
+            seoTitle: 'Garanzia Giovani in Italy: what is left of the Youth Guarantee',
+            seoDescription: 'Italy’s Garanzia Giovani programme has ended. The European help for people under 30 is still there and goes through the Centro per l’Impiego.',
             faqs: [
                 {
-                    q: '“Youth Guarantee”: when is it needed?',
-                    a: 'Immediately after finishing your studies if you cannot find work.',
+                    q: 'Does Garanzia Giovani still exist?',
+                    a: 'The Italian programme does not: the Ministry of Labour published the final report on 3 August 2026. The European “Youth Guarantee” still exists and goes through public employment services.',
                 },
                 {
-                    q: '“Youth Guarantee”: where do I do it?',
-                    a: 'Online (SIISL) and at the local Centro per l’Impiego.',
-                },
-                {
-                    q: '“Youth Guarantee”: how long does it take?',
-                    a: 'Approximate time: 15 minutes to register online.',
-                },
-                {
-                    q: '“Youth Guarantee”: what is the commonest mistake to avoid?',
-                    a: 'Thinking it is a direct cash benefit (it is a package of services, not a cheque).',
+                    q: 'What can you get?',
+                    a: 'An offer of work, an apprenticeship, a traineeship or a study or training course. It is not a monthly payment.',
                 },
             ],
         },

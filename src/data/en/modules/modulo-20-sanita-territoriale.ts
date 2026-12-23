@@ -80,24 +80,6 @@ export const EN_MODULO_20: EnglishModuleTranslation = {
                 'Selection submitted',
                 'New registration slip saved',
             ],
-            faqs: [
-                {
-                    q: '“Choosing or changing your family doctor (GP)”: when is this needed?',
-                    a: 'When you move address, when your doctor retires or whenever you wish to switch doctors for personal reasons.',
-                },
-                {
-                    q: '“Choosing or changing your family doctor (GP)”: where do you do it?',
-                    a: 'Online on your regional health portal or at local ASL offices.',
-                },
-                {
-                    q: '“Choosing or changing your family doctor (GP)”: how long does it take?',
-                    a: 'Indicative timing: 10 minutes online, 1 hour at the counter.',
-                },
-                {
-                    q: '“Choosing or changing your family doctor (GP)”: what is the most common mistake to avoid?',
-                    a: 'Trying to select a doctor who has already reached their maximum patient list quota (massimale).',
-                },
-            ],
             sources: [
                 {
                     title: 'Choosing and changing your doctor (in Italian)',
@@ -175,24 +157,6 @@ export const EN_MODULO_20: EnglishModuleTranslation = {
                 'Latest test reports visible',
                 'Prescription notifications enabled',
             ],
-            faqs: [
-                {
-                    q: '“Electronic Health Record (FSE)”: when is this needed?',
-                    a: 'To view test results, download an e-prescription for the pharmacy or check past care records.',
-                },
-                {
-                    q: '“Electronic Health Record (FSE)”: where do you use it?',
-                    a: 'Smartphone app or desktop browser.',
-                },
-                {
-                    q: '“Electronic Health Record (FSE)”: how long does it take?',
-                    a: 'Indicative timing: 5 minutes to log in.',
-                },
-                {
-                    q: '“Electronic Health Record (FSE)”: what is the most common mistake to avoid?',
-                    a: 'Expecting your FSE to automatically include records going back 20 years (they typically run from activation onwards or shortly before).',
-                },
-            ],
             sources: [
                 {
                     title: 'Fascicolo Sanitario Elettronico (in Italian)',
@@ -234,16 +198,6 @@ export const EN_MODULO_20: EnglishModuleTranslation = {
                 'Tessera Sanitaria to hand',
                 'Pharmacy visited',
             ],
-            faqs: [
-                {
-                    q: '“Electronic prescriptions (Ricetta elettronica)”: what is the most common mistake to avoid?',
-                    a: 'Losing the NRE code if the chemist cannot look up the prescription via your Tessera Sanitaria.',
-                },
-                {
-                    q: '“Electronic prescriptions (Ricetta elettronica)”: what is the first step?',
-                    a: 'Your doctor issues the prescription and sends you the NRE code (via SMS, email or app).',
-                },
-            ],
             sources: [
                 {
                     title: 'The electronic prescription (in Italian)',
@@ -279,16 +233,6 @@ export const EN_MODULO_20: EnglishModuleTranslation = {
                 'Eligibility rules verified',
                 'Exemption code confirmed',
                 'Exemption certificate saved safely',
-            ],
-            faqs: [
-                {
-                    q: '“Healthcare fee exemptions (Esenzioni ticket)”: what is the most common mistake to avoid?',
-                    a: 'Self-certifying an income-based exemption when you do not meet the income criteria: strict audits and penalties apply.',
-                },
-                {
-                    q: '“Healthcare fee exemptions (Esenzioni ticket)”: what is the first step?',
-                    a: 'Check whether you fall within the income-based categories (E01, E02, E03, E04).',
-                },
             ],
             sources: [
                 {
@@ -329,16 +273,6 @@ export const EN_MODULO_20: EnglishModuleTranslation = {
                 'Appointment confirmed via CUP',
                 'Clinic address and date recorded',
             ],
-            faqs: [
-                {
-                    q: '“Booking SSN visits via CUP”: what is the most common mistake to avoid?',
-                    a: 'Failing to cancel an appointment you cannot attend: in many Italian regions a missed-visit penalty fee applies.',
-                },
-                {
-                    q: '“Booking SSN visits via CUP”: what is the first step?',
-                    a: 'Obtain the official referral (impegnativa) from your family doctor.',
-                },
-            ],
             sources: [
                 {
                     title: 'CUP appointment booking system (in Italian)',
@@ -378,20 +312,6 @@ export const EN_MODULO_20: EnglishModuleTranslation = {
                 'Local telephone number saved',
                 'Symptoms summarised clearly',
                 'Tessera Sanitaria to hand',
-            ],
-            faqs: [
-                {
-                    q: '“Guardia Medica (out-of-hours medical service)”: when does it operate?',
-                    a: 'From 20:00 to 8:00 on weekdays and 24 hours out of 24 on pre-holidays and public holidays.',
-                },
-                {
-                    q: '“Guardia Medica (out-of-hours medical service)”: what is the most common mistake to avoid?',
-                    a: 'Calling Guardia Medica for an emergency: in any life-threatening situation, dial 112 immediately.',
-                },
-                {
-                    q: '“Guardia Medica (out-of-hours medical service)”: what is the first step?',
-                    a: 'Call your local Guardia Medica number (or dial 116117 in regions where it is live).',
-                },
             ],
             sources: [
                 {
@@ -463,24 +383,6 @@ export const EN_MODULO_20: EnglishModuleTranslation = {
                 'Appointment booked where required',
                 'Identity documents packed',
             ],
-            faqs: [
-                {
-                    q: '“Consultorio Familiare: free public clinics & services”: when is this needed?',
-                    a: 'For contraception, pregnancy care, screening, family difficulties or adolescent psychological support.',
-                },
-                {
-                    q: '“Consultorio Familiare: free public clinics & services”: where do you go?',
-                    a: 'Local Consultorio Familiare clinics (typically separate from main hospitals).',
-                },
-                {
-                    q: '“Consultorio Familiare: free public clinics & services”: how long does it take?',
-                    a: 'Indicative timing: 30-60 minutes for a first consultation.',
-                },
-                {
-                    q: '“Consultorio Familiare: free public clinics & services”: what is the most common mistake to avoid?',
-                    a: 'Viewing a Consultorio purely as a basic gynaecology clinic when it also delivers social and psychological care.',
-                },
-            ],
             sources: [
                 {
                     title: 'Consultori Familiari overview (in Italian)',
@@ -498,34 +400,31 @@ export const EN_MODULO_20: EnglishModuleTranslation = {
         },
         'cps-csm-orientamento': {
             id: 'cps-csm-orientamento',
-            title: 'Public mental health centres (CPS / CSM): overview',
+            title: 'Mental health centre (CSM or CPS): how to get help',
             seoTitle: 'Mental health centres (CPS / CSM) in Italy: how to access care',
-            seoDescription:
-                'How public SSN Centro Psico-Sociale (CPS) and Centro Salute Mentale (CSM) services work in Italy: GP referral, first appointment, confidentiality and multidisciplinary care.',
+            seoDescription: 'How public mental health centres (CSM or CPS) work in Italy: when you need a referral, how to book the first interview, who sees you and emergencies.',
             audience: ['adults', 'families'],
             mainEntity: 'ASL',
-            summary:
-                'Understanding Italy’s local public mental-health centres (CPS in Lombardy / CSM elsewhere) and how to request care.',
-            synthesis:
-                'A CPS (Centro Psico-Sociale) or CSM (Centro di Salute Mentale) is the public community clinic responsible for diagnosis, treatment and recovery in mental health, working within your district to protect wellbeing openly and respectfully.',
+            summary: 'What the public mental health centre is, how to book the first interview, who sees you and what to do in an emergency.',
+            synthesis: 'The mental health centre is the first public contact point for people with psychological distress. In Lombardy it is called Centro psico-sociale (CPS). It offers appointments, talking support, psychotherapy and social support.',
             prerequisites: [
-                'Family doctor’s referral (impegnativa — usually required for an initial consultation)',
+                'In many areas none: ask the centre whether you need a doctor’s referral',
             ],
             whenToDo:
                 'Whenever psychological distress affects daily life, including anxiety, depression or more complex mental-health conditions.',
             doNow: [
-                'Speak with your family doctor (GP): they can assess your needs and write the referral.',
-                'Contact the CPS or CSM serving your municipality/district to arrange an intake meeting.',
-                'At the first assessment session, explain what you are going through to a trained clinician.',
-                'Agree a personalised care plan combining talking therapies, psychiatric support and social assistance where helpful.',
-                'Know that public centres uphold strict medical confidentiality and respect personal dignity.',
+                'Find the centre for your area on the ASL (local health authority) website: it is called CSM or, in Lombardy, CPS.',
+                'Call and ask whether you can go directly or need a doctor’s referral (impegnativa): it varies from Region to Region.',
+                'You can also talk to your family doctor first, who can point you in the right direction.',
+                'At the first meeting you describe your situation to a member of staff.',
+                'The team suggests a plan: psychological sessions, psychiatric appointments or social support.',
             ],
             steps: [
-                'Speak with your family doctor (GP): they can assess your needs and write the referral.',
-                'Contact the CPS or CSM serving your municipality/district to arrange an intake meeting.',
-                'At the first assessment session, explain what you are going through to a trained clinician.',
-                'Agree a personalised care plan combining talking therapies, psychiatric support and social assistance where helpful.',
-                'Know that public centres uphold strict medical confidentiality and respect personal dignity.',
+                'Find the centre for your area on the ASL (local health authority) website: it is called CSM or, in Lombardy, CPS.',
+                'Call and ask whether you can go directly or need a doctor’s referral (impegnativa): it varies from Region to Region.',
+                'You can also talk to your family doctor first, who can point you in the right direction.',
+                'At the first meeting you describe your situation to a member of staff.',
+                'The team suggests a plan: psychological sessions, psychiatric appointments or social support.',
             ],
             dontDo: [
                 'Do not feel ashamed to seek help: mental health matters just as much as physical health.',
@@ -538,9 +437,9 @@ export const EN_MODULO_20: EnglishModuleTranslation = {
                 'Waiting until a situation turns into a crisis before contacting local services.',
             ],
             askHelpWhen: [
-                'In the event of frequent panic attacks, deep sadness or intrusive thoughts.',
-                'If a relative shows signs of acute psychological distress.',
-                'In a psychiatric emergency (attend Hospital Pronto Soccorso directly).',
+                'If you have frequent panic attacks, deep sadness or thoughts you cannot stop.',
+                'If a relative shows signs of serious psychological suffering.',
+                'If there is immediate danger, to you or others: call 112 or go to the emergency department (Pronto soccorso).',
             ],
             whoCanHelp: [
                 'SSN psychiatrists and psychologists',
@@ -552,40 +451,40 @@ export const EN_MODULO_20: EnglishModuleTranslation = {
             practicalDisclaimer:
                 'Strict medical confidentiality applies under Italian law; clinical records are strictly private and never accessible to employers or external parties.',
             checklist: [
-                'GP referral obtained',
-                'District CPS/CSM address located',
-                'Intake session booked',
-                'Tessera Sanitaria ready',
-                'Previous medical history gathered',
+                'Centre address found',
+                'Asked whether a referral is needed',
+                'First interview booked',
+                'Health card (Tessera sanitaria) ready',
+                'Any medical reports gathered',
             ],
             faqs: [
                 {
-                    q: '“Public mental health centres (CPS / CSM): overview”: when is this needed?',
-                    a: 'When psychological distress affects daily life or for anxiety, depressive or more complex conditions.',
+                    q: 'Do I need a doctor’s referral?',
+                    a: 'It depends on the area. In Lombardy, for example, access is direct. Call the centre before going.',
                 },
                 {
-                    q: '“Public mental health centres (CPS / CSM): overview”: where do you go?',
-                    a: 'At your local ASL’s District CPS / CSM outpatient centre.',
+                    q: 'Do I have to pay?',
+                    a: 'It is a public service: there may be a fee (ticket) if you are not exempt.',
                 },
                 {
-                    q: '“Public mental health centres (CPS / CSM): overview”: how long does it take?',
-                    a: 'Indicative timing: 45-60 minutes for an initial intake session.',
+                    q: 'Who will see me?',
+                    a: 'A team with at least a psychiatrist, a psychologist, a social worker and a nurse.',
                 },
                 {
-                    q: '“Public mental health centres (CPS / CSM): overview”: what is the most common mistake to avoid?',
-                    a: 'Assuming CPS/CSM is a closed ward (it is an open outpatient community clinic).',
+                    q: 'It is an emergency: what do I do?',
+                    a: 'Call 112 or go to the emergency department. If you need to talk to someone, there is also the Telefono Amico helpline, 02 2327 2327.',
                 },
             ],
             sources: [
                 {
-                    title: 'Mental health services in Italy (in Italian)',
+                    title: 'The network of mental health services (in Italian)',
                     organization: 'Ministry of Health',
-                    usedFor: 'Official overview of local psychiatric and psychological services.',
+                    usedFor: 'What the centre does and who works there',
                 },
                 {
-                    title: 'Mental health: citizen guide to public services (in Italian)',
-                    organization: 'AIRSAM',
-                    usedFor: 'Patient rights and practical orientation.',
+                    title: 'Mental health protection services (in Italian)',
+                    organization: 'Regione Lombardia',
+                    usedFor: 'Direct access and fees in Lombardy’s centres',
                 },
             ],
         },
@@ -616,16 +515,6 @@ export const EN_MODULO_20: EnglishModuleTranslation = {
                 'Number dialled correctly',
                 'Regional activation verified',
                 'Non-urgent care guidance received',
-            ],
-            faqs: [
-                {
-                    q: '“116117 helpline: where it operates & when to call”: what is the most common mistake to avoid?',
-                    a: 'Using 116117 for acute emergencies: always call 112 instead.',
-                },
-                {
-                    q: '“116117 helpline: where it operates & when to call”: what is the first step?',
-                    a: 'Check whether it is active in your Region (for instance Lombardy or Piedmont).',
-                },
             ],
             sources: [
                 {
@@ -790,16 +679,6 @@ export const EN_MODULO_20: EnglishModuleTranslation = {
                 'Assessment completed',
                 'Report received',
             ],
-            faqs: [
-                {
-                    q: '“Civil disability: health assessment overview”: what is the most common mistake to avoid?',
-                    a: 'Outside the pilot provinces: not linking a certificate issued under the old rules to the INPS application by 31 December 2026. After that date it can no longer be used.',
-                },
-                {
-                    q: '“Civil disability: health assessment overview”: what is the first step?',
-                    a: 'Go to your GP for the electronic “certificato medico introduttivo” (introductory medical certificate).',
-                },
-            ],
             sources: [
                 {
                     title: 'INPS Message No. 4115 of 9 December 2026 — Disability reform (in Italian)',
@@ -932,22 +811,6 @@ export const EN_MODULO_20: EnglishModuleTranslation = {
                 'Vaccination confirmed inside Electronic Health Record',
             ],
             faqs: [
-                {
-                    q: '“Autumn 2026 vaccination: booking flu & Covid jabs”: when is this needed?',
-                    a: 'Between October and December to secure strongest winter protection.',
-                },
-                {
-                    q: '“Autumn 2026 vaccination: booking flu & Covid jabs”: what is the most common mistake to avoid?',
-                    a: 'Forgetting your Tessera Sanitaria on the day of your appointment.',
-                },
-                {
-                    q: '“Autumn 2026 vaccination: booking flu & Covid jabs”: who can I ask for help?',
-                    a: 'Ask your family doctor (GP) or paediatrician, participating SSN pharmacies or your local ASL CUP/URP desk, especially if a home visit is needed for an immobile patient.',
-                },
-                {
-                    q: '“Autumn 2026 vaccination: booking flu & Covid jabs”: what should I have ready?',
-                    a: 'Valid Tessera Sanitaria; list of daily medicines for screening; condition exemption slip if under 60.',
-                },
                 {
                     q: 'Who can get the flu jab for free?',
                     a: 'People over 60, children aged 6 months to 6 years, women who are pregnant or have recently given birth, people of any age with chronic conditions, health and social care workers, staff of essential public services and caregivers looking after vulnerable people. If in doubt, ask your family doctor or paediatrician.',

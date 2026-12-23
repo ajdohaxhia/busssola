@@ -2,15 +2,13 @@ export const EN_FAQ_PAGE = {
     seoTitle: 'Frequently Asked Questions about Busssola',
     seoDescription:
         'Answers to common questions about Busssola: is it free, is it an official government body, how local progress and privacy work, and how to use the civic guides.',
-    keywords: ['Busssola FAQ', 'frequently asked questions', 'free civic guide Italy', 'platform privacy'],
     badge: 'Help Centre',
     title: 'Frequently Asked Questions',
     description: 'Everything you need to know about Busssola, your privacy and how to use our civic guides properly.',
-    courtesyNotice: 'This is a courtesy translation. The official Italian sources prevail.',
     faqs: [
         {
             q: 'Is Busssola really free?',
-            a: 'Yes, completely. There are no charges, no “premium” tiers, we do not sell courses and we show no advertising. It is a public civic resource sustained by independent volunteer work.',
+            a: 'Yes, completely. There are no charges, no “premium” tiers, we do not sell courses and we show no advertising. It is an independent civic project run by volunteers.',
         },
         {
             q: 'Why does the domain have three “s” letters (busssola.com)?',
@@ -18,7 +16,11 @@ export const EN_FAQ_PAGE = {
         },
         {
             q: 'Is Busssola a public authority or government website?',
-            a: 'No. Busssola is an independent, open-source civic project. We are not affiliated with any ministry or public agency, though we rely exclusively on official sources (such as INPS, AgID, Polizia Postale and government portals) to ensure information is accurate.',
+            a: 'No. Busssola is an independent civic project, with its code public on GitHub, and it is not affiliated with any ministry or public agency. The guides start from official sources (such as INPS, AgID, Polizia Postale and government portals) and link to them, so you can check for yourself.',
+        },
+        {
+            q: 'Are the texts written with artificial intelligence?',
+            a: 'Yes, they are written, updated and translated with the help of artificial intelligence, starting from the official sources shown on each page. AI can make mistakes: before you apply or pay, check the source. The “Editorial method” page explains how we work.',
         },
         {
             q: 'Do these guides carry legal force?',
@@ -26,7 +28,7 @@ export const EN_FAQ_PAGE = {
         },
         {
             q: 'How often are the guides updated?',
-            a: 'Guides are reviewed periodically following legislative and technical changes. Each page shows its last review date. If you spot an inaccuracy, you can report it immediately through our GitHub repository.',
+            a: 'Guides are reviewed periodically following legislative and technical changes. Each page shows the date of its last check. If you spot an inaccuracy, you can report it by email or on GitHub.',
         },
         {
             q: 'How can I report an error or outdated information?',
@@ -38,7 +40,7 @@ export const EN_FAQ_PAGE = {
         },
         {
             q: 'Are any of my personal details saved?',
-            a: 'No. Busssola requires no sign-up and no login. We use no profiling cookies and do not collect browsing analytics. Your progress (completed lessons) stays stored strictly in your browser (Local Storage) and is never sent to our servers.',
+            a: 'Busssola asks for no sign-up and does not profile its visitors. The lessons you complete stay in your browser and are never sent to us. As with any website, some technical data passes through on every visit, such as your IP address: it is used only to show you the pages and protect them from attacks. The Privacy Policy has the details.',
         },
         {
             q: 'What should I do in an emergency?',
@@ -58,7 +60,7 @@ export const EN_FAQ_PAGE = {
         },
     ],
     footerTitle: 'Still have questions?',
-    footerBody: 'If you cannot find the answer you are looking for, our team is happy to help.',
+    footerBody: 'If you cannot find the answer you are looking for, write to us.',
     footerContactCta: 'Contact us',
     footerGithubCta: 'GitHub Community',
 }
@@ -67,24 +69,10 @@ export const EN_GLOSSARY_PAGE = {
     seoTitle: 'Civic Glossary: Italian Bureaucracy Terms in Plain English',
     seoDescription:
         'Practical English-Italian civic dictionary: SPID, CIE, ISEE, NASpI, PEC, codice fiscale and digital-security terms explained plainly with real examples.',
-    keywords: ['Italian bureaucracy glossary', 'what is ISEE', 'meaning of SPID PEC NASpI', 'Italy civic terms English'],
     badge: 'Civic Dictionary',
     title: 'Glossary of Terms',
     description:
         'Italian administrative and technical jargon explained in plain English. Everything you need so you never get lost among acronyms and official terms.',
-    courtesyNotice: 'This is a courtesy translation. The official Italian sources prevail.',
-    searchLabel: 'Search for a term',
-    searchPlaceholder: 'e.g. SPID, Phishing, ISEE…',
-    categoryLabel: 'Category',
-    emptyTitle: 'No terms found',
-    emptyBody: 'Try a different keyword or switch category.',
-    resetLabel: 'Reset',
-    exampleLabel: 'Practical example',
-    adviceLabel: 'Tip',
-    goToGuideLabel: 'Go to guide',
-    printTitle: 'Want to print the glossary?',
-    printBody: 'You can print this page to keep handy or give to anyone who struggles with digital or bureaucratic terminology.',
-    printCta: 'Print now',
     categories: [
         { id: 'all', label: 'All' },
         { id: 'burocrazia', label: 'Bureaucracy' },
@@ -120,7 +108,7 @@ export const EN_GLOSSARY_PAGE = {
         { term: 'ISEE (Indicatore Situazione Economica Equivalente)', def: 'Official household income and wealth indicator used in Italy to qualify for public discounts, bonuses and allowances.', example: 'Presenting your ISEE to lower university tuition fees or claim energy bill discounts.', action: 'You can compile the pre-filled ISEE directly on the INPS website.', module: 'modulo-09-documenti-identita', category: 'burocrazia' },
         { term: 'NASpI', def: 'Italy’s monthly unemployment benefit for employees who lose their job involuntarily.', example: 'Receiving monthly income support after a fixed-term employment contract ends.', action: 'Apply within 68 days of your employment ending.', module: 'modulo-10-lavoro-disoccupazione', category: 'lavoro' },
         { term: 'Dimissioni Telematiche (Online Resignation)', def: 'Mandatory online procedure to resign from an Italian employment contract; handwritten paper resignations are legally invalid.', example: 'Logging in to the Ministry of Labour portal to file your resignation notice.', action: 'You need SPID or CIE to complete the filing.', module: 'modulo-10-lavoro-disoccupazione', category: 'lavoro' },
-        { term: 'DID (Dichiarazione Immediata Disponibilità)', def: 'Formal declaration of immediate availability for work or training, required for unemployment status.', example: 'Submitting your DID so you can apply for NASpI.', action: 'Filed online on the SIISL portal or through local Centri per l’Impiego.', module: 'modulo-10-lavoro-disoccupazione', category: 'lavoro' },
+        { term: 'DID (Dichiarazione Immediata Disponibilità)', def: 'Formal declaration of immediate availability for work or training, required for unemployment status.', example: 'Making the DID before your interview at the Centro per l’Impiego.', action: 'Made online on the Ministry of Labour’s active-labour portal or at the Centro per l’Impiego. An application for NASpI already counts as a DID.', module: 'modulo-10-lavoro-disoccupazione', category: 'lavoro' },
         { term: 'TFR (Trattamento di Fine Rapporto)', def: 'Statutory severance sum accrued each year by your employer and paid out when employment ends.', example: 'Receiving your “liquidazione” (severance lump sum) after leaving a job.', action: 'You can keep it with your employer or direct it into a pension fund.', module: 'modulo-10-lavoro-disoccupazione', category: 'lavoro' },
         { term: 'Busta Paga (Cedolino — Monthly Payslip)', def: 'Monthly pay statement showing gross pay, tax withholdings, social-security contributions and net salary.', example: 'Checking your accrued holiday balance or net take-home pay.', action: 'Keep all payslips safely stored digitally or on paper.', module: 'modulo-10-lavoro-disoccupazione', category: 'lavoro' },
         { term: 'Cyberbullismo (Cyberbullying)', def: 'Repeated online attacks, insults or humiliation targeting someone via digital platforms or messaging apps.', example: 'Continuous abusive messages in a class WhatsApp group aimed at a classmate.', action: 'Save evidence, do not retaliate and report to parents or teachers.', module: 'modulo-06-stalking-doxxing', category: 'famiglia' },
@@ -169,49 +157,31 @@ export const EN_GLOSSARY_PAGE = {
 }
 
 export const EN_SOURCES_PAGE = {
-    seoTitle: 'Archive of Verified Official Italian Sources (.gov.it & Agencies)',
+    seoTitle: 'Official Italian Sources Used by Busssola (.gov.it & Agencies)',
     seoDescription:
-        'Full transparency: directory of Italian government portals (.gov.it), public bodies and official help centres used to verify every Busssola guide.',
-    keywords: ['Italian official sources .gov.it', 'public body portals Italy', 'civic content verification'],
+        'Directory of the Italian government portals (.gov.it), public bodies and official help centres that Busssola guides are based on.',
     badge: 'Transparency & Reliability',
     title: 'Official Sources Archive',
     description:
-        'Busssola never invents procedures. Every guide is mapped directly to Italian government portals, statutory legislation or official technical support documentation.',
-    courtesyNotice: 'This is a courtesy translation. All linked external government portals are in Italian and carry prevailing legal force.',
-    searchLabel: 'Search public body or topic',
-    searchPlaceholder: 'e.g. INPS, Agenzia Entrate, identity…',
-    filterLabel: 'Reliability type',
-    typeLabels: {
-        all: 'All',
-        'servizio ufficiale': 'Official Service',
-        'assistenza ufficiale': 'Institutional Support',
-        'ente istituzionale': 'State Authority',
-        'supporto tecnico': 'Technical Support',
-    } as Record<string, string>,
-    guidesBadgeLabel: 'Guides',
-    emptyText: 'No official authority matches your search.',
-    resetLabel: 'Reset',
-    relatedLabel: 'Example linked guides:',
-    italianSummaryFallback: 'View Italian guides for this authority (IT)',
-    officialSiteCta: 'Official Portal (in Italian)',
-    gateHeading: 'Reliability Criteria',
-    gateSubtitle: 'Every single piece of information on Busssola is cross-checked against primary official sources.',
+        'The public bodies and official portals our guides are based on. If a guide and its source differ, the source is right.',
+    gateHeading: 'How we choose sources',
+    gateSubtitle: 'Before you apply, pay or miss a deadline, always check the official page linked in the guide. This is a courtesy translation: the linked portals are in Italian and they prevail.',
     gateItems: [
         {
-            title: 'Official Badge',
-            desc: 'Assigned strictly to verified .gov.it, institutional .it portals or official platform help documentation.',
+            title: 'Official first',
+            desc: 'We start from .gov.it portals, the websites of the competent bodies, the text of the law and the official help pages of the main platforms.',
         },
         {
-            title: 'Complete Independence',
-            desc: 'Busssola receives zero private sponsorships. Software tools are only mentioned when they are open-source or industry standards.',
+            title: 'Independence',
+            desc: 'Busssola receives no private sponsorship. Software tools are only mentioned when they are open-source or industry standards.',
         },
         {
-            title: 'Link Monitoring',
-            desc: 'External URLs are checked periodically against official portals to prevent link rot and keep citizens on the genuine page.',
+            title: 'Link checks',
+            desc: 'External links are checked periodically, because public bodies often move their pages.',
         },
         {
-            title: 'No Personal Advice',
-            desc: 'We do not give legal opinions. We document public administrative steps strictly as described by the competent authorities.',
+            title: 'No personal advice',
+            desc: 'We do not give legal opinions. We describe the steps as the competent authorities describe them.',
         },
     ],
 }
@@ -220,16 +190,10 @@ export const EN_CHECKLISTS_PAGE = {
     seoTitle: 'Operational Checklists for Italian Procedures & Online Safety',
     seoDescription:
         'Copyable, mobile-friendly checklists from translated Busssola guides: SPID, CIE, ANPR residence, Permesso di soggiorno, healthcare, work and scam defence.',
-    keywords: ['Italy bureaucracy checklists', 'online security checklist', 'residence permit checklist', 'SPID documents checklist'],
     badge: 'Actionable Tools',
     title: 'Operational & Safety Checklists',
     description:
         'Quick step-by-step checklists from our translated English guides—mobile-first, copyable and printable to handle Italian paperwork and digital emergencies cleanly.',
-    courtesyNotice:
-        'This is a courtesy translation showing checklists from guides currently translated into English. Official Italian sources prevail.',
-    searchLabel: 'Search checklists',
-    searchPlaceholder: 'e.g. SPID, PayPal, residence, bank…',
-    filterLabel: 'Filter by area',
     categories: [
         { id: 'all', label: 'All' },
         { id: 'emergenze', label: 'Emergencies' },
@@ -244,13 +208,6 @@ export const EN_CHECKLISTS_PAGE = {
         { id: 'giustizia', label: 'Justice' },
         { id: 'disabilita', label: 'Disability' },
     ],
-    emptyTitle: 'No checklists found',
-    emptyBody: 'Try adjusting your filters or search terms.',
-    resetFiltersLabel: 'Reset filters',
-    copiedToast: 'Checklist copied to clipboard',
-    copyLabel: 'Copy',
-    printLabel: 'Print',
-    fullGuideCta: 'Full Guide',
     whyTitle: 'Why use these checklists?',
     whyBody:
         'Under stress or bureaucratic deadlines, memory is the first thing to fail. We distil complex Italian procedures into clear tick-box lists so you never miss critical steps.',
@@ -260,8 +217,8 @@ export const EN_CHECKLISTS_PAGE = {
             desc: 'Built to read comfortably on your phone while queuing at an office counter or handling an urgent call.',
         },
         {
-            title: 'Verified Protocols',
-            desc: 'Based strictly on official public-administration steps and verified civic documentation.',
+            title: 'Drawn from the guides',
+            desc: 'Every list comes from a Busssola guide, which links the official sources it is based on.',
         },
         {
             title: 'Concrete Actions',
@@ -270,42 +227,10 @@ export const EN_CHECKLISTS_PAGE = {
     ],
 }
 
-export const EN_PROFILE_PAGE = {
-    seoTitle: 'Local Profile',
-    seoDescription: 'Private browser-only space to manage your saved Busssola reading progress and JSON backup.',
-    badge: 'Progress stored strictly on this device',
-    title: 'Profile',
-    subtitle: 'Manage your local progress, download a JSON backup file or restore your reading history from another device.',
-    localIdLabel: 'Local profile ID',
-    generatingLabel: 'Generating…',
-    defaultCreatedLabel: 'Local profile',
-    completedModulesLabel: 'Modules completed',
-    lessonsReadLabel: 'Lessons read',
-    backupTitle: 'Data & Backup',
-    backupDesc: 'Busssola uses no user accounts: export a JSON file if you want to keep or move your progress.',
-    exportCta: 'JSON Backup',
-    importCta: 'Import Backup',
-    resetCta: 'Reset Progress',
-    resetConfirm: 'This will permanently erase all reading progress saved on this device. Continue?',
-    modalTitle: 'Import Progress',
-    modalDesc: 'Paste the contents of the JSON backup file exported from Busssola.',
-    modalCloseAria: 'Close import window',
-    modalPlaceholder: 'Paste your backup JSON here',
-    modalImportCta: 'Import',
-    modalCancelCta: 'Cancel',
-    courtesyNotice: 'All progress remains strictly in your browser’s local storage on this device and is shared across both language versions.',
-}
-
 export const EN_CREATOR_PAGE = {
     seoTitle: 'Adelajdo Haxhiaj, creator of Busssola',
     seoDescription:
         'Adelajdo Haxhiaj created Busssola, a free and independent guide to Italian procedures, rights and online safety. How the work is done and how to report a mistake.',
-    keywords: [
-        'Adelajdo Haxhiaj',
-        'Adelajdo Haxhiaj Busssola',
-        'who created Busssola',
-        'Busssola founder',
-    ],
     badge: 'Project Creator',
     name: 'Adelajdo Haxhiaj',
     intro:
@@ -344,7 +269,6 @@ export const EN_SITEMAP_PAGE = {
     seoTitle: 'English Sitemap: All Translated Guides, Kits and Sections',
     seoDescription:
         'Complete index of published English pages on Busssola: guides by category, printable document kits, comparisons, learning paths and support sections.',
-    keywords: ['Busssola English sitemap', 'all English guides Italy', 'busssola index'],
     breadcrumb: 'Sitemap',
     badge: 'Index',
     title: 'Sitemap',
@@ -371,18 +295,10 @@ export const EN_AI_PAGE = {
     seoTitle: 'Free AI Tools, ChatGPT, Gemini & Claude: Independent Guide & Privacy',
     seoDescription:
         'Independent guide to AI assistants for study and work (ChatGPT, Gemini, Claude, Copilot and local open-source models): free tiers, privacy settings, fact-checking and hallucinations.',
-    keywords: [
-        'best free AI tool',
-        'ChatGPT vs Gemini vs Claude privacy',
-        'AI for studying and CVs',
-        'AI data privacy opt-out',
-        'open source local LLM Ollama',
-    ],
     badge: 'Digital AI Compass',
     title: 'Artificial Intelligence for Study and Work',
     description:
         'An independent, jargon-free guide to choosing between ChatGPT, Gemini, Claude, Copilot and local open-source models: what each offers for free, how to protect your privacy, verify sources and avoid hallucinations.',
-    courtesyNotice: 'This is a courtesy translation. The official Italian sources prevail.',
     principleTitle: 'The golden rule: AI is an accelerator, not a substitute for thinking',
     principleBody:
         'A language model does not understand what it writes: it calculates the statistically most likely next word. Use it to structure notes, compare options and generate ideas, while keeping final responsibility for checking primary sources.',

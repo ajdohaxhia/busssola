@@ -95,24 +95,6 @@ export const EN_MODULO_13: EnglishModuleTranslation = {
                     usedFor: 'Thermostat settings and energy efficiency',
                 },
             ],
-            faqs: [
-                {
-                    q: '“Heating rules: switch-on dates, climate zones and boiler checks”: when do you need it?',
-                    a: 'At the start of the autumn/winter season and before switching on an independent or centralised heating system.',
-                },
-                {
-                    q: '“Heating rules: switch-on dates, climate zones and boiler checks”: what is the most common mistake to avoid?',
-                    a: 'Confusing the dates for your climate zone (e.g. Zone E from 15 October, Zone D from 1 November).',
-                },
-                {
-                    q: '“Heating rules: switch-on dates, climate zones and boiler checks”: who can I ask for help?',
-                    a: 'You can contact a qualified heating system maintenance technician, the condominium administrator or your Comune or regional energy desk, especially if the boiler locks out or the pressure drops below 1 bar.',
-                },
-                {
-                    q: '“Heating rules: switch-on dates, climate zones and boiler checks”: what should I have ready?',
-                    a: 'Heating system logbook; contact details of the qualified boiler maintenance technician; bleed key for the radiator valves.',
-                },
-            ],
         },
         'contratto-affitto-controllo': {
             id: 'contratto-affitto-controllo',
@@ -140,7 +122,7 @@ export const EN_MODULO_13: EnglishModuleTranslation = {
                 'Check that the parties (names and Codice Fiscale), the address and the land-registry details of the property are stated',
                 'Look at the type of contract: free-market 4+4, agreed rent 3+2, transitional (up to 18 months, with a documented reason) or for students (6 to 36 months)',
                 'Check rent, payment dates and service charges: unless agreed otherwise you pay cleaning, lift, water, electricity and heating of shared services',
-                'Check the deposit: it cannot exceed 3 months’ rent and it earns legal interest',
+                'Check the deposit: it cannot exceed 3 months’ rent and it earns legal interest (1.6% in 2026, 3.4% in 2027)',
                 'Read the rules on termination and withdrawal: for serious reasons you can leave with 6 months’ notice',
                 'Get the APE and check the clause where you declare you have received it',
                 'Ask whether cedolare secca applies and who registers: the landlord must register within 30 days and prove it to you within the following 60 days',
@@ -198,7 +180,7 @@ export const EN_MODULO_13: EnglishModuleTranslation = {
             faqs: [
                 {
                     q: 'What is the maximum security deposit?',
-                    a: 'No more than 3 months’ rent. It earns legal interest that the landlord must pay you at the end of each year.',
+                    a: 'No more than 3 months’ rent. It earns legal interest (1.6% in 2026, 3.4% in 2027) that the landlord must pay you at the end of each year.',
                 },
                 {
                     q: 'Who pays to register the contract?',
@@ -350,24 +332,6 @@ export const EN_MODULO_13: EnglishModuleTranslation = {
                 'Online RLI submission sent',
                 'Registration receipt downloaded and saved',
             ],
-            faqs: [
-                {
-                    q: '“How to register a tenancy contract”: when is this needed?',
-                    a: 'Within 30 days of the signing date or contract start date (whichever is earlier).',
-                },
-                {
-                    q: '“How to register a tenancy contract”: what is the most common mistake to avoid?',
-                    a: 'Forgetting to register contract extensions or early terminations.',
-                },
-                {
-                    q: '“How to register a tenancy contract”: who can I ask for help?',
-                    a: 'You can contact Agenzia delle Entrate, a CAF (tax assistance centre) or tenants’ unions, especially if the landlord fails to provide the registration receipt.',
-                },
-                {
-                    q: '“How to register a tenancy contract”: what should I have ready?',
-                    a: 'Signed contract in PDF; cadastral details (Foglio, Particella, Subalterno); IBAN for tax payment if required.',
-                },
-            ],
             sources: [
                 {
                     title: 'Registration of tenancy agreements (in Italian)',
@@ -435,24 +399,6 @@ export const EN_MODULO_13: EnglishModuleTranslation = {
                 'Outgoing tenant details (if requested)',
                 'Contract signed',
                 'First bill in your own name checked',
-            ],
-            faqs: [
-                {
-                    q: '“How to transfer electricity & gas utilities (voltura)”: when is this needed?',
-                    a: 'Immediately after moving into your new home if the meters are still active.',
-                },
-                {
-                    q: '“How to transfer electricity & gas utilities (voltura)”: what is the most common mistake to avoid?',
-                    a: 'Confusing voltura (meter still live) with subentro (meter sealed off).',
-                },
-                {
-                    q: '“How to transfer electricity & gas utilities (voltura)”: who can I ask for help?',
-                    a: 'You can contact ARERA, the Sportello per il consumatore Energia helpdesk or consumer associations, particularly if a supplier demands payment of someone else’s arrears.',
-                },
-                {
-                    q: '“How to transfer electricity & gas utilities (voltura)”: what should I have ready?',
-                    a: 'POD and PDR codes; meter reading; identity document and Codice Fiscale; IBAN for direct debit.',
-                },
             ],
             sources: [
                 {
@@ -525,24 +471,6 @@ export const EN_MODULO_13: EnglishModuleTranslation = {
                 'Technician visit booked (if gas meter sealed)',
                 'Supply activation verified',
             ],
-            faqs: [
-                {
-                    q: '“How to reactivate closed utilities (subentro)”: when is this needed?',
-                    a: 'At least a week before moving in so services are working when you arrive.',
-                },
-                {
-                    q: '“How to reactivate closed utilities (subentro)”: what is the most common mistake to avoid?',
-                    a: 'Missing the gas distributor technician’s appointment when meter access is required.',
-                },
-                {
-                    q: '“How to reactivate closed utilities (subentro)”: who can I ask for help?',
-                    a: 'Contact Sportello per il consumatore Energia, ARERA or your supplier, especially if a supplier tries to refuse reactivation over a former occupant’s debt.',
-                },
-                {
-                    q: '“How to reactivate closed utilities (subentro)”: what should I have ready?',
-                    a: 'POD/PDR codes; identity document; occupancy title (tenancy contract date); cadastral details.',
-                },
-            ],
             sources: [
                 {
                     title: 'Returning to utility supply — Subentro (in Italian)',
@@ -571,7 +499,7 @@ export const EN_MODULO_13: EnglishModuleTranslation = {
             steps: [
                 'Always sign a key handover report (verbale di riconsegna delle chiavi) recording the property’s condition',
                 'Send a formal written demand for repayment via PEC (certified email) or registered post with advice of receipt (Raccomandata A/R)',
-                'Remind the landlord that statutory legal interest applies to the deposit balance',
+                'Also ask the landlord for the legal interest that has built up and has not been paid yet',
                 'If the landlord deducts money for damage, demand real invoices or formal repair quotes',
                 'Send a formal letter of default (messa in mora) if no bank transfer arrives within 15 days',
             ],
@@ -608,24 +536,6 @@ export const EN_MODULO_13: EnglishModuleTranslation = {
                 'Written demand sent',
                 'Statutory interest calculated',
                 'Formal notice of default prepared if needed',
-            ],
-            faqs: [
-                {
-                    q: '“How to handle an unreturned security deposit”: when is this needed?',
-                    a: 'At the time of handing back the keys or straight after leaving the property.',
-                },
-                {
-                    q: '“How to handle an unreturned security deposit”: what is the most common mistake to avoid?',
-                    a: 'Leaving the property without a written, signed key handover report.',
-                },
-                {
-                    q: '“How to handle an unreturned security deposit”: who can I ask for help?',
-                    a: 'You can approach tenants’ unions, civil lawyers or accredited Mediation Bodies, particularly if a landlord retains your deposit for ordinary fair wear and tear.',
-                },
-                {
-                    q: '“How to handle an unreturned security deposit”: what should I have ready?',
-                    a: 'Copy of the signed contract showing the deposit paid; signed key handover report; photos of the property at the end of the tenancy.',
-                },
             ],
             sources: [
                 {
@@ -664,16 +574,6 @@ export const EN_MODULO_13: EnglishModuleTranslation = {
                 'Cost-allocation schedule checked',
                 'Building administrator’s statement requested',
                 'Extraordinary items separated out',
-            ],
-            faqs: [
-                {
-                    q: '“Condominium costs: ordinary vs extraordinary charges”: what is the most common mistake to avoid?',
-                    a: 'Paying extraordinary structural costs as a tenant without checking your lease and the statutory split.',
-                },
-                {
-                    q: '“Condominium costs: ordinary vs extraordinary charges”: what is the first step?',
-                    a: 'Check the cost-allocation table attached to your tenancy contract.',
-                },
             ],
             sources: [
                 {
@@ -739,24 +639,6 @@ export const EN_MODULO_13: EnglishModuleTranslation = {
                 'ISEE updated',
                 'Involuntary-arrears grant checked or applied for',
                 'Temporary housing option identified',
-            ],
-            faqs: [
-                {
-                    q: '“What to do if you face eviction (basics)”: when is this needed?',
-                    a: 'As soon as you receive an eviction summons or formal enforcement notice.',
-                },
-                {
-                    q: '“What to do if you face eviction (basics)”: what is the most common mistake to avoid?',
-                    a: 'Assuming the presence of children automatically cancels eviction (it only slows enforcement).',
-                },
-                {
-                    q: '“What to do if you face eviction (basics)”: who can I ask for help?',
-                    a: 'Contact tenants’ unions (SUNIA, SICET, etc.), municipal Social Services, a Social Housing Agency or Avvocato di Strada, especially once a Precetto or Preavviso di rilascio arrives.',
-                },
-                {
-                    q: '“What to do if you face eviction (basics)”: what should I have ready?',
-                    a: 'Validated eviction order; up-to-date ISEE certificate; medical certificates where vulnerable persons live in the household.',
-                },
             ],
             sources: [
                 {
@@ -969,24 +851,6 @@ export const EN_MODULO_13: EnglishModuleTranslation = {
                 'Floor area checked',
                 'Filing confirmation received',
             ],
-            faqs: [
-                {
-                    q: '“How to declare TARI waste tax after moving home”: when is this needed?',
-                    a: 'Within 90 days of moving in (or according to municipal bylaws).',
-                },
-                {
-                    q: '“How to declare TARI waste tax after moving home”: what is the most common mistake to avoid?',
-                    a: 'Declaring fewer square metres than the actual floor area.',
-                },
-                {
-                    q: '“How to declare TARI waste tax after moving home”: who can I ask for help?',
-                    a: 'Contact your Comune’s Tax Office, local waste-operator TARI desk or a CAF, especially if an unfurnished property without active utilities might qualify for exemption.',
-                },
-                {
-                    q: '“How to declare TARI waste tax after moving home”: what should I have ready?',
-                    a: 'Cadastral details (Foglio, Particella, Subalterno); usable square metres; number of occupants; occupancy start date.',
-                },
-            ],
             sources: [
                 {
                     title: 'Municipal Waste Tax — TARI (in Italian)',
@@ -1053,24 +917,6 @@ export const EN_MODULO_13: EnglishModuleTranslation = {
                 'Property and cadastral records ready',
                 'Vehicle number plates noted',
                 'DSU (Dichiarazione Sostitutiva Unica) submitted',
-            ],
-            faqs: [
-                {
-                    q: '“ISEE: documents required”: when is this needed?',
-                    a: 'Each year, typically in January, to keep benefits like Assegno Unico and utility bonuses running.',
-                },
-                {
-                    q: '“ISEE: documents required”: what is the most common mistake to avoid?',
-                    a: 'Entering last year’s financial figures instead of data from two years earlier.',
-                },
-                {
-                    q: '“ISEE: documents required”: who can I ask for help?',
-                    a: 'Contact a CAF, a Patronato or use INPS’s pre-filled ISEE portal, especially for complex family situations.',
-                },
-                {
-                    q: '“ISEE: documents required”: what should I have ready?',
-                    a: 'Household Codice Fiscale numbers; bank closing balances and average balances on 31/12 (from 2 years earlier); real-estate and movable asset records; disability certification if applicable.',
-                },
             ],
             sources: [
                 {
@@ -1144,22 +990,6 @@ export const EN_MODULO_13: EnglishModuleTranslation = {
                 'Bonus item checked on bills',
             ],
             faqs: [
-                {
-                    q: '“Social energy, gas & water bonuses”: when is this needed?',
-                    a: 'It applies automatically once you hold a valid qualifying ISEE.',
-                },
-                {
-                    q: '“Social energy, gas & water bonuses”: what is the most common mistake to avoid?',
-                    a: 'Believing you must file a separate form for economic-hardship energy discounts.',
-                },
-                {
-                    q: '“Social energy, gas & water bonuses”: who can I ask for help?',
-                    a: 'Contact ARERA, Sportello per il consumatore, your Comune (for physical-hardship claims) or SGAE if an eligible discount fails to appear after a few months.',
-                },
-                {
-                    q: '“Social energy, gas & water bonuses”: what should I have ready?',
-                    a: 'Valid ISEE certificate; recent utility bill showing account holder details.',
-                },
                 {
                     q: 'I have district heating: does the bonus apply to me too?',
                     a: 'Yes. With ARERA Resolution 385/2026/R/tlr the economic-hardship bonus also covers household supplies served by district heating networks, with the same ISEE thresholds and the same automatic recognition through the DSU. The amounts for 2026 and 2027 will be paid out as compensation by October 2027.',
@@ -1245,24 +1075,6 @@ export const EN_MODULO_13: EnglishModuleTranslation = {
                 'Registry enrolment request submitted',
                 'Notification contact address provided',
                 'Tessera Sanitaria updated',
-            ],
-            faqs: [
-                {
-                    q: '“Registered residence without a fixed address”: when is this needed?',
-                    a: 'When living without stable housing, in shelters or in severe precarious accommodation.',
-                },
-                {
-                    q: '“Registered residence without a fixed address”: what is the most common mistake to avoid?',
-                    a: 'Assuming virtual-street registration blocks welfare benefits.',
-                },
-                {
-                    q: '“Registered residence without a fixed address”: who can I ask for help?',
-                    a: 'Ask municipal Social Services, Avvocato di Strada or rights-protection NGOs if the registry desk turns away your application.',
-                },
-                {
-                    q: '“Registered residence without a fixed address”: what should I have ready?',
-                    a: 'Any available ID; evidence of housing loss if available; phone number or email.',
-                },
             ],
             sources: [
                 {

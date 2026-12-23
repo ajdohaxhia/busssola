@@ -9,7 +9,6 @@ export const metadata: Metadata = buildSeoMetadata({
         'Discover Busssola, the free and independent civic platform created by Adelajdo Haxhiaj to make Italian paperwork, rights and digital safety easier to navigate.',
     path: STATIC_ROUTES.about.en,
     locale: 'en',
-    keywords: ['about Busssola', 'Busssola project', 'Adelajdo Haxhiaj Busssola', 'Italian civic guide in English'],
 })
 
 export default function EnglishAboutPage() {

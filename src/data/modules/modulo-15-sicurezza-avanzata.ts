@@ -514,18 +514,6 @@ export const modulo_15_sicurezza_avanzata: Module = {
             ],
             faqs: [
                 {
-                    q: '«Data Breach: i tuoi dati sono stati rubati?»: in quali casi serve?',
-                    a: 'Periodicamente, o quando ricevi notizie di attacchi a servizi che utilizzi.'
-                },
-                {
-                    q: '«Data Breach: i tuoi dati sono stati rubati?»: qual è l’errore più comune da evitare?',
-                    a: 'Cambiare solo la password del sito violato e non quella degli altri account dove la riutilizzi.'
-                },
-                {
-                    q: '«Data Breach: i tuoi dati sono stati rubati?»: qual è il primo passo?',
-                    a: 'Vai sul sito "Have I Been Pwned" (servizio sicuro e riconosciuto).'
-                },
-                {
                     q: 'Se Have I Been Pwned non trova nulla, sono al sicuro?',
                     a: 'Non del tutto: non tutte le violazioni finiscono nel suo database, anche se le principali sì. Se un servizio ti avvisa di una violazione, cambia comunque la password.'
                 }

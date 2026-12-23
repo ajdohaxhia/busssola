@@ -582,12 +582,12 @@ export const MODULES_MAP: ModuleMetadata[] = [
     "id": "cie-richiesta",
     "number": 0,
     "title": "Carta d'Identità Elettronica (CIE)",
-    "description": "Guida completa alla richiesta, rinnovo e smarrimento della CIE.",
+    "description": "Come chiedere, rinnovare o rifare la carta d’identità elettronica: costo, documenti, durata e cosa fare se la perdi.",
     "lessonCount": 1,
     "difficulty": "base",
     "icon": "IdCard",
     "category": "documenti",
-    "lastUpdated": "2026-05-16",
+    "lastUpdated": "2026-12-23",
     "featuredType": "none"
   },
   {

@@ -8,14 +8,6 @@ const homeEnMetadataBase = buildSeoMetadata({
     description: SITE_DESCRIPTION_EN,
     path: STATIC_ROUTES.home.en,
     locale: 'en',
-    keywords: [
-        'Italy bureaucracy in English',
-        'Italian civic guide',
-        'SPID CIE Italy English',
-        'ISEE 730 NASpI Italy',
-        'Italy emergency 112 1522',
-        'living in Italy paperwork',
-    ],
 })
 
 export const metadata: Metadata = {

@@ -1,5 +1,6 @@
 import { ArrowLeft, ArrowRight, Calculator, ExternalLink, Gift, Lock, Search, Sparkles, Zap } from 'lucide-react'
 import { PageHeader } from '@/components/ui/PageHeader'
+import { AiNote } from '@/components/ui/AiNote'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { LocalizedLink } from '@/components/ui/LocalizedLink'
 import { ConsumoElettricoClient } from '@/app/(it)/tool/calcolo-consumo-elettrico/ConsumoElettricoClient'
@@ -286,15 +287,15 @@ export function ToolsDirectoryPageView({ locale = 'it' }: { locale?: Locale }) {
                 badge="Strumenti Civici Gratuiti"
                 icon={Calculator}
                 title="Simulatori e Strumenti Decisionali"
-                description="Calcolatori indipendenti e pratici per risolvere dubbi burocratici, economici e di gestione quotidiana. Nessun dato personale viene registrato: ogni calcolo viene eseguito al 100% in locale nel tuo browser."
+                description="Calcolatori indipendenti e pratici per risolvere dubbi burocratici, economici e di gestione quotidiana. I calcoli avvengono nel tuo browser."
             />
 
             <div className="p-4 rounded-xl border border-border/60 bg-surface flex items-start md:items-center gap-3 text-xs md:text-sm text-secondary">
                 <Lock className="w-5 h-5 text-emerald-500 shrink-0 mt-0.5 md:mt-0" />
                 <div>
-                    <strong className="text-foreground font-semibold">Privacy totale garantita: </strong>
+                    <strong className="text-foreground font-semibold">Privacy: </strong>
                     <span>
-                        Nessun dato inserito (stipendio, ISEE, composizione familiare o abitudini di consumo) viene salvato su server o condiviso con terzi. Tutte le operazioni rimangono esclusivamente sul tuo dispositivo.
+                        quello che inserisci (stipendio, ISEE, famiglia o consumi) resta sul tuo dispositivo e non ci viene inviato.
                     </span>
                 </div>
             </div>
@@ -419,7 +420,9 @@ export function ElectricityCalculatorPageView({ locale = 'it' }: { locale?: Loca
                         ? en.description
                         : "Seleziona gli elettrodomestici presenti in casa e scopri la stima reale della spesa mensile e annuale in bolletta in base al costo del kilowattora (€/kWh). Include consigli pratici dell'ENEA per ridurre i consumi senza sacrificare il comfort."
                 }
-            />
+            >
+                <AiNote />
+            </PageHeader>
 
             {isEn && (
                 <p className="text-xs text-secondary rounded-xl border border-border bg-surface p-4">
@@ -512,7 +515,9 @@ export function NetSalaryCalculatorPageView({ locale = 'en' }: { locale?: Locale
                 <span className="text-foreground font-medium">{en.breadcrumbCurrent}</span>
             </div>
 
-            <PageHeader badge={en.badge} icon={Calculator} title={en.title} description={en.description} />
+            <PageHeader badge={en.badge} icon={Calculator} title={en.title} description={en.description}>
+                <AiNote />
+            </PageHeader>
 
             <p className="text-xs text-secondary rounded-xl border border-border bg-surface p-4">
                 {en.courtesyNotice}
@@ -566,7 +571,9 @@ export function ThirteenthMonthCalculatorPageView({ locale = 'en' }: { locale?: 
                 <span className="text-foreground font-medium">{en.breadcrumbCurrent}</span>
             </div>
 
-            <PageHeader badge={en.badge} icon={Calculator} title={en.title} description={en.description} />
+            <PageHeader badge={en.badge} icon={Calculator} title={en.title} description={en.description}>
+                <AiNote />
+            </PageHeader>
 
             <p className="text-xs text-secondary rounded-xl border border-border bg-surface p-4">
                 {en.courtesyNotice}
@@ -651,7 +658,9 @@ export function BenefitsFinderPageView({ locale = 'en' }: { locale?: Locale }) {
                 <span className="text-foreground font-medium">{en.breadcrumbCurrent}</span>
             </div>
 
-            <PageHeader badge={en.badge} icon={Gift} title={en.title} description={en.description} />
+            <PageHeader badge={en.badge} icon={Gift} title={en.title} description={en.description}>
+                <AiNote />
+            </PageHeader>
 
             <p className="text-xs text-secondary rounded-xl border border-border bg-surface p-4">
                 {en.courtesyNotice}
@@ -705,7 +714,9 @@ export function ProcedureFinderPageView({ locale = 'en' }: { locale?: Locale }) 
                 <span className="text-foreground font-medium">{en.breadcrumbCurrent}</span>
             </div>
 
-            <PageHeader badge={en.badge} icon={Search} title={en.title} description={en.description} />
+            <PageHeader badge={en.badge} icon={Search} title={en.title} description={en.description}>
+                <AiNote />
+            </PageHeader>
 
             <p className="text-xs text-secondary rounded-xl border border-border bg-surface p-4">
                 {en.courtesyNotice}

@@ -393,84 +393,133 @@ export const modulo_10_lavoro_disoccupazione: Module = {
             audience: ['lavoratori'],
             level: 'base',
             estimatedMinutes: 15,
-            summary: 'Come registrarsi ai servizi pubblici per l\'impiego per accedere a offerte di lavoro e corsi di formazione.',
+            summary: 'Come iscriversi al Centro per l’Impiego: la dichiarazione di disponibilità al lavoro (DID), il colloquio e il patto di servizio, anche per chi prende la NASpI.',
             status: 'published',
             qualityGatePassed: true,
-            lastReviewedAt: '2026-05-14',
+            lastReviewedAt: '2026-12-23',
             prerequisites: [
-                'Essere disoccupati o in cerca di prima occupazione',
-                'Essere residenti o domiciliati nella zona di competenza del CPI'
+                'Essere senza lavoro, oppure aver già ricevuto la lettera di licenziamento',
+                'Avere almeno 16 anni',
             ],
             whatToPrepare: [
                 'Documento di identità valido',
-                'Codice Fiscale',
-                'Curriculum Vitae aggiornato',
-                'Titoli di studio (diplomi, lauree, certificati)'
+                'Codice fiscale',
+                'Curriculum aggiornato',
+                'SPID, CIE o CNS per la procedura online',
             ],
-            estimatedCosts: 'Gratuito',
-            timeToComplete: '20 minuti (online) + colloquio',
+            estimatedCosts: 'Gratis',
+            timeToComplete: '20 minuti online, più il colloquio',
             steps: [
-                'Individua il Centro per l\'Impiego (CPI) competente per il tuo domicilio',
-                'Registrati sul portale regionale del lavoro della tua regione',
-                'Effettua l\'accesso tramite SPID/CIE',
-                'Compila il tuo profilo professionale e carica il CV',
-                'Rilascia la DID (Dichiarazione Immediata Disponibilità)',
-                'Prenota il primo appuntamento per la sottoscrizione del Patto di Servizio'
+                'Cerca il Centro per l’Impiego del tuo domicilio sul sito della tua Regione',
+                'Rilascia la DID, la dichiarazione di immediata disponibilità al lavoro: online sul portale del Ministero del Lavoro (ex MyANPAL) o allo sportello',
+                'Se hai chiesto la NASpI salta questo passo: la domanda all’INPS vale già come DID',
+                'Prenota il colloquio e porta un documento: serve a convalidare la DID, e la convalida vale come iscrizione',
+                'Firma il patto di servizio: dice quali corsi, colloqui e ricerche ti impegni a fare',
+                'Avvisa il Centro se cambi telefono, indirizzo o trovi un lavoro',
             ],
             officialLinksV2: [
                 {
-                    sourceId: 'inpsHome',
-                    label: 'Cerca il tuo CPI',
-                    url: 'https://siisl.lavoro.gov.it/',
-                    useWhen: 'Per trovare l\'indirizzo e i contatti del centro più vicino',
-                    beforeOpening: ['Controlla gli orari di apertura']
-                }
+                    sourceId: 'politicheAttiveLavoro',
+                    useWhen: 'Per rilasciare la DID online',
+                    beforeOpening: [
+                        'SPID, CIE o CNS',
+                    ],
+                },
+                {
+                    sourceId: 'siislPortale',
+                    useWhen: 'Se prendi la NASpI: per completare il curriculum e firmare il patto di attivazione digitale',
+                    beforeOpening: [
+                        'SPID, CIE o CNS',
+                    ],
+                },
             ],
             commonErrors: [
-                'Pensare che l\'iscrizione sia automatica con la NASpI (va completata col colloquio)',
-                'Non aggiornare i recapiti telefonici (non verrai chiamato per offerte)'
+                'Pensare che basti la NASpI: serve anche il colloquio al Centro per l’Impiego',
+                'Non aggiornare i recapiti: rischi di non ricevere convocazioni e offerte',
             ],
             dontDo: [
-                'Non mancare agli appuntamenti fissati: rischi la perdita dello stato di disoccupazione e della NASpI',
-                'Non fornire informazioni false sulle tue esperienze lavorative'
+                'Non mancare agli appuntamenti senza un motivo valido: se prendi la NASpI ti tolgono una parte dell’assegno',
+                'Non dichiarare esperienze o titoli che non hai',
             ],
             ifYouHaveProblems: [
                 'Se il portale regionale non funziona, chiama il centralino del tuo CPI',
                 'Se hai una disabilità, chiedi di parlare con l\'ufficio "Collocamento Mirato" (Legge 68/99)'
             ],
             checklist: [
-                'Ho individuato il mio CPI',
-                'Ho caricato un CV in formato PDF',
-                'Ho rilasciato la DID online',
-                'Ho l\'appuntamento per il Patto di Servizio'
+                'Ho trovato il mio Centro per l’Impiego',
+                'Ho rilasciato la DID, o ho chiesto la NASpI',
+                'Ho il curriculum aggiornato',
+                'Ho l’appuntamento per il patto di servizio',
             ],
             sources: [
                 {
-                    title: 'Servizi per l\'impiego',
-                    organization: 'Ministero del Lavoro',
-                    url: 'https://www.lavoro.gov.it/',
+                    title: 'Scheda DID, dichiarazione di immediata disponibilità',
+                    organization: 'Regione Lazio',
+                    url: 'https://www.regione.lazio.it/sites/default/files/2025-07/Scheda-servizi-CpI-Did.pdf',
+                    type: 'institutional',
+                    usedFor: 'Chi la presenta, dove e come si convalida',
+                    lastCheckedAt: '2026-12-23',
+                },
+                {
+                    title: 'Messaggio n. 4011 del 28 novembre 2024',
+                    organization: 'INPS',
+                    url: 'https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2024/11/Circolare_14713/Allegati/15671_Messaggio-numero-4011-del-28-11-2024.pdf',
                     type: 'official',
-                    usedFor: 'Descrizione servizi',
-                    lastCheckedAt: '2026-05-14'
-                }
-            ]
+                    usedFor: 'SIISL e adempimenti di chi prende la NASpI',
+                    lastCheckedAt: '2026-12-23',
+                },
+                {
+                    title: 'Stato di disoccupazione (decreto legislativo 150/2015, articolo 19)',
+                    organization: 'Normattiva',
+                    url: 'https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2015-09-14;150~art19',
+                    type: 'official',
+                    usedFor: 'Preavviso e lavori brevi',
+                    lastCheckedAt: '2026-12-23',
+                },
+                {
+                    title: 'Sanzioni per gli appuntamenti mancati (decreto legislativo 150/2015, articolo 21)',
+                    organization: 'Normattiva',
+                    url: 'https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2015-09-14;150~art21',
+                    type: 'official',
+                    usedFor: 'Riduzione e perdita della NASpI',
+                    lastCheckedAt: '2026-12-23',
+                },
+            ],
+            faqs: [
+                {
+                    q: 'Prendo la NASpI: devo iscrivermi lo stesso?',
+                    a: 'Non serve un’altra DID, ma hai due compiti. Entro 15 giorni dall’inizio della prestazione entra sul SIISL, dove l’INPS ti ha già iscritto: completa il curriculum e firma il patto di attivazione digitale. Poi firma il patto di servizio con il Centro per l’Impiego.',
+                },
+                {
+                    q: 'Posso iscrivermi se sono ancora in preavviso?',
+                    a: 'Sì. Puoi farlo da quando ricevi la lettera di licenziamento, anche durante il preavviso.',
+                },
+                {
+                    q: 'Se trovo un lavoro breve perdo l’iscrizione?',
+                    a: 'No. Con un contratto da dipendente fino a sei mesi lo stato di disoccupazione è sospeso, poi riprende.',
+                },
+                {
+                    q: 'Che cosa succede se salto un appuntamento?',
+                    a: 'Chi prende la NASpI, senza un motivo valido, perde un quarto di una mensilità la prima volta e una mensilità intera la seconda. Alla terza perde la NASpI e lo stato di disoccupazione.',
+                },
+            ],
         },
         {
             id: 'did-procedura-online',
             slug: 'come-fare-did-online',
-            title: 'Come fare DID (Dichiarazione Immediata Disponibilità)',
+            title: 'Come fare la DID online (dichiarazione di immediata disponibilità)',
             mainEntity: 'Ministero del Lavoro',
             category: 'lavoro',
             audience: ['lavoratori'],
             level: 'base',
             estimatedMinutes: 10,
-            summary: 'La procedura per dichiarare ufficialmente di essere disponibili al lavoro e ottenere lo stato di disoccupazione.',
+            summary: 'La dichiarazione che serve per risultare disoccupati e usare il Centro per l’Impiego: chi deve farla, dove si fa online e come si convalida.',
             status: 'published',
             qualityGatePassed: true,
-            lastReviewedAt: '2026-05-14',
+            lastReviewedAt: '2026-12-23',
             prerequisites: [
-                'Essere privi di impiego',
-                'Credenziali SPID o CIE'
+                'Essere senza lavoro o aver ricevuto la lettera di licenziamento',
+                'SPID, CIE o CNS',
             ],
             whatToPrepare: [
                 'Dati dell\'ultimo rapporto di lavoro',
@@ -480,33 +529,33 @@ export const modulo_10_lavoro_disoccupazione: Module = {
             estimatedCosts: 'Gratuito',
             timeToComplete: '10 minuti',
             steps: [
-                'Accedi al portale SIISL (siisl.lavoro.gov.it) o al portale regionale del lavoro',
-                'Seleziona il servizio "Dichiarazione di Immediata Disponibilità"',
-                'Inserisci le informazioni sulla tua ultima esperienza lavorativa',
-                'Conferma la disponibilità a partecipare a misure di politica attiva del lavoro',
+                'Accedi al portale del Ministero del Lavoro per le politiche attive (ex MyANPAL) con SPID, CIE o CNS',
+                'Scegli «DID online - Dichiarazione di immediata disponibilità»',
+                'Inserisci i dati richiesti, tra cui l’ultima esperienza di lavoro',
                 'Invia la dichiarazione e salva la ricevuta',
-                'Ricorda che se fai domanda NASpI, questa equivale già a aver fatto la DID: nei 15 giorni successivi alla domanda devi andare al Centro per l\'impiego per firmare il patto di servizio personalizzato, altrimenti è il CPI a convocarti'
+                'Al primo contatto con il Centro per l’Impiego conferma la DID con un documento di identità',
+                'Firma il patto di servizio, quando il Centro ti convoca',
             ],
             officialLinksV2: [
                 {
-                    sourceId: 'inpsHome',
-                    label: 'Portale SIISL',
-                    url: 'https://siisl.lavoro.gov.it/',
-                    useWhen: 'Per rilasciare la DID a livello nazionale',
-                    beforeOpening: ['Usa SPID per entrare']
-                }
+                    sourceId: 'politicheAttiveLavoro',
+                    useWhen: 'Per rilasciare la DID online',
+                    beforeOpening: [
+                        'SPID, CIE o CNS',
+                    ],
+                },
             ],
             commonErrors: [
-                'Dimenticare di confermare la DID presso il CPI entro i termini',
-                'Non sapere che la domanda NASpI presentata all\'INPS "vale" come DID'
+                'Non convalidare la DID al Centro per l’Impiego: senza convalida l’iscrizione non è completa',
+                'Fare la DID quando hai già chiesto la NASpI: non serve',
             ],
             dontDo: [
-                'Non fare la DID se stai lavorando con un contratto a tempo pieno',
-                'Non ignorare la convocazione del Centro per l\'Impiego dopo aver fatto la DID'
+                'Non fare la DID se hai un lavoro a tempo pieno e non hai ricevuto una lettera di licenziamento',
+                'Non ignorare la convocazione del Centro per l’Impiego dopo aver fatto la DID',
             ],
             ifYouHaveProblems: [
-                'Se sei straniero e hai dubbi sul permesso di soggiorno, contatta un ufficio immigrazione o un patronato',
-                'In caso di errori tecnici su SIISL, contatta l\'assistenza tecnica del portale'
+                'Se non riesci online, la DID si fa anche allo sportello del Centro per l’Impiego o con un patronato',
+                'Se hai un permesso di soggiorno, chiedi al patronato o al Centro per l’Impiego quali documenti portare',
             ],
             checklist: [
                 'Ho rilasciato la DID online o tramite domanda NASpI',
@@ -515,22 +564,44 @@ export const modulo_10_lavoro_disoccupazione: Module = {
             ],
             sources: [
                 {
-                    title: 'Guida al portale SIISL',
-                    organization: 'Ministero del Lavoro',
-                    url: 'https://siisl.lavoro.gov.it/',
-                    type: 'official',
-                    usedFor: 'Istruzioni operative',
-                    lastCheckedAt: '2026-05-14'
+                    title: 'Scheda DID, dichiarazione di immediata disponibilità',
+                    organization: 'Regione Lazio',
+                    url: 'https://www.regione.lazio.it/sites/default/files/2025-07/Scheda-servizi-CpI-Did.pdf',
+                    type: 'institutional',
+                    usedFor: 'Chi la presenta, dove e come si convalida',
+                    lastCheckedAt: '2026-12-23',
                 },
                 {
-                    title: 'Scheda NASpI — DID',
+                    title: 'Stato di disoccupazione (decreto legislativo 150/2015, articolo 19)',
+                    organization: 'Normattiva',
+                    url: 'https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2015-09-14;150~art19',
+                    type: 'official',
+                    usedFor: 'Preavviso e lavori brevi',
+                    lastCheckedAt: '2026-12-23',
+                },
+                {
+                    title: 'Scheda NASpI: valore della domanda come DID',
                     organization: 'INPS',
                     url: 'https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.50593.naspi-indennit-mensile-di-disoccupazione.html',
                     type: 'official',
-                    usedFor: 'Procedura e requisiti',
-                    lastCheckedAt: '2026-10-16'
-                }
-            ]
+                    usedFor: 'Che cosa fare dopo la domanda di NASpI',
+                    lastCheckedAt: '2026-12-23',
+                },
+            ],
+            faqs: [
+                {
+                    q: 'Ho chiesto la NASpI: devo fare anche la DID?',
+                    a: 'No. La domanda di NASpI vale già come dichiarazione di disponibilità al lavoro.',
+                },
+                {
+                    q: 'Da quando risulto disoccupato?',
+                    a: 'Dal giorno in cui invii la DID online, una volta che il Centro per l’Impiego l’ha convalidata.',
+                },
+                {
+                    q: 'Lavoro poche ore: posso farla lo stesso?',
+                    a: 'Sì, se il reddito che prevedi nell’anno resta sotto 8.500 euro da dipendente o 5.500 euro da autonomo.',
+                },
+            ],
         },
         {
             id: 'patto-servizio-personalizzato',
@@ -607,14 +678,6 @@ export const modulo_10_lavoro_disoccupazione: Module = {
                 'Il livello di inquadramento è corretto'
             ],
             faqs: [
-                {
-                    q: '«Busta paga: come leggerla»: qual è l’errore più comune da evitare?',
-                    a: 'Guardare solo il netto senza confrontare ore, livello e paga base con il CCNL applicato.'
-                },
-                {
-                    q: '«Busta paga: come leggerla»: qual è il primo passo?',
-                    a: 'Controlla la parte alta: dati anagrafici, inquadramento e CCNL.'
-                },
                 {
                     q: 'Cos\'è la RAL?',
                     a: 'È la Retribuzione Annua Lorda: quanto guadagni in un anno prima di tasse e contributi. Quello che ricevi davvero è il netto a pagare, in fondo alla busta.'

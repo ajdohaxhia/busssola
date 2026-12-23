@@ -221,6 +221,18 @@ h1, h2, h3, h4, h5, h6 {
   color: var(--color-background);
 }
 
+/* --- Comparsa dei pannelli (SOS, importazione profilo) --- */
+@keyframes bsl-fade-in {
+  from { opacity: 0; }
+}
+
+@keyframes bsl-pop-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.97); }
+}
+
+.bsl-fade-in { animation: bsl-fade-in 0.18s ease-out; }
+.bsl-pop-in { animation: bsl-pop-in 0.22s ease-out; }
+
 /* --- Decorazioni natalizie stagionali (Festive.tsx) --- */
 @keyframes bsl-twinkle {
   0%, 100% { opacity: 1; }

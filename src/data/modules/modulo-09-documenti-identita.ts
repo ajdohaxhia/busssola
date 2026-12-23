@@ -100,26 +100,26 @@ export const modulo_09_documenti_identita: Module = {
             level: 'base',
             estimatedMinutes: 20,
             mainEntity: 'Ministero dell\'Interno / ANPR',
-            summary: 'Puoi trasferire la tua residenza in un altro Comune o cambiare indirizzo senza andare allo sportello.',
+            summary: 'Come comunicare dal sito dell’Anagrafe nazionale il trasferimento in un altro Comune o in un’altra casa dello stesso Comune, senza andare allo sportello.',
             status: 'published',
             qualityGatePassed: true,
-            lastReviewedAt: '2026-05-14',
+            lastReviewedAt: '2026-12-23',
             prerequisites: ['SPID, CIE o CNS attivo', 'Dati del nuovo indirizzo'],
             whatToPrepare: [
-                'Dati catastali dell\'immobile (o estremi contratto affitto)',
-                'Dati di tutti i componenti della famiglia che si trasferiscono',
-                'Documento d\'identità'
+                'Dati catastali della casa se è tua, oppure estremi del contratto e documento del proprietario',
+                'Dati dei familiari che si trasferiscono con te',
+                'Documento d’identità (per chi non è cittadino UE, anche il permesso di soggiorno)',
             ],
             estimatedCosts: 'Gratis',
-            timeToComplete: '20-30 minuti per l\'invio, circa 45 giorni per la chiusura pratica',
+            timeToComplete: '20-30 minuti per l’invio; registrazione entro 2 giorni lavorativi e fino a 45 giorni per i controlli',
             steps: [
-                'Accedi al portale ANPR con SPID o CIE',
-                'Seleziona "Servizi Anagrafici" e poi "Cambio di Residenza"',
-                'Scegli se ti trasferisci in un nuovo Comune o nello stesso',
-                'Inserisci i dati del nuovo indirizzo e il titolo di possesso (proprietà/affitto) e allega i documenti richiesti, come il contratto di affitto o l\'atto di proprietà',
-                'Aggiungi eventuali familiari che si spostano con te',
-                'Invia la dichiarazione e salva il numero di protocollo',
-                'Attendi l\'accertamento dei vigili urbani (entro 45 giorni)'
+                'Accedi ai servizi ANPR con SPID, CIE o CNS e scegli «Cambio di residenza»',
+                'Scegli «Nuova residenza», oppure «Residenza in famiglia esistente» se nella casa vive già qualcuno con cui hai un legame di parentela o affettivo',
+                'Seleziona i familiari che si spostano con te',
+                'Inserisci il nuovo indirizzo e a che titolo occupi la casa (proprietà, affitto o altro)',
+                'Allega i documenti utili, come il contratto di affitto, e controlla il riepilogo',
+                'Invia la dichiarazione: se ci sono altri maggiorenni, prima devono convalidare i dati dalla loro area riservata',
+                'Segui la pratica in «Le tue richieste»: il Comune ha 45 giorni per i controlli, anche a casa',
             ],
             officialLinksV2: [
                 {
@@ -157,8 +157,38 @@ export const modulo_09_documenti_identita: Module = {
                     type: 'official',
                     usedFor: 'Procedura ufficiale online',
                     lastCheckedAt: '2026-05-14'
-                }
-            ]
+                },
+                {
+                    title: 'Cambio di residenza in tempo reale (decreto-legge 5/2012, articolo 5)',
+                    organization: 'Normattiva',
+                    url: 'https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:2012-02-09;5~art5',
+                    type: 'official',
+                    usedFor: 'Termine di 20 giorni e registrazione in 2 giorni lavorativi',
+                    lastCheckedAt: '2026-12-23',
+                },
+                {
+                    title: 'Sanzioni anagrafiche (legge 1228/1954, articolo 11)',
+                    organization: 'Normattiva',
+                    url: 'https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1954-12-24;1228~art11',
+                    type: 'official',
+                    usedFor: 'Importo della sanzione per chi dichiara in ritardo',
+                    lastCheckedAt: '2026-12-23',
+                },
+            ],
+            faqs: [
+                {
+                    q: 'Da quando vale la nuova residenza?',
+                    a: 'Dal giorno in cui invii la dichiarazione, se i controlli vanno bene. Il Comune la registra entro 2 giorni lavorativi.',
+                },
+                {
+                    q: 'Che cosa rischio se la comunico in ritardo?',
+                    a: 'Hai 20 giorni dal trasferimento. La sanzione va da 100 a 500 euro, ma scende a 10 euro se rimedi entro 90 giorni e il Comune non ha già iniziato i controlli.',
+                },
+                {
+                    q: 'Vado a vivere con una persona che abita già lì: che cosa scelgo?',
+                    a: '«Residenza in famiglia esistente» se avete un legame di parentela o affettivo. «Nuova residenza» se dividete solo la casa, come fanno gli studenti.',
+                },
+            ],
         },
         {
             id: 'cie-puk-recovery',
@@ -169,17 +199,20 @@ export const modulo_09_documenti_identita: Module = {
             level: 'base',
             estimatedMinutes: 5,
             mainEntity: 'Ministero dell\'Interno',
-            summary: 'Se hai smarrito i codici della tua Carta d\'Identità Elettronica, puoi recuperarli online o in Comune.',
+            summary: 'Se hai perso i codici della Carta d’identità elettronica puoi recuperare il PUK dall’app CieID in 48 ore, oppure farli ristampare in Comune.',
             status: 'published',
             qualityGatePassed: true,
-            lastReviewedAt: '2026-05-14',
-            prerequisites: ['CIE fisica', 'Accesso all\'app CieID o portale CIE'],
+            lastReviewedAt: '2026-12-23',
+            prerequisites: [
+                'La carta, per il recupero dall’app',
+                'Uno smartphone con lettore NFC',
+            ],
             whatToPrepare: [
-                'Numero della CIE',
-                'Email o numero di cellulare forniti al momento della richiesta'
+                'Numero di serie della carta (in alto a destra)',
+                'Email o cellulare lasciati al Comune quando hai chiesto la carta',
             ],
             estimatedCosts: 'Gratis',
-            timeToComplete: '5 minuti (online) o tempo di attesa allo sportello',
+            timeToComplete: '5 minuti più 48 ore di attesa',
             steps: [
                 'Scarica o aggiorna l’app CieID su uno smartphone con lettore NFC',
                 'Apri la voce "Recupero PUK" dal menu dell’app e avvicina la CIE al telefono',
@@ -191,14 +224,14 @@ export const modulo_09_documenti_identita: Module = {
             officialLinksV2: [
                 {
                     sourceId: 'cieRecuperoPuk',
-                    useWhen: 'Per recuperare il codice PUK via web.',
-                    beforeOpening: ['Numero carta CIE', 'Codice fiscale']
+                    useWhen: 'Per leggere la procedura di recupero.',
+                    beforeOpening: [],
                 },
                 {
                     sourceId: 'ciePinPuk',
                     useWhen: 'Per capire come ricevi le due metà di PIN e PUK e quando il PIN si blocca.',
-                    beforeOpening: ['Nessuno']
-                }
+                    beforeOpening: [],
+                },
             ],
             commonErrors: [
                 'Confondere il PIN con il PUK',
@@ -210,7 +243,8 @@ export const modulo_09_documenti_identita: Module = {
                 'Non scrivere PIN e PUK sulla carta o su un foglio nel portafoglio: unisci le due metà e salvale in un password manager o in un file protetto da password'
             ],
             ifYouHaveProblems: [
-                'Vai all\'ufficio anagrafe del tuo Comune'
+                'Chiama l’assistenza CIE allo 06 4298 5699 o scrivi a cie.cittadini@interno.it',
+                'Vai all’anagrafe di un qualsiasi Comune',
             ],
             checklist: [
                 'Ho trovato il numero della mia carta',
@@ -220,14 +254,36 @@ export const modulo_09_documenti_identita: Module = {
             ],
             sources: [
                 {
-                    title: 'Recupero codici CIE',
-                    organization: 'Ministero dell\'Interno',
-                    url: 'https://www.cartaidentita.interno.gov.it/cittadini/recupero-puk/',
+                    title: 'Come recuperare il PUK della CIE',
+                    organization: 'Ministero dell’Interno',
+                    url: 'https://www.cartaidentita.interno.gov.it/info-utili/recupero-puk/',
                     type: 'official',
-                    usedFor: 'Procedura di recupero codici',
-                    lastCheckedAt: '2026-05-14'
-                }
-            ]
+                    usedFor: 'Procedura di recupero e attesa di 48 ore',
+                    lastCheckedAt: '2026-12-23',
+                },
+                {
+                    title: 'Codici di sicurezza PIN e PUK',
+                    organization: 'Ministero dell’Interno',
+                    url: 'https://www.cartaidentita.interno.gov.it/info-utili/codici-di-sicurezza-pin-e-puk/',
+                    type: 'official',
+                    usedFor: 'A che cosa servono i codici e quando si blocca il PIN',
+                    lastCheckedAt: '2026-12-23',
+                },
+            ],
+            faqs: [
+                {
+                    q: 'Quanto tempo ci vuole per riavere il PUK?',
+                    a: '48 ore dalla richiesta nell’app CieID. Poi arriva un SMS o un’email per finire la procedura e leggere il codice.',
+                },
+                {
+                    q: 'E se non ho lasciato email o cellulare?',
+                    a: 'Vai all’anagrafe di un qualsiasi Comune: aggiornano i tuoi contatti e, se serve, ristampano PIN e PUK.',
+                },
+                {
+                    q: 'Ho perso solo il PIN: devo andare in Comune?',
+                    a: 'No, se hai il PUK. Imposti un nuovo PIN dall’app CieID sul telefono o dal Software CIE sul computer.',
+                },
+            ],
         },
         {
             id: 'pagopa-payment',

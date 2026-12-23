@@ -15,23 +15,18 @@ import {
     Terminal,
 } from 'lucide-react'
 import { PageHeader } from '@/components/ui/PageHeader'
+import { Disclaimers } from '@/components/ui/Disclaimers'
+import { AiNote } from '@/components/ui/AiNote'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { buildSeoMetadata } from '@/lib/seo'
 import { absoluteUrl } from '@/lib/seo-core'
+
+const CHECKED_AT = '2026-11-29'
 
 export const metadata = buildSeoMetadata({
     title: 'Truffe e phishing: come riconoscerli e difendersi',
     description: 'Come riconoscere subito SMS truffa (smishing), finte telefonate della banca (vishing), email malevole, ClickFix e falsi QR code. I segnali d’allarme e cosa fare.',
     path: '/confronti/truffe-come-riconoscerle/',
-    keywords: [
-        'come riconoscere sms truffa',
-        'falsa telefonata banca antifrode',
-        'truffa pacco fermo sms',
-        'phishing inps agenzia entrate',
-        'truffa whatsapp ciao mamma ho perso il telefono',
-        'cosa fare dopo aver cliccato link truffa',
-        'spoofing mittente sms',
-    ],
 })
 
 const FRAUD_CHANNELS = [
@@ -160,7 +155,7 @@ export default function TruffeRiconoscerlePage() {
             name: 'Busssola',
         },
         datePublished: '2026-10-18',
-        dateModified: '2026-11-29',
+        dateModified: CHECKED_AT,
     }
 
     const faqSchema = {
@@ -195,7 +190,9 @@ export default function TruffeRiconoscerlePage() {
                 icon={ShieldAlert}
                 title="Truffe Online: Come Riconoscerle Subito Canale per Canale"
                 description="Matrice di autodifesa digitale: come individuare all’istante SMS di spoofing bancario, telefonate di finti operatori della sicurezza, email esca, messaggi ingannevoli su WhatsApp e finti codici QR."
-            />
+            >
+                <AiNote checkedAt={CHECKED_AT} />
+            </PageHeader>
 
             {/* Emergency Alert Banner */}
             <div className="bg-red-500/10 border border-red-500/25 rounded-xl p-5 text-red-950 dark:text-red-100 flex flex-col md:flex-row gap-4 items-start md:items-center justify-between">
@@ -379,6 +376,8 @@ export default function TruffeRiconoscerlePage() {
                     </Link>
                 </div>
             </div>
+
+            <Disclaimers ids={['legale']} />
         </div>
     )
 }

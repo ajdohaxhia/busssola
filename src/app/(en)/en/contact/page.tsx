@@ -9,7 +9,6 @@ export const metadata: Metadata = buildSeoMetadata({
         'Get in touch with Busssola about schools, accessibility, privacy, corrections or English translation feedback.',
     path: STATIC_ROUTES.contact.en,
     locale: 'en',
-    keywords: ['contact Busssola', 'Busssola email', 'Italian civic guide support'],
 })
 
 export default function EnglishContactPage() {

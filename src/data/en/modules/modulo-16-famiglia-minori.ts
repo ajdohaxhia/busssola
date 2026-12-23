@@ -72,24 +72,6 @@ export const EN_MODULO_16: EnglishModuleTranslation = {
                 'School formally informed',
                 'Police report filed (if serious)',
             ],
-            faqs: [
-                {
-                    q: '“Cyberbullying: The First 24 Hours”: when is it needed?',
-                    a: 'As soon as you learn about bullying, insults or systematic exclusion online.',
-                },
-                {
-                    q: '“Cyberbullying: The First 24 Hours”: what is the commonest mistake to avoid?',
-                    a: 'Minimising it as “kids’ stuff”.',
-                },
-                {
-                    q: '“Cyberbullying: The First 24 Hours”: who can I ask for help?',
-                    a: 'You can turn to: the school’s cyberbullying officer; the Polizia Postale; Telefono Azzurro (1.96.96); anti-violence centres — especially if the child shows self-harm or refuses to go to school.',
-                },
-                {
-                    q: '“Cyberbullying: The First 24 Hours”: what should I have to hand?',
-                    a: 'Clear screenshots with date and time; links to the social profiles of those responsible; any audio or video recordings.',
-                },
-            ],
             sources: [
                 {
                     title: 'Guidelines on bullying and cyberbullying',
@@ -153,24 +135,6 @@ export const EN_MODULO_16: EnglishModuleTranslation = {
                 'Evidence saved offline',
                 'Immediate report to the Polizia Postale',
                 'Psychological support activated',
-            ],
-            faqs: [
-                {
-                    q: '“Talking to a Child Victim of Blackmail”: when is it needed?',
-                    a: 'The moment the child admits sending intimate photos and being blackmailed.',
-                },
-                {
-                    q: '“Talking to a Child Victim of Blackmail”: what is the commonest mistake to avoid?',
-                    a: 'Paying in the hope it will end (they will keep asking for more money).',
-                },
-                {
-                    q: '“Talking to a Child Victim of Blackmail”: who can I ask for help?',
-                    a: 'You can turn to: the Polizia Postale (SOS Sextortion); Telefono Azzurro; clinical psychology services — and ask always: these cases need immediate professional help.',
-                },
-                {
-                    q: '“Talking to a Child Victim of Blackmail”: what should I have to hand?',
-                    a: 'Proof of the blackmail (screenshots); details of the blackmailer’s account; any details of the payment demanded.',
-                },
             ],
             sources: [
                 {
@@ -238,24 +202,6 @@ export const EN_MODULO_16: EnglishModuleTranslation = {
                 'Purchases protected by PIN',
                 'Gaming time agreed',
                 'Profile privacy set',
-            ],
-            faqs: [
-                {
-                    q: '“Gaming and Voice Chat: Real Risks”: when is it needed?',
-                    a: 'Before allowing the use of online games with social features.',
-                },
-                {
-                    q: '“Gaming and Voice Chat: Real Risks”: what is the commonest mistake to avoid?',
-                    a: 'Ignoring “skin” or “virtual currency” purchases (they can cost hundreds of euros).',
-                },
-                {
-                    q: '“Gaming and Voice Chat: Real Risks”: who can I ask for help?',
-                    a: 'You can turn to: the game’s technical support; Generazioni Connesse (Italian Safer Internet Centre); digital education specialists — especially if the child receives virtual gifts from strangers.',
-                },
-                {
-                    q: '“Gaming and Voice Chat: Real Risks”: what should I have to hand?',
-                    a: 'Access to the console or PC settings; knowledge of the PEGI system (age ratings).',
-                },
             ],
             sources: [
                 {
@@ -335,24 +281,6 @@ export const EN_MODULO_16: EnglishModuleTranslation = {
                     usedFor: 'Cybersecurity in the family',
                 },
             ],
-            faqs: [
-                {
-                    q: '“Realistic Parental Controls”: when is it needed?',
-                    a: 'When you give a child their first smartphone or tablet.',
-                },
-                {
-                    q: '“Realistic Parental Controls”: what is the commonest mistake to avoid?',
-                    a: 'Forgetting to filter image search results too.',
-                },
-                {
-                    q: '“Realistic Parental Controls”: who can I ask for help?',
-                    a: 'You can turn to: media education specialists; parenting support services; the manufacturers’ official websites (Apple/Google) — especially if the child manages to bypass the blocks systematically.',
-                },
-                {
-                    q: '“Realistic Parental Controls”: what should I have to hand?',
-                    a: 'The parent’s and the child’s smartphone; a Google account or Apple ID for both; a few minutes for set-up.',
-                },
-            ],
         },
         'sharenting-rischi': {
             id: 'sharenting-rischi',
@@ -402,24 +330,6 @@ export const EN_MODULO_16: EnglishModuleTranslation = {
                 'No sensitive details visible (school or address)',
                 'Other parent’s consent obtained',
                 'Photo metadata removed',
-            ],
-            faqs: [
-                {
-                    q: '“Sharenting and Children’s Photos Online”: when is it needed?',
-                    a: 'Always, before uploading any image that shows a minor.',
-                },
-                {
-                    q: '“Sharenting and Children’s Photos Online”: what is the commonest mistake to avoid?',
-                    a: 'Thinking “everyone does it, nothing happens”.',
-                },
-                {
-                    q: '“Sharenting and Children’s Photos Online”: who can I ask for help?',
-                    a: 'You can turn to: the Garante Privacy; the Polizia Postale; child protection organisations — especially if you find photos of your child posted by others without permission.',
-                },
-                {
-                    q: '“Sharenting and Children’s Photos Online”: what should I have to hand?',
-                    a: 'Awareness of social media terms of service (they often acquire rights over photos); knowledge of your profile’s privacy settings.',
-                },
             ],
             sources: [
                 {
@@ -485,24 +395,6 @@ export const EN_MODULO_16: EnglishModuleTranslation = {
                 'Report submitted',
                 'Authorities informed',
                 'Content NOT shared further',
-            ],
-            faqs: [
-                {
-                    q: '“Reporting Harmful Content”: when is it needed?',
-                    a: 'Immediately when you come across illegal or violent content, or content showing children in danger.',
-                },
-                {
-                    q: '“Reporting Harmful Content”: what is the commonest mistake to avoid?',
-                    a: 'Assuming someone else has already reported it.',
-                },
-                {
-                    q: '“Reporting Harmful Content”: who can I ask for help?',
-                    a: 'You can turn to: the Polizia Postale; Telefono Azzurro; 114 Childhood Emergency; 1522 Anti-Violence and Stalking Helpline (voice and chat on 1522.eu) — and ask always when there is clear illegality.',
-                },
-                {
-                    q: '“Reporting Harmful Content”: what should I have to hand?',
-                    a: 'The URL of the site or profile; the date and time you found it; screenshots (but be careful not to save child abuse material: in that case report only the URL).',
-                },
             ],
             sources: [
                 {

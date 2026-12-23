@@ -52,7 +52,7 @@ export const EN_MODULO_34: EnglishModuleTranslation = {
                 },
                 {
                     q: 'As an AIRE registrant, can I get a CIE in Italy?',
-                    a: 'Yes. Since 1 June 2026 you can apply at any Italian municipality, with clearance from your AIRE municipality (DAIT circular no. 54/2026), or at the consulate; the card can be delivered in Italy or abroad. Paper identity cards have not been valid since 3 August 2026.',
+                    a: 'Yes. Since 1 June 2026 you can apply at any Italian municipality, with clearance from your AIRE municipality (DAIT circular no. 54/2026), or at the consulate; the card can be delivered in Italy or abroad. The paper identity card has not been valid for travel abroad since 3 August 2026; in Italy, if it has not expired, you can still use it until 31 January 2027.',
                 },
             ],
             officialLinksV2: [

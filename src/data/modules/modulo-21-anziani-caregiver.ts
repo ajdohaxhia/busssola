@@ -163,71 +163,112 @@ export const modulo_21_anziani_caregiver: Module = {
         {
             id: 'accompagnamento-orientamento',
             slug: 'indennita-di-accompagnamento-guida',
-            title: 'Accompagnamento: orientamento',
+            title: 'Indennità di accompagnamento: importo, requisiti e domanda',
             mainEntity: 'INPS',
             category: 'anziani',
             audience: ['caregiver', 'anziani', 'disabili'],
             level: 'base',
             estimatedMinutes: 6,
-            summary: 'Cos\'è l\'indennità di accompagnamento e come richiederla per chi non è autosufficiente.',
+            summary: 'Nel 2026 l’indennità di accompagnamento è di 551,53 euro al mese, senza limiti di reddito o di età. Chi può averla e come si chiede all’INPS.',
             status: 'published',
             qualityGatePassed: true,
-            lastReviewedAt: '2026-11-22',
-            synthesis: 'L\'indennità di accompagnamento è un sostegno economico erogato dall\'INPS (circa 531€/mese) a chi è impossibilitato a deambulare senza l\'aiuto di un accompagnatore o non è in grado di compiere gli atti quotidiani. Non dipende dal reddito. Con la nuova «Prestazione Universale» (D.Lgs. 29/2024), per gli over 80 non autosufficienti gravissimi con ISEE sociosanitario fino a 6.000€ si aggiunge un assegno integrativo fino a 850€/mese per remunerare badanti o servizi domiciliari.',
-            prerequisites: ['Certificato medico telematico con richiesta di accompagnamento'],
-            whenToDo: 'Quando la persona anziana perde l\'autonomia fisica o cognitiva di base.',
+            lastReviewedAt: '2026-12-23',
+            synthesis: 'L’indennità di accompagnamento è un aiuto dell’INPS di 551,53 euro al mese nel 2026, per 12 mesi. Spetta a chi ha un’invalidità totale riconosciuta e non può camminare senza un aiuto permanente, oppure ha bisogno di assistenza continua per le azioni di ogni giorno. Non contano il reddito e l’età. Dagli 80 anni, con un ISEE sociosanitario fino a 6.000 euro e un bisogno gravissimo, si può aggiungere la Prestazione Universale: circa 850 euro al mese per pagare l’assistenza.',
+            prerequisites: [
+                'Invalidità civile totale (100%) riconosciuta nel verbale',
+                'Impossibilità di camminare senza un aiuto permanente, oppure bisogno di assistenza continua per gli atti quotidiani',
+                'Residenza stabile in Italia; per chi viene da fuori UE, un permesso di soggiorno di almeno un anno',
+            ],
+            whenToDo: 'Quando una persona non riesce più a camminare o a fare da sola le azioni di ogni giorno.',
             doNow: [
-                'Verifica col medico se ci sono i presupposti per la richiesta nel certificato introduttivo.',
-                'Presenta la domanda all\'INPS (contestualmente a quella di invalidità se non ancora fatta).',
-                'Prepara la documentazione che attesti la necessità di assistenza continua.',
-                'Dopo la visita, se l\'esito è positivo, inserisci il modello AP70 sul sito INPS per i dati di pagamento.',
-                'Controlla l\'accredito mensile (importo fisso annuale rivalutato).'
+                'Chiedi al medico certificatore il certificato introduttivo: deve indicare che la persona non cammina senza aiuto o non riesce a compiere da sola gli atti quotidiani.',
+                'Nelle province fuori dalla sperimentazione, entro il 31 dicembre 2026 abbina il certificato alla domanda sul sito INPS o con un patronato. Dal 1° gennaio 2027 in tutta Italia basta il nuovo certificato inviato dal medico; dai 70 anni in su chiedi al medico se serve anche la domanda.',
+                'Porta alla visita i documenti clinici recenti che mostrano il bisogno di assistenza continua.',
+                'Leggi il verbale: arriva con raccomandata o PEC e resta nella «Cassetta postale online» dell’INPS.',
+                'Completa sul sito INPS i dati per il pagamento, se non li hai già messi nella domanda: ricoveri, eventuale lavoro e conto su cui ricevere i soldi.',
             ],
             steps: [
-                'Verifica col medico se ci sono i presupposti per la richiesta nel certificato introduttivo.',
-                'Presenta la domanda all\'INPS (contestualmente a quella di invalidità se non ancora fatta).',
-                'Prepara la documentazione che attesti la necessità di assistenza continua.',
-                'Dopo la visita, se l\'esito è positivo, inserisci il modello AP70 sul sito INPS per i dati di pagamento.',
-                'Controlla l\'accredito mensile (importo fisso annuale rivalutato).'
+                'Chiedi al medico certificatore il certificato introduttivo: deve indicare che la persona non cammina senza aiuto o non riesce a compiere da sola gli atti quotidiani.',
+                'Nelle province fuori dalla sperimentazione, entro il 31 dicembre 2026 abbina il certificato alla domanda sul sito INPS o con un patronato. Dal 1° gennaio 2027 in tutta Italia basta il nuovo certificato inviato dal medico; dai 70 anni in su chiedi al medico se serve anche la domanda.',
+                'Porta alla visita i documenti clinici recenti che mostrano il bisogno di assistenza continua.',
+                'Leggi il verbale: arriva con raccomandata o PEC e resta nella «Cassetta postale online» dell’INPS.',
+                'Completa sul sito INPS i dati per il pagamento, se non li hai già messi nella domanda: ricoveri, eventuale lavoro e conto su cui ricevere i soldi.',
             ],
             dontDo: [
-                'Non pensare che basti essere "vecchi" per averla: serve una patologia invalidante certificata.',
-                'Non dimenticare che l\'indennità viene sospesa in caso di ricovero gratuito in istituto per più di 29 giorni.'
+                'Non pensare che basti essere anziani: serve un’invalidità riconosciuta.',
+                'Non dimenticare i ricoveri: dopo 29 giorni di ricovero a totale carico dello Stato il pagamento si ferma.',
             ],
             commonErrors: [
                 'Confondere l\'accompagnamento con la pensione di invalidità (che invece ha limiti di reddito).',
                 'Non comunicare i periodi di ricovero all\'INPS, rischiando di dover restituire le somme.'
             ],
             askHelpWhen: [
-                'Se la domanda viene respinta nonostante la palese non autosufficienza.',
-                'Se hai dubbi sulla compilazione del modello AP70.'
+                'Se la domanda viene respinta e la persona ha davvero bisogno di aiuto continuo.',
+                'Se non sai quali dati inserire per il pagamento.',
             ],
             whoCanHelp: [
                 'Patronati',
                 'Associazioni anziani',
                 'Medico Legale privato (per consulenza pre-visita)'
             ],
-            whereToDo: 'Online (Sito INPS) o tramite Patronato.',
-            timeToComplete: '30 minuti per la domanda, attesa verbale 3-6 mesi.',
-            practicalDisclaimer: 'L\'importo dell\'indennità è uguale per tutti ed è esente da IRPEF.',
+            whereToDo: 'Dal medico certificatore, poi sul sito INPS o in un patronato.',
+            timeToComplete: 'Dalla domanda di pagamento completa, l’INPS ha 45 giorni per decidere. I tempi della visita cambiano da zona a zona.',
+            practicalDisclaimer: 'Finché una domanda è in corso non puoi presentarne un’altra per la stessa prestazione, salvo che per un aggravamento.',
             sources: [
                 {
-                    title: 'Indennità di accompagnamento',
+                    title: 'Indennità di accompagnamento agli invalidi civili',
                     organization: 'INPS',
-                    url: 'https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.domanda-invalidita-civile-e-accertamento-sanitario-50004.accertamento-sanitario.html',
+                    url: 'https://www.inps.it/it/it/dettaglio-approfondimento.schede-informative.indennit-di-accompagnamento-agli-invalidi-civili.html',
                     type: 'official',
-                    usedFor: 'Requisiti e modalità di domanda.',
-                    lastCheckedAt: '2026-05-16'
-                }
+                    usedFor: 'Importo del 2026, requisiti, pagamento e compatibilità',
+                    lastCheckedAt: '2026-12-23',
+                },
+                {
+                    title: 'Messaggio n. 4115 del 9 dicembre 2026: riforma della disabilità',
+                    organization: 'INPS',
+                    url: 'https://www.inps.it/it/it/inps-comunica/atti/circolari-messaggi-e-normativa/dettaglio.circolari-e-messaggi.2026.12.messaggio-numero-4115-del-09-12-2026_16436.html',
+                    type: 'official',
+                    usedFor: 'Cosa cambia nella domanda dal 2027',
+                    lastCheckedAt: '2026-12-23',
+                },
+                {
+                    title: 'Decreto Anziani: Prestazione Universale',
+                    organization: 'INPS',
+                    url: 'https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.decreto-anziani-prestazione-universale.html',
+                    type: 'official',
+                    usedFor: 'Aiuto aggiuntivo dagli 80 anni',
+                    lastCheckedAt: '2026-12-23',
+                },
             ],
             checklist: [
-                'Certificato medico con spunta accompagnamento',
-                'Domanda INPS inviata',
-                'Visita effettuata',
-                'Verbale positivo ricevuto',
-                'Modello AP70 inviato'
+                'Certificato introduttivo inviato dal medico',
+                'Domanda INPS inviata, se serve',
+                'Visita fatta',
+                'Verbale ricevuto',
+                'Dati per il pagamento completi',
             ],
-            relatedGlossaryTerms: ['Non autosufficienza', 'Modello AP70', 'Requisito sanitario']
+            relatedGlossaryTerms: ['Non autosufficienza', 'Modello AP70', 'Requisito sanitario'],
+            faqs: [
+                {
+                    q: 'L’accompagnamento dipende dal reddito o dall’ISEE?',
+                    a: 'No. Contano solo le condizioni di salute: non ci sono limiti di reddito o di età.',
+                },
+                {
+                    q: 'Da quando si viene pagati?',
+                    a: 'Di regola dal mese dopo la domanda. La commissione medica può indicare nel verbale un’altra data.',
+                },
+                {
+                    q: 'Chi riceve l’accompagnamento può lavorare?',
+                    a: 'Sì. L’INPS lo considera compatibile con il lavoro, dipendente o autonomo, e con la patente speciale.',
+                },
+            ],
+            officialLinksV2: [
+                {
+                    sourceId: 'invaliditaInps',
+                    useWhen: 'Per la domanda e lo stato della pratica',
+                    beforeOpening: [],
+                },
+            ],
         },
         {
             id: 'amministratore-sostegno-orientamento',
@@ -515,32 +556,32 @@ export const modulo_21_anziani_caregiver: Module = {
         {
             id: 'servizi-sociali-comunali-anziani',
             slug: 'numeri-utili-e-servizi-sociali-anziani',
-            title: 'Numeri utili e servizi sociali comunali',
+            title: 'Servizi sociali per anziani: a chi chiedere aiuto',
             mainEntity: 'Comune',
             category: 'anziani',
             audience: ['caregiver', 'anziani'],
             level: 'base',
             estimatedMinutes: 5,
-            summary: 'Quali aiuti puoi chiedere al tuo Comune e come contattare gli assistenti sociali.',
+            summary: 'Quali aiuti può chiedere una persona anziana al Comune e al Punto unico di accesso, come prenotare il colloquio e che cosa portare.',
             status: 'published',
             qualityGatePassed: true,
-            lastReviewedAt: '2026-05-16',
-            synthesis: 'I Servizi Sociali comunali offrono supporto concreto alle persone anziane: assistenza domiciliare (SAD), consegna pasti, trasporto sociale e telesoccorso. L\'accesso avviene solitamente tramite colloquio con l\'assistente sociale di zona.',
+            lastReviewedAt: '2026-12-23',
+            synthesis: 'I servizi sociali del Comune aiutano le persone anziane a casa: assistenza domiciliare, pasti, trasporto e telesoccorso. Si parte da un colloquio con l’assistente sociale. Quando servono anche cure, il punto di riferimento è il PUA, nelle Case della comunità.',
             prerequisites: ['Residenza nel Comune', 'ISEE ordinario (spesso richiesto per le tariffe)'],
             whenToDo: 'Quando l\'anziano vive solo e ha bisogno di aiuto per le pulizie, i pasti o il trasporto per visite mediche.',
             doNow: [
-                'Cerca sul sito del tuo Comune la sezione "Servizi Sociali" o "Politiche Sociali".',
-                'Individua il numero del PUA (Punto Unico di Accesso) o del Segretariato Sociale.',
-                'Prenota un colloquio conoscitivo con l\'assistente sociale di riferimento per il tuo quartiere.',
-                'Informati sui bandi per i "Contributi Caregiver" o "Bonus Caregiver" regionali.',
-                'Attiva il Telesoccorso (il pulsante da tenere al collo per chiamare aiuto in caso di caduta).'
+                'Cerca sul sito del tuo Comune la voce «Servizi sociali» e il numero del segretariato sociale.',
+                'Chiedi dov’è il PUA, il Punto unico di accesso: ha sede nelle Case della comunità e unisce servizi sociali e sanitari.',
+                'Prenota un colloquio con l’assistente sociale della tua zona.',
+                'Chiedi quali servizi ci sono da te: aiuto a domicilio, pasti, trasporto, telesoccorso, contributi per chi assiste.',
+                'Porta l’ISEE: spesso decide quanto paghi.',
             ],
             steps: [
-                'Cerca sul sito del tuo Comune la sezione "Servizi Sociali" o "Politiche Sociali".',
-                'Individua il numero del PUA (Punto Unico di Accesso) o del Segretariato Sociale.',
-                'Prenota un colloquio conoscitivo con l\'assistente sociale di riferimento per il tuo quartiere.',
-                'Informati sui bandi per i "Contributi Caregiver" o "Bonus Caregiver" regionali.',
-                'Attiva il Telesoccorso (il pulsante da tenere al collo per chiamare aiuto in caso di caduta).'
+                'Cerca sul sito del tuo Comune la voce «Servizi sociali» e il numero del segretariato sociale.',
+                'Chiedi dov’è il PUA, il Punto unico di accesso: ha sede nelle Case della comunità e unisce servizi sociali e sanitari.',
+                'Prenota un colloquio con l’assistente sociale della tua zona.',
+                'Chiedi quali servizi ci sono da te: aiuto a domicilio, pasti, trasporto, telesoccorso, contributi per chi assiste.',
+                'Porta l’ISEE: spesso decide quanto paghi.',
             ],
             dontDo: [
                 'Non vergognarti di chiedere aiuto: i servizi sociali sono un diritto e una risorsa della comunità.',
@@ -555,31 +596,53 @@ export const modulo_21_anziani_caregiver: Module = {
                 'Se il caregiver è sull\'orlo del burnout e ha bisogno di un sollievo.'
             ],
             whoCanHelp: [
-                'Assistente Sociale del Comune',
-                'PUA (Punto Unico di Accesso) presso l\'ASL',
-                'Centri Anziani'
+                'Assistente sociale del Comune',
+                'PUA (Punto unico di accesso), nelle Case della comunità',
+                'Centri anziani',
             ],
             whereToDo: 'Municipio o sportello sociale territoriale.',
             timeToComplete: '15 minuti per la ricerca contatti, 1 ora per il colloquio.',
             practicalDisclaimer: 'Ogni Comune ha un proprio regolamento e tipi di servizi differenti.',
             sources: [
                 {
-                    title: 'Servizi sociali per anziani',
-                    organization: 'Ministero del Lavoro e delle Politiche Sociali',
-                    url: 'https://www.lavoro.gov.it/',
+                    title: 'Punti unici di accesso e valutazione (decreto legislativo 29/2024, articolo 27)',
+                    organization: 'Normattiva',
+                    url: 'https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2024-03-15;29~art27',
                     type: 'official',
-                    usedFor: 'Quadro nazionale dei servizi sociali.',
-                    lastCheckedAt: '2026-05-16'
-                }
+                    usedFor: 'Chi accede al PUA e come',
+                    lastCheckedAt: '2026-12-23',
+                },
+                {
+                    title: 'Prestazione Universale per anziani non autosufficienti',
+                    organization: 'INPS',
+                    url: 'https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.decreto-anziani-prestazione-universale.html',
+                    type: 'official',
+                    usedFor: 'Requisiti, importo e durata',
+                    lastCheckedAt: '2026-12-23',
+                },
             ],
             checklist: [
-                'Numero assistente sociale trovato',
-                'ISEE aggiornato pronto',
-                'Servizio SAD verificato',
-                'Telesoccorso informato',
-                'Mensa/Pasti a domicilio controllati'
+                'Numero dei servizi sociali trovato',
+                'ISEE aggiornato',
+                'Chiesta l’assistenza a domicilio',
+                'Chiesti pasti e trasporto',
+                'Chiesto il telesoccorso',
             ],
-            relatedGlossaryTerms: ['SAD (Servizio Assistenza Domiciliare)', 'PUA', 'Telesoccorso']
+            relatedGlossaryTerms: ['SAD (Servizio Assistenza Domiciliare)', 'PUA', 'Telesoccorso'],
+            faqs: [
+                {
+                    q: 'Meglio il Comune o il PUA?',
+                    a: 'Se serve un aiuto pratico in casa comincia dal Comune. Se ci sono anche malattie croniche e perdita di autonomia, chiedi al medico di famiglia di indirizzarti al PUA, dove i bisogni sociali e sanitari si valutano insieme.',
+                },
+                {
+                    q: 'Si paga?',
+                    a: 'Dipende dal Comune e dal servizio: molti chiedono una quota legata all’ISEE. Chiedi le tariffe al colloquio.',
+                },
+                {
+                    q: 'Ci sono aiuti in denaro per chi ha più di 80 anni?',
+                    a: 'C’è la Prestazione Universale dell’INPS: 850 euro al mese per pagare l’assistenza, oltre all’accompagnamento. Serve un ISEE sociosanitario fino a 6.000 euro e un bisogno di assistenza gravissimo. La legge la prevede fino al 31 dicembre 2026: per il 2027 controlla la scheda INPS.',
+                },
+            ],
         },
         {
             id: 'cedolino-pensione-inps-anziani',

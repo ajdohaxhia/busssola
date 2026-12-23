@@ -77,20 +77,20 @@ export const modulo_03_truffe_phishing: Module = {
             audience: ['adults', 'prevention'],
             level: 'base',
             estimatedMinutes: 5,
-            summary: 'Sempre più truffatori inviano finti avvisi di pagamento pagoPA. Ecco come distinguerli da quelli reali.',
+            summary: 'Le false multe a nome di pagoPA arrivano per SMS, email e anche PEC. Ecco che cosa controllare prima di pagare e che cosa fare se hai già pagato.',
             status: 'published',
             qualityGatePassed: true,
-            lastReviewedAt: '2026-05-14',
+            lastReviewedAt: '2026-12-23',
             prerequisites: ['Ricezione di un avviso di pagamento'],
             whatToPrepare: ['L\'avviso cartaceo o digitale ricevuto'],
             estimatedCosts: 'Gratis',
             timeToComplete: '2 minuti',
             steps: [
-                'Controlla la presenza del logo pagoPA e dell\'ente creditore (Comune, INPS, ecc.)',
-                'Verifica il codice IUV (18 cifre): deve essere unico',
-                'Usa l\'app IO: se l\'avviso è reale, lo troverai spesso già caricato nei tuoi messaggi',
-                'Prova a inquadrare il QR code con l\'app IO o della banca: se il sistema non lo riconosce, è falso',
-                'Non pagare mai tramite link ricevuti via SMS che portano a siti di carte di credito'
+                'Non pagare dal link del messaggio, anche se il logo e la grafica sembrano giusti: si copiano facilmente',
+                'Leggi chi chiede i soldi: un avviso vero indica l’ente creditore, il suo codice fiscale di 11 cifre e un codice avviso di 18 cifre',
+                'Cerca l’avviso da solo: nell’app IO, su SEND o nell’area personale del sito dell’ente',
+                'Se inquadri il QR code con l’app IO o della banca, controlla che ente e importo siano quelli attesi prima di confermare',
+                'Se qualcosa non torna, chiama l’ente a un numero trovato da te, non a quello scritto nel messaggio',
             ],
             officialLinksV2: [
                 {
@@ -104,16 +104,16 @@ export const modulo_03_truffe_phishing: Module = {
                 'Inserire i dati della carta su siti che non sono quelli della banca o di pagoPA'
             ],
             dontDo: [
-                'Non fidarti di avvisi che chiedono pagamenti in criptovalute o ricariche Postepay',
-                'Non pagare multe annunciate da un SMS a nome di SEND: SEND non chiede mai di pagare tramite un link in un SMS. Le notifiche vere si controllano solo su App IO o accedendo a notifichedigitali.it con SPID o CIE'
+                'Non fidarti di avvisi che chiedono criptovalute, ricariche Postepay o buoni regalo',
+                'Non pagare dal link di un SMS o di un’email a nome di SEND: apri tu l’app IO o il sito di SEND e controlla se la notifica c’è davvero',
             ],
             ifYouHaveProblems: [
                 'In caso di dubbio, contatta l\'ufficio relazioni con il pubblico dell\'ente creditore'
             ],
             checklist: [
-                'Logo ente presente',
-                'Codice IUV di 18 cifre presente',
-                'QR code verificato con app ufficiale'
+                'Ho individuato l’ente creditore',
+                'C’è un codice avviso di 18 cifre',
+                'Ho ritrovato l’avviso nell’app IO, su SEND o sul sito dell’ente',
             ],
             sources: [
                 {
@@ -131,8 +131,50 @@ export const modulo_03_truffe_phishing: Module = {
                     type: 'official',
                     usedFor: 'Come si ricevono e leggono le notifiche vere',
                     lastCheckedAt: '2026-12-06'
-                }
-            ]
+                },
+                {
+                    title: 'False multe a nome di PagoPA inviate da PEC rubate',
+                    organization: 'CERT-AgID',
+                    url: 'https://cert-agid.gov.it/news/phishing-pagopa-nuove-campagne-a-tema-multe-diffuse-tramite-pec-compromesse/',
+                    type: 'official',
+                    usedFor: 'Campagne in corso e numeri',
+                    lastCheckedAt: '2026-12-23',
+                },
+                {
+                    title: 'Nuove campagne di phishing a tema SEND',
+                    organization: 'CERT-AgID',
+                    url: 'https://cert-agid.gov.it/news/nuove-campagne-di-phishing-a-tema-send/',
+                    type: 'official',
+                    usedFor: 'Come arrivano le notifiche vere e dove segnalare',
+                    lastCheckedAt: '2026-12-23',
+                },
+                {
+                    title: 'Avviso di pagamento: dati del codice QR',
+                    organization: 'PagoPA S.p.A.',
+                    url: 'https://docs.pagopa.it/avviso-pagamento/allegato-2/specifiche-tecniche/dati-per-il-pagamento/codice-qr',
+                    type: 'official',
+                    usedFor: 'Codice avviso di 18 cifre e codice fiscale dell’ente',
+                    lastCheckedAt: '2026-12-23',
+                },
+            ],
+            faqs: [
+                {
+                    q: 'Ho ricevuto una multa pagoPA per SMS o email: è vera?',
+                    a: 'Non pagarla dal link: è uno degli schemi di truffa più usati. Tra aprile 2025 e ottobre 2026 il CERT-AgID ha contato 1.874 campagne di false multe a nome di PagoPA e SEND. Controlla sull’app IO o sul sito dell’ente.',
+                },
+                {
+                    q: 'Il messaggio arriva da una PEC: posso fidarmi?',
+                    a: 'No, non basta. A ottobre 2026 sono circolate false multe da 198 euro spedite da caselle PEC rubate. Verifica sempre con l’ente.',
+                },
+                {
+                    q: 'Ho già pagato o inserito i dati della carta: che cosa faccio?',
+                    a: 'Chiama subito la banca e blocca la carta. Poi conserva il messaggio e l’indirizzo del sito e presenta denuncia alla Polizia o ai Carabinieri.',
+                },
+                {
+                    q: 'A chi posso segnalare un messaggio falso?',
+                    a: 'Inoltralo a truffe@pagopa.it e a malware@cert-agid.gov.it, senza aprire i link.',
+                },
+            ],
         },
         {
             id: 'falsi-rilevatori-truffe-ia',
@@ -268,10 +310,6 @@ export const modulo_03_truffe_phishing: Module = {
                 'Ho usato l\'app di sosta ufficiale'
             ],
             faqs: [
-                { q: "«Quishing: riconoscere finti QR code su parcometri e multe»: in quali casi serve?", a: "Quando paghi la sosta alle strisce blu, usi colonnine di ricarica o trovi un avviso cartaceo con QR code." },
-                { q: "«Quishing: riconoscere finti QR code su parcometri e multe»: qual è l’errore più comune da evitare?", a: "Dare per scontato che un QR code stampato su un cartello pubblico sia autentico." },
-                { q: "«Quishing: riconoscere finti QR code su parcometri e multe»: a chi posso chiedere aiuto?", a: "Puoi rivolgerti a: polizia Locale del Comune di riferimento (per segnalare la manomissione); polizia Postale e delle Comunicazioni (tramite commissariatodips.it); servizio antifrode della tua banca (per blocco preventivo della carta). Chiedilo soprattutto se noti parcometri o cartelli palesemente manomessi con adesivi sovrapposti." },
-                { q: "«Quishing: riconoscere finti QR code su parcometri e multe»: cosa devo avere a portata di mano?", a: "App ufficiale del gestore sosta o mobilità (es. EasyPark, MooneyGo, app comunale); numero della targa del veicolo e codice identificativo della zona." },
                 { q: 'Ho trovato una multa con un QR code sul parabrezza: come la pago senza rischi?', a: 'Non inquadrare il QR code: paga digitando tu il codice IUV dell’avviso sul portale del tuo Comune, nell’app della tua banca o in App IO. I falsi avvisi di multa arrivano anche nella buca delle lettere, con loghi falsi del Comune o della Polizia Locale.' },
             ],
             sources: [
@@ -334,8 +372,6 @@ export const modulo_03_truffe_phishing: Module = {
             ],
             faqs: [
                 { q: 'Una PEC può essere una truffa di phishing?', a: 'Sì: i truffatori registrano domini PEC con nomi somiglianti a quelli degli uffici pubblici. Occorre verificare il dominio ufficiale dell’ente (es. `@pec.agenziariscossione.gov.it` o consultare agenziaentrate.gov.it) prima di rispondere o inviare documenti.' },
-                { q: "«Falsa App IO (.apk) e false PEC fiscali: come proteggersi»: qual è l’errore più comune da evitare?", a: "Concedere i permessi di Accessibilità Android a un’app scaricata fuori dal Play Store." },
-                { q: "«Falsa App IO (.apk) e false PEC fiscali: come proteggersi»: qual è il primo passo?", a: "Non scaricare mai applicazioni o file `.apk` da siti web o link ricevuti via messaggio: App IO si installa e si aggiorna solo da Google Play Store o Apple App Store." },
                 { q: 'Una PEC che arriva da una casella vera è sempre sicura?', a: 'No: i truffatori usano anche caselle PEC vere ma violate, che superano i filtri antispam. A dicembre 2026 il CERT-AgID ha segnalato falsi solleciti di pagamento (es. «Avviso: fattura ancora in attesa di pagamento») con un allegato .zip: dentro c’è una pagina che, su Windows, scarica un file JavaScript: se lo apri, installa il malware MintsLoader. La PEC garantisce l’invio e la consegna, non che l’allegato sia sicuro: nel dubbio, chiama il mittente a un numero che conosci già.' },
             ],
             officialLinksV2: [

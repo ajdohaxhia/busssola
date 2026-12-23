@@ -397,32 +397,34 @@ export const modulo_20_sanita_territoriale: Module = {
         {
             id: 'cps-csm-orientamento',
             slug: 'cps-csm-salute-mentale-orientamento',
-            title: 'CPS/CSM: orientamento informativo',
+            title: 'Centro di salute mentale (CSM o CPS): come accedere',
             mainEntity: 'ASL',
             category: 'sanita',
             audience: ['adults', 'famiglie'],
             level: 'base',
             estimatedMinutes: 6,
-            summary: 'Capire come funzionano i Centri Psico-Sociali per il benessere mentale.',
+            summary: 'Che cos’è il Centro di salute mentale pubblico, come prenotare il primo colloquio, chi ti riceve e che cosa fare in un’urgenza.',
             status: 'published',
             qualityGatePassed: true,
-            lastReviewedAt: '2026-05-16',
-            synthesis: 'Il CPS (Centro Psico-Sociale) o CSM (Centro Salute Mentale) è il presidio pubblico che si occupa della diagnosi, cura e riabilitazione del disagio psichico. È un servizio accogliente che lavora per garantire il diritto alla salute mentale sul territorio.',
-            prerequisites: ['Impegnativa del medico di base (solitamente richiesta per la prima visita)'],
+            lastReviewedAt: '2026-12-23',
+            synthesis: 'Il Centro di salute mentale è il primo riferimento pubblico per chi ha un disagio psichico. In Lombardia si chiama Centro psico-sociale (CPS). Offre visite, colloqui, psicoterapie e interventi sociali.',
+            prerequisites: [
+                'In molte zone nessuno: chiedi al centro se serve l’impegnativa del medico',
+            ],
             whenToDo: 'Quando senti un disagio psicologico che interferisce con la tua vita quotidiana o per disturbi ansiosi, depressivi o più complessi.',
             doNow: [
-                'Parlane con il tuo Medico di Medicina Generale: lui può valutare e fare l\'impegnativa.',
-                'Contatta il CPS del tuo distretto di residenza per fissare un primo colloquio.',
-                'Al primo incontro (accoglienza), racconterai la tua situazione a un operatore.',
-                'Verrà valutato un percorso personalizzato (colloqui psicologici, visite psichiatriche, interventi sociali).',
-                'Sappi che il servizio è basato sul rispetto assoluto della dignità della persona.'
+                'Cerca il centro della tua zona sul sito della ASL: si chiama CSM o, in Lombardia, CPS.',
+                'Telefona e chiedi se puoi andare direttamente o se serve l’impegnativa del medico: cambia da Regione a Regione.',
+                'Puoi anche parlarne prima con il tuo medico di famiglia, che ti può indirizzare.',
+                'Al primo incontro racconti la tua situazione a un operatore.',
+                'L’équipe propone un percorso: colloqui psicologici, visite psichiatriche o interventi sociali.',
             ],
             steps: [
-                'Parlane con il tuo Medico di Medicina Generale: lui può valutare e fare l\'impegnativa.',
-                'Contatta il CPS del tuo distretto di residenza per fissare un primo colloquio.',
-                'Al primo incontro (accoglienza), racconterai la tua situazione a un operatore.',
-                'Verrà valutato un percorso personalizzato (colloqui psicologici, visite psichiatriche, interventi sociali).',
-                'Sappi che il servizio è basato sul rispetto assoluto della dignità della persona.'
+                'Cerca il centro della tua zona sul sito della ASL: si chiama CSM o, in Lombardia, CPS.',
+                'Telefona e chiedi se puoi andare direttamente o se serve l’impegnativa del medico: cambia da Regione a Regione.',
+                'Puoi anche parlarne prima con il tuo medico di famiglia, che ti può indirizzare.',
+                'Al primo incontro racconti la tua situazione a un operatore.',
+                'L’équipe propone un percorso: colloqui psicologici, visite psichiatriche o interventi sociali.',
             ],
             dontDo: [
                 'Non aver vergogna di chiedere aiuto: la salute mentale è importante quanto quella fisica.',
@@ -435,9 +437,9 @@ export const modulo_20_sanita_territoriale: Module = {
                 'Aspettare che la situazione diventi critica prima di rivolgersi al servizio.'
             ],
             askHelpWhen: [
-                'In caso di attacchi di panico frequenti, tristezza profonda o pensieri intrusivi.',
+                'In caso di attacchi di panico frequenti, tristezza profonda o pensieri che non riesci a fermare.',
                 'Se un familiare mostra segni di grave sofferenza psichica.',
-                'In situazioni di emergenza (in quel caso rivolgersi al Pronto Soccorso).'
+                'Se c’è un pericolo immediato, per te o per altri: chiama il 112 o vai al Pronto soccorso.',
             ],
             whoCanHelp: [
                 'Psichiatri e Psicologi del SSN',
@@ -449,30 +451,48 @@ export const modulo_20_sanita_territoriale: Module = {
             practicalDisclaimer: 'Il segreto professionale è rigoroso; i tuoi dati sono protetti e non accessibili al datore di lavoro o altri enti esterni.',
             sources: [
                 {
-                    title: 'La salute mentale in Italia',
+                    title: 'La rete dei servizi per la salute mentale',
                     organization: 'Ministero della Salute',
-                    url: 'https://www.salute.gov.it/portale/saluteMentale/homeSaluteMentale.jsp',
+                    url: 'https://www.salute.gov.it/new/it/tema/salute-mentale/la-rete-dei-servizi-la-salute-mentale/',
                     type: 'official',
-                    usedFor: 'Descrizione dei servizi territoriali.',
-                    lastCheckedAt: '2026-05-16'
+                    usedFor: 'Che cosa fa il centro e chi ci lavora',
+                    lastCheckedAt: '2026-12-23',
                 },
                 {
-                    title: 'Salute Mentale: guida ai servizi',
-                    organization: 'AIRSAM',
-                    url: 'https://www.airsam.it/',
-                    type: 'nonprofit',
-                    usedFor: 'Orientamento e diritti del paziente.',
-                    lastCheckedAt: '2026-05-16'
-                }
+                    title: 'Servizi per la tutela della salute mentale',
+                    organization: 'Regione Lombardia',
+                    url: 'https://www.regione.lombardia.it/sanita/cure-specialistiche/servizi-per-la-tutela-della-salute-mentale',
+                    type: 'institutional',
+                    usedFor: 'Accesso diretto e ticket nei centri lombardi',
+                    lastCheckedAt: '2026-12-23',
+                },
             ],
             checklist: [
-                'Impegnativa del medico ottenuca',
-                'Indirizzo del CPS trovato',
+                'Indirizzo del centro trovato',
+                'Chiesto se serve l’impegnativa',
                 'Primo colloquio prenotato',
                 'Tessera sanitaria pronta',
-                'Documentazione clinica precedente raccolta'
+                'Eventuali referti raccolti',
             ],
-            relatedGlossaryTerms: ['Psichiatria', 'Psicoterapia', 'TSO (Trattamento Sanitario Obbligatorio)']
+            relatedGlossaryTerms: ['Psichiatria', 'Psicoterapia', 'TSO (Trattamento Sanitario Obbligatorio)'],
+            faqs: [
+                {
+                    q: 'Serve l’impegnativa del medico?',
+                    a: 'Dipende dalla zona. In Lombardia, per esempio, l’accesso è diretto. Telefona al centro prima di andare.',
+                },
+                {
+                    q: 'Si paga?',
+                    a: 'È un servizio pubblico: può esserci il ticket, se non hai un’esenzione.',
+                },
+                {
+                    q: 'Chi mi riceve?',
+                    a: 'Un’équipe con almeno uno psichiatra, uno psicologo, un assistente sociale e un infermiere.',
+                },
+                {
+                    q: 'È un’emergenza: che cosa faccio?',
+                    a: 'Chiama il 112 o vai al Pronto soccorso. Se hai bisogno di parlare con qualcuno c’è anche il Telefono Amico, 02 2327 2327.',
+                },
+            ],
         },
         {
             id: 'numero-116117',
@@ -799,22 +819,6 @@ export const modulo_20_sanita_territoriale: Module = {
                 'Ho controllato la registrazione nel fascicolo elettronico'
             ],
             faqs: [
-                {
-                    q: '«Vaccinazione autunno 2026: prenotazione antinfluenzale e Covid»: in quali casi serve?',
-                    a: 'Tra ottobre e dicembre per garantire la massima copertura immunitaria nella stagione invernale.'
-                },
-                {
-                    q: '«Vaccinazione autunno 2026: prenotazione antinfluenzale e Covid»: qual è l’errore più comune da evitare?',
-                    a: 'Dimenticare la tessera sanitaria all\'appuntamento.'
-                },
-                {
-                    q: '«Vaccinazione autunno 2026: prenotazione antinfluenzale e Covid»: a chi posso chiedere aiuto?',
-                    a: 'Puoi rivolgerti a: medico di Medicina Generale (MMG) o Pediatra (PLS); farmacie di comunità convenzionate con il SSN; sportello CUP o Ufficio Relazioni con il Pubblico (URP) della ASL. Chiedilo soprattutto se la persona da vaccinare non è trasportabile ed è necessaria la somministrazione a domicilio dal medico curante.'
-                },
-                {
-                    q: '«Vaccinazione autunno 2026: prenotazione antinfluenzale e Covid»: cosa devo avere a portata di mano?',
-                    a: 'Tessera Sanitaria (TS-CNS) in corso di validità; elenco dei farmaci assunti quotidianamente per l\'anamnesi preliminare; eventuale certificato di esenzione per patologia (se under 60).'
-                },
                 {
                     q: 'Chi ha diritto all\'antinfluenzale gratuito?',
                     a: 'Over 60, bambini da 6 mesi a 6 anni, donne in gravidanza o nel post-partum, persone di qualunque età con patologie croniche, operatori sanitari e sociosanitari, addetti a servizi pubblici essenziali e caregiver che assistono persone fragili. Se hai dubbi, chiedi al medico di famiglia o al pediatra.'

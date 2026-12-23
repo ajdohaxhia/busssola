@@ -5,7 +5,7 @@ export const EN_TRUST_PAGES = {
         badge: 'Independent Project',
         title: 'Finding your way around your rights shouldn’t be difficult.',
         subtitle:
-            'Busssola is a free public civic guidance resource. We help people understand documents, procedures, benefits and protections in Italy through clear, verified guides.',
+            'Busssola is an independent, free guide. We help people understand documents, procedures, benefits and protections in Italy through clear guides based on official sources.',
         createdByPrefix: 'Created with ❤️ by',
         missionTitle: 'Simplify, not replace.',
         missionBody:
@@ -15,7 +15,7 @@ export const EN_TRUST_PAGES = {
             'The foundations on which we build every resource, every article and every interaction on Busssola.',
         values: [
             {
-                title: 'Institutional Clarity',
+                title: 'Clarity',
                 description:
                     'We turn bureaucratic jargon into simple, straightforward and immediately applicable guides, always indicating the relevant official bodies.',
             },
@@ -30,26 +30,26 @@ export const EN_TRUST_PAGES = {
                     'Busssola is designed for citizens, families, students and workers. We use human, clear language free from unnecessary technicalities.',
             },
             {
-                title: 'Verified Sources',
+                title: 'Official Sources',
                 description:
-                    'Every guide is built by analysing institutional websites, official laws and circulars to guarantee reliable and accurate information.',
+                    'Every guide starts from institutional websites, laws and circulars, and links to them, so you can check for yourself.',
             },
             {
-                title: 'Total Accessibility',
+                title: 'Open to everyone',
                 description:
-                    'Access to civic information is a right. Our platform is and will remain free, with no advertising and no tracking.',
+                    'Access to civic information is a right. Our platform is and will remain free, with no advertising and no profiling.',
             },
             {
                 title: 'Independence & Privacy',
                 description:
-                    'Busssola is an independent, civic project. It requires no registration, collects no personal data and operates on a non-profit basis.',
+                    'Busssola is an independent, non-profit civic project. It requires no registration and does not profile its visitors.',
             },
         ],
         statsLabels: {
             modules: 'Civic Modules',
             guides: 'Practical Guides',
             access: 'Free Access',
-            data: 'Data Collected',
+            ads: 'Adverts',
         },
         contributeTitle: 'Want to help improve Busssola?',
         contributeBody:
@@ -66,12 +66,12 @@ export const EN_TRUST_PAGES = {
         cards: [
             { title: 'Email', value: 'info@adelajdo.com' },
             { title: 'Response time', value: 'Within 2–3 working days' },
-            { title: 'Main Office', value: 'Milan, Italy' },
+            { title: 'Run by', value: 'Adelajdo Haxhiaj, Milan, Italy' },
             { title: 'Emergencies', value: 'Visit the SOS section' },
         ],
         boxTitle: 'Send us an email',
         boxBody:
-            'We currently do not use an automated contact form in order to ensure maximum privacy and security and avoid storing personal data on servers.',
+            'There is no form to fill in: write to us directly. We use your address only to reply, as explained in the [Privacy Policy](/privacy/).',
         channels: [
             {
                 subject: 'Schools%20%26%20Educators%20Enquiry',
@@ -89,94 +89,24 @@ export const EN_TRUST_PAGES = {
                 tone: 'purple' as const,
             },
         ],
-        emergencyPrefix: 'If you are contacting us about an ongoing emergency, do not use email. Visit the',
+        emergencyPrefix: 'If an emergency is under way, do not use email. Go to the',
         emergencyLinkLabel: 'SOS page',
-        emergencySuffix: 'to find the direct numbers for law enforcement.',
-    },
-    privacy: {
-        title: 'Privacy Policy',
-        subtitle: 'Full transparency on how we handle (and do not handle) your data.',
-        approachHeading: '1. Our approach',
-        approachBody:
-            'Busssola is an independent informational project built with a clear ethic of privacy. We believe that digital education should not cost you the tracking of your life online. For this reason, we have reduced data collection to the strict technical minimum.',
-        collectHeading: '2. What data we collect',
-        collectNoProfilingStrong: 'No profiling.',
-        collectNoProfilingBody:
-            'We do not ask you to register, we have no login forms, and we do not use advertising profiling cookies.',
-        collectLogsBody:
-            'However, like any modern website, the infrastructure provider (Cloudflare Pages) may collect minimal technical logs (IP address, browser type, date and time of access) to ensure the security of the site and prevent cyber attacks. We do not use this data to identify you.',
-        progressHeading: '3. Saving your progress',
-        progressBeforeStrong: 'Busssola uses your browser’s',
-        progressStrong: 'LocalStorage',
-        progressAfterStrong:
-            'to store which lessons you have read and your progress through the paths. This data remains exclusively on your device and is never sent to our servers. If you clear your browser cache, this data will be removed.',
-        externalHeading: '4. External links and Sources',
-        externalBody:
-            'The site contains links to official websites (Polizia Postale, Garante Privacy, Apple, Google, etc.). Once you leave Busssola, the privacy policy of the destination site applies. We are not responsible for data processing carried out by third parties.',
-        rightsHeading: '5. User rights',
-        rightsBody:
-            'Since we do not collect identifying data or user accounts, we have no way of linking a browsing session to a natural person. However, for any question regarding data protection, you can contact us.',
-        lastUpdatedLabel: 'Last updated:',
-        questionsTitle: 'Questions about privacy?',
-        questionsBody: 'Busssola is an informational project. For enquiries regarding data:',
-        note: 'Note: This notice serves as an informational baseline and must be reviewed and adapted if analytics, forms or other data-collection services are added.',
-        courtesyNote: 'This is a courtesy translation. The Italian text prevails.',
-    },
-    terms: {
-        title: 'Terms of Use',
-        subtitle: 'Clear rules for a safe educational platform.',
-        sections: [
-            {
-                heading: '1. Purpose of the Service',
-                body: 'Busssola is an informational and educational platform. The content offered is the result of research and analysis, and is provided purely for educational purposes. It does not replace legal advice from a lawyer or technical intervention from a cybersecurity professional in the event of an ongoing attack.',
-            },
-            {
-                heading: '2. Limitation of Liability',
-                body: 'We endeavour to keep the information up to date, but we cannot guarantee that every attack technique described is the only one in existence. Busssola is not liable for damage resulting from improper use of the information provided or from the ineffectiveness of security measures applied independently by the user.',
-            },
-            {
-                heading: '3. Use of Content',
-                body: 'You may use Busssola for personal, family or classroom educational purposes. Copying content for commercial purposes or passing it off as your own without citing the source (Busssola.com) is prohibited.',
-            },
-            {
-                heading: '4. Emergencies',
-                body: 'In the event of immediate physical danger or serious crimes in progress, always contact 112 (European Emergency Number) or the Polizia Postale. Busssola is a compass, not a police station.',
-                isSos: true,
-            },
-        ],
-        officialPrevailHeading: 'Official sources prevail',
-        officialPrevailBody:
-            'This English page is a courtesy translation designed to help users understand Busssola’s terms. In any case of discrepancy or for official legal interpretation in Italy, the original Italian text and official Italian sources prevail.',
-        disclaimersTitle: 'Mandatory domain disclaimers',
-        disclaimers: [
-            {
-                label: 'Health & Psychology',
-                text: 'Purely educational and informational content. It does not constitute a medical diagnosis or psychotherapeutic treatment. In the event of acute psychological distress or emergencies, contact 112 or Telefono Amico (02 2327 2327).',
-            },
-            {
-                label: 'Personal Finance',
-                text: 'Busssola’s content is formulated for educational and informational purposes and does not in any way constitute personalised financial advice pursuant to Italy’s Consolidated Law on Finance (TUF). Before making investment decisions, assess your risk profile or consult an independent adviser registered with OCF.',
-            },
-            {
-                label: 'Legal & Bureaucracy',
-                text: 'Busssola is an independent civic guide and does not replace official Public Administration desks or professional legal assistance.',
-            },
-        ],
+        emergencySuffix: 'for the numbers to call.',
     },
     accessibility: {
         title: 'Accessibility Statement',
-        subtitle: 'Our commitment to making digital safety accessible to everyone, without barriers.',
+        subtitle: 'What we do to make Busssola usable by everyone, and how to report a barrier.',
         goalHeading: 'Our goal',
         goalBody:
-            'We want Busssola to be usable by as many people as possible, regardless of physical or sensory abilities or the device being used. Accessibility is not an add-on, but part of our editorial and technical method.',
+            'We want Busssola to be usable by as many people as possible, whatever their physical or sensory abilities and their device. Our goal is Level AA of the WCAG 2.2 guidelines. This statement is voluntary and the site is not certified: some barriers may still exist.',
         cards: [
             {
                 title: 'Readability',
-                body: 'We use highly legible fonts, colour contrasts that comply with WCAG 2.2 Level AA guidelines (at least 4.5:1 for text) in both light and dark themes, and a clear visual hierarchy.',
+                body: 'Legible fonts, a clear hierarchy and a text contrast of at least 4.5:1, in both the light and dark themes.',
             },
             {
                 title: 'Keyboard navigation',
-                body: 'The entire site can be navigated using a keyboard, with a skip-to-content link and a thick, high-contrast focus outline to assist anyone not using a mouse.',
+                body: 'The site also works without a mouse: there is a skip-to-content link and a thick, high-contrast focus outline.',
             },
         ],
         featuresHeading: 'Technical features',
@@ -191,7 +121,7 @@ export const EN_TRUST_PAGES = {
             },
             {
                 title: 'Reduced motion:',
-                text: 'If the “reduce motion” option is enabled in your system, animations and transitions are disabled across the entire site.',
+                text: 'If the “reduce motion” option is enabled in your system, animations and transitions are disabled.',
             },
             {
                 title: 'Light and dark theme:',
@@ -200,8 +130,8 @@ export const EN_TRUST_PAGES = {
         ],
         reportTitle: 'Report a problem',
         reportBodyBefore:
-            'If you encounter difficulties accessing any content or have suggestions to improve Busssola’s accessibility, write to us at',
-        reportBodyAfter: '. Your experience helps us improve.',
+            'If a page is hard to use, tell us which one and what does not work at',
+        reportBodyAfter: '. You help us fix it for everyone.',
     },
     editorialMethod: {
         title: 'Editorial method',
@@ -239,6 +169,9 @@ export const EN_TRUST_PAGES = {
                 text: 'Every guide answers the question “what do I need to do now?” with concrete steps, in language that non-specialists can follow.',
             },
         ],
+        aiHeading: 'How we use artificial intelligence',
+        aiBody:
+            'Busssola’s texts are written, updated and translated with the help of artificial intelligence tools, starting from the official sources shown on each page. AI can make mistakes: before you apply or pay, check the source. Adelajdo Haxhiaj is responsible for what is published.',
         updatesHeading: 'How often we recheck',
         updatesBody:
             'Guides, kits, tips and news show the date of the last check. Guides on deadlines, amounts and requirements (tax, INPS, bonuses, work) are rechecked when a law, a circular or a deadline changes, and in any case at least once a year. News items keep their date: when a deadline has passed or a measure has ended, we say so at the top of the page.',
@@ -262,28 +195,28 @@ export const EN_TRUST_PAGES = {
         sosCta: 'Need the Emergencies Centre? Click here.',
         faqs: [
             {
-                q: 'What does it mean that my data is safe?',
-                a: 'Busssola is designed without a user database. It uses your device (Local Storage) to remember where you got to. If you change phones or clear your history, you lose your progress, but you keep 100% absolute anonymity.',
+                q: 'Where does my progress go?',
+                a: 'It stays in your browser: Busssola has no accounts and no user database. If you change phone or clear the site’s data, you lose it. The [Privacy Policy](/privacy/) explains which technical data passes through on every visit.',
             },
             {
                 q: 'Does Busssola work offline?',
-                a: 'No. The public version is a fast, lightweight static site, but it requires an internet connection to open pages not already loaded by your browser. We removed the old PWA mode to prioritise reliability, simplicity and security.',
+                a: 'No. You need a connection to open pages your browser has not already loaded. To keep one with you, print it or save it as a PDF.',
             },
             {
                 q: 'Are you affiliated with the Polizia Postale or state bodies?',
-                a: 'No, we are an independent educational project. We only provide the correct links so you can file complaints or reports when necessary.',
+                a: 'No, we are an independent project. We point you to the official websites and numbers for filing a complaint or a report when you need to.',
             },
             {
                 q: 'Can I use these materials at school?',
-                a: 'Yes. All our modules are free and designed to be projected on interactive whiteboards or used in school workshops. See the Schools page (in Italian) for further details.',
+                a: 'Yes. The guides are free and can be projected on a whiteboard or used in workshops. The [Schools](/scuole/) page also has lesson plans.',
             },
             {
-                q: 'What happens when I click the red SOS button?',
-                a: 'You are taken to a safe page where, without registration or immediate automatic calls, you receive exact instructions on what to do (and what not to do) to contain a problem before calling emergency services.',
+                q: 'What happens when I press the red SOS button?',
+                a: 'A panel opens with the numbers to call: 112, 1522 and 114. No call starts by itself. If you are in danger, call 112 straight away; for a stolen account, blackmail or a scam, open the [SOS page](/sos/), with no registration.',
             },
         ],
         contactTitle: 'Can’t find what you are looking for?',
-        contactBody: 'Use the contact page to send a direct question to our team. We will reply as soon as possible.',
+        contactBody: 'Write to us from the contact page. We will reply as soon as possible.',
         contactCta: 'Go to Contact',
         courtesyNote: 'This is a courtesy translation. The official Italian sources prevail.',
     },
@@ -292,20 +225,20 @@ export const EN_TRUST_PAGES = {
         subtitle: 'Busssola is an independent project. Here is how we operate in the world.',
         fundingHeading: 'Who funds the project?',
         fundingBody:
-            'Busssola is an independent civic initiative for educational purposes. We do not receive corporate funding, carry advertising or sell user data (simply because we do not collect it). The project is sustained by the voluntary work of its creator and GitHub contributors.',
+            'No company does. Busssola carries no advertising, does not sell its visitors’ data and is not paid to mention products or services. Its creator and its GitHub contributors run it as volunteers.',
         paHeading: 'Relationship with Public Administration',
         paAlertStrong: 'Busssola is NOT a public body, a government office or an official agency.',
         paAlertBodyBefore:
-            'The information and guides on this site are strictly for informational and civic orientation purposes. Although we do our utmost to keep content up to date and accurate based on official sources (AgID, INPS, Municipalities, Ministries), ',
+            'The guides are there to inform and to help you find your way. They start from official sources (AgID, INPS, municipalities, ministries), but ',
         paAlertBodyStrong: 'only institutional sources have legal force',
-        paAlertBodyAfter: '. We always invite you to verify every procedure on the official websites of the relevant authorities before proceeding.',
+        paAlertBodyAfter: '. Always check the procedure on the competent authority’s website before you go ahead.',
         cards: {
-            noLockInTitle: 'No Vendor Lock-in',
+            noLockInTitle: 'No sponsored products',
             noLockInBody:
-                'We will never recommend a specific product (such as an antivirus or VPN) because we are paid by the company that makes it. If we mention a tool, it is because we consider it technically sound.',
-            codeTitle: 'Code and Content',
+                'We will never recommend a product (an antivirus, a VPN) because the company behind it pays us. If we mention a tool, it is because we consider it technically sound.',
+            codeTitle: 'Code and texts',
             codeBody:
-                'Busssola is built with modern technologies (Next.js, Tailwind) aiming for maximum speed and digital sustainability (low data consumption).',
+                'The website’s code is public on GitHub. The texts are prepared with the help of artificial intelligence, starting from official sources: the editorial method explains how.',
         },
         commitmentHeading: 'Our commitment',
         commitments: [

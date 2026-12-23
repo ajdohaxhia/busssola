@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { Gift, ArrowLeft } from 'lucide-react'
 import { PageHeader } from '@/components/ui/PageHeader'
+import { AiNote } from '@/components/ui/AiNote'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { buildSeoMetadata } from '@/lib/seo'
 import { absoluteUrl } from '@/lib/seo-core'
@@ -10,15 +11,6 @@ export const metadata = buildSeoMetadata({
     title: 'Trova bonus 2027 e agevolazioni ISEE: test gratis',
     description: 'Questionario interattivo e anonimo per scoprire quali bonus, sussidi e agevolazioni spettano alla tua famiglia in base a ISEE, figli e lavoro.',
     path: '/tool/trova-bonus/',
-    keywords: [
-        'trova bonus',
-        'quali bonus posso richiedere',
-        'agevolazioni isee 2027',
-        'bonus famiglia questionario',
-        'assegno unico calcolo',
-        'bonus sociali bollette',
-        'carta dedicata a te requisiti',
-    ],
 })
 
 export default function TrovaBonusPage() {
@@ -55,7 +47,9 @@ export default function TrovaBonusPage() {
                 icon={Gift}
                 title="Trova le tue Agevolazioni e Bonus Pubblici"
                 description="Seleziona la composizione della tua famiglia, la fascia ISEE e la tua occupazione per scoprire in tempo reale quali sostegni economici e sconti puoi richiedere secondo la normativa in vigore."
-            />
+            >
+                <AiNote />
+            </PageHeader>
 
             <TrovaBonusClient />
         </div>

@@ -13,22 +13,13 @@ export const EN_NET_SALARY_TOOL = {
     seoTitle: 'Net Salary Calculator from RAL (Italy, 2026) — Busssola',
     seoDescription:
         'Calculate your Italian net monthly and annual salary from gross annual pay (RAL) with 2026 IRPEF rates, 9.19% IVS contributions and TUIR deductions.',
-    keywords: [
-        'net salary calculator Italy',
-        'RAL to net pay',
-        'Italian salary after tax calculator',
-        'IRPEF 2026 calculator',
-        'net monthly salary Italy',
-        'Italian payslip simulator',
-        'stipendio netto in English',
-    ],
     breadcrumbCurrent: 'Net Salary Calculator',
     badge: 'Payslip Simulator',
     title: 'Net Salary Calculator from Gross Annual Pay (RAL)',
     description:
         'Simulate your net monthly pay (over 12, 13 or 14 months) and your net annual income from your gross annual salary (RAL). Includes 2026 IRPEF rates (23%, 33%, 43%), IVS contributions, employee tax deductions and the fiscal wedge cut.',
     courtesyNotice:
-        'This is a courtesy translation of an Italian payroll simulator. It models Italian tax and social-security rules only and is for general information, not tax advice. Official Italian sources and your own payslip prevail.',
+        'The simulator models Italian tax and social-security rules only and is for general information, not tax advice. Your own payslip prevails.',
     appName: 'Busssola Net Salary Calculator',
     appDescription:
         'Simulator for annual and monthly net salary from gross annual pay (RAL) under Italian tax law, automatically translated into English.',
@@ -69,22 +60,13 @@ export const EN_THIRTEENTH_MONTH_TOOL = {
     seoTitle: 'Net 13th-Month Pay Calculator (Tredicesima, Italy) — Busssola',
     seoDescription:
         'Calculate your net Italian thirteenth-month salary (tredicesima) from monthly gross pay or RAL, with accrued months, IVS contributions and 2026 IRPEF rates.',
-    keywords: [
-        'thirteenth month calculator Italy',
-        'tredicesima net pay',
-        'net Christmas bonus Italy',
-        'Italian 13th month salary',
-        'RAL thirteenth month',
-        'IRPEF 2026 thirteenth month',
-        'when is tredicesima paid',
-    ],
     breadcrumbCurrent: 'Thirteenth-Month Pay Calculator',
     badge: 'Christmas Bonus Pay',
     title: 'Net Thirteenth-Month Pay Calculator from Salary or RAL',
     description:
         'Calculate your net thirteenth-month pay (tredicesima) from your monthly gross salary or RAL. A transparent formula based on accrued twelfths (months worked out of 12), 9.19% IVS contributions and 2026 IRPEF rates (23%, 33%, 43%).',
     courtesyNotice:
-        'This is a courtesy translation of an Italian payroll simulator. It models Italian payroll rules only and is for general information, not tax advice. Official Italian sources and your own payslip prevail.',
+        'The simulator models Italian payroll rules only and is for general information, not tax advice. Your own payslip prevails.',
     appName: 'Busssola Net Thirteenth-Month Pay Calculator',
     appDescription:
         'Simulator for gross and net thirteenth-month pay in Italy, with monthly accrual and a breakdown of social-security and tax withholding, translated into English.',
@@ -145,22 +127,13 @@ export const EN_BENEFITS_TOOL = {
     seoTitle: 'Benefits & ISEE Finder for Italy (2026) — Busssola',
     seoDescription:
         'Answer five questions on household size, ISEE band and work status to see which Italian benefits may apply, from Assegno Unico to ADI and utility discounts.',
-    keywords: [
-        'Italian benefits finder',
-        'ISEE benefits calculator Italy',
-        'Assegno Unico English',
-        'Carta Dedicata a Te requirements',
-        'Italian family allowances 2026',
-        'ADI inclusion allowance Italy',
-        'bonus social bills Italy',
-    ],
     breadcrumbCurrent: 'Benefits Finder',
     badge: 'Benefits Orientation',
     title: 'Find Your Public Benefits and Allowances',
     description:
         'Set your household composition, ISEE band and employment status to see in real time which Italian economic supports and discounts you may be entitled to under the rules currently in force.',
     courtesyNotice:
-        'This is a courtesy translation. Eligibility rules, ISEE thresholds and official INPS/.gov.it links refer to the Italian system; always confirm details on the official entity’s website before applying. Official Italian sources prevail.',
+        'Eligibility rules, ISEE thresholds and official INPS/.gov.it links refer to the Italian system; always confirm details on the official entity’s website before applying.',
     appName: 'Busssola Benefits Finder',
     appDescription:
         'Anonymous orientation questionnaire that identifies Italian public benefits and economic supports a household may be entitled to, translated into English.',
@@ -198,22 +171,13 @@ export const EN_PROCEDURE_TOOL = {
     seoTitle: 'Official Italian Procedure Finder (.gov.it Steps) — Busssola',
     seoDescription:
         'Find the first concrete step, documents, times, costs and the correct official .gov.it portal for Italian procedures: CIE, SPID, ANPR, NASpI and passports.',
-    keywords: [
-        'Italian bureaucracy help English',
-        'official procedure finder Italy',
-        'CIE lost renewal English',
-        'SPID password recovery',
-        'NASpI application guide',
-        'ANPR change of residence',
-        'Italian passport appointment',
-    ],
     breadcrumbCurrent: 'Procedure Finder',
     badge: 'Administrative Orientation',
     title: 'Find the Official Procedure',
     description:
         'Select your situation to get the first concrete step, the checklist of documents to prepare, times, costs and the correct official .gov.it portal for your Italian procedure.',
     courtesyNotice:
-        'This is a courtesy translation. Procedures, fees and portal links refer to the Italian public administration; always check the official portal before submitting an application or paying a fee. Official Italian sources prevail.',
+        'Procedures, fees and portal links refer to the Italian public administration; always check the official portal before submitting an application or paying a fee.',
     appName: 'Busssola Official Procedure Finder',
     appDescription:
         'Deterministic search engine that guides citizens to the first concrete step in Italian administrative procedures, translated into English.',
@@ -237,7 +201,7 @@ export const EN_PROCEDURE_TOOL = {
         {
             question: 'Are fees and processing times up to date?',
             answer:
-                'Fees and times mirror the Italian source page (for example €22.21 for a standard CIE and €116.20 for a passport). They are indicative: official portal tariffs and local office waiting times can change.',
+                'Fees and times mirror the Italian source page (for example €16.79 plus any municipal fee for a CIE and €116.20 for a passport). They are indicative: official portal tariffs and local office waiting times can change.',
         },
     ] as EnFaq[],
 } as const
@@ -448,11 +412,11 @@ export const EN_CIVIC_PROCEDURES: CivicProcedureItem[] = [
             'My identity card has expired or is about to expire',
         ],
         firstAction:
-            'In case of theft or loss, report it immediately to the Carabinieri or State Police (you can also file an online pre-report). If the card has simply expired, you can request renewal up to 180 days before the expiry date.',
+            'In case of theft or loss, report it immediately to the Carabinieri or State Police (you can also file an online pre-report). Then block the CIE by calling 800 098558. If the card is only about to expire, you can renew it from 180 days before the expiry date.',
         estimatedTime:
             'Appointment at the town hall: 15 minutes. Home delivery: 6 working days.',
         cost:
-            'About €22.21 for a standard issue (about €27.37 for a duplicate after loss or damage).',
+            '€16.79, plus fixed and administrative fees if the municipality charges them.',
         documentsNeeded: [
             'Original theft/loss report filed with the police',
             'One recent passport-style photo on a light background (printed or on a USB stick)',

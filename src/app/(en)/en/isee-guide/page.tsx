@@ -7,29 +7,23 @@ import {
     Building2,
     HelpCircle,
     ShieldCheck,
-    Download,
+    ArrowRight,
 } from 'lucide-react'
 import { PageHeader } from '@/components/ui/PageHeader'
+import { Disclaimers } from '@/components/ui/Disclaimers'
+import { AiNote } from '@/components/ui/AiNote'
 import { JsonLd } from '@/components/seo/JsonLd'
-import { Badge } from '@/components/ui/Badge'
 import { Card } from '@/components/ui/Card'
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs'
 import { absoluteUrl, breadcrumbStructuredData, buildSeoMetadata } from '@/lib/seo'
+
+const CHECKED_AT = '2026-12-13'
 
 export const metadata: Metadata = buildSeoMetadata({
     title: 'ISEE 2027 and DSU renewal: documents and BTP rules',
     description: 'Step-by-step guide to filing the 2027 ISEE: 2025 asset documents, the INPS pre-filled ISEE, the BTP exclusion up to €50,000 and the deadlines for the Assegno Unico.',
     path: '/en/isee-guide/',
     locale: 'en',
-    keywords: [
-        'ISEE 2027',
-        'DSU renewal 2027',
-        'ISEE documents 2027',
-        'pre-filled ISEE INPS',
-        'BTP excluded from ISEE 2027',
-        'average balance 2025 ISEE',
-        'ISEE deadline Assegno Unico',
-    ],
 })
 
 const REQUIRED_DOCUMENTS = [
@@ -109,7 +103,7 @@ export default function EnglishIseeGuidePage() {
             name: 'Busssola',
         },
         datePublished: '2026-11-02',
-        dateModified: '2026-12-13',
+        dateModified: CHECKED_AT,
     }
 
     const faqSchema = {
@@ -140,35 +134,25 @@ export default function EnglishIseeGuidePage() {
             <Breadcrumbs items={[{ label: 'ISEE 2027', href: '/en/isee-guide/' }]} />
 
             <PageHeader
-                badge="Official DSU Guide"
+                badge="DSU Guide"
                 icon={FileSpreadsheet}
                 title="ISEE 2027: Renewal, Documents and Correct Calculation"
                 description="Everything you need to renew the Dichiarazione Sostitutiva Unica (DSU) for 2027. How to complete the INPS pre-filled ISEE without mistakes, the full document checklist as at 31/12/2025, and the rules that protect your benefits."
-            />
-
-            <p className="text-xs text-secondary rounded-xl border border-border bg-surface p-4">
-                This is a courtesy translation. The official Italian sources prevail. Legal disclaimer: Busssola is an independent civic guide and does not replace official Italian Public Administration desks or professional legal advice.
-            </p>
+            >
+                <AiNote checkedAt={CHECKED_AT} />
+            </PageHeader>
 
             {/* Quick action box */}
             <Card className="p-6 flex flex-col md:flex-row gap-6 items-start md:items-center justify-between">
-                <div className="space-y-1">
-                    <Badge variant="outline" className="border-blue-500/20 bg-blue-500/10 text-blue-600 dark:text-blue-400 normal-case tracking-normal">
-                        Download-ready kit
-                    </Badge>
-                    <h2 className="text-xl font-display font-semibold text-foreground pt-2">
-                        Download the DSU Mini Template and the Printable Checklist
-                    </h2>
-                    <p className="text-xs md:text-sm text-secondary max-w-xl">
-                        A handy summary PDF with the boxes to tick before you go to a CAF or log in to the INPS website with SPID or CIE.
-                    </p>
-                </div>
+                <p className="text-sm md:text-base text-secondary max-w-xl">
+                    Is this your first ISEE? Start with the guide: what it is, what it is for and which documents to prepare.
+                </p>
                 <Link
                     href="/en/guides/benefits-and-isee/what-is-isee-and-when-you-need-it/"
                     className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-primary text-primary-foreground font-semibold text-xs hover:bg-primary-hover transition-colors shadow-sm whitespace-nowrap"
                 >
-                    <Download className="w-4 h-4" />
-                    Open the ISEE Template Kit
+                    ISEE guide
+                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </Link>
             </Card>
 
@@ -296,14 +280,6 @@ export default function EnglishIseeGuidePage() {
                 </div>
             </section>
 
-            {/* Disclaimers */}
-            <div className="rounded-xl border border-border bg-surface p-4 text-xs text-secondary space-y-1">
-                <p className="font-semibold text-foreground">Financial information notice</p>
-                <p>
-                    Busssola’s content is educational and informational and does not constitute personalised financial advice within the meaning of the TUF. Before making investment decisions, assess your risk profile or consult an independent adviser registered with the OCF.
-                </p>
-            </div>
-
             {/* Institutional link */}
             <div className="p-4 rounded-xl border border-border/60 bg-surface-muted flex items-center justify-between flex-wrap gap-3 text-xs text-secondary">
                 <div className="flex items-center gap-2">
@@ -319,6 +295,8 @@ export default function EnglishIseeGuidePage() {
                     INPS ISEE portal ↗
                 </a>
             </div>
+
+            <Disclaimers ids={['finanza', 'legale']} locale="en" />
         </div>
     )
 }

@@ -7,6 +7,7 @@ import {
 } from 'lucide-react'
 import { toast } from 'sonner'
 import { Container } from '@/components/ui/Container'
+import { AiNote } from '@/components/ui/AiNote'
 import { Card } from '@/components/ui/Card'
 import { Button } from '@/components/ui/Button'
 import { ImminentDangerBanner, PhysicalDangerCallout } from '@/components/sos/ImminentDangerBanner'
@@ -23,7 +24,6 @@ const SOS_COPY = {
         eyebrow: 'Centro SOS',
         title: "Prima le forze dell'ordine. Poi i protocolli.",
         intro: "Busssola non è Polizia, Carabinieri o Pronto Soccorso. Se c'è pericolo per una persona, l'unica cosa da fare è chiamare il 112. I protocolli sotto servono solo quando non c'è un'emergenza in corso.",
-        courtesyNote: null,
         n1522RegionLabel: 'Rete nazionale 1522 e risorse antiviolenza',
         n1522Eyebrow: 'Rete Nazionale Antiviolenza e Stalking · 1522',
         n1522Title: 'Supporto gratuito h24, chat anonima e tutele concrete',
@@ -67,7 +67,6 @@ const SOS_COPY = {
         eyebrow: 'SOS Centre',
         title: 'Emergency services first. Digital protocols second.',
         intro: 'Busssola is not the police, Carabinieri or emergency medical services. If someone is in immediate danger in Italy, the only thing to do is call 112. The protocols below are for situations where there is no immediate physical danger.',
-        courtesyNote: 'This is a courtesy translation. The official Italian sources prevail. Emergency numbers 112, 1522 and 114 work across Italy.',
         n1522RegionLabel: 'National 1522 helpline and anti-violence support',
         n1522Eyebrow: 'National Anti-Violence & Stalking Helpline · 1522',
         n1522Title: 'Free 24/7 support (including English), anonymous chat & legal protections',
@@ -154,11 +153,7 @@ export function SosPageView({ locale = 'it' }: { locale?: Locale }) {
                     {copy.title}
                 </h1>
                 <p className="text-lg text-secondary leading-relaxed">{copy.intro}</p>
-                {copy.courtesyNote && (
-                    <p className="text-xs font-medium text-muted border border-border bg-surface rounded-lg px-3 py-2 inline-block">
-                        {copy.courtesyNote}
-                    </p>
-                )}
+                <AiNote />
             </header>
 
             <SecurityAlertBanner variant="sos" locale={locale} />

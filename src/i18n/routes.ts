@@ -2,7 +2,6 @@ import type { CategoryID } from '@/types'
 import { SITE_URL, withTrailingSlash } from '@/lib/seo-core'
 import type { Locale } from './locales'
 import { TIP_ROUTE_CONFIG } from '@/data/en/tips/routeConfig'
-import { EN_TIPS_MAP } from '@/data/en/tips'
 import { NEWS_EN_SLUGS } from '@/data/en/news/routeConfig'
 
 export type StaticRouteKey =
@@ -1897,13 +1896,14 @@ export const TEMPLATE_ROUTES: Record<string, DynamicSlugMapping> = {
         publishedEn: true,
     },
 }
+/** I testi inglesi non si importano qui (peserebbero su ogni pagina): `validate-i18n` controlla che esistano. */
 export const TIP_ROUTES: Record<string, DynamicSlugMapping> = Object.fromEntries(
     Object.entries(TIP_ROUTE_CONFIG).map(([itSlug, cfg]) => [
         itSlug,
         {
             itPath: `/tips/${itSlug}/`,
             enPath: `/en/tips/${cfg.enSlug}/`,
-            publishedEn: cfg.publishedEn && Boolean(EN_TIPS_MAP[itSlug]),
+            publishedEn: cfg.publishedEn,
         },
     ]),
 )
@@ -2067,15 +2067,18 @@ export function getLanguageSwitchTarget(
         return { href: clean, translated: true, isFallbackHome: false }
     }
 
+    // La pagina «non trovata» risponde a qualsiasi indirizzo sbagliato: da lì si va alla home dell’altra lingua.
+    const isNotFound = clean === STATIC_ROUTES.notFound404.it || clean === STATIC_ROUTES.notFound404.en
+
     if (targetLocale === 'en') {
-        const pair = BY_IT.get(clean)
+        const pair = isNotFound ? undefined : BY_IT.get(clean)
         if (pair?.publishedEn) {
             return { href: pair.en, translated: true, isFallbackHome: false }
         }
         return { href: STATIC_ROUTES.home.en, translated: false, isFallbackHome: true }
     }
 
-    const pair = BY_EN.get(clean)
+    const pair = isNotFound ? undefined : BY_EN.get(clean)
     if (pair) {
         return { href: pair.it, translated: true, isFallbackHome: false }
     }

@@ -60,20 +60,6 @@ export const EN_MODULO_08B: EnglishModuleTranslation = {
                 'Child protection organisations (Save the Children)',
             ],
             checklist: ['Past posts audited', 'Intimate images removed', 'Audience limited to friends', 'Child consulted'],
-            faqs: [
-                {
-                    q: '“Sharenting: A Digital Identity Without Consent”: what is the commonest mistake to avoid?',
-                    a: 'Do not publish a photo your child has asked you to take down: their refusal comes first.',
-                },
-                {
-                    q: '“Sharenting: A Digital Identity Without Consent”: who can I ask for help?',
-                    a: 'You can turn to: the Garante Privacy (removal of children’s photos); the Polizia Postale; child protection organisations (Save the Children) — especially if your child’s photos appear on sites, forums or profiles you do not know.',
-                },
-                {
-                    q: '“Sharenting: A Digital Identity Without Consent”: what is the first step?',
-                    a: 'List every place where your child’s photos appear, family group chats included.',
-                },
-            ],
             sources: [
                 {
                     title: 'Sharenting handbook',

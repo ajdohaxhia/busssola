@@ -6,20 +6,6 @@ const homeMetadataBase = buildSeoMetadata({
     title: 'Dal dubbio alla pratica ufficiale',
     description: SITE_DESCRIPTION,
     path: '/',
-    keywords: [
-        'come fare ISEE',
-        '730 2026 precompilato',
-        'secondo acconto imposte 2026',
-        'rottamazione quater 2026',
-        'domanda NASpI INPS',
-        'cambio residenza online ANPR',
-        'come richiedere SPID gratis',
-        'IT-Wallet app IO',
-        'CIE carta identità elettronica',
-        'guida civica italia',
-        'riconoscere truffe phishing',
-        'riscaldamento orari e regole',
-    ],
 })
 
 export const metadata: Metadata = {

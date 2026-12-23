@@ -42,8 +42,8 @@ export function Footer() {
                         </LocalizedLink>
                         <p className="text-white/60 text-sm leading-relaxed max-w-xs">
                             {locale === 'en'
-                                ? `${siteStats.guidesCount} Italian civic guides, ${siteStats.templatesCount} templates and verified updates. ${dict.footer.summarySuffix}`
-                                : `${siteStats.guidesCount} guide, ${siteStats.templatesCount} modelli e ${siteStats.newsCount} novità verificate. ${dict.footer.summarySuffix}`}
+                                ? `${siteStats.guidesCount} Italian civic guides, ${siteStats.templatesCount} templates and news updates with official sources. ${dict.footer.summarySuffix}`
+                                : `${siteStats.guidesCount} guide, ${siteStats.templatesCount} modelli e ${siteStats.newsCount} novità con le fonti ufficiali. ${dict.footer.summarySuffix}`}
                         </p>
                         <div className="flex gap-3">
                             <a href={siteStats.githubUrl} target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="p-2 rounded-md border border-white/10 hover:bg-white/10">

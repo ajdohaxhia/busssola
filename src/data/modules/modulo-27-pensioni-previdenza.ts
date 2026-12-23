@@ -122,7 +122,7 @@ export const modulo_27_pensioni_previdenza: Module = {
                     'Se hai presentato la verifica delle condizioni, segui l’esito nell’area riservata INPS o con il patronato. Le domande inviate dopo il 15 luglio (entro il 30 novembre 2026) valgono solo se restano risorse e l’esito arriva entro il 31 dicembre 2026.',
                     'Se hai già tutti i requisiti e hai smesso di lavorare, presenta anche la domanda di APE sociale, senza aspettare l’esito: l’indennità decorre dal mese successivo alla domanda, quindi ogni mese di ritardo è un rateo perso.',
                     'Non hai inviato la verifica? Per il 2026 non si può più fare. La sperimentazione termina il 31 dicembre 2026.',
-                    'Il disegno di legge di bilancio 2027 propone di prorogarla al 31 dicembre 2027, con almeno 63 anni e 6 mesi di età: vale solo se approvato e pubblicato in Gazzetta Ufficiale.',
+                    'La legge di bilancio 2027 approvata dalla Camera il 22 dicembre, ora al Senato, la prorogherebbe al 31 dicembre 2027 con almeno 63 anni e 6 mesi di età: vale solo quando sarà pubblicata in Gazzetta Ufficiale.',
                     'Se la proroga diventa legge, attendi il messaggio INPS con le scadenze 2027 e ricontrolla i contributi sull’estratto conto.',
                 ],
                 commonErrors: [
@@ -153,10 +153,10 @@ export const modulo_27_pensioni_previdenza: Module = {
                     { title: 'APE sociale: verifica dei requisiti (scheda del servizio)', organization: 'INPS', url: 'https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.ape-sociale---anticipo-pensionistico---verifica-requisiti.html', type: 'official', usedFor: 'Decorrenza, riduzione per le madri e requisiti contributivi', lastCheckedAt: '2026-12-21' },
                     { title: 'DPCM 88/2017, art. 4: domande presentate dopo le scadenze', organization: 'Normattiva', url: 'https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.del.consiglio.dei.ministri:2017-05-23;88~art4', type: 'official', usedFor: 'Domande tardive e risorse disponibili', lastCheckedAt: '2026-12-21' },
                     { title: 'DPCM 88/2017, art. 6: comunicazione degli esiti', organization: 'Normattiva', url: 'https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.del.consiglio.dei.ministri:2017-05-23;88~art6', type: 'official', usedFor: 'Esito delle domande tardive entro il 31 dicembre', lastCheckedAt: '2026-12-21' },
-                    { title: 'Disegno di legge di bilancio 2027 (A.C. 3174-bis, testo della Commissione)', organization: 'Camera dei deputati', url: 'https://documenti.camera.it/leg19/pdl/pdf/leg.19.pdl.camera.3174-bis_AR.19PDL0229110.pdf', type: 'official', usedFor: 'Proposta di proroga al 2027', lastCheckedAt: '2026-12-21' },
+                    { title: 'Legge di bilancio 2027: sintesi del testo per l’Aula (A.C. 3174-bis-A)', organization: 'Camera dei deputati', url: 'https://documenti.camera.it/leg19/dossier/pdf/ID0016d.pdf', type: 'official', usedFor: 'Proroga al 2027, non ancora in vigore', lastCheckedAt: '2026-12-23' },
                 ],
             }),
-            lastReviewedAt: '2026-12-21',
+            lastReviewedAt: '2026-12-23',
         },
         published({
             id: 'estratto-contributivo-inps',

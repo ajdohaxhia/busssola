@@ -3,15 +3,15 @@ import { JsonLd } from '@/components/seo/JsonLd'
 import { absoluteUrl, breadcrumbStructuredData } from '@/lib/seo-core'
 import { buildSeoMetadata } from '@/lib/seo'
 import { getItalianOnlyTips, getPublishedEnglishTips } from '@/data/en/tips'
+import { tipCards } from '@/lib/tipCards'
 import { TipsCatalogClient } from '@/app/(it)/tips/TipsCatalogClient'
 
 export const metadata: Metadata = buildSeoMetadata({
     title: 'Civic life hacks: lawful shortcuts for Italy',
     description:
-        'Practical, lawful tips to save time with Italian public services, documents, bills, home and digital security, with verified official sources.',
+        'Practical, lawful tips to save time with Italian public services, documents, bills, home and digital security, with links to the official sources.',
     path: '/en/tips/',
     locale: 'en',
-    keywords: ['Italy life hacks', 'Italian bureaucracy tips', 'save time public services Italy', 'digital safety tips Italy'],
 })
 
 export default function EnglishTipsPage() {
@@ -39,7 +39,7 @@ export default function EnglishTipsPage() {
     return (
         <>
             <JsonLd data={schema} />
-            <TipsCatalogClient locale="en" tips={tips} italianOnlyTips={italianOnlyTips} />
+            <TipsCatalogClient locale="en" tips={tipCards(tips)} italianOnlyTips={italianOnlyTips} />
         </>
     )
 }

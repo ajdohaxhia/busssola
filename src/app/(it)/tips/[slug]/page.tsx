@@ -1,7 +1,7 @@
 import { LIFE_HACKS } from '@/data/life-hacks'
 import { notFound } from 'next/navigation'
 import { Metadata } from 'next'
-import TipDetailClient from './TipDetailClient'
+import { TipDetail } from '@/components/tips/TipDetail'
 import { tipMetadata, tipStructuredData } from '@/lib/seo'
 import { JsonLd } from '@/components/seo/JsonLd'
 
@@ -32,7 +32,7 @@ export default async function TipDetailPage({ params }: PageProps) {
     return (
         <>
             <JsonLd data={tipStructuredData(hack) as Record<string, unknown>} />
-            <TipDetailClient hack={hack} />
+            <TipDetail hack={hack} />
         </>
     )
 }

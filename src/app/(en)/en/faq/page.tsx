@@ -9,7 +9,6 @@ export const metadata: Metadata = buildSeoMetadata({
     description: EN_FAQ_PAGE.seoDescription,
     path: STATIC_ROUTES.faq.en,
     locale: 'en',
-    keywords: EN_FAQ_PAGE.keywords,
 })
 
 export default function EnglishFaqPage() {

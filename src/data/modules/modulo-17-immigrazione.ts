@@ -282,27 +282,27 @@ export const modulo_17_immigrazione: Module = {
             audience: ['stranieri'],
             level: 'base',
             estimatedMinutes: 8,
-            summary: 'Guida alla compilazione dei moduli (Modello 1 e 2) contenuti nel kit giallo di Poste Italiane.',
+            summary: 'Come compilare i moduli del kit delle Poste per chiedere o rinnovare il permesso di soggiorno, quanto costa e che cosa succede dopo la spedizione.',
             status: 'published',
             qualityGatePassed: true,
-            lastReviewedAt: '2026-05-16',
-            synthesis: 'Il "kit giallo" è il pacchetto di moduli da compilare per la maggior parte delle richieste di soggiorno. Include il Modulo 1 (dati anagrafici) e il Modulo 2 (dati lavorativi). Va spedito tramite Sportello Amico di Poste Italiane.',
+            lastReviewedAt: '2026-12-23',
+            synthesis: 'Il kit è la busta con la striscia gialla che si ritira alle Poste per molti tipi di permesso di soggiorno. Contiene due moduli: il primo è obbligatorio, il secondo serve a chi ha un reddito o chiede un permesso per lavoro. Si consegna in un ufficio postale con Sportello Amico.',
             prerequisites: ['Kit ritirato in posta', 'Penna nera', 'Codice Fiscale'],
             whenToDo: 'Ogni volta che devi richiedere o rinnovare un permesso tramite Poste.',
             doNow: [
-                'Scrivi in stampatello e usa solo penna nera.',
-                'Compila il Modulo 1 con i tuoi dati anagrafici e del passaporto.',
-                'Compila il Modulo 2 se richiedi il permesso per motivi di lavoro.',
-                'Non incollare la marca da bollo sul modulo (va solo mostrata o applicata nell\'apposito spazio senza coprire dati).',
-                'Consegna il kit aperto all\'impiegato postale per il controllo.'
+                'Scrivi in stampatello e usa solo una penna nera.',
+                'Compila il Modulo 1 con i tuoi dati e quelli del passaporto: è obbligatorio per tutti.',
+                'Compila il Modulo 2 solo se hai un reddito o chiedi un permesso per lavoro.',
+                'Applica la marca da bollo da 16 euro nello spazio indicato, senza coprire i dati.',
+                'Porta il kit aperto in un ufficio postale con Sportello Amico: l’impiegato lo controlla prima della spedizione.',
             ],
             steps: [
-                'Scrivi in stampatello e usa solo penna nera.',
-                'Compila il Modulo 1 con i tuoi dati anagrafici e del passaporto.',
-                'Compila il Modulo 2 se richiedi il permesso per motivi di lavoro.',
-                'Non incollare la marca da bollo sul modulo (va solo mostrata o applicata nell\'apposito spazio senza coprire dati).',
-                'Consegna il kit aperto all\'impiegato postale per il controllo.',
-                'Dopo la spedizione presentati in Questura all\'appuntamento fissato, con passaporto e foto, e ritira il permesso quando è pronto.'
+                'Scrivi in stampatello e usa solo una penna nera.',
+                'Compila il Modulo 1 con i tuoi dati e quelli del passaporto: è obbligatorio per tutti.',
+                'Compila il Modulo 2 solo se hai un reddito o chiedi un permesso per lavoro.',
+                'Applica la marca da bollo da 16 euro nello spazio indicato, senza coprire i dati.',
+                'Porta il kit aperto in un ufficio postale con Sportello Amico: l’impiegato lo controlla prima della spedizione.',
+                'Allo sportello ricevi la ricevuta e la data dell’appuntamento in Questura: presentati con passaporto e fotografie, poi ritira il permesso quando è pronto.',
             ],
             dontDo: [
                 'Non inserire documenti originali nel kit (solo fotocopie).',
@@ -326,7 +326,7 @@ export const modulo_17_immigrazione: Module = {
             ],
             whereToDo: 'A casa per la compilazione, in Posta per l\'invio.',
             timeToComplete: '30-45 minuti.',
-            practicalDisclaimer: 'Il costo della spedizione assicurata è di circa 30 euro, oltre ai contributi per il permesso.',
+            practicalDisclaimer: 'Non tutti i permessi si chiedono con il kit: alcuni si chiedono solo in Questura. L’elenco aggiornato è sul sito della Polizia di Stato.',
             sources: [
                 {
                     title: 'Istruzioni compilazione moduli',
@@ -351,7 +351,31 @@ export const modulo_17_immigrazione: Module = {
                     type: 'official',
                     usedFor: 'Procedura e requisiti',
                     lastCheckedAt: '2026-10-16'
-                }
+                },
+                {
+                    title: 'Permesso di soggiorno: come, dove e quanto costa',
+                    organization: 'Polizia di Stato',
+                    url: 'https://www.poliziadistato.it/articolo/come-dove-e-quanto-costa',
+                    type: 'official',
+                    usedFor: 'Costi, moduli del kit e familiari.',
+                    lastCheckedAt: '2026-12-23',
+                },
+                {
+                    title: 'Il rilascio del permesso di soggiorno',
+                    organization: 'Polizia di Stato',
+                    url: 'https://www.poliziadistato.it/articolo/225',
+                    type: 'official',
+                    usedFor: 'Termini, contributo e lavoro in attesa del permesso.',
+                    lastCheckedAt: '2026-12-23',
+                },
+                {
+                    title: 'Il rinnovo del permesso di soggiorno',
+                    organization: 'Polizia di Stato',
+                    url: 'https://www.poliziadistato.it/articolo/il-rinnovo',
+                    type: 'official',
+                    usedFor: 'Quando chiedere il rinnovo.',
+                    lastCheckedAt: '2026-12-23',
+                },
             ],
             checklist: [
                 'Modulo 1 compilato',
@@ -361,7 +385,25 @@ export const modulo_17_immigrazione: Module = {
                 'Bollettino pagato',
                 'Busta aperta'
             ],
-            relatedGlossaryTerms: ['Sportello Amico', 'Ricevuta assicurata', 'Marca da bollo']
+            relatedGlossaryTerms: ['Sportello Amico', 'Ricevuta assicurata', 'Marca da bollo'],
+            faqs: [
+                {
+                    q: 'Quanto costa in tutto?',
+                    a: 'Di solito 16 euro di marca da bollo, 30 euro per la spedizione, 30,46 euro per la tessera elettronica (permessi oltre 90 giorni) e un contributo di 40, 50 o 100 euro, secondo la durata e il tipo di permesso. I minori di 18 anni e chi chiede asilo non pagano il contributo.',
+                },
+                {
+                    q: 'Entro quando va spedito?',
+                    a: 'Per il primo permesso entro 8 giorni lavorativi dall’ingresso in Italia. Per il rinnovo almeno 60 giorni prima della scadenza.',
+                },
+                {
+                    q: 'Posso lavorare mentre aspetto?',
+                    a: 'Sì, se hai chiesto un permesso per lavoro o il rinnovo di un permesso che consente di lavorare, finché la Questura non comunica che ci sono ostacoli. Conserva la ricevuta delle Poste.',
+                },
+                {
+                    q: 'Serve un kit per ogni familiare?',
+                    a: 'Sì, una busta e un modulo per ciascuno, tranne i figli sotto i 14 anni.',
+                },
+            ],
         },
         {
             id: 'residenza-stranieri',

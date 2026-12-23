@@ -9,7 +9,6 @@ export const metadata: Metadata = buildSeoMetadata({
     description: EN_THIRTEENTH_MONTH_TOOL.seoDescription,
     path: STATIC_ROUTES.toolThirteenthMonth.en,
     locale: 'en',
-    keywords: [...EN_THIRTEENTH_MONTH_TOOL.keywords],
 })
 
 export default function EnglishThirteenthMonthCalculatorPage() {

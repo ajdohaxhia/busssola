@@ -66,24 +66,6 @@ export const EN_MODULO_02: EnglishModuleTranslation = {
                     usedFor: 'Security standard',
                 },
             ],
-            faqs: [
-                {
-                    q: '“How to Create Strong Passwords”: how long does it take?',
-                    a: 'Indicative time: 5 minutes.',
-                },
-                {
-                    q: '“How to Create Strong Passwords”: how much does it cost?',
-                    a: 'Free.',
-                },
-                {
-                    q: '“How to Create Strong Passwords”: what is the commonest mistake to avoid?',
-                    a: 'Using the same password everywhere.',
-                },
-                {
-                    q: '“How to Create Strong Passwords”: what should I have ready?',
-                    a: 'A sheet of paper (only to note the master password temporarily); an account to protect.',
-                },
-            ],
         },
         '2fa-activation': {
             id: '2fa-activation',
@@ -133,24 +115,6 @@ export const EN_MODULO_02: EnglishModuleTranslation = {
                     title: 'Account Security Guidelines (in Italian)',
                     organization: 'National Cybersecurity Agency (ACN)',
                     usedFor: '2FA methodology',
-                },
-            ],
-            faqs: [
-                {
-                    q: '“How to Enable 2FA”: how long does it take?',
-                    a: 'Estimated time: 10 minutes.',
-                },
-                {
-                    q: '“How to Enable 2FA”: how much does it cost?',
-                    a: 'Free.',
-                },
-                {
-                    q: '“How to Enable 2FA”: what is the commonest mistake to avoid?',
-                    a: 'Uninstalling the authenticator app before saving your backup recovery codes.',
-                },
-                {
-                    q: '“How to Enable 2FA”: what should I have ready?',
-                    a: 'Authenticator app (e.g. Google Authenticator, Bitwarden, Authy); smartphone.',
                 },
             ],
         },
@@ -205,24 +169,6 @@ export const EN_MODULO_02: EnglishModuleTranslation = {
                     title: 'Passkeys (WebAuthn)',
                     organization: 'FIDO Alliance',
                     usedFor: 'Technical standard explanation',
-                },
-            ],
-            faqs: [
-                {
-                    q: '“How to Use Passkeys”: how long does it take?',
-                    a: 'Estimated time: 5 minutes.',
-                },
-                {
-                    q: '“How to Use Passkeys”: how much does it cost?',
-                    a: 'Free.',
-                },
-                {
-                    q: '“How to Use Passkeys”: what is the commonest mistake to avoid?',
-                    a: 'Thinking losing your phone means losing your account permanently (Passkeys sync encrypted inside your Google or Apple cloud).',
-                },
-                {
-                    q: '“How to Use Passkeys”: what should I have ready?',
-                    a: 'Smartphone signed in to your account; modern smartphone with biometric lock enabled; compatible service account (Google, Apple, Microsoft, Amazon).',
                 },
             ],
         },

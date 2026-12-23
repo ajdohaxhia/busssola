@@ -1,32 +1,34 @@
-'use client'
+import type { Lesson, Module } from '@/types'
+import Link from 'next/link'
+import { AlertTriangle, ArrowRight, CheckCircle2, ChevronLeft, ChevronRight, Clock, ExternalLink, Users } from 'lucide-react'
 
-import { motion, useScroll, useSpring } from 'framer-motion'
-import { triggerConfetti } from '@/lib/confetti'
-import { toast } from 'sonner'
-import { Module, Lesson } from '@/types'
-import { AlertTriangle, ArrowRight, CheckCircle2, ChevronLeft, ChevronRight, Clock, Copy, ExternalLink, Printer, Users } from 'lucide-react'
-
-import { useGameStore } from '@/store/useGameStore'
 import { ReadingWidth } from '@/components/ui/ReadingWidth'
+import { AiNote } from '@/components/ui/AiNote'
+import { Disclaimers } from '@/components/ui/Disclaimers'
 import { Button } from '@/components/ui/Button'
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs'
 import { LocalizedLink } from '@/components/ui/LocalizedLink'
 import { ALL_MODULES } from '@/data/modules/index'
 import { OFFICIAL_SOURCES } from '@/data/officialSources'
+import { disclaimersForLesson } from '@/data/editorial/disclaimers'
 import { InfoBox, WarningBox, DontDoBox } from '@/components/ui/Boxes'
-import { lessonPath, lessonPathByIndex } from '@/lib/lessonPath'
+import { glossaryEntry } from '@/lib/glossary'
+import { lessonPath } from '@/lib/lessonPath'
 import { displayModuleTitle } from '@/lib/moduleTitle'
 import { formatAudience } from '@/lib/audience'
+import { CompleteLessonLink, CopyLinkButton, PrintGuideButton, ReadingProgress } from '@/components/lessons/LessonActions'
 import { LessonQuickAnswer, LessonWhatYouNeed, LessonHelp } from '@/components/lessons/LessonSections'
 import type { Locale } from '@/i18n/locales'
+import { resolveStaticRoute } from '@/i18n/routes'
 import { EN_OFFICIAL_SOURCE_LABELS, type LocalizedLesson } from '@/data/en/types'
 import { getEnglishModuleTranslation } from '@/data/en/modules'
 
-interface LessonReaderClientProps {
+interface LessonReaderProps {
     currentModule: Module
-    lessonIndex: number
+    /** Guida da mostrare: in inglese, già unita alla traduzione. */
+    lesson: Lesson | LocalizedLesson
     locale?: Locale
-    localizedLesson?: LocalizedLesson
+    /** Solo inglese: guide del modulo già pubblicate in inglese. */
     publishedLessonIds?: string[]
 }
 
@@ -53,22 +55,10 @@ const EN_CATEGORY_NAMES: Record<string, string> = {
     giustizia: 'Justice',
 }
 
-export default function LessonReaderClient({
-    currentModule,
-    lessonIndex,
-    locale = 'it',
-    localizedLesson,
-    publishedLessonIds,
-}: LessonReaderClientProps) {
+/** Pagina di una guida. È un componente server: al browser arrivano l’HTML e le poche azioni di `LessonActions`. */
+export function LessonReader({ currentModule, lesson, locale = 'it', publishedLessonIds }: LessonReaderProps) {
     const isEn = locale === 'en'
-    const { completeLesson, completeModule } = useGameStore()
-
-    const { scrollYProgress } = useScroll()
-    const scaleX = useSpring(scrollYProgress, {
-        stiffness: 100,
-        damping: 30,
-        restDelta: 0.001,
-    })
+    const currentLesson: LocalizedLesson = lesson
 
     const basePublishedLessons = currentModule.lessons.filter(
         (l) => l.status === 'published' && l.qualityGatePassed,
@@ -78,12 +68,12 @@ export default function LessonReaderClient({
             ? basePublishedLessons.filter((l) => publishedLessonIds.includes(l.id))
             : basePublishedLessons
 
-    const currentLesson: LocalizedLesson =
-        localizedLesson ?? (currentModule.lessons[lessonIndex] as Lesson)
-
     const publishedIndex = publishedLessons.findIndex((l) => l.id === currentLesson.id) + 1
     const totalPublished = publishedLessons.length
     const isLastLesson = publishedIndex === totalPublished
+    const glossaryTerms = (currentLesson.relatedGlossaryTerms ?? [])
+        .map((term) => glossaryEntry(term, locale))
+        .filter((entry) => entry !== null)
 
     if (currentLesson.status !== 'published' || !currentLesson.qualityGatePassed) {
         return (
@@ -112,34 +102,10 @@ export default function LessonReaderClient({
 
     const prevPublished = publishedIndex > 1 ? publishedLessons[publishedIndex - 2] : undefined
     const nextPublished = !isLastLesson ? publishedLessons[publishedIndex] : undefined
-    const prevPath = prevPublished
-        ? lessonPathByIndex(currentModule, currentModule.lessons.findIndex((l) => l.id === prevPublished.id))
-        : undefined
-    const nextPath = nextPublished
-        ? lessonPathByIndex(currentModule, currentModule.lessons.findIndex((l) => l.id === nextPublished.id))
-        : undefined
     const enModule = isEn ? getEnglishModuleTranslation(currentModule.id) : undefined
     const lessonTitle = (lessonId: string, fallback: string) =>
         enModule?.lessons[lessonId]?.title ?? enModule?.italianOnlyLessons?.[lessonId]?.title ?? fallback
     const moduleTitle = enModule?.title ?? displayModuleTitle(currentModule.title)
-
-    // Il link porta alla lezione successiva; qui segniamo solo i progressi.
-    const markCompleted = () => {
-        completeLesson(currentModule.id, currentLesson.id)
-        toast.success(isEn ? 'Guide completed!' : 'Lezione Completata!', {
-            position: 'top-center',
-            duration: 2000,
-        })
-        if (isLastLesson) {
-            completeModule(currentModule.id)
-            triggerConfetti()
-        }
-    }
-
-    const copyToClipboard = (text: string) => {
-        navigator.clipboard.writeText(text)
-        toast.success(isEn ? 'Link copied to clipboard' : 'Link copiato negli appunti')
-    }
 
     const categoryBadgeLabel = isEn
         ? EN_CATEGORY_NAMES[currentModule.category ?? ''] ?? currentModule.category?.replace('-', ' ')
@@ -150,12 +116,7 @@ export default function LessonReaderClient({
 
     return (
         <div className="pb-8 text-left print:pb-0 print:bg-white">
-            {/* Avanzamento della lettura, subito sotto la barra in alto */}
-            <motion.div
-                className="fixed top-16 left-0 right-0 z-40 h-0.5 origin-left bg-accent print:hidden"
-                style={{ scaleX }}
-                aria-hidden="true"
-            />
+            <ReadingProgress />
 
             <ReadingWidth className="space-y-10 pt-6 md:pt-8 print:space-y-6 print:pt-0">
                 <Breadcrumbs
@@ -185,19 +146,9 @@ export default function LessonReaderClient({
                         <span className="inline-flex items-center gap-1.5">
                             <Users className="h-4 w-4" aria-hidden="true" /> {formatAudience(currentLesson.audience, isEn ? 'en' : 'it')}
                         </span>
-                        <button
-                            type="button"
-                            onClick={() => window.print()}
-                            className="inline-flex items-center gap-1.5 rounded-md px-1 hover:text-foreground"
-                        >
-                            <Printer className="h-4 w-4" aria-hidden="true" /> {isEn ? 'Print guide' : 'Stampa guida'}
-                        </button>
+                        <PrintGuideButton />
                     </div>
-                    {isEn && (
-                        <p className="rounded-lg border border-border bg-surface px-4 py-2 text-xs text-muted print:block">
-                            This is a courtesy translation. The official Italian sources prevail.
-                        </p>
-                    )}
+                    <AiNote checkedAt={currentLesson.lastReviewedAt} />
                 </header>
 
                 {/* Avvisi in cima */}
@@ -283,15 +234,7 @@ export default function LessonReaderClient({
                                                 <p className="text-xs font-semibold text-accent">{ente}</p>
                                                 <h4 className="font-semibold leading-snug text-foreground">{label}</h4>
                                             </div>
-                                            <button
-                                                type="button"
-                                                aria-label={isEn ? 'Copy official link' : 'Copia link ufficiale'}
-                                                title={isEn ? 'Copy official link' : 'Copia link ufficiale'}
-                                                onClick={() => copyToClipboard(url)}
-                                                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-border text-secondary hover:text-foreground print:hidden"
-                                            >
-                                                <Copy className="h-4 w-4" aria-hidden="true" />
-                                            </button>
+                                            <CopyLinkButton url={url} />
                                         </div>
                                         {ol.useWhen && <p className="mt-2 text-sm leading-relaxed text-secondary">{ol.useWhen}</p>}
                                         {beforeOpening.length > 0 && (
@@ -390,21 +333,20 @@ export default function LessonReaderClient({
                 )}
 
                 {/* Termini del glossario */}
-                {currentLesson.relatedGlossaryTerms && currentLesson.relatedGlossaryTerms.length > 0 && (
+                {glossaryTerms.length > 0 && (
                     <section className="space-y-3 print:hidden">
                         <h3 className="text-lg font-display font-semibold text-foreground">
                             {isEn ? 'Key terms to know' : 'Termini da conoscere'}
                         </h3>
                         <div className="flex flex-wrap gap-2">
-                            {currentLesson.relatedGlossaryTerms.map((term, i) => (
-                                <LocalizedLink
-                                    href={`/glossario?query=${term}`}
-                                    locale={locale}
-                                    key={i}
+                            {glossaryTerms.map(({ term, id }) => (
+                                <Link
+                                    href={`${resolveStaticRoute('glossary', locale).href}#${id}`}
+                                    key={id}
                                     className="inline-flex items-center gap-1 rounded-full border border-border bg-surface px-3 py-1 text-sm text-foreground hover:border-foreground/40"
                                 >
                                     {term} <ArrowRight className="h-3 w-3 text-muted" aria-hidden="true" />
-                                </LocalizedLink>
+                                </Link>
                             ))}
                         </div>
                     </section>
@@ -451,9 +393,9 @@ export default function LessonReaderClient({
                     aria-label={isEn ? 'Guides in this module' : 'Lezioni di questo modulo'}
                     className="grid grid-cols-1 gap-3 border-t border-border pt-6 sm:grid-cols-2 print:hidden"
                 >
-                    {prevPublished && prevPath ? (
+                    {prevPublished ? (
                         <LocalizedLink
-                            href={prevPath}
+                            href={lessonPath(currentModule.id, prevPublished)}
                             locale={locale}
                             className="group flex min-w-0 items-center gap-3 rounded-lg border border-border p-4 hover:border-foreground/30"
                         >
@@ -468,11 +410,12 @@ export default function LessonReaderClient({
                     ) : (
                         <span className="hidden sm:block" />
                     )}
-                    {nextPublished && nextPath ? (
-                        <LocalizedLink
-                            href={nextPath}
-                            locale={locale}
-                            onClick={markCompleted}
+                    {nextPublished ? (
+                        <CompleteLessonLink
+                            href={lessonPath(currentModule.id, nextPublished)}
+                            moduleId={currentModule.id}
+                            lessonId={currentLesson.id}
+                            isLastLesson={isLastLesson}
                             className="group flex min-w-0 items-center justify-end gap-3 rounded-lg bg-foreground p-4 text-right text-background hover:bg-primary-hover"
                         >
                             <span className="min-w-0">
@@ -480,59 +423,45 @@ export default function LessonReaderClient({
                                 <span className="block truncate font-semibold">{lessonTitle(nextPublished.id, nextPublished.title)}</span>
                             </span>
                             <ChevronRight className="h-5 w-5 shrink-0" aria-hidden="true" />
-                        </LocalizedLink>
+                        </CompleteLessonLink>
                     ) : (
-                        <LocalizedLink
+                        <CompleteLessonLink
                             href={`/moduli/${currentModule.id}/`}
-                            locale={locale}
-                            onClick={markCompleted}
+                            moduleId={currentModule.id}
+                            lessonId={currentLesson.id}
+                            isLastLesson={isLastLesson}
                             className="flex items-center justify-center gap-2 rounded-lg bg-success p-4 font-semibold text-white hover:opacity-90"
                         >
                             {isEn ? 'Module Completed' : 'Modulo Completato'}
                             <CheckCircle2 className="h-5 w-5" aria-hidden="true" />
-                        </LocalizedLink>
+                        </CompleteLessonLink>
                     )}
                 </nav>
 
-                {/* Fonti, revisione e avvertenze */}
+                {/* Fonti e avvertenze */}
                 <footer className="space-y-4 border-t border-border pt-6 text-sm text-muted">
-                    <div className="flex flex-wrap gap-2">
-                        {currentLesson.sources.map((source, i) => (
-                            <a
-                                key={i}
-                                href={source.url}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="rounded-md border border-border px-2.5 py-1 text-xs hover:border-foreground/30 hover:text-foreground"
-                            >
-                                {isEn ? `Source: ${source.organization} (in Italian)` : `Fonte: ${source.organization}`}
-                            </a>
-                        ))}
-                    </div>
-                    <p className="text-xs">
-                        {isEn ? `Last Reviewed: ${currentLesson.lastReviewedAt}` : `Ultima Revisione: ${currentLesson.lastReviewedAt}`}
-                    </p>
-                    <div className="space-y-2 text-xs leading-relaxed">
-                        {isEn ? (
-                            <>
-                                {currentLesson.category === 'sanita' && (
-                                    <p>
-                                        Purely educational and informational content. It does not constitute a medical diagnosis or psychotherapeutic treatment. In the event of acute psychological distress or emergencies, contact 112 or Telefono Amico (02 2327 2327).
-                                    </p>
-                                )}
-                                {currentLesson.category === 'soldi' && (
-                                    <p>
-                                        Busssola’s content is formulated for educational and informational purposes and does not in any way constitute personalised financial advice pursuant to Italy’s Consolidated Law on Finance (TUF). Before making investment decisions, assess your risk profile or consult an independent adviser registered with OCF.
-                                    </p>
-                                )}
-                                <p>
-                                    Busssola is an independent civic guide and does not replace official Italian Public Administration counters or professional legal assistance. This is a courtesy translation; the official Italian sources prevail.
-                                </p>
-                            </>
-                        ) : (
-                            <p>Busssola non è un sito ufficiale della Pubblica Amministrazione. Questa guida ha scopo informativo. Verifica sempre le procedure sui portali ufficiali prima di intraprendere azioni legali, fiscali o amministrative.</p>
-                        )}
-                    </div>
+                    <section aria-labelledby="fonti" className="space-y-2">
+                        <h2 id="fonti" className="font-display text-lg font-semibold text-foreground">
+                            {isEn ? 'Sources' : 'Fonti'}
+                        </h2>
+                        <ul className="space-y-2">
+                            {currentLesson.sources.map((source, i) => (
+                                <li key={i}>
+                                    <a
+                                        href={source.url}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        hrefLang={isEn ? 'it' : undefined}
+                                        className="text-foreground underline underline-offset-4 hover:text-primary"
+                                    >
+                                        {isEn && !source.title.includes('in Italian') ? `${source.title} (in Italian)` : source.title}
+                                    </a>
+                                    {!source.title.toLowerCase().includes(source.organization.toLowerCase()) && ` · ${source.organization}`}
+                                </li>
+                            ))}
+                        </ul>
+                    </section>
+                    <Disclaimers ids={disclaimersForLesson(currentModule.id, currentLesson.category)} locale={locale} />
                 </footer>
             </ReadingWidth>
         </div>

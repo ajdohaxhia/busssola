@@ -47,11 +47,6 @@ export const EN_MODULO_06: EnglishModuleTranslation = {
             askHelpWhen: ['If the break-up involves domestic violence: contact a specialist centre BEFORE changing passwords.'],
             whoCanHelp: ['1522 - Anti-violence helpline', 'Apple Personal Safety guide and Google Account Security Checkup', 'Family lawyer'],
             checklist: ['Leave family groups', 'Change shared passwords', 'Check cloud photos', 'Check smart-home apps'],
-            faqs: [
-                { q: '“Ex-partners and shared accounts”: what is the most common mistake to avoid?', a: 'Do not underestimate “secondary” accounts (for example the thermostat or home camera app).' },
-                { q: '“Ex-partners and shared accounts”: who can I ask for help?', a: 'You can contact: 1522 - Anti-violence helpline; the Apple Personal Safety guide and Google Account Security Checkup; a family lawyer. Ask above all if the break-up involves domestic violence: contact a specialist centre BEFORE changing passwords.' },
-                { q: '“Ex-partners and shared accounts”: what is the first step?', a: 'Leave the family groups (Apple/Google) if you are not the organiser.' },
-            ],
             sources: [{ title: 'Personal Safety User Guide: stopping sharing and checking access (in Italian)', organization: 'Apple', usedFor: 'Safety strategies for people leaving an abusive relationship.' }],
         },
         'cyberstalking-logic': {
@@ -120,20 +115,6 @@ export const EN_MODULO_06: EnglishModuleTranslation = {
                     usedFor: 'Criminal definition and practical self-defence advice.',
                 },
             ],
-            faqs: [
-                {
-                    q: '“Cyberstalking: Digital Harassment”: what is the commonest mistake to avoid?',
-                    a: 'Do not try to “reason” with a stalker: their mindset is obsessive, not rational.',
-                },
-                {
-                    q: '“Cyberstalking: Digital Harassment”: who can I ask for help?',
-                    a: 'You can turn to Polizia Postale (commissariatodips.it); 1522 National Anti-Violence and Stalking Helpline; local Anti-Violence Centres—especially if you experience persistent anxiety or fear leaving home.',
-                },
-                {
-                    q: '“Cyberstalking: Digital Harassment”: what is the first step?',
-                    a: 'STOP ALL REPLIES. Even replying “leave me alone” gives a stalker the attention they crave.',
-                },
-            ],
         },
         'stalking-safety-plan': {
             id: 'stalking-safety-plan',
@@ -196,20 +177,6 @@ export const EN_MODULO_06: EnglishModuleTranslation = {
                     usedFor: 'Security checklist for locking down accounts and location sharing.',
                 },
             ],
-            faqs: [
-                {
-                    q: '“Personal Digital Safety Plan”: what is the commonest mistake to avoid?',
-                    a: 'Never post photos in real time while still at a venue (share only after leaving).',
-                },
-                {
-                    q: '“Personal Digital Safety Plan”: who can I ask for help?',
-                    a: 'You can turn to 1522 — Anti-Violence Helpline; digital security specialists; Polizia Postale—especially if you suspect spyware or “stalkerware” has been installed on your phone.',
-                },
-                {
-                    q: '“Personal Digital Safety Plan”: what is the first step?',
-                    a: 'Change the passwords for your main email and cloud storage (iCloud / Google) using a safe device.',
-                },
-            ],
         },
         'risorse-1522-rete-antiviolenza-sostegni': {
             id: 'risorse-1522-rete-antiviolenza-sostegni',
@@ -220,7 +187,7 @@ export const EN_MODULO_06: EnglishModuleTranslation = {
             audience: ['Adults', 'Victims', 'Citizens'],
             mainEntity: 'Department for Equal Opportunities / INPS',
             summary:
-                'How to reach Italy’s 1522 helpline for support and guidance by phone or anonymous chat on 1522.eu, locate a local Anti-Violence Centre and access Reddito di Libertà, Microcredit, 90 days paid leave and income-waived legal aid.',
+                'How to reach Italy’s 1522 helpline by phone or anonymous chat on 1522.eu, find an Anti-Violence Centre and apply for Reddito di Libertà, Microcredit, 90 days of paid leave and free legal aid.',
             scenario:
                 'You are experiencing physical, psychological or economic abuse or stalking (or supporting someone close to you) and need safe help plus clear details on practical financial and workplace protections.',
             question: 'What concrete help does 1522 offer beyond its phone support and guidance line?',

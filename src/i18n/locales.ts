@@ -12,7 +12,6 @@ export const LOCALE_CONFIG: Record<
         name: string
         nativeName: string
         shortLabel: string
-        metaLanguage: string
     }
 > = {
     it: {
@@ -22,7 +21,6 @@ export const LOCALE_CONFIG: Record<
         name: 'Italian',
         nativeName: 'Italiano',
         shortLabel: 'IT',
-        metaLanguage: 'Italian',
     },
     en: {
         htmlLang: 'en',
@@ -31,7 +29,6 @@ export const LOCALE_CONFIG: Record<
         name: 'English',
         nativeName: 'English',
         shortLabel: 'EN',
-        metaLanguage: 'English',
     },
 }
 

@@ -91,24 +91,6 @@ export const EN_MODULO_11: EnglishModuleTranslation = {
                     usedFor: 'Procedure and requirements',
                 },
             ],
-            faqs: [
-                {
-                    q: '“Passport: application and renewal”: when do you need it?',
-                    a: 'When you need to travel outside the European Union or your passport has expired or is about to expire.',
-                },
-                {
-                    q: '“Passport: application and renewal”: what is the most common mistake to avoid?',
-                    a: 'Underestimating appointment waiting times.',
-                },
-                {
-                    q: '“Passport: application and renewal”: who can I ask for help?',
-                    a: 'You can contact the Questura Passport Office or a Commissariato di Pubblica Sicurezza, especially if you have a documented emergency (health, work, study).',
-                },
-                {
-                    q: '“Passport: application and renewal”: what should I have ready?',
-                    a: 'Printed application form; valid identity document and photocopy; 2 identical recent passport photos; pagoPA payment receipt for €42.70.',
-                },
-            ],
         },
         'passaporto-minori': {
             id: 'passaporto-minori',
@@ -146,20 +128,6 @@ export const EN_MODULO_11: EnglishModuleTranslation = {
                     usedFor: 'Procedure for minors',
                 },
             ],
-            faqs: [
-                {
-                    q: '“Passports for minors”: what is the most common mistake to avoid?',
-                    a: 'Assuming that being listed on a parent’s passport is enough (this is no longer valid).',
-                },
-                {
-                    q: '“Passports for minors”: what should I have ready?',
-                    a: 'Consent from both parents (signed before a public official or with a copy of the identity document).',
-                },
-                {
-                    q: '“Passports for minors”: what is the first step?',
-                    a: 'Book the appointment online in the minor’s name.',
-                },
-            ],
         },
         'spid-scelta-provider': {
             id: 'spid-scelta-provider',
@@ -187,16 +155,6 @@ export const EN_MODULO_11: EnglishModuleTranslation = {
                     title: 'Choose your Identity Provider (in Italian)',
                     organization: 'AgID',
                     usedFor: 'Provider comparison',
-                },
-            ],
-            faqs: [
-                {
-                    q: '“SPID: choosing an Identity Provider”: what is the most common mistake to avoid?',
-                    a: 'Choosing a provider with paid webcam identification without checking the free alternatives.',
-                },
-                {
-                    q: '“SPID: choosing an Identity Provider”: what is the first step?',
-                    a: 'Go to the official spid.gov.it website and compare the “Identity Providers”.',
                 },
             ],
             commonErrors: [
@@ -343,24 +301,6 @@ export const EN_MODULO_11: EnglishModuleTranslation = {
                 'Exemption or stamp-duty reason indicated',
                 'Preview checked for accuracy',
                 'PDF file saved',
-            ],
-            faqs: [
-                {
-                    q: '“Online civil-registry certificates”: when do you need them?',
-                    a: 'When a bank, employer or public body asks you for an official municipal certificate.',
-                },
-                {
-                    q: '“Online civil-registry certificates”: what is the most common mistake to avoid?',
-                    a: 'Selecting the wrong stamp-duty exemption reason.',
-                },
-                {
-                    q: '“Online civil-registry certificates”: who can I ask for help?',
-                    a: 'You can contact your municipal Anagrafe office or ANPR support, especially if your data on the certificate appears incorrect.',
-                },
-                {
-                    q: '“Online civil-registry certificates”: what should I have ready?',
-                    a: 'Digital login credentials (SPID or CIE) and the specific purpose for the certificate (such as mortgage, sport or succession).',
-                },
             ],
             sources: [
                 {
@@ -663,22 +603,6 @@ export const EN_MODULO_11: EnglishModuleTranslation = {
             ],
             faqs: [
                 {
-                    q: '“SPID: credential recovery”: when do you need it?',
-                    a: 'When you have forgotten your login details or your provider’s app does not recognise you.',
-                },
-                {
-                    q: '“SPID: credential recovery”: what is the most common mistake to avoid?',
-                    a: 'Losing access to the email address originally linked to your SPID account.',
-                },
-                {
-                    q: '“SPID: credential recovery”: who can I ask for help?',
-                    a: 'Contact customer support at your SPID provider (such as Poste, Aruba or Lepida), especially if you have lost access to both email and phone.',
-                },
-                {
-                    q: '“SPID: credential recovery”: what should I have ready?',
-                    a: 'Your Codice Fiscale, access to your registration email and the phone linked to SPID for OTP/SMS codes.',
-                },
-                {
                     q: 'I can’t remember my username or which provider I chose: what should I do?',
                     a: 'Your username is in the welcome email you received when you activated SPID: search your inbox for it. If you can’t even remember which provider you chose, start from AgID’s support page, which lists the contacts of all providers.',
                 },
@@ -751,24 +675,6 @@ export const EN_MODULO_11: EnglishModuleTranslation = {
                 'Password stored securely',
                 'INAD updated with your PEC address',
                 'Notifications to ordinary email enabled',
-            ],
-            faqs: [
-                {
-                    q: '“PEC: when certified email is genuinely useful”: when is it needed?',
-                    a: 'To cancel contracts, send formal communications to the public administration, apply for public competitions or handle disputes.',
-                },
-                {
-                    q: '“PEC: when certified email is genuinely useful”: what is the most common mistake to avoid?',
-                    a: 'Allowing your PEC mailbox to reach capacity—once full, incoming certified messages bounce.',
-                },
-                {
-                    q: '“PEC: when certified email is genuinely useful”: who can I ask for help?',
-                    a: 'Contact your PEC service provider or consult AgID rules, particularly if a delivery receipt fails to arrive.',
-                },
-                {
-                    q: '“PEC: when certified email is genuinely useful”: what should I have ready?',
-                    a: 'An identity document for activation, your Codice Fiscale and a payment card or PayPal account.',
-                },
             ],
             sources: [
                 {
@@ -963,16 +869,6 @@ export const EN_MODULO_11: EnglishModuleTranslation = {
                 'Copy of report obtained',
                 'Appointment booked at Comune or Questura for replacement',
             ],
-            faqs: [
-                {
-                    q: '“Lost or stolen identity document”: what is the most common mistake to avoid?',
-                    a: 'Delaying the police report: in case of identity theft, the report timestamp protects you legally.',
-                },
-                {
-                    q: '“Lost or stolen identity document”: what is the very first step?',
-                    a: 'File a report immediately at the nearest Polizia di Stato or Carabinieri station.',
-                },
-            ],
             sources: [
                 {
                     title: 'Reporting lost items — Carabinieri (in Italian)',
@@ -1025,18 +921,6 @@ export const EN_MODULO_11: EnglishModuleTranslation = {
                 'If you are abroad, request it from your competent Italian Consulate',
             ],
             faqs: [
-                {
-                    q: '“Codice Fiscale for foreign citizens”: what is the most common mistake to avoid?',
-                    a: 'Relying on a tax code generated by unofficial websites: only the code issued by Agenzia delle Entrate is valid.',
-                },
-                {
-                    q: '“Codice Fiscale for foreign citizens”: what should I have ready?',
-                    a: 'A valid passport with entry visa where applicable, Permesso di soggiorno or application receipt, and a completed Form AA4/8.',
-                },
-                {
-                    q: '“Codice Fiscale for foreign citizens”: what is the first step?',
-                    a: 'If you are entering Italy on a work or family visa, check whether the Sportello Unico per l’Immigrazione has already assigned your Codice Fiscale.',
-                },
                 {
                     q: 'Does the Codice Fiscale expire?',
                     a: 'No, it never expires, unlike the Permesso di soggiorno.',

@@ -79,20 +79,6 @@ export const EN_MODULO_03B: EnglishModuleTranslation = {
                     usedFor: 'Official selling procedures and phishing warnings.',
                 },
             ],
-            faqs: [
-                {
-                    q: '“Vinted: The ‘Fake Support’ Scam”: what is the most common mistake to avoid?',
-                    a: 'Never share your email address or phone number inside Vinted chats.',
-                },
-                {
-                    q: '“Vinted: The ‘Fake Support’ Scam”: who can I ask for help?',
-                    a: 'You can turn to: Official Vinted Support (in-app); your Bank; the Polizia Postale. Ask for help especially if you provided your card details or OTP codes.',
-                },
-                {
-                    q: '“Vinted: The ‘Fake Support’ Scam”: what is the first step?',
-                    a: 'Close the link immediately and do not enter any details.',
-                },
-            ],
             newcomersNote:
                 'On Italian resale platforms (such as Vinted, Subito or Wallapop), sellers never have to type their card balance or CVV to receive a buyer’s payout. Keep all messages and payments strictly inside the platform’s app so Buyer/Seller Protection applies.',
         },
@@ -157,20 +143,6 @@ export const EN_MODULO_03B: EnglishModuleTranslation = {
                     usedFor: 'Recognising smishing campaigns and prevention.',
                 },
             ],
-            faqs: [
-                {
-                    q: '“Fake Courier: SMS Texts and Held Parcels”: what is the most common mistake to avoid?',
-                    a: 'Never download apps suggested by an SMS link: they contain viruses that read your text messages and steal banking codes.',
-                },
-                {
-                    q: '“Fake Courier: SMS Texts and Held Parcels”: who can I ask for help?',
-                    a: 'You can turn to: the Polizia Postale; official Poste Italiane or courier customer support; an IT technician (if you downloaded suspicious apps)—especially if after clicking your phone starts behaving strangely (battery draining quickly or apps opening by themselves).',
-                },
-                {
-                    q: '“Fake Courier: SMS Texts and Held Parcels”: what is the first step?',
-                    a: 'Do not click the link.',
-                },
-            ],
         },
         'marketplace-buyer-protection': {
             id: 'marketplace-buyer-protection',
@@ -232,20 +204,6 @@ export const EN_MODULO_03B: EnglishModuleTranslation = {
                     title: 'Buying safely: Avoiding scams',
                     organization: 'Vinted Help Center',
                     usedFor: 'Rules on safe purchases and buyer protection.',
-                },
-            ],
-            faqs: [
-                {
-                    q: '“Marketplace Scam: Buyer Side”: what is the most common mistake to avoid?',
-                    a: 'Do not keep sending money if the scammer contacts you asking for “extra shipping costs” or “customs taxes”: that is part of the scam.',
-                },
-                {
-                    q: '“Marketplace Scam: Buyer Side”: who can I ask for help?',
-                    a: 'You can turn to: Vinted / eBay / Subito Help Centre; the Polizia Postale; your Bank (for card blocks or IBAN flagging)—especially as soon as you realise the seller has vanished or is not providing a valid tracking number.',
-                },
-                {
-                    q: '“Marketplace Scam: Buyer Side”: what is the first step?',
-                    a: 'Contact the platform’s support team (Vinted, eBay, etc.) straight away to report the profile.',
                 },
             ],
         },

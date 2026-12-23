@@ -191,7 +191,8 @@ export const itDictionary: Dictionary = {
         iframeTitleSuffix: '— film completo',
         playButtonAriaPrefix: 'Guarda il film completo',
         badgePrefix: 'Film completo ·',
-        privacyCaption: 'Il player di YouTube si carica solo quando premi play.',
+        privacyCaption: 'Se premi play si apre il player di YouTube: Google riceve il tuo indirizzo IP e può salvare dati sul dispositivo.',
+        privacyLink: 'Privacy',
         watchOnYoutube: 'Guarda su YouTube',
     },
     notFound: {

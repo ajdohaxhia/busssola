@@ -76,20 +76,6 @@ export const EN_MODULO_04B: EnglishModuleTranslation = {
                     usedFor: 'Indicators that a profile is fake and verification protocols.',
                 },
             ],
-            faqs: [
-                {
-                    q: '“Catfishing: Spotting the ‘Bait’”: what is the commonest mistake to avoid?',
-                    a: 'Do not trust them just because they have “mutual friends”: catfish often add people at random to look genuine.',
-                },
-                {
-                    q: '“Catfishing: Spotting the ‘Bait’”: who can I ask for help?',
-                    a: 'You can turn to: Polizia Postale; OSINT (Open Source Intelligence) experts; trusted friends or family members — especially as soon as you receive the first threat after sending any material.',
-                },
-                {
-                    q: '“Catfishing: Spotting the ‘Bait’”: what is the first step?',
-                    a: 'Carry out a “reverse image search” on Google using their profile photo.',
-                },
-            ],
         },
         'preserving-digital-evidence': {
             id: 'preserving-digital-evidence',
@@ -149,20 +135,6 @@ export const EN_MODULO_04B: EnglishModuleTranslation = {
                     title: 'Collecting Online Evidence: Practical Advice (in Italian)',
                     organization: 'Garante Privacy',
                     usedFor: 'Official guidance on preserving harmful online content for evidential use.',
-                },
-            ],
-            faqs: [
-                {
-                    q: '“How to Save Evidence With Legal Weight”: what is the commonest mistake to avoid?',
-                    a: 'Do not alter saved files (never rename them or modify timestamps).',
-                },
-                {
-                    q: '“How to Save Evidence With Legal Weight”: who can I ask for help?',
-                    a: 'You can turn to Party-appointed IT Forensic Experts (CTP); Polizia Postale (Digital Forensics Unit); solicitors specialising in cybercrime—especially if the offence is serious (abuse, major financial fraud) and requires a formal forensic IT examination.',
-                },
-                {
-                    q: '“How to Save Evidence With Legal Weight”: what is the first step?',
-                    a: 'Use WhatsApp’s “Export Chat” feature (with or without media depending on size) and email the archive to yourself.',
                 },
             ],
         },

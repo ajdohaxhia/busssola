@@ -2,7 +2,7 @@ import { notFound } from 'next/navigation'
 import { CIVIC_TEMPLATES } from '@/data/templates'
 import { templateMetadata, templateStructuredData } from '@/lib/seo'
 import { JsonLd } from '@/components/seo/JsonLd'
-import TemplateDetailClient from './TemplateDetailClient'
+import { TemplateDetail } from '@/components/templates/TemplateDetail'
 
 export function generateStaticParams() {
     return CIVIC_TEMPLATES.map((t) => ({ slug: t.slug }))
@@ -22,7 +22,7 @@ export default async function TemplatePage({ params }: { params: Promise<{ slug:
     return (
         <>
             <JsonLd data={templateStructuredData(tpl) as Record<string, unknown>} />
-            <TemplateDetailClient tpl={tpl} />
+            <TemplateDetail tpl={tpl} />
         </>
     )
 }

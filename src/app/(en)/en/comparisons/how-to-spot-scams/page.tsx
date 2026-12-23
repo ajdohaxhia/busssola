@@ -15,6 +15,8 @@ import {
     XCircle,
 } from 'lucide-react'
 import { PageHeader } from '@/components/ui/PageHeader'
+import { Disclaimers } from '@/components/ui/Disclaimers'
+import { AiNote } from '@/components/ui/AiNote'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { LocalizedLink } from '@/components/ui/LocalizedLink'
 import { EN_SCAMS_COMPARISON } from '@/data/en/pages/comparisons'
@@ -30,12 +32,13 @@ const CHANNEL_ICONS = {
     Terminal,
 } as const
 
+const CHECKED_AT = '2026-11-29'
+
 export const metadata: Metadata = buildSeoMetadata({
     title: EN_SCAMS_COMPARISON.seoTitle,
     description: EN_SCAMS_COMPARISON.seoDescription,
     path: STATIC_ROUTES.comparisonScams.en,
     locale: 'en',
-    keywords: EN_SCAMS_COMPARISON.keywords,
 })
 
 export default function EnglishScamsComparisonPage() {
@@ -51,7 +54,7 @@ export default function EnglishScamsComparisonPage() {
         author: { '@type': 'Person', name: 'Adelajdo Haxhiaj' },
         publisher: { '@type': 'Organization', name: 'Busssola' },
         datePublished: '2026-10-18',
-        dateModified: '2026-11-29',
+        dateModified: CHECKED_AT,
     }
 
     const faqSchema = {
@@ -91,11 +94,9 @@ export default function EnglishScamsComparisonPage() {
                 icon={ShieldAlert}
                 title={c.title}
                 description={c.description}
-            />
-
-            <p className="text-xs text-secondary rounded-xl border border-border bg-surface p-4">
-                {c.courtesyNotice}
-            </p>
+            >
+                <AiNote checkedAt={CHECKED_AT} />
+            </PageHeader>
 
             <aside className="rounded-xl border border-info/30 bg-info-bg p-4 text-xs md:text-sm text-secondary space-y-1">
                 <p className="font-semibold text-info text-xs uppercase tracking-wider">For newcomers to Italy</p>
@@ -254,6 +255,8 @@ export default function EnglishScamsComparisonPage() {
                     </LocalizedLink>
                 </div>
             </div>
+
+            <Disclaimers ids={['legale']} locale="en" />
         </div>
     )
 }

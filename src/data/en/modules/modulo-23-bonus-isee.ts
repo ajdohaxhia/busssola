@@ -226,20 +226,6 @@ export const EN_MODULO_23: EnglishModuleTranslation = {
                     usedFor: 'Official procedure',
                 },
             ],
-            faqs: [
-                {
-                    q: '“Precompiled DSU”: what is the commonest mistake to avoid?',
-                    a: 'Entering the wrong verification figure (such as a bank balance at 31/12).',
-                },
-                {
-                    q: '“Precompiled DSU”: what should I have to hand?',
-                    a: 'Household members’ details; verification elements (e.g. current-account balance if prompted for security); SPID, CIE or CNS; balances and average annual balances not yet precompiled (where needed).',
-                },
-                {
-                    q: '“Precompiled DSU”: what is the first step?',
-                    a: 'Log in to the Portale Unico ISEE on inps.it.',
-                },
-            ],
             newcomersNote:
                 'For newcomers to Italy: Every adult member of your registered household (even a spouse or adult child) must confirm their own data—either using their own SPID/CIE login in INPS, or by letting you enter verification items from their tax return/bank statement.',
         },
@@ -247,18 +233,16 @@ export const EN_MODULO_23: EnglishModuleTranslation = {
             id: 'stato-domanda-inps-controllo',
             title: 'How to Check the Status of an INPS Claim',
             seoTitle: 'How to Check Your INPS Claim Status (MyINPS)',
-            seoDescription:
-                'Quick steps to see whether your INPS application (Assegno Unico, NASpI, benefits or pension) is approved, rejected or still under review.',
+            seoDescription: 'How to see on the INPS website whether your claim (Assegno Unico, NASpI, benefits or pension) has been accepted, rejected or is still being processed.',
             audience: ['Citizens'],
             mainEntity: 'INPS',
-            summary:
-                'Quick guide to checking whether your claim (bonuses, NASpI unemployment benefit, ADI) has been approved, rejected or is still being processed.',
+            summary: 'How to see on the INPS website whether your claim has been accepted, rejected or is still being processed, using the protocol number or the service you applied through.',
             steps: [
-                'Log in to inps.it using SPID or CIE',
-                'Search for “Fascicolo Previdenziale del Cittadino” (Citizen’s Social Security File)',
-                'Select “Domande Presentate” (Submitted Applications) in the side menu',
-                'Find the benefit you are checking (e.g. Assegno Unico, Bonus Nido)',
-                'Check the “Stato” (Status) column (e.g. Accolta [Approved], In elaborazione [Processing], Respinta [Rejected]) and open the details to read the caseworker’s notes: they show whether documents are missing or the payment has been issued',
+                'Find the receipt for your application: it contains the protocol number and the “Domus” number',
+                'Go to MyINPS, on inps.it, and sign in with SPID, CIE or CNS',
+                'Open the service “Stato di una pratica o di una domanda” (status of a case or claim)',
+                'Enter your codice fiscale (tax code) and one of the two numbers to see what stage the claim is at',
+                'If you do not have the receipt, reopen the service you used to apply (for example Assegno Unico or pension): it lists your applications and any documents INPS has asked for',
             ],
             checklist: [
                 'I have logged in successfully',
@@ -267,29 +251,33 @@ export const EN_MODULO_23: EnglishModuleTranslation = {
             ],
             sources: [
                 {
-                    title: 'Accessing INPS Online Services (in Italian)',
+                    title: 'Status of a case or claim (in Italian)',
                     organization: 'INPS',
-                    usedFor: 'Portal navigation',
+                    usedFor: 'Service for following a claim and details needed',
                 },
             ],
             faqs: [
                 {
-                    q: '“Check INPS claim status”: what is the commonest mistake to avoid?',
-                    a: 'Submitting a second identical application instead of checking the status of the first one.',
+                    q: 'Where do I find the protocol number?',
+                    a: 'On the receipt INPS issues when the application is sent. If a patronato (free advice and claims office) sent it, ask them for a copy of the receipt.',
                 },
                 {
-                    q: '“Check INPS claim status”: what is the first step?',
-                    a: 'Log in to inps.it with SPID or CIE.',
+                    q: 'I got a message with a link saying my claim has been accepted: is it real?',
+                    a: 'Do not open the link. Go to MyINPS by typing inps.it yourself: if the news is true, you will find it there. INPS does not ask for card details by email or text message.',
+                },
+                {
+                    q: 'How long does INPS have to reply?',
+                    a: 'The law sets 30 days, but some benefits have a longer limit: look for “Tempi di lavorazione del provvedimento” (processing times) on the page for your benefit.',
                 },
             ],
             commonErrors: [
-                'Filing a second duplicate claim instead of checking the progress of your existing one.',
-                'Ignoring requests for extra documents shown inside your Fascicolo Previdenziale.',
-                'Trusting text messages or emails with links asking for login details: INPS never sends those.',
-                'Never checking the status and finding out months later that the claim was rejected over a trivial mistake.',
+                'Submitting a second identical application instead of checking the first one.',
+                'Ignoring requests for documents shown in the service.',
+                'Trusting emails or texts with a link asking for login or card details.',
+                'Never checking and finding out months later that the claim was rejected over a trivial mistake.',
             ],
             ifYouHaveProblems: [
-                'If the INPS website does not respond, try again later: at night and at weekends it is often down for maintenance.',
+                'If the INPS website does not respond, try again later or call the Contact Centre: 803 164 from a landline, 06 164 164 from a mobile.',
             ],
         },
         'correzione-errori-isee': {
@@ -324,20 +312,6 @@ export const EN_MODULO_23: EnglishModuleTranslation = {
                     title: 'ISEE Discrepancies FAQ (in Italian)',
                     organization: 'INPS',
                     usedFor: 'Handling certificate discrepancies',
-                },
-            ],
-            faqs: [
-                {
-                    q: '“Correct ISEE errors”: when is it needed?',
-                    a: 'Whenever your ISEE certificate displays “Omissioni o Difformità” (omissions or discrepancies) or you made an input mistake.',
-                },
-                {
-                    q: '“Correct ISEE errors”: what is the commonest mistake to avoid?',
-                    a: 'Ignoring flagged “omissions” (your benefits may be frozen).',
-                },
-                {
-                    q: '“Correct ISEE errors”: what is the first step?',
-                    a: 'If the DSU was just sent and not yet attested, try requesting cancellation online if possible.',
                 },
             ],
         },
@@ -464,22 +438,6 @@ export const EN_MODULO_23: EnglishModuleTranslation = {
             ],
             faqs: [
                 {
-                    q: '“Nursery Fee Bonus”: how long does it take?',
-                    a: 'Approximate time: 15 minutes.',
-                },
-                {
-                    q: '“Nursery Fee Bonus”: how much does it cost?',
-                    a: 'Free.',
-                },
-                {
-                    q: '“Nursery Fee Bonus”: what is the commonest mistake to avoid?',
-                    a: 'Applying after the deadline.',
-                },
-                {
-                    q: '“Nursery Fee Bonus”: what should I have to hand?',
-                    a: 'Codice Fiscale of parent and child; ISEE; nursery enrolment documents; residence in Italy.',
-                },
-                {
                     q: 'How much is the Nursery Fee Bonus?',
                     a: 'Up to €3,600 a year. The nursery contribution is paid monthly, for up to 11 months, and never exceeds the fee you paid. The amount depends on the child’s date of birth and on the ISEE for family benefits, calculated without the Assegno unico: without an ISEE you get the minimum amount. It cannot be combined with the tax deductions for nursery fees.',
                 },
@@ -508,20 +466,6 @@ export const EN_MODULO_23: EnglishModuleTranslation = {
                     title: 'Carta Acquisti (in Italian)',
                     organization: 'MEF',
                     usedFor: 'Requirements and forms',
-                },
-            ],
-            faqs: [
-                {
-                    q: '“Carta Acquisti”: what is the commonest mistake to avoid?',
-                    a: 'Applying with an expired ISEE or one above the threshold.',
-                },
-                {
-                    q: '“Carta Acquisti”: what should I have to hand?',
-                    a: 'Italian or EU citizenship (or a long-term residence permit); having children under 3 OR being over 65; ISEE below the annual threshold (about €8,000).',
-                },
-                {
-                    q: '“Carta Acquisti”: what is the first step?',
-                    a: 'Download the application form from the Ministry or Poste Italiane website.',
                 },
             ],
             checklist: [
@@ -575,16 +519,6 @@ export const EN_MODULO_23: EnglishModuleTranslation = {
                     usedFor: 'ADI details',
                 },
             ],
-            faqs: [
-                {
-                    q: '“ADI and SFL: basic orientation”: what is the commonest mistake to avoid?',
-                    a: 'Not completing the PAD immediately after the application (payments do not start without the PAD).',
-                },
-                {
-                    q: '“ADI and SFL: basic orientation”: what is the first step?',
-                    a: 'Check your ISEE (ADI threshold €10,140).',
-                },
-            ],
             checklist: [
                 'Check your ISEE (ADI threshold €10,140)',
                 'Check whether the household includes minors, disabled people or people over 60 (ADI entitlement)',
@@ -621,20 +555,6 @@ export const EN_MODULO_23: EnglishModuleTranslation = {
                     title: 'Types of ISEE (in Italian)',
                     organization: 'INPS',
                     usedFor: 'ISEE classification',
-                },
-            ],
-            faqs: [
-                {
-                    q: '“Types of ISEE: which one do you need?”: what is the commonest mistake to avoid?',
-                    a: 'Using the ordinary ISEE for university or socio-health benefits that require a specific ISEE.',
-                },
-                {
-                    q: '“Types of ISEE: which one do you need?”: what should I have to hand?',
-                    a: '**ISEE Ordinario** (ordinary): for most social bonuses.; **ISEE Universitario** (university): for tuition fees and study grants.; **ISEE Minorenni** (minors): for benefits aimed at children of unmarried parents who do not live together.; **ISEE Socio-Sanitario** (socio-health): for home care or nursing-home stays.',
-                },
-                {
-                    q: '“Types of ISEE: which one do you need?”: what is the first step?',
-                    a: 'Check the call or the benefit page to see which ISEE is required (ordinary, minors, university, socio-health, current).',
                 },
             ],
             commonErrors: [

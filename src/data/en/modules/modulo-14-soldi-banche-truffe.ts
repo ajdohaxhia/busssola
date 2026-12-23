@@ -80,24 +80,6 @@ export const EN_MODULO_14: EnglishModuleTranslation = {
                     usedFor: 'Operational advice',
                 },
             ],
-            faqs: [
-                {
-                    q: '“How to React to a Scam Bank Transfer (First 10 min)”: when do I need this?',
-                    a: 'Immediately after realising that the recipient is a scammer.',
-                },
-                {
-                    q: '“How to React to a Scam Bank Transfer (First 10 min)”: how long does it take?',
-                    a: 'Estimated time: 10 minutes.',
-                },
-                {
-                    q: '“How to React to a Scam Bank Transfer (First 10 min)”: how much does it cost?',
-                    a: 'Transfer recall bank fee (varies by bank).',
-                },
-                {
-                    q: '“How to React to a Scam Bank Transfer (First 10 min)”: what is the most common mistake to avoid?',
-                    a: 'Assuming your bank can cancel an instant transfer with one click.',
-                },
-            ],
             newcomersNote:
                 'Since October 2025, Italian and euro-area banks provide mandatory free Verification of Payee (VoP), warning you before payment if the recipient name does not match the IBAN. Keep your CRO/TRN code ready when calling your bank’s toll-free fraud desk and follow up with a police report at Polizia Postale (commissariatodips.it) or Carabinieri.',
         },
@@ -164,24 +146,6 @@ export const EN_MODULO_14: EnglishModuleTranslation = {
                     title: 'Polizia Postale — Commissariato di P.S. Online: Reports and Complaints',
                     organization: 'Polizia di Stato',
                     usedFor: 'Fake Nexi SMS messages and the official reporting channel',
-                },
-            ],
-            faqs: [
-                {
-                    q: '“How to Tell If a Call From Your Bank Is Fake”: when do I need this?',
-                    a: 'Every time you receive an unexpected call from “your bank”, even if the displayed number looks genuine.',
-                },
-                {
-                    q: '“How to Tell If a Call From Your Bank Is Fake”: how long does it take?',
-                    a: 'Estimated time: 2 minutes.',
-                },
-                {
-                    q: '“How to Tell If a Call From Your Bank Is Fake”: how much does it cost?',
-                    a: 'Free.',
-                },
-                {
-                    q: '“How to Tell If a Call From Your Bank Is Fake”: what is the most common mistake to avoid?',
-                    a: 'Trusting the call because your screen shows your bank’s real number (spoofing technique).',
                 },
             ],
         },
@@ -379,24 +343,6 @@ export const EN_MODULO_14: EnglishModuleTranslation = {
                     usedFor: 'Prevention and reporting',
                 },
             ],
-            faqs: [
-                {
-                    q: '“How to React to a Marketplace Scam (Vinted/eBay/Subito)”: when do I need this?',
-                    a: 'As soon as you notice the item received is fake or damaged, or that the seller has disappeared.',
-                },
-                {
-                    q: '“How to React to a Marketplace Scam (Vinted/eBay/Subito)”: how long does it take?',
-                    a: 'Estimated time: 20 minutes.',
-                },
-                {
-                    q: '“How to React to a Marketplace Scam (Vinted/eBay/Subito)”: how much does it cost?',
-                    a: 'Free.',
-                },
-                {
-                    q: '“How to React to a Marketplace Scam (Vinted/eBay/Subito)”: what is the most common mistake to avoid?',
-                    a: 'Paying outside the platform (e.g. via PostePay top-up): in that case, site buyer protection is void.',
-                },
-            ],
         },
         'riconoscere-finto-corriere': {
             id: 'riconoscere-finto-corriere',
@@ -459,24 +405,6 @@ export const EN_MODULO_14: EnglishModuleTranslation = {
                     usedFor: 'Phishing and smishing alerts, reports',
                 },
             ],
-            faqs: [
-                {
-                    q: '“How to Spot a Fake Courier Message”: when do I need this?',
-                    a: 'Every time you receive a message about a shipment, especially if it includes a link.',
-                },
-                {
-                    q: '“How to Spot a Fake Courier Message”: how long does it take?',
-                    a: 'Estimated time: 1 minute.',
-                },
-                {
-                    q: '“How to Spot a Fake Courier Message”: how much does it cost?',
-                    a: 'Free.',
-                },
-                {
-                    q: '“How to Spot a Fake Courier Message”: what is the most common mistake to avoid?',
-                    a: 'Trusting it because you actually are waiting for a parcel (scammers send millions of texts at random).',
-                },
-            ],
         },
         'truffa-trading-online': {
             id: 'truffa-trading-online',
@@ -535,24 +463,6 @@ export const EN_MODULO_14: EnglishModuleTranslation = {
                     title: 'Watch Out for Scams!',
                     organization: 'CONSOB',
                     usedFor: 'Anti-fraud financial handbook',
-                },
-            ],
-            faqs: [
-                {
-                    q: '“Investment Scams (Online Trading)”: when do I need this?',
-                    a: 'Before depositing even a single euro into platforms advertised on social media or pitched by phone.',
-                },
-                {
-                    q: '“Investment Scams (Online Trading)”: how long does it take?',
-                    a: 'Estimated time: 10 minutes to check.',
-                },
-                {
-                    q: '“Investment Scams (Online Trading)”: how much does it cost?',
-                    a: 'Free.',
-                },
-                {
-                    q: '“Investment Scams (Online Trading)”: what is the most common mistake to avoid?',
-                    a: 'Thinking the small initial profit is real (it is bait to make you invest more).',
                 },
             ],
             newcomersNote:
@@ -619,24 +529,6 @@ export const EN_MODULO_14: EnglishModuleTranslation = {
                     title: 'Guide to electronic payments',
                     organization: 'Bank of Italy',
                     usedFor: 'Security procedures',
-                },
-            ],
-            faqs: [
-                {
-                    q: '“How to block a cloned card”: when do I need this?',
-                    a: 'As soon as you receive an SMS about a suspicious payment or can no longer find your card.',
-                },
-                {
-                    q: '“How to block a cloned card”: how long does it take?',
-                    a: 'Indicative time: 2 minutes.',
-                },
-                {
-                    q: '“How to block a cloned card”: how much does it cost?',
-                    a: 'Free.',
-                },
-                {
-                    q: '“How to block a cloned card”: what is the most common mistake to avoid?',
-                    a: 'Thinking that blocking your bank account also blocks the physical card.',
                 },
             ],
         },
@@ -711,24 +603,6 @@ export const EN_MODULO_14: EnglishModuleTranslation = {
                     usedFor: 'Refund rules',
                 },
             ],
-            faqs: [
-                {
-                    q: '“How to dispute an unauthorised bank transaction”: when do I need this?',
-                    a: 'Immediately, as soon as you discover a charge you did not authorise. The maximum legal deadline is 13 months from the charge date.',
-                },
-                {
-                    q: '“How to dispute an unauthorised bank transaction”: how long does it take?',
-                    a: 'Indicative time: 30 minutes for the claim. The bank must refund you by the next working day, unless it has reasonable grounds to suspect fraud.',
-                },
-                {
-                    q: '“How to dispute an unauthorised bank transaction”: how much does it cost?',
-                    a: 'Free.',
-                },
-                {
-                    q: '“How to dispute an unauthorised bank transaction”: what is the most common mistake to avoid?',
-                    a: 'Not attaching the police report (required for a refund).',
-                },
-            ],
         },
         'salvare-prove-truffa-online': {
             id: 'salvare-prove-truffa-online',
@@ -784,24 +658,6 @@ export const EN_MODULO_14: EnglishModuleTranslation = {
                     title: 'Preservation of digital evidence',
                     organization: 'Polizia Postale',
                     usedFor: 'Evidence standards',
-                },
-            ],
-            faqs: [
-                {
-                    q: '“How to preserve digital evidence of an online scam”: when do I need this?',
-                    a: 'As soon as you suspect you are the victim of a scam, before the scammer disappears.',
-                },
-                {
-                    q: '“How to preserve digital evidence of an online scam”: how long does it take?',
-                    a: 'Indicative time: 15 minutes.',
-                },
-                {
-                    q: '“How to preserve digital evidence of an online scam”: how much does it cost?',
-                    a: 'Free.',
-                },
-                {
-                    q: '“How to preserve digital evidence of an online scam”: what is the most common mistake to avoid?',
-                    a: 'Saving only part of the conversation.',
                 },
             ],
         },

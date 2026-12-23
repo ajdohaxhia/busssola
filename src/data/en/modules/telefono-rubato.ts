@@ -65,18 +65,6 @@ export const EN_TELEFONO_RUBATO: EnglishModuleTranslation = {
                     q: 'Can I find it if it is switched off?',
                     a: 'If it is switched off, the GPS location is not updated, but “Lost mode” activates the lock as soon as it connects.',
                 },
-                {
-                    q: '“What to Do in the First 10 Minutes”: how long does it take?',
-                    a: 'Indicative time: 10-15 minutes.',
-                },
-                {
-                    q: '“What to Do in the First 10 Minutes”: how much does it cost?',
-                    a: 'Free.',
-                },
-                {
-                    q: '“What to Do in the First 10 Minutes”: what is the commonest mistake to avoid?',
-                    a: 'Waiting in the hope of finding it.',
-                },
             ],
             sources: [
                 {

@@ -63,63 +63,85 @@ export const EN_MODULO_18: EnglishModuleTranslation = {
                 { title: 'Codice del Consumo — Consumer Code (in Italian)', organization: 'Gazzetta Ufficiale', usedFor: 'Text of the law.' },
             ],
             checklist: ['14-day deadline met', 'Sent by PEC or registered letter', 'Form filled in correctly', 'Copy of identity document attached', 'Proof of sending kept'],
-            faqs: [
-                { q: '“14-day right of withdrawal”: when does it apply?', a: 'When you regret a purchase or a change of supplier (electricity, gas, phone) made by phone or at your door.' },
-                { q: '“14-day right of withdrawal”: where do I do it?', a: 'By post (registered letter) or certified email (PEC).' },
-                { q: '“14-day right of withdrawal”: how long does it take?', a: 'Approximate time: 15 minutes to send a PEC or go to the post office.' },
-                { q: '“14-day right of withdrawal”: what is the most common mistake to avoid?', a: 'Confusing withdrawal with cancellation: cancellation ends a contract already running, withdrawal undoes it from the start.' },
-            ],
         },
         'garanzia-legale': {
             id: 'garanzia-legale',
             title: '2-Year Legal Guarantee',
             seoTitle: '2-Year Legal Guarantee in Italy: Your Rights',
-            seoDescription: 'How the mandatory 2-year legal guarantee works in Italy: the seller is responsible, repair or replacement is free, and what proof you need.',
+            seoDescription: 'The seller must repair or replace a faulty product for free for 2 years. Since 31 July 2026 choosing repair adds 12 months. How to use it, step by step.',
             audience: ['cittadini'],
             mainEntity: 'AGCM',
-            summary: 'Everything you need to know about the mandatory 24-month protection on every purchase.',
-            synthesis: 'In Italy and the EU, every consumer product has a 2-year legal guarantee. The seller is responsible, not the manufacturer. It covers lack of conformity already present at delivery.',
+            summary: 'For two years the seller must repair or replace a faulty product for free. If you choose repair, purchases made from 31 July 2026 get 12 extra months.',
+            synthesis: 'The seller, not the manufacturer, is responsible for two years from delivery for defects the product already had. Repair and replacement are free. For purchases from 31 July 2026, choosing repair adds 12 months to the guarantee, once only.',
             prerequisites: ['Receipt, invoice or proof of purchase', 'Item bought from a professional seller'],
-            whenToDo: 'When a product stops working properly or shows defects you did not cause within 2 years.',
+            whenToDo: 'When a product stops working or shows defects you did not cause, within two years of delivery.',
             doNow: [
-                'Find the proof of purchase (receipt or bank transaction).',
-                'Contact the seller (not the manufacturer’s service centre, if you want to use the legal guarantee).',
-                'Describe the defect and ask for free repair or replacement.',
-                'If repair is impossible or too expensive, ask for a price reduction or a refund.',
-                'Hand over the product and get a receipt confirming it was taken in.',
+                'Find the proof of purchase: receipt, invoice or card statement.',
+                'Write to the seller: under the legal guarantee the seller is responsible, not the manufacturer or the service centre.',
+                'Describe the defect and choose between repair and replacement: both are free, shipping and labour included.',
+                'If the product cannot be repaired or replaced, or the defect comes back, ask for a price reduction or a refund.',
+                'Hand over the product and get a receipt with the date and the defect you reported.',
             ],
             steps: [
-                'Find the proof of purchase (receipt or bank transaction).',
-                'Contact the seller (not the manufacturer’s service centre, if you want to use the legal guarantee).',
-                'Describe the defect and ask for free repair or replacement.',
-                'If repair is impossible or too expensive, ask for a price reduction or a refund.',
-                'Hand over the product and get a receipt confirming it was taken in.',
+                'Find the proof of purchase: receipt, invoice or card statement.',
+                'Write to the seller: under the legal guarantee the seller is responsible, not the manufacturer or the service centre.',
+                'Describe the defect and choose between repair and replacement: both are free, shipping and labour included.',
+                'If the product cannot be repaired or replaced, or the defect comes back, ask for a price reduction or a refund.',
+                'Hand over the product and get a receipt with the date and the defect you reported.',
             ],
             dontDo: [
-                'Do not try to repair the product yourself or at unauthorised centres (it can void the guarantee).',
-                'Do not lose the receipt (always take a photo, because thermal paper fades).',
-                'Do not accept charges for shipping or labour.',
+                'Do not have the product repaired by someone else before writing to the seller: they could claim that the repair caused the defect.',
+                'Do not lose the receipt: take a photo straight away, because thermal paper fades.',
+                'Do not pay for shipping, labour or spare parts: under the legal guarantee they are free.',
             ],
             commonErrors: [
-                'Thinking the guarantee lasts only one year (1 year applies only to purchases with a Partita IVA, the Italian VAT number).',
-                'Contacting only the manufacturer (the seller is the only one bound by law).',
-                'Confusing the legal guarantee with an additional “commercial” one.',
+                'Thinking the guarantee lasts one year: for a new product it is two.',
+                'Contacting only the manufacturer: by law the seller is responsible.',
+                'Confusing the legal guarantee with the commercial one, which is an optional extra.',
             ],
-            askHelpWhen: ['If the seller says the damage is “normal wear” but you disagree.', 'If the repair takes longer than 60 days.'],
+            askHelpWhen: [
+                'If the seller talks about “normal wear” but you disagree.',
+                'If the repair drags on with no date: the law requires a reasonable time, even though it does not set a number of days.',
+            ],
             whoCanHelp: ['Consumer advice desks', 'Chambers of Commerce (mediation service)', 'AGCM (reports of unfair commercial practices)'],
             whereToDo: 'At the physical shop or through online customer service.',
             timeToComplete: '20 minutes for the report.',
             practicalDisclaimer: 'The guarantee does not cover accidental damage (for example a dropped phone).',
             sources: [
-                { title: 'Your Europe: guarantees on goods bought in the EU', organization: 'European Union', usedFor: 'Definition and obligations of the seller.' },
-                { title: 'Your Europe: guarantees and returns', organization: 'European Union', usedFor: 'European legal framework.' },
+                {
+                    title: 'Your Europe: guarantees on goods bought in the EU',
+                    organization: 'European Union',
+                    usedFor: 'Definition and obligations of the seller.',
+                },
+                {
+                    title: 'Consumer Code, Article 133 (in Italian)',
+                    organization: 'Normattiva',
+                    usedFor: 'How long the seller is responsible and the 12 extra months after a repair.',
+                },
+                {
+                    title: 'Legislative Decree No. 176 of 25 September 2026 (in Italian)',
+                    organization: 'Normattiva',
+                    usedFor: 'Right to repair and products the manufacturer must repair.',
+                },
             ],
             checklist: ['Receipt found', 'Defect checked within 2 years', 'Seller contacted', 'Repair/replacement requested', 'Hand-over receipt obtained'],
             faqs: [
-                { q: '“2-year legal guarantee”: when does it apply?', a: 'When a product stops working properly or shows defects you did not cause within 2 years.' },
-                { q: '“2-year legal guarantee”: where do I go?', a: 'At the physical shop or through online customer service.' },
-                { q: '“2-year legal guarantee”: how long does it take?', a: 'Approximate time: 20 minutes for the report.' },
-                { q: '“2-year legal guarantee”: what is the most common mistake to avoid?', a: 'Thinking the guarantee lasts only one year (1 year applies only to purchases with a Partita IVA).' },
+                {
+                    q: 'Does the guarantee get longer after a repair?',
+                    a: 'Yes, by 12 months and only once, if you bought the product from 31 July 2026 onwards and chose repair. For earlier purchases it stays at two years from delivery.',
+                },
+                {
+                    q: 'Do I have to prove that the defect was already there?',
+                    a: 'Not in the first year after delivery: the law presumes it was, and the seller has to prove otherwise. After the first year you may need evidence, for example a technician’s written opinion.',
+                },
+                {
+                    q: 'Does the guarantee also cover a second-hand product?',
+                    a: 'Yes, if you buy it from a professional seller. The contract can shorten it, but not below one year. If you buy from a private individual, this guarantee does not apply.',
+                },
+                {
+                    q: 'The guarantee has expired: can the product still be repaired?',
+                    a: 'For some products, yes. Since 22 October 2026 the manufacturer must repair them if you ask, free or at a reasonable price, when repair is possible. They include washing machines, tumble dryers, dishwashers, fridges, vacuum cleaners, displays, phones and tablets.',
+                },
             ],
         },
         'reso-online': {
@@ -179,24 +201,6 @@ export const EN_MODULO_18: EnglishModuleTranslation = {
                 'Photos of the product before closing the parcel',
                 'Shipping receipt saved',
             ],
-            faqs: [
-                {
-                    q: '“Online Returns”: when is it needed?',
-                    a: 'When you receive a product you do not like or that does not meet your expectations.',
-                },
-                {
-                    q: '“Online Returns”: where do I do it?',
-                    a: 'Online through the seller’s website.',
-                },
-                {
-                    q: '“Online Returns”: how long does it take?',
-                    a: 'Approximate time: 15 minutes to prepare the parcel.',
-                },
-                {
-                    q: '“Online Returns”: what is the commonest mistake to avoid?',
-                    a: 'Forgetting to put the return form inside the parcel.',
-                },
-            ],
             sources: [
                 {
                     title: 'The right of withdrawal',
@@ -232,16 +236,6 @@ export const EN_MODULO_18: EnglishModuleTranslation = {
                 'Turning only to the courier: for online purchases the party responsible for delivery to the consumer is the seller.',
             ],
             checklist: ['Tracking checked', 'Photos of the damage taken', 'Complaint sent'],
-            faqs: [
-                {
-                    q: '“Lost or Damaged Parcel”: what is the commonest mistake to avoid?',
-                    a: 'Waiting too long before reporting: couriers and sellers have short complaint deadlines.',
-                },
-                {
-                    q: '“Lost or Damaged Parcel”: what is the first step?',
-                    a: 'Check the tracking to see where the parcel is.',
-                },
-            ],
             sources: [
                 {
                     title: 'E-commerce: your rights if the parcel does not arrive',
@@ -306,24 +300,6 @@ export const EN_MODULO_18: EnglishModuleTranslation = {
                 'Accessories ready for the return',
                 '2-year deadline checked',
             ],
-            faqs: [
-                {
-                    q: '“Faulty Product”: when is it needed?',
-                    a: 'As soon as you notice the malfunction.',
-                },
-                {
-                    q: '“Faulty Product”: where do I do it?',
-                    a: 'Direct contact with the shop or customer service.',
-                },
-                {
-                    q: '“Faulty Product”: how long does it take?',
-                    a: 'Approximate time: 30 minutes.',
-                },
-                {
-                    q: '“Faulty Product”: what is the commonest mistake to avoid?',
-                    a: 'Waiting too long to report the defect.',
-                },
-            ],
             sources: [
                 {
                     title: 'Liability for defective products',
@@ -361,16 +337,6 @@ export const EN_MODULO_18: EnglishModuleTranslation = {
                 'Using chargeback for a change of mind: for that you have the right of withdrawal towards the seller.',
             ],
             checklist: ['Attempt to contact the seller made', 'Dispute form sent', 'Evidence attached'],
-            faqs: [
-                {
-                    q: '“Disputing a Card Payment / Chargeback”: what is the commonest mistake to avoid?',
-                    a: 'Missing the bank or card network deadlines for disputing the charge.',
-                },
-                {
-                    q: '“Disputing a Card Payment / Chargeback”: what is the first step?',
-                    a: 'Contact the seller to try to settle the matter directly.',
-                },
-            ],
             sources: [
                 {
                     title: 'How to dispute a card charge',
@@ -402,16 +368,6 @@ export const EN_MODULO_18: EnglishModuleTranslation = {
                 'Talking to the seller outside PayPal, losing the evidence trail in the Resolution Centre.',
             ],
             checklist: ['Dispute opened', 'Deadlines met', 'Dispute converted into a claim'],
-            faqs: [
-                {
-                    q: '“PayPal Claim”: what is the commonest mistake to avoid?',
-                    a: 'Letting the 180 days after payment pass without opening a dispute.',
-                },
-                {
-                    q: '“PayPal Claim”: what is the first step?',
-                    a: 'Log in to your PayPal account and open the Resolution Centre.',
-                },
-            ],
             sources: [
                 {
                     title: 'PayPal buyer protection',
@@ -442,16 +398,6 @@ export const EN_MODULO_18: EnglishModuleTranslation = {
                 'Shipping before checking the payment in the official app, trusting screenshots or emails.',
             ],
             checklist: ['Secure payment used', 'Conversation kept in the app', 'Feedback checked'],
-            faqs: [
-                {
-                    q: '“Vinted, Subito and Marketplace: Scams”: what is the commonest mistake to avoid?',
-                    a: 'Clicking payment or “guaranteed shipping” links received in chat: they are fake pages that steal card details.',
-                },
-                {
-                    q: '“Vinted, Subito and Marketplace: Scams”: what is the first step?',
-                    a: 'Distrust anyone who wants to move the conversation off the platform (for example to WhatsApp).',
-                },
-            ],
             sources: [
                 {
                     title: 'Scams on classified sites',
@@ -483,16 +429,6 @@ export const EN_MODULO_18: EnglishModuleTranslation = {
                 'Not keeping a copy of the complaint, receipts and case numbers.',
             ],
             checklist: ['Formal complaint sent', 'Conciliaweb accessed', 'Evidence (bills, contracts) attached'],
-            faqs: [
-                {
-                    q: '“Telecom Complaint and Conciliaweb”: what is the commonest mistake to avoid?',
-                    a: 'Going to ConciliaWeb without first sending a written complaint to the operator.',
-                },
-                {
-                    q: '“Telecom Complaint and Conciliaweb”: what is the first step?',
-                    a: 'Send a formal complaint to your operator (PEC or registered letter).',
-                },
-            ],
             sources: [
                 {
                     title: 'Conciliaweb',
@@ -528,16 +464,6 @@ export const EN_MODULO_18: EnglishModuleTranslation = {
                 'Complaining only by phone to the call centre, without leaving a written record.',
             ],
             checklist: ['Meter reading taken', 'Complaint sent', 'Correction request filed'],
-            faqs: [
-                {
-                    q: '“Disputed Energy Bills”: what is the commonest mistake to avoid?',
-                    a: 'Paying nothing: the supplier can start arrears proceedings. Pay the undisputed part.',
-                },
-                {
-                    q: '“Disputed Energy Bills”: what is the first step?',
-                    a: 'Check your own meter reading and compare it with the bill.',
-                },
-            ],
             sources: [
                 {
                     title: 'Complaints and conciliation',
@@ -574,16 +500,6 @@ export const EN_MODULO_18: EnglishModuleTranslation = {
                 'Not activating the free advance block on VAS services.',
             ],
             checklist: ['Block activated', 'Refund requested', 'Credit checked'],
-            faqs: [
-                {
-                    q: '“Unwanted Subscriptions”: what is the commonest mistake to avoid?',
-                    a: 'Tapping banner ads on apps and websites carelessly: that is how many premium services get activated.',
-                },
-                {
-                    q: '“Unwanted Subscriptions”: what is the first step?',
-                    a: 'Call customer service or use your operator’s app.',
-                },
-            ],
             sources: [
                 {
                     title: 'Premium-rate services',
@@ -614,16 +530,6 @@ export const EN_MODULO_18: EnglishModuleTranslation = {
                 'Not noting the purchase date: the legal guarantee from the seller lasts 2 years from delivery.',
             ],
             checklist: ['Photos taken', 'Emails archived', 'Cloud updated'],
-            faqs: [
-                {
-                    q: '“How to Keep Proof of Purchase”: what is the commonest mistake to avoid?',
-                    a: 'Keeping only the thermal receipt, which fades in a few months.',
-                },
-                {
-                    q: '“How to Keep Proof of Purchase”: what is the first step?',
-                    a: 'Photograph the receipt as soon as you get it (thermal paper fades with heat).',
-                },
-            ],
             sources: [
                 {
                     title: 'Legal guarantee: a lost receipt',

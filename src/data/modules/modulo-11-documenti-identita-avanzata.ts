@@ -481,10 +481,6 @@ export const modulo_11_documenti_identita_avanzata: Module = {
                 'Accesso di prova effettuato'
             ],
             faqs: [
-                { q: '«SPID: recupero credenziali»: in quali casi serve?', a: 'Quando non ricordi più i dati di accesso o l\'app del provider non ti riconosce.' },
-                { q: '«SPID: recupero credenziali»: qual è l’errore più comune da evitare?', a: 'Non avere più accesso alla vecchia email usata per lo SPID.' },
-                { q: '«SPID: recupero credenziali»: a chi posso chiedere aiuto?', a: 'Puoi rivolgerti a: assistenza clienti del Provider SPID (es. Poste, Aruba, Lepida). Chiedilo soprattutto se non hai più accesso né a email né a cellulare (serve contattare l\'assistenza clienti del provider).' },
-                { q: '«SPID: recupero credenziali»: cosa devo avere a portata di mano?', a: 'Codice Fiscale; accesso all\'email usata per la registrazione; cellulare associato allo SPID per ricevere SMS/OTP.' },
                 { q: 'Non ricordo lo username o quale provider ho scelto: cosa faccio?', a: 'Lo username è nella mail di benvenuto ricevuta quando hai attivato lo SPID: cercala nella tua casella. Se non ricordi nemmeno quale provider hai scelto, parti dalla pagina di assistenza di AgID con i contatti di tutti i provider.' }
             ],
             sources: [
@@ -886,9 +882,6 @@ export const modulo_11_documenti_identita_avanzata: Module = {
                 'Se il codice risulta errato o duplicato (omocodia), o se hai perso il tesserino, rivolgiti a un ufficio dell\'Agenzia delle Entrate; un patronato può aiutarti.'
             ],
             faqs: [
-                { q: '«Codice fiscale per stranieri»: qual è l’errore più comune da evitare?', a: 'Usare un codice fiscale calcolato da siti online: vale solo quello attribuito dall\'Agenzia delle Entrate.' },
-                { q: '«Codice fiscale per stranieri»: cosa devo avere a portata di mano?', a: 'Passaporto valido con eventuale visto; permesso di soggiorno o ricevuta della richiesta; modello AA4/8 compilato.' },
-                { q: '«Codice fiscale per stranieri»: qual è il primo passo?', a: 'Se hai un visto per motivi di lavoro o famiglia, il codice fiscale viene spesso attribuito dallo Sportello Unico per l’Immigrazione.' },
                 { q: 'Il codice fiscale scade?', a: 'No, non scade mai, a differenza del permesso di soggiorno.' }
             ],
             sources: [

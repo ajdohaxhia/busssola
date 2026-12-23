@@ -34,7 +34,7 @@ Vogliamo che le guide siano trovate da chi ne ha bisogno su Google. Segui queste
 - **Titoli**: devono rispondere a una domanda o un bisogno (es. "Come fare domanda NASpI" invece di "Indennità NASpI").
 - **Slug (URL)**: brevi, in minuscolo, parole separate da trattini (es. `cambio-residenza-online`).
 - **Sommario (Description)**: una o due frasi concrete che spiegano cosa imparerà l'utente. Evita testi generici.
-- **FAQ**: aggiungi 3-5 domande frequenti reali per ogni guida importante per intercettare le ricerche "long-tail".
+- **FAQ**: aggiungi solo domande che le persone fanno davvero, con risposte che non ripetono i passi. Se non ce ne sono, lascia la sezione vuota.
 - **Link Interni**: collega la tua guida ad altre lezioni correlate o a termini del glossario.
 
 ## Workflow Tecnico
@@ -42,7 +42,7 @@ Vogliamo che le guide siano trovate da chi ne ha bisogno su Google. Segui queste
 ### Come aggiungere o modificare un contenuto
 1. **Guide/Moduli**: naviga in `src/data/modules/`. Crea un nuovo file o modificane uno esistente.
 2. **Life Hacks**: aggiungi un oggetto all'array `LIFE_HACKS` in `src/data/life-hacks.ts`.
-3. **Glossario**: aggiungi termini in `src/app/glossario/page.tsx`.
+3. **Glossario**: aggiungi termini in `src/data/glossary.ts`.
 4. **Fonti**: aggiungi entità in `src/data/officialSources.ts`.
 5. **Validazione**: esegui `npm run validate:content` per verificare che la struttura sia corretta (inclusi controlli SEO).
 6. **Statistiche**: esegui `npm run update-stats` per aggiornare i metadati del sito.

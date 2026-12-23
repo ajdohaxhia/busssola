@@ -9,6 +9,9 @@ import { getEnglishTemplateTranslation } from '@/data/en/templates'
 import { getEnglishTip } from '@/data/en/tips'
 import type { EnglishTemplateTranslation } from '@/data/en/types'
 import { PageHeader } from '@/components/ui/PageHeader'
+import { disclaimersForLesson } from '@/data/editorial/disclaimers'
+import { Disclaimers } from '@/components/ui/Disclaimers'
+import { AiNote } from '@/components/ui/AiNote'
 import { Card } from '@/components/ui/Card'
 import { Badge } from '@/components/ui/Badge'
 import { Button } from '@/components/ui/Button'
@@ -32,7 +35,7 @@ const COPY = {
         entities: 'Enti ufficiali di riferimento',
         documents: 'Documenti utili da preparare',
         modules: (n: number) => `Percorsi e moduli dell'area (${n})`,
-        verifiedGuides: 'Guide verificate',
+        guidesCount: 'guide',
         procedures: 'Procedure pratiche e schede operative',
         open: 'Apri procedura →',
         kits: 'Kit documentali e checklist pronte',
@@ -49,7 +52,7 @@ const COPY = {
         entities: 'Official bodies',
         documents: 'Documents to prepare',
         modules: (n: number) => `Guide modules in this area (${n})`,
-        verifiedGuides: 'verified guides',
+        guidesCount: 'guides',
         procedures: 'Step-by-step procedures',
         open: 'Open procedure →',
         kits: 'Document kits and checklists',
@@ -138,14 +141,9 @@ export function CategoryPageView({ category, locale = 'it' }: { category: Catego
                 badge={copy.badge}
                 title={label}
                 description={profile.seoDescription}
-            />
-
-            {isEn && (
-                <p className="rounded-lg border border-border bg-surface px-4 py-3 text-xs text-muted">
-                    This is a courtesy translation. Official Italian sources prevail. Busssola is an independent civic guide
-                    and does not replace public offices or professional medical, financial or legal advice.
-                </p>
-            )}
+            >
+                <AiNote />
+            </PageHeader>
 
             {profile && (
                 <section className="space-y-5 rounded-xl border border-border bg-surface p-5 md:p-6">
@@ -209,7 +207,7 @@ export function CategoryPageView({ category, locale = 'it' }: { category: Catego
                                         <p className="leading-relaxed text-secondary">{moduleText(module, isEn).description}</p>
                                     </div>
                                     <div className="flex items-center justify-between border-t border-border pt-4 text-sm text-muted">
-                                        <span>{module.lessons.filter((l) => l.status === 'published').length} {copy.verifiedGuides}</span>
+                                        <span>{module.lessons.filter((l) => l.status === 'published').length} {copy.guidesCount}</span>
                                         <Icons.ArrowRight className="h-4 w-4 transition-colors group-hover:text-foreground" aria-hidden="true" />
                                     </div>
                                 </Card>
@@ -314,6 +312,8 @@ export function CategoryPageView({ category, locale = 'it' }: { category: Catego
                     <Link href={to('/mappa-del-sito/')}>{copy.sitemap}</Link>
                 </Button>
             </footer>
+
+            <Disclaimers ids={disclaimersForLesson('', category)} locale={locale} />
         </div>
     )
 }

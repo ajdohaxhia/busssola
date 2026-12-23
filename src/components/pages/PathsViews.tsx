@@ -32,6 +32,7 @@ import { Container } from '@/components/ui/Container'
 import { Card } from '@/components/ui/Card'
 import { Button } from '@/components/ui/Button'
 import { PageHeader } from '@/components/ui/PageHeader'
+import { AiNote } from '@/components/ui/AiNote'
 import { LocalizedLink } from '@/components/ui/LocalizedLink'
 import { JsonLd } from '@/components/seo/JsonLd'
 import type { LearningPath, ModuleMetadata } from '@/types'
@@ -254,11 +255,7 @@ export function PathDetailPageView({ path, locale = 'it' }: { path: LearningPath
                     <p className="max-w-3xl text-lg leading-relaxed text-secondary">
                         {enPath ? enPath.description : path.description}
                     </p>
-                    {isEn && (
-                        <p className="max-w-2xl rounded-lg border border-border bg-surface px-4 py-2 text-xs text-muted">
-                            {EN_PATH_DETAIL_UI.courtesyNotice}
-                        </p>
-                    )}
+                    <AiNote />
                 </div>
 
                 <div className="flex flex-wrap gap-x-6 gap-y-2 border-y border-border py-4 text-sm">

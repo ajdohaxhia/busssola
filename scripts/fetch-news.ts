@@ -2,13 +2,12 @@
 /**
  * fetch-news.ts — Fetches Italian civic news leads from Google News RSS,
  * deduplicates against existing slugs in src/data/news.ts,
- * and either prints candidates, stages them in docs/seo/news-candidates.md (--stage),
- * or writes stub items when explicitly invoked with --write.
+ * and either prints candidates or stages them in docs/seo/news-candidates.md (--stage).
+ * It never writes news.ts: headlines belong to the newspapers and every item needs a primary source.
  *
  * Usage:
  *   npx tsx scripts/fetch-news.ts            # dry-run (prints candidates)
  *   npx tsx scripts/fetch-news.ts --stage    # writes vetted candidates to docs/seo/news-candidates.md
- *   npx tsx scripts/fetch-news.ts --write    # writes directly to src/data/news.ts (editorial use only)
  */
 
 import { readFileSync, writeFileSync } from 'node:fs'
@@ -169,113 +168,22 @@ function getExistingSlugsAndTitles(): { slugs: Set<string>; titleRoots: string[]
     return { slugs, titleRoots }
 }
 
-interface NewNewsItem {
+interface NewsCandidate {
     slug: string
     title: string
     date: string
-    summary: string
-    body: string[]
-    whatChanged: string[]
-    whoIsAffected: string
-    whatToDo: string[]
-    sourceIds: string[]
-    sourcesCode: string
     relatedGuides: string[]
-    relatedTemplates: string[]
-    lastReviewedAt: string
 }
 
-function buildNewsItem(rss: RSSItem, topic: typeof TOPICS[number]): NewNewsItem {
+function buildCandidate(rss: RSSItem, topic: typeof TOPICS[number]): NewsCandidate {
     const date = toISODate(rss.pubDate)
-    const slug = slugify(`${rss.title}-${date.replace(/-/g, '')}`)
-
-    // Clean the title: strip " - Source Name" suffix from Google News titles
-    const cleanTitle = rss.title.replace(/\s*-\s*[^-]+$/, '').trim()
-
     return {
-        slug,
-        title: cleanTitle,
+        slug: slugify(`${rss.title}-${date.replace(/-/g, '')}`),
+        // Google News titles end with " - Source Name"
+        title: rss.title.replace(/\s*-\s*[^-]+$/, '').trim(),
         date,
-        summary: `${cleanTitle}. Fonte: ${rss.source}.`,
-        body: [
-            `${cleanTitle}.`,
-        ],
-        whatChanged: [
-            cleanTitle,
-        ],
-        whoIsAffected: 'Cittadini italiani interessati dalla novità.',
-        whatToDo: [
-            `Consulta la fonte ufficiale per i dettagli completi`,
-        ],
-        sourceIds: [],
-        sourcesCode: `src('${escapeTS(rss.title)}', '${escapeTS(rss.source)}', '${escapeTS(rss.link)}', '${escapeTS(rss.title)}', '${date}')`,
         relatedGuides: topic.relatedGuides,
-        relatedTemplates: [],
-        lastReviewedAt: date,
     }
-}
-
-function escapeTS(s: string): string {
-    return s
-        .replace(/\\/g, '\\\\')
-        .replace(/'/g, "\\'")
-        .replace(/\u2018/g, "\\'") // left single curly quote
-        .replace(/\u2019/g, "\\'") // right single curly quote (')
-        .replace(/\u201C/g, '\\"') // left double curly quote
-        .replace(/\u201D/g, '\\"') // right double curly quote
-        .replace(/\n/g, ' ')
-}
-
-function generateTSBlock(item: NewNewsItem): string {
-    const relGuides = item.relatedGuides.map(g => `'${g}'`).join(', ')
-    return `    {
-        slug: '${escapeTS(item.slug)}',
-        title: '${escapeTS(item.title)}',
-        date: '${item.date}',
-        summary: '${escapeTS(item.summary)}',
-        body: [
-${item.body.map(b => `            '${escapeTS(b)}',`).join('\n')}
-        ],
-        whatChanged: [
-${item.whatChanged.map(w => `            '${escapeTS(w)}',`).join('\n')}
-        ],
-        whoIsAffected: '${escapeTS(item.whoIsAffected)}',
-        whatToDo: [
-${item.whatToDo.map(t => `            '${escapeTS(t)}',`).join('\n')}
-        ],
-        sourceIds: [],
-        sources: [
-            ${item.sourcesCode},
-        ],
-        relatedGuides: [${relGuides}],
-        relatedTemplates: [],
-        lastReviewedAt: '${item.lastReviewedAt}',
-    },`
-}
-
-function prependToNewsFile(items: NewNewsItem[]): void {
-    let content = readFileSync(NEWS_FILE, 'utf-8')
-
-    // Find the exact pattern: "CIVIC_NEWS: NewsItem[] = ["
-    const marker = 'CIVIC_NEWS: NewsItem[] = ['
-    const markerPos = content.indexOf(marker)
-    if (markerPos === -1) {
-        throw new Error('Could not find CIVIC_NEWS array declaration in news.ts')
-    }
-
-    // Position right after the opening bracket of the array literal
-    const bracketPos = markerPos + marker.length
-
-    // Generate all item blocks
-    const newBlocks = items.map(generateTSBlock).join('\n')
-
-    // Insert after the opening bracket
-    const before = content.slice(0, bracketPos)
-    const after = content.slice(bracketPos)
-
-    const newContent = `${before}\n    // ── Auto-imported ${new Date().toISOString().slice(0, 10)} ──────────────────────────\n${newBlocks}\n    // ── End auto-import ──────────────────────────────────────────────\n${after}`
-
-    writeFileSync(NEWS_FILE, newContent, 'utf-8')
 }
 
 // ─── Main ────────────────────────────────────────────────────────────────────
@@ -283,11 +191,9 @@ function prependToNewsFile(items: NewNewsItem[]): void {
 async function main() {
     const args = process.argv.slice(2)
     const shouldStage = args.includes('--stage')
-    const shouldWrite = args.includes('--write')
-    const shouldCommit = args.includes('--commit')
 
     console.log('🧭 Busssola News Fetcher')
-    console.log(`   Mode: ${shouldStage ? 'STAGE (docs/seo/news-candidates.md)' : shouldWrite ? (shouldCommit ? 'WRITE + COMMIT' : 'WRITE') : 'DRY RUN'}`)
+    console.log(`   Mode: ${shouldStage ? 'STAGE (docs/seo/news-candidates.md)' : 'DRY RUN'}`)
     console.log(`   Topics: ${TOPICS.length}`)
     console.log()
 
@@ -309,11 +215,11 @@ async function main() {
     sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 7)
     const cutoffDate = sevenDaysAgo.toISOString().slice(0, 10)
 
-    const newItems: NewNewsItem[] = []
+    const newItems: NewsCandidate[] = []
     const seenSlugs = new Set<string>()
 
     for (const { rss, topic } of results) {
-        const item = buildNewsItem(rss, topic)
+        const item = buildCandidate(rss, topic)
 
         // Skip old news (older than 7 days)
         if (item.date < cutoffDate) continue
@@ -370,34 +276,7 @@ async function main() {
         return
     }
 
-    if (!shouldWrite) {
-        console.log('ℹ️  Dry run — pass --stage or --write')
-        return
-    }
-
-    // 3. Write to news.ts
-    prependToNewsFile(newItems)
-    console.log(`✅ Prepended ${newItems.length} items to src/data/news.ts`)
-
-    // 4. Git commit + push
-    if (shouldCommit) {
-        const { execSync } = await import('node:child_process')
-        const cwd = resolve(import.meta.dirname ?? __dirname, '..')
-        const dateStr = new Date().toISOString().slice(0, 10)
-
-        try {
-            execSync('git add src/data/news.ts', { cwd, stdio: 'inherit' })
-            execSync(
-                `git commit -m "chore(news): auto-import ${newItems.length} notizie ${dateStr} [skip ci]"`,
-                { cwd, stdio: 'inherit' }
-            )
-            execSync('git push', { cwd, stdio: 'inherit' })
-            console.log('🚀 Changes committed and pushed!')
-        } catch (err) {
-            console.error('❌ Git commit/push failed:', err)
-            process.exit(1)
-        }
-    }
+    console.log('ℹ️  Dry run — pass --stage to save the list')
 }
 
 main().catch((err) => {

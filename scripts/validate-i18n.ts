@@ -30,7 +30,7 @@ import { CATEGORY_IDS } from '../src/lib/categories'
 import { EN_MODULES_MAP } from '../src/data/en/modules'
 import { EN_TEMPLATES_MAP } from '../src/data/en/templates'
 import { EN_TRUST_PAGES } from '../src/data/en/pages/trust'
-import { getPublishedEnglishTips } from '../src/data/en/tips'
+import { EN_TIPS_MAP, getPublishedEnglishTips } from '../src/data/en/tips'
 import { CIVIC_NEWS } from '../src/data/news'
 import { EN_NEWS_MAP, getPublishedEnglishNews } from '../src/data/en/news'
 import { NEWS_EN_SLUGS } from '../src/data/en/news/routeConfig'
@@ -166,11 +166,6 @@ function catalogueTopicCount(moduleIds: string[]): number {
 }
 
 const INTENTIONAL_HEADING_DIFFS: Record<string, IntentionalHeadingDiff> = {
-    '/en/terms/': {
-        h2Delta: 2,
-        h3Delta: 0,
-        reason: 'Includes two separated sections after the translated Italian text: "Official sources prevail" and "Mandatory domain disclaimers" required by AGENTS.md.',
-    },
     '/en/editorial-method/': {
         h2Delta: 1,
         h3Delta: 0,
@@ -651,6 +646,9 @@ function main() {
     // 3-bis. Published EN life hacks exist in out/ and match the routeConfig gate
     const enTips = getPublishedEnglishTips()
     const heldTips = LIFE_HACKS.length - enTips.length
+    for (const [slug, cfg] of Object.entries(TIP_ROUTE_CONFIG)) {
+        if (cfg.publishedEn && !EN_TIPS_MAP[slug]) fail(`Tip "${slug}" is published in English but has no English text`)
+    }
     const heldByConfig = Object.keys(TIP_ROUTE_CONFIG).filter((slug) => !TIP_ROUTE_CONFIG[slug].publishedEn).length
     if (heldTips !== heldByConfig) {
         fail(`Held EN life hacks (${heldTips}) do not match routeConfig (${heldByConfig})`)

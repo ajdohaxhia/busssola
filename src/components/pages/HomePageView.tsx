@@ -13,6 +13,7 @@ import { getPublishedEnglishNews } from '@/data/en/news'
 import { SECURITY_ALERTS_BOX } from '@/data/editorial/datedHighlights'
 import { filmStructuredData } from '@/data/film'
 import { POPULAR_TASKS, SPECIAL_GUIDES, TOPICS } from '@/data/topics'
+import { formatDay } from '@/lib/formatDate'
 import { CREATOR_URL, SITE_URL } from '@/lib/seo-core'
 import type { Locale } from '@/i18n/locales'
 import { LESSON_ROUTES, resolveStaticRoute, type StaticRouteKey } from '@/i18n/routes'
@@ -40,7 +41,7 @@ const COPY = {
         scamsLink: 'Come riconoscerle',
         newsTitle: 'Ultime novità',
         newsLink: 'Tutte le novità',
-        newsFeedBefore: 'Ogni notizia indica ente, fonte primaria e data di verifica.',
+        newsFeedBefore: 'Ogni notizia indica l’ente, la fonte e la data dell’ultimo controllo.',
         newsFeedCta: 'Feed RSS',
         newsFeedHref: '/feed.xml',
         toolsTitle: 'Calcola e verifica',
@@ -55,7 +56,7 @@ const COPY = {
         ],
         specialTitle: 'Guide approfondite',
         aboutTitle: 'Una bussola, non uno sportello',
-        aboutText: `Busssola è una risorsa civica open source: traduce procedure pubbliche in passi chiari, con fonti istituzionali. Non è un sito della Pubblica Amministrazione e non sostituisce INPS, Agenzia delle Entrate o i Comuni. Aggiornato al ${siteStats.lastEditorialReview}.`,
+        aboutText: `Busssola è una risorsa civica open source: traduce procedure pubbliche in passi chiari, con fonti istituzionali. Non è un sito della Pubblica Amministrazione e non sostituisce INPS, Agenzia delle Entrate o i Comuni. Aggiornato al ${formatDay(siteStats.lastEditorialReview)}.`,
         aboutLinks: [
             { routeKey: 'about', label: "Cos'è Busssola" },
             { routeKey: 'editorialMethod', label: 'Metodo editoriale' },
@@ -84,7 +85,7 @@ const COPY = {
         scamsLink: 'How to spot them',
         newsTitle: 'Latest updates',
         newsLink: 'All updates',
-        newsFeedBefore: 'Every update names the Italian authority, primary source and verification date.',
+        newsFeedBefore: 'Every update names the authority, the source and the date of the last check.',
         newsFeedCta: 'RSS feed',
         newsFeedHref: '/en/feed.xml',
         toolsTitle: 'Calculate and check',
@@ -99,7 +100,7 @@ const COPY = {
         ],
         specialTitle: 'In-depth guides',
         aboutTitle: 'A compass, not a government counter',
-        aboutText: `Busssola is a free, open-source civic resource translating Italian public procedures into clear steps with verified official links. It is not an Italian government website and does not replace INPS, Agenzia delle Entrate or your Comune. Content reviewed as of ${siteStats.lastEditorialReview}.`,
+        aboutText: `Busssola is a free, open-source civic resource that turns Italian public procedures into clear steps, with links to official sources. It is not an Italian government website and does not replace INPS, Agenzia delle Entrate or your Comune. Content reviewed as of ${formatDay(siteStats.lastEditorialReview, 'en')}.`,
         aboutLinks: [
             { routeKey: 'about', label: 'About Busssola' },
             { routeKey: 'editorialMethod', label: 'Editorial method' },

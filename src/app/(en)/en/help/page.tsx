@@ -9,7 +9,6 @@ export const metadata: Metadata = buildSeoMetadata({
         'Help using Busssola: progress saved locally in your browser, privacy, classroom use, digital SOS and support.',
     path: STATIC_ROUTES.help.en,
     locale: 'en',
-    keywords: ['Busssola help centre', 'local progress privacy', 'digital safety help Italy'],
 })
 
 export default function EnglishHelpPage() {

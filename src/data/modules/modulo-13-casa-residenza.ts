@@ -41,7 +41,7 @@ export const modulo_13_casa_residenza: Module = {
                 'Controlla che siano indicati le parti (nomi e codici fiscali), l’indirizzo e i dati catastali dell’immobile',
                 'Guarda il tipo di contratto: libero 4+4, concordato 3+2, transitorio (fino a 18 mesi, con un motivo documentato) o per studenti (da 6 a 36 mesi)',
                 'Controlla canone, scadenze e spese condominiali: salvo patto diverso paghi pulizia, ascensore, acqua, luce e riscaldamento dei servizi comuni',
-                'Verifica il deposito: non può superare 3 mensilità del canone e produce interessi legali',
+                'Verifica il deposito: non può superare 3 mensilità del canone e produce interessi legali (1,6% nel 2026, 3,4% nel 2027)',
                 'Leggi le regole su disdetta e recesso: per gravi motivi puoi andartene con 6 mesi di preavviso',
                 'Fatti consegnare l’APE e controlla la clausola in cui dichiari di averlo ricevuto',
                 'Chiedi se c’è la cedolare secca e chi registra: il proprietario deve registrare entro 30 giorni e dartene prova nei 60 giorni successivi',
@@ -97,7 +97,7 @@ export const modulo_13_casa_residenza: Module = {
                 'Verbale di consegna con foto'
             ],
             faqs: [
-                { q: 'Quanto può essere al massimo il deposito cauzionale?', a: 'Non più di 3 mensilità del canone. Produce interessi legali che il proprietario ti deve pagare alla fine di ogni anno.' },
+                { q: 'Quanto può essere al massimo il deposito cauzionale?', a: 'Non più di 3 mensilità del canone. Produce interessi legali (1,6% nel 2026, 3,4% nel 2027) che il proprietario ti deve pagare alla fine di ogni anno.' },
                 { q: 'Chi paga la registrazione del contratto?', a: 'Per legge proprietario e inquilino in parti uguali; verso il fisco rispondono insieme dell’intera somma. Con la cedolare secca non si pagano imposta di registro e di bollo.' },
                 { q: 'Quanto costa registrare un contratto d’affitto?', a: 'L’imposta di registro è il 2% del canone annuo per ogni anno, con almeno 67 € per la prima annualità. Il bollo è di 16 € ogni 4 facciate o 100 righe, per ogni copia.' },
                 { q: 'Posso andare via prima della scadenza?', a: 'Sì, per gravi motivi con 6 mesi di preavviso, anche se il contratto non lo dice. Il contratto può inoltre prevedere un recesso libero.' },
@@ -441,7 +441,7 @@ export const modulo_13_casa_residenza: Module = {
             steps: [
                 'Firma sempre un verbale di riconsegna delle chiavi che attesti lo stato dell\'immobile',
                 'Invia una richiesta formale di restituzione tramite PEC o Raccomandata A/R',
-                'Ricorda al proprietario che ha diritto agli interessi legali maturati',
+                'Chiedi al proprietario anche gli interessi legali maturati e non ancora pagati',
                 'Se il proprietario trattiene somme per danni, pretendi fatture o preventivi reali',
                 'Invia una lettera di messa in mora se non ricevi il bonifico entro 15 giorni'
             ],
@@ -944,22 +944,6 @@ export const modulo_13_casa_residenza: Module = {
                 'Voce Bonus controllata in bolletta'
             ],
             faqs: [
-                {
-                    q: '«Bonus sociali energia/gas/acqua»: in quali casi serve?',
-                    a: 'Automaticamente dopo aver ottenuto l\'attestazione ISEE valida.'
-                },
-                {
-                    q: '«Bonus sociali energia/gas/acqua»: qual è l’errore più comune da evitare?',
-                    a: 'Pensare che serva una domanda specifica per i bonus per disagio economico.'
-                },
-                {
-                    q: '«Bonus sociali energia/gas/acqua»: a chi posso chiedere aiuto?',
-                    a: 'Puoi rivolgerti a: ARERA; sportello per il consumatore; comune (solo per disagio fisico); SGAE. Chiedilo soprattutto se nonostante l\'ISEE sotto soglia il bonus non compare dopo qualche mese.'
-                },
-                {
-                    q: '«Bonus sociali energia/gas/acqua»: cosa devo avere a portata di mano?',
-                    a: 'Attestazione ISEE valida; bolletta per verifica dati intestatario.'
-                },
                 {
                     q: 'Ho il teleriscaldamento: il bonus vale anche per me?',
                     a: 'Sì. Con la Delibera ARERA 385/2026/R/tlr il bonus per disagio economico vale anche per le utenze domestiche servite da teleriscaldamento, con le stesse soglie ISEE e lo stesso riconoscimento automatico tramite DSU. Gli importi del 2026 e del 2027 saranno compensati entro ottobre 2027.'

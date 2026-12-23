@@ -54,24 +54,6 @@ export const EN_MODULO_08: EnglishModuleTranslation = {
                 'Parents’ commitments included',
                 'Signed by every family member',
             ],
-            faqs: [
-                {
-                    q: '“How to Create a Family Digital Pact”: how long does it take?',
-                    a: 'Approximate time: 30-60 minutes for the discussion.',
-                },
-                {
-                    q: '“How to Create a Family Digital Pact”: how much does it cost?',
-                    a: 'Free.',
-                },
-                {
-                    q: '“How to Create a Family Digital Pact”: what is the commonest mistake to avoid?',
-                    a: 'Imposing the pact from above without listening to the children.',
-                },
-                {
-                    q: '“How to Create a Family Digital Pact”: what should I have to hand?',
-                    a: 'A sheet of paper or a digital document; time to talk it through together; children who use or are starting to use digital devices.',
-                },
-            ],
             sources: [
                 {
                     title: 'Handbook for parents',
@@ -130,24 +112,6 @@ export const EN_MODULO_08: EnglishModuleTranslation = {
                     title: 'Guide to minors’ online safety',
                     organization: 'Polizia Postale',
                     usedFor: 'Technical and educational advice',
-                },
-            ],
-            faqs: [
-                {
-                    q: '“How to Set Up Parental Controls”: how long does it take?',
-                    a: 'Approximate time: 20 minutes.',
-                },
-                {
-                    q: '“How to Set Up Parental Controls”: how much does it cost?',
-                    a: 'Free (using the built-in system features).',
-                },
-                {
-                    q: '“How to Set Up Parental Controls”: what is the commonest mistake to avoid?',
-                    a: 'Thinking that parental controls can replace dialogue.',
-                },
-                {
-                    q: '“How to Set Up Parental Controls”: what should I have to hand?',
-                    a: 'Access to the child’s accounts (Google or Apple); the parent’s smartphone; the child’s smartphone.',
                 },
             ],
         },
@@ -215,22 +179,6 @@ export const EN_MODULO_08: EnglishModuleTranslation = {
             ],
             faqs: [
                 {
-                    q: '“Online School Enrolment”: when is it needed?',
-                    a: 'During the ministerial window (usually between January and February).',
-                },
-                {
-                    q: '“Online School Enrolment”: where do I do it?',
-                    a: 'Online on the Unica portal (unica.istruzione.gov.it).',
-                },
-                {
-                    q: '“Online School Enrolment”: how long does it take?',
-                    a: 'Approximate time: 20 minutes.',
-                },
-                {
-                    q: '“Online School Enrolment”: what is the commonest mistake to avoid?',
-                    a: 'Getting the meccanografico code wrong (it is essential to identify the exact school).',
-                },
-                {
                     q: 'I have neither SPID nor CIE: what can I do?',
                     a: 'You can ask the school to enter the application on the family’s behalf.',
                 },
@@ -254,79 +202,88 @@ export const EN_MODULO_08: EnglishModuleTranslation = {
         },
         'pagopa-scuola': {
             id: 'pagopa-scuola',
-            title: 'PagoPA for Schools',
-            seoTitle: 'PagoPA and PagoInRete: Paying School Fees Online',
-            seoDescription:
-                'How to pay school trips, canteen and voluntary contributions through PagoInRete, download the receipt and keep it for the 19% tax deduction.',
+            title: 'Paying for school with Pago In Rete and pagoPA',
+            seoTitle: 'Pago In Rete: Paying for School Trips, Canteen and Fees',
+            seoDescription: 'How to pay for school trips, insurance, canteen and contributions with Pago In Rete or Unica, and how to get 19% back in your Italian tax return.',
             audience: ['parents'],
-            mainEntity: 'PagoPA',
-            summary: 'How to pay school trips, canteen and school contributions through PagoInRete.',
-            synthesis:
-                'PagoInRete is the Ministry platform that manages all payments to schools through PagoPA. It guarantees traceability and automatically generates the receipt needed for tax deductions.',
-            prerequisites: ['Access to the PagoInRete portal with SPID or CIE'],
+            mainEntity: 'Ministry of Education and Merit',
+            summary: 'How to pay for school trips, insurance, canteen and contributions with Pago In Rete or Unica, and how to get 19% back in your tax return.',
+            synthesis: 'Pago In Rete is the Ministry of Education and Merit’s service for payments to schools, connected to pagoPA. You can also use it from Unica, the platform for families and students. After payment it issues receipts valid for tax purposes.',
+            prerequisites: [
+                'The parent’s SPID or CIE',
+            ],
             whenToDo:
                 'When the school issues a payment notice (school trips, insurance, voluntary contributions).',
-            whereToDo: 'PagoInRete portal or the IO App.',
+            whereToDo: 'Unica, Pago In Rete or the IO app.',
             timeToComplete: '5 minutes.',
-            practicalDisclaimer: 'The Agenzia delle Entrate accepts PagoInRete receipts for the 19% deduction.',
+            practicalDisclaimer: 'Canteen and school bus are often run by the Comune: in that case the notice is on the Comune’s website.',
             doNow: [
-                'Sign in to PagoInRete, or check whether the notice arrived in the IO App.',
-                'Open the electronic notices issued in your children’s names.',
-                'Choose whether to pay online straight away (card, account) or download the notice to pay at a tobacconist or bank.',
-                'Download the electronic receipt after payment.',
-                'Keep the receipt for your tax return (school expenses are deductible).',
+                'Sign in to Unica or Pago In Rete with SPID or CIE. The notice may also arrive in the IO app.',
+                'Look for the notices in your children’s names.',
+                'Pay online, or download the notice and pay at a bank, post office, tobacconist or another shop that accepts pagoPA.',
+                'Download the receipt after payment.',
+                'Keep it for your tax return.',
             ],
             steps: [
-                'Sign in to PagoInRete, or check whether the notice arrived in the IO App.',
-                'Open the electronic notices issued in your children’s names.',
-                'Choose whether to pay online straight away (card, account) or download the notice to pay at a tobacconist or bank.',
-                'Download the electronic receipt after payment.',
-                'Keep the receipt for your tax return (school expenses are deductible).',
+                'Sign in to Unica or Pago In Rete with SPID or CIE. The notice may also arrive in the IO app.',
+                'Look for the notices in your children’s names.',
+                'Pay online, or download the notice and pay at a bank, post office, tobacconist or another shop that accepts pagoPA.',
+                'Download the receipt after payment.',
+                'Keep it for your tax return.',
             ],
             dontDo: [
                 'Do not make direct bank transfers to the school account unless it is expressly requested (it complicates the accounting).',
                 'Do not lose the receipts if you pay in person: you will need them for your taxes.',
             ],
             commonErrors: [
-                'Looking for payments on the school website instead of the ministerial portal.',
-                'Getting the payer wrong (it is usually the parent who claims the deduction).',
-                'Not seeing the notice because you have not linked the children to your profile.',
+                'Looking for the notice in the wrong place: some schools use the electronic register or another service connected to pagoPA. The school’s circular tells you which.',
+                'Paying in cash for an expense you want to deduct: you need a traceable payment.',
+                'Waiting until the last day: after the deadline the school may close the payment.',
             ],
             askHelpWhen: [
                 'If the payment notice does not appear even though the deadline is close.',
                 'If a payment stays “in progress” for too long.',
             ],
-            whoCanHelp: ['The school administration office', 'PagoPA support', 'PagoInRete support'],
+            whoCanHelp: [
+                'The school office',
+                'Pago In Rete support',
+            ],
             checklist: [
-                'Signed in to PagoInRete',
-                'Child link verified',
-                'Payment notice found',
-                'Payment confirmed',
-                'Deductible receipt downloaded',
+                'Signed in to Unica or Pago In Rete',
+                'Notice found',
+                'Student’s name checked',
+                'Payment made',
+                'Receipt saved for the deduction',
             ],
             faqs: [
                 {
-                    q: '“PagoPA for Schools”: when is it needed?',
-                    a: 'When the school issues a payment notice (school trips, insurance, voluntary contributions).',
+                    q: 'Should I use Unica or Pago In Rete?',
+                    a: 'It is the same service: Pago In Rete school payments are also available inside Unica.',
                 },
                 {
-                    q: '“PagoPA for Schools”: where do I do it?',
-                    a: 'PagoInRete portal or the IO App.',
+                    q: 'How much do I get back in my tax return?',
+                    a: '19% of attendance expenses, up to 1,000 euros a year for each student: at most 190 euros each. You need a traceable payment and the receipt.',
                 },
                 {
-                    q: '“PagoPA for Schools”: how long does it take?',
-                    a: 'Approximate time: 5 minutes.',
-                },
-                {
-                    q: '“PagoPA for Schools”: what is the commonest mistake to avoid?',
-                    a: 'Looking for payments on the school website instead of the ministerial portal.',
+                    q: 'The notice does not appear: what do I do?',
+                    a: 'Ask the school office. The school creates the notice and links it to the student.',
                 },
             ],
             sources: [
                 {
-                    title: 'PagoInRete',
-                    organization: 'Ministero dell’Istruzione',
-                    usedFor: 'School payment management',
+                    title: 'What Pago In Rete is (in Italian)',
+                    organization: 'Ministry of Education and Merit',
+                    usedFor: 'What you can pay, receipts and link with Unica',
+                },
+                {
+                    title: 'Where to pay with pagoPA (in Italian)',
+                    organization: 'PagoPA S.p.A.',
+                    usedFor: 'Online and in-person payment channels',
+                },
+                {
+                    title: 'Deductible education expenses (Consolidated Income Tax Act, Article 15, in Italian)',
+                    organization: 'Normattiva',
+                    usedFor: 'Limit of 1,000 euros per student',
                 },
             ],
         },
@@ -386,24 +343,6 @@ export const EN_MODULO_08: EnglishModuleTranslation = {
                 'Itemised receipts kept',
                 'Refund application sent',
                 'IBAN for payment entered',
-            ],
-            faqs: [
-                {
-                    q: '“Textbooks and Book Vouchers”: when is it needed?',
-                    a: 'Between June and September (book purchase period and publication of calls).',
-                },
-                {
-                    q: '“Textbooks and Book Vouchers”: where do I do it?',
-                    a: 'Bookshop (to collect), municipality website (for refunds).',
-                },
-                {
-                    q: '“Textbooks and Book Vouchers”: how long does it take?',
-                    a: 'Approximate time: 15 minutes for the online application.',
-                },
-                {
-                    q: '“Textbooks and Book Vouchers”: what is the commonest mistake to avoid?',
-                    a: 'Confusing the voucher (free for everyone in primary school) with the book voucher (only for low ISEE in lower and upper secondary).',
-                },
             ],
             sources: [
                 {
@@ -470,24 +409,6 @@ export const EN_MODULO_08: EnglishModuleTranslation = {
                 'Meal top-up app downloaded',
                 'School bus enrolment confirmed',
             ],
-            faqs: [
-                {
-                    q: '“School Canteen and Transport”: when is it needed?',
-                    a: 'Usually between May and July, before the school year starts.',
-                },
-                {
-                    q: '“School Canteen and Transport”: where do I do it?',
-                    a: 'The website of your municipality of residence.',
-                },
-                {
-                    q: '“School Canteen and Transport”: how long does it take?',
-                    a: 'Approximate time: 15 minutes.',
-                },
-                {
-                    q: '“School Canteen and Transport”: what is the commonest mistake to avoid?',
-                    a: 'Thinking that school enrolment automatically includes the canteen (they are separate applications).',
-                },
-            ],
             sources: [
                 {
                     title: 'Municipal school services',
@@ -507,7 +428,7 @@ export const EN_MODULO_08: EnglishModuleTranslation = {
             summary:
                 'Immediate actions to protect a child who is a victim of online bullying and to activate legal protections.',
             synthesis:
-                'Cyberbullying is an offence that shows up as harassment, insults or sharing private content online. Law 71/2017 allows victims to request removal of the content and a Questore warning for minors over 14.',
+                'Cyberbullying means harassment, insults, blackmail or private content spread online against a minor. It is not an offence of its own, but many of these acts are (threats, defamation, sharing intimate images). Law 71/2017 allows victims to request removal of the content and a Questore warning for minors over 14.',
             prerequisites: ['Evidence of the harassment (screenshots, links)'],
             whenToDo: 'As soon as you realise a child is the target of systematic online attacks.',
             whereToDo: 'Online (Garante and police) and at school.',
@@ -556,24 +477,6 @@ export const EN_MODULO_08: EnglishModuleTranslation = {
                 'School informed',
                 'Garante report sent (if needed)',
                 'Psychological support activated',
-            ],
-            faqs: [
-                {
-                    q: '“Cyberbullying: What to Do”: when is it needed?',
-                    a: 'As soon as you realise a child is the target of systematic online attacks.',
-                },
-                {
-                    q: '“Cyberbullying: What to Do”: where do I do it?',
-                    a: 'Online (Garante and police) and at school.',
-                },
-                {
-                    q: '“Cyberbullying: What to Do”: how long does it take?',
-                    a: 'Approximate time: immediate (emergency phase).',
-                },
-                {
-                    q: '“Cyberbullying: What to Do”: what is the commonest mistake to avoid?',
-                    a: 'Thinking that blocking the user is enough (the bully can create other profiles or continue in closed groups).',
-                },
             ],
             sources: [
                 {
@@ -648,24 +551,6 @@ export const EN_MODULO_08: EnglishModuleTranslation = {
                 'Action plan agreed',
                 'Regular monitoring scheduled',
             ],
-            faqs: [
-                {
-                    q: '“Bullying: The School Protocol”: when is it needed?',
-                    a: 'When you learn of bullying that has taken place inside the school or that affects school life.',
-                },
-                {
-                    q: '“Bullying: The School Protocol”: where do I do it?',
-                    a: 'At the school.',
-                },
-                {
-                    q: '“Bullying: The School Protocol”: how long does it take?',
-                    a: 'Approximate time: variable, depending on severity.',
-                },
-                {
-                    q: '“Bullying: The School Protocol”: what is the commonest mistake to avoid?',
-                    a: 'Thinking the school is not responsible if the bullying happens just outside the gates or via chat (its educational responsibility remains).',
-                },
-            ],
         },
         'sexting-minori-orientamento': {
             id: 'sexting-minori-orientamento',
@@ -719,24 +604,6 @@ export const EN_MODULO_08: EnglishModuleTranslation = {
                 'Screenshot risk explained',
                 'Climate of trust created',
                 'Parental controls active',
-            ],
-            faqs: [
-                {
-                    q: '“Sexting Between Minors”: when is it needed?',
-                    a: 'As prevention before they start using social media, or at once if you discover a photo exchange.',
-                },
-                {
-                    q: '“Sexting Between Minors”: where do I do it?',
-                    a: 'At home (the conversation) and the courts (if necessary).',
-                },
-                {
-                    q: '“Sexting Between Minors”: how long does it take?',
-                    a: 'Approximate time: ongoing.',
-                },
-                {
-                    q: '“Sexting Between Minors”: what is the commonest mistake to avoid?',
-                    a: 'Thinking that apps with “disappearing” messages (Snapchat, Telegram) are safe (people can take screenshots or photograph the screen with another phone).',
-                },
             ],
             sources: [
                 {
@@ -811,24 +678,6 @@ export const EN_MODULO_08: EnglishModuleTranslation = {
                 'Game history monitored',
                 'Police reporting app downloaded',
             ],
-            faqs: [
-                {
-                    q: '“Grooming: Online Solicitation of Minors”: when is it needed?',
-                    a: 'Always, as prevention, or if the child shows suspicious behaviour (secrecy, gifts from strangers).',
-                },
-                {
-                    q: '“Grooming: Online Solicitation of Minors”: where do I do it?',
-                    a: 'Online, and by filing a report with the authorities.',
-                },
-                {
-                    q: '“Grooming: Online Solicitation of Minors”: how long does it take?',
-                    a: 'Approximate time: constant monitoring.',
-                },
-                {
-                    q: '“Grooming: Online Solicitation of Minors”: what is the commonest mistake to avoid?',
-                    a: 'Underrating digital “gifts” (game skins, virtual currency) used to groom.',
-                },
-            ],
         },
         'privacy-foto-minori': {
             id: 'privacy-foto-minori',
@@ -882,24 +731,6 @@ export const EN_MODULO_08: EnglishModuleTranslation = {
                 'Location removed',
                 'Profile set to private',
                 'School informed about photo permissions',
-            ],
-            faqs: [
-                {
-                    q: '“Children’s Photo Privacy”: when is it needed?',
-                    a: 'Before uploading photos to Facebook, Instagram or school websites.',
-                },
-                {
-                    q: '“Children’s Photo Privacy”: where do I do it?',
-                    a: 'Social media settings and everyday behaviour.',
-                },
-                {
-                    q: '“Children’s Photo Privacy”: how long does it take?',
-                    a: 'Approximate time: 5 minutes to set privacy.',
-                },
-                {
-                    q: '“Children’s Photo Privacy”: what is the commonest mistake to avoid?',
-                    a: 'Thinking that deleting the photo from the profile removes it from the web (someone may have saved it already).',
-                },
             ],
             sources: [
                 {
@@ -961,24 +792,6 @@ export const EN_MODULO_08: EnglishModuleTranslation = {
                 'Correct category chosen',
                 'No sharing done',
                 'Report to the authorities (if serious)',
-            ],
-            faqs: [
-                {
-                    q: '“Reporting Online Content”: when is it needed?',
-                    a: 'When you come across content that violates someone’s dignity, privacy or safety.',
-                },
-                {
-                    q: '“Reporting Online Content”: where do I do it?',
-                    a: 'Inside the social media apps.',
-                },
-                {
-                    q: '“Reporting Online Content”: how long does it take?',
-                    a: 'Approximate time: 2 minutes.',
-                },
-                {
-                    q: '“Reporting Online Content”: what is the commonest mistake to avoid?',
-                    a: 'Thinking that a single report leads to immediate removal (it often takes several reports or a human review).',
-                },
             ],
             sources: [
                 {
@@ -1045,24 +858,6 @@ export const EN_MODULO_08: EnglishModuleTranslation = {
                 'PDP meeting held',
                 'PDP signed by the parents',
                 'Digital tools ready',
-            ],
-            faqs: [
-                {
-                    q: '“DSA and BES: Basic Orientation”: when is it needed?',
-                    a: 'When teachers report difficulties or parents notice excessive fatigue in studying.',
-                },
-                {
-                    q: '“DSA and BES: Basic Orientation”: where do I do it?',
-                    a: 'The local health authority (ASL) and the school.',
-                },
-                {
-                    q: '“DSA and BES: Basic Orientation”: how long does it take?',
-                    a: 'Approximate time: a few months for the diagnostic process.',
-                },
-                {
-                    q: '“DSA and BES: Basic Orientation”: what is the commonest mistake to avoid?',
-                    a: 'Waiting too long for the diagnosis in the hope the child will “bloom”.',
-                },
             ],
             sources: [
                 {

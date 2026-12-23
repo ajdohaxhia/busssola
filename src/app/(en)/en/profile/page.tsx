@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
-import { ProfilePageView } from '@/components/pages/ReferenceClientViews'
-import { EN_PROFILE_PAGE } from '@/data/en/pages/reference'
+import { ProfilePageView } from '@/components/pages/ProfilePageView'
+import { EN_PROFILE_PAGE } from '@/data/en/pages/profile'
 import { STATIC_ROUTES } from '@/i18n/routes'
 import { buildSeoMetadata } from '@/lib/seo'
 

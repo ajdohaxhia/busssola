@@ -187,10 +187,6 @@ export const modulo_23_bonus_isee: Module = {
                 'Ho ricevuto conferma'
             ],
             faqs: [
-                { q: '«Bonus Asilo Nido»: quanto tempo serve?', a: 'Tempi indicativi: 15 minuti.' },
-                { q: '«Bonus Asilo Nido»: quanto costa?', a: 'Gratuito.' },
-                { q: '«Bonus Asilo Nido»: qual è l’errore più comune da evitare?', a: 'Presentare domanda fuori dai termini.' },
-                { q: '«Bonus Asilo Nido»: cosa devo avere a portata di mano?', a: 'Codice fiscale genitore e bambino; ISEE; documenti di iscrizione all\'asilo nido; residenza in Italia.' },
                 { q: 'Quanto spetta con il Bonus Asilo Nido?', a: 'Fino a 3.600 € l\'anno. Il contributo per il nido è mensile, per massimo 11 mensilità, e non supera la retta pagata. L\'importo dipende dalla data di nascita del bambino e dall\'ISEE per le prestazioni familiari, calcolato senza l\'Assegno unico: senza ISEE ricevi l\'importo minimo. Non è cumulabile con le detrazioni fiscali per il nido.' }
             ],
             sources: [
@@ -360,26 +356,26 @@ export const modulo_23_bonus_isee: Module = {
             audience: ['cittadini'],
             level: 'base',
             estimatedMinutes: 5,
-            summary: 'Guida rapida per sapere se la tua richiesta (Bonus, NASpI, ADI) è stata accolta, respinta o è ancora in lavorazione.',
+            summary: 'Come sapere dal sito INPS se la tua richiesta è stata accolta, respinta o è ancora in lavorazione, con il numero di protocollo o dal servizio usato per la domanda.',
             status: 'published',
             qualityGatePassed: true,
-            lastReviewedAt: '2026-05-16',
+            lastReviewedAt: '2026-12-23',
             mainEntity: 'INPS',
             steps: [
-                'Accedi al sito INPS con SPID/CIE',
-                'Cerca "Fascicolo Previdenziale del Cittadino"',
-                'Clicca su "Domande Presentate" nel menu laterale',
-                'Cerca la prestazione di tuo interesse (es. Assegno Unico, Bonus Nido)',
-                'Controlla la colonna "Stato" (es. Accolta, In elaborazione, Respinta) e apri i dettagli per leggere le note dell\'operatore: lì vedi se mancano documenti o se il pagamento è stato emesso'
+                'Prendi la ricevuta della domanda: contiene il numero di protocollo e il numero «Domus»',
+                'Entra in MyINPS, su inps.it, con SPID, CIE o CNS',
+                'Apri il servizio «Stato di una pratica o di una domanda»',
+                'Inserisci il codice fiscale e uno dei due numeri: vedi a che punto è la pratica',
+                'Se non hai la ricevuta, riapri il servizio con cui hai fatto la domanda (per esempio Assegno Unico o pensione): lì trovi l’elenco delle tue domande e le eventuali richieste di documenti',
             ],
             commonErrors: [
-                'Presentare una seconda domanda uguale invece di controllare lo stato della prima.',
-                'Ignorare le richieste di documenti integrativi visibili nel fascicolo previdenziale.',
-                'Fidarsi di email o SMS con link che chiedono credenziali: l\'INPS non li invia.',
-                'Non controllare mai lo stato e scoprire dopo mesi che la domanda era stata respinta per un errore banale.'
+                'Presentare una seconda domanda uguale invece di controllare la prima.',
+                'Ignorare le richieste di documenti che trovi nel servizio.',
+                'Fidarsi di email o SMS con un link che chiede credenziali o dati della carta.',
+                'Non controllare mai e scoprire dopo mesi che la domanda era stata respinta per un errore banale.',
             ],
             ifYouHaveProblems: [
-                'Se il sito INPS non risponde, riprova più tardi: di notte e nel fine settimana è spesso in manutenzione.'
+                'Se il sito INPS non risponde, riprova più tardi o chiama il Contact Center: 803 164 da fisso, 06 164 164 da cellulare.',
             ],
             checklist: [
                 'Ho effettuato l\'accesso',
@@ -388,14 +384,28 @@ export const modulo_23_bonus_isee: Module = {
             ],
             sources: [
                 {
-                    title: 'Accesso ai servizi INPS',
+                    title: 'Stato di una pratica o di una domanda',
                     organization: 'INPS',
-                    url: 'https://www.inps.it/',
+                    url: 'https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.stato-di-una-pratica-o-di-una-domanda.html',
                     type: 'official',
-                    usedFor: 'Navigazione portale',
-                    lastCheckedAt: '2026-05-16'
-                }
-            ]
+                    usedFor: 'Servizio per seguire una domanda e dati richiesti',
+                    lastCheckedAt: '2026-12-23',
+                },
+            ],
+            faqs: [
+                {
+                    q: 'Dove trovo il numero di protocollo?',
+                    a: 'Nella ricevuta che l’INPS rilascia quando la domanda viene inviata. Se l’ha mandata un patronato, chiedi a loro una copia della ricevuta.',
+                },
+                {
+                    q: 'Mi scrivono che la domanda è accolta e mi danno un link: è vero?',
+                    a: 'Non aprire il link. Entra in MyINPS scrivendo tu l’indirizzo inps.it: se la notizia è vera, la trovi lì. L’INPS non chiede dati della carta per email o SMS.',
+                },
+                {
+                    q: 'Entro quanto deve rispondere l’INPS?',
+                    a: 'La legge prevede 30 giorni, ma per alcune prestazioni il termine è più lungo: lo trovi nella scheda della prestazione, alla voce «Tempi di lavorazione del provvedimento».',
+                },
+            ],
         },
         {
             id: 'correzione-errori-isee',

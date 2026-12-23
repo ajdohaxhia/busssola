@@ -9,24 +9,18 @@ import {
     HelpCircle,
 } from 'lucide-react'
 import { PageHeader } from '@/components/ui/PageHeader'
+import { Disclaimers } from '@/components/ui/Disclaimers'
+import { AiNote } from '@/components/ui/AiNote'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { buildSeoMetadata } from '@/lib/seo'
 import { absoluteUrl } from '@/lib/seo-core'
+
+const CHECKED_AT = '2026-12-21'
 
 export const metadata = buildSeoMetadata({
     title: 'SPID vs CIE vs IT-Wallet: costi e differenze',
     description: 'Confronto definitivo e indipendente tra SPID, Carta d’Identità Elettronica (CIE 3.0) e IT-Wallet su App IO: costi, livelli di sicurezza 1-2-3, chip NFC, patente digitale e validità.',
     path: '/confronti/spid-cie-it-wallet/',
-    keywords: [
-        'differenza spid e cie',
-        'spid vs cie',
-        'it-wallet come funziona',
-        'cie senza nfc',
-        'livello sicurezza cie 2 e 3',
-        'quale scegliere spid o cie',
-        'patente digitale app io',
-        'spid gratis o a pagamento',
-    ],
 })
 
 const COMPARISON_ROWS = [
@@ -39,7 +33,7 @@ const COMPARISON_ROWS = [
     {
         feature: 'Costo per il cittadino',
         spid: 'Alcuni gratuiti con identificazione online, molti provider ora richiedono 10-15€ per il riconoscimento o canoni per SMS',
-        cie: 'Costo fisso di emissione comunale (~22,21€ per la carta fisica, valida 10 anni). Nessun costo per l’uso digitale',
+        cie: '16,79 euro per la carta, più gli eventuali diritti del Comune; dura al massimo 10 anni. Nessun costo per l’uso digitale',
         wallet: 'Gratuito: per attivarlo serve la CIE, che ha il costo di rilascio del Comune',
     },
     {
@@ -107,7 +101,7 @@ export default function SpidCieWalletPage() {
             name: 'Busssola',
         },
         datePublished: '2026-10-15',
-        dateModified: '2026-12-21',
+        dateModified: CHECKED_AT,
     }
 
     const faqSchema = {
@@ -138,11 +132,13 @@ export default function SpidCieWalletPage() {
             </div>
 
             <PageHeader
-                badge="Guida Comparativa Ufficiale"
+                badge="Confronto"
                 icon={Shield}
                 title="SPID vs CIE vs IT-Wallet: Quale Identità Digitale Conviene Usare?"
                 description="Analisi comparativa indipendente per capire quale strumento attivare per accedere ai servizi della Pubblica Amministrazione (INPS, Agenzia delle Entrate, Fascicolo Sanitario) ed esibire documenti con valore legale su smartphone."
-            />
+            >
+                <AiNote checkedAt={CHECKED_AT} />
+            </PageHeader>
 
             {/* Quick Recommendation Alert */}
             <div className="bg-emerald-500/10 border border-emerald-500/20 rounded-xl p-5 text-emerald-950 dark:text-emerald-100 flex flex-col md:flex-row gap-4 items-start md:items-center justify-between">
@@ -309,7 +305,7 @@ export default function SpidCieWalletPage() {
             <div className="p-4 rounded-xl border border-border/60 bg-surface-muted flex items-center justify-between flex-wrap gap-3 text-xs text-secondary">
                 <div className="flex items-center gap-2">
                     <Shield className="w-4 h-4 text-emerald-500" />
-                    <span>Fonti verificate: AgID (Agenzia per l&apos;Italia Digitale), Portale Ufficiale CIE (Ministero dell&apos;Interno) e Dipartimento per la trasformazione digitale.</span>
+                    <span>Fonti: AgID (Agenzia per l&apos;Italia Digitale), portale CIE (Ministero dell&apos;Interno) e Dipartimento per la trasformazione digitale.</span>
                 </div>
                 <div className="flex items-center gap-3">
                     <a
@@ -338,6 +334,8 @@ export default function SpidCieWalletPage() {
                     </a>
                 </div>
             </div>
+
+            <Disclaimers ids={['legale']} />
         </div>
     )
 }

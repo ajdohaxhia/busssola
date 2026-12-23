@@ -11,7 +11,7 @@ export interface CategorySeoProfile {
 
 export const CATEGORY_SEO_PROFILES: Record<CategoryID, CategorySeoProfile> = {
     documenti: {
-        seoTitle: 'Documenti, SPID, CIE e Anagrafe: guide ufficiali',
+        seoTitle: 'Documenti, SPID, CIE e Anagrafe: guide pratiche',
         seoDescription: 'Come richiedere SPID gratis, Carta d’Identità Elettronica CIE, IT-Wallet su App IO, passaporto, certificati ANPR e iscrizione AIRE passo passo.',
         intro: 'Qui trovi le procedure verificate per ottenere, rinnovare e usare i documenti personali e l’identità digitale in Italia. Ogni scheda indica i portali ufficiali (.gov.it / .italia.it), i tempi reali e cosa portare allo sportello.',
         entities: ['Ministero dell’Interno / CIE', 'AgID / SPID', 'ANPR Anagrafe Nazionale', 'Polizia di Stato (Passaporto)'],

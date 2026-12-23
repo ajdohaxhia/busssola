@@ -39,7 +39,7 @@ export const EN_DEADLINES: CivicDeadline[] = [
         summary: 'The second or single 2026 advance payment was due via Form F24 by Monday 30 November 2026, in one payment: the January deferral with 5 instalments applied only to 2023 and 2024.',
         whoIsAffected: 'Self-employed workers, VAT number holders, employees with other income and landlords under cedolare secca.',
         whatToDo: 'If you did not pay, or paid too little, pay the missing tax now with Form F24, plus the reduced penalty and interest (voluntary correction), without waiting for a notice from the Agency.',
-        whatHappensIfNot: 'The ordinary penalty is 25% of the unpaid amount (12.5% within 90 days). With voluntary correction it drops to 1.25% until 30 December 2026 and 1.39% until 28 February 2027, plus legal interest.',
+        whatHappensIfNot: 'The ordinary penalty is 25% of the unpaid amount (12.5% within 90 days). With voluntary correction it drops to 1.25% until 30 December 2026 and 1.39% until 28 February 2027, plus legal interest (1.6% a year in 2026, 3.4% in 2027).',
         guideLink: '/moduli/modulo-25-fisco-cittadini/secondo-acconto-imposte-f24-novembre',
         sources: [
             src('Income taxes (Irpef, Ires): what they are — 30 November deadline and single payment', 'Agenzia delle Entrate', 'https://www.agenziaentrate.gov.it/portale/schede/pagamenti/imposte-sui-redditi/cosa-imposte-sui-redditi', '2026-12-21'),
@@ -75,7 +75,7 @@ export const EN_DEADLINES: CivicDeadline[] = [
         summary: '30 November 2026 was the last day to ask INPS to verify the conditions for APE Sociale 2026, after the 31 March and 15 July windows. Applications filed after 31 March are accepted only if resources remain.',
         whoIsAffected: 'Workers aged at least 63 years and 5 months who are unemployed, caregivers, persons with a civil disability >= 74% or workers in physically demanding jobs.',
         whatToDo: 'If you applied, INPS communicates the outcome by 31 December 2026. If it is positive, once you have stopped working, submit the application for access to APE: the allowance starts from the following month.',
-        whatHappensIfNot: 'The 2026 verification can no longer be requested. The trial ends on 31 December 2026: the 2027 budget bill proposes extending it to 2027, and it applies only if approved and published in the Official Gazette.',
+        whatHappensIfNot: 'The 2026 verification can no longer be requested. The trial ends on 31 December 2026: the 2027 budget bill, approved by the Chamber of Deputies and now before the Senate, extends it to 2027 but is not law yet.',
         guideLink: '/moduli/modulo-27-pensioni-previdenza/ape-sociale-domanda-verifica-2026',
         sources: [
             src('INPS Message No. 128 of 14 January 2026 — APE Sociale extension', 'INPS', 'https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2026/01/Circolare_15135/Allegati/16522_Messaggio-numero-128-del-14-01-2026.pdf', '2026-12-21'),
@@ -226,6 +226,72 @@ export const EN_DEADLINES: CivicDeadline[] = [
         lastReviewedAt: D,
     },
     {
+        id: 'bonus-mamme-2026-domanda',
+        date: '2026-12-31',
+        title: 'Bonus mamme 2026 (working mothers): last day to apply',
+        category: 'famiglia',
+        entity: 'INPS',
+        summary: 'The bonus is worth 60 euros for each month worked in 2026, up to 720 euros. Apply by 31 December 2026; if you meet the requirement only in December, you have until 31 January 2027.',
+        whoIsAffected: 'Working mothers with at least two children and earned income up to 40,000 euros, employed (not domestic work) or self-employed.',
+        whatToDo: 'Sign in to inps.it with SPID, CIE, CNS or eIDAS and open “Nuovo Bonus mamme 2026”, or call the INPS Contact Centre or go to a patronato.',
+        whatHappensIfNot: 'Without an application the 2026 amounts are not paid.',
+        guideLink: '/moduli/modulo-32-famiglia-avanzata/nuovo-bonus-mamme-2026-requisiti-domanda-inps',
+        sources: [
+            src('Circular No. 106 of 16 October 2026', 'INPS', 'https://www.inps.it/it/it/inps-comunica/atti/circolari-messaggi-e-normativa/dettaglio.circolari-e-messaggi.2026.10.circolare-numero-106-del-16-10-2026.html', '2026-12-23'),
+        ],
+        lastReviewedAt: '2026-12-23',
+    },
+    {
+        id: 'prestazione-universale-2026-domanda',
+        date: '2026-12-31',
+        title: 'Prestazione Universale for people over 80: last day to apply',
+        category: 'inps',
+        entity: 'INPS',
+        summary: 'The allowance of about 850 euros a month for people aged 80 or over with very serious care needs can be requested until 31 December 2026. The extension to 2027 is in the budget bill, which is not law yet.',
+        whoIsAffected: 'People aged 80 or over with the attendance allowance and a socio-health ISEE of up to 6,000 euros.',
+        whatToDo: 'Submit the “Decreto Anziani – Prestazione Universale” application on inps.it with SPID, CIE, CNS or eIDAS, or go to a patronato.',
+        whatHappensIfNot: 'Payment starts from the month in which you apply: without an application nothing is paid for 2026.',
+        guideLink: '/moduli/modulo-21-anziani-caregiver/numeri-utili-e-servizi-sociali-anziani',
+        newsLink: '/novita/prestazione-universale-card-anziani-decreto-inps-salute-2026-2027',
+        sources: [
+            src('Decreto Anziani: Prestazione Universale (in Italian)', 'INPS', 'https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.decreto-anziani-prestazione-universale.html', '2026-12-23'),
+        ],
+        lastReviewedAt: '2026-12-23',
+    },
+    {
+        id: 'bollo-auto-dicembre-2026',
+        date: '2026-12-31',
+        title: 'Car tax (bollo auto): December renewals must still be paid',
+        category: 'fisco',
+        entity: 'Regions',
+        summary: 'A bollo that ended in November 2026 is renewed by 31 December, also for cars up to 80 kW. The 2027 exemption only covers payments due from 1 January 2027.',
+        whoIsAffected: 'Anyone whose car tax ended in November 2026.',
+        whatToDo: 'Use your number plate to check the last day to pay on the website of ACI or your Region, then pay with pagoPA.',
+        whatHappensIfNot: 'Paying in January does not make the tax exempt: a penalty and interest are added.',
+        guideLink: '/moduli/modulo-19-mobilita/bollo-auto-pagamento-scadenze',
+        newsLink: '/novita/esenzione-bollo-auto-80-kw',
+        sources: [
+            src('Car tax guide', 'ACI', 'https://aci.gov.it/approfondimento/guida-al-bollo-auto/', '2026-12-23'),
+        ],
+        lastReviewedAt: '2026-12-23',
+    },
+    {
+        id: 'pensioni-gennaio-2027',
+        date: '2027-01-04',
+        title: 'January pensions: from 4 January at the post office, from 5 January at the bank',
+        category: 'inps',
+        entity: 'INPS',
+        summary: 'In January pensions are paid on the second banking day: Monday 4 January 2027 if you are paid by Poste Italiane, Tuesday 5 January if you are paid through a bank. The amount includes the provisional 3.2% increase, which is lower for higher pensions.',
+        whoIsAffected: 'Anyone who receives a pension or allowance paid by INPS.',
+        whatToDo: 'Open your payslip (cedolino) on inps.it and compare it with December’s: in January the increase, local surcharges and tax adjustments change. You can withdraw no more than 1,000 euros net in cash.',
+        whatHappensIfNot: 'You don’t need to apply. If the amount looks wrong, ask INPS or a patronato to check it. INPS warns that the 2027 budget law may still change some rules.',
+        guideLink: '/moduli/modulo-21-anziani-caregiver/come-leggere-il-cedolino-pensione-inps',
+        sources: [
+            src('Pensioners: the January 2027 pension payslip', 'INPS', 'https://www.inps.it/it/it/inps-comunica/notizie/dettaglio-news-page.news.2026.12.pensionati-il-cedolino-di-pensione-di-gennaio-2027.html', '2026-12-23'),
+        ],
+        lastReviewedAt: '2026-12-23',
+    },
+    {
         id: 'fattura-elettronica-specifiche-1-10',
         date: '2027-01-11',
         title: 'Electronic invoicing: technical specifications v. 1.10 available (VAT Consolidated Act and RF21 code)',
@@ -240,6 +306,24 @@ export const EN_DEADLINES: CivicDeadline[] = [
             src('Electronic invoicing technical specifications v. 1.10', 'Agenzia delle Entrate', 'https://www.agenziaentrate.gov.it/portale/specifiche-tecniche-versione-1.10-utilizzabili-dall-11-gennaio-2027'),
         ],
         lastReviewedAt: D,
+    },
+    {
+        id: 'carta-identita-cartacea-31-gennaio-2027',
+        date: '2027-01-31',
+        title: 'Paper identity card: last day to use it in Italy',
+        category: 'documenti',
+        entity: 'Ministry of the Interior / Municipalities',
+        summary: 'Until 31 January 2027 an unexpired paper card is still valid in Italy for healthcare, pensions, banks, post offices and public offices; it has not been valid for travel abroad since 3 August 2026. On 22 December the Government approved an extension to 31 December 2027 for fundamental rights and healthcare, not yet published in the Gazzetta Ufficiale.',
+        whoIsAffected: 'Anyone who still has a paper identity card.',
+        whatToDo: 'Book the electronic identity card (CIE) at your municipality: it costs 16.79 euros plus any municipal fee and arrives within 6 working days. Meanwhile you can use an equivalent document, such as a passport or driving licence.',
+        whatHappensIfNot: 'After the deadline, if the extension is not published, the paper card is no longer enough even in Italy. It stays valid in contracts already signed by 3 August 2026 using that card.',
+        guideLink: '/moduli/cie-richiesta/richiesta-rinnovo-cie',
+        newsLink: '/novita/carta-identita-cartacea-validita',
+        sources: [
+            src('Decree-Law 108/2026, art. 11, as converted by Law 142/2026', 'Gazzetta Ufficiale', 'https://www.gazzettaufficiale.it/eli/id/2026/08/07/26A04071/sg', '2026-12-23'),
+            src('Council of Ministers press release No. 203', 'Presidency of the Council of Ministers', 'https://www.governo.it/it/articolo/comunicato-stampa-del-consiglio-dei-ministri-n-203/33353', '2026-12-23'),
+        ],
+        lastReviewedAt: '2026-12-23',
     },
     {
         id: 'esenzione-canone-rai-2027',
@@ -364,78 +448,16 @@ export const EN_DEADLINES: CivicDeadline[] = [
     },
 ]
 
-export const EN_DEADLINE_CATEGORY_LABELS: Record<'all' | CivicDeadline['category'], string> = {
-    all: 'All categories',
-    fisco: 'Tax & Duties',
-    inps: 'INPS & Pensions',
-    casa: 'Housing & Utilities',
-    scuola: 'School & Young People',
-    famiglia: 'Family & Benefits',
-    lavoro: 'Work',
-}
-
-export const EN_DEADLINES_UI = {
-    searchPlaceholder: 'Search by tax, authority, ISEE, IMU...',
-    searchAriaLabel: 'Search deadlines',
-    filterAriaLabel: 'Filter deadlines by category',
-    yearAll: 'All',
-    year2026: 'Late 2026',
-    year2027: '2027',
-    resultsFoundBefore: 'Found',
-    resultsFoundAfterSingular: 'deadline',
-    resultsFoundAfterPlural: 'deadlines',
-    verifiedSuffix: 'with verified sources',
-    yearSuffix: (year: string) => `for ${year}`,
-    updatedNote: 'Updated with official .gov.it sources',
-    emptyTitle: 'No deadlines found',
-    emptyBody: 'No obligations match the selected filters. Try changing the filters or the search.',
-    resetFilters: 'Reset all filters',
-    deadlineBefore: 'Due by',
-    badge2027: '2027 calendar',
-    badge2026: 'Coming up in 2026',
-    whoIsAffected: 'Who is affected:',
-    whatToDo: 'What to do:',
-    whatHappensIfNot: 'What happens if you miss the deadline:',
-    readGuide: 'Read the practical guide',
-    readNews: 'News update',
-    sourcePrefix: 'Source:',
-    copyReminder: 'Save reminder',
-    copied: 'Copied!',
-    copyTitle: 'Copy reminder to clipboard',
-    pastBefore: 'Was due on',
-    pastHeading: 'Past deadlines',
-    whatToDoNow: 'What to do now:',
-    ifYouMissed: 'If you missed it:',
-    reminderLead: 'Busssola reminder:',
-    reminderDeadline: 'by',
-    reminderEntity: 'Authority:',
-    reminderDetails: 'Details:',
-    reminderUrl: 'https://busssola.com/en/deadlines/',
-}
-
 export const EN_DEADLINES_HUB = {
     seoTitle: 'Civic and Tax Deadlines in Italy 2026–2027 — Busssola',
     seoDescription:
-        'Verified calendar of Italian tax deadlines, ISEE renewals, INPS contributions, school enrolment, benefits and assisted-settlement instalments for late 2026 and 2027.',
-    keywords: [
-        'Italian tax deadlines 2026',
-        'Italian tax deadlines 2027',
-        'ISEE renewal deadline Italy',
-        'INPS deadlines English',
-        'IMU payment deadline',
-        'Rottamazione-quater instalments',
-        'living in Italy bureaucracy deadlines',
-    ],
-    badge: 'Official Deadlines Calendar',
+        'Italian tax deadlines, ISEE renewals, pensions, benefits and assisted-settlement instalments for late 2026 and 2027, each with its official source.',
+    badge: 'Deadlines Calendar',
     title: 'Civic and Tax Deadlines 2026–2027',
     description:
-        'A verified calendar of taxes, tax obligations, ISEE renewals, benefits, school deadlines and INPS contributions. All data is taken directly from official notices issued by the Agenzia delle Entrate, INPS, MEF and the Ministry of Education.',
-    courtesyNotice:
-        'Courtesy translation. The official Italian sources prevail. Busssola is an independent civic guide and does not replace official Italian Public Administration desks or professional legal assistance.',
+        'Taxes, ISEE renewals, benefits, documents and pensions, each with its official source.',
     cards: [
         {
-            badge: 'Practical Guide',
-            badgeClassName: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20',
             title: 'SPID vs CIE vs IT-Wallet',
             description:
                 'Which digital identity to use to pay F24 forms, access INPS and avoid access blocks.',
@@ -443,8 +465,6 @@ export const EN_DEADLINES_HUB = {
             routeKey: 'comparisonSpidCieWallet' as const,
         },
         {
-            badge: 'Step-by-step Guide',
-            badgeClassName: 'bg-purple-500/10 text-purple-600 dark:text-purple-400 border-purple-500/20',
             title: 'Taxes for Citizens',
             description:
                 'Everything about F24 forms, advance payments, voluntary correction, rates and penalties explained in plain words.',
@@ -483,59 +503,4 @@ export const EN_DEADLINES_HUB = {
         'All dates and obligations are periodically cross-checked against the Official Gazette and the calendars of the Agenzia delle Entrate and INPS.',
     sourcesLink: '/en/sources/',
     sourcesLinkLabel: 'Browse the primary sources archive ↗',
-}
-
-export const EN_DEADLINES_ANNUAL = {
-    seoTitle: '2027 Deadlines in Italy: ISEE, IMU, Canone RAI and INPS — Busssola',
-    seoDescription:
-        'Complete guide to the 2027 deadline calendar in Italy: ISEE 2027 renewal, Canone RAI exemption, school enrolment, Certificazione Unica and IMU advance.',
-    keywords: [
-        '2027 deadlines Italy',
-        'Italian tax calendar 2027',
-        'ISEE 2027 renewal deadline',
-        'school enrolment 2027 Italy',
-        'IMU advance 2027',
-        'Certificazione Unica 2027 deadline',
-        'Rottamazione-quater instalments 2027',
-    ],
-    breadcrumbAll: 'All deadlines',
-    breadcrumbCurrent: '2027 focus',
-    badge: '2027 Year Focus',
-    title: '2027 Deadline Calendar: Taxes, ISEE and Obligations',
-    description:
-        'The complete overview of obligations due in 2027: ISEE renewal, TV licence fee exemption, school enrolment, CU 2027, Rottamazione-quater instalments and the IMU advance.',
-    courtesyNotice:
-        'Courtesy translation. The official Italian sources prevail. Busssola is an independent civic guide and does not replace official Italian Public Administration desks or professional legal assistance.',
-    bannerTitle: 'Plan your 2027 in good time',
-    bannerBody:
-        'January and February 2027 require immediate attention for ISEE documents (balances as at 31/12/2025) and applications for school and exemptions.',
-    iseeCta: 'ISEE 2027 guide',
-    benefitsCta: 'All 2027 benefits',
-    iseeHref: '/isee-2027',
-    benefitsHref: '/bonus-2027',
-    faqHeading: 'Questions and answers on 2027 obligations',
-    faqs: [
-        {
-            question: 'By when must I renew the ISEE 2027 to avoid losing the Assegno Unico?',
-            answer: 'To avoid the Assegno Unico e Universale being reduced to the minimum amount from the March 2027 instalment, the Single Substitute Declaration (DSU) for the ISEE 2027 must be submitted between 1 January and the last day of February 2027. If it is submitted by 30 June 2027, the arrears due are still paid with an adjustment.',
-        },
-        {
-            question: 'How do I apply for the Canone RAI 2027 exemption?',
-            answer: 'Citizens who do not possess any television set in their residence of registered abode must send the substitute declaration of non-possession electronically to the Agenzia delle Entrate by 31 January 2027 to obtain full exemption for the entire year; that day is a Sunday, so send it earlier. If you send it after the deadline, by 30 June 2027, the exemption applies only to the second half of the year.',
-        },
-        {
-            question: 'When does school enrolment for 2027/2028 open?',
-            answer: 'The Ministry of Education and Merit sets the dates in a yearly note (the one for 2026/2027 is dated 17 December 2025): you find them on unica.istruzione.gov.it and on the Ministry website. For 2026/2027 applications ran from 13 January to 21 February 2026. Do not trust 2027 dates found on unofficial sites.',
-        },
-        {
-            question: 'What are the Rottamazione-quater deadlines in 2027?',
-            answer: 'For ordinary plans, the 28 February 2027 instalment is the 15th; for readmitted plans it is the 7th. 28 February 2027 is a Sunday: with the 5-day tolerance period, payment is due by 8 March 2027. The 31 May, 31 July and 30 November 2027 instalments follow. The tolerance is 5 days, not "working days".',
-        },
-        {
-            question: 'When must employers issue the Certificazione Unica 2027?',
-            answer: 'Withholding agents (employers and pension institutions such as INPS) must issue the Certificazione Unica (CU 2027 relating to 2026 income) to the worker/pensioner and transmit it electronically to the Agenzia delle Entrate by 16 March 2027.',
-        },
-    ],
-    sourceNote: 'Data verified against official channels: MEF, Agenzia delle Entrate, INPS and MIM.',
-    backLinkLabel: 'Back to the main calendar ↗',
 }

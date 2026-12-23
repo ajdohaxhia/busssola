@@ -41,6 +41,7 @@ import { Container } from '@/components/ui/Container'
 import { Card } from '@/components/ui/Card'
 import { Button } from '@/components/ui/Button'
 import { PageHeader } from '@/components/ui/PageHeader'
+import { AiNote } from '@/components/ui/AiNote'
 import { LocalizedLink } from '@/components/ui/LocalizedLink'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { PrintButton } from '@/components/education/PrintButton'
@@ -80,7 +81,7 @@ export function SchoolsHubPageView({ locale = 'it' }: { locale?: Locale }) {
     const highlights = isEn
         ? EN_SCHOOLS_HUB.highlights
         : [
-              { value: '100% Gratis', label: 'Risorsa Pubblica' },
+              { value: 'Gratis', label: 'Senza registrazione' },
               { value: 'LIM Ready', label: 'Per Proiezione' },
               { value: 'Zero Login', label: 'Massima Privacy' },
           ]
@@ -119,13 +120,9 @@ export function SchoolsHubPageView({ locale = 'it' }: { locale?: Locale }) {
                         ? EN_SCHOOLS_HUB.description
                         : "Busssola fornisce materiali didattici gratuiti, aperti e pronti all'uso. Ottimizzati per docenti, studenti e famiglie per l'educazione civica digitale."
                 }
-            />
-
-            {isEn && (
-                <p className="mx-auto max-w-3xl rounded-lg border border-border bg-surface px-4 py-2 text-center text-xs text-muted">
-                    {EN_SCHOOLS_HUB.courtesyNotice}
-                </p>
-            )}
+            >
+                <AiNote />
+            </PageHeader>
 
             <div className="grid grid-cols-1 gap-4 border-y border-border py-6 sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-border">
                 {highlights.map((item) => (
@@ -338,11 +335,7 @@ export function ParentGuidePageView({ locale = 'it' }: { locale?: Locale }) {
                         ? EN_PARENTS_GUIDE.intro
                         : 'Non serve essere esperti di tecnologia. Servono poche regole chiare, le impostazioni giuste e, soprattutto, essere la persona a cui tuo figlio o tua figlia si rivolge quando qualcosa va storto. Qui trovi cosa fare per età e cosa fare subito nelle situazioni più difficili.'}
                 </p>
-                {isEn && (
-                    <p className="rounded-lg border border-border bg-surface px-4 py-2 text-xs text-muted">
-                        {EN_PARENTS_GUIDE.courtesyNotice}
-                    </p>
-                )}
+                <AiNote checkedAt={EDUCATION_REVIEWED_AT} />
                 <nav aria-label={isEn ? 'On this page' : 'In questa pagina'} className="flex flex-wrap gap-2 text-sm print:hidden">
                     {ageGuides.map((g) => (
                         <a key={g.id} href={`#${g.id}`} className={QUICK_NAV_LINK}>
@@ -488,7 +481,7 @@ export function ParentGuidePageView({ locale = 'it' }: { locale?: Locale }) {
             <footer className="border-t border-border pt-6 text-sm text-muted">
                 {isEn
                     ? EN_PARENTS_GUIDE.footerText
-                    : 'Contenuto informativo e divulgativo, aggiornato al 6 dicembre 2026. Non sostituisce il parere di pediatri, psicologi o forze dell’ordine. In caso di sofferenza psicologica acuta o emergenze, contatta il 112 o il Telefono Amico (02 2327 2327).'}
+                    : 'Contenuto informativo e divulgativo. Non sostituisce il parere di pediatri, psicologi o forze dell’ordine. In caso di sofferenza psicologica acuta o emergenze, contatta il 112 o il Telefono Amico (02 2327 2327).'}
             </footer>
         </Container>
     )
@@ -590,6 +583,7 @@ export function TeacherPlanPageView({ plan, locale = 'it' }: { plan: TeacherPlan
                         {isEn ? EN_PLAN_DETAIL_UI.groupWork : 'Lavoro di gruppo'}
                     </li>
                 </ul>
+                <AiNote checkedAt={EDUCATION_REVIEWED_AT} />
                 <PrintButton label={isEn ? EN_PLAN_DETAIL_UI.printLabel : 'Stampa il piano'} />
             </header>
 
@@ -689,7 +683,7 @@ export function TeacherPlanPageView({ plan, locale = 'it' }: { plan: TeacherPlan
             <footer className="border-t border-border pt-6 text-sm text-muted">
                 {isEn
                     ? EN_PLAN_DETAIL_UI.footerText
-                    : 'Materiale gratuito di Busssola, liberamente utilizzabile in classe. Ultima revisione: 6 dicembre 2026. Le indicazioni non sostituiscono il regolamento d’istituto, il protocollo antibullismo della scuola né il parere di professionisti.'}
+                    : 'Materiale gratuito di Busssola, liberamente utilizzabile in classe. Le indicazioni non sostituiscono il regolamento d’istituto, il protocollo antibullismo della scuola né il parere di professionisti.'}
             </footer>
         </Container>
     )

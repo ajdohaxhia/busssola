@@ -9,7 +9,6 @@ export const metadata: Metadata = buildSeoMetadata({
     description: EN_ELECTRICITY_CALCULATOR.seoDescription,
     path: STATIC_ROUTES.toolElectricity.en,
     locale: 'en',
-    keywords: EN_ELECTRICITY_CALCULATOR.keywords,
 })
 
 export default function EnglishElectricityCalculatorPage() {

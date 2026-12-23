@@ -86,20 +86,6 @@ export const EN_MODULO_04: EnglishModuleTranslation = {
                     usedFor: 'Legal information on protecting dignity and removing content.',
                 },
             ],
-            faqs: [
-                {
-                    q: '“Sextortion: Recognising Blackmail”: what is the commonest mistake to avoid?',
-                    a: 'DO NOT PAY. Paying does not stop the blackmail, it feeds it. Those who pay are added to lists of “profitable victims” and will receive new demands.',
-                },
-                {
-                    q: '“Sextortion: Recognising Blackmail”: who can I ask for help?',
-                    a: 'You can turn to: Polizia Postale (commissariatodips.it); Garante Privacy (to block the spread of the material); StopNCII.org (technical prevention tool) — especially always: sextortion is a serious criminal offence.',
-                },
-                {
-                    q: '“Sextortion: Recognising Blackmail”: what is the first step?',
-                    a: 'Stay calm. Panic pushes you to pay, which is the most serious mistake.',
-                },
-            ],
         },
         'paying-blackmail-risks': {
             id: 'paying-blackmail-risks',
@@ -160,20 +146,6 @@ export const EN_MODULO_04: EnglishModuleTranslation = {
                     title: 'Sextortion: Never pay and always report',
                     organization: 'Polizia di Stato',
                     usedFor: 'Clear guidance not to pay and on managing the psychological pressure of the threat.',
-                },
-            ],
-            faqs: [
-                {
-                    q: '“Why Paying Blackmail Almost Always Makes Things Worse”: what is the commonest mistake to avoid?',
-                    a: 'Do not believe the extortionist’s promises: they have no honour, their only aim is profit.',
-                },
-                {
-                    q: '“Why Paying Blackmail Almost Always Makes Things Worse”: who can I ask for help?',
-                    a: 'You can turn to: Polizia Postale; Garante Privacy; online victim support associations — especially immediately: sextortion is a serious crime and you should not face it alone.',
-                },
-                {
-                    q: '“Why Paying Blackmail Almost Always Makes Things Worse”: what is the first step?',
-                    a: 'Stop all communication immediately. Do not reply to any more messages.',
                 },
             ],
         },
@@ -246,20 +218,6 @@ export const EN_MODULO_04: EnglishModuleTranslation = {
                     usedFor: 'Statutory criminal provision on unlawful dissemination of intimate images.',
                 },
             ],
-            faqs: [
-                {
-                    q: '“Revenge Porn: Your Legal Rights in Italy”: what is the commonest mistake to avoid?',
-                    a: 'Do not try contacting the site operator if it is an illegal or rogue site (they may extort money).',
-                },
-                {
-                    q: '“Revenge Porn: Your Legal Rights in Italy”: who can I ask for help?',
-                    a: 'You can turn to Garante Privacy (Revenge Porn priority reporting channel); Polizia Postale; solicitor specialising in digital law—immediately, as every minute counts in stopping viral spread.',
-                },
-                {
-                    q: '“Revenge Porn: Your Legal Rights in Italy”: what is the first step?',
-                    a: 'Report the material to the Garante Privacy using its dedicated online form.',
-                },
-            ],
         },
         'stopncii-technical': {
             id: 'stopncii-technical',
@@ -325,20 +283,6 @@ export const EN_MODULO_04: EnglishModuleTranslation = {
                     title: 'Guide to Using StopNCII (in Italian)',
                     organization: 'Garante Privacy (Guidance)',
                     usedFor: 'Official institutional recommendation of preventive hash blocking.',
-                },
-            ],
-            faqs: [
-                {
-                    q: '“StopNCII: Technical Blocking of Intimate Images”: what is the commonest mistake to avoid?',
-                    a: 'Do not delete the original file from your phone until you have generated the Hash on StopNCII.',
-                },
-                {
-                    q: '“StopNCII: Technical Blocking of Intimate Images”: who can I ask for help?',
-                    a: 'You can turn to StopNCII.org Support; Revenge Porn Helpline; Garante Privacy—especially if you experience technical issues generating file fingerprints.',
-                },
-                {
-                    q: '“StopNCII: Technical Blocking of Intimate Images”: what is the first step?',
-                    a: 'Open StopNCII.org in your private browser window.',
                 },
             ],
         },

@@ -14,7 +14,7 @@ import {
 } from '@/i18n/routes'
 import { moduleMetadata, moduleStructuredData } from '@/lib/seo'
 import { JsonLd } from '@/components/seo/JsonLd'
-import ModuleDetailClient from '@/components/modules/ModuleDetailClient'
+import { ModuleDetail } from '@/components/modules/ModuleDetail'
 
 type Params = Promise<{ slug: string }>
 
@@ -85,7 +85,7 @@ export default async function EnglishModulePage({ params }: { params: Params }) 
     return (
         <>
             <JsonLd data={moduleStructuredData(mergedModule, 'en', publishedTitles)} />
-            <ModuleDetailClient
+            <ModuleDetail
                 currentModule={mergedModule}
                 locale="en"
                 enTranslation={enTranslation}

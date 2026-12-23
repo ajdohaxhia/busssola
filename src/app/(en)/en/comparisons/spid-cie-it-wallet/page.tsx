@@ -9,18 +9,21 @@ import {
     Smartphone,
 } from 'lucide-react'
 import { PageHeader } from '@/components/ui/PageHeader'
+import { Disclaimers } from '@/components/ui/Disclaimers'
+import { AiNote } from '@/components/ui/AiNote'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { LocalizedLink } from '@/components/ui/LocalizedLink'
 import { EN_SPID_CIE_WALLET } from '@/data/en/pages/comparisons'
 import { STATIC_ROUTES } from '@/i18n/routes'
 import { absoluteUrl, breadcrumbStructuredData, buildSeoMetadata } from '@/lib/seo'
 
+const CHECKED_AT = '2026-12-21'
+
 export const metadata: Metadata = buildSeoMetadata({
     title: EN_SPID_CIE_WALLET.seoTitle,
     description: EN_SPID_CIE_WALLET.seoDescription,
     path: STATIC_ROUTES.comparisonSpidCieWallet.en,
     locale: 'en',
-    keywords: EN_SPID_CIE_WALLET.keywords,
 })
 
 export default function EnglishSpidCieWalletPage() {
@@ -36,7 +39,7 @@ export default function EnglishSpidCieWalletPage() {
         author: { '@type': 'Person', name: 'Adelajdo Haxhiaj' },
         publisher: { '@type': 'Organization', name: 'Busssola' },
         datePublished: '2026-10-15',
-        dateModified: '2026-12-21',
+        dateModified: CHECKED_AT,
     }
 
     const faqSchema = {
@@ -76,11 +79,9 @@ export default function EnglishSpidCieWalletPage() {
                 icon={Shield}
                 title={c.title}
                 description={c.description}
-            />
-
-            <p className="text-xs text-secondary rounded-xl border border-border bg-surface p-4">
-                {c.courtesyNotice}
-            </p>
+            >
+                <AiNote checkedAt={CHECKED_AT} />
+            </PageHeader>
 
             <aside className="rounded-xl border border-info/30 bg-info-bg p-4 text-xs md:text-sm text-secondary space-y-1">
                 <p className="font-semibold text-info text-xs uppercase tracking-wider">For newcomers to Italy</p>
@@ -247,6 +248,8 @@ export default function EnglishSpidCieWalletPage() {
                     </a>
                 </div>
             </div>
+
+            <Disclaimers ids={['legale']} locale="en" />
         </div>
     )
 }

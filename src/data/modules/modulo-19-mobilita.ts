@@ -23,7 +23,7 @@ export const modulo_19_mobilita: Module = {
             summary: 'Controlla data di notifica, violazione e punti. Hai 5 giorni per lo sconto del 30%, 60 per pagare o per il Prefetto, 30 per il Giudice di Pace.',
             status: 'published',
             qualityGatePassed: true,
-            lastReviewedAt: '2026-12-21',
+            lastReviewedAt: '2026-12-23',
             synthesis: 'Il verbale dice che cosa ti viene contestato: norma violata, data e luogo, importo, punti e modi per pagare o ricorrere. I termini partono dalla notifica, non dal giorno dell\'infrazione.',
             prerequisites: [
                 'Un verbale di multa notificato (o un avviso trovato sull\'auto)'
@@ -126,6 +126,14 @@ export const modulo_19_mobilita: Module = {
                     type: 'official',
                     usedFor: 'Pagamento ridotto entro 5 giorni',
                     lastCheckedAt: '2026-12-21'
+                },
+                {
+                    title: 'Comunicato stampa del Consiglio dei Ministri n. 203 (22 dicembre 2026)',
+                    organization: 'Governo Italiano',
+                    url: 'https://www.governo.it/it/articolo/comunicato-stampa-del-consiglio-dei-ministri-n-203/33353',
+                    type: 'official',
+                    usedFor: 'Importi delle multe nel 2027',
+                    lastCheckedAt: '2026-12-23'
                 }
             ],
             checklist: [
@@ -160,7 +168,7 @@ export const modulo_19_mobilita: Module = {
                 },
                 {
                     q: 'Le multe aumentano nel 2027?',
-                    a: 'Per legge gli importi si adeguano all\'inflazione ogni due anni. L\'adeguamento è stato sospeso fino al 2026 e il prossimo è previsto dal 1° gennaio 2027, ma al 21 dicembre 2026 non risultano pubblicati né i nuovi importi né un nuovo rinvio. Conta l\'importo scritto sul verbale.'
+                    a: 'Per legge gli importi si adeguano all\'inflazione ogni due anni. L\'adeguamento è sospeso dal 2023 e il 22 dicembre 2026 il Governo ha annunciato un decreto-legge che lo sospende anche per il 2027. Al 23 dicembre il decreto non è ancora in Gazzetta Ufficiale. Conta l\'importo scritto sul verbale.'
                 }
             ]
         },
@@ -465,29 +473,31 @@ export const modulo_19_mobilita: Module = {
         {
             id: 'bollo-auto-guida',
             slug: 'bollo-auto-pagamento-scadenze',
-            title: 'Bollo auto',
+            title: 'Bollo auto: quando si paga e chi è esente',
             mainEntity: 'ACI',
             category: 'mobilita',
             audience: ['cittadini'],
             level: 'base',
-            estimatedMinutes: 4,
-            summary: 'Tutto sulla tassa automobilistica regionale: come calcolarla e pagarla senza errori.',
+            estimatedMinutes: 5,
+            summary: 'Come trovare la scadenza e l\'importo, dove pagare e chi non paga nel 2027: l\'esenzione vale per un\'auto a benzina o diesel fino a 80 kW a persona.',
             status: 'published',
             qualityGatePassed: true,
-            lastReviewedAt: '2026-05-16',
-            synthesis: 'Il bollo auto è una tassa di possesso gestita dalle Regioni. Si paga ogni anno entro l\'ultimo giorno del mese successivo a quello di scadenza. L\'importo dipende dalla potenza del motore (kW) e dalla classe ambientale (Euro).',
+            lastReviewedAt: '2026-12-23',
+            synthesis: 'Il bollo auto è una tassa di possesso gestita dalle Regioni. Si paga ogni anno entro l\'ultimo giorno del mese successivo a quello di scadenza. L\'importo dipende dalla potenza del motore (kW) e dalla classe ambientale (Euro). Nel 2027 ogni persona è esente per un veicolo, di regola un\'auto a benzina o diesel fino a 80 kW.',
             prerequisites: ['Targa del veicolo'],
-            whenToDo: 'Ogni anno, solitamente nel mese in cui è stata immatricolata l\'auto.',
+            whenToDo: 'Ogni anno, di regola nel mese dopo quello in cui finisce il bollo precedente.',
             doNow: [
                 'Verifica la scadenza e l\'importo sul sito dell\'ACI o tramite l\'app IO.',
-                'Controlla se hai diritto a esenzioni (es. auto elettriche, Legge 104, auto storiche).',
+                'Se il termine per pagare cade nel 2027, controlla i kW alla voce P.2 del documento di circolazione: fino a 80 kW puoi essere esente, per un solo veicolo.',
+                'Controlla se hai diritto ad altre esenzioni (es. auto elettriche, Legge 104, auto storiche).',
                 'Effettua il pagamento tramite PagoPA (online, tabaccheria, posta).',
                 'Conserva la ricevuta per almeno 3 anni (la richiesta si prescrive alla fine del terzo anno successivo a quello del pagamento).',
                 'Se paghi in ritardo, aggiungi sanzioni e interessi (ridotti se paghi entro l\'anno col ravvedimento operoso).'
             ],
             steps: [
                 'Verifica la scadenza e l\'importo sul sito dell\'ACI o tramite l\'app IO.',
-                'Controlla se hai diritto a esenzioni (es. auto elettriche, Legge 104, auto storiche).',
+                'Se il termine per pagare cade nel 2027, controlla i kW alla voce P.2 del documento di circolazione: fino a 80 kW puoi essere esente, per un solo veicolo.',
+                'Controlla se hai diritto ad altre esenzioni (es. auto elettriche, Legge 104, auto storiche).',
                 'Effettua il pagamento tramite PagoPA (online, tabaccheria, posta).',
                 'Conserva la ricevuta per almeno 3 anni (la richiesta si prescrive alla fine del terzo anno successivo a quello del pagamento).',
                 'Se paghi in ritardo, aggiungi sanzioni e interessi (ridotti se paghi entro l\'anno col ravvedimento operoso).'
@@ -495,11 +505,13 @@ export const modulo_19_mobilita: Module = {
             dontDo: [
                 'Non circolare senza aver pagato: sebbene non sia un documento da mostrare durante i controlli su strada, rischi il fermo amministrativo del veicolo dopo vari solleciti.',
                 'Non dimenticare di pagare il bollo anche se l\'auto è ferma in garage.',
-                'Non pagare l\'importo dell\'anno scorso senza verificare se ci sono stati aumenti regionali.'
+                'Non pagare l\'importo dell\'anno scorso senza verificare se ci sono stati aumenti regionali.',
+                'Non rimandare al 2027 un bollo da pagare entro dicembre 2026: non diventa esente e si aggiungono sanzione e interessi.'
             ],
             commonErrors: [
                 'Sbagliare il calcolo dei kW se si guarda solo la potenza in CV.',
                 'Pagare alla regione sbagliata se hai cambiato residenza da poco.',
+                'Pensare di essere esente perché non è arrivato l\'avviso di scadenza.',
                 'Dimenticare di pagare dopo il primo acquisto di un\'auto usata.'
             ],
             askHelpWhen: [
@@ -516,12 +528,20 @@ export const modulo_19_mobilita: Module = {
             practicalDisclaimer: 'Dal 2020 i pagamenti del bollo auto devono transitare obbligatoriamente su PagoPA.',
             sources: [
                 {
-                    title: 'Calcolo Bollo Auto',
+                    title: 'Guida al bollo auto',
                     organization: 'ACI',
-                    url: 'https://aci.gov.it/servizi/bollo-auto/',
+                    url: 'https://aci.gov.it/approfondimento/guida-al-bollo-auto/',
                     type: 'official',
-                    usedFor: 'Verifica importo e scadenza.',
-                    lastCheckedAt: '2026-05-16'
+                    usedFor: 'Scadenze, servizi per calcolare e pagare, regole dell\'esenzione 2027',
+                    lastCheckedAt: '2026-12-23'
+                },
+                {
+                    title: 'Decreto-legge 162/2026, art. 2, convertito dalla legge 209/2026',
+                    organization: 'Normattiva',
+                    url: 'https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:2026;162~art2',
+                    type: 'official',
+                    usedFor: 'Esenzione dal bollo per il 2027',
+                    lastCheckedAt: '2026-12-23'
                 }
             ],
             checklist: [
@@ -531,7 +551,29 @@ export const modulo_19_mobilita: Module = {
                 'Ricevuta salvata',
                 'Controllo esenzioni fatto'
             ],
-            relatedGlossaryTerms: ['Tassa di possesso', 'kW', 'Ravvedimento operoso']
+            relatedGlossaryTerms: ['Tassa di possesso', 'kW', 'Ravvedimento operoso'],
+            faqs: [
+                {
+                    q: 'Chi non paga il bollo auto nel 2027?',
+                    a: 'Ogni persona, per un\'auto a benzina o diesel fino a 80 kW (anche ibrida o con GPL o metano), se è assicurata e se il termine per pagare cade tra il 1° gennaio e il 31 dicembre 2027. Chi non ha un\'auto entro il limite può avere l\'esenzione per una moto o un ciclomotore a benzina.'
+                },
+                {
+                    q: 'Ho più auto fino a 80 kW: quale è esente?',
+                    a: 'Quella con meno kW; a parità di potenza, quella con il bollo più basso. Non puoi scegliere tu.'
+                },
+                {
+                    q: 'Il mio bollo si rinnova a dicembre 2026: devo pagarlo?',
+                    a: 'Sì. Se l\'ultimo giorno utile è entro il 31 dicembre 2026 il bollo resta dovuto, anche se copre mesi del 2027.'
+                },
+                {
+                    q: 'Devo fare domanda per l\'esenzione 2027?',
+                    a: 'La legge non prevede una domanda nazionale. Le istruzioni le danno le Regioni: guarda il sito della tua, soprattutto se hai l\'addebito automatico o se vivi in una Regione a statuto speciale o nelle Province di Trento e Bolzano, dove serve prima un accordo con lo Stato.'
+                },
+                {
+                    q: 'Come trovo i kW della mia auto?',
+                    a: 'Sono alla voce P.2 del documento di circolazione. 80 kW corrispondono a circa 109 cavalli.'
+                }
+            ]
         },
         {
             id: 'cambio-residenza-patente',

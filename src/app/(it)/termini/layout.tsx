@@ -2,9 +2,8 @@ import { buildSeoMetadata } from '@/lib/seo'
 
 export const metadata = buildSeoMetadata({
     title: "Termini d'uso",
-    description: "Termini d'uso di Busssola: natura educativa dei contenuti, uso personale e scolastico, limiti e responsabilità.",
+    description: 'Chi gestisce Busssola, cosa puoi aspettarti dalle guide, come puoi usare i testi e chi risponde degli errori.',
     path: '/termini/',
-    keywords: ['termini uso Busssola', 'condizioni Busssola', 'contenuti educativi sicurezza online'],
 })
 
 export default function TerminiLayout({ children }: { children: React.ReactNode }) {

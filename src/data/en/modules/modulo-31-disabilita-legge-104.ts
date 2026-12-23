@@ -137,7 +137,7 @@ export const EN_MODULO_31: EnglishModuleTranslation = {
             audience: ['disabili', 'caregiver', 'cittadini'],
             mainEntity: 'INPS',
             summary:
-                'Until 31 December 2026, in provinces outside the pilot scheme, the introductory certificate must be paired with the INPS online application. From 1 January 2027 the new certificate sent by the doctor is enough. The health assessment follows. This is not an emergency procedure.',
+                'Until 31 December 2026, in provinces outside the pilot scheme, the medical certificate must be paired with the INPS application. From 1 January 2027 the new certificate sent by the doctor is enough.',
             whatToPrepare: [
                 'The receipt for the introductory medical certificate with the certificate number: ask your doctor for it',
                 'SPID or CIE if you submit the application yourself; an INPS delegation if a family member submits it for you',

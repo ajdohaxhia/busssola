@@ -9,7 +9,6 @@ export const metadata: Metadata = buildSeoMetadata({
     description: EN_CREATOR_PAGE.seoDescription,
     path: STATIC_ROUTES.creator.en,
     locale: 'en',
-    keywords: EN_CREATOR_PAGE.keywords,
 })
 
 export default function EnglishCreatorPage() {

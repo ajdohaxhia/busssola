@@ -1,10 +1,11 @@
-'use client'
-
 import Link from 'next/link'
 import { ExternalLink } from 'lucide-react'
 import type { NewsItem } from '@/types'
 import type { Locale } from '@/i18n/locales'
 import { resolvePathForLocale } from '@/i18n/routes'
+import { formatDay } from '@/lib/formatDate'
+import { internalPageTitle } from '@/lib/pageTitle'
+import { AiNote } from '@/components/ui/AiNote'
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs'
 
 const COPY = {
@@ -12,38 +13,39 @@ const COPY = {
         base: '/novita',
         back: '← Tutte le novità',
         crumb: 'Novità',
-        verified: 'verificato',
-        verifiedSource: 'Fonte verificata:',
+        verifiedSource: 'Fonte:',
         changes: 'Cosa cambia',
         archive: 'Nota:',
         who: 'Chi riguarda:',
         todo: 'Cosa fare',
-        sources: 'Fonti ufficiali e verificate',
-        guide: 'Guida →',
-        template: 'Modello →',
+        sources: 'Fonti ufficiali',
+        guide: 'Guida',
+        template: 'Modello',
     },
     en: {
         base: '/en/news',
         back: '← All updates',
         crumb: 'News',
-        verified: 'verified',
-        verifiedSource: 'Verified source:',
+        verifiedSource: 'Source:',
         changes: 'What changes',
         archive: 'Note:',
         who: 'Who it affects:',
         todo: 'What to do',
-        sources: 'Official verified sources',
-        guide: 'Guide →',
-        template: 'Template →',
+        sources: 'Official sources',
+        guide: 'Guide',
+        template: 'Template',
     },
 }
 
-export default function NewsDetailClient({ item, locale = 'it' }: { item: NewsItem; locale?: Locale }) {
+export function NewsDetail({ item, locale = 'it' }: { item: NewsItem; locale?: Locale }) {
     const copy = COPY[locale]
     const isEn = locale === 'en'
     const related = [
-        ...item.relatedGuides.map((href) => ({ href, label: copy.guide })),
-        ...item.relatedTemplates.map((slug) => ({ href: `/modelli/${slug}`, label: copy.template })),
+        ...item.relatedGuides.map((href) => ({ href, label: internalPageTitle(href, locale) ?? copy.guide })),
+        ...item.relatedTemplates.map((slug) => ({
+            href: `/modelli/${slug}`,
+            label: internalPageTitle(`/modelli/${slug}`, locale) ?? copy.template,
+        })),
     ].map((link) => {
         if (!isEn) return { ...link, italianOnly: false }
         const resolved = resolvePathForLocale(link.href, 'en')
@@ -55,7 +57,7 @@ export default function NewsDetailClient({ item, locale = 'it' }: { item: NewsIt
             <Breadcrumbs items={[{ label: copy.crumb, href: '/novita' }, { label: item.title, href: '#' }]} className="print:hidden" />
             <header className="space-y-3">
                 <div className="flex flex-wrap items-center gap-3">
-                    <p className="text-sm text-muted">{item.date} · {copy.verified} {item.lastReviewedAt}</p>
+                    <p className="text-sm text-muted"><time dateTime={item.date}>{formatDay(item.date, locale)}</time></p>
                     {item.sources[0] && (
                         <span className="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
                             <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
@@ -65,6 +67,7 @@ export default function NewsDetailClient({ item, locale = 'it' }: { item: NewsIt
                 </div>
                 <h1 className="text-4xl font-display font-semibold tracking-tight">{item.title}</h1>
                 <p className="text-lg text-secondary">{item.summary}</p>
+                <AiNote checkedAt={item.lastReviewedAt} />
             </header>
             {item.archiveNote && (
                 <p role="note" className="rounded-2xl border border-border bg-surface p-4 text-sm text-foreground">
@@ -129,7 +132,7 @@ export default function NewsDetailClient({ item, locale = 'it' }: { item: NewsIt
                         className="text-primary font-semibold"
                         {...(link.italianOnly ? { hrefLang: 'it', 'data-it-only': 'true' } : {})}
                     >
-                        {link.label}{link.italianOnly ? ' (IT)' : ''}
+                        {link.label}{link.italianOnly ? ' (IT)' : ''} →
                     </Link>
                 ))}
             </div>

@@ -176,22 +176,6 @@ export const modulo_08_scuola_famiglia: Module = {
             practicalDisclaimer: 'L\'ordine di invio non dà priorità: le graduatorie sono fatte in base ai criteri decisi da ogni singola scuola (deliberati dal Consiglio d\'Istituto e resi pubblici: per esempio fratelli già iscritti o residenza in zona).',
             faqs: [
                 {
-                    q: '«Iscrizione scuola online»: in quali casi serve?',
-                    a: 'Durante la finestra temporale ministeriale (solitamente tra gennaio e febbraio).'
-                },
-                {
-                    q: '«Iscrizione scuola online»: dove si fa?',
-                    a: 'Online sul portale Unica (unica.istruzione.gov.it).'
-                },
-                {
-                    q: '«Iscrizione scuola online»: quanto tempo serve?',
-                    a: 'Tempi indicativi: 20 minuti.'
-                },
-                {
-                    q: '«Iscrizione scuola online»: qual è l’errore più comune da evitare?',
-                    a: 'Sbagliare il codice meccanografico (fondamentale per identificare la scuola esatta).'
-                },
-                {
                     q: 'Non ho SPID né CIE: come faccio?',
                     a: 'Puoi chiedere alla scuola di inserire la domanda per conto della famiglia.'
                 },
@@ -230,72 +214,103 @@ export const modulo_08_scuola_famiglia: Module = {
         {
             id: 'pagopa-scuola',
             slug: 'pagopa-scuola-pagamenti-elettronici',
-            title: 'PagoPA scuola',
-            mainEntity: 'PagoPA',
+            title: 'Pagare la scuola con Pago In Rete e pagoPA',
+            mainEntity: 'Ministero dell’Istruzione e del Merito',
             category: 'scuola',
             audience: ['parents'],
             level: 'base',
             estimatedMinutes: 5,
-            summary: 'Come pagare gite, mensa e contributi scolastici tramite il sistema PagoInRete.',
+            summary: 'Come pagare gite, assicurazione, mensa e contributi scolastici con Pago In Rete o Unica, e come recuperare il 19% nella dichiarazione dei redditi.',
             status: 'published',
             qualityGatePassed: true,
-            lastReviewedAt: '2026-05-16',
-            synthesis: 'PagoInRete è la piattaforma del Ministero che consente di gestire tutti i pagamenti verso le scuole tramite PagoPA. Assicura la tracciabilità e la generazione automatica della ricevuta per le detrazioni fiscali.',
-            prerequisites: ['Accesso al portale PagoInRete con SPID/CIE'],
+            lastReviewedAt: '2026-12-23',
+            synthesis: 'Pago In Rete è il servizio del Ministero dell’Istruzione e del Merito per i pagamenti alle scuole, collegato a pagoPA. Si usa anche da Unica, la piattaforma per famiglie e studenti. Dopo il pagamento rilascia ricevute valide per il Fisco.',
+            prerequisites: [
+                'SPID o CIE del genitore',
+            ],
             whenToDo: 'Quando la scuola emette un avviso di pagamento (gite, assicurazione, contributi volontari).',
             doNow: [
-                'Accedi a PagoInRete o controlla se l\'avviso è arrivato sull\'app IO.',
-                'Visualizza gli avvisi telematici intestati ai tuoi figli.',
-                'Scegli se pagare subito online (carta, conto) o scaricare l\'avviso per pagare dal tabaccaio o in banca.',
-                'Scarica la ricevuta telematica dopo il pagamento.',
-                'Conserva la ricevuta per la dichiarazione dei redditi (spese scolastiche detraibili).'
+                'Entra in Unica o in Pago In Rete con SPID o CIE. L’avviso può arrivare anche nell’app IO.',
+                'Cerca gli avvisi intestati ai tuoi figli.',
+                'Paga online, oppure scarica l’avviso e paga in banca, alle Poste, in tabaccheria o in un altro esercizio convenzionato con pagoPA.',
+                'Scarica la ricevuta dopo il pagamento.',
+                'Conservala per la dichiarazione dei redditi.',
             ],
             steps: [
-                'Accedi a PagoInRete o controlla se l\'avviso è arrivato sull\'app IO.',
-                'Visualizza gli avvisi telematici intestati ai tuoi figli.',
-                'Scegli se pagare subito online (carta, conto) o scaricare l\'avviso per pagare dal tabaccaio o in banca.',
-                'Scarica la ricevuta telematica dopo il pagamento.',
-                'Conserva la ricevuta per la dichiarazione dei redditi (spese scolastiche detraibili).'
+                'Entra in Unica o in Pago In Rete con SPID o CIE. L’avviso può arrivare anche nell’app IO.',
+                'Cerca gli avvisi intestati ai tuoi figli.',
+                'Paga online, oppure scarica l’avviso e paga in banca, alle Poste, in tabaccheria o in un altro esercizio convenzionato con pagoPA.',
+                'Scarica la ricevuta dopo il pagamento.',
+                'Conservala per la dichiarazione dei redditi.',
             ],
             dontDo: [
                 'Non fare bonifici diretti sul conto della scuola se non espressamente richiesto (complica la rendicontazione).',
                 'Non smarrire le ricevute se paghi fisicamente: ti serviranno per le tasse.'
             ],
             commonErrors: [
-                'Cercare i pagamenti sul sito della scuola invece che sul portale ministeriale.',
-                'Sbagliare l\'intestatario del pagamento (solitamente deve essere il genitore che detrae la spesa).',
-                'Non visualizzare l\'avviso perché non si sono associati i figli al proprio profilo.'
+                'Cercare l’avviso nel posto sbagliato: alcune scuole usano il registro elettronico o un altro servizio collegato a pagoPA. Lo dice la circolare.',
+                'Pagare in contanti una spesa che vuoi portare in detrazione: serve un pagamento tracciabile.',
+                'Aspettare l’ultimo giorno: dopo la scadenza la scuola può chiudere il pagamento.',
             ],
             askHelpWhen: [
                 'Se l\'avviso di pagamento non compare nonostante la scadenza imminente.',
                 'Se il pagamento risulta "in corso" per troppo tempo.'
             ],
             whoCanHelp: [
-                'Segreteria didattica della scuola',
-                'Assistenza PagoPA',
-                'Assistenza PagoInRete'
+                'Segreteria della scuola',
+                'Assistenza Pago In Rete',
             ],
-            whereToDo: 'Portale PagoInRete o App IO.',
+            whereToDo: 'Unica, Pago In Rete o app IO.',
             timeToComplete: '5 minuti.',
-            practicalDisclaimer: 'Le ricevute di PagoInRete sono accettate dall\'Agenzia delle Entrate per le detrazioni del 19%.',
+            practicalDisclaimer: 'La mensa e lo scuolabus sono spesso gestiti dal Comune: in quel caso l’avviso si trova sul sito del Comune.',
             sources: [
                 {
-                    title: 'PagoInRete',
-                    organization: 'Ministero dell\'Istruzione',
+                    title: 'Che cos’è Pago In Rete',
+                    organization: 'Ministero dell’Istruzione e del Merito',
                     url: 'https://www.istruzione.it/pagoinrete/',
                     type: 'official',
-                    usedFor: 'Gestione pagamenti scolastici.',
-                    lastCheckedAt: '2026-05-16'
-                }
+                    usedFor: 'Che cosa si paga, ricevute e collegamento con Unica',
+                    lastCheckedAt: '2026-12-23',
+                },
+                {
+                    title: 'Dove pagare con pagoPA',
+                    organization: 'PagoPA S.p.A.',
+                    url: 'https://www.pagopa.gov.it/it/cittadini/dove-pagare/',
+                    type: 'official',
+                    usedFor: 'Canali online e sul territorio',
+                    lastCheckedAt: '2026-12-23',
+                },
+                {
+                    title: 'Spese di istruzione detraibili (Testo unico delle imposte sui redditi, articolo 15)',
+                    organization: 'Normattiva',
+                    url: 'https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:1986-12-22;917~art15!vig=2026-12-23',
+                    type: 'official',
+                    usedFor: 'Limite di 1.000 euro per studente',
+                    lastCheckedAt: '2026-12-23',
+                },
             ],
             checklist: [
-                'Accesso PagoInRete effettuato',
-                'Associazione figlio verificata',
-                'Avviso di pagamento individuato',
-                'Pagamento confermato',
-                'Ricevuta detraibile scaricata'
+                'Accesso a Unica o Pago In Rete',
+                'Avviso trovato',
+                'Nome dello studente controllato',
+                'Pagamento fatto',
+                'Ricevuta salvata per la detrazione',
             ],
-            relatedGlossaryTerms: ['PagoInRete', 'IUV', 'Detrazione 19%']
+            relatedGlossaryTerms: ['PagoInRete', 'IUV', 'Detrazione 19%'],
+            faqs: [
+                {
+                    q: 'Devo usare Unica o Pago In Rete?',
+                    a: 'È lo stesso servizio: i pagamenti alla scuola di Pago In Rete si trovano anche dentro Unica.',
+                },
+                {
+                    q: 'Quanto recupero nella dichiarazione dei redditi?',
+                    a: 'Il 19% delle spese di frequenza, fino a 1.000 euro l’anno per ogni studente: al massimo 190 euro a testa. Serve un pagamento tracciabile, con la ricevuta.',
+                },
+                {
+                    q: 'L’avviso non compare: che cosa faccio?',
+                    a: 'Chiedi alla segreteria. È la scuola che crea l’avviso e lo collega allo studente.',
+                },
+            ],
         },
         {
             id: 'libri-cedole-scuola',
@@ -450,7 +465,7 @@ export const modulo_08_scuola_famiglia: Module = {
             status: 'published',
             qualityGatePassed: true,
             lastReviewedAt: '2026-05-16',
-            synthesis: 'Il cyberbullismo è un reato che si manifesta con molestie, insulti o diffusione di contenuti privati online. La legge 71/2017 permette di richiedere l\'oscuramento dei contenuti e l\'ammonimento del questore per i minori sopra i 14 anni.',
+            synthesis: 'Il cyberbullismo è fatto di molestie, insulti, ricatti o contenuti privati diffusi online contro un minorenne. Non è un reato a sé, ma molti di questi comportamenti lo sono (minacce, diffamazione, diffusione di immagini intime). La legge 71/2017 permette di chiedere la rimozione dei contenuti e l\'ammonimento del questore per chi ha più di 14 anni.',
             prerequisites: ['Evidenze delle molestie (screenshot, link)'],
             whenToDo: 'Appena ti accorgi che un minore è bersaglio di attacchi sistematici online.',
             doNow: [

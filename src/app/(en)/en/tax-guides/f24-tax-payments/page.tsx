@@ -3,7 +3,6 @@ import Link from 'next/link'
 import {
     ArrowRight,
     Calculator,
-    CheckCircle2,
     FileText,
     HelpCircle,
     ShieldCheck,
@@ -12,9 +11,13 @@ import { Badge } from '@/components/ui/Badge'
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs'
 import { Container } from '@/components/ui/Container'
 import { PageHeader } from '@/components/ui/PageHeader'
+import { Disclaimers } from '@/components/ui/Disclaimers'
+import { AiNote } from '@/components/ui/AiNote'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { STATIC_ROUTES } from '@/i18n/routes'
 import { absoluteUrl, breadcrumbStructuredData, buildSeoMetadata } from '@/lib/seo'
+
+const CHECKED_AT = '2026-12-21'
 
 export const metadata: Metadata = buildSeoMetadata({
     title: 'F24 advance tax payments: codes and late-payment relief',
@@ -22,15 +25,6 @@ export const metadata: Metadata = buildSeoMetadata({
         'How to complete the Erario section of Form F24 for the second advance payment of IRPEF, flat-rate regime and cedolare secca: codes 4034, 1791 and 1841, historical versus forecast method, and voluntary correction after 30 November 2026.',
     path: STATIC_ROUTES.taxGuideF24.en,
     locale: 'en',
-    keywords: [
-        'Form F24 second advance payment',
-        'codice tributo 4034',
-        'codice tributo 1791',
-        'codice tributo 1841',
-        'F24 Erario section instructions',
-        'historical versus forecast advance method',
-        'F24 late payment penalty 2026',
-    ],
 })
 
 const TAX_CODES = [
@@ -96,7 +90,7 @@ export default function EnglishF24TaxPaymentsPage() {
         author: { '@type': 'Person', name: 'Adelajdo Haxhiaj' },
         publisher: { '@type': 'Organization', name: 'Busssola' },
         datePublished: '2026-12-13',
-        dateModified: '2026-12-21',
+        dateModified: CHECKED_AT,
     }
 
     const faqSchema = {
@@ -137,17 +131,9 @@ export default function EnglishF24TaxPaymentsPage() {
                 icon={FileText}
                 title="F24 Advance Tax Payments: Codes, Completion and Late-Payment Relief"
                 description="How to complete the Erario section of Form F24 to pay the second advance instalment of income tax, the flat-rate regime and cedolare secca. The difference between the historical and forecast methods, the single payment and how voluntary correction is calculated."
-            />
-
-            <div className="rounded-xl border border-border bg-surface p-4 text-xs text-secondary space-y-1">
-                <p className="font-semibold text-foreground">
-                    This is a courtesy translation. The official Italian sources prevail.
-                </p>
-                <p>
-                    Busssola is an independent civic guide and does not replace official Italian Public
-                    Administration desks or professional legal assistance.
-                </p>
-            </div>
+            >
+                <AiNote checkedAt={CHECKED_AT} />
+            </PageHeader>
 
             {/* Quick summary alert */}
             <div className="bg-surface border border-border rounded-xl p-5 shadow-sm flex flex-col md:flex-row gap-4 items-start md:items-center justify-between">
@@ -350,27 +336,6 @@ export default function EnglishF24TaxPaymentsPage() {
                 </div>
             </section>
 
-            {/* Author and Reviewer Box */}
-            <div className="p-5 rounded-xl border border-border bg-surface space-y-3">
-                <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-muted">
-                    <div className="flex items-center gap-2">
-                        <CheckCircle2 className="w-4 h-4 text-emerald-500" aria-hidden="true" />
-                        <span>
-                            Author and editorial review:{' '}
-                            <strong>Adelajdo Haxhiaj</strong> (Busssola editorial team)
-                        </span>
-                    </div>
-                    <span>
-                        Last reviewed: <strong>21 December 2026</strong>
-                    </span>
-                </div>
-                <p className="text-xs text-secondary leading-relaxed border-t border-border/40 pt-2">
-                    <strong>Busssola disclaimer:</strong> Busssola is an independent civic guide and does
-                    not replace the official Italian Public Administration desks or professional legal
-                    assistance. For complex tax positions, consult a qualified professional.
-                </p>
-            </div>
-
             {/* Official Source Note */}
             <div className="p-4 rounded-xl border border-border/60 bg-surface-muted flex items-center justify-between flex-wrap gap-3 text-xs text-secondary">
                 <div className="flex items-center gap-2">
@@ -387,6 +352,8 @@ export default function EnglishF24TaxPaymentsPage() {
                     <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                 </Link>
             </div>
+
+            <Disclaimers ids={['finanza', 'legale']} locale="en" />
         </Container>
     )
 }

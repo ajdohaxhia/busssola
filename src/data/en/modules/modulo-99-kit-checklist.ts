@@ -41,16 +41,6 @@ export const EN_MODULO_99: EnglishModuleTranslation = {
                 'CIE PIN and PUK codes',
                 'SPID credentials (without the password)',
             ],
-            faqs: [
-                {
-                    q: '“Personal Document Kit”: what is the commonest mistake to avoid?',
-                    a: 'Saving document scans in unprotected or shared folders.',
-                },
-                {
-                    q: '“Personal Document Kit”: what is the first step?',
-                    a: 'Scan your identity card (front and back).',
-                },
-            ],
             sources: [
                 {
                     title: 'ANPR – citizen area',
@@ -87,16 +77,6 @@ export const EN_MODULO_99: EnglishModuleTranslation = {
                 'Backup codes saved offline',
                 'Recovery email up to date',
             ],
-            faqs: [
-                {
-                    q: '“Account Security Kit”: what is the commonest mistake to avoid?',
-                    a: 'Using SMS as the only second factor when apps or passkeys are available.',
-                },
-                {
-                    q: '“Account Security Kit”: what is the first step?',
-                    a: 'Turn on 2FA (authenticator app) for your main email.',
-                },
-            ],
             sources: [
                 {
                     title: 'National Cybersecurity',
@@ -132,16 +112,6 @@ export const EN_MODULO_99: EnglishModuleTranslation = {
                 'Bank informed',
                 'Main account password changed',
                 'Report filed',
-            ],
-            faqs: [
-                {
-                    q: '“Stolen Phone Kit”: what is the commonest mistake to avoid?',
-                    a: 'Waiting before blocking the SIM and banking apps.',
-                },
-                {
-                    q: '“Stolen Phone Kit”: what is the first step?',
-                    a: 'Use “Find my device” from another PC.',
-                },
             ],
             sources: [
                 {

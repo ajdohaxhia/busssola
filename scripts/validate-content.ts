@@ -37,6 +37,8 @@ function validateLesson(lesson: any, moduleId: string) {
     if (lesson.faqs) {
         lesson.faqs.forEach((faq: any, idx: number) => {
             if (!faq.q || !faq.a) logError(`${context} FAQ ${idx + 1} missing question or answer`);
+            // Domande in serie ricavate dai campi della lezione: ripetono la pagina e non aiutano nessuno.
+            if (/^«.*»:/.test(faq.q ?? '')) logError(`${context} FAQ ${idx + 1} is a templated question: ${faq.q}`);
         });
     }
 

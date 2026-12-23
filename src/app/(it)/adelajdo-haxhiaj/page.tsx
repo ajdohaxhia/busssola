@@ -6,14 +6,6 @@ export const metadata: Metadata = buildSeoMetadata({
     title: `${CREATOR_NAME}, creatore di ${SITE_NAME}`,
     description: `${CREATOR_NAME} ha creato ${SITE_NAME}, guida gratuita e indipendente su pratiche, diritti e sicurezza online in Italia. Come lavora e come segnalare un errore.`,
     path: '/adelajdo-haxhiaj/',
-    keywords: [
-        CREATOR_NAME,
-        `${CREATOR_NAME} Busssola`,
-        `chi è ${CREATOR_NAME}`,
-        `creatore ${SITE_NAME}`,
-        'Adelajdo Haxhiaj sicurezza online',
-        'Adelajdo Haxhiaj educazione digitale',
-    ],
 })
 
 export default function AdelajdoHaxhiajPage() {

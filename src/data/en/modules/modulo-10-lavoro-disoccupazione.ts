@@ -209,24 +209,6 @@ export const EN_MODULO_10: EnglishModuleTranslation = {
                 'Entered projected gross income',
                 'Downloaded and saved submission receipt',
             ],
-            faqs: [
-                {
-                    q: '“How to report changes during NASpI (NASpI-COM)”: how long does it take?',
-                    a: 'Indicative time: 10 minutes.',
-                },
-                {
-                    q: '“How to report changes during NASpI (NASpI-COM)”: how much does it cost?',
-                    a: 'Free.',
-                },
-                {
-                    q: '“How to report changes during NASpI (NASpI-COM)”: what is the most common mistake to avoid?',
-                    a: 'Failing to declare on-call work even when it lasts only a single day.',
-                },
-                {
-                    q: '“How to report changes during NASpI (NASpI-COM)”: what should I have ready?',
-                    a: 'New employer’s details; start date; expected gross income for the year; active NASpI recipient status.',
-                },
-            ],
             sources: [
                 {
                     title: 'NASpI-COM user guide (in Italian)',
@@ -289,24 +271,6 @@ export const EN_MODULO_10: EnglishModuleTranslation = {
                 'Entered exact effective date (day after final workday)',
                 'Saved confirmation email and submission ID code',
             ],
-            faqs: [
-                {
-                    q: '“How to submit online resignations (Dimissioni telematiche)”: how long does it take?',
-                    a: 'Indicative time: 15 minutes.',
-                },
-                {
-                    q: '“How to submit online resignations (Dimissioni telematiche)”: how much does it cost?',
-                    a: 'Free (when filed online yourself).',
-                },
-                {
-                    q: '“How to submit online resignations (Dimissioni telematiche)”: what is the most common mistake to avoid?',
-                    a: 'Entering the wrong effective date (you must enter the first day you are NO LONGER employed).',
-                },
-                {
-                    q: '“How to submit online resignations (Dimissioni telematiche)”: what should I have ready?',
-                    a: 'Employer tax code; company email or PEC; effective date (day AFTER final workday); active subordinate employment relationship.',
-                },
-            ],
             sources: [
                 {
                     title: 'Regulations on online resignations (in Italian)',
@@ -342,16 +306,6 @@ export const EN_MODULO_10: EnglishModuleTranslation = {
                 'Personalised Service Pact signed',
                 'Copy of signed agreement saved',
                 'Understand conditionality obligations for keeping NASpI / ADI',
-            ],
-            faqs: [
-                {
-                    q: '“Personalised Service Pact (Patto di Servizio)”: what is the most common mistake to avoid?',
-                    a: 'Failing to attend a Centro per l’Impiego appointment without good cause: it can trigger reductions or loss of NASpI and ADI.',
-                },
-                {
-                    q: '“Personalised Service Pact (Patto di Servizio)”: what is the first step?',
-                    a: 'Attend when summoned by your CPI after releasing your DID declaration.',
-                },
             ],
             sources: [
                 {
@@ -401,14 +355,6 @@ export const EN_MODULO_10: EnglishModuleTranslation = {
             ],
             faqs: [
                 {
-                    q: '“How to read an Italian payslip”: what is the most common mistake to avoid?',
-                    a: 'Looking only at net pay without checking hours worked, classification grade and base pay against your CCNL.',
-                },
-                {
-                    q: '“How to read an Italian payslip”: what is the first step?',
-                    a: 'Check the header section: personal details, grade and CCNL agreement.',
-                },
-                {
                     q: 'What is the RAL?',
                     a: 'It is the Retribuzione Annua Lorda (gross annual pay): what you earn in a year before taxes and contributions. What you actually receive is the net pay (netto a pagare) at the bottom of the payslip.',
                 },
@@ -452,16 +398,6 @@ export const EN_MODULO_10: EnglishModuleTranslation = {
                 'Apprenticeship (apprendistato): designed for young workers, includes mandatory training',
                 'Agency work (somministrazione): hired by an agency to work at a client company',
             ],
-            faqs: [
-                {
-                    q: '“Fixed-term vs permanent employment contracts”: what is the most common mistake to avoid?',
-                    a: 'Signing without checking the written contract type, end date, job grade and applicable CCNL.',
-                },
-                {
-                    q: '“Fixed-term vs permanent employment contracts”: what is the first step?',
-                    a: 'Permanent (tempo indeterminato): ongoing security, statutory protections and no expiry date.',
-                },
-            ],
             sources: [
                 {
                     title: 'Employment contract types (in Italian)',
@@ -496,16 +432,6 @@ export const EN_MODULO_10: EnglishModuleTranslation = {
                 'Compulsory paternity leave: 10 working days for employed fathers',
                 'Optional parental leave: elective months paid as a percentage allowance',
                 'Submit your online INPS claim before leave begins',
-            ],
-            faqs: [
-                {
-                    q: '“Maternity & paternity leave basics”: what is the most common mistake to avoid?',
-                    a: 'Applying to INPS after the leave has already started: certain backdated periods risk losing benefit coverage.',
-                },
-                {
-                    q: '“Maternity & paternity leave basics”: what is the first step?',
-                    a: 'Compulsory maternity leave: 5 months (typically 2 before and 3 after delivery).',
-                },
             ],
             sources: [
                 {
@@ -723,45 +649,51 @@ export const EN_MODULO_10: EnglishModuleTranslation = {
             id: 'cpi-iscrizione-guida',
             title: 'How to register at the Centro per l’Impiego (Job Centre)',
             seoTitle: 'How to register with Italy’s Centro per l’Impiego (Job Centre)',
-            seoDescription:
-                'How to register with Italy’s public employment services to access job offers and training: competent job centre, regional portal, SPID or CIE login and the DID.',
+            seoDescription: 'How to register with an Italian job centre (Centro per l’Impiego): the DID declaration, the interview, the service pact and what changes if you receive NASpI.',
             audience: ['workers'],
             mainEntity: 'Ministry of Labour',
-            summary:
-                'How to register with the public employment services to access job offers and training courses.',
+            summary: 'How to register with the job centre: the declaration of availability for work (DID), the interview and the service pact, including if you receive NASpI unemployment benefit.',
             prerequisites: [
-                'Be unemployed or looking for your first job',
-                'Live or be domiciled in the area covered by the job centre',
+                'Be out of work, or have already received a dismissal letter',
+                'Be at least 16 years old',
             ],
             whatToPrepare: [
                 'Valid identity document',
-                'Codice Fiscale (Italian tax code)',
+                'Codice fiscale (Italian tax code)',
                 'Up-to-date CV',
-                'Educational qualifications (diplomas, degrees, certificates)',
+                'SPID, CIE or CNS for the online procedure',
             ],
             estimatedCosts: 'Free',
-            timeToComplete: '20 minutes (online) + interview',
+            timeToComplete: '20 minutes online, plus the interview',
             steps: [
-                'Find the Centro per l’Impiego (CPI — job centre) competent for your domicile',
-                'Register on your region’s employment portal',
-                'Sign in with SPID or CIE',
-                'Complete your professional profile and upload your CV',
-                'File the DID (Dichiarazione Immediata Disponibilità — declaration of immediate availability)',
-                'Book your first appointment to sign the Personalised Service Pact',
+                'Find the job centre for where you live on your Region’s website',
+                'File the DID, the declaration of immediate availability for work: online on the Ministry of Labour portal (formerly MyANPAL) or at the counter',
+                'If you have applied for NASpI, skip this step: the application to INPS already counts as the DID',
+                'Book the interview and bring an identity document: it serves to validate the DID, and validation counts as registration',
+                'Sign the service pact: it sets out the courses, interviews and job searches you commit to',
+                'Tell the job centre if you change phone number or address, or find a job',
             ],
             officialLinksV2: [
                 {
-                    useWhen: 'To find the address and contact details of the nearest centre',
-                    beforeOpening: ['Check the opening hours'],
+                    useWhen: 'To file the DID online',
+                    beforeOpening: [
+                        'SPID, CIE or CNS',
+                    ],
+                },
+                {
+                    useWhen: 'If you receive NASpI: to complete your CV and sign the digital activation pact',
+                    beforeOpening: [
+                        'SPID, CIE or CNS',
+                    ],
                 },
             ],
             commonErrors: [
-                'Thinking that registration is automatic with NASpI (it must be completed with the interview)',
-                'Not updating your phone contact details (you will not be called about job offers)',
+                'Thinking NASpI is enough: you also need the interview at the job centre',
+                'Not updating your contact details: you may miss appointments and job offers',
             ],
             dontDo: [
-                'Do not miss scheduled appointments: you risk losing your unemployed status and NASpI',
-                'Do not provide false information about your work experience',
+                'Do not miss appointments without a valid reason: if you receive NASpI, part of the benefit is taken away',
+                'Do not claim experience or qualifications you do not have',
             ],
             ifYouHaveProblems: [
                 'If the regional portal is not working, call your job centre’s switchboard',
@@ -769,49 +701,62 @@ export const EN_MODULO_10: EnglishModuleTranslation = {
             ],
             checklist: [
                 'I found my job centre',
-                'I uploaded a CV in PDF format',
-                'I filed the DID online',
-                'I have an appointment for the Personalised Service Pact',
+                'I filed the DID, or applied for NASpI',
+                'My CV is up to date',
+                'I have an appointment for the service pact',
             ],
             sources: [
                 {
-                    title: 'Public employment services',
-                    organization: 'Ministry of Labour',
-                    usedFor: 'Description of services',
+                    title: 'DID sheet, declaration of immediate availability (in Italian)',
+                    organization: 'Regione Lazio',
+                    usedFor: 'Who files it, where and how it is validated',
+                },
+                {
+                    title: 'Message No. 4011 of 28 November 2024 (in Italian)',
+                    organization: 'INPS',
+                    usedFor: 'SIISL and what NASpI recipients must do',
+                },
+                {
+                    title: 'Unemployed status (Legislative Decree 150/2015, Article 19, in Italian)',
+                    organization: 'Normattiva',
+                    usedFor: 'Notice period and short jobs',
+                },
+                {
+                    title: 'Penalties for missed appointments (Legislative Decree 150/2015, Article 21, in Italian)',
+                    organization: 'Normattiva',
+                    usedFor: 'Reduction and loss of NASpI',
                 },
             ],
             faqs: [
                 {
-                    q: '“How to register at the Centro per l’Impiego (Job Centre)”: how long does it take?',
-                    a: 'Indicative time: 20 minutes (online) + interview.',
+                    q: 'I receive NASpI: do I still have to register?',
+                    a: 'You do not need another DID, but you have two tasks. Within 15 days of the start of the benefit, sign in to SIISL, where INPS has already registered you: complete your CV and sign the digital activation pact. Then sign the service pact with the job centre.',
                 },
                 {
-                    q: '“How to register at the Centro per l’Impiego (Job Centre)”: how much does it cost?',
-                    a: 'Free.',
+                    q: 'Can I register while I am still working my notice?',
+                    a: 'Yes. You can do it as soon as you receive the dismissal letter, even during the notice period.',
                 },
                 {
-                    q: '“How to register at the Centro per l’Impiego (Job Centre)”: what is the most common mistake to avoid?',
-                    a: 'Thinking that registration is automatic with NASpI (it must be completed with the interview).',
+                    q: 'Do I lose my registration if I find a short job?',
+                    a: 'No. With an employment contract of up to six months your unemployed status is suspended, then it resumes.',
                 },
                 {
-                    q: '“How to register at the Centro per l’Impiego (Job Centre)”: what should I have ready?',
-                    a: 'Valid identity document; Codice Fiscale; up-to-date CV; educational qualifications (diplomas, degrees, certificates).',
+                    q: 'What happens if I miss an appointment?',
+                    a: 'If you receive NASpI and have no valid reason, you lose a quarter of a month’s benefit the first time and a full month’s the second. The third time you lose NASpI and your unemployed status.',
                 },
             ],
         },
         'did-procedura-online': {
             id: 'did-procedura-online',
-            title: 'How to file the DID (Declaration of Immediate Availability)',
+            title: 'How to file the DID online (declaration of immediate availability)',
             seoTitle: 'Filing the DID online in Italy: declaration of immediate availability',
-            seoDescription:
-                'How to declare officially that you are available for work in Italy: the SIISL or regional portal, SPID or CIE access, the receipt and the job-centre appointment.',
+            seoDescription: 'How to declare that you are available for work in Italy: the Ministry of Labour portal, SPID or CIE access, the receipt and validation at the job centre.',
             audience: ['workers'],
             mainEntity: 'Ministry of Labour',
-            summary:
-                'The procedure to declare officially that you are available for work and obtain unemployed status.',
+            summary: 'The declaration you need to count as unemployed and use the job centre: who must file it, where to do it online and how it is validated.',
             prerequisites: [
-                'Be without employment',
-                'SPID or CIE credentials',
+                'Be out of work or have received a dismissal letter',
+                'SPID, CIE or CNS',
             ],
             whatToPrepare: [
                 'Details of your last employment relationship',
@@ -821,30 +766,32 @@ export const EN_MODULO_10: EnglishModuleTranslation = {
             estimatedCosts: 'Free',
             timeToComplete: '10 minutes',
             steps: [
-                'Log in to the SIISL portal (siisl.lavoro.gov.it) or your regional employment portal',
-                'Select the “Dichiarazione di Immediata Disponibilità” service',
-                'Enter the information about your last work experience',
-                'Confirm your availability to take part in active labour-market measures',
+                'Sign in to the Ministry of Labour’s active labour policies portal (formerly MyANPAL) with SPID, CIE or CNS',
+                'Choose “DID online - Dichiarazione di immediata disponibilità”',
+                'Enter the details requested, including your last job',
                 'Submit the declaration and save the receipt',
-                'Remember that if you apply for NASpI, that application already counts as filing the DID: within 15 days of the application you must go to the Centro per l’Impiego to sign the personalised service pact, otherwise the job centre will summon you',
+                'At your first contact with the job centre, confirm the DID with an identity document',
+                'Sign the service pact when the job centre calls you in',
             ],
             officialLinksV2: [
                 {
-                    useWhen: 'To file the DID at national level',
-                    beforeOpening: ['Use SPID to sign in'],
+                    useWhen: 'To file the DID online',
+                    beforeOpening: [
+                        'SPID, CIE or CNS',
+                    ],
                 },
             ],
             commonErrors: [
-                'Forgetting to confirm the DID with the job centre within the deadline',
-                'Not knowing that a NASpI application filed with INPS “counts” as the DID',
+                'Not validating the DID at the job centre: without validation the registration is not complete',
+                'Filing the DID when you have already applied for NASpI: it is not needed',
             ],
             dontDo: [
-                'Do not file the DID if you are working on a full-time contract',
-                'Do not ignore a summons from the Centro per l’Impiego after filing the DID',
+                'Do not file the DID if you have a full-time job and have not received a dismissal letter',
+                'Do not ignore a call from the job centre after filing the DID',
             ],
             ifYouHaveProblems: [
-                'If you are a foreign national and have doubts about your residence permit, contact an immigration office or a Patronato',
-                'If you hit technical errors on SIISL, contact the portal’s technical support',
+                'If you cannot do it online, you can also file the DID at the job centre counter or through a patronato',
+                'If you have a residence permit, ask the patronato or the job centre which documents to bring',
             ],
             checklist: [
                 'I filed the DID online or through the NASpI application',
@@ -853,32 +800,33 @@ export const EN_MODULO_10: EnglishModuleTranslation = {
             ],
             sources: [
                 {
-                    title: 'Guide to the SIISL portal',
-                    organization: 'Ministry of Labour',
-                    usedFor: 'Operational instructions',
+                    title: 'DID sheet, declaration of immediate availability (in Italian)',
+                    organization: 'Regione Lazio',
+                    usedFor: 'Who files it, where and how it is validated',
                 },
                 {
-                    title: 'NASpI sheet — DID (in Italian)',
+                    title: 'Unemployed status (Legislative Decree 150/2015, Article 19, in Italian)',
+                    organization: 'Normattiva',
+                    usedFor: 'Notice period and short jobs',
+                },
+                {
+                    title: 'NASpI page: the application counts as the DID (in Italian)',
                     organization: 'INPS',
-                    usedFor: 'Procedure and requirements',
+                    usedFor: 'What to do after applying for NASpI',
                 },
             ],
             faqs: [
                 {
-                    q: '“How to file the DID (Declaration of Immediate Availability)”: how long does it take?',
-                    a: 'Indicative time: 10 minutes.',
+                    q: 'I have applied for NASpI: do I also have to file the DID?',
+                    a: 'No. The NASpI application already counts as a declaration of availability for work.',
                 },
                 {
-                    q: '“How to file the DID (Declaration of Immediate Availability)”: how much does it cost?',
-                    a: 'Free.',
+                    q: 'From when do I count as unemployed?',
+                    a: 'From the day you submit the DID online, once the job centre has validated it.',
                 },
                 {
-                    q: '“How to file the DID (Declaration of Immediate Availability)”: what is the most common mistake to avoid?',
-                    a: 'Forgetting to confirm the DID with the job centre within the deadline.',
-                },
-                {
-                    q: '“How to file the DID (Declaration of Immediate Availability)”: what should I have ready?',
-                    a: 'Details of your last employment relationship; educational qualification; login credentials; no current employment.',
+                    q: 'I work a few hours: can I still file it?',
+                    a: 'Yes, if the income you expect for the year stays below 8,500 euros as an employee or 5,500 euros as self-employed.',
                 },
             ],
         },

@@ -10,13 +10,6 @@ export const metadata = buildSeoMetadata({
     title: 'Guide pratiche su fisco, F24 e cartelle AdER',
     description: 'Tutte le guide operative di Busssola: istruzioni chiare, tabelle di confronto, codici tributo, verifiche istituzionali e passi da compiere senza burocrazia.',
     path: '/guide/',
-    keywords: [
-        'guide civiche italia',
-        'guide pratiche burocrazia',
-        'guide fiscali busssola',
-        'modello f24 istruzioni',
-        'rateizzazione cartelle esattoriali guida',
-    ],
 })
 
 const GUIDES = [
@@ -65,12 +58,12 @@ export default function GuideHubPage() {
                 badge="Guide Civiche e Operative"
                 icon={BookOpen}
                 title="Guide Chiare per Risolvere Pratiche e Adempimenti"
-                description="Percorsi operativi approfonditi, senza gergo ministeriale incomprensibile. Ogni guida include risposte rapide nei primi secondi, tabelle pratiche, cosa succede se sbagli o salti una scadenza, e rimandi a fonti istituzionali verificate."
+                description="Percorsi operativi approfonditi, senza gergo ministeriale incomprensibile. Ogni guida include risposte rapide nei primi secondi, tabelle pratiche, cosa succede se sbagli o salti una scadenza, e i link alle fonti ufficiali."
             />
 
             <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border bg-surface px-5 py-4">
                 <p className="text-sm text-secondary">
-                    <strong className="font-semibold text-foreground">{GUIDES.length} guide operative disponibili</strong>. Ogni guida è costantemente revisionata in base agli ultimi decreti e circolari ufficiali.
+                    <strong className="font-semibold text-foreground">{GUIDES.length} guide operative disponibili</strong>.
                 </p>
                 <Link
                     href="/moduli"

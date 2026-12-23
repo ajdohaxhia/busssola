@@ -9,7 +9,6 @@ export const metadata: Metadata = buildSeoMetadata({
     description: EN_PROCEDURE_TOOL.seoDescription,
     path: STATIC_ROUTES.toolProcedureFinder.en,
     locale: 'en',
-    keywords: [...EN_PROCEDURE_TOOL.keywords],
 })
 
 export default function EnglishProcedureFinderPage() {

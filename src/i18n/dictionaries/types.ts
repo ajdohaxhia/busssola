@@ -135,6 +135,7 @@ export interface Dictionary {
         playButtonAriaPrefix: string
         badgePrefix: string
         privacyCaption: string
+        privacyLink: string
         watchOnYoutube: string
     }
     notFound: {

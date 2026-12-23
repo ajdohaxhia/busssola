@@ -10,7 +10,7 @@ import {
 } from '@/i18n/routes'
 import { templateMetadata, templateStructuredData } from '@/lib/seo'
 import { JsonLd } from '@/components/seo/JsonLd'
-import TemplateDetailClient from '@/app/(it)/modelli/[slug]/TemplateDetailClient'
+import { TemplateDetail } from '@/components/templates/TemplateDetail'
 
 type Params = Promise<{ slug: string }>
 
@@ -47,7 +47,7 @@ export default async function EnglishTemplatePage({ params }: { params: Params }
     return (
         <>
             <JsonLd data={templateStructuredData(tpl, 'en') as Record<string, unknown>} />
-            <TemplateDetailClient tpl={tpl} locale="en" />
+            <TemplateDetail tpl={tpl} locale="en" />
         </>
     )
 }

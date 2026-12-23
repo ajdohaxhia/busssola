@@ -754,7 +754,7 @@ export const PARENT_AGE_GUIDES: ParentAgeGuide[] = [
         intro: 'È spesso l’età del primo smartphone e delle chat di classe. L’obiettivo è passare dal controllo all’accompagnamento, con regole condivise.',
         priorities: [
             'Prima di consegnare lo smartphone scrivete insieme un patto digitale di famiglia.',
-            'Ricorda che in Italia l’iscrizione autonoma ai social con consenso al trattamento dei dati è possibile dai 14 anni; molte piattaforme fissano comunque un’età minima di 13 anni.',
+            'Oggi in Italia si può dare da soli il consenso all’uso dei propri dati sui social dai 14 anni; molte piattaforme chiedono almeno 13 anni. Una legge di dicembre 2026 porta a 15 anni l’età per aprire un profilo da soli, ma questa parte non è ancora operativa.',
             'Parla di chat di classe, gruppi e catene: cosa si scrive resta e può essere inoltrato.',
             'Concorda la notte senza telefono: il dispositivo si ricarica fuori dalla camera.',
         ],

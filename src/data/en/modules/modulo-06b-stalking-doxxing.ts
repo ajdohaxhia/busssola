@@ -75,20 +75,6 @@ export const EN_MODULO_06B: EnglishModuleTranslation = {
                     usedFor: 'Official detection and safety-disabling procedures.',
                 },
             ],
-            faqs: [
-                {
-                    q: '“AirTag and Unknown Trackers”: what is the commonest mistake to avoid?',
-                    a: 'Do not go to your home or to private places if you have found the tracker and have not yet disabled it: the stalker would see the address on the map.',
-                },
-                {
-                    q: '“AirTag and Unknown Trackers”: who can I ask for help?',
-                    a: 'You can turn to: Polizia Postale / Carabinieri; Apple Support (for AirTags); Google Support (for Android alerts) — especially always, if the tracker was found in a hidden place (car, bag lining): it indicates a clear persecutory intent.',
-                },
-                {
-                    q: '“AirTag and Unknown Trackers”: what is the first step?',
-                    a: 'Use the “Find My” app (iPhone) or the system settings (Android) to make the tracker sound and locate it physically.',
-                },
-            ],
         },
         'cyberstalking-legal-steps': {
             id: 'cyberstalking-legal-steps',
@@ -144,20 +130,6 @@ export const EN_MODULO_06B: EnglishModuleTranslation = {
                     usedFor: 'Preventive measures by the Questore, the YouPol app and helpline numbers.',
                 },
             ],
-            faqs: [
-                {
-                    q: '“The Questore Warning Order”: what is the commonest mistake to avoid?',
-                    a: 'Do not delete the messages: they are your main evidence.',
-                },
-                {
-                    q: '“The Questore Warning Order”: who can I ask for help?',
-                    a: 'You can turn to the Questore (Polizia di Stato) — also through the YouPol app or the “...this is NOT LOVE” leaflet; 1522 and Anti-Violence Centres (phone or chat on 1522.eu); law enforcement (112 / Carabinieri) — especially always: the earlier you act, the more effective the warning is.',
-                },
-                {
-                    q: '“The Questore Warning Order”: what is the first step?',
-                    a: 'Collect all the evidence (screenshots, recordings, emails) in chronological order.',
-                },
-            ],
         },
         'spyware-check-guide': {
             id: 'spyware-check-guide',
@@ -204,20 +176,6 @@ export const EN_MODULO_06B: EnglishModuleTranslation = {
                     title: 'Coalition Against Stalkerware — Guidance for Victims',
                     organization: 'Coalition Against Stalkerware',
                     usedFor: 'Indicators of compromise and personal safety management.',
-                },
-            ],
-            faqs: [
-                {
-                    q: '“How to Tell If You Have Spyware”: what is the commonest mistake to avoid?',
-                    a: 'Do not change your main passwords from the same phone if you suspect spyware: the attacker would see the new passwords as you type them.',
-                },
-                {
-                    q: '“How to Tell If You Have Spyware”: who can I ask for help?',
-                    a: 'You can turn to the Coalition Against Stalkerware; Polizia Postale; Anti-Violence Centres — especially always: removing spyware can alert the stalker that access is lost and trigger a violent reaction offline.',
-                },
-                {
-                    q: '“How to Tell If You Have Spyware”: what is the first step?',
-                    a: 'Check the list of apps with “Special access / Device administrators” in the settings.',
                 },
             ],
         },

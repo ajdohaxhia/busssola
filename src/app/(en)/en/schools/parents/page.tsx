@@ -10,13 +10,6 @@ export const metadata: Metadata = buildSeoMetadata({
     description: EN_PARENTS_GUIDE.seoDescription,
     path: STATIC_ROUTES.schoolsParents.en,
     locale: 'en',
-    keywords: [
-        'parent guide Italy',
-        'first smartphone children',
-        'parental controls Italy',
-        'cyberbullying Law 71/2017',
-        'online safety children',
-    ],
     modifiedTime: EDUCATION_REVIEWED_AT,
     section: 'Schools',
 })

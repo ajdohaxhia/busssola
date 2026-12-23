@@ -4,7 +4,7 @@
  *
  *  - public/search-index.json     → indice di ricerca full-site (IT)
  *  - public/en/search-index.json  → indice di ricerca pagine inglesi (EN)
- *  - public/feed.xml              → feed RSS delle novità verificate (IT)
+ *  - public/feed.xml              → feed RSS delle novità (IT)
  *  - public/en/feed.xml           → feed RSS delle novità inglesi (EN)
  *  - public/_redirects            → redirect 301 dai vecchi URL numerici delle lezioni IT
  *                                   (/moduli/{id}/lezione/{n}/) ai nuovi URL parlanti, e dalle
@@ -35,6 +35,7 @@ import { CATEGORY_LABELS, getCategoryLabel } from '../src/lib/categories'
 import { SITE_URL } from '../src/lib/seo-core'
 import { legacyLessonPath, lessonPath } from '../src/lib/lessonPath'
 import { RETIRED_PAGE_REDIRECTS } from '../src/data/seo/redirects'
+import { PRIVACY, TERMS } from '../src/data/legal'
 import { LEGACY_LESSON_PATHS } from '../src/data/seo/legacyLessonPaths'
 import { resolveRetiredPath } from '../src/lib/retiredPages'
 import {
@@ -191,7 +192,7 @@ const HUB_PAGES: SearchItem[] = [
         keywords: 'strumenti calcolatori simulatori',
     },
     {
-        title: 'Novità verificate',
+        title: 'Novità',
         summary: 'Cosa è cambiato nelle procedure pubbliche, con fonti istituzionali e data di verifica.',
         url: '/novita/',
         type: 'sezione',
@@ -461,16 +462,16 @@ function buildEnglishSearchItems(): SearchItem[] {
             keywords: 'editorial method verified sources plain english courtesy translation',
         },
         {
-            title: EN_TRUST_PAGES.privacy.title,
-            summary: truncate(EN_TRUST_PAGES.privacy.subtitle),
+            title: PRIVACY.en.title,
+            summary: truncate(PRIVACY.en.subtitle),
             url: STATIC_ROUTES.privacy.en,
             type: 'sezione',
             category: 'Support',
             keywords: 'privacy policy localstorage cookies no tracking cloudflare',
         },
         {
-            title: EN_TRUST_PAGES.terms.title,
-            summary: truncate(EN_TRUST_PAGES.terms.subtitle),
+            title: TERMS.en.title,
+            summary: truncate(TERMS.en.subtitle),
             url: STATIC_ROUTES.terms.en,
             type: 'sezione',
             category: 'Support',

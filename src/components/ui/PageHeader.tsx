@@ -9,9 +9,11 @@ interface PageHeaderProps {
     icon?: LucideIcon
     className?: string
     centered?: boolean
+    /** Riga di servizio sotto la descrizione, per esempio l’avviso `AiNote`. */
+    children?: React.ReactNode
 }
 
-export function PageHeader({ badge, title, description, icon: Icon, className, centered = false }: PageHeaderProps) {
+export function PageHeader({ badge, title, description, icon: Icon, className, centered = false, children }: PageHeaderProps) {
     return (
         <header className={cn(
             "space-y-4 pb-4",
@@ -34,6 +36,7 @@ export function PageHeader({ badge, title, description, icon: Icon, className, c
                     {description}
                 </p>
             )}
+            {children}
         </header>
     )
 }

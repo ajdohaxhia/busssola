@@ -8,24 +8,18 @@ import {
     UserCheck,
 } from 'lucide-react'
 import { PageHeader } from '@/components/ui/PageHeader'
+import { Disclaimers } from '@/components/ui/Disclaimers'
+import { AiNote } from '@/components/ui/AiNote'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { buildSeoMetadata } from '@/lib/seo'
 import { absoluteUrl } from '@/lib/seo-core'
+
+const CHECKED_AT = '2026-12-23'
 
 export const metadata = buildSeoMetadata({
     title: 'Pensioni 2027: requisiti, età e rivalutazione',
     description: 'Come andare in pensione nel 2027: vecchiaia a 67 anni e 1 mese, anticipata a 42 anni e 11 mesi (uomini) e 41 e 11 (donne), APE Sociale fino al 31 dicembre 2026. Quota 103 e Opzione Donna non sono prorogate.',
     path: '/pensioni-2027/',
-    keywords: [
-        'pensioni 2027',
-        'requisiti pensione 2027',
-        'pensione vecchiaia 67 anni e 1 mese',
-        'pensione anticipata 2027',
-        'quota 103 requisiti 2027',
-        'opzione donna 2027',
-        'ape sociale requisiti',
-        'estratto conto contributivo inps',
-    ],
 })
 
 const RETIREMENT_CHANNELS = [
@@ -49,7 +43,7 @@ const RETIREMENT_CHANNELS = [
         age: 'Almeno 63 anni e 5 mesi',
         contributions: 'Da 30 a 36 anni a seconda della categoria tutelata',
         window: 'Erogata fino al raggiungimento dell’età per la pensione di vecchiaia',
-        summary: 'Indennità economica a carico dello Stato per disoccupati di lungo corso, caregiver, invalidi civili al 74% o addetti a mansioni gravose. La proroga vale fino al 31 dicembre 2026: per il 2027 serve una legge e la manovra in discussione propone di rinnovarla, ma non è ancora approvata.',
+        summary: 'Indennità economica a carico dello Stato per disoccupati di lungo corso, caregiver, invalidi civili al 74% o addetti a mansioni gravose. Vale fino al 31 dicembre 2026. La legge di bilancio 2027 approvata dalla Camera il 22 dicembre, ora al Senato, la prorogherebbe al 31 dicembre 2027 con almeno 63 anni e 6 mesi: non è ancora in vigore.',
     },
 ]
 
@@ -69,7 +63,11 @@ const CLOSED_CHANNELS = [
 const FAQS = [
     {
         question: 'Quota 103 e Opzione Donna valgono anche nel 2027?',
-        answer: 'No, non sono state prorogate. Quota 103 resta accessibile solo a chi ha maturato i requisiti entro il 31 dicembre 2025 (62 anni e 41 anni di contributi). Opzione Donna solo a chi li ha maturati entro il 31 dicembre 2024 (61 anni, ridotti con i figli, e 35 anni di contributi, più caregiver, invalidità almeno al 74% o crisi aziendale). Il disegno di legge di bilancio 2027 non le riapre; eventuali emendamenti non sono legge.',
+        answer: 'No, non sono state prorogate. Quota 103 resta accessibile solo a chi ha maturato i requisiti entro il 31 dicembre 2025 (62 anni e 41 anni di contributi). Opzione Donna solo a chi li ha maturati entro il 31 dicembre 2024 (61 anni, ridotti con i figli, e 35 anni di contributi, più caregiver, invalidità almeno al 74% o crisi aziendale). Il testo della legge di bilancio 2027 approvato dalla Camera il 22 dicembre 2026 non le riapre.',
+    },
+    {
+        question: 'Nel 2027 si può andare in pensione a 64 anni con 39 anni di contributi?',
+        answer: 'Non ancora. La legge di bilancio 2027 approvata dalla Camera il 22 dicembre 2026, ora al Senato, prevede questa uscita per chi entro il 31 dicembre 2026 ha almeno 64 anni e 39 anni di contributi (38 per le donne). La domanda andrebbe fatta entro il 30 aprile 2027 e la pensione partirebbe non prima del 1° maggio. Il calcolo sarebbe tutto contributivo, con un importo massimo di quattro volte il trattamento minimo fino all’età della pensione di vecchiaia. Vale solo il testo che sarà pubblicato in Gazzetta Ufficiale.',
     },
     {
         question: 'Come posso controllare quanti contributi ho versato fino ad oggi?',
@@ -105,7 +103,7 @@ export default function Pensioni2027Page() {
             name: 'Busssola',
         },
         datePublished: '2026-11-03',
-        dateModified: '2026-12-13',
+        dateModified: CHECKED_AT,
     }
 
     const faqSchema = {
@@ -131,7 +129,9 @@ export default function Pensioni2027Page() {
                 icon={Briefcase}
                 title="Pensione 2027: Requisiti, Canali di Uscita e Rivalutazione"
                 description="La bussola chiara per capire quando andare in pensione nel 2027: vecchiaia a 67 anni e 1 mese, anticipata a 42 anni e 11 mesi per gli uomini e 41 e 11 per le donne, APE Sociale fino al 31 dicembre 2026. Quota 103 e Opzione Donna non sono prorogate. Come verificare i contributi su MyINPS."
-            />
+            >
+                <AiNote checkedAt={CHECKED_AT} />
+            </PageHeader>
 
             {/* Crucial Disclaimer */}
             <div className="bg-amber-500/10 border border-amber-500/25 rounded-xl p-5 text-amber-950 dark:text-amber-100 flex items-start gap-3">
@@ -275,7 +275,7 @@ export default function Pensioni2027Page() {
             <div className="p-4 rounded-xl border border-border/60 bg-surface-muted flex items-center justify-between flex-wrap gap-3 text-xs text-secondary">
                 <div className="flex items-center gap-2">
                     <ShieldCheck className="w-4 h-4 text-emerald-500" />
-                    <span>Dati verificati con le circolari attuative INPS e la Legge di Bilancio.</span>
+                    <span>Fonti: circolari INPS e legge di bilancio.</span>
                 </div>
                 <div className="flex items-center gap-3">
                     <Link href="/moduli/modulo-27-pensioni-previdenza" className="font-semibold text-primary hover:underline">
@@ -291,6 +291,8 @@ export default function Pensioni2027Page() {
                     </a>
                 </div>
             </div>
+
+            <Disclaimers ids={['finanza', 'legale']} />
         </div>
     )
 }

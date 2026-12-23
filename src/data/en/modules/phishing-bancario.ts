@@ -68,18 +68,6 @@ export const EN_PHISHING_BANCARIO: EnglishModuleTranslation = {
                     q: 'What should I do if I already clicked the link?',
                     a: 'Change your online-banking password right away and call customer support to block any suspicious transaction.',
                 },
-                {
-                    q: '“How to Tell a Genuine Bank Notice from a Scam”: how long does it take?',
-                    a: 'Estimated time: 5 minutes.',
-                },
-                {
-                    q: '“How to Tell a Genuine Bank Notice from a Scam”: how much does it cost?',
-                    a: 'Free.',
-                },
-                {
-                    q: '“How to Tell a Genuine Bank Notice from a Scam”: what is the most common mistake to avoid?',
-                    a: 'Clicking the link inside the SMS message.',
-                },
             ],
             newcomersNote:
                 'Genuine security alerts from Italian banks ask you to review movements inside your banking app—they never contain clickable links or ask you to read out an OTP code. Always dial the blocking/support number printed on the back of your card.',

@@ -61,8 +61,8 @@ const EN_COPY = {
     quickLabel: 'Common situations with one click:',
     categoryLabel: 'Category:',
     foundBefore: 'Found',
-    foundAfter: 'official procedures',
-    verifiedChannels: 'Verified official .gov.it channels',
+    foundAfter: 'procedures',
+    verifiedChannels: 'Links to official websites',
     emptyTitle: 'No procedure found for this search',
     emptyBody:
         'Try different words (e.g. “SPID”, “residence”, “passport”) or browse the general catalogue of civic guides.',
@@ -184,9 +184,9 @@ export function TrovaProceduraClient({ locale = 'it' }: { locale?: Locale }) {
                 <span>
                     {isEn ? `${en.foundBefore} ` : 'Trovate '}
                     <strong className="text-foreground">{filteredProcedures.length}</strong>
-                    {isEn ? ` ${en.foundAfter}` : ' procedure ufficiali'}
+                    {isEn ? ` ${en.foundAfter}` : ' procedure'}
                 </span>
-                <span>{isEn ? en.verifiedChannels : 'Canali ufficiali .gov.it verificati'}</span>
+                <span>{isEn ? en.verifiedChannels : 'Link ai siti ufficiali'}</span>
             </div>
 
             {/* Procedure Results */}

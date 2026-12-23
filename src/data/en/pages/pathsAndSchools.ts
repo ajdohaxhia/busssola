@@ -41,7 +41,6 @@ export const EN_PATH_DETAIL_UI = {
     orderedStagesUnit: 'ordered stages',
     startLabel: 'Start',
     italianOnlyNote: 'Italian guide',
-    courtesyNotice: 'This is a courtesy translation. The official Italian sources prevail.',
     relatedHeading: 'You might also find helpful...',
     supportHeading: 'Need tailored support?',
     supportBody:
@@ -248,10 +247,8 @@ export const EN_SCHOOLS_HUB = {
     title: 'Bring digital awareness into the classroom, straight away.',
     description:
         'Busssola provides free, open, ready-to-use teaching materials. Designed for teachers, students and families covering digital civic education.',
-    courtesyNotice:
-        'This is a courtesy translation of Busssola’s Italian school hub, aligned with Italy’s Law 92/2019 (Civic Education) and Law 71/2017 (Cyberbullying). The official Italian sources prevail.',
     highlights: [
-        { value: '100% Free', label: 'Public Resource' },
+        { value: 'Free', label: 'No registration' },
         { value: 'IWB Ready', label: 'Classroom Projection' },
         { value: 'Zero Login', label: 'Maximum Privacy' },
     ],
@@ -342,7 +339,7 @@ export const EN_PLAN_DETAIL_UI = {
     openModuleCta: 'open the module',
     extensionsHeading: 'Further extensions',
     footerText:
-        'Free Busssola teaching resource for classroom use (courtesy translation; the official Italian sources prevail). Last reviewed: 6 December 2026. These notes do not replace your school’s internal regulations, anti-bullying protocol or professional advice.',
+        'Free Busssola teaching resource for classroom use. These notes do not replace your school’s internal regulations, anti-bullying protocol or professional advice.',
 } as const
 
 export const EN_TEACHER_PLANS: Record<string, EnTeacherPlanData> = {
@@ -1024,8 +1021,6 @@ export const EN_PARENTS_GUIDE = {
     badge: 'For parents and carers',
     title: 'Children and digital life: a guide for parents',
     intro: 'You do not need to be a tech expert. What matters most is setting a few clear rules, putting sensible settings in place and, above all, being the person your child turns to first when something goes wrong. Below is age-by-age guidance and immediate steps for tougher moments.',
-    courtesyNotice:
-        'This is a courtesy translation of Busssola’s Italian guide for parents and families. Official Italian laws, age rules and support bodies apply and prevail.',
     quickNav: {
         ifItHappens: 'If something happens',
         schoolAdmin: 'School paperwork',
@@ -1079,7 +1074,7 @@ export const EN_PARENTS_GUIDE = {
             intro: 'This is often when children receive their first smartphone and join class group chats. The aim is to move gradually from strict control to guided trust with shared family rules.',
             priorities: [
                 'Before handing over a smartphone, write a simple family digital pact together.',
-                'Remember that in Italy independent consent to social media data processing begins at age 14; many platforms state a minimum age of 13.',
+                'In Italy today children can consent on their own to the use of their data on social media from age 14; many platforms ask for at least 13. A law of December 2026 raises to 15 the age for opening a profile alone, but this part is not in operation yet.',
                 'Talk openly about class WhatsApp groups and forwarded messages: what goes into a chat stays and can be shared outside.',
                 'Keep nights phone-free: phones charge outside the bedroom.',
             ],
@@ -1248,7 +1243,7 @@ export const EN_PARENTS_GUIDE = {
         },
     ],
     footerText:
-        'Informative and educational content, updated on 6 December 2026 (courtesy translation; the official Italian sources prevail). It does not replace advice from paediatricians, psychologists or law enforcement. In the event of acute psychological distress or emergencies, contact 112 or Telefono Amico (02 2327 2327).',
+        'Informative and educational content. It does not replace advice from paediatricians, psychologists or law enforcement. In the event of acute psychological distress or emergencies, contact 112 or Telefono Amico (02 2327 2327).',
 }
 
 export const EN_IT_ONLY_LESSON_SUMMARIES: Record<string, { title: string; summary: string }> = {

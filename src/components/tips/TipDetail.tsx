@@ -1,23 +1,24 @@
-'use client'
-
 import { Badge } from '@/components/ui/Badge'
+import { AiNote } from '@/components/ui/AiNote'
 import { Button } from '@/components/ui/Button'
+import { PrintIconButton } from '@/components/ui/PrintIconButton'
 import { ReadingWidth } from '@/components/ui/ReadingWidth'
 import { LifeHack } from '@/types'
 import { OFFICIAL_SOURCES } from '@/data/officialSources'
 import { EN_OFFICIAL_SOURCE_LABELS } from '@/data/en/types'
 import { translateTipBadge, translateTipCategory } from '@/data/en/tips/ui'
 import { resolvePathForLocale } from '@/i18n/routes'
+import { internalPageTitle } from '@/lib/pageTitle'
 import {
-    ChevronLeft, Zap, Clock, Target, CheckCircle2,
-    ExternalLink, Printer,
+    ChevronLeft, Zap, Clock, Target,
+    ExternalLink,
     BookOpen, ShieldCheck, ArrowRight, Info
 } from 'lucide-react'
 import Link from 'next/link'
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs'
 import { WarningBox, DontDoBox } from '@/components/ui/Boxes'
 
-interface TipDetailClientProps {
+interface TipDetailProps {
     hack: LifeHack
     locale?: 'it' | 'en'
 }
@@ -38,9 +39,10 @@ const COPY = {
         limitsTitle: 'Limiti e Attenzioni',
         relatedTitle: 'Approfondimenti',
         guideLabel: 'Guida Completa',
-        disclaimerTitle: 'Disclaimer Civico',
-        disclaimer: (date: string) => `Questi sono consigli pratici basati su procedure legali ufficiali al momento della revisione (${date}). Busssola non è un ente pubblico e non fornisce consulenza legale o professionale. Verifica sempre le informazioni sui canali istituzionali dello Stato.`,
+        disclaimerTitle: 'Avvertenza',
+        disclaimer: 'Consigli pratici basati su fonti ufficiali. Busssola non è un ente pubblico e non fornisce consulenza legale o professionale: prima di agire controlla il sito dell’ente competente.',
         allTips: 'Tutti i Life Hacks',
+        print: 'Stampa',
     },
     en: {
         back: 'Tips',
@@ -57,9 +59,10 @@ const COPY = {
         limitsTitle: 'Limits and warnings',
         relatedTitle: 'Go deeper',
         guideLabel: 'Full guide',
-        disclaimerTitle: 'Civic disclaimer',
-        disclaimer: (date: string) => `This is practical advice based on official legal procedures at the time of review (${date}). Busssola is not a public body and does not provide legal or professional advice. Always check the information on official State channels.`,
+        disclaimerTitle: 'Please note',
+        disclaimer: 'Practical tips based on official sources. Busssola is not a public body and does not provide legal or professional advice: check the competent authority’s website before you act.',
         allTips: 'All life hacks',
+        print: 'Print',
     },
 } as const
 
@@ -77,12 +80,15 @@ function translateTime(value: string): string {
         .replace(/\bsecondo\b/gi, 'second')
 }
 
-export default function TipDetailClient({ hack, locale = 'it' }: TipDetailClientProps) {
+export function TipDetail({ hack, locale = 'it' }: TipDetailProps) {
     const copy = COPY[locale]
     const base = locale === 'en' ? '/en/tips' : '/tips'
-    const checklistsHref = locale === 'en' ? '/en/checklists/' : '/checklist'
     const difficulty = locale === 'en' ? ENGLISH_DIFFICULTY[hack.difficulty] ?? hack.difficulty : hack.difficulty
     const time = locale === 'en' ? translateTime(hack.time) : hack.time
+    const relatedGuides = (hack.relatedGuides ?? []).map((guide) => {
+        const path = `/moduli/${guide}`
+        return { href: resolvePathForLocale(path, locale).href, title: internalPageTitle(path, locale) ?? copy.guideLabel }
+    })
 
     return (
         <div className="pb-8 text-left print:pb-0 print:bg-white">
@@ -96,17 +102,14 @@ export default function TipDetailClient({ hack, locale = 'it' }: TipDetailClient
                     <Zap className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
                     <span className="truncate">{hack.title}</span>
                 </div>
-                <Button variant="ghost" size="icon" onClick={() => window.print()} className="h-9 w-9 shrink-0 rounded-md">
-                    <Printer className="h-4 w-4" />
-                </Button>
+                <PrintIconButton label={copy.print} />
             </header>
 
             <ReadingWidth className="space-y-10 pt-6 md:pt-8 print:space-y-6 print:pt-0">
                 <Breadcrumbs
                     items={[
                         { label: copy.breadcrumbHacks, href: '/tips' },
-                        { label: translateTipCategory(hack.category, locale), href: `/tips?cat=${hack.category}` },
-                        { label: 'Tip', href: '#' }
+                        { label: hack.title, href: '#' },
                     ]}
                     className="print:hidden"
                 />
@@ -132,6 +135,7 @@ export default function TipDetailClient({ hack, locale = 'it' }: TipDetailClient
                     <p className="text-lg md:text-xl leading-relaxed text-secondary print:text-base">
                         {hack.benefit}
                     </p>
+                    <AiNote checkedAt={hack.lastReviewedAt} />
                 </div>
 
                 {/* Meta Stats */}
@@ -260,32 +264,19 @@ export default function TipDetailClient({ hack, locale = 'it' }: TipDetailClient
                 )}
 
                 {/* Internal Links */}
-                {(hack.relatedGuides || hack.relatedChecklists) && (
+                {relatedGuides.length > 0 && (
                     <section className="space-y-3 text-left print:hidden">
                         <h3 className="text-lg font-display font-semibold text-foreground">{copy.relatedTitle}</h3>
                         <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                            {hack.relatedGuides?.map((slug) => (
+                            {relatedGuides.map(({ href, title }) => (
                                 <Link
-                                    href={resolvePathForLocale(slug.startsWith('/') ? slug : `/moduli/${slug}`, locale)}
-                                    key={slug}
+                                    href={href}
+                                    key={href}
                                     className="group flex items-center justify-between gap-3 rounded-lg border border-border bg-surface p-3.5 transition-colors hover:border-foreground/30"
                                 >
                                     <div className="flex items-center gap-3 text-left">
                                         <BookOpen className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
-                                        <span className="text-sm font-medium text-foreground group-hover:underline underline-offset-4">{copy.guideLabel}</span>
-                                    </div>
-                                    <ArrowRight className="h-4 w-4 shrink-0 text-muted transition-colors group-hover:text-foreground" aria-hidden="true" />
-                                </Link>
-                            ))}
-                            {hack.relatedChecklists?.map((title) => (
-                                <Link
-                                    href={checklistsHref}
-                                    key={title}
-                                    className="group flex items-center justify-between gap-3 rounded-lg border border-border bg-surface p-3.5 transition-colors hover:border-foreground/30"
-                                >
-                                    <div className="flex items-center gap-3 text-left">
-                                        <CheckCircle2 className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
-                                        <span className="text-sm font-medium text-foreground group-hover:underline underline-offset-4">{locale === 'en' ? 'Checklists' : title}</span>
+                                        <span className="text-sm font-medium text-foreground group-hover:underline underline-offset-4">{title}</span>
                                     </div>
                                     <ArrowRight className="h-4 w-4 shrink-0 text-muted transition-colors group-hover:text-foreground" aria-hidden="true" />
                                 </Link>
@@ -298,7 +289,7 @@ export default function TipDetailClient({ hack, locale = 'it' }: TipDetailClient
                 <div className="rounded-lg border border-border bg-surface p-4 md:p-5 print:border-none print:bg-transparent print:p-0">
                     <p className="text-xs leading-relaxed text-muted print:text-[10px]">
                         <span className="mb-1 block font-semibold text-secondary">{copy.disclaimerTitle}</span>
-                        {copy.disclaimer(hack.lastReviewedAt)}
+                        {copy.disclaimer}
                     </p>
                 </div>
 

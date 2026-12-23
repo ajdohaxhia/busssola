@@ -9,6 +9,7 @@ import { EN_NEWS_PART4 } from './part4'
 import { EN_NEWS_PART5 } from './part5'
 import { EN_NEWS_PART6 } from './part6'
 import { EN_NEWS_PART7 } from './part7'
+import { EN_NEWS_PART8 } from './part8'
 
 export const EN_NEWS_MAP: Record<string, EnglishNewsTranslation> = {
     ...EN_NEWS_PART1,
@@ -18,6 +19,7 @@ export const EN_NEWS_MAP: Record<string, EnglishNewsTranslation> = {
     ...EN_NEWS_PART5,
     ...EN_NEWS_PART6,
     ...EN_NEWS_PART7,
+    ...EN_NEWS_PART8,
 }
 
 /** English updates, newest first. `slug` is the English slug; facts and sources come from the Italian item. */

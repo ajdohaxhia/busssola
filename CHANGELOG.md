@@ -1,5 +1,34 @@
 # Changelog
 
+## [Aggiornamento del 23 dicembre] - 2026-12-23
+### Added
+- Cinque notizie in italiano e in inglese, con fonti ufficiali: esenzione dal bollo auto 2027 fino a 80 kW; falso rimborso INPS via email; età minima di 15 anni per i social, norma non ancora operativa; carta d'identità cartacea; tasso degli interessi legali dal 2027.
+- Cinque scadenze: bollo auto di dicembre, Bonus mamme e Prestazione Universale (31 dicembre), pensioni di gennaio (4 gennaio), carta d'identità cartacea (31 gennaio).
+- Avviso sull'uso dell'IA all'inizio di guide, notizie, kit e trucchi, come chiede l'articolo 50 del regolamento UE 2024/1689. La spiegazione è in `/metodo-editoriale/#ia`.
+- Titoli e descrizioni per Google scritti a mano in `src/data/seo/snippets.ts`. `validate:seo` blocca quelli tagliati o doppi e i link interni con parametri.
+
+### Changed
+- Privacy, termini d'uso, accessibilità, trasparenza, metodo editoriale e contatti riscritti in italiano e in inglese: dichiarano il cookie di sicurezza di Cloudflare, il servizio di posta, YouTube e il responsabile del sito.
+- Riscritte le 11 guide più cercate, con fonti ufficiali e domande vere.
+- Pagine più leggere: il JavaScript scende di circa due terzi, nelle guide di quasi quattro quinti.
+- Nelle guide le fonti hanno il titolo del documento, non solo il nome dell'ente. Le date sono scritte per esteso.
+- Sitemap: solo date di revisione vere, senza `priority` e `changefreq`.
+- Il bot delle notizie raccoglie solo candidati: tolti i comandi che pubblicavano da soli.
+
+### Removed
+- 786 FAQ italiane nate da uno schema fisso, e quelle inglesi corrispondenti. `validate:content` ora le blocca.
+- Elenchi di parole chiave e date di pubblicazione inventate nei dati strutturati, link vuoti al glossario.
+
+### Fixed
+- Garanzia legale: 12 mesi in più dopo la riparazione e diritto alla riparazione, in vigore dal 2026.
+- DID: si fa sul portale delle politiche attive del Ministero del Lavoro, non sul SIISL. La domanda di NASpI vale già come DID.
+- Indennità di accompagnamento: 551,53 euro al mese nel 2026, non 531,76. Prestazione Universale: tolta la card sanitaria da 300 euro, che non è una misura in vigore.
+- Garanzia Giovani: il programma italiano è concluso, resta la garanzia europea.
+- CIE: 16,79 euro più i diritti del Comune, non 22,21.
+- Cortei senza preavviso: sanzione amministrativa da 1.000 a 10.000 euro, non più reato.
+- Pagina non trovata: il cambio lingua porta alla home e non dà più errori nel browser.
+- pagoPA: il codice di 18 cifre è il codice avviso, non lo IUV. INPS: percorso giusto per lo stato delle domande. CSM: di solito non serve l'impegnativa.
+
 ## [Correzioni ai testi] - 2026-12-17
 ### Fixed
 - Invalidità civile: Napoli e Bari non sono tra le province già passate alla riforma. La notizia diceva il contrario: corretta in italiano e in inglese, con una nota di correzione.

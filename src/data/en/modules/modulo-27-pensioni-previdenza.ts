@@ -190,7 +190,7 @@ export const EN_MODULO_27: EnglishModuleTranslation = {
                 'If you filed the eligibility check, follow the outcome in your INPS reserved area or through a patronato. Applications sent after 15 July (by 30 November 2026) count only if funds remain, and the outcome arrives by 31 December 2026.',
                 'If you already meet every requirement and have stopped working, also file the APE Sociale claim without waiting for the outcome: the allowance starts the month after the claim, so every month of delay is an instalment lost.',
                 'Did not file the check? It can no longer be filed for 2026. The trial period ends on 31 December 2026.',
-                'The 2027 budget bill proposes extending it to 31 December 2027, from age 63 and 6 months: it only applies if approved and published in the Official Gazette.',
+                'The 2027 budget law approved by the Chamber of Deputies on 22 December, now before the Senate, would extend it to 31 December 2027 from age 63 and 6 months: it only applies once published in the Official Gazette.',
                 'If the extension becomes law, wait for the INPS message with the 2027 deadlines and recheck your contribution statement.',
             ],
             commonErrors: [
@@ -260,9 +260,9 @@ export const EN_MODULO_27: EnglishModuleTranslation = {
                     usedFor: 'Outcome of late applications by 31 December',
                 },
                 {
-                    title: '2027 Budget Bill, A.C. 3174-bis Committee Text (in Italian)',
+                    title: '2027 Budget Law: Summary of the Text for the Floor, A.C. 3174-bis-A (in Italian)',
                     organization: 'Chamber of Deputies',
-                    usedFor: 'Proposed extension to 2027',
+                    usedFor: 'Extension to 2027, not in force yet',
                 },
             ],
         },
@@ -744,14 +744,6 @@ export const EN_MODULO_27: EnglishModuleTranslation = {
                 {
                     q: 'Do INPS notifications on SEND have full legal force?',
                     a: 'Yes: SEND (Servizio Notifiche Digitali) legally replaces or complements traditional registered post under Art. 26 D.L. 76/2020. Delivery deadlines run under statutory digital-domicile rules.',
-                },
-                {
-                    q: '“INPS notices on SEND”: what is the commonest mistake to avoid?',
-                    a: 'Clicking SMS links mimicking SEND or INPS recovery notices rather than opening App IO or notifichedigitali.it directly.',
-                },
-                {
-                    q: '“INPS notices on SEND”: what is the first step?',
-                    a: 'Enable App IO with SPID or CIE or monitor your PEC and `notifichedigitali.it` (SEND) to receive official INPS acts.',
                 },
             ],
             officialLinksV2: [

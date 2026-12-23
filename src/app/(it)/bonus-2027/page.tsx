@@ -8,24 +8,18 @@ import {
     ShieldCheck,
 } from 'lucide-react'
 import { PageHeader } from '@/components/ui/PageHeader'
+import { Disclaimers } from '@/components/ui/Disclaimers'
+import { AiNote } from '@/components/ui/AiNote'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { buildSeoMetadata } from '@/lib/seo'
 import { absoluteUrl } from '@/lib/seo-core'
+
+const CHECKED_AT = '2026-12-23'
 
 export const metadata = buildSeoMetadata({
     title: 'Bonus 2027: guida ISEE, Assegno Unico e domande',
     description: 'Bonus e agevolazioni in vigore per il 2027 in Italia e proposte della manovra: Assegno Unico, Carta Dedicata a Te, Bonus Asilo Nido, detrazioni edilizie e bonus sociali in bolletta.',
     path: '/bonus-2027/',
-    keywords: [
-        'bonus 2027',
-        'guida bonus 2027',
-        'bonus famiglia 2027',
-        'assegno unico 2027 importi',
-        'carta dedicata a te 2027',
-        'bonus asilo nido 2027',
-        'bonus ristrutturazioni 2027 36 per cento',
-        'bonus sociali bollette 2027',
-    ],
 })
 
 const BONUS_CATALOG = [
@@ -62,8 +56,17 @@ const BONUS_CATALOG = [
         iseeThreshold: 'Nessun limite di reddito ISEE',
         amount: 'Detrazione IRPEF al 36% per l’abitazione principale e al 30% per gli altri immobili, su un tetto di 96.000€ in entrambi i casi (legge in vigore a dicembre 2026)',
         channel: 'Dichiarazione dei redditi (Modello 730 o Redditi PF) con bonifico parlante e comunicazione ENEA',
-        summary: 'Agevolazione fiscale per manutenzione straordinaria, restauro e riqualificazione edilizia, in 10 quote annuali. La manovra 2027 propone di mantenere il 50% per la prima casa e il 36% per le altre: è una proposta, non ancora legge.',
+        summary: 'Agevolazione fiscale per manutenzione straordinaria, restauro e riqualificazione edilizia, in 10 quote annuali. La legge di bilancio 2027 approvata dalla Camera il 22 dicembre, ora al Senato, porterebbe le quote al 50% e al 36% e conferma il bonus mobili al 50% fino a 5.000€: non è ancora in vigore.',
         detailsLink: '/moduli/modulo-13-casa-residenza',
+    },
+    {
+        name: 'Esenzione dal bollo auto 2027',
+        category: 'Auto e moto',
+        iseeThreshold: 'Nessun limite ISEE',
+        amount: 'Niente bollo per un veicolo a persona, se il termine per pagare cade tra il 1° gennaio e il 31 dicembre 2027',
+        channel: 'Nessuna domanda nazionale: segui le istruzioni della tua Regione',
+        summary: 'Vale per un’auto a benzina o diesel fino a 80 kW, anche ibrida, oppure per una moto o un ciclomotore se non hai un’auto entro il limite. Il veicolo deve essere assicurato.',
+        detailsLink: '/moduli/modulo-19-mobilita/bollo-auto-pagamento-scadenze',
     },
     {
         name: 'Bonus Sociali Luce, Gas e Acqua',
@@ -96,7 +99,7 @@ const FAQS = [
     },
     {
         question: 'Qual è la differenza per le detrazioni edilizie tra prima casa e seconda casa nel 2027?',
-        answer: 'Secondo la legge vigente, per le spese del 2027 la detrazione è del 36% per l’abitazione principale e del 30% per gli altri immobili, fino a 96.000 euro per unità. Il disegno di legge di bilancio 2027 propone il 50% per l’abitazione principale e il 36% per gli altri: vale solo se è nel testo pubblicato in Gazzetta Ufficiale.',
+        answer: 'Secondo la legge vigente, per le spese del 2027 la detrazione è del 36% per l’abitazione principale e del 30% per gli altri immobili, fino a 96.000 euro per unità. La legge di bilancio 2027 approvata dalla Camera il 22 dicembre 2026, ora al Senato, le porterebbe al 50% e al 36%: vale solo il testo che sarà pubblicato in Gazzetta Ufficiale.',
     },
     {
         question: 'I titoli di Stato (BTP, Buoni Fruttiferi) vengono conteggiati nell’ISEE 2027?',
@@ -104,7 +107,7 @@ const FAQS = [
     },
     {
         question: 'Cosa prevede la manovra 2027 per famiglie e lavoratori?',
-        answer: 'Il disegno di legge di bilancio (A.C. 3174-bis) propone il Bonus mamme da 100 euro al mese dal 2027 per le lavoratrici con due o più figli (il limite di 40.000 euro di reddito da lavoro vale solo per chi ne ha due), il fondo «Valore nuovi nati» con 100 euro l’anno fino ai 18 anni per chi nasce dal 1° gennaio 2027 e, per il solo 2027, lo scaglione IRPEF al 33% fino a 55.000 euro. Controlla che siano nel testo pubblicato in Gazzetta Ufficiale: solo quello vale.',
+        answer: 'Il testo approvato dalla Camera il 22 dicembre 2026, ora al Senato, prevede il Bonus mamme da 100 euro al mese per le lavoratrici con due o più figli (il limite di 40.000 euro di reddito da lavoro vale solo per chi ne ha due), 100 euro l’anno fino ai 18 anni per chi nasce dal 1° gennaio 2027, da uno a tre mesi in più di congedo parentale all’80% per chi finisce il congedo di maternità o paternità dopo il 31 dicembre 2026 e, per il solo 2027, lo scaglione IRPEF al 33% fino a 55.000 euro. Non è ancora legge: vale solo il testo che sarà pubblicato in Gazzetta Ufficiale.',
     },
 ]
 
@@ -124,7 +127,7 @@ export default function Bonus2027Page() {
             name: 'Busssola',
         },
         datePublished: '2026-11-01',
-        dateModified: '2026-12-21',
+        dateModified: CHECKED_AT,
     }
 
     const faqSchema = {
@@ -149,8 +152,10 @@ export default function Bonus2027Page() {
                 badge="Guida Completa 2027"
                 icon={Gift}
                 title="Tutti i Bonus 2027: Requisiti, Soglie ISEE e Come Richiederli"
-                description="La guida verificata e senza tecnicismi per orientarsi tra i sostegni economici pubblici del 2027: Assegno Unico, Carta Dedicata a Te, Bonus Nido, sconti in bolletta e agevolazioni per la casa."
-            />
+                description="La guida senza tecnicismi per orientarsi tra i sostegni economici pubblici del 2027: Assegno Unico, Carta Dedicata a Te, Bonus Nido, sconti in bolletta e agevolazioni per la casa."
+            >
+                <AiNote checkedAt={CHECKED_AT} />
+            </PageHeader>
 
             {/* Crucial Timing Alert */}
             <div className="bg-amber-500/10 border border-amber-500/25 rounded-xl p-5 text-amber-950 dark:text-amber-100 flex flex-col md:flex-row gap-4 items-start md:items-center justify-between">
@@ -215,8 +220,7 @@ export default function Bonus2027Page() {
                                 </div>
                             </div>
 
-                            <div className="pt-2 flex items-center justify-between">
-                                <span className="text-xs text-muted">Dati normativi verificati con MEF e INPS</span>
+                            <div className="pt-2">
                                 <Link
                                     href={b.detailsLink}
                                     className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline"
@@ -297,9 +301,11 @@ export default function Bonus2027Page() {
                     <span>Riferimenti normativi: Legge di Bilancio, Circolari INPS e decreti attuativi ministeriali. Nessun contenuto sponsorizzato.</span>
                 </div>
                 <Link href="/moduli/modulo-23-bonus-isee/isee-cose-e-quando-serve" className="font-semibold text-primary hover:underline">
-                    Scarica il kit documentale ISEE ↗
+                    Guida all’ISEE: cos’è e quando serve
                 </Link>
             </div>
+
+            <Disclaimers ids={['finanza', 'legale']} />
         </div>
     )
 }

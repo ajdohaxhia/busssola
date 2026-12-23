@@ -9,7 +9,6 @@ export const metadata: Metadata = buildSeoMetadata({
     description: EN_NET_SALARY_TOOL.seoDescription,
     path: STATIC_ROUTES.toolNetSalary.en,
     locale: 'en',
-    keywords: [...EN_NET_SALARY_TOOL.keywords],
 })
 
 export default function EnglishNetSalaryCalculatorPage() {

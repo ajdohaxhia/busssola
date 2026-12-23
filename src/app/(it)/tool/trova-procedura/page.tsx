@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { Search, ArrowLeft } from 'lucide-react'
 import { PageHeader } from '@/components/ui/PageHeader'
+import { AiNote } from '@/components/ui/AiNote'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { buildSeoMetadata } from '@/lib/seo'
 import { absoluteUrl } from '@/lib/seo-core'
@@ -10,14 +11,6 @@ export const metadata = buildSeoMetadata({
     title: 'Trova procedura PA: documenti e primo passo .gov.it',
     description: 'Assistente rapido per pratiche pubbliche: seleziona il tuo problema (carta d’identità, passaporto, SPID, NASpI, cambio residenza) e scopri il primo passo e i documenti necessari.',
     path: '/tool/trova-procedura/',
-    keywords: [
-        'trova procedura',
-        'come fare documenti online',
-        'cosa fare se ho perso la carta d identita',
-        'recuperare spid istruzioni',
-        'domanda naspi primo passo',
-        'cambio residenza anpr documenti',
-    ],
 })
 
 export default function TrovaProceduraPage() {
@@ -52,9 +45,11 @@ export default function TrovaProceduraPage() {
             <PageHeader
                 badge="Orientamento Amministrativo"
                 icon={Search}
-                title="Trova la Procedura Ufficiale"
+                title="Trova la procedura giusta"
                 description="Seleziona la tua situazione per ottenere immediatamente il primo passo concreto, la checklist dei documenti da preparare, i tempi, i costi e il portale pubblico .gov.it corretto per la tua pratica."
-            />
+            >
+                <AiNote />
+            </PageHeader>
 
             <TrovaProceduraClient />
         </div>

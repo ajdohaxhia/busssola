@@ -11,18 +11,16 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     const { slug } = await params
     const plan = getTeacherPlan(slug)
     if (!plan) return {}
-    const title = `${plan.title}: piano di lezione per docenti`
     const metadata = buildSeoMetadata({
-        title,
+        title: `${plan.title}: piano di lezione`,
         description: `${plan.summary} Obiettivi, fasi con tempi, attività, verifica e messaggio per le famiglie. Gratuito e stampabile.`,
         path: `/scuole/piani/${plan.slug}/`,
-        keywords: ['piano di lezione', 'educazione civica digitale', 'materiali docenti', plan.title.toLowerCase()],
         type: 'article',
         modifiedTime: EDUCATION_REVIEWED_AT,
         section: 'Scuole',
     })
     // Il layout di /scuole fissa un titolo proprio: qui il brand va aggiunto esplicitamente.
-    return { ...metadata, title: { absolute: `${title} | Busssola` } }
+    return { ...metadata, title: { absolute: `${metadata.title} | Busssola` } }
 }
 
 export default async function TeacherPlanPage({ params }: { params: Promise<{ slug: string }> }) {

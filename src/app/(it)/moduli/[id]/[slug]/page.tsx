@@ -3,7 +3,7 @@ import type { Metadata } from 'next'
 import { getModuleById, ALL_MODULES } from '@/data/modules/index'
 import { Container } from '@/components/ui/Container'
 import { Button } from '@/components/ui/Button'
-import LessonReaderClient from '@/components/lessons/LessonReaderClient'
+import { LessonReader } from '@/components/lessons/LessonReader'
 import { lessonMetadata, lessonStructuredData } from '@/lib/seo'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { findLessonBySlug } from '@/lib/lessonPath'
@@ -50,7 +50,7 @@ export default async function LessonPage({ params }: { params: Params }) {
     return (
         <>
             <JsonLd data={lessonStructuredData(resolved.currentModule, resolved.lesson, resolved.index + 1) as Record<string, unknown>} />
-            <LessonReaderClient currentModule={resolved.currentModule} lessonIndex={resolved.index} />
+            <LessonReader currentModule={resolved.currentModule} lesson={resolved.lesson} />
         </>
     )
 }

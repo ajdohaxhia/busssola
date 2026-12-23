@@ -353,7 +353,7 @@ export const EN_MODULO_32: EnglishModuleTranslation = {
                 },
                 {
                     q: 'What if I do not apply by 31 December 2026?',
-                    a: 'The 2026 amounts must be claimed by that date (31 January 2027 only if the requirements are met in December). For 2027 the budget bill proposes new rules, not approved yet.',
+                    a: 'The 2026 amounts must be claimed by that date (31 January 2027 only if the requirements are met in December). For 2027 the budget law approved by the Chamber of Deputies, now before the Senate, provides for 100 euros a month with new rules: it is not in force yet.',
                 },
                 {
                     q: 'What if I have only one child?',

@@ -4,7 +4,7 @@ export interface CivicDeadline {
     id: string
     date: string // YYYY-MM-DD
     title: string
-    category: 'fisco' | 'inps' | 'casa' | 'scuola' | 'famiglia' | 'lavoro'
+    category: 'fisco' | 'inps' | 'casa' | 'scuola' | 'famiglia' | 'lavoro' | 'documenti'
     entity: string
     summary: string
     whoIsAffected: string
@@ -55,7 +55,7 @@ export const CIVIC_DEADLINES: CivicDeadline[] = [
         summary: 'La seconda o unica rata di acconto 2026 andava versata con F24 entro lunedì 30 novembre 2026, in un’unica soluzione: il rinvio a gennaio con 5 rate ha riguardato solo il 2023 e il 2024.',
         whoIsAffected: 'Lavoratori autonomi, titolari di partita IVA, dipendenti con altri redditi e proprietari con cedolare secca.',
         whatToDo: 'Se non hai pagato, o hai pagato meno del dovuto, versa ora con F24 l’imposta mancante, la sanzione ridotta e gli interessi (ravvedimento operoso), senza aspettare l’avviso dell’Agenzia.',
-        whatHappensIfNot: 'La sanzione ordinaria è il 25% del non versato (12,5% entro 90 giorni). Con il ravvedimento scende all’1,25% fino al 30 dicembre 2026 e all’1,39% fino al 28 febbraio 2027, più gli interessi legali.',
+        whatHappensIfNot: 'La sanzione ordinaria è il 25% del non versato (12,5% entro 90 giorni). Con il ravvedimento scende all’1,25% fino al 30 dicembre 2026 e all’1,39% fino al 28 febbraio 2027, più gli interessi legali (1,6% l’anno nel 2026, 3,4% nel 2027).',
         guideLink: '/moduli/modulo-25-fisco-cittadini/secondo-acconto-imposte-f24-novembre',
         sources: [
             src('Imposte sui redditi (Irpef, Ires): che cos’è — scadenza 30 novembre e unica soluzione', 'Agenzia delle Entrate', 'https://www.agenziaentrate.gov.it/portale/schede/pagamenti/imposte-sui-redditi/cosa-imposte-sui-redditi', '2026-12-21'),
@@ -91,7 +91,7 @@ export const CIVIC_DEADLINES: CivicDeadline[] = [
         summary: 'Il 30 novembre 2026 era l’ultimo giorno per chiedere all’INPS la verifica dei requisiti dell’APE Sociale 2026, dopo le finestre del 31 marzo e del 15 luglio. Le domande presentate dopo il 31 marzo sono accolte solo se restano risorse.',
         whoIsAffected: 'Lavoratori con almeno 63 anni e 5 mesi di età in stato di disoccupazione, caregiver, invalidi civili >= 74% o addetti a mansioni gravose.',
         whatToDo: 'Se hai inviato la domanda, l’INPS comunica l’esito entro il 31 dicembre 2026. Con esito positivo, dopo aver cessato il lavoro presenta la domanda di accesso all’APE: l’indennità parte dal mese successivo.',
-        whatHappensIfNot: 'Per il 2026 non si può più chiedere la verifica. La sperimentazione finisce il 31 dicembre 2026: il disegno di legge di bilancio 2027 propone di prorogarla al 2027 e vale solo se approvato e pubblicato in Gazzetta Ufficiale.',
+        whatHappensIfNot: 'Per il 2026 non si può più chiedere la verifica. La sperimentazione finisce il 31 dicembre 2026: il disegno di legge di bilancio 2027, approvato dalla Camera e ora al Senato, la proroga al 2027 ma non è ancora legge.',
         guideLink: '/moduli/modulo-27-pensioni-previdenza/ape-sociale-domanda-verifica-2026',
         sources: [
             src('Messaggio INPS n. 128 del 14 gennaio 2026 — Proroga APE Sociale', 'INPS', 'https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2026/01/Circolare_15135/Allegati/16522_Messaggio-numero-128-del-14-01-2026.pdf', '2026-12-21'),
@@ -242,6 +242,72 @@ export const CIVIC_DEADLINES: CivicDeadline[] = [
         lastReviewedAt: D,
     },
     {
+        id: 'bonus-mamme-2026-domanda',
+        date: '2026-12-31',
+        title: 'Bonus mamme 2026: ultimo giorno per la domanda',
+        category: 'famiglia',
+        entity: 'INPS',
+        summary: 'Il bonus vale 60 euro per ogni mese di lavoro del 2026, fino a 720 euro. La domanda si invia entro il 31 dicembre 2026; se il requisito si completa a dicembre c’è tempo fino al 31 gennaio 2027.',
+        whoIsAffected: 'Lavoratrici con almeno due figli e redditi da lavoro fino a 40.000 euro, dipendenti (non domestiche) o autonome.',
+        whatToDo: 'Entra su inps.it con SPID, CIE, CNS o eIDAS e apri «Nuovo Bonus mamme 2026», oppure chiama il Contact Center INPS o vai a un patronato.',
+        whatHappensIfNot: 'Senza domanda le mensilità del 2026 non vengono pagate.',
+        guideLink: '/moduli/modulo-32-famiglia-avanzata/nuovo-bonus-mamme-2026-requisiti-domanda-inps',
+        sources: [
+            src('Circolare n. 106 del 16 ottobre 2026', 'INPS', 'https://www.inps.it/it/it/inps-comunica/atti/circolari-messaggi-e-normativa/dettaglio.circolari-e-messaggi.2026.10.circolare-numero-106-del-16-10-2026.html', '2026-12-23'),
+        ],
+        lastReviewedAt: '2026-12-23',
+    },
+    {
+        id: 'prestazione-universale-2026-domanda',
+        date: '2026-12-31',
+        title: 'Prestazione Universale per gli over 80: ultimo giorno per la domanda',
+        category: 'inps',
+        entity: 'INPS',
+        summary: 'L’assegno di circa 850 euro al mese per chi ha almeno 80 anni e un bisogno di assistenza gravissimo si può chiedere fino al 31 dicembre 2026. La proroga al 2027 è nella manovra, che non è ancora legge.',
+        whoIsAffected: 'Persone di almeno 80 anni con indennità di accompagnamento e ISEE sociosanitario fino a 6.000 euro.',
+        whatToDo: 'Invia la domanda «Decreto Anziani – Prestazione Universale» su inps.it con SPID, CIE, CNS o eIDAS, oppure vai a un patronato.',
+        whatHappensIfNot: 'Il pagamento parte dal mese della domanda: senza domanda non si riceve nulla per il 2026.',
+        guideLink: '/moduli/modulo-21-anziani-caregiver/numeri-utili-e-servizi-sociali-anziani',
+        newsLink: '/novita/prestazione-universale-card-anziani-decreto-inps-salute-2026-2027',
+        sources: [
+            src('Decreto Anziani: Prestazione Universale', 'INPS', 'https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.decreto-anziani-prestazione-universale.html', '2026-12-23'),
+        ],
+        lastReviewedAt: '2026-12-23',
+    },
+    {
+        id: 'bollo-auto-dicembre-2026',
+        date: '2026-12-31',
+        title: 'Bollo auto: chi rinnova a dicembre deve ancora pagare',
+        category: 'fisco',
+        entity: 'Regioni',
+        summary: 'Il bollo che finiva a novembre 2026 si rinnova entro il 31 dicembre, anche per le auto fino a 80 kW. L’esenzione 2027 vale solo per i pagamenti con termine dal 1° gennaio 2027.',
+        whoIsAffected: 'Chi ha un bollo finito a novembre 2026.',
+        whatToDo: 'Controlla con la targa l’ultimo giorno utile sul sito dell’ACI o della tua Regione e paga con pagoPA.',
+        whatHappensIfNot: 'Pagare a gennaio non rende esente il bollo: si aggiungono sanzione e interessi.',
+        guideLink: '/moduli/modulo-19-mobilita/bollo-auto-pagamento-scadenze',
+        newsLink: '/novita/esenzione-bollo-auto-80-kw',
+        sources: [
+            src('Guida al bollo auto', 'ACI', 'https://aci.gov.it/approfondimento/guida-al-bollo-auto/', '2026-12-23'),
+        ],
+        lastReviewedAt: '2026-12-23',
+    },
+    {
+        id: 'pensioni-gennaio-2027',
+        date: '2027-01-04',
+        title: 'Pensioni di gennaio: dal 4 gennaio alle Poste, dal 5 in banca',
+        category: 'inps',
+        entity: 'INPS',
+        summary: 'A gennaio la pensione si paga il secondo giorno bancabile: lunedì 4 gennaio 2027 per chi la riceve da Poste Italiane, martedì 5 per chi la riceve in banca. L’importo comprende l’aumento provvisorio del 3,2%, ridotto per le pensioni più alte.',
+        whoIsAffected: 'Chi riceve una pensione o un’indennità pagata dall’INPS.',
+        whatToDo: 'Apri il cedolino su inps.it e confrontalo con quello di dicembre: a gennaio cambiano aumento, addizionali e conguagli fiscali. In contanti si possono ritirare al massimo 1.000 euro netti.',
+        whatHappensIfNot: 'Non devi fare domanda. Se l’importo non torna, chiedi una verifica all’INPS o a un patronato. L’INPS avverte che la legge di bilancio 2027 può ancora cambiare qualche regola.',
+        guideLink: '/moduli/modulo-21-anziani-caregiver/come-leggere-il-cedolino-pensione-inps',
+        sources: [
+            src('Pensionati: il cedolino di pensione di gennaio 2027', 'INPS', 'https://www.inps.it/it/it/inps-comunica/notizie/dettaglio-news-page.news.2026.12.pensionati-il-cedolino-di-pensione-di-gennaio-2027.html', '2026-12-23'),
+        ],
+        lastReviewedAt: '2026-12-23',
+    },
+    {
         id: 'fattura-elettronica-specifiche-1-10',
         date: '2027-01-11',
         title: 'Fatturazione elettronica: utilizzabili le specifiche tecniche v. 1.10 (Testo Unico IVA e codice RF21)',
@@ -256,6 +322,24 @@ export const CIVIC_DEADLINES: CivicDeadline[] = [
             src('Specifiche tecniche fatturazione elettronica v. 1.10', 'Agenzia delle Entrate', 'https://www.agenziaentrate.gov.it/portale/specifiche-tecniche-versione-1.10-utilizzabili-dall-11-gennaio-2027'),
         ],
         lastReviewedAt: D,
+    },
+    {
+        id: 'carta-identita-cartacea-31-gennaio-2027',
+        date: '2027-01-31',
+        title: 'Carta d’identità di carta: ultimo giorno per usarla in Italia',
+        category: 'documenti',
+        entity: 'Ministero dell’Interno / Comuni',
+        summary: 'Fino al 31 gennaio 2027 la carta di carta non scaduta vale ancora in Italia per sanità, pensione, banca, posta e uffici pubblici; per l’estero non vale più dal 3 agosto 2026. Il 22 dicembre il Governo ha approvato una proroga al 31 dicembre 2027 per i diritti fondamentali e le prestazioni sanitarie, non ancora in Gazzetta Ufficiale.',
+        whoIsAffected: 'Chi ha ancora la carta d’identità di carta.',
+        whatToDo: 'Prenota in Comune la carta d’identità elettronica (CIE): costa 16,79 euro più i diritti comunali e arriva entro 6 giorni lavorativi. Nell’attesa puoi usare un documento equivalente, come passaporto o patente.',
+        whatHappensIfNot: 'Dopo il termine, se la proroga non viene pubblicata, la carta di carta non basta più nemmeno in Italia. Resta valida nei contratti già firmati entro il 3 agosto 2026 usando quella carta.',
+        guideLink: '/moduli/cie-richiesta/richiesta-rinnovo-cie',
+        newsLink: '/novita/carta-identita-cartacea-validita',
+        sources: [
+            src('D.L. 108/2026, art. 11, coordinato con la legge 142/2026', 'Gazzetta Ufficiale', 'https://www.gazzettaufficiale.it/eli/id/2026/08/07/26A04071/sg', '2026-12-23'),
+            src('Comunicato stampa del Consiglio dei Ministri n. 203', 'Presidenza del Consiglio dei Ministri', 'https://www.governo.it/it/articolo/comunicato-stampa-del-consiglio-dei-ministri-n-203/33353', '2026-12-23'),
+        ],
+        lastReviewedAt: '2026-12-23',
     },
     {
         id: 'esenzione-canone-rai-2027',

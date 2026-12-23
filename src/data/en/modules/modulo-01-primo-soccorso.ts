@@ -68,24 +68,6 @@ export const EN_MODULO_01: EnglishModuleTranslation = {
                     usedFor: 'Emergency response protocol',
                 },
             ],
-            faqs: [
-                {
-                    q: '“Stolen Account: First 10 Minutes”: how long does it take?',
-                    a: 'Estimated time: 10 minutes for the initial actions.',
-                },
-                {
-                    q: '“Stolen Account: First 10 Minutes”: how much does it cost?',
-                    a: 'Free.',
-                },
-                {
-                    q: '“Stolen Account: First 10 Minutes”: what is the commonest mistake to avoid?',
-                    a: 'Contacting fake “account recovery hackers” on Instagram or Telegram: they are secondary scams.',
-                },
-                {
-                    q: '“Stolen Account: First 10 Minutes”: what should I have ready?',
-                    a: 'Access to your recovery email account; identity document (in case video-selfie verification is required); suspected or confirmed hacked account.',
-                },
-            ],
         },
         'otp-shared-sos': {
             id: 'otp-shared-sos',
@@ -138,24 +120,6 @@ export const EN_MODULO_01: EnglishModuleTranslation = {
                     title: 'Social Engineering Security Alert (in Italian)',
                     organization: 'National Cybersecurity Agency (ACN)',
                     usedFor: 'Risk definition and response framework',
-                },
-            ],
-            faqs: [
-                {
-                    q: '“I Gave OTP Codes to Someone”: how long does it take?',
-                    a: 'Estimated time: 5 minutes.',
-                },
-                {
-                    q: '“I Gave OTP Codes to Someone”: how much does it cost?',
-                    a: 'Free.',
-                },
-                {
-                    q: '“I Gave OTP Codes to Someone”: what is the commonest mistake to avoid?',
-                    a: 'Thinking “it is just a number”: an OTP acts as your digital authorisation signature.',
-                },
-                {
-                    q: '“I Gave OTP Codes to Someone”: what should I have ready?',
-                    a: 'Your bank’s emergency blocking numbers; valid identity document; having shared a secret one-time code (OTP).',
                 },
             ],
         },

@@ -2,7 +2,7 @@ import { getModuleById, ALL_MODULES } from '@/data/modules/index'
 import { Container } from '@/components/ui/Container'
 import { Button } from '@/components/ui/Button'
 import Link from 'next/link'
-import ModuleDetailClient from '@/components/modules/ModuleDetailClient'
+import { ModuleDetail } from '@/components/modules/ModuleDetail'
 import { Metadata } from 'next'
 import { moduleMetadata, moduleStructuredData } from '@/lib/seo'
 import { JsonLd } from '@/components/seo/JsonLd'
@@ -40,7 +40,7 @@ export default async function ModulePage({ params }: { params: Promise<{ id: str
     return (
         <>
             <JsonLd data={moduleStructuredData(currentModule)} />
-            <ModuleDetailClient currentModule={currentModule} />
+            <ModuleDetail currentModule={currentModule} />
         </>
     )
 }

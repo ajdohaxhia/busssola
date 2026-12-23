@@ -3,8 +3,9 @@ import { LIFE_HACKS } from '@/data/life-hacks'
 import { LEARNING_PATHS } from '@/data/paths'
 import { CIVIC_TEMPLATES } from '@/data/templates'
 import { CIVIC_NEWS } from '@/data/news'
+import { EDITORIAL_DATE } from '@/config/editorialDate'
 
-export const EDITORIAL_DATE = '2026-12-17'
+export { EDITORIAL_DATE }
 
 export type SiteStats = {
   totalModules: number

@@ -66,24 +66,6 @@ export const EN_MODULO_03: EnglishModuleTranslation = {
                     usedFor: 'Definition and safety guidance',
                 },
             ],
-            faqs: [
-                {
-                    q: '“How to Recognise Phishing”: how long does it take?',
-                    a: 'Estimated time: 2 minutes to verify.',
-                },
-                {
-                    q: '“How to Recognise Phishing”: how much does it cost?',
-                    a: 'Free.',
-                },
-                {
-                    q: '“How to Recognise Phishing”: what is the most common mistake to avoid?',
-                    a: 'Trusting a message because it has the right logos.',
-                },
-                {
-                    q: '“How to Recognise Phishing”: what do I need to hand?',
-                    a: 'No documents needed; an email or SMS you received.',
-                },
-            ],
             newcomersNote:
                 'When living in Italy, check the sender domain closely: Italian ministries and tax authorities use .gov.it or institutional .it domains (such as inps.it or poste.it), never hyphens like @inps-assistenza.com. Alerts and reporting tools on Commissariato di PS Online are published by the Polizia Postale (Italy’s Cybercrime Police).',
         },
@@ -91,21 +73,20 @@ export const EN_MODULO_03: EnglishModuleTranslation = {
             id: 'phishing-pagopa',
             title: 'How to Tell If a pagoPA Notice Is Genuine',
             seoTitle: 'Fake pagoPA Payment Notices: How to Verify Genuine Bills',
-            seoDescription:
-                'How to verify a genuine Italian pagoPA payment notice using the 18-digit IUV code and App IO, and avoid SMS or email scams.',
+            seoDescription: 'A genuine pagoPA notice has an 18-digit notice code and names the body asking for money. How to check it before paying and what to do if you already paid.',
             audience: ['Adults', 'Prevention'],
             mainEntity: 'pagoPA S.p.A.',
-            summary: 'More and more scammers send bogus pagoPA payment notices. Here is how to tell real notices from fake ones.',
+            summary: 'Fake fines in the name of pagoPA arrive by text message, email and even certified email (PEC). What to check before paying, and what to do if you have already paid.',
             estimatedCosts: 'Free',
             timeToComplete: '2 minutes',
             prerequisites: ['Receiving a payment notice'],
             whatToPrepare: ['The paper or digital notice you received'],
             steps: [
-                'Check that both the pagoPA logo and the creditor authority (Comune, INPS, tax agency, etc.) are present',
-                'Verify the IUV code (Identificativo Univoco di Versamento — 18 digits): each notice must carry a unique code',
-                'Check inside the official App IO: if the notice is genuine, it is often already loaded in your messages inbox',
-                'Try scanning the QR code directly with App IO or your banking app: if the official system rejects or does not recognise it, the notice is fake',
-                'Never pay through links received via SMS that direct you to generic card-payment websites',
+                'Do not pay from the link in the message, even if the logo and layout look right: they are easy to copy',
+                'Read who is asking for money: a genuine notice names the creditor body, its 11-digit tax code and an 18-digit notice code (codice avviso)',
+                'Look for the notice yourself: in the IO app, on SEND or in your account on the body’s website',
+                'If you scan the QR code with the IO app or your bank’s app, check that the body and the amount are the ones you expect before confirming',
+                'If something does not add up, call the body on a number you found yourself, not the one in the message',
             ],
             officialLinksV2: [
                 {
@@ -118,16 +99,16 @@ export const EN_MODULO_03: EnglishModuleTranslation = {
                 'Entering bank-card details on websites other than your own bank or official pagoPA channels',
             ],
             dontDo: [
-                'Do not trust notices demanding payment in cryptocurrency or via PostePay top-ups',
-                'Do not pay fines announced by an SMS in the name of SEND: SEND never asks you to pay through a link in a text message. Check genuine notifications only in App IO or by logging in to notifichedigitali.it with SPID or CIE',
+                'Do not trust notices asking for cryptocurrency, Postepay top-ups or gift cards',
+                'Do not pay from a link in a text message or email in the name of SEND: open the IO app or the SEND website yourself and check whether the notification is really there',
             ],
             ifYouHaveProblems: [
                 'If you are unsure, contact the URP (Ufficio Relazioni con il Pubblico — public enquiries office) of the creditor authority named on the notice',
             ],
             checklist: [
-                'Creditor authority logo present',
-                '18-digit IUV code present',
-                'QR code verified inside an official app',
+                'I identified the creditor body',
+                'There is an 18-digit notice code',
+                'I found the notice in the IO app, on SEND or on the body’s website',
             ],
             sources: [
                 {
@@ -140,27 +121,41 @@ export const EN_MODULO_03: EnglishModuleTranslation = {
                     organization: 'PagoPA S.p.A.',
                     usedFor: 'How genuine notifications are received and read',
                 },
+                {
+                    title: 'Fake PagoPA fines sent from hacked PEC mailboxes (in Italian)',
+                    organization: 'CERT-AgID',
+                    usedFor: 'Current campaigns and figures',
+                },
+                {
+                    title: 'New phishing campaigns in the name of SEND (in Italian)',
+                    organization: 'CERT-AgID',
+                    usedFor: 'How genuine notifications arrive and where to report fakes',
+                },
+                {
+                    title: 'Payment notice: data in the QR code (in Italian)',
+                    organization: 'PagoPA S.p.A.',
+                    usedFor: '18-digit notice code and the body’s tax code',
+                },
             ],
             faqs: [
                 {
-                    q: '“How to Tell If a pagoPA Notice Is Genuine”: how long does it take?',
-                    a: 'Estimated time: 2 minutes.',
+                    q: 'I received a pagoPA fine by text message or email: is it real?',
+                    a: 'Do not pay it from the link: it is one of the most common scam patterns. Between April 2025 and October 2026 CERT-AgID counted 1,874 campaigns of fake fines in the name of PagoPA and SEND. Check in the IO app or on the body’s website.',
                 },
                 {
-                    q: '“How to Tell If a pagoPA Notice Is Genuine”: how much does it cost?',
-                    a: 'Free.',
+                    q: 'The message comes from a PEC address: can I trust it?',
+                    a: 'No, that is not enough. In October 2026 fake fines of 198 euros were sent from hacked PEC mailboxes. Always check with the body.',
                 },
                 {
-                    q: '“How to Tell If a pagoPA Notice Is Genuine”: what is the most common mistake to avoid?',
-                    a: 'Paying straight away out of fear of fines without verifying the authority.',
+                    q: 'I have already paid or entered my card details: what do I do?',
+                    a: 'Call your bank at once and block the card. Then keep the message and the website address and report it to the Polizia or the Carabinieri.',
                 },
                 {
-                    q: '“How to Tell If a pagoPA Notice Is Genuine”: what do I need to hand?',
-                    a: 'The paper or digital notice you received; receiving a payment notice.',
+                    q: 'Where can I report a fake message?',
+                    a: 'Forward it to truffe@pagopa.it and malware@cert-agid.gov.it, without opening the links.',
                 },
             ],
-            newcomersNote:
-                'Genuine pagoPA notices—used across Italy for municipal fees, traffic fines, university tuition and healthcare tickets—can always be paid directly inside your banking app, App IO or at a Post Office / authorised tobacconist by entering the 18-digit IUV code, without clicking links inside SMS messages.',
+            newcomersNote: 'pagoPA is the system Italian public bodies use to collect taxes, fines, university fees and healthcare charges. You can pay a genuine notice in your banking app, in the IO app, at a post office or at a tobacconist by entering the 18-digit notice code, without opening links in messages.',
         },
         'falsi-rilevatori-truffe-ia': {
             id: 'falsi-rilevatori-truffe-ia',
@@ -213,24 +208,6 @@ export const EN_MODULO_03: EnglishModuleTranslation = {
                     title: 'How to Protect Yourself from Phishing and Online Scams',
                     organization: 'Polizia Postale — Commissariato di P.S. Online',
                     usedFor: 'Official verification guidelines',
-                },
-            ],
-            faqs: [
-                {
-                    q: '“Why Not to Trust Fake ‘AI Scam Checkers’”: how long does it take?',
-                    a: 'Estimated time: 1 minute.',
-                },
-                {
-                    q: '“Why Not to Trust Fake ‘AI Scam Checkers’”: how much does it cost?',
-                    a: 'Free.',
-                },
-                {
-                    q: '“Why Not to Trust Fake ‘AI Scam Checkers’”: what is the most common mistake to avoid?',
-                    a: 'Believing that an algorithm or fake AI prompt can certify 100% that a link is safe.',
-                },
-                {
-                    q: '“Why Not to Trust Fake ‘AI Scam Checkers’”: what do I need to hand?',
-                    a: 'Web address (URL) or sender of the message to inspect; receiving a suspicious message, email or SMS.',
                 },
             ],
         },
@@ -309,22 +286,6 @@ export const EN_MODULO_03: EnglishModuleTranslation = {
                 },
             ],
             faqs: [
-                {
-                    q: '“Quishing: Spotting Fake QR Codes on Parking Meters and Fines”: when do I need this?',
-                    a: 'Whenever you pay for blue-line (strisce blu) parking, use EV chargers or find a paper notice carrying a QR code.',
-                },
-                {
-                    q: '“Quishing: Spotting Fake QR Codes on Parking Meters and Fines”: what is the most common mistake to avoid?',
-                    a: 'Assuming that a QR code printed on a public street sign is automatically genuine.',
-                },
-                {
-                    q: '“Quishing: Spotting Fake QR Codes on Parking Meters and Fines”: who can I ask for help?',
-                    a: 'You can contact your municipality’s Polizia Locale (to report tampering), the Polizia Postale e delle Comunicazioni (via commissariatodips.it) or your bank’s anti-fraud service (for preventive card blocking)—especially if you notice parking meters or signs visibly altered with stickers.',
-                },
-                {
-                    q: '“Quishing: Spotting Fake QR Codes on Parking Meters and Fines”: what do I need to hand?',
-                    a: 'The official parking or mobility operator app (e.g. EasyPark, MooneyGo or municipal app), your vehicle number plate and the parking zone code.',
-                },
                 {
                     q: 'I found a fine with a QR code on my windscreen: how do I pay it safely?',
                     a: 'Do not scan the QR code: type the notice’s IUV code yourself on your Comune’s website, in your banking app or in App IO. Fake fine notices also turn up in letterboxes, with fake Comune or Polizia Locale logos.',
@@ -413,14 +374,6 @@ export const EN_MODULO_03: EnglishModuleTranslation = {
                     a: 'Yes: scammers register lookalike PEC domains closely mimicking public offices. Always check the authority’s official domain (for example `@pec.agenziariscossione.gov.it` or consult agenziaentrate.gov.it) before replying or sending any documents.',
                 },
                 {
-                    q: '“Fake IO App (.apk) and Fake Tax PECs: How to Stay Safe”: what is the most common mistake to avoid?',
-                    a: 'Granting Android Accessibility permissions to an app downloaded outside the Play Store.',
-                },
-                {
-                    q: '“Fake IO App (.apk) and Fake Tax PECs: How to Stay Safe”: what is the first step?',
-                    a: 'Never download apps or `.apk` files from websites or links sent by message: App IO installs and updates only via Google Play Store or the Apple App Store.',
-                },
-                {
                     q: 'Is a PEC from a genuine mailbox always safe?',
                     a: 'No: scammers also use genuine but hacked PEC mailboxes, which get past spam filters. In December 2026 CERT-AgID reported fake payment reminders (e.g. “Avviso: fattura ancora in attesa di pagamento”, meaning “invoice still awaiting payment”) with a .zip attachment: inside is a page that, on Windows, downloads a JavaScript file: if you open it, it installs the MintsLoader malware. PEC guarantees sending and delivery, not that the attachment is safe: if in doubt, call the sender on a number you already know.',
                 },
@@ -495,14 +448,6 @@ export const EN_MODULO_03: EnglishModuleTranslation = {
                 {
                     q: 'I entered my CIE number and password on a fake page: what should I do?',
                     a: 'Log in immediately to the official CieID portal/app to change your password and revoke active sessions, then inspect your Cassetto Fiscale, MyINPS and App IO for unauthorised logins or filings and report the incident to the Polizia Postale.',
-                },
-                {
-                    q: '“CIE Phishing, Fake ClickFix CAPTCHAs & InfoCamere Clones”: what is the most common mistake to avoid?',
-                    a: 'Pasting a clipboard command into PowerShell thinking it is a genuine Cloudflare check.',
-                },
-                {
-                    q: '“CIE Phishing, Fake ClickFix CAPTCHAs & InfoCamere Clones”: what is the first step?',
-                    a: 'Always verify the address before entering CIE details: CIE Level 2 login only takes place on `entrata.cie.interno.gov.it`, never on pages reached via SMS or tax email links.',
                 },
             ],
         },

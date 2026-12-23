@@ -2,20 +2,15 @@ export const EN_TOOLS_HUB = {
     seoTitle: 'Free Calculators & Civic Tools in English — Busssola',
     seoDescription:
         'Privacy-first interactive tools running locally in your browser: Italian net salary, thirteenth-month pay, benefits finder, procedure finder and household electricity cost simulator.',
-    keywords: [
-        'Italy electricity cost calculator kWh',
-        'Italian civic calculators English',
-        'household appliance cost simulator Italy ARERA',
-    ],
     badge: 'Free Civic Tools',
     title: 'Simulators and Decision Tools',
     description:
-        'Independent, practical calculators for daily household, work and administrative decisions. No personal data is ever stored: every calculation runs 100% locally inside your browser.',
+        'Independent, practical calculators for daily household, work and administrative decisions. Calculations run in your browser.',
     courtesyNotice:
         'This is a courtesy translation. Official Italian sources prevail. All five calculators now use the 2026 statutory rules and working official links.',
-    privacyStrong: 'Full privacy guaranteed: ',
+    privacyStrong: 'Privacy: ',
     privacyBody:
-        'None of the figures you enter (electricity consumption, income or household size) are saved to any server or shared with third parties. All calculations stay strictly on your device.',
+        'what you enter (salary, ISEE, household or consumption) stays on your device and is not sent to us.',
     enAvailableHeading: 'Available in English',
     itOnlyHeading: 'Available only in Italian for now',
     itOnlyIntro:
@@ -94,13 +89,6 @@ export const EN_ELECTRICITY_CALCULATOR = {
     seoTitle: 'Electricity Cost Calculator in kWh & Euros (Italy) — Busssola',
     seoDescription:
         'Estimate monthly and annual household electricity bills in Italy across air conditioning, washing machine, fridge and water heater in kWh and euros with ENEA saving tips.',
-    keywords: [
-        'electricity cost calculator Italy',
-        'kWh cost household appliances Italy',
-        'air conditioner electricity cost euro',
-        'ARERA electricity tariff estimator',
-        'ENEA home energy saving tips Italy',
-    ],
     breadcrumbAll: 'All tools',
     breadcrumbCurrent: 'Electricity Cost Calculator',
     badge: 'Energy Simulator',
@@ -108,7 +96,7 @@ export const EN_ELECTRICITY_CALCULATOR = {
     description:
         'Select your household appliances and calculate an immediate monthly and annual bill estimate based on your cost per kilowatt-hour (€/kWh). Includes practical ENEA tips to cut consumption without sacrificing comfort.',
     courtesyNotice:
-        'This is a courtesy translation. Educational tool only, based on average residential figures from ENEA and ARERA; check your actual electricity supply contract (scheda di confrontabilità / sintesi offerte) for exact billing rates. Official Italian sources prevail.',
+        'Educational tool only, based on average residential figures from ENEA and ARERA; check your actual electricity supply contract (scheda di confrontabilità / sintesi offerte) for exact billing rates.',
     tariffHeading: 'Energy Tariff & Cost per kWh',
     tariffSub:
         'All-in residential electricity unit costs in Italy (including network charges and excise duties) typically range between €0.22 and €0.30/kWh.',

@@ -76,24 +76,6 @@ export const EN_MODULO_21: EnglishModuleTranslation = {
                 'Identification completed',
                 'App configured and tested',
             ],
-            faqs: [
-                {
-                    q: '“SPID and CIE for an Older Parent”: when is it needed?',
-                    a: 'When the older person needs to check their pension slip or access their health record.',
-                },
-                {
-                    q: '“SPID and CIE for an Older Parent”: where do I do it?',
-                    a: 'Online and at accredited physical desks.',
-                },
-                {
-                    q: '“SPID and CIE for an Older Parent”: how long does it take?',
-                    a: 'Approximate time: 30 minutes to register, 15 for identification.',
-                },
-                {
-                    q: '“SPID and CIE for an Older Parent”: what is the commonest mistake to avoid?',
-                    a: 'Forgetting the credentials shortly after creating them.',
-                },
-            ],
             sources: [
                 {
                     title: 'SPID for citizens',
@@ -166,24 +148,6 @@ export const EN_MODULO_21: EnglishModuleTranslation = {
                 'Appointment decree received',
                 'Yearly report noted',
             ],
-            faqs: [
-                {
-                    q: '“Amministratore di Sostegno (Legal Support Administrator)”: when is it needed?',
-                    a: 'When the older person can no longer manage their bank account, sign contracts or take informed health decisions.',
-                },
-                {
-                    q: '“Amministratore di Sostegno (Legal Support Administrator)”: where do I do it?',
-                    a: 'Court (voluntary jurisdiction office).',
-                },
-                {
-                    q: '“Amministratore di Sostegno (Legal Support Administrator)”: how long does it take?',
-                    a: 'Approximate time: 30-60 minutes for the petition, 3-6 months for the appointment.',
-                },
-                {
-                    q: '“Amministratore di Sostegno (Legal Support Administrator)”: what is the commonest mistake to avoid?',
-                    a: 'Forgetting to attach the medical documents to the petition.',
-                },
-            ],
             sources: [
                 {
                     title: 'Amministratore di Sostegno',
@@ -251,24 +215,6 @@ export const EN_MODULO_21: EnglishModuleTranslation = {
                 'Electronic prescription found',
                 'Result alerts turned on',
             ],
-            faqs: [
-                {
-                    q: '“Medicines and the Health Record”: when is it needed?',
-                    a: 'After a medical visit, or when you need a repeat prescription for long-term medicines.',
-                },
-                {
-                    q: '“Medicines and the Health Record”: where do I do it?',
-                    a: 'Online on the regional health portal or its app (for example Salute Lazio, Fascicolo Sanitario Lombardia).',
-                },
-                {
-                    q: '“Medicines and the Health Record”: how long does it take?',
-                    a: 'Approximate time: 10 minutes.',
-                },
-                {
-                    q: '“Medicines and the Health Record”: what is the commonest mistake to avoid?',
-                    a: 'Looking for results from private facilities without an agreement (they often do not upload data to the FSE).',
-                },
-            ],
             sources: [
                 {
                     title: 'Electronic Health Record',
@@ -335,24 +281,6 @@ export const EN_MODULO_21: EnglishModuleTranslation = {
                 'Deadline calendar active',
                 'Useful numbers hung in the kitchen',
             ],
-            faqs: [
-                {
-                    q: '“Organising Documents for a Frail Relative”: when is it needed?',
-                    a: 'As soon as the care path starts, or in a calm moment.',
-                },
-                {
-                    q: '“Organising Documents for a Frail Relative”: where do I do it?',
-                    a: 'At home, in a corner set aside as the family office.',
-                },
-                {
-                    q: '“Organising Documents for a Frail Relative”: how long does it take?',
-                    a: 'Approximate time: 2-3 hours for the initial setup.',
-                },
-                {
-                    q: '“Organising Documents for a Frail Relative”: what is the commonest mistake to avoid?',
-                    a: 'Forgetting where the original disability report is (it is essential for every procedure).',
-                },
-            ],
             sources: [
                 {
                     title: 'Guide for family caregivers',
@@ -363,31 +291,29 @@ export const EN_MODULO_21: EnglishModuleTranslation = {
         },
         'servizi-sociali-comunali-anziani': {
             id: 'servizi-sociali-comunali-anziani',
-            title: 'Useful Numbers and Town Social Services',
+            title: 'Social services for older people: who to ask for help',
             seoTitle: 'Town Social Services for Older Adults: What to Ask For',
-            seoDescription:
-                'How to contact the social worker, the single access point and the services a town can offer: home care, meal delivery, transport and telecare.',
+            seoDescription: 'What help an older person can ask for in Italy: home care, meals, transport and telecare from the Comune, the PUA access point and how to book the interview.',
             audience: ['caregiver', 'anziani'],
             mainEntity: 'Comune',
-            summary: 'Which help you can ask your town for, and how to contact the social workers.',
-            synthesis:
-                'Town social services offer practical support to older people: home care (SAD), meal delivery, social transport and telecare. Access usually starts with an interview with the local social worker.',
+            summary: 'What help an older person can ask for from the Comune and the single access point (PUA), how to book the interview and what to bring.',
+            synthesis: 'The Comune’s social services help older people at home: home care, meals, transport and telecare. It starts with an interview with the social worker. When health care is needed too, the contact point is the PUA, in the community health centres (Case della comunità).',
             prerequisites: ['Residence in the town', 'Ordinary ISEE (often required for fees)'],
             whenToDo:
                 'When the older person lives alone and needs help with cleaning, meals or transport to medical visits.',
             doNow: [
-                'Find the “Social Services” or “Social Policies” section on your town’s website.',
-                'Find the number of the PUA (single access point) or the social secretariat.',
-                'Book an introductory interview with the social worker for your neighbourhood.',
-                'Ask about regional “Caregiver Contribution” or “Caregiver Bonus” calls.',
-                'Activate telecare (the pendant button to call for help after a fall).',
+                'Look for “Servizi sociali” on your Comune’s website and the number of the social helpdesk (segretariato sociale).',
+                'Ask where the PUA (single access point) is: it is based in the Case della comunità and brings social and health services together.',
+                'Book an interview with the social worker for your area.',
+                'Ask which services are available: help at home, meals, transport, telecare, contributions for carers.',
+                'Bring your ISEE (income and assets indicator): it often decides how much you pay.',
             ],
             steps: [
-                'Find the “Social Services” or “Social Policies” section on your town’s website.',
-                'Find the number of the PUA (single access point) or the social secretariat.',
-                'Book an introductory interview with the social worker for your neighbourhood.',
-                'Ask about regional “Caregiver Contribution” or “Caregiver Bonus” calls.',
-                'Activate telecare (the pendant button to call for help after a fall).',
+                'Look for “Servizi sociali” on your Comune’s website and the number of the social helpdesk (segretariato sociale).',
+                'Ask where the PUA (single access point) is: it is based in the Case della comunità and brings social and health services together.',
+                'Book an interview with the social worker for your area.',
+                'Ask which services are available: help at home, meals, transport, telecare, contributions for carers.',
+                'Bring your ISEE (income and assets indicator): it often decides how much you pay.',
             ],
             dontDo: [
                 'Do not be ashamed to ask for help: social services are a right and a community resource.',
@@ -402,43 +328,44 @@ export const EN_MODULO_21: EnglishModuleTranslation = {
                 'If the caregiver is close to burnout and needs relief.',
             ],
             whoCanHelp: [
-                'The town social worker',
-                'PUA (single access point) at the ASL',
+                'The Comune’s social worker',
+                'PUA (single access point), in the Case della comunità',
                 'Older people’s centres',
             ],
             whereToDo: 'Town hall or local social services desk.',
             timeToComplete: '15 minutes to find the contacts, 1 hour for the interview.',
             practicalDisclaimer: 'Each town has its own rules and different types of service.',
             checklist: [
-                'Social worker’s number found',
-                'Updated ISEE ready',
-                'SAD service checked',
-                'Telecare information requested',
-                'Canteen or home meal service checked',
+                'Social services number found',
+                'ISEE up to date',
+                'Asked about home care',
+                'Asked about meals and transport',
+                'Asked about telecare',
             ],
             faqs: [
                 {
-                    q: '“Useful Numbers and Town Social Services”: when is it needed?',
-                    a: 'When the older person lives alone and needs help with cleaning, meals or transport to medical visits.',
+                    q: 'Should I go to the Comune or the PUA?',
+                    a: 'If you need practical help at home, start with the Comune. If there are also long-term illnesses and loss of independence, ask the family doctor to refer you to the PUA, where social and health needs are assessed together.',
                 },
                 {
-                    q: '“Useful Numbers and Town Social Services”: where do I do it?',
-                    a: 'Town hall or local social services desk.',
+                    q: 'Do I have to pay?',
+                    a: 'It depends on the Comune and the service: many charge a share based on ISEE. Ask about fees at the interview.',
                 },
                 {
-                    q: '“Useful Numbers and Town Social Services”: how long does it take?',
-                    a: 'Approximate time: 15 minutes to find the contacts, 1 hour for the interview.',
-                },
-                {
-                    q: '“Useful Numbers and Town Social Services”: what is the commonest mistake to avoid?',
-                    a: 'Thinking services are only for people in extreme poverty (many are open to all, with fees based on ISEE).',
+                    q: 'Is there financial help for people over 80?',
+                    a: 'There is the INPS Prestazione Universale: 850 euros a month to pay for care, on top of the attendance allowance. You need a socio-health ISEE of up to 6,000 euros and very serious care needs. The law provides for it until 31 December 2026: for 2027 check the INPS page.',
                 },
             ],
             sources: [
                 {
-                    title: 'Social services for older people',
-                    organization: 'Ministero del Lavoro e delle Politiche Sociali',
-                    usedFor: 'National framework of social services',
+                    title: 'Single access points and assessment (Legislative Decree 29/2024, Article 27, in Italian)',
+                    organization: 'Normattiva',
+                    usedFor: 'Who can use the PUA and how',
+                },
+                {
+                    title: 'Prestazione Universale for older people who are not self-sufficient (in Italian)',
+                    organization: 'INPS',
+                    usedFor: 'Requirements, amount and duration',
                 },
             ],
         },
@@ -653,104 +580,98 @@ export const EN_MODULO_21: EnglishModuleTranslation = {
                 'Delegation sent or submitted',
                 'Activation confirmation received',
             ],
-            faqs: [
-                {
-                    q: '“Digital delegation”: when do I need this?',
-                    a: 'When an older person wants a son or daughter to manage their pension or taxes online in an official way.',
-                },
-                {
-                    q: '“Digital delegation”: where do I do it?',
-                    a: 'MyINPS portals, Agenzia delle Entrate or physical desks.',
-                },
-                {
-                    q: '“Digital delegation”: how long does it take?',
-                    a: 'Indicative time: 20 minutes online, 1 hour at the desk.',
-                },
-                {
-                    q: '“Digital delegation”: what is the most common mistake to avoid?',
-                    a: 'Forgetting to attach the identity documents to the paper form.',
-                },
-            ],
         },
         'accompagnamento-orientamento': {
             id: 'accompagnamento-orientamento',
-            title: 'Attendance allowance (indennità di accompagnamento): orientation',
+            title: 'Attendance allowance (indennità di accompagnamento): amount, requirements and application',
             seoTitle: 'Attendance allowance in Italy: requirements and how to apply',
-            seoDescription:
-                'What Italy’s indennità di accompagnamento is and how to claim it for someone who is not self-sufficient: requirements, INPS application, AP70 form and the Prestazione Universale top-up.',
+            seoDescription: 'Italy’s indennità di accompagnamento is 551.53 euros a month in 2026, with no income or age limit. Who can get it and how to ask INPS for it.',
             audience: ['caregiver', 'anziani', 'disabili'],
             mainEntity: 'INPS',
-            summary:
-                'What the attendance allowance is and how to claim it for someone who is not self-sufficient.',
-            synthesis:
-                'The attendance allowance is a financial support paid by INPS (around €531 per month) to people who are unable to walk without the help of an attendant or cannot carry out everyday acts. It does not depend on income. Under the new “Prestazione Universale” (D.Lgs. 29/2024), for people over 80 who are severely non-self-sufficient with a social-health ISEE of up to €6,000, a supplementary allowance of up to €850 per month is added to pay carers or home services.',
-            prerequisites: ['Electronic medical certificate requesting the attendance allowance'],
-            whenToDo: 'When an older person loses basic physical or cognitive independence.',
+            summary: 'In 2026 the attendance allowance is 551.53 euros a month, with no income or age limit. Who can get it and how to ask INPS for it.',
+            synthesis: 'The attendance allowance is INPS support of 551.53 euros a month in 2026, paid for 12 months. It is for people with a recognised total disability who cannot walk without permanent help, or who need continuous care for everyday activities. Income and age do not count. From the age of 80, with a socio-health ISEE of up to 6,000 euros and very serious needs, the Prestazione Universale can be added: about 850 euros a month to pay for care.',
+            prerequisites: [
+                'Total civil disability (100%) recognised in the report',
+                'Inability to walk without permanent help, or a need for continuous care in everyday activities',
+                'Stable residence in Italy; for non-EU nationals, a residence permit of at least one year',
+            ],
+            whenToDo: 'When a person can no longer walk or carry out everyday activities alone.',
             doNow: [
-                'Check with the doctor whether the grounds for the claim are stated in the introductory certificate.',
-                'Submit the application to INPS (together with the disability application if it has not been made yet).',
-                'Prepare the documentation showing the need for continuous assistance.',
-                'After the examination, if the outcome is positive, submit form AP70 on the INPS website for the payment details.',
-                'Check the monthly credit (a fixed annual amount, revalued each year).',
+                'Ask the certifying doctor for the introductory medical certificate: it must state that the person cannot walk without help or cannot carry out everyday activities alone.',
+                'In the provinces outside the pilot scheme, link the certificate to the application on the INPS website or through a patronato by 31 December 2026. From 1 January 2027 the new certificate sent by the doctor is enough across Italy; from the age of 70, ask the doctor whether an application is needed too.',
+                'Take to the examination the recent clinical documents that show the need for continuous care.',
+                'Read the report: it arrives by registered letter or PEC and stays in the INPS “Cassetta postale online”.',
+                'Complete the payment details on the INPS website, if you did not enter them in the application: hospital stays, any work and the account to be paid into.',
             ],
             steps: [
-                'Check with the doctor whether the grounds for the claim are stated in the introductory certificate.',
-                'Submit the application to INPS (together with the disability application if it has not been made yet).',
-                'Prepare the documentation showing the need for continuous assistance.',
-                'After the examination, if the outcome is positive, submit form AP70 on the INPS website for the payment details.',
-                'Check the monthly credit (a fixed annual amount, revalued each year).',
+                'Ask the certifying doctor for the introductory medical certificate: it must state that the person cannot walk without help or cannot carry out everyday activities alone.',
+                'In the provinces outside the pilot scheme, link the certificate to the application on the INPS website or through a patronato by 31 December 2026. From 1 January 2027 the new certificate sent by the doctor is enough across Italy; from the age of 70, ask the doctor whether an application is needed too.',
+                'Take to the examination the recent clinical documents that show the need for continuous care.',
+                'Read the report: it arrives by registered letter or PEC and stays in the INPS “Cassetta postale online”.',
+                'Complete the payment details on the INPS website, if you did not enter them in the application: hospital stays, any work and the account to be paid into.',
             ],
             dontDo: [
-                'Do not think that being “old” is enough: a certified disabling condition is required.',
-                'Do not forget that the allowance is suspended during free admission to an institution for more than 29 days.',
+                'Do not think that being old is enough: a recognised disability is needed.',
+                'Do not forget hospital stays: after 29 days of admission fully paid by the State, payment stops.',
             ],
             commonErrors: [
                 'Confusing the attendance allowance with the disability pension (which does have income limits).',
                 'Not reporting periods of hospital or institutional admission to INPS, risking having to repay the sums.',
             ],
             askHelpWhen: [
-                'If the application is rejected despite obvious non-self-sufficiency.',
-                'If you have doubts about completing form AP70.',
+                'If the application is rejected and the person really needs continuous help.',
+                'If you do not know which details to enter for payment.',
             ],
             whoCanHelp: [
                 'Patronati',
                 'Older people’s associations',
                 'A private medico legale (for advice before the examination)',
             ],
-            whereToDo: 'Online (INPS website) or through a Patronato.',
-            timeToComplete: '30 minutes for the application, 3-6 months to wait for the report.',
-            practicalDisclaimer:
-                'The allowance amount is the same for everyone and is exempt from IRPEF.',
+            whereToDo: 'With the certifying doctor, then on the INPS website or at a patronato.',
+            timeToComplete: 'From a complete payment request, INPS has 45 days to decide. Waiting times for the examination vary from area to area.',
+            practicalDisclaimer: 'While one application is under way you cannot submit another for the same benefit, except for a worsening of the condition.',
             sources: [
                 {
-                    title: 'Attendance allowance',
+                    title: 'Attendance allowance for people with civil disability (in Italian)',
                     organization: 'INPS',
-                    usedFor: 'Requirements and how to apply.',
+                    usedFor: '2026 amount, requirements, payment and compatibility',
+                },
+                {
+                    title: 'Message No. 4115 of 9 December 2026: disability reform (in Italian)',
+                    organization: 'INPS',
+                    usedFor: 'What changes in the application from 2027',
+                },
+                {
+                    title: 'Decreto Anziani: Prestazione Universale (in Italian)',
+                    organization: 'INPS',
+                    usedFor: 'Additional support from the age of 80',
                 },
             ],
             checklist: [
-                'Medical certificate with the attendance allowance box ticked',
-                'INPS application sent',
+                'Introductory certificate sent by the doctor',
+                'INPS application sent, if needed',
                 'Examination attended',
-                'Positive report received',
-                'Form AP70 submitted',
+                'Report received',
+                'Payment details completed',
             ],
             faqs: [
                 {
-                    q: '“Attendance allowance (indennità di accompagnamento): orientation”: when do I need this?',
-                    a: 'When an older person loses basic physical or cognitive independence.',
+                    q: 'Does the attendance allowance depend on income or ISEE?',
+                    a: 'No. Only health conditions count: there are no income or age limits.',
                 },
                 {
-                    q: '“Attendance allowance (indennità di accompagnamento): orientation”: where do I do it?',
-                    a: 'Online (INPS website) or through a Patronato.',
+                    q: 'When does payment start?',
+                    a: 'As a rule, from the month after the application. The medical board can state another date in the report.',
                 },
                 {
-                    q: '“Attendance allowance (indennità di accompagnamento): orientation”: how long does it take?',
-                    a: 'Indicative time: 30 minutes for the application, 3-6 months to wait for the report.',
+                    q: 'Can people who receive the attendance allowance work?',
+                    a: 'Yes. INPS considers it compatible with work, employed or self-employed, and with a special driving licence.',
                 },
+            ],
+            officialLinksV2: [
                 {
-                    q: '“Attendance allowance (indennità di accompagnamento): orientation”: what is the most common mistake to avoid?',
-                    a: 'Confusing the attendance allowance with the disability pension (which does have income limits).',
+                    useWhen: 'For the application and its status',
+                    beforeOpening: [],
                 },
             ],
         },
@@ -819,24 +740,6 @@ export const EN_MODULO_21: EnglishModuleTranslation = {
                 'No data given over the phone',
                 'Unknown technicians not let in',
                 '112 number memorised',
-            ],
-            faqs: [
-                {
-                    q: '“Scams against older adults”: when do I need this?',
-                    a: 'Always, as prevention, or immediately if you receive a suspicious visit or call.',
-                },
-                {
-                    q: '“Scams against older adults”: where do I do it?',
-                    a: 'At home.',
-                },
-                {
-                    q: '“Scams against older adults”: how long does it take?',
-                    a: 'Indicative time: ongoing (prevention).',
-                },
-                {
-                    q: '“Scams against older adults”: what is the most common mistake to avoid?',
-                    a: 'Believing the uniform: sometimes scammers wear fake police clothing.',
-                },
             ],
         },
     },

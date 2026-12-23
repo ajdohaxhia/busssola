@@ -74,20 +74,6 @@ export const EN_MODULO_07: EnglishModuleTranslation = {
                     usedFor: 'Advice on app permissions and protecting data on mobile devices.',
                 },
             ],
-            faqs: [
-                {
-                    q: '“App Permissions: Who Is Spying on You?”: what is the commonest mistake to avoid?',
-                    a: 'Do not install apps (.APK files on Android) from outside the official stores.',
-                },
-                {
-                    q: '“App Permissions: Who Is Spying on You?”: who can I ask for help?',
-                    a: 'You can turn to: the Garante Privacy (Smartphone Handbook); official Apple/Google support; a digital security expert — especially if you notice that permissions you revoked turn themselves back on (a possible sign of compromise).',
-                },
-                {
-                    q: '“App Permissions: Who Is Spying on You?”: what is the first step?',
-                    a: 'Go to Settings -> Privacy -> Permission manager.',
-                },
-            ],
         },
         'public-private-choice': {
             id: 'public-private-choice',
@@ -130,20 +116,6 @@ export const EN_MODULO_07: EnglishModuleTranslation = {
                     title: 'Instagram privacy: public and private accounts',
                     organization: 'Instagram Help Center',
                     usedFor: 'Technical description of the differences in visibility.',
-                },
-            ],
-            faqs: [
-                {
-                    q: '“Public or Private Profile: What Changes”: what is the commonest mistake to avoid?',
-                    a: 'Do not accept friend requests just to raise your follower count.',
-                },
-                {
-                    q: '“Public or Private Profile: What Changes”: who can I ask for help?',
-                    a: 'You can turn to official Meta / TikTok support; parents or teachers (if you are a minor); the Garante Privacy — especially if, despite the private profile, you keep receiving harassment or insistent requests.',
-                },
-                {
-                    q: '“Public or Private Profile: What Changes”: what is the first step?',
-                    a: 'Set the profile to “Private” in the privacy settings of the social network.',
                 },
             ],
         },

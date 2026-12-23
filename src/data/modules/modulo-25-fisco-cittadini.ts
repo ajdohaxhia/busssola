@@ -51,7 +51,7 @@ export const modulo_25_fisco_cittadini: Module = {
             faqs: [
                 { q: 'Posso ancora inviare il 730/2026?', a: 'No. L’invio si è chiuso il 30 settembre 2026 e il 730 integrativo tramite CAF il 26 ottobre. Se dovevi presentare la dichiarazione, usa il modello Redditi PF.' },
                 { q: 'Che cos’è la dichiarazione tardiva?', a: 'È quella presentata entro 90 giorni dalla scadenza: per il modello Redditi PF 2026 entro il 1° febbraio 2027. È valida, ma c’è una sanzione, che si può ridurre con il ravvedimento.' },
-                { q: 'Non ho pagato il secondo acconto del 30 novembre: cosa faccio?', a: 'Versalo con l’F24 e il ravvedimento operoso: la sanzione ridotta è l’1,25% entro il 30 dicembre 2026 e l’1,39% entro fine febbraio 2027, più gli interessi legali.' },
+                { q: 'Non ho pagato il secondo acconto del 30 novembre: cosa faccio?', a: 'Versalo con l’F24 e il ravvedimento operoso: la sanzione ridotta è l’1,25% entro il 30 dicembre 2026 e l’1,39% entro fine febbraio 2027, più gli interessi legali (1,6% l’anno nel 2026, 3,4% nel 2027).' },
             ],
             officialLinksV2: [
                 { sourceId: 'adePrecompilata2026', useWhen: 'Per i dati presenti nella precompilata 2026', beforeOpening: ['SPID, CIE o CNS'] },
@@ -208,16 +208,8 @@ export const modulo_25_fisco_cittadini: Module = {
                     a: "Sì, se non hai la TV. No, se hai almeno 75 anni e un reddito basso: vale anche per gli anni successivi, finché restano i requisiti."
                 },
                 {
-                    q: "«Canone TV: casi di esonero»: qual è l’errore più comune da evitare?",
-                    a: "Non rinnovare ogni anno la dichiarazione di chi non ha la TV: se non la ripeti, il canone torna in bolletta."
-                },
-                {
                     q: "Compio 75 anni quest'anno: da quando sono esonerato?",
                     a: "Per l'intero anno se li compi entro il 31 gennaio. Per il secondo semestre se li compi dal 1° febbraio al 31 luglio."
-                },
-                {
-                    q: "«Canone TV: casi di esonero»: qual è il primo passo?",
-                    a: "Verifica se rientri nei casi: nessuna TV in casa; almeno 75 anni e reddito fino a 8.000 € l'anno, coniuge compreso, senza conviventi con redditi propri (colf e badanti non contano); diplomatici e militari stranieri."
                 },
                 {
                     q: 'PC, tablet e smartphone contano come TV?',

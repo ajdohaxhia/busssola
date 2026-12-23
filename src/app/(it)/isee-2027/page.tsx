@@ -6,27 +6,21 @@ import {
     Building2,
     HelpCircle,
     ShieldCheck,
-    Download,
+    ArrowRight,
 } from 'lucide-react'
 import { PageHeader } from '@/components/ui/PageHeader'
+import { Disclaimers } from '@/components/ui/Disclaimers'
+import { AiNote } from '@/components/ui/AiNote'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { buildSeoMetadata } from '@/lib/seo'
 import { absoluteUrl } from '@/lib/seo-core'
+
+const CHECKED_AT = '2026-12-13'
 
 export const metadata = buildSeoMetadata({
     title: 'ISEE 2027 e rinnovo DSU: documenti e novità BTP',
     description: 'Guida passo-passo per fare l’ISEE 2027: documenti patrimoniali 2025, ISEE precompilato INPS, esclusione BTP fino a 50.000€ e scadenze per l’Assegno Unico.',
     path: '/isee-2027/',
-    keywords: [
-        'isee 2027',
-        'rinnovo isee 2027',
-        'documenti isee 2027',
-        'isee precompilato inps',
-        'dsu 2027 come fare',
-        'btp esclusi isee 2027',
-        'giacenza media isee 2025',
-        'scadenza isee assegno unico',
-    ],
 })
 
 const REQUIRED_DOCUMENTS = [
@@ -105,7 +99,7 @@ export default function Isee2027Page() {
             name: 'Busssola',
         },
         datePublished: '2026-11-02',
-        dateModified: '2026-12-13',
+        dateModified: CHECKED_AT,
     }
 
     const faqSchema = {
@@ -127,31 +121,25 @@ export default function Isee2027Page() {
             <JsonLd data={faqSchema} />
 
             <PageHeader
-                badge="Guida Ufficiale DSU"
+                badge="Guida alla DSU"
                 icon={FileSpreadsheet}
                 title="ISEE 2027: Guida al Rinnovo, Documenti e Calcolo Corretto"
                 description="Tutto ciò che serve per rinnovare la Dichiarazione Sostitutiva Unica (DSU) per l’anno 2027. Come compilare l’ISEE precompilato INPS senza errori, la checklist completa dei documenti al 31/12/2025 e le regole per non perdere i bonus."
-            />
+            >
+                <AiNote checkedAt={CHECKED_AT} />
+            </PageHeader>
 
             {/* Quick Action Box */}
             <div className="bg-surface border border-border rounded-xl p-6 flex flex-col md:flex-row gap-6 items-start md:items-center justify-between shadow-sm">
-                <div className="space-y-1">
-                    <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-blue-500/10 text-blue-600 dark:text-blue-400">
-                        Kit Pronto per il Download
-                    </span>
-                    <h2 className="text-xl font-display font-semibold text-foreground">
-                        Scarica il Modello DSU Mini e la Checklist Stampabile
-                    </h2>
-                    <p className="text-xs md:text-sm text-secondary max-w-xl">
-                        Un comodo PDF riassuntivo con le caselle da spuntare prima di recarti al CAF o accedere al sito INPS con SPID o CIE.
-                    </p>
-                </div>
+                <p className="text-sm md:text-base text-secondary max-w-xl">
+                    È il tuo primo ISEE? Parti dalla guida: che cos’è, a che cosa serve e quali documenti preparare.
+                </p>
                 <Link
                     href="/moduli/modulo-23-bonus-isee/isee-cose-e-quando-serve"
                     className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-primary text-primary-foreground font-semibold text-xs hover:bg-primary-hover transition-colors shadow-sm whitespace-nowrap"
                 >
-                    <Download className="w-4 h-4" />
-                    Apri Kit Modello ISEE
+                    Guida all’ISEE
+                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </Link>
             </div>
 
@@ -294,6 +282,8 @@ export default function Isee2027Page() {
                     Portale ISEE INPS ↗
                 </a>
             </div>
+
+            <Disclaimers ids={['finanza', 'legale']} />
         </div>
     )
 }

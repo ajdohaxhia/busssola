@@ -24,25 +24,27 @@ export const EN_MODULO_19: EnglishModuleTranslation = {
     lessons: {
         'bollo-auto-guida': {
             id: 'bollo-auto-guida',
-            title: 'Car Tax (Bollo Auto)',
-            seoTitle: 'Bollo Auto: How to Pay Italian Car Tax',
-            seoDescription: 'How to work out and pay the Italian regional car tax (bollo auto): deadlines, kW and Euro class, exemptions, PagoPA and late payment.',
+            title: 'Car Tax (Bollo Auto): When It Is Due and Who Is Exempt',
+            seoTitle: 'Italian car tax (bollo auto): due dates, exemptions',
+            seoDescription: 'How to find the due date and amount of the Italian car tax, where to pay and who is exempt in 2027: one petrol or diesel car up to 80 kW per person.',
             audience: ['cittadini'],
             mainEntity: 'ACI',
-            summary: 'All about the regional car tax: how to calculate it and pay it without mistakes.',
-            synthesis: 'The bollo auto is an ownership tax run by the Regions. It is paid every year by the last day of the month after the one in which it expires. The amount depends on engine power (kW) and environmental class (Euro).',
+            summary: 'How to find the due date and amount, where to pay and who pays nothing in 2027: the exemption covers one petrol or diesel car up to 80 kW per person.',
+            synthesis: 'The bollo auto is an ownership tax run by the Regions. It is paid every year by the last day of the month after the one in which it expires. The amount depends on engine power (kW) and environmental class (Euro). In 2027 each person is exempt for one vehicle, as a rule a petrol or diesel car up to 80 kW.',
             prerequisites: ['Vehicle number plate'],
-            whenToDo: 'Every year, usually in the month the car was registered.',
+            whenToDo: 'Every year, as a rule in the month after the previous bollo ends.',
             doNow: [
                 'Check the deadline and amount on the ACI website or in the IO app.',
-                'Check whether you are entitled to an exemption (for example electric cars, Law 104, historic cars).',
+                'If the payment deadline falls in 2027, check the kW under item P.2 of the registration document: up to 80 kW you may be exempt, for one vehicle only.',
+                'Check whether you are entitled to other exemptions (for example electric cars, Law 104, historic cars).',
                 'Pay through PagoPA (online, tobacconist, post office).',
                 'Keep the receipt for at least 3 years (the claim expires at the end of the third year after the one in which payment was due).',
                 'If you pay late, add penalties and interest (reduced if you pay within the year through ravvedimento operoso, voluntary correction).',
             ],
             steps: [
                 'Check the deadline and amount on the ACI website or in the IO app.',
-                'Check whether you are entitled to an exemption (for example electric cars, Law 104, historic cars).',
+                'If the payment deadline falls in 2027, check the kW under item P.2 of the registration document: up to 80 kW you may be exempt, for one vehicle only.',
+                'Check whether you are entitled to other exemptions (for example electric cars, Law 104, historic cars).',
                 'Pay through PagoPA (online, tobacconist, post office).',
                 'Keep the receipt for at least 3 years (the claim expires at the end of the third year after the one in which payment was due).',
                 'If you pay late, add penalties and interest (reduced if you pay within the year through ravvedimento operoso, voluntary correction).',
@@ -51,10 +53,12 @@ export const EN_MODULO_19: EnglishModuleTranslation = {
                 'Do not drive without having paid: it is not a document checked at the roadside, but after several reminders your vehicle may be blocked by an administrative order (fermo amministrativo).',
                 'Do not forget to pay the tax even if the car stays in the garage.',
                 'Do not pay last year’s amount without checking for regional increases.',
+                'Do not put off to 2027 a bollo due by December 2026: it does not become exempt, and a penalty and interest are added.',
             ],
             commonErrors: [
                 'Getting the kW wrong by looking only at the power in horsepower (CV).',
                 'Paying the wrong Region if you have recently moved residence.',
+                'Thinking you are exempt because no reminder arrived.',
                 'Forgetting to pay after first buying a used car.',
             ],
             askHelpWhen: ['If you receive an assessment for a tax you have already paid.', 'If you want a refund for a double payment.'],
@@ -62,13 +66,32 @@ export const EN_MODULO_19: EnglishModuleTranslation = {
             whereToDo: 'Online (ACI, IO app) or in person (tobacconists, post offices).',
             timeToComplete: '5 minutes.',
             practicalDisclaimer: 'Since 2020, car tax payments must go through PagoPA.',
-            sources: [{ title: 'Car tax service (in Italian)', organization: 'ACI', usedFor: 'Checking the amount and deadline.' }],
+            sources: [
+                { title: 'Car tax guide (in Italian)', organization: 'ACI', usedFor: 'Deadlines, services to work out and pay the tax, rules of the 2027 exemption' },
+                { title: 'Decree-Law 162/2026, art. 2, converted by Law 209/2026 (in Italian)', organization: 'Normattiva', usedFor: 'Car tax exemption for 2027' },
+            ],
             checklist: ['Deadline checked', 'Amount calculated', 'Payment made', 'Receipt saved', 'Exemptions checked'],
             faqs: [
-                { q: '“Car tax”: when is it due?', a: 'Every year, usually in the month the car was registered.' },
-                { q: '“Car tax”: where do I pay?', a: 'Online (ACI, IO app) or in person (tobacconists, post offices).' },
-                { q: '“Car tax”: how long does it take?', a: 'Approximate time: 5 minutes.' },
-                { q: '“Car tax”: what is the most common mistake to avoid?', a: 'Getting the kW wrong by looking only at the power in horsepower (CV).' },
+                {
+                    q: 'Who does not pay the bollo in 2027?',
+                    a: 'Each person, for one petrol or diesel car up to 80 kW (also hybrid or with LPG or methane), if it is insured and the payment deadline falls between 1 January and 31 December 2027. People without a car within the limit can have the exemption for a petrol motorcycle or moped.',
+                },
+                {
+                    q: 'I have more than one car up to 80 kW: which one is exempt?',
+                    a: 'The one with fewer kW; if they are equally powerful, the one with the lower tax. You cannot choose.',
+                },
+                {
+                    q: 'My bollo is due for renewal in December 2026: do I have to pay?',
+                    a: 'Yes. If the last day to pay is by 31 December 2026 the tax is still due, even if it covers months of 2027.',
+                },
+                {
+                    q: 'Do I have to apply for the 2027 exemption?',
+                    a: 'The law does not require a national application. Instructions come from the Regions: check your Region’s website, especially if you pay by direct debit or live in a Region with special status or in the Provinces of Trento and Bolzano, where an agreement with the State is needed first.',
+                },
+                {
+                    q: 'Where do I find the kW of my car?',
+                    a: 'Under item P.2 of the vehicle registration document. 80 kW is about 109 horsepower.',
+                },
             ],
         },
         'pagare-multa-online': {
@@ -127,24 +150,6 @@ export const EN_MODULO_19: EnglishModuleTranslation = {
                 'Transaction confirmed',
                 'Receipt downloaded',
                 'Receipt saved in the cloud or by email',
-            ],
-            faqs: [
-                {
-                    q: '“Paying a Fine Online”: when is it needed?',
-                    a: 'Within 5 days for the 30% discount, or within 60 days for the full amount.',
-                },
-                {
-                    q: '“Paying a Fine Online”: where do I do it?',
-                    a: 'Smartphone or PC.',
-                },
-                {
-                    q: '“Paying a Fine Online”: how long does it take?',
-                    a: 'Approximate time: 5 minutes.',
-                },
-                {
-                    q: '“Paying a Fine Online”: what is the commonest mistake to avoid?',
-                    a: 'Entering the wrong amount (for example forgetting the cents).',
-                },
             ],
             sources: [
                 {
@@ -216,24 +221,6 @@ export const EN_MODULO_19: EnglishModuleTranslation = {
                 'Document signed',
                 'Evidence attached',
             ],
-            faqs: [
-                {
-                    q: '“Fines: Pay or Appeal”: when is it needed?',
-                    a: 'Within 60 days of notification (Prefect) or 30 days (Justice of the Peace).',
-                },
-                {
-                    q: '“Fines: Pay or Appeal”: where do I do it?',
-                    a: 'PEC, registered letter or filing at the Justice of the Peace registry.',
-                },
-                {
-                    q: '“Fines: Pay or Appeal”: how long does it take?',
-                    a: 'Approximate time: 2 hours to prepare the document.',
-                },
-                {
-                    q: '“Fines: Pay or Appeal”: what is the commonest mistake to avoid?',
-                    a: 'Sending the appeal to the wrong authority.',
-                },
-            ],
             sources: [
                 {
                     title: 'How to appeal to the Prefect',
@@ -299,24 +286,6 @@ export const EN_MODULO_19: EnglishModuleTranslation = {
                 'Passport photo ready',
                 'New licence received',
             ],
-            faqs: [
-                {
-                    q: '“Driving Licence: Renewal”: when is it needed?',
-                    a: 'Up to 4 months before the expiry date shown on the document.',
-                },
-                {
-                    q: '“Driving Licence: Renewal”: where do I do it?',
-                    a: 'Medical visit at approved centres, document received at home.',
-                },
-                {
-                    q: '“Driving Licence: Renewal”: how long does it take?',
-                    a: 'Approximate time: 30 minutes for the visit, 7 days to receive it.',
-                },
-                {
-                    q: '“Driving Licence: Renewal”: what is the commonest mistake to avoid?',
-                    a: 'Forgetting to take the PagoPA payment receipts to the visit.',
-                },
-            ],
             sources: [
                 {
                     title: 'Licence renewal',
@@ -375,24 +344,6 @@ export const EN_MODULO_19: EnglishModuleTranslation = {
                 'Offence history checked',
                 'Two-year bonus checked',
                 'iPatente app downloaded',
-            ],
-            faqs: [
-                {
-                    q: '“Driving Licence: Points and Checks”: when is it needed?',
-                    a: 'Periodically to monitor your status, or after a fine that deducts points.',
-                },
-                {
-                    q: '“Driving Licence: Points and Checks”: where do I do it?',
-                    a: 'Online (Portale dell’Automobilista) or the iPatente app.',
-                },
-                {
-                    q: '“Driving Licence: Points and Checks”: how long does it take?',
-                    a: 'Approximate time: 5 minutes.',
-                },
-                {
-                    q: '“Driving Licence: Points and Checks”: what is the commonest mistake to avoid?',
-                    a: 'Thinking points come back when you pay the fine (payment and deduction are separate processes).',
-                },
             ],
             sources: [
                 {
@@ -573,24 +524,6 @@ export const EN_MODULO_19: EnglishModuleTranslation = {
                 'Original permit collected',
                 'Expiry date marked in the calendar',
             ],
-            faqs: [
-                {
-                    q: '“Disabled Parking Permit”: when is it needed?',
-                    a: 'When walking ability is significantly reduced or in case of total blindness.',
-                },
-                {
-                    q: '“Disabled Parking Permit”: where do I do it?',
-                    a: 'ASL for the visit, town hall for issue.',
-                },
-                {
-                    q: '“Disabled Parking Permit”: how long does it take?',
-                    a: 'Approximate time: 15-30 days.',
-                },
-                {
-                    q: '“Disabled Parking Permit”: what is the commonest mistake to avoid?',
-                    a: 'Forgetting to renew the permit (permanent permits expire every 5 years).',
-                },
-            ],
             sources: [
                 {
                     title: 'European disabled parking permit',
@@ -656,24 +589,6 @@ export const EN_MODULO_19: EnglishModuleTranslation = {
                 'IPT paid',
                 'Insurance informed',
             ],
-            faqs: [
-                {
-                    q: '“Vehicle Sold: Ownership Transfer”: when is it needed?',
-                    a: 'Immediately after reaching a sale agreement.',
-                },
-                {
-                    q: '“Vehicle Sold: Ownership Transfer”: where do I do it?',
-                    a: 'ACI, STA or car paperwork agencies.',
-                },
-                {
-                    q: '“Vehicle Sold: Ownership Transfer”: how long does it take?',
-                    a: 'Approximate time: 30-60 minutes at an STA.',
-                },
-                {
-                    q: '“Vehicle Sold: Ownership Transfer”: what is the commonest mistake to avoid?',
-                    a: 'Not updating the registration certificate, risking heavy fines.',
-                },
-            ],
             sources: [
                 {
                     title: 'Ownership transfer',
@@ -738,24 +653,6 @@ export const EN_MODULO_19: EnglishModuleTranslation = {
                 'Recourse excluded',
                 'Correct driver type',
                 'Traceable payment made',
-            ],
-            faqs: [
-                {
-                    q: '“Car Insurance: What to Check”: when is it needed?',
-                    a: 'At least 15-30 days before the current policy expires.',
-                },
-                {
-                    q: '“Car Insurance: What to Check”: where do I do it?',
-                    a: 'Online (Preventivass) or at physical agencies.',
-                },
-                {
-                    q: '“Car Insurance: What to Check”: how long does it take?',
-                    a: 'Approximate time: 20 minutes.',
-                },
-                {
-                    q: '“Car Insurance: What to Check”: what is the commonest mistake to avoid?',
-                    a: 'Choosing a policy only on the lowest price and ignoring high deductibles.',
-                },
             ],
             sources: [
                 {
@@ -827,24 +724,6 @@ export const EN_MODULO_19: EnglishModuleTranslation = {
                 'Navigator configured',
                 'Temporary permits requested',
             ],
-            faqs: [
-                {
-                    q: '“ZTL Cameras and Notices”: when is it needed?',
-                    a: 'Before entering an unfamiliar historic centre, or if you must carry a disabled person into a ZTL area.',
-                },
-                {
-                    q: '“ZTL Cameras and Notices”: where do I do it?',
-                    a: 'Town website or mobility desks.',
-                },
-                {
-                    q: '“ZTL Cameras and Notices”: how long does it take?',
-                    a: 'Approximate time: 5 minutes for the online check.',
-                },
-                {
-                    q: '“ZTL Cameras and Notices”: what is the commonest mistake to avoid?',
-                    a: 'Confusing a ZTL with a pedestrian area (where not even residents can drive).',
-                },
-            ],
             sources: [
                 {
                     title: 'ZTL regulation (Rome and Milan examples)',
@@ -911,24 +790,6 @@ export const EN_MODULO_19: EnglishModuleTranslation = {
                 'MOT deadline checked',
                 'iPatente app installed',
                 'Profile email updated',
-            ],
-            faqs: [
-                {
-                    q: '“Portale dell’Automobilista”: when is it needed?',
-                    a: 'Always useful to monitor deadlines, or before selling or buying a vehicle.',
-                },
-                {
-                    q: '“Portale dell’Automobilista”: where do I do it?',
-                    a: 'Online at www.ilportaledellautomobilista.it.',
-                },
-                {
-                    q: '“Portale dell’Automobilista”: how long does it take?',
-                    a: 'Approximate time: 10 minutes for a full tour.',
-                },
-                {
-                    q: '“Portale dell’Automobilista”: what is the commonest mistake to avoid?',
-                    a: 'Thinking the portal shows fines (it does not: fines are managed by each town or enforcement body).',
-                },
             ],
             sources: [
                 {
@@ -1033,6 +894,11 @@ export const EN_MODULO_19: EnglishModuleTranslation = {
                     organization: 'Polizia di Stato',
                     usedFor: 'Reduced payment within 5 days',
                 },
+                {
+                    title: 'Council of Ministers press release No. 203, 22 December 2026 (in Italian)',
+                    organization: 'Italian Government',
+                    usedFor: 'Fine amounts in 2027',
+                },
             ],
             checklist: [
                 'Notification date written down',
@@ -1064,7 +930,7 @@ export const EN_MODULO_19: EnglishModuleTranslation = {
                 },
                 {
                     q: 'Will fines go up in 2027?',
-                    a: 'By law, fine amounts are adjusted for inflation every two years. The adjustment was suspended up to 2026 and the next one is due from 1 January 2027, but as of 21 December 2026 neither the new amounts nor a new postponement had been published. The amount on your report is the one that counts.',
+                    a: 'By law, fine amounts are adjusted for inflation every two years. The adjustment has been suspended since 2023, and on 22 December 2026 the Government announced a decree-law that suspends it for 2027 too. As of 23 December the decree is not in the Official Gazette yet. The amount on your report is the one that counts.',
                 },
             ],
         },

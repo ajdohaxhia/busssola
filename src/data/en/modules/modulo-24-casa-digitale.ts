@@ -82,14 +82,6 @@ export const EN_MODULO_24: EnglishModuleTranslation = {
                     q: 'Are smart cameras that film shared spaces legal?',
                     a: 'Under the Garante Privacy rules, private cameras may only film areas you own or control and must avoid public streets and shared condominium spaces.',
                 },
-                {
-                    q: '“IoT and Privacy: Who Is Listening?”: what is the commonest mistake to avoid?',
-                    a: 'Connecting indoor cameras or baby monitors with simple passwords and no two-factor authentication.',
-                },
-                {
-                    q: '“IoT and Privacy: Who Is Listening?”: what is the first step?',
-                    a: 'Review and delete voice histories regularly in the settings of Alexa, Google Home or Siri.',
-                },
             ],
             checklist: [
                 'Review and delete voice histories regularly in the settings of Alexa, Google Home or Siri',
@@ -130,14 +122,6 @@ export const EN_MODULO_24: EnglishModuleTranslation = {
                     q: 'What happens if the power or the internet fails with a smart lock?',
                     a: 'Always choose certified models with an emergency mechanical release using a physical key or a backup external power supply.',
                 },
-                {
-                    q: '“Smart Home Security: Protecting Access”: what is the commonest mistake to avoid?',
-                    a: 'Exposing camera ports directly to the internet with manual port forwarding instead of a VPN or the official app.',
-                },
-                {
-                    q: '“Smart Home Security: Protecting Access”: what is the first step?',
-                    a: 'Turn on two-factor authentication (2FA with an app or passkey) on every alarm, camera or smart lock app.',
-                },
             ],
             checklist: [
                 'Turn on two-factor authentication (2FA with an app or passkey) on every alarm, camera or smart lock app',
@@ -177,14 +161,6 @@ export const EN_MODULO_24: EnglishModuleTranslation = {
                 {
                     q: 'How do I know if an unknown device is connected to my Wi-Fi?',
                     a: 'Check the “Connected devices” list in the router administration panel: if you see an unfamiliar MAC address, change the Wi-Fi password immediately.',
-                },
-                {
-                    q: '“Managing Home Technology”: what is the commonest mistake to avoid?',
-                    a: 'Giving away or reselling a router, smart speaker or camera still linked to your personal cloud profile.',
-                },
-                {
-                    q: '“Managing Home Technology”: what is the first step?',
-                    a: 'Keep an up-to-date list of every device connected to your home network (phones, TVs, plugs, printers).',
                 },
             ],
             checklist: ['Inventory completed', 'Updates checked', 'Obsolete devices disconnected', 'Configuration backup done'],

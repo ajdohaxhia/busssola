@@ -204,16 +204,6 @@ export const EN_MODULO_17: EnglishModuleTranslation = {
                     usedFor: 'Nulla Osta procedure',
                 },
             ],
-            faqs: [
-                {
-                    q: '“Family reunification overview”: what is the most common mistake to avoid?',
-                    a: 'Submitting the application without the housing suitability certificate or with an income below the required threshold.',
-                },
-                {
-                    q: '“Family reunification overview”: what is the first step?',
-                    a: 'Check that you meet the annual income requirements (based on the social allowance threshold).',
-                },
-            ],
             commonErrors: [
                 'Submitting the application without the housing suitability certificate or with an income below the required threshold.',
                 'Sending foreign documents that have not been translated and legalised as required by the consulate.',
@@ -282,24 +272,6 @@ export const EN_MODULO_17: EnglishModuleTranslation = {
                 'Photocopies of supporting documents enclosed',
                 'Submission receipt kept safely',
             ],
-            faqs: [
-                {
-                    q: '“Permesso di soggiorno basics”: when do you need it?',
-                    a: 'When you enter Italy with a long-stay visa or need to regularise your stay.',
-                },
-                {
-                    q: '“Permesso di soggiorno basics”: where do you apply?',
-                    a: 'Enabled Post Offices (Sportello Amico) and Questura (Immigration Office).',
-                },
-                {
-                    q: '“Permesso di soggiorno basics”: how long does it take?',
-                    a: 'Indicative timing: 1–2 hours to prepare forms, several months for issuance.',
-                },
-                {
-                    q: '“Permesso di soggiorno basics”: what is the most common mistake to avoid?',
-                    a: 'Filling in the form with anything other than black ink.',
-                },
-            ],
             sources: [
                 {
                     title: 'Issuing a residence permit — Polizia di Stato (in Italian)',
@@ -319,14 +291,11 @@ export const EN_MODULO_17: EnglishModuleTranslation = {
             id: 'kit-postale-guida',
             title: 'Postal kit for residence permits (Kit Postale)',
             seoTitle: 'How to fill in the Poste Italiane residence permit yellow kit',
-            seoDescription:
-                'Instructions for completing Form 1 and Form 2 in Italy’s yellow Poste Italiane Permesso di soggiorno kit: black pen, block capitals, photocopies only and open envelope.',
+            seoDescription: 'How to fill in Forms 1 and 2 of the Poste Italiane residence permit kit, how much it costs, when to post it and what happens at the Questura.',
             audience: ['foreign citizens'],
             mainEntity: 'Ministry of the Interior',
-            summary:
-                'Guide to completing the forms (Form 1 and Form 2) contained inside Poste Italiane’s yellow residence-permit kit.',
-            synthesis:
-                'The “yellow kit” is the application pack used for most residence permit requests. It contains Form 1 (personal details) and Form 2 (employment details). It must be posted at an enabled Poste Italiane Sportello Amico counter.',
+            summary: 'How to fill in the forms in the post office kit to apply for or renew a residence permit, how much it costs and what happens after you post it.',
+            synthesis: 'The kit is the envelope with the yellow stripe that you collect at the post office for many types of residence permit. It contains two forms: the first is mandatory, the second is for people who have an income or are applying for a work permit. You hand it in at a post office with a Sportello Amico counter.',
             prerequisites: [
                 'Kit collected from the post office',
                 'Black pen',
@@ -335,22 +304,21 @@ export const EN_MODULO_17: EnglishModuleTranslation = {
             whenToDo: 'Whenever you need to apply for or renew a permit via Poste Italiane.',
             whereToDo: 'Fill in at home, then submit at a Post Office.',
             timeToComplete: '30–45 minutes.',
-            practicalDisclaimer:
-                'Insured postal dispatch costs around 30 euros, in addition to the permit fees and contributions.',
+            practicalDisclaimer: 'Not every permit is requested with the kit: for some you can only apply at the Questura. The up-to-date list is on the Polizia di Stato website.',
             steps: [
-                'Write in block capitals using black ink only.',
-                'Fill in Form 1 with your personal and passport details.',
-                'Fill in Form 2 if you are applying for a work-based residence permit.',
-                'Do not glue the Marca da bollo onto the form indiscriminately (place it only in the marked box without obscuring text).',
-                'Hand the unsealed envelope to the post-office clerk for checking.',
-                'After posting the kit, go to the Questura for your scheduled appointment with your passport and photos, and collect the permit when it is ready.',
+                'Write in block capitals and use only a black pen.',
+                'Fill in Form 1 with your details and those on your passport: everyone must complete it.',
+                'Fill in Form 2 only if you have an income or are applying for a work permit.',
+                'Stick the 16 euro marca da bollo (revenue stamp) in the space provided, without covering the data.',
+                'Take the open kit to a post office with a Sportello Amico counter: the clerk checks it before posting.',
+                'At the counter you get the receipt and the date of your appointment at the Questura (police headquarters): go with your passport and photos, then collect the permit when it is ready.',
             ],
             doNow: [
-                'Write in block capitals using black ink only.',
-                'Fill in Form 1 with your personal and passport details.',
-                'Fill in Form 2 if you are applying for a work-based residence permit.',
-                'Do not glue the Marca da bollo onto the form indiscriminately (place it only in the marked box without obscuring text).',
-                'Hand the unsealed envelope to the post-office clerk for checking.',
+                'Write in block capitals and use only a black pen.',
+                'Fill in Form 1 with your details and those on your passport: everyone must complete it.',
+                'Fill in Form 2 only if you have an income or are applying for a work permit.',
+                'Stick the 16 euro marca da bollo (revenue stamp) in the space provided, without covering the data.',
+                'Take the open kit to a post office with a Sportello Amico counter: the clerk checks it before posting.',
             ],
             commonErrors: [
                 'Entering the wrong provincial or foreign country code.',
@@ -382,20 +350,20 @@ export const EN_MODULO_17: EnglishModuleTranslation = {
             ],
             faqs: [
                 {
-                    q: '“Postal kit for residence permits”: when do you need it?',
-                    a: 'Every time you need to apply for or renew a permit via Poste Italiane.',
+                    q: 'How much does it cost in total?',
+                    a: 'Usually 16 euros for the marca da bollo, 30 euros for postage, 30.46 euros for the electronic card (permits longer than 90 days) and a contribution of 40, 50 or 100 euros, depending on the length and type of permit. People under 18 and asylum seekers do not pay the contribution.',
                 },
                 {
-                    q: '“Postal kit for residence permits”: where do you complete it?',
-                    a: 'Complete the forms at home, then submit the pack at the post office.',
+                    q: 'When do I have to post it?',
+                    a: 'For a first permit, within 8 working days of entering Italy. For a renewal, at least 60 days before it expires.',
                 },
                 {
-                    q: '“Postal kit for residence permits”: how long does it take?',
-                    a: 'Indicative timing: 30–45 minutes.',
+                    q: 'Can I work while I wait?',
+                    a: 'Yes, if you applied for a work permit or to renew a permit that allows work, until the Questura tells you there are obstacles. Keep the post office receipt.',
                 },
                 {
-                    q: '“Postal kit for residence permits”: what is the most common mistake to avoid?',
-                    a: 'Entering the wrong province or foreign country code.',
+                    q: 'Do I need a kit for each family member?',
+                    a: 'Yes, one envelope and one form each, except for children under 14.',
                 },
             ],
             sources: [
@@ -414,9 +382,23 @@ export const EN_MODULO_17: EnglishModuleTranslation = {
                     organization: 'Ministry of the Interior',
                     usedFor: 'Procedure and requirements',
                 },
+                {
+                    title: 'Residence permit: how, where and how much (in Italian)',
+                    organization: 'Polizia di Stato',
+                    usedFor: 'Costs, forms in the kit and family members.',
+                },
+                {
+                    title: 'Issue of the residence permit (in Italian)',
+                    organization: 'Polizia di Stato',
+                    usedFor: 'Time limits, contribution and working while you wait.',
+                },
+                {
+                    title: 'Renewing the residence permit (in Italian)',
+                    organization: 'Polizia di Stato',
+                    usedFor: 'When to apply for renewal.',
+                },
             ],
-            newcomersNote:
-                'Aside from the €16 Marca da bollo (bought at a tobacconist) and ~€30 Poste Italiane registered-kit fee paid at the counter, electronic permits require a postal payment slip covering €30.46 for smart-card production plus a statutory contribution (€40 for up to 1 year, €50 for 1–2 years, or €100 for EU long-term permits, where due). Many Patronati or municipal desks will check your draft kit for free before you post it.',
+            newcomersNote: 'Patronati and many municipal desks check the completed kit for free before you post it.',
         },
         'residenza-stranieri': {
             id: 'residenza-stranieri',
@@ -445,16 +427,6 @@ export const EN_MODULO_17: EnglishModuleTranslation = {
                 'Original Permesso di soggiorno',
                 'Registered tenancy contract',
                 'Application form completed',
-            ],
-            faqs: [
-                {
-                    q: '“Registered residence for foreign citizens”: what is the most common mistake to avoid?',
-                    a: 'Not being reachable at the address during the Polizia Locale check, which can cause rejection.',
-                },
-                {
-                    q: '“Registered residence for foreign citizens”: what is the first step?',
-                    a: 'Go to the municipal Anagrafe office in the Comune where you reside.',
-                },
             ],
             sources: [
                 {
@@ -492,16 +464,6 @@ export const EN_MODULO_17: EnglishModuleTranslation = {
                 'Codice Fiscale obtained',
                 'Permesso di soggiorno ready',
                 'Certificate of residence or hospitality declaration',
-            ],
-            faqs: [
-                {
-                    q: '“Tessera Sanitaria and SSN health service registration”: what is the most common mistake to avoid?',
-                    a: 'Forgetting to renew your SSN registration after renewing your residence permit, as health coverage tracks permit validity.',
-                },
-                {
-                    q: '“Tessera Sanitaria and SSN health service registration”: what is the first step?',
-                    a: 'Go to the Scelta e Revoca desk at your local ASL.',
-                },
             ],
             sources: [
                 {
@@ -546,20 +508,6 @@ export const EN_MODULO_17: EnglishModuleTranslation = {
                 'A2 Italian test passed',
                 'Criminal record certificates (casellario giudiziale)',
             ],
-            faqs: [
-                {
-                    q: '“EU long-term residence permit”: what is the most common mistake to avoid?',
-                    a: 'Filing the application without having passed the Italian language test when required.',
-                },
-                {
-                    q: '“EU long-term residence permit”: what should I have ready?',
-                    a: 'At least 5 years of regular stay, income not below the social allowance threshold, and an A2 Italian language test certificate.',
-                },
-                {
-                    q: '“EU long-term residence permit”: what is the very first step?',
-                    a: 'Book and pass the A2 Italian language test at an authorised examination centre.',
-                },
-            ],
             sources: [
                 {
                     title: 'EU Long-Term Residence Permit — Polizia di Stato (in Italian)',
@@ -596,16 +544,6 @@ export const EN_MODULO_17: EnglishModuleTranslation = {
                 'Signed employment contract',
                 'Current permit valid',
                 'Online application submitted',
-            ],
-            faqs: [
-                {
-                    q: '“Converting a residence permit”: what is the most common mistake to avoid?',
-                    a: 'Waiting until your current permit has expired—you must apply while your existing permit is valid.',
-                },
-                {
-                    q: '“Converting a residence permit”: what is the first step?',
-                    a: 'Verify whether your conversion falls under Decreto Flussi quotas or outside quotas (fuori quota).',
-                },
             ],
             sources: [
                 {
@@ -647,16 +585,6 @@ export const EN_MODULO_17: EnglishModuleTranslation = {
                 'Original foreign certificates legalised and ready',
                 'Income for the last 3 years documented',
                 'Passport, residence permit and fee receipt (where required) ready',
-            ],
-            faqs: [
-                {
-                    q: '“Italian citizenship: overview”: what is the most common mistake to avoid?',
-                    a: 'Submitting an application with gaps in registered municipal residence, which can reset your continuous-years clock.',
-                },
-                {
-                    q: '“Italian citizenship: overview”: what is the first step?',
-                    a: 'Check your uninterrupted years of registered residence (10 years for non-EU nationals, 4 years for EU nationals).',
-                },
             ],
             sources: [
                 {

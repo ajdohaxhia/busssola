@@ -2,9 +2,8 @@ import { buildSeoMetadata } from '@/lib/seo'
 
 export const metadata = buildSeoMetadata({
     title: 'Accessibilità',
-    description: "Impegno di Busssola per un'esperienza accessibile, leggibile e usabile da ragazzi, famiglie, docenti e persone con bisogni diversi.",
+    description: 'Dichiarazione volontaria di accessibilità di Busssola: l’obiettivo è il livello AA delle WCAG 2.2. Cosa facciamo e come segnalare un ostacolo.',
     path: '/accessibilita/',
-    keywords: ['accessibilità Busssola', 'educazione digitale accessibile', 'sito accessibile sicurezza online'],
 })
 
 export default function AccessibilitaLayout({ children }: { children: React.ReactNode }) {

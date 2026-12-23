@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { Calculator, ArrowLeft, ExternalLink } from 'lucide-react'
 import { PageHeader } from '@/components/ui/PageHeader'
+import { AiNote } from '@/components/ui/AiNote'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { buildSeoMetadata } from '@/lib/seo'
 import { absoluteUrl } from '@/lib/seo-core'
@@ -10,17 +11,6 @@ export const metadata = buildSeoMetadata({
     title: 'Calcolo tredicesima netta 2026: simulatore gratis',
     description: 'Calcola subito online la tredicesima netta dalla retribuzione lorda o dalla RAL. Formula con contributi IVS, ritenute IRPEF 2026, ratei maturati e aliquota marginale.',
     path: '/tool/calcolo-tredicesima/',
-    keywords: [
-        'calcolo tredicesima netta',
-        'calcolo tredicesima',
-        'quanto prendo di tredicesima',
-        'quando arriva la tredicesima',
-        'tredicesima lordo netto',
-        'formula calcolo tredicesima',
-        'ratei tredicesima mesi lavorati',
-        'tredicesima dipendenti pubblici noipa',
-        'tredicesima ccnl commercio metalmeccanici',
-    ],
 })
 
 export default function CalcoloTredicesimaPage() {
@@ -105,7 +95,9 @@ export default function CalcoloTredicesimaPage() {
                 icon={Calculator}
                 title="Calcolo Tredicesima Netta da Stipendio o RAL"
                 description="Calcola online la tredicesima netta in busta paga dalla retribuzione lorda mensile o dalla RAL. Formula trasparente basata su ratei maturati (mesi lavorati su 12), contributi IVS 9,19% e aliquote IRPEF 2026 (23%, 33%, 43%)."
-            />
+            >
+                <AiNote />
+            </PageHeader>
 
             <TredicesimaClient />
 

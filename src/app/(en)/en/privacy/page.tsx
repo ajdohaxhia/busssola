@@ -6,10 +6,9 @@ import { STATIC_ROUTES } from '@/i18n/routes'
 export const metadata: Metadata = buildSeoMetadata({
     title: 'Privacy Policy',
     description:
-        'Busssola privacy policy: no user accounts, no advertising trackers, local browser storage only.',
+        'Which data passes through Busssola, which technical cookies there are, what stays only on your device and how to exercise your rights.',
     path: STATIC_ROUTES.privacy.en,
     locale: 'en',
-    keywords: ['Busssola privacy policy', 'privacy by design', 'no tracking civic website'],
 })
 
 export default function EnglishPrivacyPage() {

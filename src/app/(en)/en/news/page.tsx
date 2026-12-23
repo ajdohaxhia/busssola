@@ -6,18 +6,19 @@ import { PageHeader } from '@/components/ui/PageHeader'
 import { Card } from '@/components/ui/Card'
 import { absoluteUrl, breadcrumbStructuredData } from '@/lib/seo-core'
 import { buildSeoMetadata } from '@/lib/seo'
+import { EDITORIAL_DATE } from '@/config/editorialDate'
+import { formatDay } from '@/lib/formatDate'
 import { getPublishedEnglishNews } from '@/data/en/news'
 
 const TITLE = 'Italy civic news 2026: deadlines and scams'
 const DESCRIPTION =
-    'Verified updates on Italian public procedures, INPS payments, tax deadlines and online scams, each with its official source and verification date.'
+    'Updates on Italian public procedures, INPS payments, tax deadlines and online scams, each with its official source and the date it was last checked.'
 
 export const metadata: Metadata = buildSeoMetadata({
     title: TITLE,
     description: DESCRIPTION,
     path: '/en/news/',
     locale: 'en',
-    keywords: ['Italy news in English', 'INPS updates', 'Italian tax deadlines', 'scam alerts Italy'],
 })
 
 export default function EnglishNewsPage() {
@@ -46,7 +47,7 @@ export default function EnglishNewsPage() {
                 badge="News"
                 icon={Newspaper}
                 title="What has changed in 2026"
-                description="Only facts verified against official Italian sources: ministries, INPS, Agenzia delle Entrate, Polizia Postale, CERT-AgID, Garante Privacy and ARERA. Last editorial update: 21 December 2026."
+                description={`Only news with an official Italian source: ministries, INPS, Agenzia delle Entrate, Polizia Postale, CERT-AgID, Garante Privacy, ARERA and municipalities. Last updated: ${formatDay(EDITORIAL_DATE, 'en')}.`}
             />
             <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border bg-surface px-5 py-4">
                 <p className="text-sm text-secondary max-w-3xl">
@@ -66,11 +67,11 @@ export default function EnglishNewsPage() {
                     <Link key={n.slug} href={`/en/news/${n.slug}/`}>
                         <Card className="p-6 space-y-3 hover:border-primary transition-all">
                             <div className="flex flex-wrap items-center justify-between gap-2">
-                                <p className="text-xs text-muted">{n.date} · verified {n.lastReviewedAt}</p>
+                                <p className="text-xs text-muted">{formatDay(n.date, 'en')}{n.lastReviewedAt !== n.date && ` · checked on ${formatDay(n.lastReviewedAt, 'en')}`}</p>
                                 {n.sources[0] && (
                                     <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
                                         <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-                                        Verified source: {n.sources[0].organization} ↗
+                                        Source: {n.sources[0].organization}
                                     </span>
                                 )}
                             </div>

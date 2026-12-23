@@ -6,10 +6,9 @@ import { STATIC_ROUTES } from '@/i18n/routes'
 export const metadata: Metadata = buildSeoMetadata({
     title: 'Terms of Use',
     description:
-        'Terms of use for Busssola: educational nature of civic content, personal and classroom use, and emergency disclaimers.',
+        'Who runs Busssola, what you can expect from the guides, how you can use the texts and who is responsible for mistakes.',
     path: STATIC_ROUTES.terms.en,
     locale: 'en',
-    keywords: ['Busssola terms of use', 'Italian civic guide disclaimers', 'courtesy translation terms'],
 })
 
 export default function EnglishTermsPage() {

@@ -160,6 +160,8 @@ export const EN_OFFICIAL_SOURCE_LABELS: Record<string, { name: string; ente: str
     naspiDomanda: { name: 'NASpI — How to Apply (in Italian)', ente: 'INPS' },
     naspiCom: { name: 'NASpI-COM — Reporting Changes (in Italian)', ente: 'INPS' },
     lavoroNaspi: { name: 'Ministry of Labour — NASpI Focus (in Italian)', ente: 'Ministry of Labour and Social Policies' },
+    siislPortale: { name: 'SIISL, social and labour inclusion platform (in Italian)', ente: 'Ministry of Labour and Social Policies' },
+    politicheAttiveLavoro: { name: 'Active labour policies portal (in Italian)', ente: 'Ministry of Labour and Social Policies' },
     dimissioniLavoro: { name: 'Online Resignation Service (in Italian)', ente: 'Ministry of Labour and Social Policies' },
     cnelArchivioContratti: { name: 'CNEL — National Collective Agreements (CCNL) Archive (in Italian)', ente: 'CNEL' },
     lavoroTirocini: { name: 'Ministry of Labour — Extracurricular Internships (in Italian)', ente: 'Ministry of Labour and Social Policies' },

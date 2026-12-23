@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { newsMetadata, newsStructuredData } from '@/lib/seo'
 import { getEnglishNewsByEnSlug, getPublishedEnglishNews } from '@/data/en/news'
-import NewsDetailClient from '@/app/(it)/novita/[slug]/NewsDetailClient'
+import { NewsDetail } from '@/components/news/NewsDetail'
 
 interface PageProps {
     params: Promise<{ slug: string }>
@@ -27,7 +27,7 @@ export default async function EnglishNewsDetailPage({ params }: PageProps) {
     return (
         <>
             <JsonLd data={newsStructuredData(item, 'en') as Record<string, unknown>} />
-            <NewsDetailClient item={item} locale="en" />
+            <NewsDetail item={item} locale="en" />
         </>
     )
 }

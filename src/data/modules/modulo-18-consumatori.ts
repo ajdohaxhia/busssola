@@ -98,40 +98,40 @@ export const modulo_18_consumatori: Module = {
             audience: ['cittadini'],
             level: 'base',
             estimatedMinutes: 5,
-            summary: 'Tutto quello che devi sapere sulla protezione obbligatoria di 24 mesi su ogni acquisto.',
+            summary: 'Per due anni il venditore deve riparare o sostituire gratis un prodotto difettoso. Se scegli la riparazione, per gli acquisti dal 31 luglio 2026 hai 12 mesi in più.',
             status: 'published',
             qualityGatePassed: true,
-            lastReviewedAt: '2026-05-16',
-            synthesis: 'In Italia e in UE, ogni bene di consumo ha una garanzia legale di 2 anni. Il responsabile è il venditore, non il produttore. Copre i difetti di conformità esistenti al momento della consegna.',
+            lastReviewedAt: '2026-12-23',
+            synthesis: 'Il venditore, non il produttore, risponde per due anni dalla consegna dei difetti che il prodotto aveva già. Riparazione e sostituzione sono gratuite. Per gli acquisti dal 31 luglio 2026, chi sceglie la riparazione ha 12 mesi di garanzia in più, una volta sola.',
             prerequisites: ['Scontrino, fattura o prova di acquisto', 'Bene acquistato da un venditore professionista'],
-            whenToDo: 'Quando un prodotto smette di funzionare correttamente o mostra difetti non causati da te entro 2 anni.',
+            whenToDo: 'Quando un prodotto smette di funzionare o mostra difetti che non hai causato tu, entro due anni dalla consegna.',
             doNow: [
-                'Recupera la prova d\'acquisto (scontrino o transazione bancaria).',
-                'Contatta il venditore (non il centro assistenza del produttore, se preferisci esercitare la legale).',
-                'Descrivi il difetto e richiedi la riparazione o la sostituzione gratuita.',
-                'Se la riparazione è impossibile o troppo costosa, richiedi una riduzione del prezzo o il rimborso.',
-                'Consegna il prodotto e fatti rilasciare una ricevuta di presa in carico.'
+                'Recupera la prova d’acquisto: scontrino, fattura o movimento della carta.',
+                'Scrivi al venditore: è lui che risponde della garanzia legale, non il produttore né il centro assistenza.',
+                'Descrivi il difetto e scegli tra riparazione e sostituzione: sono gratuite, spedizione e manodopera comprese.',
+                'Se non si può riparare né sostituire, o se il difetto ritorna, chiedi una riduzione del prezzo o il rimborso.',
+                'Consegna il prodotto e fatti dare una ricevuta con la data e il difetto segnalato.',
             ],
             steps: [
-                'Recupera la prova d\'acquisto (scontrino o transazione bancaria).',
-                'Contatta il venditore (non il centro assistenza del produttore, se preferisci esercitare la legale).',
-                'Descrivi il difetto e richiedi la riparazione o la sostituzione gratuita.',
-                'Se la riparazione è impossibile o troppo costosa, richiedi una riduzione del prezzo o il rimborso.',
-                'Consegna il prodotto e fatti rilasciare una ricevuta di presa in carico.'
+                'Recupera la prova d’acquisto: scontrino, fattura o movimento della carta.',
+                'Scrivi al venditore: è lui che risponde della garanzia legale, non il produttore né il centro assistenza.',
+                'Descrivi il difetto e scegli tra riparazione e sostituzione: sono gratuite, spedizione e manodopera comprese.',
+                'Se non si può riparare né sostituire, o se il difetto ritorna, chiedi una riduzione del prezzo o il rimborso.',
+                'Consegna il prodotto e fatti dare una ricevuta con la data e il difetto segnalato.',
             ],
             dontDo: [
-                'Non cercare di riparare il prodotto da solo o presso centri non autorizzati (fa decadere la garanzia).',
-                'Non smarrire lo scontrino (fai sempre una foto perché la carta termica sbiadisce).',
-                'Non accettare che ti vengano addebitate spese di spedizione o manodopera.'
+                'Non far riparare il prodotto da altri prima di aver scritto al venditore: potrebbe sostenere che il difetto dipende da quell’intervento.',
+                'Non perdere lo scontrino: fotografalo subito, perché la carta termica sbiadisce.',
+                'Non pagare spedizione, manodopera o pezzi di ricambio: nella garanzia legale sono gratuiti.',
             ],
             commonErrors: [
-                'Pensare che la garanzia sia di un solo anno (1 anno è solo per acquisti con Partita IVA).',
-                'Rivolgersi solo al produttore (il venditore è l\'unico obbligato per legge).',
-                'Confondere la garanzia legale con quella "commerciale" aggiuntiva.'
+                'Pensare che la garanzia duri un anno: per un prodotto nuovo sono due.',
+                'Rivolgersi solo al produttore: per legge risponde il venditore.',
+                'Confondere la garanzia legale con quella commerciale, che è un’aggiunta facoltativa.',
             ],
             askHelpWhen: [
-                'Se il venditore sostiene che il danno è "usura normale" ma tu non sei d\'accordo.',
-                'Se i tempi di riparazione superano i 60 giorni.'
+                'Se il venditore parla di «usura normale» ma tu non sei d’accordo.',
+                'Se la riparazione si trascina senza una data: la legge chiede un tempo ragionevole, anche se non fissa i giorni.',
             ],
             whoCanHelp: [
                 'Sportelli del Consumatore',
@@ -151,13 +151,21 @@ export const modulo_18_consumatori: Module = {
                     lastCheckedAt: '2026-12-13'
                 },
                 {
-                    title: 'Your Europe: Garanzie e resi',
-                    organization: 'Unione Europea',
-                    url: 'https://europa.eu/youreurope/citizens/consumers/shopping/guarantees-returns/index_it.htm',
-                    type: 'institutional',
-                    usedFor: 'Quadro normativo europeo.',
-                    lastCheckedAt: '2026-05-16'
-                }
+                    title: 'Codice del consumo, articolo 133',
+                    organization: 'Normattiva',
+                    url: 'https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2005-09-06;206~art133',
+                    type: 'official',
+                    usedFor: 'Durata della responsabilità del venditore e 12 mesi in più dopo la riparazione.',
+                    lastCheckedAt: '2026-12-23',
+                },
+                {
+                    title: 'Decreto legislativo 25 settembre 2026, n. 176',
+                    organization: 'Normattiva',
+                    url: 'https://www.normattiva.it/eli/id/2026/10/07/26G00191/ORIGINAL',
+                    type: 'official',
+                    usedFor: 'Diritto alla riparazione e prodotti che il fabbricante deve riparare.',
+                    lastCheckedAt: '2026-12-23',
+                },
             ],
             checklist: [
                 'Scontrino trovato',
@@ -166,7 +174,25 @@ export const modulo_18_consumatori: Module = {
                 'Richiesta riparazione/sostituzione',
                 'Ricevuta di consegna ottenuta'
             ],
-            relatedGlossaryTerms: ['Difetto di conformità', 'Venditore', 'Onere della prova']
+            relatedGlossaryTerms: ['Difetto di conformità', 'Venditore', 'Onere della prova'],
+            faqs: [
+                {
+                    q: 'Dopo una riparazione la garanzia si allunga?',
+                    a: 'Sì, di 12 mesi e una volta sola, se hai comprato dal 31 luglio 2026 in poi e hai scelto la riparazione. Per gli acquisti precedenti restano i due anni dalla consegna.',
+                },
+                {
+                    q: 'Devo dimostrare io che il difetto c’era già?',
+                    a: 'Nel primo anno dalla consegna no: la legge presume che ci fosse, e tocca al venditore provare il contrario. Dopo il primo anno può servirti una prova, per esempio il parere scritto di un tecnico.',
+                },
+                {
+                    q: 'La garanzia vale anche per un prodotto usato?',
+                    a: 'Sì, se lo compri da un venditore professionista. Il contratto può ridurne la durata, ma non sotto un anno. Se compri da un privato questa garanzia non c’è.',
+                },
+                {
+                    q: 'La garanzia è finita: possono ancora riparare il prodotto?',
+                    a: 'Per alcuni prodotti sì. Dal 22 ottobre 2026 il produttore deve ripararli se glielo chiedi, gratis o a un prezzo ragionevole, quando la riparazione è possibile. Sono compresi lavatrici, asciugatrici, lavastoviglie, frigoriferi, aspirapolvere, schermi, telefoni e tablet.',
+                },
+            ],
         },
         {
             id: 'pacco-smarrito',

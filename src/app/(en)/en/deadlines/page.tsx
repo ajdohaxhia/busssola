@@ -2,10 +2,12 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Calendar, ArrowRight, ShieldCheck, HelpCircle } from 'lucide-react'
 import { EN_DEADLINES, EN_DEADLINES_HUB } from '@/data/en/pages/deadlines'
-import { DeadlinesClient } from './DeadlinesClient'
+import { DeadlinesBrowser } from '@/components/reference/DeadlinesBrowser'
+import { toDeadlineCards } from '@/lib/deadlineCards'
 import { PageHeader } from '@/components/ui/PageHeader'
+import { Disclaimers } from '@/components/ui/Disclaimers'
+import { AiNote } from '@/components/ui/AiNote'
 import { Card } from '@/components/ui/Card'
-import { Badge } from '@/components/ui/Badge'
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs'
 import { LocalizedLink } from '@/components/ui/LocalizedLink'
 import { JsonLd } from '@/components/seo/JsonLd'
@@ -18,7 +20,6 @@ export const metadata: Metadata = buildSeoMetadata({
     description: EN_DEADLINES_HUB.seoDescription,
     path: PATH,
     locale: 'en',
-    keywords: EN_DEADLINES_HUB.keywords,
 })
 
 export default function EnglishDeadlinesPage() {
@@ -49,7 +50,7 @@ export default function EnglishDeadlinesPage() {
                 '@id': itemListId,
                 name: 'Calendar of civic and tax deadlines 2026–2027',
                 description:
-                    'Official list of deadlines and obligations for people living in Italy, verified against the Agenzia delle Entrate, INPS and government ministries.',
+                    'Deadlines for people living in Italy, in date order, each with its official source.',
                 url: pageUrl,
                 inLanguage: 'en-GB',
                 numberOfItems: EN_DEADLINES.length,
@@ -94,21 +95,21 @@ export default function EnglishDeadlinesPage() {
                 icon={Calendar}
                 title={h.title}
                 description={h.description}
+            >
+                <AiNote />
+            </PageHeader>
+
+            <DeadlinesBrowser
+                deadlines={toDeadlineCards(EN_DEADLINES, 'en')}
+                buildDay={new Date().toISOString().slice(0, 10)}
+                locale="en"
             />
 
-            <p className="text-xs text-secondary rounded-xl border border-border bg-surface p-4">
-                {h.courtesyNotice}
-            </p>
-
-            {/* Quick Navigation Cards */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {h.cards.map((card) => {
                     const content = (
                         <Card className="h-full p-5 hover:border-primary transition-all flex flex-col justify-between">
                             <div className="space-y-2">
-                                <Badge variant="outline" className={`border ${card.badgeClassName}`}>
-                                    {card.badge}
-                                </Badge>
                                 <h3 className="font-display font-semibold text-foreground group-hover:text-primary transition-colors">
                                     {card.title}
                                 </h3>
@@ -133,9 +134,6 @@ export default function EnglishDeadlinesPage() {
                     )
                 })}
             </div>
-
-            {/* Interactive Client Deadlines component */}
-            <DeadlinesClient initialDeadlines={EN_DEADLINES} buildDay={new Date().toISOString().slice(0, 10)} />
 
             {/* FAQ Section */}
             <section className="bg-surface border border-border rounded-xl p-6 md:p-8 space-y-6">
@@ -169,6 +167,8 @@ export default function EnglishDeadlinesPage() {
                     {h.sourcesLinkLabel}
                 </Link>
             </div>
+
+            <Disclaimers ids={['legale']} locale="en" />
         </div>
     )
 }

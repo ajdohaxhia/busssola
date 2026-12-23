@@ -40,20 +40,6 @@ export const EN_MODULO_26: EnglishModuleTranslation = {
                 'Not keeping the payment receipt.',
             ],
             checklist: ['PagoPA logo checked', 'IUV code entered correctly', 'Payment made', 'Receipt downloaded and saved'],
-            faqs: [
-                {
-                    q: '“PagoPA: How to Pay Safely”: when is it needed?',
-                    a: 'When you receive a payment notice with the PagoPA logo (fines, waste tax, car tax, school meals).',
-                },
-                {
-                    q: '“PagoPA: How to Pay Safely”: what is the commonest mistake to avoid?',
-                    a: 'Paying notices from unknown senders without checking the notice code and the creditor body.',
-                },
-                {
-                    q: '“PagoPA: How to Pay Safely”: what is the first step?',
-                    a: 'Scan the QR code on the notice with the IO app or your banking app.',
-                },
-            ],
             sources: [
                 {
                     title: 'What pagoPA is',
@@ -86,20 +72,6 @@ export const EN_MODULO_26: EnglishModuleTranslation = {
                 'Sharing the app unlock code with other people.',
             ],
             checklist: ['App installed', 'Signed in with SPID or CIE', 'Payment methods set up', 'Notifications on'],
-            faqs: [
-                {
-                    q: '“IO App: Public Services in Your Pocket”: when is it needed?',
-                    a: 'Right away, to get notices about deadlines, bonuses and payments in progress.',
-                },
-                {
-                    q: '“IO App: Public Services in Your Pocket”: what is the commonest mistake to avoid?',
-                    a: 'Turning notifications off and missing deadlines and messages from public bodies.',
-                },
-                {
-                    q: '“IO App: Public Services in Your Pocket”: what is the first step?',
-                    a: 'Download the IO app from the official stores.',
-                },
-            ],
             sources: [
                 {
                     title: 'IO app – official website',
@@ -140,20 +112,6 @@ export const EN_MODULO_26: EnglishModuleTranslation = {
                 'Attachments in PDF (preferred)',
                 'Acceptance receipt received',
                 'Delivery receipt received',
-            ],
-            faqs: [
-                {
-                    q: '“PEC: Cancellations and Complaints”: when is it needed?',
-                    a: 'To cancel subscriptions, send formal complaints or enter public competitions.',
-                },
-                {
-                    q: '“PEC: Cancellations and Complaints”: what is the commonest mistake to avoid?',
-                    a: 'Do not delete the delivery receipts.',
-                },
-                {
-                    q: '“PEC: Cancellations and Complaints”: what is the first step?',
-                    a: 'Find the recipient’s PEC address (often on INI-PEC or the official website).',
-                },
             ],
             sources: [
                 {
@@ -447,20 +405,6 @@ export const EN_MODULO_26: EnglishModuleTranslation = {
                 'Not keeping the receipt, the only proof of payment in case of dispute.',
             ],
             checklist: ['Logo identified', 'IUV or account number found', 'Payment method chosen (app or tobacconist)', 'Receipt obtained'],
-            faqs: [
-                {
-                    q: '“Payment Slips and PagoPA Notices”: when is it needed?',
-                    a: 'When you have a paper form in your hand and must decide how to pay it.',
-                },
-                {
-                    q: '“Payment Slips and PagoPA Notices”: what is the commonest mistake to avoid?',
-                    a: 'Paying a PagoPA notice as an ordinary postal slip.',
-                },
-                {
-                    q: '“Payment Slips and PagoPA Notices”: what is the first step?',
-                    a: 'Look for the PagoPA logo (two arrows meeting): if it is there, use PagoPA.',
-                },
-            ],
             sources: [
                 {
                     title: 'Payments guide',
@@ -502,20 +446,6 @@ export const EN_MODULO_26: EnglishModuleTranslation = {
                 'Amount entered correctly',
                 'Electronic receipt saved',
             ],
-            faqs: [
-                {
-                    q: '“F24: The Basics”: when is it needed?',
-                    a: 'For tax deadlines set by your accountant, the municipality or the Revenue Agency.',
-                },
-                {
-                    q: '“F24: The Basics”: what is the commonest mistake to avoid?',
-                    a: 'Getting the tax code, reference year or municipal cadastral code wrong.',
-                },
-                {
-                    q: '“F24: The Basics”: what is the first step?',
-                    a: 'Check the “Section” (for example IMU and other local taxes).',
-                },
-            ],
             sources: [
                 {
                     title: 'F24 – instructions',
@@ -550,20 +480,6 @@ export const EN_MODULO_26: EnglishModuleTranslation = {
                 'Payment reference entered',
                 'Transfer confirmed',
                 'PDF receipt downloaded',
-            ],
-            faqs: [
-                {
-                    q: '“IBAN: Checking and Safe Transfers”: when is it needed?',
-                    a: 'Before confirming a transfer, especially the first time you pay that recipient.',
-                },
-                {
-                    q: '“IBAN: Checking and Safe Transfers”: what is the commonest mistake to avoid?',
-                    a: 'Do not trust IBANs sent by SMS or email without a voice confirmation (risk of man-in-the-email fraud).',
-                },
-                {
-                    q: '“IBAN: Checking and Safe Transfers”: what is the first step?',
-                    a: 'Check that the IBAN starts with “IT” for Italy.',
-                },
             ],
             sources: [
                 {
@@ -602,20 +518,6 @@ export const EN_MODULO_26: EnglishModuleTranslation = {
                 'Specific subject stated',
                 'Handwritten signature present',
                 'Copy of the delegator’s document attached',
-            ],
-            faqs: [
-                {
-                    q: '“Simple Delegations: How to Write Them”: when is it needed?',
-                    a: 'To collect post, documents at the town hall, or for simple procedures.',
-                },
-                {
-                    q: '“Simple Delegations: How to Write Them”: what is the commonest mistake to avoid?',
-                    a: 'Forgetting the copy of the delegator’s identity document.',
-                },
-                {
-                    q: '“Simple Delegations: How to Write Them”: what is the first step?',
-                    a: 'Write your details (delegator): name, surname, place and date of birth, tax code.',
-                },
             ],
             sources: [
                 {
@@ -657,20 +559,6 @@ export const EN_MODULO_26: EnglishModuleTranslation = {
                 'Handwritten signature added',
                 'Identity document ready to show or attach',
                 'Recipient confirmed as a public body or public service provider',
-            ],
-            faqs: [
-                {
-                    q: '“Self-Certifications: What They Are and How to Use Them”: when is it needed?',
-                    a: 'To declare residence, household status, education qualification or birth to public offices or public service providers.',
-                },
-                {
-                    q: '“Self-Certifications: What They Are and How to Use Them”: what is the commonest mistake to avoid?',
-                    a: 'Do not declare false information: it is a criminal offence.',
-                },
-                {
-                    q: '“Self-Certifications: What They Are and How to Use Them”: what is the first step?',
-                    a: 'Download a self-certification form (for example from the ANPR website or your municipality’s site).',
-                },
             ],
             sources: [
                 {

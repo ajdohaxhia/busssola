@@ -29,9 +29,9 @@ export const CIVIC_PROCEDURES: CivicProcedureItem[] = [
             'Mi hanno rubato il portafoglio con la CIE',
             'La mia carta d’identità è scaduta o scade a breve',
         ],
-        firstAction: 'In caso di furto o smarrimento: fai subito denuncia ai Carabinieri o alla Polizia di Stato (anche online con pre-denuncia). Se è solo scaduta, puoi richiedere il rinnovo già nei 180 giorni prima della scadenza.',
+        firstAction: 'In caso di furto o smarrimento: fai subito denuncia ai Carabinieri o alla Polizia di Stato (anche online con pre-denuncia). Poi blocca la CIE chiamando l’800 098558. Se sta solo per scadere, puoi rinnovarla da 180 giorni prima della scadenza.',
         estimatedTime: 'Appuntamento in Comune: 15 minuti. Consegna a casa: 6 giorni lavorativi.',
-        cost: 'Circa 22,21€ per rilascio ordinario (circa 27,37€ per duplicato a seguito di smarrimento/deterioramento).',
+        cost: '16,79 euro, più i diritti fissi e di segreteria se il Comune li prevede.',
         documentsNeeded: [
             'Originale della denuncia di furto/smarrimento resa alle Forze dell’Ordine',
             'Una fototessera recente su sfondo chiaro (formato cartaceo o su chiavetta USB)',

@@ -1,5 +1,7 @@
 import { JsonLd } from '@/components/seo/JsonLd'
 import { absoluteUrl, breadcrumbStructuredData } from '@/lib/seo-core'
+import { LIFE_HACKS } from '@/data/life-hacks'
+import { tipCards } from '@/lib/tipCards'
 import { TipsCatalogClient } from './TipsCatalogClient'
 
 export default function TipsPage() {
@@ -23,7 +25,7 @@ export default function TipsPage() {
     return (
         <>
             <JsonLd data={schema} />
-            <TipsCatalogClient />
+            <TipsCatalogClient tips={tipCards(LIFE_HACKS)} />
         </>
     )
 }

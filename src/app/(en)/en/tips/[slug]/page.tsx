@@ -4,7 +4,7 @@ import { JsonLd } from '@/components/seo/JsonLd'
 import { absoluteUrl } from '@/lib/seo-core'
 import { buildSeoMetadata, CREATOR_URL, DEFAULT_OG_IMAGE, SITE_URL } from '@/lib/seo'
 import { getEnglishTipByEnSlug, getPublishedEnglishTips } from '@/data/en/tips'
-import TipDetailClient from '@/app/(it)/tips/[slug]/TipDetailClient'
+import { TipDetail } from '@/components/tips/TipDetail'
 
 interface PageProps {
     params: Promise<{ slug: string }>
@@ -27,7 +27,6 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
         publishedTime: hack.lastReviewedAt,
         modifiedTime: hack.lastReviewedAt,
         locale: 'en',
-        keywords: [hack.title, hack.category, hack.benefit, ...(hack.badges as string[])],
     })
 }
 
@@ -80,7 +79,7 @@ export default async function EnglishTipDetailPage({ params }: PageProps) {
     return (
         <>
             <JsonLd data={tipStructuredData(hack) as Record<string, unknown>} />
-            <TipDetailClient hack={hack} locale="en" />
+            <TipDetail hack={hack} locale="en" />
         </>
     )
 }

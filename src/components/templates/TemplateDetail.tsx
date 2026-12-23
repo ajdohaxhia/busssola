@@ -1,16 +1,15 @@
-'use client'
-
-import { useState } from 'react'
-import { CheckSquare, ExternalLink, Printer } from 'lucide-react'
+import { CheckSquare, ExternalLink } from 'lucide-react'
 import type { CivicTemplate } from '@/types'
 import { OFFICIAL_SOURCES } from '@/data/officialSources'
-import { Button } from '@/components/ui/Button'
+import { AiNote } from '@/components/ui/AiNote'
+import { PrintKitButton, TemplateChecklist } from '@/components/templates/TemplateActions'
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs'
 import { LocalizedLink } from '@/components/ui/LocalizedLink'
+import { formatDay } from '@/lib/formatDate'
 import type { Locale } from '@/i18n/locales'
 import { EN_OFFICIAL_SOURCE_LABELS } from '@/data/en/types'
 
-export default function TemplateDetailClient({
+export function TemplateDetail({
     tpl,
     locale = 'it',
 }: {
@@ -18,8 +17,6 @@ export default function TemplateDetailClient({
     locale?: Locale
 }) {
     const isEn = locale === 'en'
-    const [done, setDone] = useState<Record<string, boolean>>({})
-    const toggle = (key: string) => setDone((s) => ({ ...s, [key]: !s[key] }))
 
     return (
         <article className="max-w-3xl mx-auto py-8 space-y-10 print:max-w-none">
@@ -27,9 +24,7 @@ export default function TemplateDetailClient({
                 <LocalizedLink routeKey="templates" locale={locale} className="text-sm font-semibold text-primary">
                     {isEn ? '← All document kits' : '← Tutti i modelli'}
                 </LocalizedLink>
-                <Button variant="outline" size="sm" onClick={() => window.print()}>
-                    <Printer className="w-4 h-4 mr-2" /> {isEn ? 'Print kit' : 'Stampa kit'}
-                </Button>
+                <PrintKitButton label={isEn ? 'Print kit' : 'Stampa kit'} />
             </div>
             <Breadcrumbs
                 items={[
@@ -45,6 +40,7 @@ export default function TemplateDetailClient({
                 <p className="text-sm text-muted">
                     {isEn ? `When to use it: ${tpl.whenToUse}` : `Quando usarlo: ${tpl.whenToUse}`}
                 </p>
+                <AiNote />
             </header>
             <p className="text-sm border border-warning/30 bg-warning-bg rounded-xl p-4">{tpl.disclaimer}</p>
             {isEn && tpl.courtesyOfficeNote && (
@@ -58,16 +54,7 @@ export default function TemplateDetailClient({
                 <h2 className="text-2xl font-display font-semibold">
                     {isEn ? 'Documents to gather' : 'Documenti da riunire'}
                 </h2>
-                <ul className="space-y-2">
-                    {tpl.documents.map((d) => (
-                        <li key={d}>
-                            <label className="flex gap-3 items-start">
-                                <input type="checkbox" checked={!!done[d]} onChange={() => toggle(d)} className="mt-1" />
-                                <span>{d}</span>
-                            </label>
-                        </li>
-                    ))}
-                </ul>
+                <TemplateChecklist documents={tpl.documents} />
             </section>
             <section className="space-y-3">
                 <h2 className="text-2xl font-display font-semibold">{isEn ? 'Steps' : 'Passi'}</h2>
@@ -114,7 +101,7 @@ export default function TemplateDetailClient({
                                 {s.title} ({s.organization})
                             </a>
                             <span className="text-muted">
-                                {isEn ? ` · checked ${s.lastCheckedAt}` : ` · verificato ${s.lastCheckedAt}`}
+                                {isEn ? ` · checked ${formatDay(s.lastCheckedAt, 'en')}` : ` · verificato il ${formatDay(s.lastCheckedAt)}`}
                             </span>
                         </li>
                     ))}

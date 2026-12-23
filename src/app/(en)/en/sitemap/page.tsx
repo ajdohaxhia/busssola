@@ -9,7 +9,6 @@ export const metadata: Metadata = buildSeoMetadata({
     description: EN_SITEMAP_PAGE.seoDescription,
     path: STATIC_ROUTES.sitemap.en,
     locale: 'en',
-    keywords: EN_SITEMAP_PAGE.keywords,
 })
 
 export default function EnglishSitemapPage() {

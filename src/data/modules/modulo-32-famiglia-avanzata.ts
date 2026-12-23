@@ -213,7 +213,7 @@ export const modulo_32_famiglia_avanzata: Module = {
                 ],
                 faqs: [
                     { q: 'Quanto spetta?', a: '60 euro per ogni mese, o frazione di mese, di lavoro nel 2026, fino a 12 mensilità e 720 euro.' },
-                    { q: 'Che cosa succede se non faccio domanda entro il 31 dicembre 2026?', a: 'Le mensilità del 2026 vanno chieste entro quella data (31 gennaio 2027 solo se i requisiti arrivano a dicembre). Per il 2027 il disegno di legge di bilancio propone nuove regole, non ancora approvate.' },
+                    { q: 'Che cosa succede se non faccio domanda entro il 31 dicembre 2026?', a: 'Le mensilità del 2026 vanno chieste entro quella data (31 gennaio 2027 solo se i requisiti arrivano a dicembre). Per il 2027 la legge di bilancio approvata dalla Camera, ora al Senato, prevede 100 euro al mese con nuove regole: non è ancora in vigore.' },
                     { q: 'Cosa succede se ho un solo figlio?', a: 'La misura richiede un minimo di due figli a carico. Per il primo figlio sono comunque attivi l’Assegno Unico Universale e il Bonus Asilo Nido.' },
                 ],
                 officialLinksV2: [

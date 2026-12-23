@@ -7,22 +7,17 @@ import {
     ShieldCheck,
 } from 'lucide-react'
 import { PageHeader } from '@/components/ui/PageHeader'
+import { Disclaimers } from '@/components/ui/Disclaimers'
+import { AiNote } from '@/components/ui/AiNote'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { buildSeoMetadata } from '@/lib/seo'
+
+const CHECKED_AT = '2026-12-21'
 
 export const metadata = buildSeoMetadata({
     title: 'Modello F24 acconti: codici tributo e ravvedimento',
     description: 'Guida pratica alla compilazione del Modello F24 per gli acconti IRPEF, forfettari e cedolare secca: codici 4034, 1791, metodo storico vs previsionale e ravvedimento operoso.',
     path: '/guide/f24-acconti/',
-    keywords: [
-        'modello f24 acconti',
-        'codice tributo 4034',
-        'codice tributo 1791',
-        'compilazione f24 sezione erario',
-        'metodo storico vs previsionale acconto',
-        'ravvedimento operoso secondo acconto',
-        'sanzioni ravvedimento f24 2026',
-    ],
 })
 
 const TAX_CODES = [
@@ -135,7 +130,9 @@ export default function F24AccontiGuidePage() {
                 icon={FileText}
                 title="Modello F24 Acconti: Codici Tributo, Compilazione e Rateizzazione"
                 description="Come compilare la Sezione Erario del Modello F24 per versare il secondo acconto di imposte, forfettari e cedolare secca. Differenza tra metodo storico e previsionale, versamento in unica soluzione e calcolo del ravvedimento operoso."
-            />
+            >
+                <AiNote checkedAt={CHECKED_AT} />
+            </PageHeader>
 
             {/* Quick summary alert */}
             <div className="bg-surface border border-border rounded-xl p-5 shadow-sm flex flex-col md:flex-row gap-4 items-start md:items-center justify-between">
@@ -316,6 +313,8 @@ export default function F24AccontiGuidePage() {
                     Vai al Modulo Fisco Completo ↗
                 </Link>
             </div>
+
+            <Disclaimers ids={['finanza', 'legale']} />
         </div>
     )
 }

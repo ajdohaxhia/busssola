@@ -21,7 +21,7 @@ export const modulo_31_disabilita_legge_104: Module = {
             level: 'base',
             estimatedMinutes: 16,
             mainEntity: 'INPS',
-            summary: 'Fino al 31 dicembre 2026, nelle province fuori dalla sperimentazione, il certificato introduttivo va abbinato alla domanda telematica INPS. Dal 1° gennaio 2027 basta il nuovo certificato inviato dal medico. Segue l’accertamento sanitario. Non è una procedura d’emergenza.',
+            summary: 'Fino al 31 dicembre 2026, nelle province fuori dalla sperimentazione, il certificato medico va abbinato alla domanda INPS. Dal 1° gennaio 2027 basta il nuovo certificato inviato dal medico.',
             whatToPrepare: [
                 'La ricevuta del certificato medico introduttivo con il numero del certificato: chiedila al medico',
                 'SPID o CIE se presenti tu la domanda; la delega INPS se la presenta un familiare per te',

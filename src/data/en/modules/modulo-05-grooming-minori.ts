@@ -63,20 +63,6 @@ export const EN_MODULO_05: EnglishModuleTranslation = {
                 'Telefono Azzurro (114 Childhood Emergency Service)',
             ],
             checklist: ['Watch for changes', 'No direct confrontation', 'Screenshot the evidence', 'Call 114/the police'],
-            faqs: [
-                {
-                    q: '“The Stages of Online Grooming”: what is the commonest mistake to avoid?',
-                    a: 'Do not reply on the child’s behalf to “flush out” the adult: it is dangerous and legally useless.',
-                },
-                {
-                    q: '“The Stages of Online Grooming”: who can I ask for help?',
-                    a: 'You can turn to: the Polizia Postale (commissariatodips.it); Save the Children Italia; Telefono Azzurro (114 Childhood Emergency Service) — especially as soon as you have the slightest suspicion that an adult is speaking inappropriately with a child.',
-                },
-                {
-                    q: '“The Stages of Online Grooming”: what is the first step?',
-                    a: 'If you suspect grooming, do not confront the groomer: they could disappear and delete the evidence.',
-                },
-            ],
             sources: [
                 {
                     title: 'Online grooming: understanding and prevention',
@@ -137,20 +123,6 @@ export const EN_MODULO_05: EnglishModuleTranslation = {
             ],
             whoCanHelp: ['Telefono Azzurro (19696)', 'Generazioni Connesse', 'Polizia Postale'],
             checklist: ['Parental controls on', 'No chats with strangers', 'Gifts not allowed', 'Gaming in the shared room'],
-            faqs: [
-                {
-                    q: '“Gaming Dangers: More Than a Game”: what is the commonest mistake to avoid?',
-                    a: 'Do not blame the child for accepting gifts: the predator counts on their sense of guilt to keep them silent.',
-                },
-                {
-                    q: '“Gaming Dangers: More Than a Game”: who can I ask for help?',
-                    a: 'You can turn to: Telefono Azzurro (19696); Generazioni Connesse; the Polizia Postale — especially if you discover that the child has sent real photos or given out their home address.',
-                },
-                {
-                    q: '“Gaming Dangers: More Than a Game”: what is the first step?',
-                    a: 'Disable voice chat with strangers in the game settings (parental controls).',
-                },
-            ],
             sources: [
                 {
                     title: 'Grooming in video games: a guide for parents',

@@ -338,22 +338,6 @@ export const modulo_12_lavoro_diritti: Module = {
             ],
             faqs: [
                 {
-                    q: '«Malattia e certificato medico»: quanto tempo serve?',
-                    a: 'Tempi indicativi: 1 ora (per la visita).'
-                },
-                {
-                    q: '«Malattia e certificato medico»: quanto costa?',
-                    a: 'Gratuito (visita medica di base).'
-                },
-                {
-                    q: '«Malattia e certificato medico»: qual è l’errore più comune da evitare?',
-                    a: 'Dimenticare di avvisare il datore via mail o telefono.'
-                },
-                {
-                    q: '«Malattia e certificato medico»: cosa devo avere a portata di mano?',
-                    a: 'Tessera Sanitaria; indirizzo completo di reperibilità; stato di malattia.'
-                },
-                {
                     q: 'Devo mandare il certificato cartaceo al datore di lavoro?',
                     a: 'Di regola no: il certificato è telematico e il datore vede l\'attestato, senza diagnosi, tramite il numero di protocollo (PUC) sul portale INPS.'
                 },

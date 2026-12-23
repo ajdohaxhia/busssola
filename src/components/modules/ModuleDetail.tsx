@@ -1,33 +1,14 @@
-'use client'
-
-import { useState } from 'react'
-import { motion, Variants } from 'framer-motion'
-import { Module } from '@/types'
-import {
-    Play, Clock,
-    ShieldAlert, Users, CheckCircle,
-    ShieldCheck, AlertTriangle, Landmark, Compass, ArrowRight, Search, FileText,
-} from 'lucide-react'
-import { useGameStore } from '@/store/useGameStore'
+import type { Module } from '@/types'
+import { AiNote } from '@/components/ui/AiNote'
+import { AlertTriangle, ArrowRight, Clock, FileText, Landmark, ShieldAlert, Users } from 'lucide-react'
 import { Badge } from '@/components/ui/Badge'
-import { Button } from '@/components/ui/Button'
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs'
-import { SearchBox } from '@/components/ui/SearchBox'
 import { LocalizedLink } from '@/components/ui/LocalizedLink'
+import { ModuleLessonList, ModuleStart } from '@/components/modules/ModuleActions'
 import { lessonPath } from '@/lib/lessonPath'
+import { displayModuleTitle } from '@/lib/moduleTitle'
 import type { Locale } from '@/i18n/locales'
 import type { EnglishModuleTranslation } from '@/data/en/types'
-import { resolvePathForLocale, STATIC_ROUTES } from '@/i18n/routes'
-
-const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: { opacity: 1, transition: { staggerChildren: 0.05 } },
-}
-
-const itemVariants: Variants = {
-    hidden: { y: 10, opacity: 0 },
-    visible: { y: 0, opacity: 1, transition: { type: 'spring', stiffness: 100, damping: 15 } },
-}
 
 interface RelatedTemplateCard {
     slug: string
@@ -37,7 +18,7 @@ interface RelatedTemplateCard {
     estimatedMinutes: number
 }
 
-interface ModuleDetailClientProps {
+interface ModuleDetailProps {
     currentModule: Module
     locale?: Locale
     enTranslation?: EnglishModuleTranslation
@@ -45,21 +26,15 @@ interface ModuleDetailClientProps {
     relatedTemplates?: RelatedTemplateCard[]
 }
 
-export default function ModuleDetailClient({
+/** Pagina di un modulo. È un componente server: al browser arrivano l’elenco delle guide e l’avanzamento. */
+export function ModuleDetail({
     currentModule,
     locale = 'it',
     enTranslation,
     publishedEnLessonIds,
     relatedTemplates = [],
-}: ModuleDetailClientProps) {
+}: ModuleDetailProps) {
     const isEn = locale === 'en'
-    const { modules: progress } = useGameStore()
-    const moduleProgress = currentModule
-        ? progress[currentModule.id] || { completed: false, lastPlayed: null, lessonsViewed: [] }
-        : { completed: false, lastPlayed: null, lessonsViewed: [] }
-
-    const [lessonSearch, setLessonSearch] = useState('')
-
     const basePublishedLessons = currentModule.lessons.filter(
         (l) => l.status === 'published' && l.qualityGatePassed,
     )
@@ -83,36 +58,14 @@ export default function ModuleDetailClient({
             .filter((x) => Boolean(x.summary))
         : []
 
-    const filteredLessons = publishedLessons.filter((l) =>
-        l.title.toLowerCase().includes(lessonSearch.toLowerCase()),
-    )
-
-    const progressPercent = moduleProgress.completed
-        ? 100
-        : publishedLessons.length > 0
-          ? Math.min(
-                100,
-                ((moduleProgress.lessonsViewed?.filter((id) =>
-                    publishedLessons.some((pl) => pl.id === id),
-                ).length || 0) /
-                    publishedLessons.length) *
-                    100,
-            )
-          : 0
-
     const isSos = currentModule.category === 'emergenze'
     const totalMinutes = publishedLessons.reduce((acc, l) => acc + (l.estimatedMinutes || 5), 0)
     const moduleDifficulty = currentModule.difficulty ?? 'base'
-    const difficultyLabel = isEn
-        ? moduleDifficulty === 'base'
-            ? 'beginner'
-            : moduleDifficulty === 'intermedia'
-              ? 'intermediate'
-              : 'advanced'
-        : moduleDifficulty
+    const levelLabel = (level: string) =>
+        isEn ? (level === 'base' ? 'beginner' : level === 'intermedia' ? 'intermediate' : 'advanced') : level
     const displayTitle = isEn && enTranslation
         ? enTranslation.title
-        : currentModule.title.replace(/Modulo \d+[b]?:\s*/i, '')
+        : displayModuleTitle(currentModule.title)
 
     const categoryLabels: Record<string, string> = isEn
         ? {
@@ -179,12 +132,14 @@ export default function ModuleDetailClient({
 
     const breadcrumbs = isEn
         ? [
-              { label: 'Guides', href: STATIC_ROUTES.guides.en },
+              { label: 'Guides', href: '/moduli/' },
               { label: displayTitle, href: '#' },
           ]
         : [
-              { label: 'Catalogo', href: '/moduli' },
-              { label: categoryName, href: `/moduli?cat=${currentModule.category}` },
+              { label: 'Guide', href: '/moduli/' },
+              ...(currentModule.category
+                  ? [{ label: categoryName, href: `/moduli/categoria/${currentModule.category}/` }]
+                  : []),
               { label: displayTitle, href: '#' },
           ]
 
@@ -193,12 +148,7 @@ export default function ModuleDetailClient({
             <Breadcrumbs items={breadcrumbs} />
 
             {/* OVERVIEW HERO */}
-            <motion.header
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6 }}
-                className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12"
-            >
+            <header className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
                 {/* Left Col: Main Info */}
                 <div className="flex flex-col justify-center space-y-6 text-left lg:col-span-7">
                     {isSos && (
@@ -227,10 +177,7 @@ export default function ModuleDetailClient({
                     <div className="space-y-4">
                         <div className="flex flex-wrap items-center gap-2">
                             <Badge variant="muted" className="px-2.5 py-1 font-medium capitalize tracking-normal">
-                                {difficultyLabel}
-                            </Badge>
-                            <Badge variant="outline" className="flex items-center gap-1.5 border-accent-border bg-accent-bg px-2.5 py-1 font-medium normal-case tracking-normal text-accent">
-                                <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" /> {isEn ? 'Verified' : 'Verificato'}
+                                {levelLabel(moduleDifficulty)}
                             </Badge>
                         </div>
 
@@ -240,50 +187,20 @@ export default function ModuleDetailClient({
                         <p className="max-w-2xl text-lg md:text-xl leading-relaxed text-secondary">
                             {isEn && enTranslation ? enTranslation.description : currentModule.description}
                         </p>
-                        {isEn && (
-                            <div className="space-y-1 rounded-lg border border-border bg-surface px-4 py-3 text-xs text-muted">
-                                <p className="font-semibold text-foreground">
-                                    This is a courtesy translation. The official Italian sources prevail.
-                                </p>
-                                <p>
-                                    Busssola is an independent civic guide and does not replace official Public Administration counters or professional legal assistance.
-                                </p>
-                            </div>
-                        )}
+                        <AiNote />
                     </div>
 
                     <div className="flex flex-wrap items-center gap-3">
                         {publishedLessons.length > 0 ? (
-                            <Button asChild>
-                                <LocalizedLink href={lessonPath(currentModule.id, publishedLessons[0])} locale={locale}>
-                                    <Play className="mr-2 h-4 w-4 fill-current" aria-hidden="true" />
-                                    {(moduleProgress.lessonsViewed?.length || 0) > 0
-                                        ? isEn
-                                            ? 'Resume'
-                                            : 'Riprendi'
-                                        : isEn
-                                          ? 'Start Now'
-                                          : 'Inizia Ora'}
-                                </LocalizedLink>
-                            </Button>
+                            <ModuleStart
+                                moduleId={currentModule.id}
+                                firstHref={lessonPath(currentModule.id, publishedLessons[0])}
+                                lessonIds={publishedLessons.map((l) => l.id)}
+                            />
                         ) : (
                             <div className="flex items-center gap-2 rounded-lg border border-dashed border-border bg-surface-muted px-4 py-3 text-sm font-medium text-secondary">
                                 <AlertTriangle className="h-4 w-4 shrink-0" aria-hidden="true" />{' '}
                                 {isEn ? 'Module under source review' : 'Modulo in fase di revisione'}
-                            </div>
-                        )}
-
-                        {progressPercent > 0 && (
-                            <div className="flex flex-col gap-1 rounded-lg border border-border bg-surface px-4 py-2">
-                                <span className="text-xs font-semibold text-muted">
-                                    {isEn ? 'Progress' : 'Progresso'}
-                                </span>
-                                <div className="flex items-center gap-3">
-                                    <div className="h-1.5 w-32 overflow-hidden rounded-full bg-border text-left">
-                                        <div className="h-full bg-accent" style={{ width: `${progressPercent}%` }} />
-                                    </div>
-                                    <span className="text-sm font-semibold text-foreground">{Math.round(progressPercent)}%</span>
-                                </div>
                             </div>
                         )}
                     </div>
@@ -334,106 +251,19 @@ export default function ModuleDetailClient({
                         </ul>
                     </div>
                 </div>
-            </motion.header>
+            </header>
 
-            {/* LESSONS LIST */}
-            <motion.section
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.2 }}
-                className="space-y-6"
-            >
-                <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
-                    <div className="space-y-1 text-left">
-                        <h2 className="text-2xl md:text-3xl font-display font-semibold tracking-tight text-foreground">
-                            {isEn ? 'Step-by-step guides' : 'Piano delle guide'}
-                        </h2>
-                        <p className="text-secondary">
-                            {isEn
-                                ? 'Follow in order or search for a specific procedure.'
-                                : "Segui l'ordine cronologico o cerca una scheda specifica."}
-                        </p>
-                    </div>
-
-                    <div className="w-full md:w-80">
-                        <SearchBox
-                            value={lessonSearch}
-                            onChange={setLessonSearch}
-                            placeholder={isEn ? 'Search within this module…' : 'Cerca nella guida...'}
-                        />
-                    </div>
-                </div>
-
-                <motion.div
-                    variants={containerVariants}
-                    initial="hidden"
-                    animate="visible"
-                    className="grid grid-cols-1 gap-3 md:grid-cols-2"
-                >
-                    {filteredLessons.length > 0 ? (
-                        filteredLessons.map((lesson, idx) => {
-                            const isLessonCompleted = (moduleProgress.lessonsViewed || []).includes(lesson.id)
-                            const levelLabel = isEn
-                                ? lesson.level === 'base'
-                                    ? 'beginner'
-                                    : lesson.level === 'intermedia'
-                                      ? 'intermediate'
-                                      : 'advanced'
-                                : lesson.level
-                            return (
-                                <motion.div variants={itemVariants} key={lesson.id}>
-                                    <LocalizedLink
-                                        href={lessonPath(currentModule.id, lesson)}
-                                        locale={locale}
-                                        className="group block h-full rounded-xl border border-border bg-surface p-4 transition-colors hover:border-foreground/30 md:p-5"
-                                    >
-                                        <div className="flex items-start gap-4 text-left">
-                                            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-foreground text-sm font-semibold text-background">
-                                                {idx + 1}
-                                            </span>
-                                            <div className="min-w-0 flex-1 space-y-2">
-                                                <div className="flex items-start justify-between gap-3 text-left">
-                                                    <h3 className="text-lg font-display font-semibold leading-snug text-foreground group-hover:underline underline-offset-4">
-                                                        {lesson.title}
-                                                    </h3>
-                                                    {isLessonCompleted && (
-                                                        <div className="shrink-0 rounded-full bg-success-bg p-1 text-success">
-                                                            <CheckCircle className="h-4 w-4" aria-hidden="true" />
-                                                        </div>
-                                                    )}
-                                                </div>
-                                                <p className="line-clamp-2 text-sm leading-relaxed text-secondary">
-                                                    {lesson.summary}
-                                                </p>
-                                                <div className="flex flex-wrap items-center gap-x-4 gap-y-1 pt-1 text-xs text-muted">
-                                                    <span className="inline-flex items-center gap-1.5">
-                                                        <Clock className="h-3.5 w-3.5" aria-hidden="true" /> {lesson.estimatedMinutes} min
-                                                    </span>
-                                                    <span className="inline-flex items-center gap-1.5 capitalize">
-                                                        <Compass className="h-3.5 w-3.5" aria-hidden="true" /> {levelLabel}
-                                                    </span>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </LocalizedLink>
-                                </motion.div>
-                            )
-                        })
-                    ) : (
-                        <div className="col-span-full rounded-xl border border-dashed border-border bg-surface px-6 py-12 text-center">
-                            <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-surface-muted text-muted">
-                                <Search className="h-5 w-5" aria-hidden="true" />
-                            </div>
-                            <h3 className="text-lg font-display font-semibold text-foreground">
-                                {isEn ? 'No guides found' : 'Nessuna scheda trovata'}
-                            </h3>
-                            <p className="mt-1 text-sm text-secondary">
-                                {isEn ? 'Try adjusting your search terms.' : 'Prova a cambiare i termini della ricerca.'}
-                            </p>
-                        </div>
-                    )}
-                </motion.div>
-            </motion.section>
+            <ModuleLessonList
+                moduleId={currentModule.id}
+                lessons={publishedLessons.map((l) => ({
+                    id: l.id,
+                    href: lessonPath(currentModule.id, l),
+                    title: l.title,
+                    summary: l.summary,
+                    estimatedMinutes: l.estimatedMinutes,
+                    levelLabel: levelLabel(l.level),
+                }))}
+            />
 
             {/* Held-back lessons available in Italian while official source review is completed */}
             {isEn && italianOnlyLessons.length > 0 && (
@@ -474,23 +304,20 @@ export default function ModuleDetailClient({
                         Related Document Kits
                     </h2>
                     <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-                        {relatedTemplates.map((tpl) => {
-                            const href = resolvePathForLocale(`/modelli/${tpl.slug}/`, 'en').href
-                            return (
-                                <LocalizedLink
-                                    key={tpl.slug}
-                                    href={href}
-                                    locale="en"
-                                    className="group block space-y-1.5 rounded-xl border border-border bg-surface p-4 transition-colors hover:border-foreground/30 md:p-5"
-                                >
-                                    <p className="text-xs font-semibold text-accent">
-                                        {tpl.shortTitle} · {tpl.estimatedMinutes} min
-                                    </p>
-                                    <h3 className="text-lg font-display font-semibold leading-snug text-foreground group-hover:underline underline-offset-4">{tpl.title}</h3>
-                                    <p className="text-sm text-secondary">{tpl.summary}</p>
-                                </LocalizedLink>
-                            )
-                        })}
+                        {relatedTemplates.map((tpl) => (
+                            <LocalizedLink
+                                key={tpl.slug}
+                                href={`/modelli/${tpl.slug}/`}
+                                locale="en"
+                                className="group block space-y-1.5 rounded-xl border border-border bg-surface p-4 transition-colors hover:border-foreground/30 md:p-5"
+                            >
+                                <p className="text-xs font-semibold text-accent">
+                                    {tpl.shortTitle} · {tpl.estimatedMinutes} min
+                                </p>
+                                <h3 className="text-lg font-display font-semibold leading-snug text-foreground group-hover:underline underline-offset-4">{tpl.title}</h3>
+                                <p className="text-sm text-secondary">{tpl.summary}</p>
+                            </LocalizedLink>
+                        ))}
                     </div>
                 </section>
             )}

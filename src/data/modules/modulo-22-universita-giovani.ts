@@ -536,71 +536,102 @@ export const modulo_22_universita_giovani: Module = {
         {
             id: 'garanzia-giovani-orientamento',
             slug: 'garanzia-giovani-come-iscriversi',
-            title: 'Garanzia Giovani',
+            title: 'Garanzia Giovani: cosa resta oggi e a chi rivolgersi',
             mainEntity: 'Ministero del Lavoro',
             category: 'lavoro',
             audience: ['studenti', 'lavoratori'],
             level: 'base',
             estimatedMinutes: 6,
-            summary: 'Il programma europeo per favorire l\'occupazione dei giovani sotto i 30 (o 35) anni.',
+            summary: 'Il programma italiano Garanzia Giovani è concluso. L’aiuto europeo per chi ha meno di 30 anni resta e passa dal Centro per l’Impiego.',
             status: 'published',
             qualityGatePassed: true,
-            lastReviewedAt: '2026-05-16',
-            synthesis: 'Garanzia Giovani (Youth Guarantee) offre corsi di formazione, tirocini retribuiti e incentivi per l\'assunzione. Si rivolge ai NEET (giovani che non studiano e non lavorano).',
-            prerequisites: ['Età tra 15 e 29 anni (esteso a 34 in alcune regioni)', 'Essere disoccupati o non frequentare corsi di studio'],
-            whenToDo: 'Subito dopo aver terminato gli studi se non si trova occupazione.',
+            lastReviewedAt: '2026-12-23',
+            synthesis: 'Il programma italiano «Garanzia Giovani» del periodo 2014-2020 è concluso. Resta la Garanzia per i giovani dell’Unione europea: chi ha meno di 30 anni dovrebbe ricevere un’offerta di lavoro, studio, apprendistato o tirocinio entro quattro mesi dalla fine degli studi o dalla perdita del lavoro. In Italia il primo passo è il Centro per l’Impiego.',
+            prerequisites: [
+                'Avere meno di 30 anni',
+                'Non lavorare e non seguire studi o corsi',
+            ],
+            whenToDo: 'Appena finisci gli studi o perdi il lavoro.',
             doNow: [
-                'Iscriviti online sul portale SIISL (siisl.lavoro.gov.it) o sul sito regionale dedicato.',
-                'Recati al Centro per l\'Impiego per il "colloquio di profilazione".',
-                'Firma il "Patto di Servizio Personalizzato".',
-                'Scegli tra le misure disponibili: formazione, tirocinio, supporto all\'autoimprenditorialità.',
-                'Monitora le offerte di lavoro dedicate nel portale.'
+                'Fai la DID, la dichiarazione con cui dici di essere subito disponibile a lavorare: online sul portale delle politiche attive del Ministero del Lavoro o al Centro per l’Impiego.',
+                'Prendi appuntamento con il Centro per l’Impiego della tua zona.',
+                'Al colloquio racconta studi, esperienze e che lavoro cerchi. Poi firma il patto di servizio.',
+                'Chiedi quali corsi, tirocini e apprendistati ci sono ora nella tua Regione per chi ha meno di 30 anni.',
+                'Se vuoi, cerca anche all’estero con EURES, il servizio europeo per il lavoro.',
             ],
             steps: [
-                'Iscriviti online sul portale SIISL (siisl.lavoro.gov.it) o sul sito regionale dedicato.',
-                'Recati al Centro per l\'Impiego per il "colloquio di profilazione".',
-                'Firma il "Patto di Servizio Personalizzato".',
-                'Scegli tra le misure disponibili: formazione, tirocinio, supporto all\'autoimprenditorialità.',
-                'Monitora le offerte di lavoro dedicate nel portale.'
+                'Fai la DID, la dichiarazione con cui dici di essere subito disponibile a lavorare: online sul portale delle politiche attive del Ministero del Lavoro o al Centro per l’Impiego.',
+                'Prendi appuntamento con il Centro per l’Impiego della tua zona.',
+                'Al colloquio racconta studi, esperienze e che lavoro cerchi. Poi firma il patto di servizio.',
+                'Chiedi quali corsi, tirocini e apprendistati ci sono ora nella tua Regione per chi ha meno di 30 anni.',
+                'Se vuoi, cerca anche all’estero con EURES, il servizio europeo per il lavoro.',
             ],
             dontDo: [
-                'Non rifiutare più di un\'offerta congrua: potresti perdere lo status di beneficiario del programma.',
-                'Non dimenticare di aggiornare i tuoi recapiti sul portale.'
+                'Non pagare chi promette di iscriverti a Garanzia Giovani: il Centro per l’Impiego è gratuito.',
+                'Non saltare gli appuntamenti: se ricevi la NASpI puoi perdere una parte dei soldi.',
             ],
             commonErrors: [
-                'Pensare che sia un sussidio economico diretto (è un pacchetto di servizi, non un assegno).',
-                'Iscriversi mentre si è ancora studenti (verresti scartato automaticamente dai controlli).'
+                'Cercare le iscrizioni al vecchio programma, che è concluso.',
+                'Pensare che sia un assegno: è un aiuto per trovare lavoro o formazione.',
             ],
             askHelpWhen: [
-                'Se dopo 4 mesi dall\'iscrizione non sei ancora stato contattato per il primo colloquio.',
-                'Se hai problemi con l\'accesso al portale SIISL.'
+                'Se dopo quattro mesi non hai ricevuto nessuna proposta.',
+                'Se non riesci a fare la DID online.',
             ],
             whoCanHelp: [
                 'Centro per l\'Impiego (CPI)',
                 'Agenzie per il lavoro accreditate',
                 'Informagiovani'
             ],
-            whereToDo: 'Online (SIISL) e Centro per l\'Impiego territoriale.',
-            timeToComplete: '15 minuti per l\'iscrizione online.',
-            practicalDisclaimer: 'Il programma è finanziato dall\'Unione Europea e gestito dalle singole Regioni.',
+            whereToDo: 'Al Centro per l’Impiego; la DID si può fare anche online.',
+            timeToComplete: 'La proposta dovrebbe arrivare entro quattro mesi.',
+            practicalDisclaimer: 'Corsi, tirocini e requisiti cambiano da Regione a Regione.',
             sources: [
                 {
-                    title: 'Garanzia Giovani Italia',
-                    organization: 'Ministero del Lavoro',
-                    url: 'https://www.lavoro.gov.it/',
+                    title: 'Garanzia Giovani: il programma 2014-2020 e la relazione finale',
+                    organization: 'Ministero del Lavoro e delle Politiche Sociali',
+                    url: 'https://lavoro.gov.it/temi-e-priorita/europa-e-fondi-europei/focus-on/pon-iniziativa-occupazione-giovani-garanzia-giovani/pagine/default',
                     type: 'official',
-                    usedFor: 'Accesso al programma e regole.',
-                    lastCheckedAt: '2026-05-16'
-                }
+                    usedFor: 'Stato del programma italiano',
+                    lastCheckedAt: '2026-12-23',
+                },
+                {
+                    title: 'Garanzia per i giovani: come ricevere aiuto',
+                    organization: 'EURES, Unione europea',
+                    url: 'https://eures.europa.eu/get-career-support-when-you-need-it-most-2026-05-28_it',
+                    type: 'official',
+                    usedFor: 'Età, tempi e dove iscriversi',
+                    lastCheckedAt: '2026-12-23',
+                },
+                {
+                    title: 'Stato di disoccupazione e DID (decreto legislativo 150/2015, articolo 19)',
+                    organization: 'Normattiva',
+                    url: 'https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2015-09-14;150~art19',
+                    type: 'official',
+                    usedFor: 'Prima dichiarazione da fare',
+                    lastCheckedAt: '2026-12-23',
+                },
             ],
             checklist: [
-                'Iscrizione SIISL fatta',
-                'Colloquio CPI effettuato',
+                'DID fatta',
+                'Appuntamento al Centro per l’Impiego preso',
+                'Colloquio fatto',
                 'Patto di servizio firmato',
-                'Profilazione ottenuta',
-                'Corso o tirocinio scelto'
+                'Corso, tirocinio o offerta scelti',
             ],
-            relatedGlossaryTerms: ['NEET', 'DID (Dichiarazione di Immediata Disponibilità)', 'SIISL']
+            relatedGlossaryTerms: [
+                'DID (Dichiarazione di Immediata Disponibilità)',
+            ],
+            faqs: [
+                {
+                    q: 'Garanzia Giovani esiste ancora?',
+                    a: 'Il programma italiano no: il Ministero del Lavoro ha pubblicato la relazione finale il 3 agosto 2026. L’iniziativa europea «Garanzia per i giovani» c’è ancora e passa dai servizi pubblici per l’impiego.',
+                },
+                {
+                    q: 'Che cosa si può ottenere?',
+                    a: 'Un’offerta di lavoro, un apprendistato, un tirocinio o un percorso di studio o formazione. Non è un pagamento mensile.',
+                },
+            ],
         },
         {
             id: 'erasmus-documenti-base',

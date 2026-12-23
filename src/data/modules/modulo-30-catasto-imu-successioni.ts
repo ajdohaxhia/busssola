@@ -70,7 +70,7 @@ export const modulo_30_catasto_imu_successioni: Module = {
             faqs: [
                 { q: 'L’abitazione principale paga l’IMU?', a: 'Dipende da categoria catastale e regole nazionali/comunali. Per legge è esente l’abitazione principale non di lusso (categorie da A/2 ad A/7) in cui hai residenza anagrafica e dimora abituale, con al massimo 3 pertinenze, una per categoria C/2, C/6 e C/7; le categorie A/1, A/8 e A/9 pagano. Verifica sul Comune e sulla scheda MEF: Busssola non elenca esenzioni non lette sulla fonte ufficiale del tuo Comune.' },
                 { q: 'Chi paga in caso di comproprietà?', a: 'Di regola ciascun titolare per la propria quota, salvo quanto prevede il regolamento. Controlla visura e Comune.' },
-                { q: 'Ho saltato la scadenza: cosa faccio?', a: 'Paga appena puoi con il ravvedimento operoso, senza aspettare l’avviso di accertamento del Comune, che applica la sanzione piena. Con il ravvedimento la sanzione è ridotta (nei primi 14 giorni di ritardo 0,0833% al giorno) e si aggiungono gli interessi legali.' },
+                { q: 'Ho saltato la scadenza: cosa faccio?', a: 'Paga appena puoi con il ravvedimento operoso, senza aspettare l’avviso di accertamento del Comune, che applica la sanzione piena. Con il ravvedimento la sanzione è ridotta (nei primi 14 giorni di ritardo 0,0833% al giorno) e si aggiungono gli interessi legali: 1,6% l’anno fino al 31 dicembre 2026, 3,4% dal 1° gennaio 2027.' },
             ],
             officialLinksV2: [
                 ol('mefImu', 'Quadro nazionale IMU', []),

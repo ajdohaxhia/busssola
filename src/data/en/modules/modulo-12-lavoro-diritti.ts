@@ -51,12 +51,6 @@ export const EN_MODULO_12: EnglishModuleTranslation = {
                 'Report any abuse to the Ispettorato del Lavoro (labour inspectorate)',
             ],
             checklist: ['Training plan signed', 'Minimum allowance guaranteed', 'Insurance active', 'Tutor assigned'],
-            faqs: [
-                { q: '“Internships: minimum rights”: how long does it take?', a: 'Approximate time: 15 minutes.' },
-                { q: '“Internships: minimum rights”: how much does it cost?', a: 'Free.' },
-                { q: '“Internships: minimum rights”: what is the most common mistake to avoid?', a: 'Confusing an internship with a job (there is no right to paid holiday or sick pay).' },
-                { q: '“Internships: minimum rights”: what should I have to hand?', a: 'Individual training plan (PFI); internship agreement; start of an extracurricular internship.' },
-            ],
             sources: [{ title: 'State-Regions agreement on internships (in Italian)', organization: 'Conferenza Stato-Regioni', usedFor: 'Minimum requirements' }],
         },
         'documenti-colloquio-preparazione': {
@@ -114,24 +108,6 @@ export const EN_MODULO_12: EnglishModuleTranslation = {
                 'Clean folder organised',
                 'Working pen included',
                 'Venue address and interviewer’s name noted',
-            ],
-            faqs: [
-                {
-                    q: '“Preparing documents for a job interview”: how long does it take?',
-                    a: 'Indicative time: 30 minutes preparation.',
-                },
-                {
-                    q: '“Preparing documents for a job interview”: how much does it cost?',
-                    a: 'A few euros for printing.',
-                },
-                {
-                    q: '“Preparing documents for a job interview”: what is the most common mistake to avoid?',
-                    a: 'Bringing an outdated CV or one with typos.',
-                },
-                {
-                    q: '“Preparing documents for a job interview”: what should I have ready?',
-                    a: 'Printed copies of your updated CV; identity card and Codice Fiscale; certificates or diplomas if applicable; work portfolio if relevant.',
-                },
             ],
             sources: [
                 {
@@ -196,24 +172,6 @@ export const EN_MODULO_12: EnglishModuleTranslation = {
                 'Probation period length clear',
                 'Workplace address clearly stated',
             ],
-            faqs: [
-                {
-                    q: '“Employment contracts: what to check before signing”: how long does it take?',
-                    a: 'Indicative time: 20 minutes.',
-                },
-                {
-                    q: '“Employment contracts: what to check before signing”: how much does it cost?',
-                    a: 'Free.',
-                },
-                {
-                    q: '“Employment contracts: what to check before signing”: what is the most common mistake to avoid?',
-                    a: 'Signing without estimating what your monthly take-home pay will be.',
-                },
-                {
-                    q: '“Employment contracts: what to check before signing”: what should I have ready?',
-                    a: 'Identity document; Codice Fiscale; gross-to-net calculator; draft contract received.',
-                },
-            ],
             sources: [
                 {
                     title: 'Employment contract types (in Italian)',
@@ -274,24 +232,6 @@ export const EN_MODULO_12: EnglishModuleTranslation = {
                 'Union advice sought',
                 'Formal complaint prepared if required',
             ],
-            faqs: [
-                {
-                    q: '“Undeclared work (lavoro nero): guidance & help”: how long does it take?',
-                    a: 'Indicative time: 15 minutes.',
-                },
-                {
-                    q: '“Undeclared work (lavoro nero): guidance & help”: how much does it cost?',
-                    a: 'Free.',
-                },
-                {
-                    q: '“Undeclared work (lavoro nero): guidance & help”: what is the most common mistake to avoid?',
-                    a: 'Thinking you have no rights without a written contract (de facto employees still have statutory rights).',
-                },
-                {
-                    q: '“Undeclared work (lavoro nero): guidance & help”: what should I have ready?',
-                    a: 'Proof of the working relationship (photos, messages, witnesses); log of days and hours worked; details of the irregular arrangement.',
-                },
-            ],
             sources: [
                 {
                     title: 'Guide to workers’ rights (in Italian)',
@@ -349,24 +289,6 @@ export const EN_MODULO_12: EnglishModuleTranslation = {
                     usedFor: 'Protections in the event of insolvency',
                 },
             ],
-            faqs: [
-                {
-                    q: '“How to check your TFR (severance pay)”: how long does it take?',
-                    a: 'Indicative time: 10 minutes.',
-                },
-                {
-                    q: '“How to check your TFR (severance pay)”: how much does it cost?',
-                    a: 'Free.',
-                },
-                {
-                    q: '“How to check your TFR (severance pay)”: what is the most common mistake to avoid?',
-                    a: 'Thinking that the TFR on your payslip is already net of tax (it will be taxed at the end).',
-                },
-                {
-                    q: '“How to check your TFR (severance pay)”: what should I have ready?',
-                    a: 'Your payslips for the year; Certificazione Unica (CU) for the previous year; at least 6 months of seniority; SPID or CIE credentials.',
-                },
-            ],
         },
         'scelta-caf-patronato-sindacato': {
             id: 'scelta-caf-patronato-sindacato',
@@ -417,24 +339,6 @@ export const EN_MODULO_12: EnglishModuleTranslation = {
                     title: 'Rules governing Patronati',
                     organization: 'Ministry of Labour',
                     usedFor: 'Definition of roles',
-                },
-            ],
-            faqs: [
-                {
-                    q: '“How to tell whether you need a CAF, Patronato or trade union”: how long does it take?',
-                    a: 'Indicative time: 5 minutes of reading.',
-                },
-                {
-                    q: '“How to tell whether you need a CAF, Patronato or trade union”: how much does it cost?',
-                    a: 'Variable (often free for members or at reduced rates).',
-                },
-                {
-                    q: '“How to tell whether you need a CAF, Patronato or trade union”: what is the most common mistake to avoid?',
-                    a: 'Going to the CAF to ask about your pension (you need the Patronato).',
-                },
-                {
-                    q: '“How to tell whether you need a CAF, Patronato or trade union”: what should I have ready?',
-                    a: 'A clear description of the problem or the application to be handled; a need for tax, social security or employment assistance.',
                 },
             ],
         },
@@ -492,22 +396,6 @@ export const EN_MODULO_12: EnglishModuleTranslation = {
                 },
             ],
             faqs: [
-                {
-                    q: '“Sick leave and medical certificate”: how long does it take?',
-                    a: 'Indicative time: 1 hour (for the visit).',
-                },
-                {
-                    q: '“Sick leave and medical certificate”: how much does it cost?',
-                    a: 'Free (basic medical visit).',
-                },
-                {
-                    q: '“Sick leave and medical certificate”: what is the most common mistake to avoid?',
-                    a: 'Forgetting to notify your employer by email or phone.',
-                },
-                {
-                    q: '“Sick leave and medical certificate”: what should I have ready?',
-                    a: 'Tessera Sanitaria; full availability address; being on sick leave.',
-                },
                 {
                     q: 'Do I have to send a paper certificate to my employer?',
                     a: 'As a rule, no: the certificate is electronic and your employer sees the attestation, without the diagnosis, through the protocol number (PUC) on the INPS portal.',

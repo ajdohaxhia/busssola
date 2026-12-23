@@ -84,20 +84,6 @@ export const EN_MODULO_01B: EnglishModuleTranslation = {
                     usedFor: 'Legal basis for requesting removal of your data under the GDPR.',
                 },
             ],
-            faqs: [
-                {
-                    q: '“Doxxing: Removing Your Address and Phone Number Online”: what is the commonest mistake to avoid?',
-                    a: 'Do not reply to the attackers: doxxing feeds on attention and on your reaction.',
-                },
-                {
-                    q: '“Doxxing: Removing Your Address and Phone Number Online”: who can I ask for help?',
-                    a: 'You can turn to: Polizia Postale (commissariatodips.it); Garante Privacy (GDPR infringement complaint); Google Support (personal data removal form) — especially if the attackers start showing up physically at your home or workplace.',
-                },
-                {
-                    q: '“Doxxing: Removing Your Address and Phone Number Online”: what is the first step?',
-                    a: 'Use Google’s “Results about you” tool to request removal of your data from search results.',
-                },
-            ],
         },
         'sim-swap-sos': {
             id: 'sim-swap-sos',
@@ -160,20 +146,6 @@ export const EN_MODULO_01B: EnglishModuleTranslation = {
                     title: 'SIM Swap: The SIM-swap scam',
                     organization: 'Commissariato di PS Online',
                     usedFor: 'Explanation of the phenomenon and prevention and response advice.',
-                },
-            ],
-            faqs: [
-                {
-                    q: '“SIM Swapping: When Your Phone Suddenly ‘Dies’”: what is the commonest mistake to avoid?',
-                    a: 'Do not wait: if your phone loses signal for no apparent reason, act as if you are under attack.',
-                },
-                {
-                    q: '“SIM Swapping: When Your Phone Suddenly ‘Dies’”: who can I ask for help?',
-                    a: 'You can turn to: your mobile operator (TIM, Vodafone, WINDTRE, Iliad, etc.); Polizia Postale; your bank’s customer service — especially always: SIM swapping is the start of financial fraud.',
-                },
-                {
-                    q: '“SIM Swapping: When Your Phone Suddenly ‘Dies’”: what is the first step?',
-                    a: 'Call your operator immediately (from another phone) and ask for the SIM to be blocked at once.',
                 },
             ],
         },
@@ -240,20 +212,6 @@ export const EN_MODULO_01B: EnglishModuleTranslation = {
                     title: 'Protect a hacked or compromised Google Account',
                     organization: 'Google Account Help',
                     usedFor: 'Security protocol and monitoring of suspicious activity.',
-                },
-            ],
-            faqs: [
-                {
-                    q: '“Compromised Email: First 30 Minutes”: what is the commonest mistake to avoid?',
-                    a: 'Do not change only the password: if the hacker has set up automatic forwarding, they will keep receiving your mail even with the new password.',
-                },
-                {
-                    q: '“Compromised Email: First 30 Minutes”: who can I ask for help?',
-                    a: 'You can turn to: Google Account Support / Microsoft Security Team; Polizia Postale; IT administrator (if it is a work email) — especially if you are completely locked out and cannot use the recovery options.',
-                },
-                {
-                    q: '“Compromised Email: First 30 Minutes”: what is the first step?',
-                    a: 'Change your email password using a clean device (e.g. a secure smartphone, not the PC that may be infected).',
                 },
             ],
         },

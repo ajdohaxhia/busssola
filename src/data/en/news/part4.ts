@@ -7,7 +7,7 @@ export const EN_NEWS_PART4: Record<string, EnglishNewsTranslation> = {
         body: [
             'With Circulars No. 90 and No. 92, INPS explained the new rules on penalties for omitted and evaded contributions (under Decree-Law No. 19/2024), designed to encourage voluntary payment and the disclosure of delays before inspections begin.',
             'The most important rule for employers, craftspeople, traders and clients concerns the voluntary settlement of missed contributions: if the contributions or premiums due are paid voluntarily within 120 days of the ordinary deadline, in a single payment (and before any challenge by INPS or the National Labour Inspectorate), the heavy civil penalty increase of 5.5 percentage points above the TUR does not apply.',
-            'In that case the taxpayer pays only the original contribution debt plus interest at the official reference rate (TUR), with no further penalty.',
+            'In that case you pay the contributions due plus a civil penalty equal to the European Central Bank’s official reference rate (TUR) alone, without the extra 5.5 points.',
             'INPS has strengthened its preventive communications in the Cassetto Previdenziale (the online contributions area): through dedicated alerts, employers and their intermediaries are notified promptly of anomalies in Uniemens data or F24 payments, so they can act before debt recovery begins.',
         ],
         whatChanged: [
@@ -20,7 +20,7 @@ export const EN_NEWS_PART4: Record<string, EnglishNewsTranslation> = {
         whatToDo: [
             'Regularly check the “Messaggi e avvisi di conformità” section of the INPS Cassetto Previdenziale',
             'If you find an F24 that was not debited or a late payment, pay voluntarily within 120 days',
-            'Work out interest at the ordinary TUR rate only, without the civil penalty increases',
+            'Work out the penalty using only the current TUR, without the extra 5.5 points',
             'Keep the electronic F24 receipt to prove that the voluntary settlement was on time',
         ],
     },
@@ -56,7 +56,7 @@ export const EN_NEWS_PART4: Record<string, EnglishNewsTranslation> = {
         body: [
             'The deadline for the TARI (waste tax) balance is not the same everywhere in Italy: your municipality sets it and writes it on the payment notice. As a rule there are at least two instalments a year. You pay with the method shown on the notice, for example the F24 form or a pagoPA notice.',
             'If the instalment falls after 1 December, it is the balance for the whole of 2026: the municipality works it out with the resolutions and rates published on the Department of Finance website by 28 October, adjusting what you have already paid. If they were not published in time, the previous year’s rules apply, as they do for instalments due before 1 December.',
-            'Has the deadline passed? Pay as soon as you can using ravvedimento operoso (voluntary late payment): within 30 days the penalty is at most 1.25% of the amount, plus legal interest, and the longer you wait the more it costs. You cannot use it if the municipality has already contested the missed payment or started checks you have been informed of. Without it, the penalty is 25% (12.5% if you are no more than 90 days late).',
+            'Has the deadline passed? Pay as soon as you can using ravvedimento operoso (voluntary late payment): within 30 days the penalty is at most 1.25% of the amount, plus legal interest (1.6% a year in 2026, 3.4% from 1 January 2027), and the longer you wait the more it costs. You cannot use it if the municipality has already contested the missed payment or started checks you have been informed of. Without it, the penalty is 25% (12.5% if you are no more than 90 days late).',
             '25% discount: if your 2025 ISEE was up to 9,530 euros (20,000 with at least 4 dependent children), in 2026 you get the waste social bonus without applying. The waste service operator applies it on the notice issued by June; if the notice comes later, it pays you separately. With a 2026 ISEE the threshold is 9,796 euros and the discount arrives in 2027.',
             'Update of 21 December 2026: the 28 October date for publishing the rates has passed. Your balance may already be due or, in some municipalities, fall in 2027. If you do not have the notice, ask the Tax Office or the waste operator for it, or download it from the municipality’s portal, and check the date.',
         ],

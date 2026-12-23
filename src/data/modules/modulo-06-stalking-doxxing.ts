@@ -221,7 +221,7 @@ export const modulo_06_stalking_doxxing: Module = {
             audience: ['adults', 'victims', 'cittadini'],
             level: 'base',
             estimatedMinutes: 10,
-            summary: 'Come contattare il 1522 per ascolto e orientamento via telefono o chat anonima su 1522.eu, trovare un Centro Antiviolenza e attivare Reddito di Libertà, Microcredito, congedo 90 giorni e gratuito patrocinio.',
+            summary: 'Come contattare il 1522 per telefono o in chat anonima su 1522.eu, trovare un Centro Antiviolenza e chiedere Reddito di Libertà, Microcredito, congedo di 90 giorni e gratuito patrocinio.',
             status: 'published',
             emergencyLevel: 'high',
             scenario: 'Subisci violenza fisica, psicologica, economica o atti persecutori (o vuoi aiutare una persona vicina) e hai bisogno di sapere come chiedere aiuto in sicurezza e quali sostegni pratici spettano.',

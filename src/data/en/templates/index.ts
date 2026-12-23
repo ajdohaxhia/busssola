@@ -135,7 +135,7 @@ export const EN_TEMPLATES_MAP: Record<string, EnglishTemplateTranslation> = {
             'The payment dates have also passed: balance and first advance on 30 June (20 July for ISA and flat-rate taxpayers), with an extra 0.40% by 30 July (20 August with 0.80%); the second advance on 30 November.',
             'If you have filed nothing, submit the late return (dichiarazione tardiva) by 1 February 2027, through the precompiled web app or the Redditi PF On line 2026 software.',
             'Pay the reduced penalty of 25 euros with form F24 (tax code 8911), even if the return shows a credit.',
-            'If tax is due, also pay the tax, interest at the legal rate and a reduced late-payment penalty (ravvedimento): 1.25% from 15 to 30 days late, 1.39% from 31 to 90, 3.125% from 91 days to one year.',
+            'If tax is due, also pay the tax, interest at the legal rate (1.6% a year in 2026, 3.4% in 2027) and a reduced late-payment penalty (ravvedimento): 1.25% from 15 to 30 days late, 1.39% from 31 to 90, 3.125% from 91 days to one year.',
             'Already filed but there is a mistake? Submit Redditi integrativo (until 31 December 2031) and pay any difference with interest and the reduced penalty.',
         ],
         dontForget: [

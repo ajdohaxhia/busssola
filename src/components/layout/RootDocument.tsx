@@ -4,7 +4,7 @@ import { themeInitScript } from '@/lib/theme'
 import { cn } from '@/lib/utils'
 import { AppShell } from '@/components/layout/AppShell'
 import { JsonLd } from '@/components/seo/JsonLd'
-import { CREATOR_NAME, DEFAULT_OG_IMAGE, getSiteStructuredData, SITE_URL } from '@/lib/seo'
+import { CREATOR_NAME, getSiteStructuredData, SITE_URL } from '@/lib/seo'
 import { LOCALE_CONFIG, type Locale } from '@/i18n/locales'
 import { getDictionary } from '@/i18n/dictionaries'
 import { LocaleProvider } from '@/i18n/LocaleContext'
@@ -33,8 +33,8 @@ export function RootDocument({
     const feedPath = locale === 'en' ? '/en/feed.xml' : '/feed.xml'
     const feedTitle =
         locale === 'en'
-            ? 'Busssola — Verified Italian civic updates'
-            : 'Busssola — Novità civiche verificate'
+            ? 'Busssola — News'
+            : 'Busssola — Novità'
 
     return (
         <html lang={cfg.htmlLang} className={cn(inter.variable, fraunces.variable, 'scroll-smooth')} suppressHydrationWarning>
@@ -45,10 +45,6 @@ export function RootDocument({
                 <meta name="apple-mobile-web-app-capable" content="yes" />
                 <meta name="mobile-web-app-capable" content="yes" />
                 <meta name="author" content={CREATOR_NAME} />
-                <meta name="image" content={`${SITE_URL}${DEFAULT_OG_IMAGE}`} />
-                <meta name="geo.region" content="IT" />
-                <meta name="geo.placename" content={locale === 'en' ? 'Italy' : 'Italia'} />
-                <meta name="language" content={cfg.metaLanguage} />
                 <meta name="format-detection" content="telephone=no, address=no, email=no" />
                 <link
                     rel="alternate"

@@ -91,7 +91,7 @@ export default function EnglishGuidesCatalogPage() {
                 badge="English Guides"
                 icon={Library}
                 title="Practical Guides to Italy in English"
-                description="Verified, step-by-step courtesy translations of Italian public-administration guides. Only modules whose contents have been checked against official Italian sources appear here."
+                description="Step-by-step guides to Italian public services, translated from Italian, each with its official sources."
             />
 
             <div className="rounded-xl border border-border bg-surface p-4 text-xs text-secondary space-y-1">

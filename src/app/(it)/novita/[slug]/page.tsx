@@ -2,7 +2,7 @@ import { notFound } from 'next/navigation'
 import { CIVIC_NEWS } from '@/data/news'
 import { newsMetadata, newsStructuredData } from '@/lib/seo'
 import { JsonLd } from '@/components/seo/JsonLd'
-import NewsDetailClient from './NewsDetailClient'
+import { NewsDetail } from '@/components/news/NewsDetail'
 
 export function generateStaticParams() {
     return CIVIC_NEWS.map((n) => ({ slug: n.slug }))
@@ -22,7 +22,7 @@ export default async function NewsPage({ params }: { params: Promise<{ slug: str
     return (
         <>
             <JsonLd data={newsStructuredData(item) as Record<string, unknown>} />
-            <NewsDetailClient item={item} />
+            <NewsDetail item={item} />
         </>
     )
 }

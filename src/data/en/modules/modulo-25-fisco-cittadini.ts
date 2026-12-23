@@ -67,7 +67,7 @@ export const EN_MODULO_25: EnglishModuleTranslation = {
                 },
                 {
                     q: 'I did not pay the second advance due on 30 November: what do I do?',
-                    a: 'Pay it with an F24 and ravvedimento operoso: the reduced penalty is 1.25% until 30 December 2026 and 1.39% until the end of February 2027, plus statutory interest.',
+                    a: 'Pay it with an F24 and ravvedimento operoso: the reduced penalty is 1.25% until 30 December 2026 and 1.39% until the end of February 2027, plus statutory interest (1.6% a year in 2026, 3.4% in 2027).',
                 },
             ],
             officialLinksV2: [
@@ -138,16 +138,6 @@ export const EN_MODULO_25: EnglishModuleTranslation = {
                     usedFor: 'Document retrieval',
                 },
             ],
-            faqs: [
-                {
-                    q: '“CU: where to find it”: what is the commonest mistake to avoid?',
-                    a: 'Filing Modello 730 without checking your CU figures against the precompiled return.',
-                },
-                {
-                    q: '“CU: where to find it”: what is the first step?',
-                    a: 'Ask your employer or pension body (mandatory release by 16 March).',
-                },
-            ],
             checklist: [
                 'Ask your employer or pension provider (due by 16 March)',
                 'If missing, log in to your “Cassetto Fiscale” on agenziaentrate.gov.it',
@@ -189,16 +179,6 @@ export const EN_MODULO_25: EnglishModuleTranslation = {
                     usedFor: 'Service description',
                 },
             ],
-            faqs: [
-                {
-                    q: '“Cassetto Fiscale”: what is the commonest mistake to avoid?',
-                    a: 'Giving your SPID login to someone else instead of using the official intermediary delegation tool.',
-                },
-                {
-                    q: '“Cassetto Fiscale”: what is the first step?',
-                    a: 'Log in to the Agenzia delle Entrate reserved area.',
-                },
-            ],
             commonErrors: [
                 'Sharing your SPID credentials with third parties instead of appointing an authorised accountant officially.',
                 'Failing to check recorded F24 payments before paying a tax notice.',
@@ -235,16 +215,6 @@ export const EN_MODULO_25: EnglishModuleTranslation = {
                     title: 'Tax Refunds Guidance (in Italian)',
                     organization: 'Agenzia delle Entrate',
                     usedFor: 'Refund payment rules',
-                },
-            ],
-            faqs: [
-                {
-                    q: '“Agenzia delle Entrate tax refunds”: what is the commonest mistake to avoid?',
-                    a: 'Waiting for a paper cheque when you can upload your IBAN (which is much faster).',
-                },
-                {
-                    q: '“Agenzia delle Entrate tax refunds”: what is the first step?',
-                    a: 'If you have an employer, the credit refund normally arrives in your payslip (typically in July).',
                 },
             ],
         },
@@ -301,16 +271,8 @@ export const EN_MODULO_25: EnglishModuleTranslation = {
                     a: 'Yes, if you have no TV. No, if you are 75 or over with a low income: it stays valid for the following years as long as you meet the requirements.',
                 },
                 {
-                    q: '“Canone TV exemption”: what is the commonest mistake to avoid?',
-                    a: 'Not renewing the no-TV declaration every year: if you do not repeat it, the fee goes back on your bill.',
-                },
-                {
                     q: 'I turn 75 this year: when does my exemption start?',
                     a: 'For the full year if your birthday is by 31 January. For the second half-year if it falls between 1 February and 31 July.',
-                },
-                {
-                    q: '“Canone TV exemption”: what is the first step?',
-                    a: 'Check whether you qualify: no TV in the home; aged 75 or over with an income of up to €8,000 a year, including your spouse’s, and nobody else in the home with their own income (domestic workers and carers do not count); diplomats and foreign military personnel.',
                 },
                 {
                     q: 'Do PCs, tablets and smartphones count as a TV?',
@@ -351,16 +313,6 @@ export const EN_MODULO_25: EnglishModuleTranslation = {
                     title: 'Tessera Sanitaria Online Services (in Italian)',
                     organization: 'Ministry of Economy and Finance (MEF)',
                     usedFor: 'Tracking healthcare expenditure',
-                },
-            ],
-            faqs: [
-                {
-                    q: '“Codice Fiscale and health card”: what is the commonest mistake to avoid?',
-                    a: 'Not handing over your Tessera Sanitaria at the pharmacy: a receipt without your tax code will not appear in your precompiled tax return.',
-                },
-                {
-                    q: '“Codice Fiscale and health card”: what is the first step?',
-                    a: 'Always present your Tessera Sanitaria at pharmacies and medical clinics.',
                 },
             ],
             checklist: [
@@ -404,16 +356,6 @@ export const EN_MODULO_25: EnglishModuleTranslation = {
                     title: 'Online Services Login Guide (in Italian)',
                     organization: 'Agenzia delle Entrate',
                     usedFor: 'Sign-in instructions',
-                },
-            ],
-            faqs: [
-                {
-                    q: '“Using SPID/CIE for tax services”: what is the commonest mistake to avoid?',
-                    a: 'Logging in on public computers without logging out of the reserved session.',
-                },
-                {
-                    q: '“Using SPID/CIE for tax services”: what is the first step?',
-                    a: 'Set up SPID or prepare your CIE with the CieID app.',
                 },
             ],
             checklist: [
@@ -524,14 +466,6 @@ export const EN_MODULO_25: EnglishModuleTranslation = {
                 {
                     q: 'Are bank records gathered without authorisation automatically thrown out by the court?',
                     a: 'No: under Supreme Court orders 19956 and 19960/2026, the defect renders the evidence inadmissible, but the taxpayer must raise it explicitly from the very first-instance appeal.',
-                },
-                {
-                    q: '“Bank account audits”: what is the commonest mistake to avoid?',
-                    a: 'Leaving the authorisation objection out of your opening first-instance petition hoping the court raises it on its own initiative.',
-                },
-                {
-                    q: '“Bank account audits”: what is the first step?',
-                    a: 'If you receive an assessment or questionnaire citing bank transactions (Art. 32 D.P.R. 600/1973), check whether the Regional AdE Director or GdF Commander’s authorisation is attached or referenced.',
                 },
             ],
             officialLinksV2: [
