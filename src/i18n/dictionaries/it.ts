@@ -178,7 +178,7 @@ export const itDictionary: Dictionary = {
     },
     film: {
         kickerPrefix: 'Cortometraggio no profit ·',
-        directorPrefix: 'Il film è di Adelajdo Haxhiaj, il creatore di Busssola, che ne firma produzione, regia e colonna sonora:',
+        directorPrefix: 'Il film è di Adelajdo Haxhiaj, il creatore di Busssola, che ne firma produzione, regia e colonna sonora originale:',
         directorSuffix: 'È un progetto no profit, realizzato senza scopo di lucro per sensibilizzare sulla violenza contro le donne.',
         dangerPrefix: 'Se tu o una persona vicina siete in pericolo, chiama il',
         danger112Text: '112',

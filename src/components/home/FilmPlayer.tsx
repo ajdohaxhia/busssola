@@ -15,7 +15,8 @@ export function FilmPlayer() {
     const [playing, setPlaying] = useState(false)
     const locale = useLocale()
     const dict = useDictionary().film
-    const { title, video, poster, summary, summaryEn, releaseLabel, releaseLabelEn, runtimeShort, filmPageUrl, helpline } = IL_POSTO_VUOTO
+    const { title, video, poster, summary, summaryEn, releaseLabel, releaseLabelEn, runtimeShort, aiNotice, aiNoticeEn, filmPageUrl, helpline } =
+        IL_POSTO_VUOTO
     const isEn = locale === 'en'
 
     return (
@@ -109,19 +110,20 @@ export function FilmPlayer() {
                         </button>
                     )}
                 </div>
-                <figcaption className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
-                    <span>
-                        {dict.privacyCaption}{' '}
-                        <LocalizedLink href="/privacy/" className="underline underline-offset-4 hover:text-foreground">
-                            {dict.privacyLink}
-                        </LocalizedLink>
-                    </span>
-                    <span className="inline-flex flex-wrap items-center gap-3">
+                <figcaption className="space-y-2 text-xs text-muted">
+                    <p className="text-sm text-secondary">{isEn ? aiNoticeEn : aiNotice}</p>
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span>
+                            {dict.privacyCaption}{' '}
+                            <LocalizedLink href="/privacy/" className="underline underline-offset-4 hover:text-foreground">
+                                {dict.privacyLink}
+                            </LocalizedLink>
+                        </span>
                         <a href={video.watchUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-semibold text-foreground hover:underline">
                             {dict.watchOnYoutube} <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                             <span className="sr-only">{dict.newTabSr}</span>
                         </a>
-                    </span>
+                    </div>
                 </figcaption>
             </figure>
         </section>

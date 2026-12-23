@@ -171,7 +171,7 @@ export const EN_TRUST_PAGES = {
         ],
         aiHeading: 'How we use artificial intelligence',
         aiBody:
-            'Busssola’s texts are written, updated and translated with the help of artificial intelligence tools, starting from the official sources shown on each page. AI can make mistakes: before you apply or pay, check the source. Adelajdo Haxhiaj is responsible for what is published.',
+            'Busssola’s texts are written, updated and translated with the help of artificial intelligence tools, starting from the official sources shown on each page. AI can make mistakes: before you apply or pay, check the source. Adelajdo Haxhiaj is responsible for what is published. The images, video and voices of the short film IL POSTO VUOTO, on the home page, are also made with generative AI.',
         updatesHeading: 'How often we recheck',
         updatesBody:
             'Guides, kits, tips and news show the date of the last check. Guides on deadlines, amounts and requirements (tax, INPS, bonuses, work) are rechecked when a law, a circular or a deadline changes, and in any case at least once a year. News items keep their date: when a deadline has passed or a measure has ended, we say so at the top of the page.',

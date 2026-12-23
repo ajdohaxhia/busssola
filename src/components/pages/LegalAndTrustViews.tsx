@@ -224,7 +224,7 @@ const IT_EDITORIAL_METHOD = {
         },
     ],
     aiHeading: 'Come usiamo l’intelligenza artificiale',
-    aiBody: `I testi di Busssola sono scritti, aggiornati e tradotti con l’aiuto di strumenti di intelligenza artificiale, partendo dalle fonti ufficiali indicate in ogni pagina. L’IA può sbagliare: prima di presentare una domanda o pagare, controlla la fonte. Di ciò che viene pubblicato risponde ${CREATOR_NAME}.`,
+    aiBody: `I testi di Busssola sono scritti, aggiornati e tradotti con l’aiuto di strumenti di intelligenza artificiale, partendo dalle fonti ufficiali indicate in ogni pagina. L’IA può sbagliare: prima di presentare una domanda o pagare, controlla la fonte. Di ciò che viene pubblicato risponde ${CREATOR_NAME}. Anche immagini, video e voci del cortometraggio IL POSTO VUOTO, nella home, sono creati con l’IA generativa.`,
     updatesHeading: 'Ogni quanto ricontrolliamo',
     updatesBody:
         'Guide, kit, trucchi e notizie mostrano la data dell’ultimo controllo. Le guide su scadenze, importi e requisiti (fisco, INPS, bonus, lavoro) si ricontrollano quando cambia una norma, una circolare o una scadenza, e comunque almeno una volta l’anno. Le notizie tengono la loro data: quando una scadenza è passata o una misura è finita, lo scriviamo in cima alla pagina.',

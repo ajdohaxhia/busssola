@@ -17,6 +17,9 @@ export const IL_POSTO_VUOTO = {
     runtimeShort: '12 min 28 s',
     nonProfit: 'Progetto no profit: realizzato senza scopo di lucro, per sensibilizzare sulla violenza contro le donne.',
     nonProfitEn: 'Non-profit project created to raise awareness about violence against women.',
+    /** Stessa dichiarazione della pagina YouTube e di adelajdo.com (art. 50, par. 4, del regolamento UE 2024/1689). */
+    aiNotice: 'Storia e personaggi di fantasia. Film realizzato con l’intelligenza artificiale generativa (immagini, video e voci).',
+    aiNoticeEn: 'The story and characters are fictional. The film was made with generative AI (images, video and voices).',
     filmPageUrl: 'https://adelajdo.com/il-posto-vuoto',
     summary:
         'Un cortometraggio sul femminicidio e sulla violenza contro le donne. Sono le 18:32: Nina esce di casa e promette di tornare per cena.',
@@ -76,7 +79,7 @@ export function filmStructuredData(siteUrl: string, creatorId: string, locale: L
             url: f.filmPageUrl,
             datePublished: f.releaseDate,
             duration: f.runtime,
-            description: isEn ? `${f.summaryEn} ${f.nonProfitEn}` : `${f.summary} ${f.nonProfit}`,
+            description: isEn ? `${f.summaryEn} ${f.nonProfitEn} ${f.aiNoticeEn}` : `${f.summary} ${f.nonProfit} ${f.aiNotice}`,
             inLanguage: 'it-IT',
             image: `${siteUrl}${f.poster.src}`,
             director: { '@id': creatorId },

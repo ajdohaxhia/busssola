@@ -5,6 +5,7 @@
 - Cinque notizie in italiano e in inglese, con fonti ufficiali: esenzione dal bollo auto 2027 fino a 80 kW; falso rimborso INPS via email; età minima di 15 anni per i social, norma non ancora operativa; carta d'identità cartacea; tasso degli interessi legali dal 2027.
 - Cinque scadenze: bollo auto di dicembre, Bonus mamme e Prestazione Universale (31 dicembre), pensioni di gennaio (4 gennaio), carta d'identità cartacea (31 gennaio).
 - Avviso sull'uso dell'IA all'inizio di guide, notizie, kit e trucchi, come chiede l'articolo 50 del regolamento UE 2024/1689. La spiegazione è in `/metodo-editoriale/#ia`.
+- Sotto il cortometraggio nella home: storia e personaggi di fantasia, immagini, video e voci creati con l'IA generativa.
 - Titoli e descrizioni per Google scritti a mano in `src/data/seo/snippets.ts`. `validate:seo` blocca quelli tagliati o doppi e i link interni con parametri.
 
 ### Changed

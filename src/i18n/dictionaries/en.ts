@@ -178,7 +178,7 @@ export const enDictionary: Dictionary = {
     },
     film: {
         kickerPrefix: 'Non-profit short film ·',
-        directorPrefix: 'Produced, directed and scored by Busssola creator Adelajdo Haxhiaj:',
+        directorPrefix: 'Produced and directed by Busssola creator Adelajdo Haxhiaj, who also composed the original score:',
         directorSuffix: 'It is a non-profit project created to raise awareness about violence against women. The film is in Italian.',
         dangerPrefix: 'If you or someone close to you is in danger, call',
         danger112Text: '112',
